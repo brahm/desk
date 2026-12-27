@@ -10,7 +10,7 @@
 //! data, and Desk keeps all of it in `desk:chart`.
 
 use desk_chart::{BarShape, Chart, ChartData, ChartKind};
-use desk_model::{Document, NodeId, Paragraph, RichText};
+use desk_model::{Alignment, CharAttrs, CharFormat, Document, NodeId, Paragraph, RichText};
 use desk_odf as odf;
 use desk_table::{
     Area, Border, CellFill, Content, Format, HAlign, LineStyle, Locale, Num, Rgba, VAlign,
@@ -181,6 +181,9 @@ pub(crate) trait TableStyles {
         paragraphs: &[Paragraph],
         track: &mut super::Track,
     ) -> Vec<odf::Paragraph>;
+
+    /// The properties of the letters of a cell.
+    fn cell_letters(&mut self, attrs: &CharAttrs, resolved: &CharFormat) -> odf::TextProperties;
 }
 
 /// The paragraphs of a cell with the places of the objects in it, each
@@ -223,6 +226,8 @@ pub(crate) fn export_table(
     let values = table.values(desk_table::now(), locale);
     let mut track = super::Track::new(document);
     let slides = document.is_presentation();
+    let (lines, letters) = desk_model::table_look(&table.style, table.options.right_to_left);
+    let cell_styles = document.styles().with_cell_look(lines, letters);
     // The comments of the cells are their annotations; the identifiers
     // the cells keep are those of this document only.
     // So are those of the objects in the cells, which are written in the
@@ -311,18 +316,40 @@ pub(crate) fn export_table(
             let cell = table.cell(r, c);
             let shown = table.shown(&values, r, c, locale);
             let value = values.get(r, c);
+            let look = &cell.style.text;
+            let sample = desk_model::cell_sample(&cell.style);
+            let letter = sample.runs().next().and_then(|run| run.style);
+            // Other programs take the letters of a cell from the style of the
+            // cell, and more than letters from its paragraphs alone.
+            let letters_only = look.is_of_letters();
             let mut paragraphs = match &cell.content {
-                Content::Text(text) if !text.is_plain() => {
+                Content::Text(text) if !text.is_plain() && letters_only => {
                     styles.cell_text(&text.paragraphs(), &mut track)
                 }
-                _ => text_paragraphs(&shown.text),
+                _ if letters_only => text_paragraphs(&shown.text),
+                content => {
+                    let text = match content {
+                        Content::Text(text) => text.clone(),
+                        _ => shown.text.as_str().into(),
+                    };
+                    let text =
+                        desk_model::spread(&sample, &text.paragraphs(), Some(document.styles()));
+                    styles.cell_text(&text, &mut track)
+                }
             };
             if let Some(link) = table.link(&values, r, c) {
                 for span in paragraphs.iter_mut().flat_map(|p| &mut p.spans) {
                     span.link = Some(link.to_string());
                 }
             }
+            let look_names = (!look.is_basic()).then(|| {
+                let sample = styles.cell_text(std::slice::from_ref(look.paragraph()), &mut track);
+                let paragraph = sample.into_iter().next().unwrap_or_default();
+                let letter = paragraph.spans.into_iter().next();
+                (paragraph.style, letter.and_then(|span| span.style))
+            });
             let mut out_cell = odf::TableCell {
+                look: look_names,
                 columns_spanned: span.cols,
                 rows_spanned: span.rows,
                 paragraphs: with_objects(paragraphs, &cell.objects),
@@ -377,7 +404,15 @@ pub(crate) fn export_table(
                 );
             }
             let style = &cell.style;
-            let text = &style.text;
+            let format = cell_styles.resolve_character(sample.style(), letter, look.letters());
+            let mut letters = if letters_only {
+                look.letters().clone()
+            } else {
+                CharAttrs::from(format.clone()).difference(&CharFormat::default())
+            };
+            letters.font_family = Some(format.font_family.clone());
+            letters.font_size = Some(format.font_size);
+            let stands = cell_styles.resolve_paragraph(sample.style(), sample.attrs());
             let properties = odf::Properties {
                 table: odf::TableProperties {
                     background: table.background(r, c).map(odf_color),
@@ -398,25 +433,16 @@ pub(crate) fn export_table(
                     ..odf::TableProperties::default()
                 },
                 paragraph: odf::ParagraphProperties {
-                    align: match style.h_align {
-                        HAlign::Auto => None,
-                        HAlign::Left => Some(odf::TextAlign::Start),
-                        HAlign::Center => Some(odf::TextAlign::Center),
-                        HAlign::Right => Some(odf::TextAlign::End),
-                        HAlign::Justify => Some(odf::TextAlign::Justify),
+                    align: match stands.alignment {
+                        Alignment::Auto => None,
+                        Alignment::Left => Some(odf::TextAlign::Start),
+                        Alignment::Center => Some(odf::TextAlign::Center),
+                        Alignment::Right => Some(odf::TextAlign::End),
+                        Alignment::Justify => Some(odf::TextAlign::Justify),
                     },
                     ..odf::ParagraphProperties::default()
                 },
-                text: odf::TextProperties {
-                    font_family: Some(text.font.as_ref().unwrap_or(&table.style.font).clone()),
-                    font_size: Some(pt(text.size.unwrap_or(table.style.font_size))),
-                    font_weight: text.bold.then_some(700),
-                    italic: text.italic.then_some(true),
-                    underline: text.underline.then_some(odf::Line::Single),
-                    line_through: text.strike.then_some(odf::Line::Single),
-                    color: text.color.map(odf_color),
-                    ..odf::TextProperties::default()
-                },
+                text: styles.cell_letters(&letters, &format),
                 ..odf::Properties::default()
             };
             out_cell.style = Some(styles.table_style(odf::Family::TableCell, properties));
@@ -626,15 +652,9 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
                 Some(odf::TextAlign::Justify) => HAlign::Justify,
                 None => HAlign::Auto,
             };
-            look.text.font.clone_from(&t.font_family);
-            look.text.size = t.font_size.map(thousandths);
-            look.text.bold = t.font_weight.is_some_and(|w| w >= 600);
-            look.text.italic = t.italic == Some(true);
-            look.text.underline =
-                matches!(t.underline, Some(odf::Line::Single | odf::Line::Double));
-            look.text.strike =
-                matches!(t.line_through, Some(odf::Line::Single | odf::Line::Double));
-            look.text.color = t.color.map(rgba);
+            let size = t.font_size.map_or(12.0, |size| size.0);
+            look.text
+                .change_letters(|letters| *letters = super::char_attrs(source, t, size));
             let tp = &p.table;
             table.set_h_border(r, c, model_border(tp.border_top));
             table.set_v_border(r, c, model_border(tp.border_left));

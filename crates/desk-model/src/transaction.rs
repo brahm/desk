@@ -1748,7 +1748,7 @@ impl Edit {
                 let (old, new) = (before.cell(r, c), after.cell(r, c));
                 let same = |content: &crate::table::Content<crate::RichText>,
                             format: &crate::table::Format,
-                            style: &crate::table::CellStyle| {
+                            style: &crate::CellStyle| {
                     (content, format, style) == (&new.content, &new.format, &new.style)
                 };
                 if new.tracked != old.tracked || same(&old.content, &old.format, &old.style) {

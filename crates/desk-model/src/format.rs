@@ -92,6 +92,26 @@ macro_rules! formatting {
                 }
             }
 
+            /// The attributes without those that `other` sets to the same
+            /// value.
+            pub fn without(&self, other: &Self) -> Self {
+                Self {
+                    $($field: self.$field.clone().filter(|v| other.$field.as_ref() != Some(v)),)*
+                }
+            }
+
+            /// The attributes with those that `other` sets and these do not,
+            /// as they are in `base`.
+            pub(crate) fn filled(&self, other: &Self, base: &$format) -> Self {
+                Self {
+                    $(
+                        $field: self.$field.clone().or_else(|| {
+                            other.$field.is_some().then(|| base.$field.clone())
+                        }),
+                    )*
+                }
+            }
+
             /// Clears every attribute that `other` sets.
             pub fn remove(&mut self, other: &Self) {
                 $(

@@ -1557,7 +1557,7 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
             let styles = document.styles();
             let mut open = Open::default();
             let mut content: Vec<w::Block> =
-                crate::cells::cell_paragraphs(styles, &t, &values, (r, c), &shown.text)
+                crate::cells::cell_paragraphs(styles, &t, &values, (r, c), &shown)
                     .iter()
                     .map(|paragraph| {
                         let (paragraph, _) = exporter.paragraph(paragraph, Story::Shape, &mut open);

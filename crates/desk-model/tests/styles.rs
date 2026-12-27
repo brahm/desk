@@ -759,7 +759,8 @@ fn int_22_a_missing_font_is_replaced_in_the_texts_beside_the_body() {
             // A table with a cell of its own font, and a chart.
             let mut table = desk_model::Table::new(2, 2);
             table.style.font = "Palatino".into();
-            table.cell_mut(1, 1).style.text.font = Some("palatino".into());
+            let look = &mut table.cell_mut(1, 1).style.text;
+            look.change_letters(|letters| letters.font_family = Some("palatino".into()));
             let table = Object::new(edit.new_id(), ObjectKind::Table(table.into()), frame);
             edit.add_object(table)?;
             let mut chart = desk_model::Chart::new(desk_model::chart::ChartKind::Column);
@@ -793,9 +794,9 @@ fn int_22_a_missing_font_is_replaced_in_the_texts_beside_the_body() {
         match &object.kind {
             ObjectKind::Table(table) => {
                 assert_eq!(table.style.font, "TeX Gyre Pagella");
-                let own = &table.cell(1, 1).style.text.font;
-                assert_eq!(own.as_deref(), Some("TeX Gyre Pagella"));
-                assert_eq!(table.cell(0, 0).style.text.font, None);
+                let own = |at| (table.cell(at, at).style.text.letters().font_family).as_deref();
+                assert_eq!(own(1), Some("TeX Gyre Pagella"));
+                assert_eq!(own(0), None);
             }
             ObjectKind::Chart(chart) => assert_eq!(chart.text.font, "TeX Gyre Pagella"),
             _ => {}

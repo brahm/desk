@@ -13,6 +13,10 @@ use crate::format::Format;
 /// The text of a cell, as the app keeps it: plain text in Desk Tables and
 /// formatted paragraphs in Desk Writer and Desk Slides.
 pub trait CellText: Clone + Debug + PartialEq + Eq + Hash {
+    /// How the text of a whole cell looks, which the table keeps for the
+    /// app: what typing in an empty cell starts with.
+    type Look: Clone + Debug + Default + Eq + Hash + serde::Serialize + serde::de::DeserializeOwned;
+
     /// The text without its formatting, with a line feed between
     /// paragraphs.
     fn plain(&self) -> String;
@@ -28,9 +32,23 @@ pub trait CellText: Clone + Debug + PartialEq + Eq + Hash {
         let plain: Vec<String> = parts.iter().map(Self::plain).collect();
         Self::from_plain(&plain.join(sep))
     }
+
+    /// The text of a cell of a table with a look, for a cell with another,
+    /// where it goes on looking the same.
+    #[must_use]
+    fn in_look(
+        self,
+        _from: &CellStyle<Self::Look>,
+        _to: &CellStyle<Self::Look>,
+        _table: &crate::Table<Self>,
+    ) -> Self {
+        self
+    }
 }
 
 impl CellText for String {
+    type Look = ();
+
     fn plain(&self) -> String {
         self.clone()
     }
@@ -184,33 +202,13 @@ pub enum VAlign {
     Bottom,
 }
 
-/// The character formatting of a cell that holds no text, and that typing
-/// in it starts with: what the format bar sets for the whole cell.
+/// How a cell looks, with the look of its text as the app keeps it.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
-pub struct TextStyle {
-    /// The font family; none for that of the table.
-    pub font: Option<String>,
-    /// The size, in thousandths of a point; none for that of the table.
-    pub size: Option<u32>,
-    /// Bold.
-    pub bold: bool,
-    /// Italic.
-    pub italic: bool,
-    /// Underlined.
-    pub underline: bool,
-    /// Struck through.
-    pub strike: bool,
-    /// The color; none for black.
-    pub color: Option<Rgba>,
-}
-
-/// How a cell looks.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
-pub struct CellStyle {
+pub struct CellStyle<L> {
     /// Its fill; none for that of its area of the table.
     pub fill: Option<CellFill>,
-    /// The formatting of its text.
-    pub text: TextStyle,
+    /// The look of its text.
+    pub text: L,
     /// Where the text sits across.
     pub h_align: HAlign,
     /// Where the text sits down.
@@ -222,13 +220,13 @@ pub struct CellStyle {
 
 /// A cell.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
-pub struct Cell<T> {
+pub struct Cell<T: CellText> {
     /// What it holds.
     pub content: Content<T>,
     /// How its value is written (TAB-28).
     pub format: Format,
     /// How it looks.
-    pub style: CellStyle,
+    pub style: CellStyle<T::Look>,
     /// The rules of conditional formatting (TAB-21).
     pub rules: Arc<[Rule]>,
     /// The comment on it, by the identifier under which the app keeps it
@@ -258,7 +256,7 @@ fn no_objects() -> Arc<[std::num::NonZeroU64]> {
 }
 
 /// No tracked change, for a cell written without one.
-fn untracked<T>() -> Option<Arc<Tracked<T>>> {
+fn untracked<T: CellText>() -> Option<Arc<Tracked<T>>> {
     None
 }
 
@@ -267,7 +265,7 @@ fn untracked<T>() -> Option<Arc<Tracked<T>>> {
 /// (W148, REV-05, D-003), by the identifier under which the app keeps
 /// the change with its other changes.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
-pub struct Tracked<T> {
+pub struct Tracked<T: CellText> {
     /// The change.
     pub change: std::num::NonZeroU64,
     /// What it held.
@@ -275,14 +273,14 @@ pub struct Tracked<T> {
     /// How its value was written.
     pub format: Format,
     /// How it looked.
-    pub style: CellStyle,
+    pub style: CellStyle<T::Look>,
     /// Whether authors other than that of the change changed it after,
     /// which its mark shows in gray (REV-05).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub others: bool,
 }
 
-impl<T> Default for Cell<T> {
+impl<T: CellText> Default for Cell<T> {
     fn default() -> Self {
         Self {
             content: Content::Empty,
@@ -300,7 +298,7 @@ impl<T> Default for Cell<T> {
     }
 }
 
-impl<T> Cell<T> {
+impl<T: CellText> Cell<T> {
     /// The cell moved `cols` columns and `rows` rows: the relative
     /// references of its formula and of its rules move along.
     pub(crate) fn move_references(&mut self, cols: i64, rows: i64) {

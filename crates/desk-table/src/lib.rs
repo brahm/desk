@@ -27,9 +27,7 @@ mod stored;
 mod table;
 mod words;
 
-pub use cell::{
-    Cell, CellFill, CellStyle, CellText, Content, HAlign, Num, Rgba, TextStyle, Tracked, VAlign,
-};
+pub use cell::{Cell, CellFill, CellStyle, CellText, Content, HAlign, Num, Rgba, Tracked, VAlign};
 pub use clock::now;
 pub use conditional::{Condition, Operand, Rule, RuleStyle};
 pub use eval::{Values, WorkScope, header_range, share_work};

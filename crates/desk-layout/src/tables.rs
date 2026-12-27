@@ -10,8 +10,8 @@ use std::sync::Arc;
 
 use desk_model::table::{CellText, Content, HAlign, Locale, VAlign};
 use desk_model::{
-    Alignment, CharAttrs, Document, FontWeight, LineStyle, NodeId, ParaAttrs, Paragraph, Rgba,
-    RichText, Run, Table,
+    Alignment, CellStyle, CharAttrs, Document, FontWeight, LineStyle, NodeId, ParaAttrs, Paragraph,
+    Rgba, RichText, Run, Table, cell_sample, spread,
 };
 use desk_text::{Column, FieldValues, ParagraphText, TextSystem};
 
@@ -156,42 +156,22 @@ impl TableLayout {
     }
 }
 
-/// The character attributes of text of a table: the font of the table,
-/// the formatting of the cell and the changes of its rules.
-fn char_attrs(
-    table: &Table,
-    style: &desk_model::table::TextStyle,
-    rule: &desk_model::table::RuleStyle,
-    red: bool,
-) -> CharAttrs {
-    let font: Arc<str> = style.font.as_deref().unwrap_or(&table.style.font).into();
-    let size = style.size.unwrap_or(table.style.font_size);
-    let bold = rule.bold.unwrap_or(style.bold);
-    let color = rule
-        .text_color
-        .or(red.then_some(Rgba::rgb(0xe0, 0x1b, 0x24)))
-        .or(style.color)
-        .unwrap_or(Rgba::BLACK);
+/// What the rules of a cell, and its negative number in red, set over its
+/// letters.
+fn rule_attrs(rule: &desk_model::table::RuleStyle, red: bool) -> CharAttrs {
+    let line = |on: bool| {
+        if on {
+            LineStyle::Single
+        } else {
+            LineStyle::None
+        }
+    };
     CharAttrs {
-        font_family: Some(font),
-        font_size: Some(desk_model::Length::from_millipoints(size as i32)),
-        weight: Some(if bold {
-            FontWeight::BOLD
-        } else {
-            FontWeight::NORMAL
-        }),
-        italic: Some(rule.italic.unwrap_or(style.italic)),
-        underline: Some(if rule.underline.unwrap_or(style.underline) {
-            LineStyle::Single
-        } else {
-            LineStyle::None
-        }),
-        strikethrough: Some(if rule.strike.unwrap_or(style.strike) {
-            LineStyle::Single
-        } else {
-            LineStyle::None
-        }),
-        color: Some(color),
+        weight: rule.bold.map(|bold| FontWeight::NORMAL.with_bold(bold)),
+        italic: rule.italic,
+        underline: rule.underline.map(line),
+        strikethrough: rule.strike.map(line),
+        color: (rule.text_color).or(red.then_some(Rgba::rgb(0xe0, 0x1b, 0x24))),
         ..CharAttrs::default()
     }
 }
@@ -368,6 +348,11 @@ pub fn lay_out_table(
         objects: Vec<(desk_model::NodeId, f32, f32)>,
     }
     let mut prepared = Vec::new();
+    // What the table sets for its cells, and the styles that they resolve by.
+    let rtl = table.options.right_to_left;
+    let (lines_look, letters_look) = desk_model::table_look(&table.style, rtl);
+    let styles = document.styles();
+    let styles = styles.with_cell_look(lines_look, letters_look.clone());
     for r in 0..table.rows() {
         for c in 0..table.cols() {
             if table.is_covered(r, c) {
@@ -378,27 +363,45 @@ pub fn lay_out_table(
             let width = cols[span.col_end() as usize] - cols[span.col as usize];
             let shown = table.shown(&values, r, c, locale);
             let rule = table.rule_style(&values, r, c);
-            let attrs = char_attrs(table, &cell.style.text, &rule, shown.red);
-            let (text, rich) = match &cell.content {
-                Content::Text(text) if !text.is_plain() => (String::new(), Some(text.paragraphs())),
-                Content::Text(text) => (text.plain(), None),
-                _ => (shown.text.clone(), None),
+            // Its look, with the rules over it.
+            let rule_attrs = rule_attrs(&rule, shown.red);
+            let mut look = cell.style.text.clone();
+            if !rule_attrs.is_empty() {
+                look.change_letters(|letters| letters.merge(&rule_attrs));
+            }
+            let sample = cell_sample(&CellStyle {
+                text: look.clone(),
+                ..cell.style.clone()
+            });
+            let letter = sample.runs().next().and_then(|run| run.style);
+            // Most cells set nothing but letters over the table.
+            let simple = look.is_of_letters();
+            let attrs = if simple {
+                let mut attrs = letters_look.clone();
+                attrs.merge(look.letters());
+                attrs
+            } else {
+                (styles.resolve_character(sample.style(), letter, look.letters())).into()
+            };
+            let text = match &cell.content {
+                Content::Text(text) => text.clone(),
+                _ => shown.text.as_str().into(),
             };
             let numeric = shown.numeric;
             // From right to left, the cells read from right to left, and
             // text starts on the right and numbers end on the left
-            // (W139).
-            let rtl = table.options.right_to_left;
-            let direction = if rtl {
+            // (W139): those of the table, or the cell by its own look.
+            let stands = styles.resolve_paragraph(sample.style(), sample.attrs());
+            let direction = if rtl && sample.attrs().direction.is_none() {
                 desk_model::Direction::RightToLeft
             } else {
-                desk_model::Direction::LeftToRight
+                stands.direction
             };
-            let alignment = match (cell.style.h_align, numeric != rtl) {
-                (HAlign::Left, _) | (HAlign::Auto, false) => Alignment::Left,
-                (HAlign::Center, _) => Alignment::Center,
-                (HAlign::Right, _) | (HAlign::Auto, true) => Alignment::Right,
-                (HAlign::Justify, _) => Alignment::Justify,
+            let turned = direction == desk_model::Direction::RightToLeft;
+            let alignment = match (stands.alignment, numeric != turned) {
+                (Alignment::Auto, false) => Alignment::Left,
+                (Alignment::Auto, true) => Alignment::Right,
+                (alignment, _) => alignment,
             };
             let inner = (width - 2.0 * pad).max(1.0);
             let wrap = cell.style.wrap;
@@ -408,22 +411,27 @@ pub fn lay_out_table(
             } else {
                 (Alignment::Left, 100_000.0)
             };
-            let (lines, depth) = if let Some(paragraphs) = rich {
-                // Paragraphs with looks of their own over that of the cell
-                // (B-317).
-                let look = para_attrs(across, direction);
-                let styles = document.styles().with_cell_look(look, attrs.clone());
-                let look = (&styles, document.text_settings());
-                let paragraphs = if wrap {
-                    paragraphs
-                } else {
-                    paragraphs.iter().map(starts_at_side).collect()
-                };
-                column_block(look, &paragraphs, room, numbers, system)
-            } else if text.is_empty() {
+            let plain = text.plain();
+            let (lines, depth) = if plain.is_empty() {
                 (Vec::new(), 0.0)
+            } else if !(simple && text.is_plain()) {
+                // Paragraphs with looks of their own, or a cell with more
+                // than letters set (B-317).
+                let stands = ParaAttrs {
+                    alignment: Some(across),
+                    direction: Some(direction),
+                    ..ParaAttrs::default()
+                };
+                let sample = sample.with_attrs(&stands);
+                let mut paragraphs = spread(&sample, &text.paragraphs(), Some(&styles));
+                if !wrap {
+                    paragraphs = paragraphs.iter().map(starts_at_side).collect();
+                }
+                let look = (&styles, document.text_settings());
+                column_block(look, &paragraphs, room, numbers, system)
             } else {
-                let lines = text_lines_in(document, &text, &attrs, across, direction, room, system);
+                let lines =
+                    text_lines_in(document, &plain, &attrs, across, direction, room, system);
                 let depth = lines_height(&lines);
                 (lines, depth)
             };

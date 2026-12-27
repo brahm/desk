@@ -5,8 +5,9 @@
 //! letters, their size, spacing and height, and the alignment, of text or
 //! of the cells of a table.
 
-use desk_model::table::{CellStyle, HAlign, TextStyle};
-use desk_model::{Baseline, CharAttrs, CharFormat, Length, LineStyle, ParaAttrs};
+use desk_model::{
+    Alignment, Baseline, CellStyle, CharAttrs, CharFormat, Length, LineStyle, ParaAttrs,
+};
 
 use super::{Format, TextEditor};
 use crate::formatting;
@@ -81,24 +82,6 @@ impl LetterMark {
         }
         attrs
     }
-
-    fn is_on_in_cell(self, text: &TextStyle) -> bool {
-        match self {
-            Self::Bold => text.bold,
-            Self::Italic => text.italic,
-            Self::Underline => text.underline,
-            Self::Strikethrough => text.strike,
-        }
-    }
-
-    fn set_in_cell(self, text: &mut TextStyle, on: bool) {
-        match self {
-            Self::Bold => text.bold = on,
-            Self::Italic => text.italic = on,
-            Self::Underline => text.underline = on,
-            Self::Strikethrough => text.strike = on,
-        }
-    }
 }
 
 /// A command of Format > Font that changes the letters by a step or gives
@@ -171,29 +154,20 @@ impl LetterStep {
         }
     }
 
-    /// The size, in thousandths of a point, that a size goes to; none for a
-    /// step that keeps it.
-    fn size(self, size: i32) -> Option<i32> {
-        let size = match self {
-            Self::Bigger => size + 1_000,
-            Self::Smaller => size - 1_000,
-            _ => return None,
-        };
-        Some(size.clamp(*SIZES.start(), *SIZES.end()))
-    }
-
     /// The change it makes in letters that look like `held`, within what
     /// the rows of the Inspector take.
     fn attrs(self, held: &CharFormat) -> CharAttrs {
         let mut attrs = CharAttrs::default();
         let shift = held.baseline_shift.to_pt();
+        let sized = |by: i32| {
+            let size = held.font_size.millipoints() + by;
+            let size = size.clamp(*SIZES.start(), *SIZES.end());
+            Some(Length::from_millipoints(size))
+        };
         let shifted = |by: f64| Some(Length::from_pt((shift + by).clamp(-1000.0, 1000.0)));
         match self {
-            Self::Bigger | Self::Smaller => {
-                let size = (held.font_size.to_pt() * 1000.0).round() as i32;
-                let to = self.size(size);
-                attrs.font_size = to.map(|size| Length::from_pt(f64::from(size) / 1000.0));
-            }
+            Self::Bigger => attrs.font_size = sized(1_000),
+            Self::Smaller => attrs.font_size = sized(-1_000),
             Self::Tighten => attrs.tracking = Some((held.tracking - 10).max(-500)),
             Self::Loosen => attrs.tracking = Some((held.tracking + 10).min(5_000)),
             Self::NoSpacing => attrs.tracking = Some(0),
@@ -210,57 +184,16 @@ impl LetterStep {
     }
 }
 
-/// The alignment of cells as the target of the `win.align` action.
-fn cell_alignment_name(alignment: HAlign) -> &'static str {
-    match alignment {
-        HAlign::Auto => "auto",
-        HAlign::Left => "left",
-        HAlign::Center => "center",
-        HAlign::Right => "right",
-        HAlign::Justify => "justify",
-    }
-}
-
-/// The alignment of cells that a target of the `win.align` action names.
-fn cell_alignment_of(name: &str) -> Option<HAlign> {
-    Some(match name {
-        "auto" => HAlign::Auto,
-        "left" => HAlign::Left,
-        "center" => HAlign::Center,
-        "right" => HAlign::Right,
-        "justify" => HAlign::Justify,
-        _ => return None,
-    })
-}
-
 impl TextEditor {
     /// Turns a mark on or off in the selected cells, in all those of the
     /// selected table, or in the selected text.
     pub fn set_mark(&self, mark: LetterMark, on: bool) {
-        if self.table_selection().is_some() {
-            self.set_cell_text(mark.name(), |text| mark.set_in_cell(text, on));
-        } else {
-            self.change_characters(mark.name(), |held| Some(mark.attrs(held, on)));
-        }
+        self.change_characters(mark.name(), |held| Some(mark.attrs(held, on)));
     }
 
-    /// Takes a step in the selected text, each part from what it has, or in
-    /// the size of the text of the selected cells.
+    /// Takes a step in the selected text, or in that of the selected cells,
+    /// each part from what it has.
     pub fn step_letters(&self, step: LetterStep) {
-        if self.selected_cells().is_some() {
-            // The other steps are of text that is not in a cell (B-324).
-            if step.size(0).is_some() {
-                self.change_table(step.name(), |table, cells| {
-                    let own = table.style.font_size;
-                    for (row, col) in cells.area(table).cells() {
-                        let text = &mut table.cell_mut(row, col).style.text;
-                        let size = i32::try_from(text.size.unwrap_or(own)).unwrap_or(i32::MAX / 2);
-                        text.size = step.size(size).map(i32::unsigned_abs);
-                    }
-                });
-            }
-            return;
-        }
         let format = self.format();
         // Superscript of superscript text puts it back on the line.
         let undoes = !format.characters_differ(|c| c.baseline)
@@ -277,20 +210,17 @@ impl TextEditor {
     /// Whether all the selected cells, or all the text that `format` is
     /// of, have a mark.
     pub fn has_mark(&self, mark: LetterMark, format: &Format) -> bool {
-        if self.table_selection().is_some() {
-            return self.shared_by_cells(|style| mark.is_on_in_cell(&style.text)) == Some(true);
-        }
         mark.is_on(&format.character) && !format.characters_differ(|c| mark.is_on(c))
     }
 
     /// Aligns the selected cells or the selected paragraphs as a target of
     /// the `win.align` action says. Only cells align by what they hold.
     pub fn align(&self, target: &str) {
-        if self.table_selection().is_some() {
-            if let Some(alignment) = cell_alignment_of(target) {
-                self.set_cell_style("Alignment", |style| style.h_align = alignment);
-            }
-        } else if let Some(alignment) = formatting::alignment_of(target) {
+        let alignment = match target {
+            "auto" => self.formats_cells().then_some(Alignment::Auto),
+            _ => formatting::alignment_of(target),
+        };
+        if let Some(alignment) = alignment {
             self.set_paragraph_attrs(
                 "Alignment",
                 &ParaAttrs {
@@ -305,13 +235,11 @@ impl TextEditor {
     /// cells, or the text that `format` is of, are aligned: empty when they
     /// differ.
     pub fn alignment(&self, format: &Format) -> &'static str {
-        if self.table_selection().is_some() {
-            return self
-                .shared_by_cells(|style| style.h_align)
-                .map_or("", cell_alignment_name);
-        }
         if format.paragraphs_differ(|look| look.paragraph.alignment) {
             return "";
+        }
+        if format.paragraph.alignment == Alignment::Auto && self.table_selection().is_some() {
+            return "auto";
         }
         formatting::alignment_name(format.paragraph.alignment)
     }

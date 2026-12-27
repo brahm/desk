@@ -412,7 +412,7 @@ The *Table* tab sets the number of header rows, header columns and footer rows, 
 
 The *Cell* tab sets the format of the numbers: number, currency, percentage, fraction, scientific, date and time, duration, or a custom format of your own, as well as the borders and fill of the cells. *Conditional Highlighting* colours cells by their value, such as negative numbers in red.
 
-The *Text* tab, and the keys of bold, italic, underline and alignment, change the text of all the selected cells. Text starts at the left and numbers end at the right until you choose an alignment; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd> goes back to that.
+The *Text* tab, and the keys of bold, italic, underline and alignment, change the text of all the selected cells. Text starts at the left and numbers end at the right until you choose an alignment; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd> goes back to that. The tab has the paragraph and character styles, the font and its effects, the spacing, the indents, the tab stops and the border and background of the text, and its vertical place in the cell. With the whole table selected, it changes every cell.
 
 ### Formulas
 

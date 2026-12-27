@@ -12,14 +12,13 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::table::{
-    Border, BorderSet, CellFill, Condition, DateStyle, Format, HAlign, LastCellTab, LineStyle,
-    Negative, Num, Operand, Rgba, Rule, RuleStyle, TimeStyle, VAlign,
+    Border, BorderSet, CellFill, Condition, DateStyle, Format, LastCellTab, LineStyle, Negative,
+    Num, Operand, Rgba, Rule, RuleStyle, TimeStyle, VAlign,
 };
 
 use std::sync::Arc;
 
-use crate::fill_rows::{DIFFERENT, say_different};
-use crate::formatting::{EditorOf, from_gdk, to_gdk};
+use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::{n_, tr, trc};
 use crate::rows;
 
@@ -137,6 +136,13 @@ pub(crate) fn toggle(icon: &str, tip: &str) -> gtk::ToggleButton {
     b
 }
 
+/// Where the text of a cell sits down it: an icon and a name.
+const V_ALIGNMENTS: [(&str, VAlign, &str); 3] = [
+    ("desk-valign-top-symbolic", VAlign::Top, n_("Top")),
+    ("desk-valign-middle-symbolic", VAlign::Middle, n_("Middle")),
+    ("desk-valign-bottom-symbolic", VAlign::Bottom, n_("Bottom")),
+];
+
 /// What a control of the pane does to the selected cells.
 type Run = Box<dyn Fn(&TableGroups, &crate::editing::TextEditor)>;
 /// What a control of the pane does to the whole table.
@@ -197,12 +203,8 @@ pub struct TableGroups {
     condition: rows::ComboRow,
     operand: rows::EntryRow,
     highlight_color: gtk::ColorDialogButton,
-    /// The row of the marks of the letters and their color.
-    font_row: rows::ActionRow,
-    text_color: gtk::ColorDialogButton,
-    text_size: rows::SpinRow,
-    h_align: rows::ComboRow,
-    v_align: rows::ComboRow,
+    /// The buttons of [`V_ALIGNMENTS`].
+    v_align: [gtk::ToggleButton; 3],
     updating: Cell<bool>,
 }
 
@@ -317,7 +319,6 @@ impl TableGroups {
         cell.add(&decimals);
         cell.add(&thousands);
         cell.add(&fill_on);
-        cell.add(&wrap);
         cell.add(&borders);
         cell.add(&border_width);
         cell.add(&comment);
@@ -336,35 +337,35 @@ impl TableGroups {
         highlight.add(&condition);
         highlight.add(&operand);
 
-        let text_color = color_button();
-        let font_row = rows::ActionRow::builder().title(tr("Font")).build();
-        for (icon, action, name) in crate::object_text_pane::STYLES {
-            let button = toggle(icon, name);
-            button.set_action_name(Some(action));
-            font_row.add_suffix(&button);
+        let text = rows::Group::builder().title(tr("Alignment")).build();
+        let across = rows::ActionRow::builder().title(tr("Horizontal")).build();
+        across.add_suffix(&crate::object_text_pane::alignment_buttons(&[(
+            "desk-align-auto-symbolic",
+            "auto",
+            n_("Auto-Align Table Cell"),
+        )]));
+        text.add(&across);
+        let v_align = V_ALIGNMENTS.map(|(icon, _, name)| {
+            let button = gtk::ToggleButton::builder()
+                .icon_name(icon)
+                .tooltip_text(tr(name))
+                .build();
+            labelled(&button, &tr(name));
+            button
+        });
+        let down_buttons = gtk::Box::builder()
+            .spacing(2)
+            .valign(gtk::Align::Center)
+            .build();
+        for button in &v_align {
+            button.set_group((button != &v_align[0]).then_some(&v_align[0]));
+            down_buttons.append(button);
         }
-        font_row.add_suffix(&text_color);
-        let text_size = spin(n_("Size"), 0.0, 400.0);
-        text_size.set_subtitle(&tr("Points; 0 for that of the table"));
-        let h_align = combo(
-            n_("Alignment"),
-            &[
-                n_("Automatic"),
-                n_("Left"),
-                n_("Center"),
-                n_("Right"),
-                n_("Justified"),
-            ],
-        );
-        let v_align = combo(
-            n_("Vertical Alignment"),
-            &[n_("Top"), n_("Middle"), n_("Bottom")],
-        );
-        let text = rows::Group::builder().title(tr("Cell Text")).build();
-        text.add(&font_row);
-        text.add(&text_size);
-        text.add(&h_align);
-        text.add(&v_align);
+        let down = rows::ActionRow::builder().title(tr("Vertical")).build();
+        down.add_suffix(&down_buttons);
+        text.add(&down);
+        text.add(&crate::object_text_pane::indent_row());
+        text.add(&wrap);
 
         let style_holder = gtk::Box::new(gtk::Orientation::Vertical, 0);
         // One under the other, as the mockup of the pane draws them: side
@@ -451,10 +452,6 @@ impl TableGroups {
             condition,
             operand,
             highlight_color,
-            font_row,
-            text_color,
-            text_size,
-            h_align,
             v_align,
             updating: Cell::new(false),
         });
@@ -463,8 +460,8 @@ impl TableGroups {
     }
 
     /// The groups: Table Styles, Table and Rows and Columns for the Table
-    /// tab, Cell and Conditional Highlighting for the Cell tab, and Cell
-    /// Text for the Text tab.
+    /// tab, Cell and Conditional Highlighting for the Cell tab, and
+    /// Alignment for the Text tab.
     pub fn groups(&self) -> [&rows::Group; 6] {
         [
             &self.styles,
@@ -749,57 +746,18 @@ impl TableGroups {
             self.operand.connect_apply(move |_| f());
         }
         self.highlight_color.connect_rgba_notify(move |_| rule());
-        // The text of the cells.
-        {
+        for (button, (_, align, _)) in self.v_align.iter().zip(V_ALIGNMENTS) {
             let f = run(
                 self,
-                Box::new(|this, editor| {
-                    let color = from_gdk(&this.text_color.rgba());
-                    editor.set_cell_text("Text Color", |t| t.color = Some(color));
+                Box::new(move |_, editor| {
+                    editor.set_cell_style("Alignment", |s| s.v_align = align);
                 }),
             );
-            self.text_color.connect_rgba_notify(move |_| f());
-        }
-        {
-            let f = run(
-                self,
-                Box::new(|this, editor| {
-                    let size = this.text_size.value();
-                    let size = (size > 0.0).then_some((size * 1000.0) as u32);
-                    editor.set_cell_text("Font Size", |t| t.size = size);
-                }),
-            );
-            self.text_size.connect_value_notify(move |_| f());
-        }
-        {
-            let f = run(
-                self,
-                Box::new(|this, editor| {
-                    let h = match this.h_align.selected() {
-                        1 => HAlign::Left,
-                        2 => HAlign::Center,
-                        3 => HAlign::Right,
-                        4 => HAlign::Justify,
-                        _ => HAlign::Auto,
-                    };
-                    editor.set_cell_style("Alignment", |s| s.h_align = h);
-                }),
-            );
-            self.h_align.connect_selected_notify(move |_| f());
-        }
-        {
-            let f = run(
-                self,
-                Box::new(|this, editor| {
-                    let v = match this.v_align.selected() {
-                        1 => VAlign::Middle,
-                        2 => VAlign::Bottom,
-                        _ => VAlign::Top,
-                    };
-                    editor.set_cell_style("Alignment", |s| s.v_align = v);
-                }),
-            );
-            self.v_align.connect_selected_notify(move |_| f());
+            button.connect_toggled(move |button| {
+                if button.is_active() {
+                    f();
+                }
+            });
         }
     }
 
@@ -936,6 +894,8 @@ impl TableGroups {
             self.fill.set_rgba(&to_gdk(*c));
         }
         set_switch(&self.wrap, style.wrap);
+        self.wrap
+            .set_different(editor.shared_by_cells(|s| s.wrap).is_none());
         let comment = editor
             .cell_comment_text()
             .map(|t| t.to_string())
@@ -965,33 +925,10 @@ impl TableGroups {
         if let Some(fill) = cell.rules.first().and_then(|r| r.style.fill) {
             self.highlight_color.set_rgba(&to_gdk(fill));
         }
-        let text = &style.text;
-        let color = editor.shared_by_cells(|s| s.text.color);
-        self.text_color
-            .set_rgba(&color.map_or(DIFFERENT, |color| to_gdk(color.unwrap_or(Rgba::BLACK))));
-        say_different(&self.font_row, color.is_none());
-        set_spin(
-            &self.text_size,
-            text.size.map_or(0.0, |s| f64::from(s) / 1000.0),
-        );
-        self.text_size
-            .set_different(editor.shared_by_cells(|s| s.text.size).is_none());
-        self.h_align.set_selected(match style.h_align {
-            HAlign::Auto => 0,
-            HAlign::Left => 1,
-            HAlign::Center => 2,
-            HAlign::Right => 3,
-            HAlign::Justify => 4,
-        });
-        self.h_align
-            .set_different(editor.shared_by_cells(|s| s.h_align).is_none());
-        self.v_align.set_selected(match style.v_align {
-            VAlign::Top => 0,
-            VAlign::Middle => 1,
-            VAlign::Bottom => 2,
-        });
-        self.v_align
-            .set_different(editor.shared_by_cells(|s| s.v_align).is_none());
+        let v_align = editor.shared_by_cells(|s| s.v_align);
+        for (button, (_, align, _)) in self.v_align.iter().zip(V_ALIGNMENTS) {
+            button.set_active(v_align == Some(align));
+        }
         // The cells' tabs say nothing while the whole table is selected.
         let cells = editor.selected_cells().is_some();
         self.cell.set_sensitive(cells);
@@ -1023,34 +960,34 @@ mod tests {
                 let table = || editor.table_selection().unwrap().0;
                 let style = |row, col| table().cell(row, col).style.clone();
                 select_cells(editor, id, (1, 1), (1, 1));
+                let down = || {
+                    pane.show(editor);
+                    pane.v_align.clone().map(|button| button.is_active())
+                };
+                assert_eq!(down(), [true, false, false], "on a {surface}");
+                for (at, (_, align, _)) in V_ALIGNMENTS.iter().enumerate().rev() {
+                    pane.v_align[at].set_active(true);
+                    assert_eq!(style(1, 1).v_align, *align, "on a {surface}");
+                }
                 editor.set_cell_style("Look", |s| {
-                    s.h_align = HAlign::Right;
                     s.v_align = VAlign::Bottom;
-                    s.text.size = Some(20_000);
-                    s.text.color = Some(Rgba::rgb(255, 0, 0));
+                    s.wrap = !s.wrap;
                 });
-                pane.show(editor);
-                assert!(pane.h_align.get_visible() && pane.v_align.get_visible());
-                assert_eq!(pane.font_row.subtitle().unwrap_or_default(), "");
+                assert_eq!(down(), [false, false, true], "on a {surface}");
+                assert!(pane.wrap.get_visible(), "on a {surface}");
                 select_cells(editor, id, (1, 1), (2, 2));
-                pane.show(editor);
-                assert!(!pane.h_align.get_visible() && !pane.v_align.get_visible());
-                assert_eq!(pane.text_color.rgba(), DIFFERENT, "on a {surface}");
-                assert_eq!(pane.font_row.subtitle().unwrap(), tr("Different Values"));
+                assert_eq!(down(), [false; 3], "on a {surface}");
+                assert!(!pane.wrap.get_visible(), "on a {surface}");
                 // The value of the first cell too goes to all of them.
-                pane.h_align.choose_different(4);
-                pane.v_align.choose_different(3);
-                pane.text_size.type_different("20");
+                pane.v_align[2].set_active(true);
+                pane.wrap.choose_different(1);
+                assert_eq!(down(), [false, false, true], "on a {surface}");
+                assert!(pane.wrap.get_visible(), "on a {surface}");
                 for (row, col) in [(1, 1), (2, 2)] {
                     let style = style(row, col);
-                    assert_eq!(style.h_align, HAlign::Right, "on a {surface}");
                     assert_eq!(style.v_align, VAlign::Bottom, "on a {surface}");
-                    assert_eq!(style.text.size, Some(20_000), "on a {surface}");
+                    assert!(style.wrap, "on a {surface}");
                 }
-                pane.show(editor);
-                assert!(pane.h_align.get_visible() && pane.v_align.get_visible());
-                // The color is still that of each one.
-                assert_eq!(style(2, 2).text.color, None);
             });
         });
     }

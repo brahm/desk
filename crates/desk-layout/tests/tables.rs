@@ -337,3 +337,42 @@ fn b317_ac5_a_cell_lays_out_its_paragraphs() {
     let height = |layout: &TableLayout| layout.rows[2] - layout.rows[1];
     assert!(height(&layout) > height(&plain) + 8.0);
 }
+
+/// B-317 (B-317-text-of-cells AC-3), NS-1747. A cell set from right to left
+/// starts its text on the right and ends its numbers on the left, and its
+/// paragraphs have the space set between them.
+#[test]
+fn b317_ac3_a_cell_has_a_direction_and_spacing_of_its_own() {
+    use desk_model::{CellLook, Direction, Length, ParaAttrs, cell_sample};
+    let mut table = Table::new(3, 3);
+    let locale = Locale::pt_br();
+    table.type_text(1, 1, "Rice\nBeans", &locale);
+    table.type_text(2, 1, "12", &locale);
+    let before = lay_out(&table);
+    for row in 1..3 {
+        let style = &mut table.cell_mut(row, 1).style;
+        let sample = cell_sample(style).with_attrs(&ParaAttrs {
+            direction: Some(Direction::RightToLeft),
+            space_before: Some(Length::from_points(9)),
+            ..ParaAttrs::default()
+        });
+        style.text = CellLook::of(&sample);
+    }
+    let after = lay_out(&table);
+    // How far the text is from the left side of its cell and from the right.
+    let sides = |layout: &TableLayout, row| {
+        let cell = cell(layout, row, 1);
+        let line = &cell.lines[0];
+        let x = |at| line.origin.0 + line.line.caret_x(at);
+        let (a, b) = (x(line.line.range.start), x(line.line.range.end));
+        let (left, _, width, _) = cell.rect;
+        (a.min(b) - left, left + width - a.max(b))
+    };
+    let ((left, _), (_, right)) = (sides(&before, 1), sides(&after, 1));
+    assert!((left - right).abs() < 0.5, "text: {left} {right}");
+    let ((_, right), (left, _)) = (sides(&before, 2), sides(&after, 2));
+    assert!((left - right).abs() < 0.5, "number: {left} {right}");
+    let height = |layout: &TableLayout| layout.rows[2] - layout.rows[1];
+    let more = height(&after) - height(&before);
+    assert!((more - 9.0).abs() < 0.5, "{more}");
+}

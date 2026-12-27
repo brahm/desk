@@ -4,7 +4,8 @@
 //! The items of a list that are dragged and that change their level (LST-02).
 
 use desk_layout::Turn;
-use desk_model::{Document, Length, Story};
+use desk_model::table::Area;
+use desk_model::{Document, Length, NodeId, ObjectKind, Story};
 use gtk::glib;
 
 use crate::layout_pane::layout_width;
@@ -39,6 +40,21 @@ pub(super) fn in_list(document: &Document, paragraph: desk_model::NodeId) -> boo
     };
     let styles = document.styles();
     styles.in_list(&styles.resolve_paragraph(paragraph.style(), paragraph.attrs()))
+}
+
+/// The room for the text in each column of some cells, in points.
+fn columns_of(document: &Document, cells: &[(NodeId, Area)]) -> Vec<f64> {
+    let objects = document.objects();
+    let widths = |&(id, area): &(NodeId, Area)| {
+        let table = match &objects.get(id)?.kind {
+            ObjectKind::Table(table) => table.clone(),
+            _ => return None,
+        };
+        let sides = table.style.padding * 2;
+        let width = move |col| f64::from(table.width(col).saturating_sub(sides)) / 1000.0;
+        Some((area.col..area.col_end()).map(width))
+    };
+    cells.iter().filter_map(widths).flatten().collect()
 }
 
 impl TextEditor {
@@ -213,12 +229,13 @@ impl TextEditor {
 
     /// The width of the narrowest column of the text that a command of
     /// paragraphs changes: that of the box being edited, those of the
-    /// selected objects, or that of the body. A box as wide as its text
+    /// selected objects and cells, or that of the body. A box as wide as its text
     /// counts as it can get.
     fn column_width(&self) -> Length {
         let format = self.format();
         let across = layout_width(&format.setup, &format.layout);
         let columns = format.layout.columns.spans(across);
+        let cells = self.formatted_cells();
         let state = self.state.borrow();
         let layout = Self::main_layout(&state);
         let objects = match state.story.as_ref().map(|mode| mode.story) {
@@ -231,6 +248,7 @@ impl TextEditor {
             .filter_map(|&id| find(layout, id))
             .flat_map(|(_, placed)| desk_layout::text_columns(&placed.into_owned().widened()))
             .map(|(_, width)| f64::from(width))
+            .chain(columns_of(state.editor.document(), &cells))
             .reduce(f64::min);
         let body = columns
             .iter()

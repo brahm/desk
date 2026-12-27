@@ -4,13 +4,19 @@
 //! The text of a cell of a table: plain, or paragraphs with looks of their
 //! own (B-317).
 
+use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
-use std::sync::Arc;
+use std::ops::Range;
+use std::sync::{Arc, LazyLock};
 
-use desk_table::{CellText, Content};
+use desk_table::{Area, CellText, Content, HAlign, Rgba, TableStyle};
 
 use crate::text::is_paragraph_separator;
-use crate::{NodeId, ParaAttrs, Paragraph, Run, StyleId};
+use crate::{
+    Alignment, CharAttrs, CharFormat, Direction, Document, Edit, FontWeight, Length, LineSpacing,
+    LineStyle, ModelError, NodeId, ObjectKind, ParaAttrs, ParaFormat, Paragraph, Position, Run,
+    StyleId, Styles, Table, TextStyling,
+};
 
 /// The paragraph style that a paragraph of a cell has while it looks as the
 /// cell does. No document lists it: the layout of a cell puts the look of
@@ -73,38 +79,490 @@ impl RichText {
     }
 }
 
-/// The paragraphs of the cells of a table that have looks of their own.
-pub(crate) fn paragraphs(table: &crate::Table) -> impl Iterator<Item = &Paragraph> {
-    let texts = all(table).filter_map(|(row, col)| rich(table, row, col));
-    texts.flat_map(|paragraphs| paragraphs.iter())
+/// The look of the text of a whole cell, over that of the table: that of a
+/// paragraph of one letter, with its paragraph style, the style of the letter
+/// and what is set over both. Where the text sits across is that of the
+/// [`CellStyle`], and here only when the text goes by what the cell holds and
+/// its paragraph style says otherwise.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct CellLook(Option<Arc<Paragraph>>);
+
+/// How a cell of a table of a document looks.
+pub type CellStyle = desk_table::CellStyle<CellLook>;
+
+/// The look of a cell with none of its own.
+static AS_TABLE: LazyLock<Paragraph> =
+    LazyLock::new(|| one_letter(CELL_STYLE, ParaAttrs::default(), None, CharAttrs::default()));
+
+fn one_letter(
+    style: StyleId,
+    paragraph: ParaAttrs,
+    letter_style: Option<StyleId>,
+    letters: CharAttrs,
+) -> Paragraph {
+    let letter = Run::with_attrs("A", letter_style, letters);
+    Paragraph::from_runs(CELL_PARAGRAPH, style, paragraph, [letter])
+        .expect("a letter ends no paragraph")
+}
+
+impl CellLook {
+    /// The look of a paragraph and of its first letters, with nothing of
+    /// their text.
+    pub fn of(paragraph: &Paragraph) -> Self {
+        let run = paragraph.runs().next();
+        let look = one_letter(
+            paragraph.style(),
+            paragraph.attrs().without_structure(),
+            run.and_then(|run| run.style),
+            run.map(|run| run.attrs.without_field()).unwrap_or_default(),
+        );
+        Self((look != *AS_TABLE).then(|| Arc::new(look)))
+    }
+
+    /// The paragraph of one letter that has the look.
+    pub fn paragraph(&self) -> &Paragraph {
+        self.0.as_deref().unwrap_or(&AS_TABLE)
+    }
+
+    /// What is set over the letters of the cell.
+    pub fn letters(&self) -> &CharAttrs {
+        static NONE: LazyLock<CharAttrs> = LazyLock::new(CharAttrs::default);
+        let run = self.paragraph().runs().next();
+        run.map_or(&NONE, |run| &run.attrs)
+    }
+
+    /// Whether it sets nothing but the letters, over those of the table.
+    pub fn is_of_letters(&self) -> bool {
+        let look = self.paragraph();
+        let letter = look.runs().next().and_then(|run| run.style);
+        look.style() == CELL_STYLE && look.attrs().is_empty() && letter.is_none()
+    }
+
+    /// Whether it is all in what Desk writes with the table for itself, and
+    /// nothing in the styles of the cell.
+    pub fn is_basic(&self) -> bool {
+        *self == Letters::of(self).into()
+    }
+
+    /// Changes what is set over the letters of the cell.
+    pub fn change_letters(&mut self, change: impl FnOnce(&mut CharAttrs)) {
+        let look = self.paragraph();
+        let mut letters = self.letters().clone();
+        change(&mut letters);
+        let style = look.runs().next().and_then(|run| run.style);
+        *self = Self::of(&one_letter(
+            look.style(),
+            look.attrs().clone(),
+            style,
+            letters,
+        ));
+    }
+}
+
+/// The look of a cell as a paragraph of one letter, with where it sits.
+pub fn cell_sample(style: &CellStyle) -> Paragraph {
+    let look = style.text.paragraph();
+    let alignment = match style.h_align {
+        HAlign::Auto => return look.clone(),
+        HAlign::Left => Alignment::Left,
+        HAlign::Center => Alignment::Center,
+        HAlign::Right => Alignment::Right,
+        HAlign::Justify => Alignment::Justify,
+    };
+    look.clone().with_attrs(&ParaAttrs {
+        alignment: Some(alignment),
+        ..ParaAttrs::default()
+    })
+}
+
+/// Gives a cell the look of such a paragraph.
+pub fn set_cell_sample(style: &mut CellStyle, sample: &Paragraph) {
+    let mut attrs = sample.attrs().clone();
+    style.h_align = match attrs.alignment {
+        None | Some(Alignment::Auto) => HAlign::Auto,
+        Some(Alignment::Left) => HAlign::Left,
+        Some(Alignment::Center) => HAlign::Center,
+        Some(Alignment::Right) => HAlign::Right,
+        Some(Alignment::Justify) => HAlign::Justify,
+    };
+    // Auto over a paragraph style that says otherwise.
+    attrs.alignment =
+        (attrs.alignment).filter(|a| *a == Alignment::Auto && sample.style() != CELL_STYLE);
+    let runs = sample.runs().cloned();
+    let look = Paragraph::from_runs(CELL_PARAGRAPH, sample.style(), attrs, runs);
+    style.text = look.map(|look| CellLook::of(&look)).unwrap_or_default();
+}
+
+/// What a table sets for the text of its cells, whatever the default
+/// paragraph style of the document says.
+pub fn table_look(style: &TableStyle, right_to_left: bool) -> (ParaAttrs, CharAttrs) {
+    let zero = Some(Length::ZERO);
+    let direction = if right_to_left {
+        Direction::RightToLeft
+    } else {
+        Direction::LeftToRight
+    };
+    let paragraph = ParaAttrs {
+        alignment: Some(Alignment::Auto),
+        direction: Some(direction),
+        space_before: zero,
+        space_after: zero,
+        first_line_indent: zero,
+        left_indent: zero,
+        right_indent: zero,
+        line_spacing: Some(LineSpacing::SINGLE),
+        ..ParaAttrs::default()
+    };
+    let letters = CharAttrs {
+        font_family: Some(style.font.as_str().into()),
+        font_size: Some(Length::from_millipoints(
+            i32::try_from(style.font_size).unwrap_or(i32::MAX),
+        )),
+        weight: Some(FontWeight::NORMAL),
+        italic: Some(false),
+        underline: Some(LineStyle::None),
+        strikethrough: Some(LineStyle::None),
+        color: Some(Rgba::BLACK),
+        ..CharAttrs::default()
+    };
+    (paragraph, letters)
+}
+
+/// The paragraphs of a cell with its look, that of `sample`, set on those
+/// that look as the cell. A letter with a character style keeps what the
+/// style sets, by `styles`; with none, it takes nothing of the cell.
+pub fn spread(
+    sample: &Paragraph,
+    paragraphs: &[Paragraph],
+    styles: Option<&Styles>,
+) -> Vec<Paragraph> {
+    let letter = sample.runs().next().cloned().unwrap_or(Run::new(""));
+    let spread = |paragraph: &Paragraph| {
+        if paragraph.style() != CELL_STYLE {
+            return paragraph.clone();
+        }
+        let runs = paragraph.runs().map(|run| {
+            let mut attrs = match (run.style, styles) {
+                (None, _) => letter.attrs.clone(),
+                (Some(id), Some(styles)) => styles.beside(id, &letter.attrs),
+                (Some(_), None) => CharAttrs::default(),
+            };
+            attrs.merge(&run.attrs);
+            Run::with_attrs(run.text(), run.style.or(letter.style), attrs)
+        });
+        let mut attrs = sample.attrs().clone();
+        attrs.merge(paragraph.attrs());
+        Paragraph::from_runs(paragraph.id(), sample.style(), attrs, runs)
+            .unwrap_or_else(|_| paragraph.clone())
+    };
+    paragraphs.iter().map(spread).collect()
+}
+
+/// The text of a cell with the look of `sample` from such paragraphs: those
+/// that are as the cell name nothing of its look. `table` is what
+/// [`table_look`] gives.
+pub fn gather(
+    sample: &Paragraph,
+    paragraphs: &[Paragraph],
+    table: &(ParaAttrs, CharAttrs),
+) -> RichText {
+    let letter = sample.runs().next().cloned().unwrap_or(Run::new(""));
+    let (mut lines, mut letters) = (ParaFormat::default(), CharFormat::default());
+    table.0.apply_to(&mut lines);
+    table.1.apply_to(&mut letters);
+    let gather = |paragraph: &Paragraph| {
+        if paragraph.style() != sample.style() {
+            return paragraph.clone();
+        }
+        let filled = paragraph.attrs().filled(sample.attrs(), &lines);
+        let mut whole = filled == *paragraph.attrs();
+        let attrs = filled.without(sample.attrs());
+        let runs: Vec<Run> = (paragraph.runs())
+            .map(|run| {
+                let mut run = run.clone();
+                if run.style == letter.style {
+                    let filled = run.attrs.filled(&letter.attrs, &letters);
+                    whole &= filled == run.attrs;
+                    (run.style, run.attrs) = (None, filled.without(&letter.attrs));
+                }
+                run
+            })
+            .collect();
+        // Only its paragraph style knows what one leaves open that the look
+        // of the cell sets over that style.
+        if sample.style() != CELL_STYLE && !whole {
+            return paragraph.clone();
+        }
+        Paragraph::from_runs(paragraph.id(), CELL_STYLE, attrs, runs)
+            .unwrap_or_else(|_| paragraph.clone())
+    };
+    RichText::from_paragraphs(paragraphs.iter().map(gather))
+}
+
+/// The look that all of some paragraphs share, for a cell to have it; none
+/// when they differ, or when a part of them is more than letters.
+pub fn shared_look(paragraphs: &[Paragraph]) -> Option<CellLook> {
+    let look = CellLook::of(paragraphs.first()?);
+    let sample = look.paragraph();
+    let letter = sample.runs().next()?;
+    let same = |paragraph: &Paragraph| {
+        paragraph.style() == sample.style()
+            && paragraph.attrs() == sample.attrs()
+            && paragraph.attrs().list_style.is_none()
+            && paragraph.runs().all(|run| run.same_format(letter))
+    };
+    paragraphs.iter().all(same).then_some(look)
+}
+
+/// The looks of some cells of a table, and the paragraphs in them that have
+/// looks of their own, as the body of a copy of their document.
+struct CellsCopy {
+    document: Document,
+    /// The paragraph of the body that has each look.
+    looks: HashMap<(CellLook, HAlign), usize>,
+    /// The cells whose text has looks of its own, with their paragraphs of
+    /// the body.
+    rich: Vec<((u32, u32), Range<usize>)>,
+}
+
+/// What a [`CellsCopy`] is made for.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum CopyFor {
+    /// To read the looks of the cells that show, and not of those hidden
+    /// under merged ones.
+    Reading,
+    /// To change the looks of all of them.
+    Looks,
+    /// To change the letters, with the paragraphs of plain texts too.
+    Letters,
+}
+
+impl Document {
+    /// The text of some cells of a table for the tools of the body: a copy of
+    /// the document with a paragraph of one letter for each look that the
+    /// cells have, the first being that of the first cell, and then the
+    /// paragraphs that have looks of their own (B-317-text-of-cells AC-13).
+    /// None when `id` is no table with those cells.
+    pub fn with_cells(&self, id: NodeId, area: Area) -> Option<Document> {
+        Some(self.cells_copy(id, area, CopyFor::Reading)?.document)
+    }
+
+    fn cells_copy(&self, id: NodeId, area: Area, purpose: CopyFor) -> Option<CellsCopy> {
+        let ObjectKind::Table(table) = &self.objects().get(id)?.kind else {
+            return None;
+        };
+        table.get(
+            area.row_end().checked_sub(1)?,
+            area.col_end().checked_sub(1)?,
+        )?;
+        let (mut samples, mut looks) = (Vec::new(), HashMap::new());
+        let (mut texts, mut rich_cells) = (Vec::new(), Vec::new());
+        for (row, col) in area.cells() {
+            if purpose == CopyFor::Reading && table.is_covered(row, col) {
+                continue;
+            }
+            let cell = table.cell(row, col);
+            let look = (cell.style.text.clone(), cell.style.h_align);
+            looks.entry(look).or_insert_with(|| {
+                samples.push(cell_sample(&cell.style));
+                samples.len() - 1
+            });
+            let own = match &cell.content {
+                Content::Text(text) if purpose == CopyFor::Letters || !text.is_plain() => {
+                    Some(text.paragraphs())
+                }
+                _ => None,
+            };
+            if let Some(paragraphs) = own {
+                let sample = cell_sample(&cell.style);
+                let from = texts.len();
+                texts.extend(spread(&sample, &paragraphs, Some(self.styles())));
+                rich_cells.push(((row, col), from..texts.len()));
+            }
+        }
+        for (_, range) in &mut rich_cells {
+            *range = range.start + samples.len()..range.end + samples.len();
+        }
+        samples.extend(texts);
+        let mut document = self.clone();
+        let paragraphs = (samples.into_iter()).map(|p| p.with_id(document.new_id()));
+        let paragraphs = paragraphs.collect();
+        document = document.with_body(paragraphs);
+        let (lines, letters) = table_look(&table.style, table.options.right_to_left);
+        document.styles = document.styles.with_cell_look(lines, letters);
+        Some(CellsCopy {
+            document,
+            looks,
+            rich: rich_cells,
+        })
+    }
+}
+
+impl Edit {
+    /// Changes the looks of some cells of a table with the tools of the body,
+    /// given the start and the end of [`Document::with_cells`]: what is set on
+    /// the text of a cell goes to the look of the cell, and to the letters
+    /// inside that have a look of their own (B-317-text-of-cells AC-13). The
+    /// change makes, joins and takes away no paragraph.
+    pub fn format_cells<T>(
+        &mut self,
+        id: NodeId,
+        area: Area,
+        change: impl FnOnce(&mut Edit, Position, Position) -> Result<T, ModelError>,
+    ) -> Result<T, ModelError> {
+        self.change_cells(id, area, CopyFor::Looks, change)
+    }
+
+    /// Changes the letters themselves of the text of some cells, as
+    /// [`Self::format_cells`] does their looks. A value that is no text stays
+    /// as it is.
+    pub fn change_cell_texts<T>(
+        &mut self,
+        id: NodeId,
+        area: Area,
+        change: impl FnOnce(&mut Edit, Position, Position) -> Result<T, ModelError>,
+    ) -> Result<T, ModelError> {
+        self.change_cells(id, area, CopyFor::Letters, change)
+    }
+
+    fn change_cells<T>(
+        &mut self,
+        id: NodeId,
+        area: Area,
+        purpose: CopyFor,
+        change: impl FnOnce(&mut Edit, Position, Position) -> Result<T, ModelError>,
+    ) -> Result<T, ModelError> {
+        let unknown = ModelError::UnknownObject(id);
+        let Some(CellsCopy {
+            document: mut copy,
+            looks,
+            rich,
+        }) = self.document().cells_copy(id, area, purpose)
+        else {
+            return Err(unknown);
+        };
+        let paragraphs = copy.body().len();
+        let (from, to) = (copy.start(), copy.end());
+        let (value, _) = copy.transact("Format", |edit| change(edit, from, to))?;
+        if copy.body().len() != paragraphs {
+            return Err(ModelError::InvalidText);
+        }
+        copy.styles.remove(CELL_STYLE);
+        self.adopt_document_settings(&copy)?;
+        let mut object = self.document().objects().get(id).cloned().ok_or(unknown)?;
+        let ObjectKind::Table(table) = &mut object.kind else {
+            return Ok(value);
+        };
+        let body: Vec<Paragraph> = copy.body().iter().cloned().collect();
+        let look = |style: &CellStyle| {
+            let at = looks.get(&(style.text.clone(), style.h_align))?;
+            let mut style = style.clone();
+            set_cell_sample(&mut style, &body[*at]);
+            Some(style)
+        };
+        let base = table_look(&table.style, table.options.right_to_left);
+        for ((row, col), range) in rich {
+            let Some(style) = look(&table.cell(row, col).style) else {
+                continue;
+            };
+            let text = Content::Text(gather(&cell_sample(&style), &body[range], &base));
+            if table.cell(row, col).content != text {
+                Arc::make_mut(table).cell_mut(row, col).content = text;
+            }
+        }
+        for (row, col) in area.cells() {
+            let was = &table.cell(row, col).style;
+            if let Some(style) = look(was).filter(|style| style != was) {
+                Arc::make_mut(table).cell_mut(row, col).style = style;
+            }
+        }
+        if self.document().objects().get(id) != Some(&object) {
+            self.replace_object(object)?;
+        }
+        Ok(value)
+    }
+
+    /// Gives some cells of a table a style of the text. A paragraph style
+    /// sets the whole look of a cell, and where its text sits.
+    pub fn style_cells(
+        &mut self,
+        id: NodeId,
+        area: Area,
+        styling: TextStyling,
+    ) -> Result<(), ModelError> {
+        self.format_cells(id, area, |edit, from, to| match styling {
+            TextStyling::Paragraph { style, .. } => edit.set_paragraph_style_clean(from, to, style),
+            TextStyling::Character { style, clean } => {
+                edit.set_character_style(from, to, style)?;
+                if clean {
+                    edit.clear_character_attrs(from, to)?;
+                }
+                Ok(())
+            }
+        })
+    }
+}
+
+/// The paragraphs of the cells of a table that have looks of their own, and
+/// the looks of whole cells.
+pub(crate) fn paragraphs(table: &Table) -> impl Iterator<Item = &Paragraph> {
+    all(table).flat_map(|(row, col)| {
+        let cell = table.cell(row, col);
+        let was = cell.tracked.as_deref();
+        let contents = [Some(&cell.content), was.map(|was| &was.content)];
+        let texts = contents.into_iter().flatten().filter_map(rich);
+        let looks = [Some(&cell.style), was.map(|was| &was.style)];
+        let looks = looks.into_iter().flatten();
+        let looks = looks.filter_map(|style| style.text.0.as_deref());
+        texts.flat_map(|text| text.iter()).chain(looks)
+    })
 }
 
 /// Makes those paragraphs as `f` does.
-pub(crate) fn map_paragraphs(table: &mut Arc<crate::Table>, f: &dyn Fn(&Paragraph) -> Paragraph) {
-    let texts: Vec<_> = all(table)
-        .filter_map(|at| Some((at, rich(table, at.0, at.1)?.clone())))
-        .collect();
-    for ((row, col), paragraphs) in texts {
-        let text = RichText::from_paragraphs(paragraphs.iter().map(f));
-        Arc::make_mut(table).cell_mut(row, col).content = Content::Text(text);
+pub(crate) fn map_paragraphs(table: &mut Arc<Table>, f: &dyn Fn(&Paragraph) -> Paragraph) {
+    let content = |content: &mut Content<RichText>| {
+        if let Some(paragraphs) = rich(content) {
+            *content = Content::Text(RichText::from_paragraphs(paragraphs.iter().map(f)));
+        }
+    };
+    let look = |look: &mut CellLook| {
+        if let Some(own) = &look.0 {
+            *look = CellLook::of(&f(own));
+        }
+    };
+    for (row, col) in all(table) {
+        let cell = table.cell(row, col);
+        if cell.tracked.is_none() && cell.style.text.0.is_none() && rich(&cell.content).is_none() {
+            continue;
+        }
+        let cell = Arc::make_mut(table).cell_mut(row, col);
+        content(&mut cell.content);
+        look(&mut cell.style.text);
+        if let Some(was) = &mut cell.tracked {
+            let was = Arc::make_mut(was);
+            content(&mut was.content);
+            look(&mut was.style.text);
+        }
     }
 }
 
 /// Every cell of a table.
-fn all(table: &crate::Table) -> impl Iterator<Item = (u32, u32)> + use<> {
+fn all(table: &Table) -> impl Iterator<Item = (u32, u32)> + use<> {
     let (rows, cols) = (table.rows(), table.cols());
     (0..rows).flat_map(move |row| (0..cols).map(move |col| (row, col)))
 }
 
-/// The paragraphs of a cell whose text is not plain.
-fn rich(table: &crate::Table, row: u32, col: u32) -> Option<&Arc<[Paragraph]>> {
-    match &table.cell(row, col).content {
+/// The paragraphs of a text that is not plain.
+fn rich(content: &Content<RichText>) -> Option<&Arc<[Paragraph]>> {
+    match content {
         Content::Text(RichText::Paragraphs(paragraphs)) => Some(paragraphs),
         _ => None,
     }
 }
 
 impl CellText for RichText {
+    type Look = CellLook;
+
     fn plain(&self) -> String {
         match self {
             Self::Plain(text) => text.clone(),
@@ -145,6 +603,93 @@ impl CellText for RichText {
             joined.extend(rest.cloned());
         }
         Self::from_paragraphs(joined)
+    }
+
+    fn in_look(self, from: &CellStyle, to: &CellStyle, table: &Table) -> Self {
+        if from.text == to.text && from.h_align == to.h_align {
+            return self;
+        }
+        let paragraphs = spread(&cell_sample(from), &self.paragraphs(), None);
+        let table = table_look(&table.style, table.options.right_to_left);
+        gather(&cell_sample(to), &paragraphs, &table)
+    }
+}
+
+/// Equal looks have the same styles and the same attributes.
+impl Hash for CellLook {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        if let Some(look) = &self.0 {
+            look.style().hash(state);
+            look.attrs().hash(state);
+            for run in look.runs() {
+                run.style.hash(state);
+                run.attrs.hash(state);
+            }
+        }
+    }
+}
+
+/// The part of the look of a cell that Desk writes with the table for
+/// itself: the rest is in the styles of the cell.
+#[derive(serde::Serialize, serde::Deserialize)]
+struct Letters {
+    /// The font family; none for that of the table.
+    font: Option<String>,
+    /// The size, in thousandths of a point; none for that of the table.
+    size: Option<u32>,
+    bold: bool,
+    italic: bool,
+    underline: bool,
+    strike: bool,
+    /// The color; none for black.
+    color: Option<Rgba>,
+}
+
+impl Letters {
+    fn of(look: &CellLook) -> Self {
+        let letters = look.letters();
+        let line = |line: Option<LineStyle>| line.is_some_and(|line| line != LineStyle::None);
+        Self {
+            font: letters.font_family.as_deref().map(Into::into),
+            size: letters
+                .font_size
+                .map(|size| size.millipoints().max(0) as u32),
+            bold: letters.weight.is_some_and(FontWeight::is_bold),
+            italic: letters.italic == Some(true),
+            underline: line(letters.underline),
+            strike: line(letters.strikethrough),
+            color: letters.color,
+        }
+    }
+}
+
+impl serde::Serialize for CellLook {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        Letters::of(self).serialize(serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for CellLook {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        <Letters as serde::Deserialize>::deserialize(deserializer).map(Into::into)
+    }
+}
+
+impl From<Letters> for CellLook {
+    fn from(read: Letters) -> Self {
+        let line = |on: bool| on.then_some(LineStyle::Single);
+        let mut look = Self::default();
+        look.change_letters(|letters| {
+            letters.font_family = read.font.map(Into::into);
+            letters.font_size = (read.size)
+                .map(|size| Length::from_millipoints(i32::try_from(size).unwrap_or(i32::MAX)));
+            letters.weight = read.bold.then_some(FontWeight::BOLD);
+            letters.italic = read.italic.then_some(true);
+            letters.underline = line(read.underline);
+            letters.strikethrough = line(read.strike);
+            letters.color = read.color;
+        });
+        look
     }
 }
 
@@ -238,5 +783,182 @@ mod tests {
         assert_eq!(stored, "\"Brown rice\"");
         let read: RichText = serde_json::from_str(&stored).unwrap();
         assert_eq!(read, RichText::from("Brown rice"));
+    }
+
+    /// A document with a table of two rows and three columns, whose first
+    /// cell has a word in italic, with the identifier of the table.
+    fn with_table() -> (crate::Editor, NodeId) {
+        let mut editor = crate::Editor::new(Document::new_word_processing());
+        let id = editor
+            .edit("Table", |edit| {
+                let mut table = Table::new(2, 3);
+                let runs = [
+                    Run::with_attrs(
+                        "Brown ",
+                        None,
+                        CharAttrs {
+                            italic: Some(true),
+                            ..CharAttrs::default()
+                        },
+                    ),
+                    Run::new("rice"),
+                ];
+                let attrs = ParaAttrs::default();
+                let text = Paragraph::from_runs(CELL_PARAGRAPH, CELL_STYLE, attrs, runs)?;
+                table.cell_mut(0, 0).content = Content::Text(RichText::from_paragraphs([text]));
+                table.cell_mut(0, 1).content = Content::Text("Beans".into());
+                let id = edit.new_id();
+                let frame = crate::Frame::from_pt(0.0, 0.0, 300.0, 100.0);
+                edit.add_object(crate::Object::new(
+                    id,
+                    ObjectKind::Table(table.into()),
+                    frame,
+                ))?;
+                Ok(id)
+            })
+            .unwrap();
+        (editor, id)
+    }
+
+    fn table(editor: &crate::Editor, id: NodeId) -> &Table {
+        match &editor.document().objects().get(id).unwrap().kind {
+            ObjectKind::Table(table) => table,
+            _ => unreachable!(),
+        }
+    }
+
+    const FIRST_ROW: Area = Area {
+        row: 0,
+        col: 0,
+        rows: 1,
+        cols: 3,
+    };
+
+    #[test]
+    fn b317_ac13_a_look_set_on_cells_is_theirs_and_that_of_their_letters() {
+        let (mut editor, id) = with_table();
+        let underlined = CharAttrs {
+            underline: Some(LineStyle::Single),
+            italic: Some(false),
+            ..CharAttrs::default()
+        };
+        let set = |editor: &mut crate::Editor, attrs: &CharAttrs| {
+            editor
+                .edit("Look", |edit| {
+                    edit.format_cells(id, FIRST_ROW, |edit, from, to| {
+                        edit.set_character_attrs(from, to, attrs)
+                    })
+                })
+                .unwrap();
+        };
+        let bold = CharAttrs {
+            weight: Some(FontWeight::BOLD),
+            ..CharAttrs::default()
+        };
+        set(&mut editor, &bold);
+        let now = table(&editor, id);
+        for col in 0..3 {
+            assert_eq!(*now.cell(0, col).style.text.letters(), bold, "column {col}");
+            assert_eq!(
+                now.cell(1, col).style,
+                desk_table::Cell::<RichText>::default().style
+            );
+        }
+        // The word in italic is still there, and takes the bold of the cell.
+        let Content::Text(text) = &now.cell(0, 0).content else {
+            panic!("a text");
+        };
+        let first = text.paragraphs()[0].runs().next().cloned().unwrap();
+        assert_eq!((first.text(), first.attrs.weight), ("Brown ", None));
+        assert_eq!(first.attrs.italic, Some(true));
+        // With what a letter had of its own set too, the text is plain.
+        set(&mut editor, &underlined);
+        let now = table(&editor, id);
+        assert_eq!(now.cell(0, 0).content, Content::Text("Brown rice".into()));
+        // No style of the document is that of the cells.
+        assert!(editor.document().styles().get(CELL_STYLE).is_none());
+        editor.undo().unwrap();
+        editor.undo().unwrap();
+        assert!(table(&editor, id).cell(0, 0).style.text.is_basic());
+        assert_eq!(
+            table(&editor, id).cell(0, 1).style,
+            desk_table::Cell::<RichText>::default().style
+        );
+    }
+
+    #[test]
+    fn b317_ac13_a_paragraph_style_sets_the_look_of_a_cell_and_its_alignment() {
+        let (mut editor, id) = with_table();
+        let body = editor.document().styles().default_paragraph();
+        editor
+            .edit("Look", |edit| {
+                edit.format_cells(id, FIRST_ROW, |edit, from, to| {
+                    edit.set_paragraph_attrs(
+                        from,
+                        to,
+                        &ParaAttrs {
+                            alignment: Some(Alignment::Right),
+                            space_before: Some(Length::from_points(3)),
+                            ..ParaAttrs::default()
+                        },
+                    )
+                })
+            })
+            .unwrap();
+        let style = &table(&editor, id).cell(0, 1).style;
+        assert_eq!(style.h_align, HAlign::Right);
+        assert_eq!(style.text.paragraph().attrs().alignment, None);
+        assert!(!style.text.is_of_letters());
+        let styling = TextStyling::Paragraph {
+            style: body,
+            clean: false,
+        };
+        editor
+            .edit("Style", |edit| edit.style_cells(id, FIRST_ROW, styling))
+            .unwrap();
+        let now = table(&editor, id);
+        assert_eq!(now.cell(0, 1).style.h_align, HAlign::Auto);
+        assert_eq!(now.cell(0, 1).style.text.paragraph().style(), body);
+        // Its letters lose theirs, as those of a text do.
+        assert_eq!(now.cell(0, 0).content, Content::Text("Brown rice".into()));
+        // By what the cell holds, against the style.
+        let auto = ParaAttrs {
+            alignment: Some(Alignment::Auto),
+            ..ParaAttrs::default()
+        };
+        editor
+            .edit("Look", |edit| {
+                edit.format_cells(id, FIRST_ROW, |edit, from, to| {
+                    edit.set_paragraph_attrs(from, to, &auto)
+                })
+            })
+            .unwrap();
+        let style = &table(&editor, id).cell(0, 1).style;
+        assert_eq!(cell_sample(style).attrs().alignment, Some(Alignment::Auto));
+        assert!(editor.document().styles_in_use().contains(&body));
+    }
+
+    #[test]
+    fn b317_ac4_merged_cells_keep_the_looks_that_were_of_the_cells() {
+        let mut table = Table::new(2, 2);
+        for (col, text) in [(0, "One"), (1, "Two")] {
+            table.cell_mut(0, col).content = Content::Text(text.into());
+        }
+        let bold = |letters: &mut CharAttrs| letters.weight = Some(FontWeight::BOLD);
+        table.cell_mut(0, 0).style.text.change_letters(bold);
+        let area = Area {
+            cols: 2,
+            ..FIRST_ROW
+        };
+        table.merge(area, &desk_table::Locale::en_us()).unwrap();
+        let Content::Text(text) = &table.cell(0, 0).content else {
+            panic!("a text");
+        };
+        let paragraphs = text.paragraphs();
+        let runs: Vec<_> = (paragraphs[0].runs())
+            .map(|run| (run.text(), run.attrs.weight))
+            .collect();
+        let plain = Some(FontWeight::NORMAL);
+        assert_eq!(runs, [("One\t", None), ("Two", plain)]);
     }
 }

@@ -74,7 +74,7 @@ fn drawn(editor: &TextEditor) -> Vec<u8> {
 
 /// Runs a command that changes the document and what its surface shows,
 /// in one step to undo.
-fn changes(editor: &TextEditor, what: &str, command: impl FnOnce()) {
+pub(crate) fn changes(editor: &TextEditor, what: &str, command: impl FnOnce()) {
     let (before, looked) = (editor.document(), drawn(editor));
     command();
     let after = editor.document();
@@ -1873,22 +1873,27 @@ fn t140_t133_the_keys_of_the_text_change_the_selected_cells() {
                 changes(editor, &name, || editor.set_mark(mark, true));
                 assert!(on(mark), "{name}");
             }
-            let text = style(1, 1).text;
-            assert!(text.bold && text.italic && text.underline && text.strike);
-            assert!(!style(1, 2).text.bold, "a cell not selected");
+            let text = style(1, 1).text.letters().clone();
+            assert_eq!(text.weight, Some(FontWeight::BOLD));
+            assert_eq!(text.italic, Some(true));
+            let line = Some(desk_model::LineStyle::Single);
+            assert_eq!((text.underline, text.strikethrough), (line, line));
+            assert_eq!(style(1, 2).text, Default::default(), "a cell not selected");
             // On when all have it, and one step gives it to all.
             select_cells(editor, id, (1, 1), (2, 2));
             assert!(!on(LetterMark::Bold), "on a {surface}");
-            assert_eq!(editor.shared_by_cells(|s| s.text.bold), None);
+            assert_eq!(editor.shared_by_cells(|s| s.text.clone()), None);
             editor.set_mark(LetterMark::Bold, true);
-            assert!(on(LetterMark::Bold) && style(2, 2).text.bold);
+            let weight = |row, col| style(row, col).text.letters().weight;
+            assert!(on(LetterMark::Bold) && weight(2, 2) == Some(FontWeight::BOLD));
             editor.undo();
-            assert!(style(1, 1).text.bold && !style(2, 2).text.bold);
+            assert_eq!((weight(1, 1), weight(2, 2)), (Some(FontWeight::BOLD), None));
             // The table selected with no cell of it is all its cells.
             editor.select_objects(vec![id]);
             assert!(editor.selected_cells().is_none() && !on(LetterMark::Bold));
             editor.set_mark(LetterMark::Bold, true);
-            assert!(on(LetterMark::Bold) && style(3, 2).text.bold, "{surface}");
+            assert!(on(LetterMark::Bold), "on a {surface}");
+            assert_eq!(weight(3, 2), Some(FontWeight::BOLD), "on a {surface}");
             editor.undo();
             editor.select_objects(vec![id]);
             editor.align("center");
@@ -2661,19 +2666,24 @@ fn t133_t136_t137_s064_s069_s070_the_letters_change_by_steps() {
             // NS-0177, NS-0178: cells, from the size of the table on.
             editor.insert_table();
             let table = last(editor);
+            editor.change_table("Typing", |table, _| {
+                table.type_text(1, 1, "Words", &desk_model::table::Locale::en_us());
+            });
             let sizes = || {
                 let table = editor.table_of(table).unwrap();
-                [(1, 1), (1, 2)].map(|(row, col)| table.cell(row, col).style.text.size)
+                [(1, 1), (1, 2)]
+                    .map(|(row, col)| table.cell(row, col).style.text.letters().font_size)
             };
             select_cells(editor, table, (1, 1), (1, 1));
             editor.step_letters(LetterStep::Smaller);
-            assert_eq!(sizes(), [Some(9_000), None], "on a {surface}");
+            let pt = |size| Some(Length::from_pt(size));
+            assert_eq!(sizes(), [pt(9.0), None], "on a {surface}");
             select_cells(editor, table, (1, 1), (1, 2));
             editor.step_letters(LetterStep::Bigger);
-            assert_eq!(sizes(), [Some(10_000), Some(11_000)], "on a {surface}");
+            assert_eq!(sizes(), [pt(10.0), pt(11.0)], "on a {surface}");
             let held = editor.document();
             editor.step_letters(LetterStep::Raise);
-            assert!(editor.document().objects() == held.objects());
+            assert!(editor.document().objects() != held.objects());
         });
     });
 }
@@ -4035,7 +4045,8 @@ fn s085_t069_b126_the_style_of_a_cell_goes_to_cells() {
             select_cells(editor, id, (1, 1), (1, 1));
             editor.change_table("Look", |table, _| {
                 table.cell_mut(1, 1).style.fill = Some(CellFill::Color(Rgba::rgb(0, 120, 0)));
-                table.cell_mut(1, 1).style.text.bold = true;
+                let text = &mut table.cell_mut(1, 1).style.text;
+                text.change_letters(|letters| letters.weight = Some(FontWeight::BOLD));
                 table.set_borders(one(1, 1), BorderSet::All, None);
                 table.set_borders(one(1, 1), BorderSet::Bottom, line);
             });

@@ -268,7 +268,7 @@ impl std::error::Error for TableError {}
 
 /// A row of a table.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub(crate) struct Row<T> {
+pub(crate) struct Row<T: CellText> {
     /// The least height, in thousandths of a point; the row grows to fit
     /// its text.
     pub(crate) height: u32,
@@ -284,7 +284,7 @@ pub(crate) struct Row<T> {
 /// the two changes them: the history of a document keeps a table for each
 /// edit of its cells, and only the rows edited are more than one.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub struct Table<T> {
+pub struct Table<T: CellText> {
     /// The name, as Table 1, which formulas of other tables use.
     pub name: String,
     /// The widths of the columns, in thousandths of a point.

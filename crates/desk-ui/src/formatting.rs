@@ -123,6 +123,8 @@ pub struct Inspector {
     placeholder: Rc<crate::page_templates_pane::PlaceholderGroup>,
     lists: Rc<ListsGroup>,
     effects: Rc<Effects>,
+    /// Those of the text of cells.
+    cell_effects: Rc<Effects>,
     borders: Rc<crate::paragraph_borders::ParagraphBorders>,
     more: Rc<crate::more_pane::MoreGroups>,
     /// The Arrange tab of the selected objects.
@@ -278,6 +280,12 @@ impl Inspector {
         // Font group (B-019).
         for row in effects.advanced_rows() {
             text_font.add_advanced(row);
+        }
+        text_font.show_advanced(true);
+        // Those of cells have all the effects (D-205).
+        let cell_effects = Effects::new(editor.clone());
+        for row in cell_effects.take_rows() {
+            object_text.add_advanced(row);
         }
         let object_styles = crate::object_styles_pane::StylesGroup::new(editor.clone());
         let table = crate::table_pane::TableGroups::new(editor.clone());
@@ -472,7 +480,7 @@ impl Inspector {
             rows_cols,
             cell,
             highlight,
-            cell_text,
+            cell_alignment,
         ] = table.groups();
         contexts.insert(
             Context::Table,
@@ -483,7 +491,20 @@ impl Inspector {
                     &[table_styles, table_group, rows_cols],
                 ),
                 Tab::new("cell", n_("Cell"), &[cell, highlight]),
-                Tab::new("text", n_("Text"), &[cell_text]),
+                // Whole cells take no list (B-317-text-of-cells AC-17).
+                Tab::new(
+                    "text",
+                    n_("Text"),
+                    &[
+                        object_styling.header(),
+                        font,
+                        cell_alignment,
+                        &spacing,
+                        &indents,
+                        tabs.widget(),
+                        borders.widget(),
+                    ],
+                ),
                 arrange(),
             ],
         );
@@ -596,6 +617,7 @@ impl Inspector {
             placeholder,
             lists,
             effects,
+            cell_effects,
             borders,
             more,
             arrange: arrange_pane,
@@ -1050,6 +1072,10 @@ impl Inspector {
         self.page_template.show(format);
         self.placeholder.show(format, context);
         self.effects.show(format);
+        self.object_text.show_advanced(context == Context::Table);
+        if context == Context::Table {
+            self.cell_effects.show(format);
+        }
         self.borders.show(format);
         self.more.show(format);
     }

@@ -1277,8 +1277,9 @@ fn w169_tables_have_the_look_of_their_styles() {
     assert_eq!(table.style.header_row_fill, Some(Rgba::rgb(0, 0, 255)));
     assert_eq!(table.style.alternating, Some(Rgba::rgb(255, 255, 0)));
     assert!(table.options.right_to_left);
-    assert!(table.cell(0, 0).style.text.bold);
-    assert!(!table.cell(1, 0).style.text.bold);
+    let weight = |row| table.cell(row, 0).style.text.letters().weight;
+    assert_eq!(weight(0), Some(desk_model::FontWeight::BOLD));
+    assert_eq!(weight(1), None);
     let last = &table.cell(2, 1).style;
     assert_eq!(last.fill, Some(CellFill::Color(Rgba::rgb(255, 0, 0))));
     assert_eq!(last.v_align, VAlign::Middle);

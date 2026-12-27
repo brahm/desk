@@ -184,6 +184,9 @@ pub struct State {
     pub text_overrides: bool,
     /// An object with text is selected.
     pub object_text: bool,
+    /// A change of the look of the text is for whole cells, those selected or
+    /// all of a table.
+    pub cells_look: bool,
     /// The text selected, or that of the objects, has an indent to lose.
     pub indented: bool,
     /// Objects of different kinds are selected, whose pane is Arrange
@@ -302,6 +305,9 @@ pub enum When {
     /// commands of rows, columns and cells. Off elsewhere, so that Option
     /// and an arrow copy a selected object, as in Pages (OBJ-22).
     Cells,
+    /// The text of cells is what a change of its look is for: Auto-Align
+    /// Table Cell.
+    CellsLook,
     /// One object is selected: New Style from Selection, as Create Style
     /// of Pages makes the style of one object.
     One,
@@ -354,9 +360,9 @@ pub enum When {
     /// The cursor is in text, or an object with text is selected: Fonts
     /// and Colors, which open on the rows of the Inspector for that text.
     Letters,
-    /// As `Letters`, and not in cells, whose text has no spacing, no baseline
-    /// and no direction of its own (B-323, B-324).
-    Spacing,
+    /// As `Letters`, and not of whole cells, which take no list and have no
+    /// columns.
+    Lists,
     /// The selected text has characters with a form of full width.
     Widens,
     /// The selected text has characters with a form of half width.
@@ -434,6 +440,7 @@ impl When {
             When::FillDown => state.rows > 1 && state.fill_down,
             When::FillRight => state.columns > 1 && state.fill_right,
             When::Cells => state.rows > 0,
+            When::CellsLook => state.cells_look,
             When::One => state.objects == 1,
             When::Objects => !state.entire && state.objects > 1 && state.sounds == 0,
             When::Spread => state.objects > 2,
@@ -458,7 +465,7 @@ impl When {
             When::MergeFields => state.merge_fields,
             When::TextOverrides => state.text_overrides,
             When::Letters => state.in_text || state.object_text,
-            When::Spacing => When::Letters.holds(state) && state.rows == 0,
+            When::Lists => When::Letters.holds(state) && !state.cells_look,
             When::Widens => state.text && state.widens,
             When::Narrows => state.text && state.narrows,
             When::InColumns => state.in_columns,
@@ -1045,7 +1052,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("_Tighten"))
-    .when(When::Spacing),
+    .when(When::Letters),
     Command::run(
         "win.loosen-spacing",
         n_("Loosen the character spacing"),
@@ -1054,7 +1061,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("_Loosen"))
-    .when(When::Spacing),
+    .when(When::Letters),
     Command::run(
         "win.superscript",
         n_("Superscript"),
@@ -1063,7 +1070,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("_Superscript"))
-    .when(When::Spacing),
+    .when(When::Letters),
     Command::run(
         "win.subscript",
         n_("Subscript"),
@@ -1072,7 +1079,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("Su_bscript"))
-    .when(When::Spacing),
+    .when(When::Letters),
     Command::keys(
         n_("Decrease or increase the indent"),
         &["<Control>bracketleft", "<Control>bracketright"],
@@ -1131,7 +1138,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .iwork(n_("Auto-Align Table Cell"))
-    .when(When::Cells),
+    .when(When::CellsLook),
     Command::run(
         "win.copy-style",
         n_("Copy style"),
@@ -1729,16 +1736,16 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.half-width", n_("Make Characters _Half Width")).when(When::Narrows),
     Command::menu("win.no-spacing", n_("Use _None"))
         .named(n_("No character spacing"))
-        .when(When::Spacing),
+        .when(When::Letters),
     Command::menu("win.default-baseline", n_("Use _Default"))
         .named(n_("Default baseline"))
-        .when(When::Spacing),
+        .when(When::Letters),
     Command::menu("win.raise-baseline", n_("_Raise"))
         .named(n_("Raise the text"))
-        .when(When::Spacing),
+        .when(When::Letters),
     Command::menu("win.lower-baseline", n_("_Lower"))
         .named(n_("Lower the text"))
-        .when(When::Spacing),
+        .when(When::Letters),
     Command::menu(
         "win.check-spelling-while-typing",
         n_("Check Spelling While _Typing"),
@@ -1755,8 +1762,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.look-up-wikipedia", n_("Search in Wi_kipedia")),
     Command::menu("win.statistics", n_("Show _Statistics")).needs(Words),
     Command::menu("win.strikethrough", n_("_Strikethrough")).when(When::Letters),
-    // Of a paragraph: the text of a cell has none (B-323).
-    Command::menu("win.text-direction", n_("_Right to Left")).when(When::Spacing),
+    Command::menu("win.text-direction", n_("_Right to Left")).when(When::Letters),
     Command::menu("win.reverse-columns", n_("Re_verse Column Order")).when(When::InColumns),
     Command::menu("win.decrease-indent", n_("_Decrease Indent"))
         .iwork(n_("Decrease Indent Level"))
@@ -1857,9 +1863,9 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.object-wrap", n_("_Wrap")).needs(Words),
     Command::menu("win.paragraph-style", n_("Paragraph Style")).when(When::Letters),
     Command::menu("win.character-style", n_("C_haracter Style")).when(When::Letters),
-    Command::menu("win.list-style", n_("L_ist")).when(When::Letters),
+    Command::menu("win.list-style", n_("L_ist")).when(When::Lists),
     Command::menu("win.line-spacing", n_("_Line Spacing")).when(When::Letters),
-    Command::menu("win.columns", n_("Col_umns")).when(When::Letters),
+    Command::menu("win.columns", n_("Col_umns")).when(When::Lists),
     Command::menu("win.correct-spelling", n_("Guesses")),
     Command::menu("win.field-number-format", n_("Number _Format")),
     Command::menu("win.field-date-format", n_("Date and Time _Format")),
@@ -2266,6 +2272,7 @@ mod tests {
             objects: 1,
             rows: 1,
             columns: 1,
+            cells_look: true,
             ..writing
         };
         let shape = State {
@@ -2280,10 +2287,16 @@ mod tests {
         for (action, in_cells) in [
             ("font-bigger", true),
             ("font-smaller", true),
-            ("tighten-spacing", false),
-            ("superscript", false),
-            ("raise-baseline", false),
-            ("text-direction", false),
+            ("tighten-spacing", true),
+            ("superscript", true),
+            ("raise-baseline", true),
+            ("text-direction", true),
+            ("fonts", true),
+            ("colors", true),
+            ("paragraph-style", true),
+            ("character-style", true),
+            ("list-style", false),
+            ("columns", false),
         ] {
             let on = [writing, shape, line, cells].map(|state| rules[action].holds(&state));
             assert_eq!(on, [true, true, false, in_cells], "{action}");
@@ -2695,6 +2708,7 @@ mod tests {
             in_text: true,
             rows: 1,
             columns: 1,
+            cells_look: true,
             ..State::default()
         };
         for action in [

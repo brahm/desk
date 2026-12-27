@@ -928,6 +928,9 @@ pub enum Break {
 pub struct ParagraphProperties {
     /// `fo:text-align`.
     pub align: Option<TextAlign>,
+    /// `desk:text-align` as `auto`: the text sits by its kind and its
+    /// direction, and `align` is what other programs show.
+    pub align_auto: bool,
     /// `style:writing-mode`.
     pub writing_mode: Option<WritingMode>,
     /// `fo:line-height`.

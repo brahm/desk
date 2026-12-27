@@ -8,14 +8,14 @@ use std::sync::Arc;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-use crate::cell::Cell;
+use crate::cell::{Cell, CellText};
 use crate::merges::Merges;
 use crate::table::{Area, Border, MAX_CELLS, MAX_HEADERS, Row, Table, TableOptions, TableStyle};
 
 /// The table written, with what it holds borrowed.
 #[derive(Serialize)]
 #[serde(rename = "Table")]
-struct Written<'a, T> {
+struct Written<'a, T: CellText> {
     name: &'a str,
     widths: &'a [u32],
     heights: Vec<u32>,
@@ -35,7 +35,7 @@ struct Written<'a, T> {
 /// The table read.
 #[derive(Deserialize)]
 #[serde(rename = "Table")]
-struct Read<T> {
+struct Read<T: CellText> {
     name: String,
     widths: Vec<u32>,
     heights: Vec<u32>,
@@ -50,7 +50,7 @@ struct Read<T> {
     options: TableOptions,
 }
 
-impl<T: Serialize> Serialize for Table<T> {
+impl<T: CellText + Serialize> Serialize for Table<T> {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         Written {
             name: &self.name,
@@ -75,7 +75,7 @@ impl<T: Serialize> Serialize for Table<T> {
     }
 }
 
-impl<'de, T: Deserialize<'de>> Deserialize<'de> for Table<T> {
+impl<'de, T: CellText + Deserialize<'de>> Deserialize<'de> for Table<T> {
     /// Refuses a table whose parts do not agree with its size, as a file
     /// may hold: as many cells and lines as rows and columns call for,
     /// headers and footers that fit, and merges inside it, none over
@@ -86,7 +86,7 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for Table<T> {
     }
 }
 
-fn table_of<T>(read: Read<T>) -> Option<Table<T>> {
+fn table_of<T: CellText>(read: Read<T>) -> Option<Table<T>> {
     let (rows, cols) = (read.heights.len(), read.widths.len());
     let fits = |n: usize| (1..=MAX_CELLS as usize).contains(&n);
     let (r, c) = (rows as u64, cols as u64);

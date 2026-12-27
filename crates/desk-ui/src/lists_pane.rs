@@ -252,7 +252,7 @@ fn change_items(
     name: &str,
     change: impl Fn(&mut desk_model::Edit, Position, Position) -> Result<(), desk_model::ModelError>,
 ) {
-    if editor.format_object_texts(name, &change) {
+    if editor.formats_cells() || editor.format_object_texts(name, &change) {
         return;
     }
     if let Err(error) = editor.style_edit(name, change) {

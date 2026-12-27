@@ -41,7 +41,9 @@ fn document_with(change: impl FnOnce(&mut desk_model::Table)) -> Document {
         negative: Negative::Minus,
     };
     table.cell_mut(1, 0).style.fill = Some(CellFill::Color(Rgba::rgb(200, 30, 30)));
-    table.cell_mut(1, 0).style.text.bold = true;
+    table.cell_mut(1, 0).style.text.change_letters(|letters| {
+        letters.weight = Some(desk_model::FontWeight::BOLD);
+    });
     // A cell whose text does not wrap, kept as fo:wrap-option (B-092).
     table.cell_mut(2, 0).style.wrap = false;
     table
@@ -209,7 +211,10 @@ fn iop_01_other_programs_read_the_cells_and_the_chart() {
             cols: 2
         }
     );
-    assert!(table.cell(1, 0).style.text.bold);
+    assert_eq!(
+        table.cell(1, 0).style.text.letters().weight,
+        Some(desk_model::FontWeight::BOLD)
+    );
     assert_eq!(
         table.cell(1, 0).style.fill,
         Some(CellFill::Color(Rgba::rgb(200, 30, 30)))
@@ -400,10 +405,13 @@ fn w139_a_table_from_right_to_left_survives_odt_and_word() {
     let cells = &body[body.find("<w:tbl>").unwrap()..];
     assert!(!cells.contains(r#""Normal"/><w:spacing"#), "{cells}");
     assert!(cells.contains(r#""Normal"/><w:bidi/>"#), "{cells}");
-    assert!(
-        cells.contains(r#"<w:spacing w:before="0" w:after="0"/><w:ind w:left="0" w:right="0"/><w:jc w:val="right"/>"#),
-        "{cells}"
-    );
+    // The first two cells: text by itself, and text on the left.
+    for (cell, side) in cells.split("<w:tc>").skip(1).zip(["left", "right"]) {
+        assert!(
+            cell.contains(&format!(r#"<w:jc w:val="{side}"/>"#)),
+            "{cell}"
+        );
+    }
     let after = desk_filters::read_docx(&bytes).unwrap();
     assert!(table_of(&after).options.right_to_left);
 }
@@ -415,7 +423,9 @@ fn t093_the_link_of_a_cell_comes_back() {
     let link = "https://a.org/?a=1&b=2";
     let document = document_with(|t| {
         t.cell_mut(1, 0).link = Some(link.into());
-        t.cell_mut(1, 0).style.text.bold = true;
+        t.cell_mut(1, 0).style.text.change_letters(|letters| {
+            letters.weight = Some(desk_model::FontWeight::BOLD);
+        });
         t.cell_mut(2, 0).link = Some("#Notes".into());
     });
     let linked = |document: &Document| {
@@ -442,7 +452,10 @@ fn t093_the_link_of_a_cell_comes_back() {
     assert_eq!(linked(&after).0, before.0);
     assert_eq!(&*linked(&after).1[0], link);
     // The look of the cell comes from its text, inside the link.
-    assert!(table_of(&after).cell(1, 0).style.text.bold);
+    assert_eq!(
+        table_of(&after).cell(1, 0).style.text.letters().weight,
+        Some(desk_model::FontWeight::BOLD)
+    );
     let options = desk_filters::EpubOptions::default();
     let extras = desk_filters::EpubExtras::default();
     let book = desk_filters::write_epub(&document, &options, &extras).unwrap();

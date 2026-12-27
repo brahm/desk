@@ -681,6 +681,39 @@ impl Effects {
         ]
     }
 
+    /// All the rows, taken out of their groups: the Advanced Options of the
+    /// text of cells, whose tab has no other group for them (D-205).
+    pub fn take_rows(&self) -> Vec<&dyn rows::Row> {
+        self.character.remove(&self.outline);
+        self.character.remove(&self.outline_style);
+        self.character.remove(&self.outline_color_row);
+        self.character.remove(&self.outline_width);
+        self.character.remove(&self.language);
+        self.character.remove(&self.emphasis);
+        self.shadow_group.remove(&self.shadow.row);
+        let shadow = [
+            &self.shadow_angle,
+            &self.shadow_offset,
+            &self.shadow_blur,
+            &self.shadow_opacity,
+        ];
+        let mut rows = self.advanced_rows().to_vec();
+        rows.extend::<[&dyn rows::Row; 7]>([
+            &self.outline,
+            &self.outline_style,
+            &self.outline_color_row,
+            &self.outline_width,
+            &self.language,
+            &self.emphasis,
+            &self.shadow.row,
+        ]);
+        for row in shadow {
+            self.shadow_group.remove(row);
+            rows.push(row);
+        }
+        rows
+    }
+
     /// The details of the shadow only matter when there is one.
     fn show_shadow_rows(&self, on: bool) {
         self.shadow.button.set_sensitive(on);

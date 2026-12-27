@@ -10,10 +10,11 @@ use desk_filters::docx::{DocxExtras, write_docx};
 use desk_filters::docx_read::read_docx;
 use desk_filters::epub::{EpubExtras, EpubOptions, write_epub};
 use desk_filters::files::{self, Format};
-use desk_model::table::{CellText, Content};
+use desk_model::table::{Area, CellText, Content};
 use desk_model::{
-    Alignment, Anchor, CELL_STYLE, CharAttrs, Document, Editor, FontWeight, Frame, LineStyle,
-    NodeId, Object, ObjectKind, ParaAttrs, Paragraph, Rgba, RichText, Run, StyleFamily, Table,
+    Alignment, Anchor, CELL_STYLE, CharAttrs, Direction, Document, Editor, FontWeight, Frame,
+    LineStyle, NodeId, Object, ObjectKind, ParaAttrs, Paragraph, Rgba, RichText, Run, StyleFamily,
+    Table,
 };
 
 fn bold() -> CharAttrs {
@@ -66,7 +67,8 @@ fn with_table(document: Document) -> Document {
     let mut table = Table::new(3, 2);
     table.set_content(1, 0, Content::Text(rich(&document)));
     table.set_content(1, 1, Content::Text("Plain\ntext".into()));
-    table.cell_mut(1, 0).style.text.italic = true;
+    let look = &mut table.cell_mut(1, 0).style.text;
+    look.change_letters(|letters| letters.italic = Some(true));
     table.type_text(2, 0, "12", &document.locale());
     let mut editor = Editor::new(document);
     editor
@@ -256,4 +258,133 @@ fn b317_ac7_a_book_keeps_the_text_of_a_cell() {
     ] {
         assert!(cell.contains(part), "{part} in {cell}");
     }
+}
+
+/// The document with looks on whole cells: a paragraph style with a color
+/// over it, a cell from right to left with room above, and one whose letters
+/// have a character style; the number of the last row takes the first too.
+fn with_looks(document: Document) -> Document {
+    let mut editor = Editor::new(with_table(document));
+    let id = (editor.document().objects().iter().last()).unwrap().id;
+    let styles = editor.document().styles();
+    let style = styles.default_paragraph();
+    let one = |row, col| Area::cell(row, col);
+    editor
+        .edit("Looks", |edit| {
+            let red = CharAttrs {
+                color: Some(Rgba::rgb(200, 0, 0)),
+                ..CharAttrs::default()
+            };
+            let turned = ParaAttrs {
+                direction: Some(Direction::RightToLeft),
+                space_before: Some(desk_model::Length::from_points(6)),
+                ..ParaAttrs::default()
+            };
+            for cell in [one(1, 0), one(2, 0)] {
+                let styling = desk_model::TextStyling::Paragraph { style, clean: true };
+                edit.style_cells(id, cell, styling)?;
+                edit.format_cells(id, cell, |edit, from, to| {
+                    edit.set_character_attrs(from, to, &red)
+                })?;
+            }
+            edit.format_cells(id, one(1, 1), |edit, from, to| {
+                edit.set_paragraph_attrs(from, to, &turned)?;
+                edit.new_character_style("Loud", bold(), from, to, true)
+            })
+        })
+        .unwrap();
+    editor.document().clone()
+}
+
+/// How the text of a cell with nothing of its own looks.
+fn look(
+    document: &Document,
+    row: u32,
+    col: u32,
+) -> (desk_model::ParaFormat, desk_model::CharFormat) {
+    let table = table(document);
+    let (lines, letters) = desk_model::table_look(&table.style, table.options.right_to_left);
+    let styles = document.styles().with_cell_look(lines, letters);
+    let sample = desk_model::cell_sample(&table.cell(row, col).style);
+    let run = sample.runs().next().unwrap();
+    (
+        styles.resolve_paragraph(sample.style(), sample.attrs()),
+        styles.resolve_character(sample.style(), run.style, &run.attrs),
+    )
+}
+
+/// B-317 (AC-2, AC-6), T139, T140. A file keeps the look of a whole cell: its
+/// paragraph style, what is set over it, and the style of its letters.
+#[test]
+fn b317_ac6_a_file_keeps_the_look_of_a_cell() {
+    for (format, document) in [
+        (Format::Odt, Document::new_word_processing()),
+        (Format::Ods, Document::new_spreadsheet("Sheet", "Table")),
+        (Format::Odp, Document::new_presentation()),
+    ] {
+        let document = with_looks(document);
+        let bytes = files::write(&document, format, None, None).unwrap();
+        let path =
+            std::env::temp_dir().join(format!("desk-looks-{}.{format:?}", std::process::id()));
+        std::fs::write(&path, bytes).unwrap();
+        let read = files::read(&path, format, None, ("Sheet", "Table"));
+        std::fs::remove_file(&path).unwrap();
+        let read = read.unwrap().document;
+        for (row, col) in [(0, 0), (1, 0), (1, 1), (2, 0)] {
+            let say = format!("{row}, {col} of {format:?}");
+            assert_eq!(look(&read, row, col), look(&document, row, col), "{say}");
+            let names = |document: &Document| {
+                let sample = desk_model::cell_sample(&table(document).cell(row, col).style);
+                let name = |id| Some(document.styles().get(id)?.name().to_owned());
+                let letters = sample.runs().next().and_then(|run| run.style);
+                (name(sample.style()), letters.and_then(name))
+            };
+            assert_eq!(names(&read), names(&document), "{say}");
+        }
+        assert_eq!(text(table(&read), 1, 1), "Plain\ntext".into(), "{format:?}");
+        assert_eq!(
+            table(&read).cell(2, 0).content,
+            table(&document).cell(2, 0).content
+        );
+    }
+}
+
+/// B-317 (AC-7), T139, T140. A Word file and a book show the look of a whole
+/// cell on its paragraphs.
+#[test]
+fn b317_ac7_word_and_a_book_show_the_look_of_a_cell() {
+    let document = with_looks(Document::new_word_processing());
+    let bytes = write_epub(&document, &EpubOptions::default(), &EpubExtras::default()).unwrap();
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).unwrap();
+    let mut chapter = String::new();
+    std::io::Read::read_to_string(
+        &mut zip.by_name("OEBPS/text/chapter1.xhtml").unwrap(),
+        &mut chapter,
+    )
+    .unwrap();
+    let cell = &chapter[chapter.find("<table>").expect("a table")..];
+    let lines = cell[cell.find("direction:rtl;").expect("a cell")..].to_owned();
+    assert!(lines.contains("Plain"), "{lines}");
+    assert!(
+        !lines[..lines.find("Plain").unwrap()].contains("text-align"),
+        "{lines}"
+    );
+
+    let mut editor = Editor::new(document);
+    editor
+        .edit("In Text", |edit| {
+            let mut object = edit.document().objects().iter().last().cloned().unwrap();
+            let first = edit.document().body().get(0).unwrap().id();
+            object.anchor = Anchor::Paragraph(first, desk_model::Pin::START);
+            edit.replace_object(object)
+        })
+        .unwrap();
+    let bytes = write_docx(editor.document(), &DocxExtras::default()).unwrap();
+    let read = read_docx(&bytes).unwrap();
+    let (paragraph, letters) = look(&read, 1, 1);
+    // One look of all the text of a cell is the look of the cell.
+    assert_eq!(paragraph.direction, Direction::RightToLeft);
+    assert_eq!(paragraph.space_before.to_pt(), 6.0);
+    assert_eq!(letters.weight, FontWeight::BOLD);
+    assert_eq!(look(&read, 2, 0).1.color, Rgba::rgb(200, 0, 0));
 }

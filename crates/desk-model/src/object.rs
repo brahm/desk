@@ -930,14 +930,6 @@ impl Object {
                 if from(&table.style.font) {
                     table.style.font = to.to_owned();
                 }
-                for row in 0..table.rows() {
-                    for col in 0..table.cols() {
-                        let own = &table.cell(row, col).style.text.font;
-                        if own.as_deref().is_some_and(from) {
-                            table.cell_mut(row, col).style.text.font = Some(to.to_owned());
-                        }
-                    }
-                }
             }
             ObjectKind::Chart(chart) => {
                 Arc::make_mut(chart).change_text(desk_chart::ChartPart::Chart, |text| {
