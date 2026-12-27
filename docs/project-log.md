@@ -4350,6 +4350,39 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Lay out only the rows of a table that an edit changes (B-343) (#657)
+
+##### What this changes
+
+- An edit of a table lays out again only the rows that it changed. Before, each edit laid out every text of the table. The rows added, deleted or moved keep the layout of the others too.
+- With four texts in each row, an edit of 2,000 rows went from 0.24 seconds to 3 milliseconds, and one of 20,000 rows from 3.4 seconds to 60 milliseconds. Both were measured in a release build.
+
+##### Inventory rows and decisions
+
+- B-343 is closed.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A new test makes twelve kinds of edits to a table of 200 rows: text, formulas, rows, heights, looks, headers, widths and merged cells. After each one, every cell stands where a layout of the whole table puts it.
+- It also counts the cells that keep their layout after a text changes.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Medium. A row could show what it was before if something it depends on were missing from the comparison. The layout compares the cells, the values, the rules, the styles, the settings of the text, the region, the numbers of the pages and the fonts.
+
+##### Left undone
+
+- The first layout of a table takes as long as before: 3.4 seconds for 20,000 rows, once, when the document opens.
+
+##### Records updated
+
+- The backlog and the plan of phase C4.
+
 #### Close phases C2 and C3, the objects and the text of the three apps (#656)
 
 ##### What this changes
