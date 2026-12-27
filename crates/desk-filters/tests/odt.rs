@@ -4811,8 +4811,7 @@ fn pxv_10_the_default_text_box_appearance_is_kept() {
                     },
                 )],
             )?;
-            let mut text = TextBox::new(std::sync::Arc::from([paragraph]), Length::from_points(9));
-            text.vertical = VerticalAlignment::Bottom;
+            let text = TextBox::new(std::sync::Arc::from([paragraph]), Length::from_points(9));
             let id = edit.new_id();
             let mut object = Object::new(
                 id,
@@ -4820,6 +4819,8 @@ fn pxv_10_the_default_text_box_appearance_is_kept() {
                 Frame::from_pt(0.0, 0.0, 100.0, 100.0),
             );
             edit.document().give_default_style(&mut object);
+            let text = object.text_box_mut().unwrap();
+            (text.inset, text.vertical) = (Length::from_points(9), VerticalAlignment::Bottom);
             object.wrap = Wrap::AboveAndBelow;
             edit.add_object(object)?;
             edit.set_default_text_box(id, "Default")
@@ -4843,9 +4844,10 @@ fn pxv_10_the_default_text_box_appearance_is_kept() {
     let style = default.paragraph_style.and_then(|id| read.styles().get(id));
     assert_eq!(style.map(Style::name), Some("Quote"));
     // A document that never set it reads back with the default of Desk.
-    let plain = read_odt(&write_odt(&Document::new_word_processing()).unwrap()).unwrap();
+    let new = Document::new_word_processing();
+    let plain = read_odt(&write_odt(&new).unwrap()).unwrap();
     assert_eq!(plain.object_styles().text_box_wrap(), Wrap::Through);
-    assert_eq!(set(&plain), None);
+    assert_eq!(set(&plain), set(&new));
 }
 
 #[test]

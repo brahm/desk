@@ -167,6 +167,7 @@ impl TextEditor {
         COPIED.with(|c| match &*c.borrow() {
             None => false,
             Some(Copied::Text(_)) if text => self.takes_styles(),
+            Some(Copied::Object(look)) if text => look.text.is_some() && self.takes_styles(),
             Some(_) if text => false,
             Some(Copied::Text(_)) => self.any_selected(Object::holds_text),
             Some(Copied::Cell(_)) => self.in_cells(),
@@ -190,13 +191,20 @@ impl TextEditor {
         if !self.can_paste_style() {
             return;
         }
+        let give = |style: &_| {
+            let give = |edit: &mut desk_model::Edit, from, to| edit.paste_style(from, to, style);
+            if !self.format_object_texts("Paste Style", give) {
+                self.format_ranges("Paste Style", give);
+            }
+        };
+        let text = self.story().is_some() || !self.has_selected_objects();
         match COPIED.with(|c| c.borrow().clone()) {
             None => {}
-            Some(Copied::Text(style)) => {
-                let give =
-                    |edit: &mut desk_model::Edit, from, to| edit.paste_style(from, to, &style);
-                if !self.format_object_texts("Paste Style", give) {
-                    self.format_ranges("Paste Style", give);
+            Some(Copied::Text(style)) => give(&style),
+            // Text takes that of the text of the object, as in Pages 16.0.
+            Some(Copied::Object(look)) if text => {
+                if let Some((style, ..)) = &look.text {
+                    give(style);
                 }
             }
             Some(Copied::Object(look)) => self.paste_object_look(&look),

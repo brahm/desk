@@ -4557,9 +4557,12 @@ def tables_and_charts(work):
 
         wait_for("the new chart style in the saved file", chart_style_saved)
         check("the Chart tab shows the chart styles and Create Style keeps one (W080)", True)
-        # Insert Equation writes LaTeX with a preview of it; with the chart
-        # selected, the equation goes on the page, and is saved as MathML
-        # with its LaTeX (W104, PXV-22).
+        # Insert Equation writes LaTeX with a preview of it, and the equation
+        # is saved as MathML with its LaTeX (W104, PXV-22). It is off while
+        # the chart is selected, as in Pages (D-207), and goes on the page
+        # beside a shape.
+        activate("insert-shape", "ellipse")
+        wait_for("the shape", lambda: context_title(app, "Shape"))
         activate("insert-equation")
         wait_for("the equation editor", lambda: find(app, Atspi.Role.TEXT, "Equation"))
         type_text("x^2 + 1")

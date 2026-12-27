@@ -79,6 +79,9 @@ pub fn issue_description(kind: IssueKind) -> String {
 #[derive(Default)]
 struct Words {
     learned: Option<BTreeSet<String>>,
+    /// The words that Change Back put back, which typing corrects no more
+    /// and which stay mistakes.
+    left: BTreeSet<String>,
     ignored: HashSet<String>,
     /// The mistakes of paragraphs, by a hash of their text, languages and
     /// what is checked, since the last change of the words.
@@ -89,42 +92,51 @@ thread_local! {
     static WORDS: RefCell<Words> = RefCell::default();
 }
 
-fn path() -> PathBuf {
-    glib::user_config_dir().join("desk").join("words.txt")
+/// The files of the words learned and of those left as typed.
+const LEARNED: &str = "words.txt";
+const LEFT: &str = "left-words.txt";
+
+fn path(file: &str) -> PathBuf {
+    glib::user_config_dir().join("desk").join(file)
+}
+
+/// The words of a file, a word a line.
+fn load(file: &str) -> BTreeSet<String> {
+    std::fs::read_to_string(path(file))
+        .map(|text| {
+            text.lines()
+                .map(str::trim)
+                .filter(|w| !w.is_empty())
+                .map(str::to_owned)
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 fn with_words<T>(f: impl FnOnce(&mut Words) -> T) -> T {
     WORDS.with(|words| {
         let mut words = words.borrow_mut();
         if words.learned.is_none() {
-            let learned = std::fs::read_to_string(path())
-                .map(|text| {
-                    text.lines()
-                        .map(str::trim)
-                        .filter(|w| !w.is_empty())
-                        .map(str::to_owned)
-                        .collect()
-                })
-                .unwrap_or_default();
-            words.learned = Some(learned);
+            words.learned = Some(load(LEARNED));
+            words.left = load(LEFT);
         }
         f(&mut words)
     })
 }
 
-fn save(learned: &BTreeSet<String>) {
+fn save(file: &str, words: &BTreeSet<String>) {
     // A test leaves the words of the user as they are.
     if cfg!(test) {
         return;
     }
-    let path = path();
+    let path = path(file);
     if let Some(dir) = path.parent() {
         let _ = std::fs::create_dir_all(dir);
     }
-    let mut text = learned.iter().cloned().collect::<Vec<_>>().join("\n");
+    let mut text = words.iter().cloned().collect::<Vec<_>>().join("\n");
     text.push('\n');
     if let Err(error) = std::fs::write(&path, text) {
-        glib::g_warning!("desk", "Cannot save the learned words: {error}");
+        glib::g_warning!("desk", "Cannot save the words of {file}: {error}");
     }
 }
 
@@ -138,7 +150,7 @@ pub fn learn(word: &str) {
     with_words(|w| {
         let learned = w.learned.get_or_insert_with(BTreeSet::new);
         if learned.insert(word.to_owned()) {
-            save(learned);
+            save(LEARNED, learned);
         }
         w.cache.clear();
     });
@@ -150,11 +162,31 @@ pub fn forget(word: &str) {
     with_words(|w| {
         let learned = w.learned.get_or_insert_with(BTreeSet::new);
         if learned.remove(word) {
-            save(learned);
+            save(LEARNED, learned);
         }
         w.ignored.remove(word);
         w.cache.clear();
     });
+}
+
+/// Leaves a word as it is typed from now on, in every document, or
+/// corrects it again (Change Back to, D-207). It stays a mistake.
+pub fn leave_as_typed(word: &str, left: bool) {
+    with_words(|w| {
+        let changed = if left {
+            w.left.insert(word.to_owned())
+        } else {
+            w.left.remove(word)
+        };
+        if changed {
+            save(LEFT, &w.left);
+        }
+    });
+}
+
+/// Whether typing leaves a word as it is.
+pub fn is_left_as_typed(word: &str) -> bool {
+    with_words(|w| w.left.contains(word))
 }
 
 /// The words that Learn Spelling and Ignore Spelling kept, in order.

@@ -180,8 +180,8 @@ Stay on Page and Move with Text. What was read on the Mac on 24 December
 - AC-34. An object that moves with the text keeps its distance from the last
   line above its top, in its column, or else from the first line of its page.
   A line that starts where the object does is beside it, not above. Its pin
-  is at the end of that line. Text added before the pin takes the object
-  down, in the same paragraph too. Text added after it does not. On a page
+  is at the end of that line. Text added before the pin or at it takes the
+  object down, in the same paragraph too (D-207). Text added after it does not. On a page
   with no text, the object stays on the page (B-313, D-200).
 - AC-47. An object in the line of the text belongs to the text. What floats on
   the page shows over it, and it takes no room from the text of a box that

@@ -153,45 +153,74 @@ pub struct Quotes {
     pub open: char,
     /// The quote that closes.
     pub close: char,
+    /// Whether a space that does not break stands between them and the
+    /// text, as in French.
+    pub spaced: bool,
 }
+
+/// The space inside the quotes that have one.
+const QUOTE_SPACE: char = '\u{a0}';
 
 impl Quotes {
     /// A pair of quotes.
     pub const fn new(open: char, close: char) -> Self {
-        Self { open, close }
+        Self {
+            open,
+            close,
+            spaced: false,
+        }
     }
 
-    /// The double quotes to choose from, “abc” first, as most languages
-    /// write them: „abc“ in German, „abc” in Polish, ”abc” in Swedish,
-    /// «abc» in French and Portuguese of Portugal, »abc« in Danish, and the
-    /// corner brackets of Japanese and Chinese, 『abc』 and 「abc」.
+    /// A pair of quotes with a space inside.
+    const fn spaced(open: char, close: char) -> Self {
+        Self {
+            spaced: true,
+            ..Self::new(open, close)
+        }
+    }
+
+    /// What is written for the quote that opens or, when not `opens`, for
+    /// the one that closes.
+    fn written(self, opens: bool) -> String {
+        let space = self.spaced.then_some(QUOTE_SPACE);
+        if opens {
+            [Some(self.open), space].into_iter().flatten().collect()
+        } else {
+            [space, Some(self.close)].into_iter().flatten().collect()
+        }
+    }
+
+    /// The double quotes to choose from, in the order of Pages 16.0 (D-207),
+    /// “abc” first, as most languages write them: „abc“ in German, „abc” in
+    /// Polish, ”abc” in Swedish, « abc » in French, «abc» in Portuguese of
+    /// Portugal, »abc« in Danish, and the straight ones.
     pub const DOUBLE: [Self; 8] = [
         Self::new('\u{201c}', '\u{201d}'),
         Self::new('\u{201e}', '\u{201c}'),
         Self::new('\u{201e}', '\u{201d}'),
         Self::new('\u{201d}', '\u{201d}'),
+        Self::spaced('\u{ab}', '\u{bb}'),
         Self::new('\u{ab}', '\u{bb}'),
         Self::new('\u{bb}', '\u{ab}'),
-        Self::new('\u{300e}', '\u{300f}'),
-        Self::new('\u{300c}', '\u{300d}'),
+        Self::new('"', '"'),
     ];
 
     /// The single quotes to choose from, ‘abc’ first, in the same order
-    /// as the double ones, but for the corner brackets, 「abc」 first.
+    /// as the double ones.
     pub const SINGLE: [Self; 8] = [
         Self::new('\u{2018}', '\u{2019}'),
         Self::new('\u{201a}', '\u{2018}'),
         Self::new('\u{201a}', '\u{2019}'),
         Self::new('\u{2019}', '\u{2019}'),
+        Self::spaced('\u{2039}', '\u{203a}'),
         Self::new('\u{2039}', '\u{203a}'),
         Self::new('\u{203a}', '\u{2039}'),
-        Self::new('\u{300c}', '\u{300d}'),
-        Self::new('\u{300e}', '\u{300f}'),
+        Self::new('\'', '\''),
     ];
 
     /// The pair as it is shown and kept: the quotes around "abc".
     pub fn sample(self) -> String {
-        format!("{}abc{}", self.open, self.close)
+        format!("{}abc{}", self.written(true), self.written(false))
     }
 
     /// The pair that a sample such as "“abc”" names, among `choices`.
@@ -247,19 +276,19 @@ impl QuoteStyle {
         }
     }
 
-    /// The curly quote that a straight quote becomes after the text
-    /// `before`, or the character itself when it is not a straight quote
-    /// (TXT-06). A single quote that does not open is an apostrophe, as in
-    /// "don’t", unless a single quote of the style is open before it.
-    pub fn smart_quote(self, before: &str, quote: char) -> char {
+    /// What a straight quote becomes after the text `before`, or the
+    /// character itself when it is not a straight quote (TXT-06). A single
+    /// quote that does not open is an apostrophe, as in "don’t", unless a
+    /// single quote of the style is open before it or the style is straight.
+    pub fn smart_quote(self, before: &str, quote: char) -> String {
         let opens = self.opens_after(before.chars().next_back());
         match quote {
-            '"' if opens => self.double.open,
-            '"' => self.double.close,
-            '\'' if opens => self.single.open,
-            '\'' if self.single.close == APOSTROPHE || !self.single_open(before) => APOSTROPHE,
-            '\'' => self.single.close,
-            other => other,
+            '"' => self.double.written(opens),
+            '\'' if opens || self.single.close == '\'' || self.single_open(before) => {
+                self.single.written(opens)
+            }
+            '\'' => APOSTROPHE.into(),
+            other => other.into(),
         }
     }
 
@@ -278,21 +307,51 @@ impl QuoteStyle {
     }
 
     /// The text with its quotes, straight or curly, made again in this
-    /// style, given the text before it (PXV-08). Corner brackets stay: in
-    /// Japanese they are punctuation of the text, whatever the style.
+    /// style, given the text before it (PXV-08), with no space left inside
+    /// those that had one. A space outside them stays.
     pub fn convert(self, before: &str, text: &str) -> String {
         let mut context = before.to_owned();
         let start = context.len();
-        for c in text.chars() {
+        // Whether a double quote, and a single one, is open.
+        let odd = |is: fn(&char) -> bool| before.chars().filter(is).count() % 2 == 1;
+        let double =
+            |c: &char| *c == '"' || Quotes::DOUBLE.iter().any(|q| [q.open, q.close].contains(c));
+        let mut open = [
+            odd(double),
+            odd(|c| ['\u{2039}', '\u{203a}'].contains(c)) || self.single_open(before),
+        ];
+        let mut chars = text.chars().peekable();
+        while let Some(c) = chars.next() {
+            // Angled quotes open or close by their turn, as each way is the
+            // opening one of some language.
+            let angled = match c {
+                '\u{ab}' | '\u{bb}' => Some(0),
+                '\u{2039}' | '\u{203a}' => Some(1),
+                _ => None,
+            };
+            let opens = angled.map(|kind: usize| {
+                open[kind] = !open[kind];
+                open[kind]
+            });
+            if opens == Some(false) && context.len() > start && context.ends_with(QUOTE_SPACE) {
+                context.pop();
+            }
             let straight = match c {
                 '"' | '\'' => Some(c),
-                '\u{300c}'..='\u{300f}' => None,
                 _ if Quotes::DOUBLE.iter().any(|q| q.open == c || q.close == c) => Some('"'),
                 _ if Quotes::SINGLE.iter().any(|q| q.open == c || q.close == c) => Some('\''),
                 _ => None,
             };
-            let made = straight.map_or(c, |q| self.smart_quote(&context, q));
-            context.push(made);
+            match straight {
+                Some(quote) => {
+                    let made = self.smart_quote(&context, quote);
+                    context.push_str(&made);
+                }
+                None => context.push(c),
+            }
+            if opens == Some(true) && chars.peek() == Some(&QUOTE_SPACE) {
+                chars.next();
+            }
         }
         context.split_off(start)
     }
@@ -307,7 +366,7 @@ pub fn smart_dash(before: &str, typed: char) -> bool {
 /// The curly quote that a straight quote becomes after a character, in
 /// the quotes of a new install, or the character itself when it is not a
 /// straight quote (TXT-06).
-pub fn smart_quote(before: Option<char>, quote: char) -> char {
+pub fn smart_quote(before: Option<char>, quote: char) -> String {
     let before = before.map(String::from).unwrap_or_default();
     QuoteStyle::default().smart_quote(&before, quote)
 }
@@ -480,12 +539,12 @@ mod tests {
 
     #[test]
     fn txt_06_quotes_open_and_close() {
-        assert_eq!(smart_quote(None, '"'), '“');
-        assert_eq!(smart_quote(Some(' '), '"'), '“');
-        assert_eq!(smart_quote(Some('a'), '"'), '”');
-        assert_eq!(smart_quote(Some('n'), '\''), '’');
-        assert_eq!(smart_quote(Some('('), '\''), '‘');
-        assert_eq!(smart_quote(Some('a'), 'x'), 'x');
+        assert_eq!(smart_quote(None, '"'), "“");
+        assert_eq!(smart_quote(Some(' '), '"'), "“");
+        assert_eq!(smart_quote(Some('a'), '"'), "”");
+        assert_eq!(smart_quote(Some('n'), '\''), "’");
+        assert_eq!(smart_quote(Some('('), '\''), "‘");
+        assert_eq!(smart_quote(Some('a'), 'x'), "x");
     }
 
     #[test]
@@ -494,35 +553,60 @@ mod tests {
             double: Quotes::DOUBLE[1],
             single: Quotes::SINGLE[1],
         };
-        assert_eq!(german.smart_quote("", '"'), '„');
-        assert_eq!(german.smart_quote("„Ja", '"'), '“');
-        assert_eq!(german.smart_quote("sagt ", '\''), '‚');
-        assert_eq!(german.smart_quote("sagt ‚ja", '\''), '‘');
+        assert_eq!(german.smart_quote("", '"'), "„");
+        assert_eq!(german.smart_quote("„Ja", '"'), "“");
+        assert_eq!(german.smart_quote("sagt ", '\''), "‚");
+        assert_eq!(german.smart_quote("sagt ‚ja", '\''), "‘");
         // Inside a word, it is an apostrophe.
-        assert_eq!(german.smart_quote("Rock", '\''), '’');
+        assert_eq!(german.smart_quote("Rock", '\''), "’");
         let french = QuoteStyle {
             double: Quotes::DOUBLE[4],
             single: Quotes::SINGLE[4],
         };
-        assert_eq!(french.smart_quote("«", '\''), '‹');
-        assert_eq!(french.smart_quote("l", '\''), '’');
-        assert_eq!(Quotes::DOUBLE[5].sample(), "»abc«");
+        assert_eq!(french.smart_quote("«\u{a0}", '\''), "‹\u{a0}");
+        assert_eq!(french.smart_quote("«\u{a0}oui", '"'), "\u{a0}»");
+        assert_eq!(french.smart_quote("l", '\''), "’");
+        // The eight of each in the order of Pages 16.0 (NS-0668, PS-0626,
+        // PS-0627, D-207).
+        assert_eq!(
+            Quotes::DOUBLE.map(Quotes::sample),
+            [
+                "“abc”",
+                "„abc“",
+                "„abc”",
+                "”abc”",
+                "«\u{a0}abc\u{a0}»",
+                "«abc»",
+                "»abc«",
+                "\"abc\""
+            ]
+        );
+        assert_eq!(
+            Quotes::SINGLE.map(Quotes::sample),
+            [
+                "‘abc’",
+                "‚abc‘",
+                "‚abc’",
+                "’abc’",
+                "‹\u{a0}abc\u{a0}›",
+                "‹abc›",
+                "›abc‹",
+                "'abc'"
+            ]
+        );
         assert_eq!(
             Quotes::from_sample("„abc“", &Quotes::DOUBLE),
             Some(Quotes::DOUBLE[1])
         );
         assert!(is_quote('»') && is_quote('"') && !is_quote('a'));
-        // NS-0668, PS-0626, PS-0627: eight styles of each, with the corner
-        // brackets, which the conversion of a text leaves alone.
-        let japanese = QuoteStyle {
-            double: Quotes::from_sample("『abc』", &Quotes::DOUBLE).unwrap(),
-            single: Quotes::from_sample("「abc」", &Quotes::SINGLE).unwrap(),
+        // The straight ones stay straight, inside a word too, and the corner
+        // brackets of Japanese are no quotes to change.
+        let straight = QuoteStyle {
+            double: Quotes::DOUBLE[7],
+            single: Quotes::SINGLE[7],
         };
-        assert_eq!(japanese.convert("", "'a \"b\" c'"), "「a 『b』 c」");
-        assert_eq!(
-            QuoteStyle::default().convert("", "「a」 \"b\""),
-            "「a」 “b”"
-        );
+        assert_eq!(straight.smart_quote("don", '\''), "'");
+        assert_eq!(straight.convert("", "“a” l’eau 「b」"), "\"a\" l'eau 「b」");
     }
 
     #[test]
@@ -544,8 +628,18 @@ mod tests {
             double: Quotes::DOUBLE[4],
             single: Quotes::SINGLE[4],
         };
-        assert_eq!(french.convert("Il dit ", "“l’eau”"), "«l’eau»");
+        let text = french.convert("Il dit ", "“l’eau”");
+        assert_eq!(text, "«\u{a0}l’eau\u{a0}»");
+        assert_eq!(french.convert("Il dit ", &text), text);
+        assert_eq!(style.convert("Il dit ", &text), "“l’eau”");
         assert_eq!(style.convert("“", "abc\""), "abc”");
+        // A space outside the quotes stays, before and after them.
+        let text = "dit\u{a0}«\u{a0}oui\u{a0}»\u{a0}ici ‹\u{a0}non\u{a0}›\u{a0}!";
+        let made = "dit\u{a0}“oui”\u{a0}ici ‘non’\u{a0}!";
+        assert_eq!(style.convert("", text), made);
+        assert_eq!(style.convert("", "a\u{a0}»b«\u{a0}c"), "a\u{a0}“b”\u{a0}c");
+        // So does one after quotes that an earlier part of the text opened.
+        assert_eq!(style.convert("“", "oui\u{a0}»\u{a0}dit"), "oui”\u{a0}dit");
     }
 
     #[test]

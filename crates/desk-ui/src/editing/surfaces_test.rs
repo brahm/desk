@@ -3257,12 +3257,16 @@ fn s086_t169_b300_a_style_of_a_shape_sets_its_text() {
             let last_run = story[1].runs().next().unwrap().attrs.clone();
             assert_eq!((story[1].text(), last_run), ("Four".into(), bold.clone()));
 
-            // A style of the document says nothing of the text.
+            // A ready style sets the text plain, as in Pages 16.0 (D-207).
             let blue = editor.object_info().unwrap().styles.styles[4].id;
             changes(editor, &say("a ready style"), || {
                 editor.apply_object_style(blue);
             });
-            assert_eq!(text(other), set);
+            let ready = ObjectText {
+                paragraph_style: Some(editor.document().styles().default_paragraph()),
+                ..ObjectText::plain(desk_model::ObjectStyleKind::TextBox)
+            };
+            assert_eq!(text(other), ready, "{}", say("a ready style"));
             changes(editor, &say("the style again"), || {
                 editor.apply_object_style(style);
             });
@@ -3314,7 +3318,7 @@ fn s086_t169_b300_a_style_of_a_shape_sets_its_text() {
 }
 
 /// S086, T169 (B-125-text-panes AC-52 and AC-53): a sample moves among those of
-/// its kind, and an image gives its colors to a new style.
+/// its kind, and an image gives its main color to a new style.
 #[test]
 fn s086_t169_b300_samples_move_and_an_image_makes_a_style() {
     crate::with_gtk(|| {
@@ -3341,12 +3345,13 @@ fn s086_t169_b300_samples_move_and_an_image_makes_a_style() {
                 <rect width='90' height='90' fill='#1e50dc'/>\
                 <rect width='90' height='30' fill='#f0dc14'/></svg>";
             let image = desk_model::Picture::from_svg(svg.as_bytes().to_vec(), 90.0, 90.0).unwrap();
-            let (blue, yellow) = (Rgba::rgb(0x1e, 0x50, 0xdc), Rgba::rgb(0xf0, 0xdc, 0x14));
+            let blue = Rgba::rgb(0x1e, 0x50, 0xdc);
             let object = selected(editor);
-            assert!(editor.new_style_from_image(samples()[0].id, &image));
+            let like = samples()[0].clone();
+            assert!(editor.new_style_from_image(like.id, &image));
             let made = samples().pop().unwrap().graphic;
             assert_eq!(made.fill, Some(Fill::Color(blue)), "{}", say("the fill"));
-            assert_eq!(made.stroke.unwrap().color, yellow);
+            assert_eq!(made.stroke, like.graphic.stroke, "{}", say("the line"));
             let outline = samples()[4].clone();
             assert_eq!(&*outline.name, "Red Outline");
             assert!(editor.new_style_from_image(outline.id, &image));
@@ -3885,6 +3890,15 @@ fn s085_t069_b126_the_style_of_an_object_goes_to_others() {
             assert_eq!(of(picture).stroke, look.stroke);
             let text = document.story_paragraphs(Story::TextBox(star));
             assert_eq!(text[0].format_at(1).1.italic, Some(true));
+            // The text being edited takes that of its text (D-207).
+            let note = shape(editor, NewShape::TextBox, (40.0, 220.0, 120.0, 40.0));
+            editor.edit_text_box(note, 0, None);
+            editor.select_all();
+            assert!(editor.can_paste_style(), "{}", say("text"));
+            changes(editor, &say("to text"), || editor.paste_style());
+            let text = editor.document().story_paragraphs(Story::TextBox(note));
+            assert_eq!(text[0].format_at(1).1.italic, Some(true));
+            editor.leave_story(None);
             // One of a group, or of two objects, is not taken: what was
             // copied stays (NS-0312, NS-0316).
             editor.select_objects(vec![star, line]);
@@ -4033,7 +4047,7 @@ fn t144_smart_quotes_and_dashes_are_apart_on_every_surface() {
                     typed_parts(editor, id, "\"a\" --").remove(0).0
                 })
             };
-            assert_eq!(typed(true, false), "『a』 --", "on a {surface}");
+            assert_eq!(typed(true, false), "»a« --", "on a {surface}");
             assert_eq!(typed(false, true), "\"a\" —", "on a {surface}");
         });
     });
@@ -4128,6 +4142,20 @@ fn s162_typed_words_are_corrected_on_every_surface() {
                     typed_parts(editor, id, "We acheive ")
                 });
                 assert_eq!(parts[0].0, "We achieve ", "on a {surface}");
+                // Change Back leaves that spelling as it is from then on, still
+                // a mistake, until its correction is chosen (D-207).
+                pick(editor, (0, 5), (0, 5));
+                assert_eq!(editor.correction_here().as_deref(), Some("acheive"));
+                editor.change_back("acheive", false);
+                let again = || {
+                    let typed = || typed_parts(editor, id, "We acheive ").remove(0).0;
+                    crate::preferences::with_changed(change, typed)
+                };
+                assert_eq!(again(), "We acheive ", "on a {surface}");
+                assert!(!crate::spelling::is_learned("acheive"));
+                pick(editor, (0, 3), (0, 10));
+                editor.correct("achieve");
+                assert_eq!(again(), "We achieve ", "on a {surface}");
             }
             for (text, corrected) in [
                 ("\"A\" 'b' ", "“A” ‘b’ "),

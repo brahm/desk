@@ -115,13 +115,15 @@ impl TextEditor {
         Some(corrected.typed)
     }
 
-    /// Puts back what was typed in place of the correction selected. With
-    /// `never`, Desk learns the word, so that typing leaves it from now on.
+    /// Puts back what was typed in place of the correction selected, and
+    /// typing leaves that spelling as it is from now on. With `never`, Desk
+    /// learns the word, which is no mistake any more.
     pub fn change_back(&self, typed: &str, never: bool) {
         if never {
             crate::spelling::learn(typed);
         }
         self.correct(typed);
+        crate::spelling::leave_as_typed(typed, true);
         self.state
             .borrow_mut()
             .corrected
@@ -375,7 +377,8 @@ impl TextEditor {
     }
 
     /// Replaces the selection with a correction, which takes the
-    /// formatting of the text it replaces.
+    /// formatting of the text it replaces. Typing corrects a word left as
+    /// it was typed again, once it is corrected here.
     pub fn correct(&self, with: &str) {
         let (start, end) = self.selection().ordered();
         if start.paragraph != end.paragraph {
@@ -388,9 +391,10 @@ impl TextEditor {
                 .document()
                 .body()
                 .get(start.paragraph)
-                .map(|p| p.id())
+                .and_then(|p| Some((p.id(), p.text().get(start.offset..end.offset)?.to_owned())))
         };
-        if let Some(paragraph) = paragraph {
+        if let Some((paragraph, word)) = paragraph {
+            crate::spelling::leave_as_typed(&word, false);
             self.replace_text(
                 &desk_model::Found {
                     paragraph,

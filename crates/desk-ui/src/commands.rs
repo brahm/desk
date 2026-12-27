@@ -337,9 +337,9 @@ pub enum When {
     Step,
     /// Reapply Page Template would put something back on the page.
     Template,
-    /// A table alone, with none of its cells, is not what is selected, nor
-    /// on a sheet or a slide a chart or cells: Equation, which goes beside
-    /// any other object (NS-0300, KS-1403, KS-1404).
+    /// A table alone, with none of its cells, or a chart is not what is
+    /// selected, nor cells on a sheet or a slide: Equation, which goes
+    /// beside any other object (NS-0300, KS-1403, KS-1404, PS-3286).
     Equation,
     /// The selected text has phonetic guide text to remove.
     Phonetic,
@@ -451,8 +451,7 @@ impl When {
             When::CopiedLook => state.copied_look,
             When::Equation => {
                 let table = state.tables == 1 && (state.rows == 0 || !state.writes);
-                let chart = state.charts == 1 && !state.writes;
-                state.objects != 1 || !(table || chart)
+                state.objects != 1 || !(table || state.charts == 1)
             }
             When::Phonetic => state.phonetic,
             When::NoTemplates => !state.templates,
@@ -2456,6 +2455,7 @@ mod tests {
             },
             "a chart selected" | "an image gallery selected" => State {
                 styled: usize::from(selection == "a chart selected"),
+                charts: usize::from(selection == "a chart selected"),
                 back: false,
                 ..moving
             },

@@ -112,7 +112,7 @@ pub struct ObjectStyle {
     /// How it fills and outlines the object.
     pub graphic: GraphicStyle,
     /// How it sets the text of a shape or a text box, or none when it
-    /// says nothing of it, as the styles of a new document.
+    /// says nothing of it, as those of a line and of a picture.
     pub text: Option<Arc<ObjectText>>,
 }
 
@@ -392,12 +392,14 @@ impl ObjectStyles {
         for kind in ObjectStyleKind::ALL {
             for (index, (name, graphic)) in library(kind).into_iter().enumerate() {
                 let id = new_id();
+                let texts = [ObjectStyleKind::Shape, ObjectStyleKind::TextBox];
                 styles.styles.push_back(ObjectStyle {
                     id,
                     name: name.into(),
                     kind,
                     graphic,
-                    text: None,
+                    // The styles of iWork 16.0 set the text too (D-207).
+                    text: (texts.contains(&kind)).then(|| Arc::new(ObjectText::plain(kind))),
                 });
                 if index == 0 {
                     styles.defaults.insert(kind, id);
@@ -1019,8 +1021,7 @@ mod tests {
             [Run::with_attrs("Note", None, bold.clone())],
         )
         .unwrap();
-        let mut text = TextBox::new(std::sync::Arc::from([paragraph]), Length::from_points(9));
-        text.vertical = VerticalAlignment::Middle;
+        let text = TextBox::new(std::sync::Arc::from([paragraph]), Length::from_points(4));
         let (mut document, id) = {
             let id = document.new_id();
             let mut object = Object::new(
@@ -1029,6 +1030,8 @@ mod tests {
                 Frame::from_pt(0.0, 0.0, 100.0, 100.0),
             );
             document.give_default_style(&mut object);
+            let text = object.text_box_mut().unwrap();
+            (text.inset, text.vertical) = (Length::from_points(9), VerticalAlignment::Middle);
             object.style.opacity = 50;
             object.wrap = Wrap::AboveAndBelow;
             document

@@ -171,15 +171,16 @@ impl TextEditor {
         });
     }
 
-    /// Makes a style like another with the colors of an image, as Create
-    /// Style from Image of Numbers 16.0 (B-300): the main one fills it, and
-    /// the next is that of its line. False when the image has no color.
+    /// Makes a style like another with the main color of an image, as Create
+    /// Style from Image of Pages 16.0 (B-300, D-207): it fills the style, or
+    /// is that of its line when it has no fill. False when the image has no
+    /// color.
     pub fn new_style_from_image(
         &self,
         like: desk_model::StyleId,
         picture: &desk_model::Picture,
     ) -> bool {
-        let Some((main, next)) = crate::bullet_pictures::main_colors(picture) else {
+        let Some(main) = crate::bullet_pictures::main_color(picture) else {
             return false;
         };
         let name = crate::i18n::tr("Style");
@@ -190,12 +191,9 @@ impl TextEditor {
                 .cloned()
                 .ok_or(ModelError::UnknownStyle(like))?;
             let mut look = like.graphic.clone();
-            let filled = look.fill.is_some() || look.stroke.is_none();
-            if filled {
-                look.fill = Some(Fill::Color(main));
-            }
-            if let Some(stroke) = &mut look.stroke {
-                stroke.color = if filled { next.unwrap_or(main) } else { main };
+            match &mut look.stroke {
+                Some(stroke) if look.fill.is_none() => stroke.color = main,
+                _ => look.fill = Some(Fill::Color(main)),
             }
             let text = like.text.as_deref().cloned();
             edit.add_object_style(like.kind, &name, look, text)?;

@@ -156,11 +156,14 @@ fn by_name<'a>(regions: impl Iterator<Item = &'a Place>) -> Vec<(&'a Place, Stri
     all
 }
 
-/// The regions of a language: the one it takes when none is chosen, and
-/// the others by name.
-fn regions_of(words: &Words) -> Vec<(&'static Place, String)> {
+/// The regions of a language: the one chosen when it is not of the
+/// language, the one the language takes when none is chosen, and the others
+/// by name.
+fn regions_of(words: &Words, chosen: &str) -> Vec<(&'static Place, String)> {
     let place = |code: &&str| REGIONS.iter().find(|r| r.code == *code);
-    let mut all = by_name(words.regions[..1].iter().filter_map(place));
+    let kept = (!words.regions.contains(&chosen)).then_some(chosen);
+    let mut all = by_name(kept.iter().filter_map(place));
+    all.extend(by_name(words.regions[..1].iter().filter_map(place)));
     all.extend(by_name(words.regions[1..].iter().filter_map(place)));
     all
 }
@@ -329,13 +332,9 @@ impl Choice {
         let weak = Rc::downgrade(&this);
         this.language.connect_selected_notify(move |_| {
             if let Some(this) = weak.upgrade() {
-                // A region that is not of the language gives way to its own.
-                match this.words() {
-                    None => this.region.set(parts(&system()).1),
-                    Some(words) if !words.regions.contains(&this.region.get()) => {
-                        this.region.set(words.regions[0]);
-                    }
-                    Some(_) => {}
+                // Another language keeps the region, as in Pages (D-207).
+                if this.words().is_none() {
+                    this.region.set(parts(&system()).1);
                 }
                 this.list_own();
                 this.show();
@@ -377,7 +376,7 @@ impl Choice {
         let words = words_of(language.unwrap_or("en")).expect("a language of the list");
         let title = tr("Regions of {language}").replace("{language}", &language_name(words));
         self.own.set_title(&title);
-        let rows = regions_of(words);
+        let rows = regions_of(words, self.region.get());
         let rows: Vec<RegionRow> = rows.iter().map(|region| self.region_row(region)).collect();
         for (_, row, _) in self.own_rows.replace(rows) {
             self.own.remove(&row);
@@ -548,14 +547,16 @@ mod tests {
                 (vec!["CH"], Language::new("pt-CH"))
             );
             assert!(example().contains("1’234.56"), "{}", example());
-            // Another language takes its own region.
+            // Another language keeps the region, alone at the top of the
+            // list.
             let japanese = choice
                 .known
                 .iter()
                 .position(|(w, _)| w.code == "ja")
                 .unwrap();
             choice.language.set_selected(japanese as u32 + 1);
-            assert_eq!((own(), choice.tag()), (vec!["JP"], Language::new("ja-JP")));
+            let kept = (vec!["CH", "JP"], Language::new("ja-CH"));
+            assert_eq!((own(), choice.tag()), kept);
             // The system gives its own region.
             choice.language.set_selected(0);
             assert_eq!(choice.tag(), Language::undetermined());
