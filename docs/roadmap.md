@@ -96,8 +96,8 @@ Its reports are in [`review-rv/`](review-rv/README.md).
 | **K1** Project kit | The agent project kit adopted (D-035): its rules in one `AGENTS.md`, its skills, hooks, checks and records; the inventory in its columns under `docs/inventory/`; its dashboard at `/painel/` and in the owner's Artifact | - | 1 |
 | **SA** Security audit | The audits the kit runs when it is adopted (D-037): `ponytail-audit` and a standard `security-audit`, starting with the code written after RV (W3 to W6) and the file readers, each finding fixed with a test or kept in `docs/security/`. What it finds to delete, merge or split goes to C1. It took 2 days | - | 2 |
 | **C1** Shared: shell, documents and commands | One window for the three apps, made from the profile of each (B-165). The containers of sheets and slides in the model, and one surface for the canvas (B-166). The edits of Desk Tables as operations with an inverse (B-167). The command register, which feeds the menus, the context menus, the keys and Search Commands, and turns a command off where it does not apply (B-168, B-135). The life of a document in the three apps: new from the chooser, open, save in ODS and ODP of Desk's own, versions, Move To, Export To, print, password. Settings, Help, the dialogs and the popovers. What the surveys found in the window of each app (B-128, B-151, B-152, B-153). It took 5 of its 28 days | 31 | 5 |
-| **C2** Shared: canvas and objects | Objects on a page, a sheet and a slide, drawn and edited by one canvas (B-170): select, move, resize, rotate and arrange; guides and rulers; shapes, lines, images, the image gallery, movies, sound and equations; the shape library by category with My Shapes (D-052); groups and objects of different kinds selected together; the accessibility tree of the canvas (B-107). What the survey of Pages found in the objects (B-124) | 44 | 24 |
-| **C3** Shared: text and comments | The text editor wherever text is: a body, a text box, a shape, a cell (B-169). Fonts, paragraph, character and list styles, lists, substitutions, spelling, Find and Replace, links, and comments held by text, a cell or an object. What the surveys found in text and styles (B-125, B-126, B-139) | 59 | 10 |
+| **C2** Shared: canvas and objects | Objects on a page, a sheet and a slide, drawn and edited by one canvas (B-170): select, move, resize, rotate and arrange; guides and rulers; shapes, lines, images, the image gallery, movies, sound and equations; the shape library by category with My Shapes (D-052); groups and objects of different kinds selected together; the accessibility tree of the canvas (B-107). What the survey of Pages found in the objects (B-124). It took 3 of its 24 days | 44 | 3 |
+| **C3** Shared: text and comments | The text editor wherever text is: a body, a text box, a shape, a cell (B-169). Fonts, paragraph, character and list styles, lists, substitutions, spelling, Find and Replace, links, and comments held by text, a cell or an object. What the surveys found in text and styles (B-125, B-126, B-139). It took 2 of its 10 days, beside C2 | 58 | 2 |
 | **C4** Shared: the table object | The table that the three apps place: the commands, bars and handles of rows, columns and cells (B-122); data formats and custom formats; conditional highlighting; the formula editor and the Functions browser; the functions of Numbers 16.0 that need no network, 238 more than the engine has (B-042, B-143); a table as large as a sheet needs (B-054, B-056) | 55 | 22 |
 | **C5** Shared: charts | The 26 kinds of chart with their panes, styles and data editor (B-123); charts that read the tables of a sheet; interactive charts | 21 | 9 |
 | **C6** Shared: files of other suites | What every file holds, converted once for the three apps (B-171): the objects, text, tables and charts of ODF, of iWork and of Microsoft Office leave the modules of the formats of Desk Writer | - | 4 |
@@ -115,9 +115,9 @@ Its reports are in [`review-rv/`](review-rv/README.md).
 
 ## The estimate
 
-**About 182 working days in all, 134 of them left on 2026-12-22**, with
-the apps in sequence. That puts parity at the start of May 2027. It is
-between 151 and 234 days in all. The file readers and the animation
+**About 153 working days in all, 100 of them left on 2026-12-27**, with
+the apps in sequence. That puts parity at the start of April 2027. It is
+between 122 and 205 days in all. The file readers and the animation
 engine are the least known parts. It is an estimate of the agent, not a
 commitment, and each phase corrects it when it ends.
 
@@ -129,7 +129,7 @@ those rows, and it builds what the apps share once.
 
 | Days | Where they go |
 | --- | --- |
-| 74 | C1 to C6. They were 97: 76 of the 85 days that W7 had for Desk Writer, and 21 more to make each component serve the three apps. C1 took 5 of its 28 days, from 18 to 22 December |
+| 45 | C1 to C6. They were 97: 76 of the 85 days that W7 had for Desk Writer, and 21 more to make each component serve the three apps. C1 took 5 of its 28 days, from 18 to 22 December. C2 and C3 went side by side and took 5 of their 34, from 23 to 27 December |
 | 9 | W7, what only Desk Writer has |
 | 17 | T1, T2, T3 and T5, what only Desk Tables has. They were 20 |
 | 32 | S1 to S5, what only Desk Slides has. They were 20: the survey of Keynote counted 181 rows of animation and 104 of the slideshow, and the engine of `desk-anim` is not started |
@@ -143,10 +143,11 @@ the agent from one rate, and nothing measured it.
 How the estimate got here: 86 days on 16 November; 8 more for RV on 24
 November; 1 for K1 and 3 for SA on 9 December; 4 for the MCP server on
 15 December (D-046); and 85 for W7 on 16 and 17 December; 1 fewer when
-SA ended on 19 December, and 23 fewer when C1 ended on 22 December. The
-[project log](project-log.md) breaks them down entry by entry. Nothing
-says yet that the next phases take a fifth of their estimate as C1 did,
-so their days stay. The dashboard kept 86 days as the plan while the
+SA ended on 19 December, 23 fewer when C1 ended on 22 December, and 29
+fewer when C2 and C3 ended on 27 December. The
+[project log](project-log.md) breaks them down entry by entry. The three
+phases took about a sixth of their days. Each of the next ones keeps its
+estimate until it ends, so parity can come sooner than this says. The dashboard kept 86 days as the plan while the
 phases already added up to 176, so its forecast of February 2027 was
 stale. `docs/dashboard/forecast.tsv` now follows this page.
 

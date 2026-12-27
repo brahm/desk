@@ -277,14 +277,14 @@ T147	numbers	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that ci
 T148	numbers	Done	C3	SF-44	Text	10	1	0	0	adjust	Differ or are absent: NS-0076 Transformations > Rotate to Horizontal, Full Width Characters.	B-100	Languages: bidirectional, vertical, phonetic guide, CJK
 T149	numbers	Done	C3	SF-19	Documents	3	0	0	3	reusable	Every row of the survey that cites it was seen to work.	-	Formatting by spreadsheet language
 T153	numbers	Done	C2	SF-29	Canvas	6	0	1	0	review	Not run on screen: NS-0110 Equation….	-	Equations 🧩 (in '09)
-T154	numbers	Started	C3	SF-43	Text	22	0	0	0	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127	Links on text and objects
+T154	numbers	Done	C3	SF-43	Text	22	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Links on text and objects
 T155	numbers	Done	C2	SF-26	Canvas	14	0	1	0	review	Not run on screen: NS-0111 Choose….	-	Images 🌐💲 (in 15)
 T156	numbers	Done	C2	SF-26	Canvas	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Remove background 🤖 (in 15)
 T157	numbers	Done	C2	SF-26	Canvas	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments
 T158	numbers	Done	C2	SF-27	Canvas	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Image gallery
 T160	numbers	Done	C2	SF-21	Canvas	14	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Shapes 🤖💲 (in 15)
 T161	numbers	Done	C2	SF-23	Canvas	23	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Edit points and curves
-T162	numbers	Done	C2	SF-25	Canvas	9	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Lines and connections
+T162	numbers	Done	C2	SF-25	Canvas	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Lines and connections
 T163	numbers	Done	C2	SF-32	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	3D objects (USDZ)
 T164	numbers	Done	C2	SF-32	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	-	Drawings (Apple Pencil)
 T165	numbers	Done	C2	SF-28	Canvas	27	0	3	0	review	Not run on screen: NS-0104 Record Audio; NS-0111 Choose…; NS-0646 Adding Media: Optimize media for iPhone and iPad; Optimize media for o.	-	Sound and video
@@ -298,7 +298,7 @@ T172	numbers	Done	C2	SF-20	Canvas	72	0	0	0	refactor	It works on a page, which se
 T173	numbers	Done	C3	SF-42	Text	22	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Find and replace
 T174	numbers	Done	C3	SF-45	Text	17	0	0	3	reusable	Every row of the survey that cites it was seen to work.	-	Comments
 T175	numbers	Done	C3	SF-45	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Author name and color
-T177	numbers	Done	C3	SF-41	Text	11	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Spelling and grammar
+T177	numbers	Done	C3	SF-41	Text	11	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Spelling and grammar
 T185	numbers	Started	T5	SF-69	Canvas	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	-	VoiceOver
 T188	numbers	Done	C1	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open Desk ODF, with the extensions
 T193	numbers	Done	C1	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Save ODF with the Desk extensions
@@ -355,7 +355,7 @@ S073	keynote	Done	C3	SF-40	Text	2	0	0	0	reusable	Every row of the survey that ci
 S074	keynote	Done	C3	SF-40	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Smart quotes and dashes
 S075	keynote	Done	C3	SF-40	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text replacement
 S076	keynote	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Special characters, accents, emoji
-S080	keynote	Started	C3	SF-44	Text	5	1	0	0	adjust	The app does not use it yet, so it takes the mark of its function. The formats and the update of the fields of date are B-127 (W7) and Rotate to Horizontal is B-100 (X1).	B-100 B-127	Bidirectional, vertical, phonetic guide, CJK emphasis
+S080	keynote	Done	C3	SF-44	Text	5	1	0	0	adjust	Differ or are absent: KS-0079 Transformations > Rotate to Horizontal, Full Width Characters.	B-100	Bidirectional, vertical, phonetic guide, CJK emphasis
 S081	keynote	Done	C3	SF-39	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Paragraph styles
 S082	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Character styles
 S083	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	List styles
@@ -403,12 +403,12 @@ S131	keynote	Started	C5	SF-57	Chart	0	0	1	13	adjust	The app does not use it yet,
 S132	keynote	Started	C5	SF-56	Chart	1	2	0	31	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-302	Axes, labels, legends, error bars, trendline
 S134	keynote	Started	C5	SF-56	Chart	0	0	1	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-161	3D scene (light, angle)
 S135	keynote	Partial	S3	SF-65	Slides	0	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Where it is set up
-S202	keynote	Started	C3	SF-43	Text	14	0	2	1	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-160	Links on text and objects (in both)
+S202	keynote	Done	C3	SF-43	Text	14	0	2	1	review	Not run on screen: KS-1378 Hyperlink inspector > Link To: Slide, with Last slide viewed; KS-1399 A link that exits the slideshow.	B-160	Links on text and objects (in both)
 S158	keynote	Done	C3	SF-45	Text	11	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Comments
 S159	keynote	Done	C3	SF-45	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Author name and color
 S160	keynote	Done	C3	SF-45	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Review highlight
-S161	keynote	Done	C3	SF-41	Text	8	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Spelling and grammar
-S162	keynote	Done	C3	SF-40	Text	9	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Autocorrection
+S161	keynote	Done	C3	SF-41	Text	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Spelling and grammar
+S162	keynote	Done	C3	SF-40	Text	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Autocorrection
 S163	keynote	Done	C3	SF-42	Text	18	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Find and replace
 S185	keynote	Started	S5	SF-69	Canvas	0	0	0	2	review	The engine is there and the app does not use it, so no row of the survey could be run.	-	VoiceOver
 S188	keynote	Done	C1	SF-68	Files	0	0	0	1	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open Desk ODF, with the extensions
