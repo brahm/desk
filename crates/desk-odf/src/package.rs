@@ -225,15 +225,18 @@ fn read_package(
         }
         let path = href.strip_prefix("./").unwrap_or(&href);
         let folder = path.trim_end_matches('/');
-        if let Some(place) = place(&archive, &format!("{folder}/content.xml"))
-            && let Ok(file) = archive.by_index(place)
-        {
-            if let Some(bytes) = file_within(file, left)?
-                && let Ok(text) = String::from_utf8(bytes)
-            {
-                if let Ok(Some(chart)) = crate::chart::read_chart(&text) {
+        let mut stream = |name: &str, left: &mut u64| {
+            let at = place(&archive, &format!("{folder}/{name}"));
+            let file = at.and_then(|at| archive.by_index(at).ok());
+            file.map(|file| file_within(file, left)).transpose()
+        };
+        let text = |bytes: Vec<u8>| String::from_utf8(bytes).ok();
+        if let Some(content) = stream("content.xml", left)? {
+            if let Some(content) = content.and_then(text) {
+                let styles = stream("styles.xml", left)?.flatten().and_then(text);
+                if let Ok(Some(chart)) = crate::chart::read_chart(&content, styles.as_deref()) {
                     document.charts.push((href.clone(), chart));
-                } else if let Ok(Some(mathml)) = crate::formula::read_formula(&text) {
+                } else if let Ok(Some(mathml)) = crate::formula::read_formula(&content) {
                     // An equation (W104).
                     document.formulas.push((href.clone(), mathml));
                 }

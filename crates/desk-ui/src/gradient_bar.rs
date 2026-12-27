@@ -173,8 +173,9 @@ impl GradientBar {
                 _ => (0, 1000),
             }
         };
-        self.insert((a + b) / 2);
-        self.changed();
+        if self.insert((a + b) / 2) {
+            self.changed();
+        }
     }
 
     /// Takes out the chosen color, while two are left at least.
@@ -193,9 +194,13 @@ impl GradientBar {
         self.selected();
     }
 
-    fn insert(&self, at: u16) {
+    /// Whether there was room for one more.
+    fn insert(&self, at: u16) -> bool {
         let color = self.color_at(at);
         let mut stops = self.stops.borrow_mut();
+        if stops.len() >= Gradient::MAX_STOPS {
+            return false;
+        }
         stops.push(GradientStop::new(at, color));
         stops.sort_by_key(|s| s.at);
         let index = stops.iter().rposition(|s| s.at == at).unwrap_or(0);
@@ -203,6 +208,7 @@ impl GradientBar {
         self.current.set(index);
         self.area.queue_draw();
         self.selected();
+        true
     }
 
     /// The color of the gradient at a place, in thousandths of the way.
@@ -252,8 +258,9 @@ impl GradientBar {
         match near {
             Some(i) => self.select(i),
             None => {
-                self.insert(self.at(x));
-                self.changed();
+                if self.insert(self.at(x)) {
+                    self.changed();
+                }
             }
         }
     }

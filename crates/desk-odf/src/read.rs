@@ -26,6 +26,10 @@ use crate::xml::{self, Element, Node};
 /// How many spaces one `text:s` may stand for.
 const MAX_SPACES: usize = 1024;
 
+/// The most bytes of the name of a font, with its features, as each text has
+/// its own copy.
+const MAX_FONT: usize = 1024;
+
 /// Reads a text document from the content, styles and meta streams.
 /// `styles` and `meta` may be missing.
 pub fn read_streams(
@@ -43,19 +47,7 @@ pub fn read_streams(
     let styles = styles.map(xml::parse).transpose()?;
     let meta = meta.map(xml::parse).transpose()?;
 
-    let mut fonts = HashMap::new();
-    for root in styles.iter().chain([&content]) {
-        if let Some(decls) = root.child(OFFICE, "font-face-decls") {
-            for face in decls.children_named(STYLE, "font-face") {
-                if let (Some(name), Some(family)) =
-                    (face.attr(STYLE, "name"), face.attr(SVG, "font-family"))
-                {
-                    fonts.insert(name.to_owned(), unquote(family));
-                }
-            }
-        }
-    }
-    let reader = Reader { fonts };
+    let reader = Reader::new(styles.iter().chain([&content]));
 
     let mut document = TextDocument::default();
     let mut of_cells = TextProperties::default();
@@ -294,9 +286,28 @@ fn toc_levels(body: &Element) -> Vec<TocLevel> {
     out
 }
 
-struct Reader {
+pub(crate) struct Reader {
     /// Font face names and their families.
     fonts: HashMap<String, String>,
+}
+
+impl Reader {
+    /// A reader that knows the font faces of the streams of a document.
+    pub(crate) fn new<'a>(roots: impl IntoIterator<Item = &'a Element>) -> Self {
+        let mut fonts = HashMap::new();
+        for root in roots {
+            if let Some(decls) = root.child(OFFICE, "font-face-decls") {
+                for face in decls.children_named(STYLE, "font-face") {
+                    if let (Some(name), Some(family)) =
+                        (face.attr(STYLE, "name"), face.attr(SVG, "font-family"))
+                    {
+                        fonts.insert(name.to_owned(), unquote(family));
+                    }
+                }
+            }
+        }
+        Self { fonts }
+    }
 }
 
 impl Reader {
@@ -413,7 +424,7 @@ impl Reader {
         })
     }
 
-    fn properties(&self, element: &Element) -> Properties {
+    pub(crate) fn properties(&self, element: &Element) -> Properties {
         Properties {
             paragraph: element
                 .child(STYLE, "paragraph-properties")
@@ -440,7 +451,11 @@ impl Reader {
                     .cloned()
                     .or_else(|| Some(name.to_owned()))
             })
-            .or_else(|| e.attr(FO, "font-family").map(unquote));
+            .or_else(|| e.attr(FO, "font-family").map(unquote))
+            .map(|mut name| {
+                name.truncate(name.floor_char_boundary(MAX_FONT));
+                name
+            });
         let size = e.attr(FO, "font-size");
         let (position, position_scale) = e
             .attr(STYLE, "text-position")

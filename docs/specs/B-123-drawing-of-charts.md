@@ -88,16 +88,21 @@ In other programs (B-352):
   with their titles, marks, gridlines and numbers, the legend, the plot, and the fills,
   lines, marks, labels, error bars and trendlines of the series. A pie or a donut has the
   same slices there as in Desk, and one of another program has them in Desk.
+- AC-25. A chart of a file of another program shows in Desk with the look that the file
+  says: the axes with their titles, marks, gridlines, numbers and scale, the text of each
+  part, the plot, and the fills, lines, marks, labels, error bars and trendlines of the
+  series, or the slices. What the file leaves out, as LibreOffice does, is as ODF says.
 
 ## Decided on the record
 
 What no guide says is in D-244 for the lines, in D-245 for the fills and the shadows, in
 D-246 for the labels, in D-247 for the pie, the donut and the radar, in D-248 for the
-mixed and 3D charts and the legend, and in D-249 for other programs.
+mixed and 3D charts and the legend, in D-249 for the charts that other programs open, and
+in D-277 for those that they made.
 
 ## Not here
 
 - The controls of all this are part 3 of the phase, and the click that selects a part
   of a chart is part 5.
-- An ODF chart of another program keeps its own look when phase C6 reads it (B-355). A file of
-  Desk has the whole chart as `desk:chart`, and LibreOffice shows the ODF one beside it.
+- A file of Desk has the whole chart as `desk:chart`, and LibreOffice shows the ODF one
+  beside it.

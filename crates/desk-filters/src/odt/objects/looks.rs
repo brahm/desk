@@ -135,6 +135,7 @@ pub(in crate::odt) fn model_gradient(gradient: &odf::Gradient) -> Fill {
     let mut stops: Vec<GradientStop> = gradient
         .stops
         .iter()
+        .take(Gradient::MAX_STOPS)
         .map(|stop| {
             let mut color = stop.color.map_or(desk_model::Rgba::BLACK, rgba);
             if let Some(opacity) = stop.opacity {

@@ -9,7 +9,7 @@
 //! is an object of its own in the package, an `office:chart` with its
 //! data, and Desk keeps all of it in `desk:chart`.
 
-use desk_chart::{BarShape, Chart, ChartData, ChartKind, ChartTitle, RadarStyle, Scale};
+use desk_chart::{BarShape, Chart, ChartKind, ChartTitle, RadarStyle, Scale};
 use desk_model::{
     Alignment, CharAttrs, CharFormat, Document, ImageFill, NodeId, Paragraph, Picture, RichText,
 };
@@ -947,117 +947,6 @@ pub(crate) fn export_chart(
         one.look = Some(look);
     }
     out
-}
-
-/// A chart of the model from ODF: what Desk wrote of it, or what the
-/// standard keeps.
-pub(crate) fn import_chart(
-    desk: Option<&str>,
-    odf_chart: Option<&odf::ChartDocument>,
-) -> Option<Chart> {
-    // What Desk wrote, when its data has a value for each row and column.
-    if let Some(chart) = desk
-        .and_then(|d| serde_json::from_str::<Chart>(d).ok())
-        .filter(|c| c.data.is_consistent())
-    {
-        let mut chart = chart;
-        chart.upgrade();
-        return Some(chart);
-    }
-    let source = odf_chart?;
-    let kind = match (source.class.as_str(), source.horizontal, source.stacked) {
-        ("bar", false, false) => ChartKind::Column,
-        ("bar", false, true) => ChartKind::StackedColumn,
-        ("bar", true, false) => ChartKind::Bar,
-        ("bar", true, true) => ChartKind::StackedBar,
-        ("line", ..) => ChartKind::Line,
-        ("area", _, false) => ChartKind::Area,
-        ("area", _, true) => ChartKind::StackedArea,
-        ("circle", ..) => ChartKind::Pie,
-        ("ring", ..) => ChartKind::Donut,
-        ("radar" | "filled-radar", ..) => ChartKind::Radar,
-        ("scatter" | "bubble", ..) => ChartKind::Scatter,
-        _ => ChartKind::Column,
-    };
-    let mut chart = Chart::new(kind);
-    chart.three_d = source.three_d && kind.has_3d();
-    if source.cylinder && kind.has_bars() {
-        chart.scene.bar_shape = BarShape::Cylinder;
-    }
-    match source.class.as_str() {
-        "radar" => chart.radar.style = RadarStyle::Line,
-        "filled-radar" => chart.radar.style = RadarStyle::Area,
-        _ => {}
-    }
-    chart.title = source.title.clone();
-    chart.legend = source.legend.is_some();
-    let categories = source
-        .series
-        .iter()
-        .map(|s| s.values.len())
-        .max()
-        .unwrap_or(0)
-        .max(source.categories.len());
-    let mut data = ChartData {
-        rows: (0..categories)
-            .map(|i| {
-                source
-                    .categories
-                    .get(i)
-                    .cloned()
-                    .unwrap_or_else(|| (i + 1).to_string())
-            })
-            .collect(),
-        cols: Vec::new(),
-        values: vec![Vec::new(); categories],
-        formats: Vec::new(),
-    };
-    let mut push = |name: String, values: &[Option<f64>]| {
-        data.cols.push(name);
-        for (i, row) in data.values.iter_mut().enumerate() {
-            row.push(values.get(i).copied().flatten().map(Num));
-        }
-    };
-    for s in &source.series {
-        if kind == ChartKind::Scatter {
-            let x = s
-                .x_values
-                .clone()
-                .unwrap_or_else(|| (1..=s.values.len()).map(|i| Some(i as f64)).collect());
-            push(format!("{} X", s.name), &x);
-        }
-        push(s.name.clone(), &s.values);
-    }
-    chart.data = data;
-    let mut series = Vec::new();
-    // Each slice is a series of Desk, and a category of ODF.
-    chart.series_in_rows = kind.is_round();
-    if let Some(one) = source.series.first().filter(|_| kind.is_round()) {
-        for (s, color) in one.points.iter().enumerate() {
-            let mut style = chart.style(s);
-            if let Some(color) = color {
-                style.fill = desk_chart::SeriesFill::Color(rgba(*color));
-            }
-            series.push(style);
-        }
-        chart.series = series;
-        return Some(chart);
-    }
-    for (i, s) in source.series.iter().enumerate() {
-        let index = if kind == ChartKind::Scatter {
-            2 * i + 1
-        } else {
-            i
-        };
-        while series.len() <= index {
-            series.push(chart.style(series.len()));
-        }
-        if let Some(c) = s.color {
-            series[index].fill = desk_chart::SeriesFill::Color(rgba(c));
-        }
-    }
-    chart.series = series;
-    Some(chart)
 }
 
 /// The cell style of a part of a table style: its fill, its lines above,
