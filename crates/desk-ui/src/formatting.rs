@@ -533,7 +533,7 @@ impl Inspector {
                 arrange(),
             ],
         );
-        let [chart_tab, axis_tab, series_tab] = chart.tabs();
+        let [chart_tab, axis_tab, series_tab, slices] = chart.tabs();
         contexts.insert(
             Context::Chart,
             vec![
@@ -543,6 +543,17 @@ impl Inspector {
                 arrange(),
             ],
         );
+        for (context, name, title) in [
+            (Context::Pie, "wedges", n_("Wedges")),
+            (Context::Donut, "segments", n_("Segments")),
+        ] {
+            let tabs = vec![
+                Tab::new("chart", n_("Chart"), &chart_tab),
+                Tab::new(name, title, &slices),
+                arrange(),
+            ];
+            contexts.insert(context, tabs);
+        }
         // The style of an equation has its size and its color too (W104).
         let equation = vec![objects.equation_group(), graphic.widget().clone().upcast()];
         contexts.insert(
@@ -1000,7 +1011,7 @@ impl Inspector {
             }
             match context {
                 Context::Table => self.table.show(&editor),
-                Context::Chart => self.chart.show(&editor),
+                Context::Chart | Context::Pie | Context::Donut => self.chart.show(&editor),
                 _ => {}
             }
         }
@@ -1341,6 +1352,8 @@ mod tests {
                     Context::Group,
                     Context::Table,
                     Context::Chart,
+                    Context::Pie,
+                    Context::Donut,
                     Context::Equation,
                     Context::EquationInText,
                     Context::Gallery,
@@ -1367,6 +1380,7 @@ mod tests {
             assert_eq!(width(FORMAT, Context::Image), Some(372));
             assert_eq!(width(FORMAT, Context::Table), Some(404));
             assert_eq!(width(FORMAT, Context::Chart), Some(404));
+            assert_eq!(width(FORMAT, Context::Pie), Some(372));
             assert_eq!(width(DOCUMENT, Context::Text), Some(404));
         });
     }

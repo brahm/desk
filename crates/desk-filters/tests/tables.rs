@@ -612,6 +612,42 @@ fn b_352_a_pie_keeps_its_slices_in_other_programs() {
     }
 }
 
+/// T122, T128 (C5-chart-panes AC-32, AC-33): the label of a slice says what
+/// it says in Desk.
+#[test]
+fn t128_the_labels_of_slices_go_to_other_programs() {
+    let mut chart = Chart::new(ChartKind::Pie);
+    (chart.pie.series_names, chart.pie.percentages) = (true, true);
+    for style in chart.styles_mut() {
+        style.labels.show = true;
+    }
+    chart.split_slice_labels();
+    let own = &mut chart.styles_mut()[1].labels;
+    own.series_name = false;
+    own.number.format = Some(Format::Number {
+        decimals: Some(2),
+        thousands: false,
+        negative: desk_table::Negative::Minus,
+    });
+    let xml = chart_object("slice-labels", chart);
+    let first = style_named(&xml, "s1-1");
+    let percent = &[
+        "chart:data-label-number=\"percentage\"",
+        "chart:data-label-text=\"true\"",
+        "style:percentage-data-style-name=",
+    ];
+    has(first, percent);
+    assert!(!first.contains("style:data-style-name="), "{first}");
+    let second = style_named(&xml, "s1-2");
+    let value = &[
+        "chart:data-label-number=\"value\"",
+        "chart:data-label-text=\"false\"",
+        "style:data-style-name=",
+    ];
+    has(second, value);
+    assert!(!second.contains("style:percentage"), "{second}");
+}
+
 #[test]
 fn w141_an_interactive_chart_survives_odt_and_others_read_all_its_data_sets() {
     let mut chart = Chart::new(ChartKind::Bar);

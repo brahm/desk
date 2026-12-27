@@ -1602,7 +1602,7 @@ SWITCHES = {Atspi.Role.CHECK_BOX, getattr(Atspi.Role, "SWITCH", Atspi.Role.CHECK
 # their toggles (INT-13).
 LEVELS = ("Format", "Document")
 TABS = ("Style", "Layout", "More", "Image", "Text", "Movie", "Sound", "Arrange", "Document",
-        "Section", "Info", "Table", "Cell", "Chart", "Axis", "Series",
+        "Section", "Info", "Table", "Cell", "Chart", "Axis", "Series", "Wedges",
         "Equation")
 
 
@@ -4511,8 +4511,8 @@ def tables_and_charts(work):
         activate("insert-chart-kind", "pie")
         wait_for("the Chart tab", lambda: context_title(app, "Chart"))
         check(
-            "a chart shows the tabs Chart, Axis, Series and Arrange (GRF-03)",
-            tab_names(app) == ["Arrange", "Axis", "Chart", "Series"],
+            "a pie shows the tabs Chart, Wedges and Arrange (GRF-03)",
+            tab_names(app) == ["Arrange", "Chart", "Wedges"],
         )
         if shots:
             subprocess.run([*shots.split(), "chart"], check=False)

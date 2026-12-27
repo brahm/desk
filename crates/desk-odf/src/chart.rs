@@ -66,6 +66,9 @@ pub struct ChartLook {
     pub properties: Properties,
     /// `style:data-style-name`: the name of one of [`ChartLooks::numbers`].
     pub number: Option<String>,
+    /// `style:percentage-data-style-name`: that of a label which is a part of
+    /// the whole.
+    pub percentage: Option<String>,
 }
 
 /// The look of an axis of a chart.
@@ -550,6 +553,10 @@ fn write_look(w: &mut Writer, name: &str, look: &ChartLook) {
         .attr("style:name", name)
         .attr("style:family", "chart");
     w.attr_opt("style:data-style-name", look.number.as_deref());
+    w.attr_opt(
+        "style:percentage-data-style-name",
+        look.percentage.as_deref(),
+    );
     if !look.chart.is_empty() {
         w.start("style:chart-properties");
         for (name, value) in &look.chart {

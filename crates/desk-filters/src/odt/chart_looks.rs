@@ -470,10 +470,11 @@ impl Looks<'_> {
                 Some((width, color)) => self.line(g, width, color, style.stroke_style),
                 None => self.line(g, 750, Rgba::WHITE, LineStyle::Solid),
             }
-            let what = match (style.labels.show, chart.pie.percentages) {
-                (false, _) => "none",
-                (true, true) => "percentage",
-                (true, false) => "value",
+            let number = chart.slice_number(s);
+            let what = match number.format {
+                _ if !style.labels.show => "none",
+                Some(Format::Percent { .. }) => "percentage",
+                _ => "value",
             };
             let place = match chart.pie.label_distance {
                 0..=60 => "center",
@@ -482,10 +483,15 @@ impl Looks<'_> {
             };
             look.chart.extend([
                 ("chart:data-label-number", what.to_owned()),
-                ("chart:data-label-text", flag(chart.pie.series_names)),
+                ("chart:data-label-text", flag(chart.names_slice(s))),
                 ("chart:label-position", place.to_owned()),
             ]);
-            look.number = self.number(&style.labels.number);
+            let of_whole = matches!(number.format, Some(Format::Percent { .. }));
+            let written = self.number(&number);
+            match of_whole {
+                true => look.percentage = written,
+                false => look.number = written,
+            }
             look.properties.text = self.text(ChartPart::Series(s), 1.0);
             look
         });

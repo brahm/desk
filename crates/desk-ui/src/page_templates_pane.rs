@@ -232,6 +232,8 @@ impl PlaceholderGroup {
                 | Context::Movie
                 | Context::Table
                 | Context::Chart
+                | Context::Pie
+                | Context::Donut
                 | Context::Drawing
                 | Context::Model
         );

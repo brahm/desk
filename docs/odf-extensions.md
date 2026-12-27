@@ -467,6 +467,9 @@ which other programs draw solid.
   programs. The standard names of those cells in the chart object come with B-357.
 - Symbols: a series has the symbol of its line or its points, and `area_symbol` for that of
   an area, which is None in an older file. A size of 0 is the automatic one (T126, D-254).
+- Slices: each has the name and the format of its own label. `pie.series_names` and
+  `pie.percentages` say it for all of them, in a new chart and in an older file, until the
+  label of one changes (T128, D-255).
 - Versioning: a field added to the model is read as its default from
   an older file. A field removed or changed in meaning gets a new
   attribute name (rule 6).

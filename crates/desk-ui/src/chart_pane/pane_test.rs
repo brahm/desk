@@ -86,7 +86,7 @@ impl Pane {
     }
 }
 
-fn descendants(widget: &gtk::Widget) -> Vec<gtk::Widget> {
+pub(super) fn descendants(widget: &gtk::Widget) -> Vec<gtk::Widget> {
     let mut all = vec![widget.clone()];
     let mut child = widget.first_child();
     while let Some(c) = child {
