@@ -396,11 +396,11 @@ Tables of text and numbers, with formulas, sorting and conditional highlighting.
 #### To add a table
 
 1.  Press *Table* in the header bar.
-2.  Click one of the table styles. The table is added with its first cell ready for typing.
+2.  Click a type of table: with headers, basic, plain or with sums. The dots at the foot show them in other styles. The table is added with its first cell ready for typing.
 3.  Type, and press <kbd>Tab</kbd> to go to the next cell. At the end of the last row, <kbd>Tab</kbd> adds a row. <kbd>Enter</kbd> starts a new line in the cell, and <kbd>Ctrl</kbd>+<kbd>Enter</kbd> leaves its text.
 
-[<img src="clips/en/writer/table.webp" width="640" alt="A table of a style, with a formula that multiplies two cells." />](clips/en/writer/table.mp4)  
-*A table of a style, with a formula that multiplies two cells.*
+[<img src="clips/en/writer/table.webp" width="640" alt="A table with headers and a formula that multiplies two cells." />](clips/en/writer/table.mp4)  
+*A table with headers and a formula that multiplies two cells.*
 
 To make a new table from part of another, select its cells and drag them out onto the page; hold <kbd>Alt</kbd> while you drag them within a table to copy them.
 

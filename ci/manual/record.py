@@ -71,9 +71,10 @@ NAMES = {
     "Landscape": "Paisagem",
     "Facing Pages": "Páginas espelhadas",
     "Sidebar": "Barra lateral",
-    "Chart Style 2": "Estilo de gráfico 2",
-    "Chart Style 4": "Estilo de gráfico 4",
-    "Chart Style 6": "Estilo de gráfico 6",
+    "Column": "Coluna",
+    "Table With Headers": "Tabela com cabeçalhos",
+    "Green": "Verde",
+    "Purple": "Roxo",
 }
 
 LANG = "en"
@@ -171,8 +172,13 @@ def drag(x0, y0, x1, y1, steps=24):
     time.sleep(0.5)
 
 
-def wheel(notches, x=460, y=400):
-    """Scrolls the page under a point, down for positive notches."""
+# A point of the page and one of the Inspector, for the wheel.
+PAGE, INSPECTOR = (460, 400), (1090, 500)
+
+
+def wheel(notches, at=PAGE):
+    """Scrolls what is under a point, down for positive notches."""
+    x, y = at
     glide(x, y)
     button = "5" if notches > 0 else "4"
     for _ in range(abs(notches)):
@@ -546,6 +552,7 @@ def clip_format_text(work):
             rest(0.6)
             cursor_in(doc, say("Opening hours", "Horário de funcionamento"), after=2)
             rest(0.4)
+            wheel(4, INSPECTOR)
             click(w.node("Center", Atspi.Role.TOGGLE_BUTTON))
             rest(1)
     finally:
@@ -574,24 +581,20 @@ def region_of(colour, what, right=860, tolerance=12):
     return xs.min(), ys.min() + 80, xs.max(), ys.max() + 80
 
 
-def selected_object():
-    """The box of the selected object, from the blue line the page draws
-    around it, once the page has stopped scrolling."""
-    last = None
-    for _ in range(20):
-        found = region_of((53, 133, 227), "selected object")
-        if found == last and found[3] - found[1] > 40:
-            return found
-        last = found
-        time.sleep(0.3)
-    ui.fail(f"the selected object does not keep still: {last}")
+# What two clips look for on the page: the fill of the header row of the
+# Basic table style, and that of a new shape.
+HEADER_ROW = (61, 83, 115)
+NEW_SHAPE = (107, 158, 217)
 
 
 def start_on_sample(work, inspector=True):
     w = Writer(sample_doc(work))
-    if inspector:
-        ui.activate("show-inspector")
-        rest(1)
+    ui.activate("show-inspector")
+    if not inspector:
+        # It opens with the window; the action that shows it turned it on
+        # for sure, so this one turns it off.
+        ui.activate("inspector")
+    rest(1)
     return w, w.document()
 
 
@@ -641,7 +644,7 @@ def clip_lists(work):
 
 
 def clip_table(work):
-    """A table of a style from the header bar, with a formula."""
+    """A table with headers from the header bar, with a formula."""
     w, doc = start_on_sample(work, inspector=False)
     try:
         goto(doc, len(ui.text_of(doc)) - 1)
@@ -649,11 +652,11 @@ def clip_table(work):
         with recording("table"):
             click(w.node("Table", Atspi.Role.TOGGLE_BUTTON))
             rest(0.6)
-            click(w.node("Blue", Atspi.Role.TABLE_CELL))
+            click(w.node("Table With Headers", Atspi.Role.TABLE_CELL))
             rest(1)
             # The new table comes with its first cell under the header
             # row chosen; a click there gives the keyboard to the page.
-            x0, y0, x1, y1 = region_of((198, 219, 243), "header row of the table")
+            x0, y0, x1, y1 = region_of(HEADER_ROW, "header row of the table")
             click_at(x0 + 40, y0 + 57)
             rest(0.4)
             write(say("Bread", "Pão"))
@@ -670,19 +673,17 @@ def clip_table(work):
 
 
 def clip_chart(work):
-    """A chart of a style, then the Chart tab of the Inspector."""
+    """A chart of a type, then its styles in the Chart tab."""
     w, doc = start_on_sample(work)
     try:
         with recording("chart"):
             click(w.node("Chart", Atspi.Role.TOGGLE_BUTTON))
             rest(0.8)
-            click(w.node("Chart Style 2", Atspi.Role.TABLE_CELL))
-            rest(0.8)
-            wheel(4)
-            rest(1.5)
-            click(w.node("Chart Style 6", Atspi.Role.TABLE_CELL))
+            click(w.node("Column", Atspi.Role.TABLE_CELL))
+            rest(2)
+            click(w.node("Purple", Atspi.Role.TOGGLE_BUTTON))
             rest(1.2)
-            click(w.node("Chart Style 4", Atspi.Role.TABLE_CELL))
+            click(w.node("Green", Atspi.Role.TOGGLE_BUTTON))
             rest(1.5)
     finally:
         w.close()
@@ -697,14 +698,11 @@ def clip_shape(work):
             click(w.node("Shape", Atspi.Role.TOGGLE_BUTTON))
             rest(0.8)
             click(w.node("Star"))
-            rest(0.6)
-            wheel(4)
-            rest(0.6)
-            # The left edge of the frame is the line that shows in full;
-            # the star comes as wide as it is tall.
-            x0, y0, _, y1 = selected_object()
-            cx, cy = x0 + (y1 - y0) // 2, (y0 + y1) // 2
-            drag(cx, cy, cx + 230, cy - 190, steps=40)
+            rest(1.2)
+            # A star comes in the middle of the screen, in this colour.
+            x0, y0, x1, y1 = region_of(NEW_SHAPE, "star")
+            cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+            drag(cx, cy, cx + 170, cy + 90, steps=40)
             rest(0.8)
             click(w.node("Orange", Atspi.Role.TOGGLE_BUTTON))
             rest(1.2)

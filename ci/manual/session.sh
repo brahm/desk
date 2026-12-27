@@ -32,7 +32,9 @@ mkdir -p "$XDG_CONFIG_HOME/gtk-4.0"
 printf '[Settings]\ngtk-font-name=Adwaita Sans 11\ngtk-decoration-layout=appmenu:close\ngtk-cursor-blink=false\ngtk-cursor-theme-name=Adwaita\ngtk-cursor-theme-size=24\n' \
     > "$XDG_CONFIG_HOME/gtk-4.0/settings.ini"
 
-xvfb-run --auto-servernum --server-args='-screen 0 1280x720x24' \
+# Without -noreset the server forgets the accented letters that a clip puts on
+# the keyboard when its last client leaves, before the app starts.
+xvfb-run --auto-servernum --server-args='-screen 0 1280x720x24 -noreset' \
     dbus-run-session -- bash -c "
         # The arrow of GNOME over the root window, which the windows
         # inherit where they set no pointer of their own.
