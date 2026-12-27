@@ -19,6 +19,9 @@ mod colors;
 #[cfg(test)]
 mod colors_test;
 mod controls;
+mod labels_tab;
+#[cfg(test)]
+mod labels_tab_test;
 #[cfg(test)]
 mod lists_test;
 #[cfg(test)]
@@ -46,7 +49,7 @@ use std::cell::{Cell, OnceCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::chart::{Chart, ChartKind, DataSetName, Element};
+use desk_model::chart::{Chart, ChartKind, ChartPart, DataSetName, Element};
 
 use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
@@ -54,8 +57,10 @@ use crate::i18n::{n_, tr};
 use crate::inspector::Context;
 use crate::rows;
 use controls::Controls;
+use labels_tab::Label;
 use part_tabs::PartTabs;
 use series_tab::{Chosen, Series};
+pub(crate) use text_rows::part_name;
 
 /// The groups of the tabs of a selected chart.
 pub struct ChartGroups {
@@ -84,6 +89,9 @@ pub struct ChartGroups {
     chosen: Chosen,
     /// The tabs of the title and of the legend, made when one is chosen.
     parts: OnceCell<PartTabs>,
+    /// The labels chosen, and their tab, made when some are.
+    label: Label,
+    labels: OnceCell<Vec<rows::Group>>,
     rows: Rc<Controls>,
     /// Chart Font of the Chart tab: the text of the whole chart or of one
     /// of its parts (GRF-08, B-013).
@@ -220,6 +228,8 @@ impl ChartGroups {
             style_groups: style_tab::groups(&series),
             chosen: series.chosen,
             parts: OnceCell::new(),
+            label: Label::default(),
+            labels: OnceCell::new(),
             rows: controls_of,
             interactive,
             controls,
@@ -244,15 +254,27 @@ impl ChartGroups {
         this
     }
 
+    /// Has the rows show the part of the chart that is chosen.
+    fn follow(&self, editor: &TextEditor) {
+        self.chosen.follow(editor.chosen_series());
+        if let [Element::Text(part)] = editor.chosen_elements()[..] {
+            self.label.follow(part);
+        }
+    }
+
     /// The tabs to show for a chart that is not locked, by what is chosen of
     /// it.
     pub fn context(&self, editor: &TextEditor) -> Option<Context> {
         let chart = editor.selected_chart()?;
-        self.chosen.follow(editor.chosen_series());
+        self.follow(editor);
         let one = !self.chosen.is_all(&chart);
+        match editor.chosen_elements()[..] {
+            [Element::Text(ChartPart::Title)] => return Some(Context::ChartTitle),
+            [Element::Text(_)] => return Some(Context::ChartLabels),
+            [Element::Legend] => return Some(Context::Legend),
+            _ => {}
+        }
         Some(match chart.kind {
-            _ if editor.chosen_elements() == [Element::Title] => Context::ChartTitle,
-            _ if editor.chosen_elements() == [Element::Legend] => Context::Legend,
             ChartKind::Pie if one => Context::Wedge,
             ChartKind::Pie => Context::Pie,
             ChartKind::Donut if one => Context::Segment,
@@ -304,6 +326,12 @@ impl ChartGroups {
             parts.legend.iter().collect(),
             vec![&parts.place],
         ]
+    }
+
+    /// The groups of the Labels tab.
+    pub fn labels_tab(&self) -> Vec<&rows::Group> {
+        let groups = || labels_tab::groups(&self.rows, &self.label);
+        self.labels.get_or_init(groups).iter().collect()
     }
 
     /// Interactive Chart, of the interactive types (W141).
@@ -436,7 +464,7 @@ impl ChartGroups {
         let Some(chart) = editor.selected_chart() else {
             return;
         };
-        self.chosen.follow(editor.chosen_series());
+        self.follow(editor);
         self.updating.set(true);
         // A locked chart is not edited either (PXV-16).
         let editable = !editor.selection_locked();

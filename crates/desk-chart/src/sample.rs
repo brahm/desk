@@ -270,6 +270,7 @@ mod tests {
             show_name: false,
             show_value: true,
             line: chart.value_axis.grid,
+            text: None,
         }];
         let drawn = drawing(&chart);
         let texts: Vec<&str> = (drawn.marks.iter())

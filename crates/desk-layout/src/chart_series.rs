@@ -63,18 +63,82 @@ impl Drawn {
     }
 }
 
+/// Where a label is drawn, with all its lines.
+struct Written {
+    element: Element,
+    /// The point that it is turned around, and how much, counterclockwise.
+    at: Point,
+    angle: f32,
+    /// Its left, top, right and bottom from there, before it is turned.
+    sides: [f32; 4],
+}
+
+impl Written {
+    /// Whether a point of the chart is in it.
+    fn within(&self, (x, y): Point) -> bool {
+        let (sin, cos) = self.angle.to_radians().sin_cos();
+        let (dx, dy) = (x - self.at.0, y - self.at.1);
+        let (x, y) = (dx * cos - dy * sin, dx * sin + dy * cos);
+        let [left, top, right, bottom] = self.sides;
+        (left..=right).contains(&x) && (top..=bottom).contains(&y)
+    }
+
+    fn corners(&self) -> [Point; 4] {
+        let (sin, cos) = self.angle.to_radians().sin_cos();
+        let [left, top, right, bottom] = self.sides;
+        [(left, top), (right, top), (right, bottom), (left, bottom)]
+            .map(|(x, y)| (self.at.0 + x * cos + y * sin, self.at.1 - x * sin + y * cos))
+    }
+}
+
 impl ChartLayout {
+    /// The labels that are of a part of the chart.
+    fn written(&self) -> Vec<Written> {
+        let texts = self.drawing.marks.iter().filter_map(|mark| match mark {
+            Mark::Text { element, line, .. } => Some((*element, *line)),
+            _ => None,
+        });
+        let mut all: Vec<Written> = Vec::new();
+        for ((element, line), label) in texts.zip(&self.labels) {
+            let Some(element) = element else { continue };
+            let (left, top, w, h) = label.frame;
+            let sides = [left, top, left + w, top + h];
+            match all.last_mut().filter(|_| line > 0) {
+                // The lines of a label are level, one under the other.
+                Some(first) => {
+                    let (dx, dy) = (label.at.0 - first.at.0, label.at.1 - first.at.1);
+                    let own = &mut first.sides;
+                    *own = [
+                        own[0].min(sides[0] + dx),
+                        own[1].min(sides[1] + dy),
+                        own[2].max(sides[2] + dx),
+                        own[3].max(sides[3] + dy),
+                    ];
+                }
+                None => all.push(Written {
+                    element,
+                    at: label.at,
+                    angle: label.angle,
+                    sides,
+                }),
+            }
+        }
+        all
+    }
+
     /// The part at a point of the frame: the one in front when others are
     /// there too. The point can be as far as `reach` from a series.
     pub fn element_at(&self, x: f32, y: f32, reach: f32) -> Option<Element> {
-        let is_in = |element: &Element| {
-            let frame = self.element_frame(*element);
-            frame.is_some_and(|(l, t, w, h)| (l..=l + w).contains(&x) && (t..=t + h).contains(&y))
-        };
-        // The legend lies over the plot, and a title in the hole of a donut
-        // is alone there.
-        let framed = [Element::Legend, Element::Title];
-        framed.into_iter().find(is_in).or_else(|| {
+        // The legend lies over the plot, and the labels over the series.
+        let legend = self.drawing.legend.filter(|(left, top, w, h)| {
+            (*left..=left + w).contains(&x) && (*top..=top + h).contains(&y)
+        });
+        if legend.is_some() {
+            return Some(Element::Legend);
+        }
+        let mut labels = self.written().into_iter().rev();
+        let label = labels.find(|label| label.within((x, y)));
+        label.map(|label| label.element).or_else(|| {
             let front = self.drawing.marks.iter().rev();
             let mut front = front.filter_map(Drawn::of);
             let drawn = front.find(|drawn| drawn.is_at((x, y), reach))?;
@@ -82,20 +146,18 @@ impl ChartLayout {
         })
     }
 
-    /// The left, the top, the width and the height of a part that is not a
-    /// series, if it shows.
-    pub fn element_frame(&self, element: Element) -> Option<(f32, f32, f32, f32)> {
+    /// The corners of the legend, or those of each label of a part, from the
+    /// top left one and clockwise.
+    pub fn boxes(&self, element: Element) -> Vec<[(f32, f32); 4]> {
         if element == Element::Legend {
-            return self.drawing.legend;
+            let legend = self.drawing.legend.into_iter();
+            return legend
+                .map(|(x, y, w, h)| [(x, y), (x + w, y), (x + w, y + h), (x, y + h)])
+                .collect();
         }
-        let texts = self.drawing.marks.iter().filter_map(|mark| match mark {
-            Mark::Text { element, .. } => Some(*element),
-            _ => None,
-        });
-        let mut labels = texts.zip(&self.labels);
-        let (_, label) = labels.find(|(of, _)| *of == Some(element))?;
-        let (left, top, w, h) = label.frame;
-        Some((label.at.0 + left, label.at.1 + top, w, h))
+        let labels = self.written().into_iter();
+        let own = labels.filter(|label| label.element == element);
+        own.map(|label| label.corners()).collect()
     }
 
     /// The points around each shape that shows a series, or along its line,

@@ -51,6 +51,8 @@ pub enum Context {
     ChartTitle,
     /// The legend of a chart.
     Legend,
+    /// Labels of a chart.
+    ChartLabels,
     /// An equation (W104).
     Equation,
     /// An equation in the line of a text, which is formatted with it.
@@ -161,7 +163,8 @@ impl Context {
             | Self::Wedge
             | Self::Segment
             | Self::ChartTitle
-            | Self::Legend => tr("Chart"),
+            | Self::Legend
+            | Self::ChartLabels => tr("Chart"),
             Self::Equation | Self::EquationInText => tr("Equation"),
             Self::Gallery => tr("Image Gallery"),
             Self::Drawing => tr("Drawing"),
@@ -919,6 +922,7 @@ mod tests {
             Context::Segment,
             Context::ChartTitle,
             Context::Legend,
+            Context::ChartLabels,
             Context::Equation,
             Context::EquationInText,
             Context::Gallery,

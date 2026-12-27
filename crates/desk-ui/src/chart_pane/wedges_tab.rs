@@ -50,7 +50,8 @@ fn inner_radius(series: &Series) -> rows::Group {
     group
 }
 
-fn labels(series: &Series) -> rows::Group {
+/// What the labels of the slices show.
+pub(super) fn labels(series: &Series) -> rows::Group {
     const NAME: &str = n_("Value Labels");
     let group = series.controls.group(n_("Labels"), |_| true);
     group.add(&series.switch_of(

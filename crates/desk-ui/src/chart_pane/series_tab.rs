@@ -387,10 +387,10 @@ pub(super) fn groups(series: &Series) -> [rows::Group; 10] {
     let bubble = |chart: &Chart| chart.kind == ChartKind::Bubble;
     let points = |chart: &Chart| chart.kind.has_x_values();
     [
-        value_labels(series, n_("Bubble Labels"), true),
+        value_labels(series, n_("Bubble Labels"), true, true),
         controls_of_bubbles(controls, bubble),
-        value_labels(series, n_("Value Labels"), false),
-        summary_labels(controls),
+        value_labels(series, n_("Value Labels"), false, true),
+        summary_labels(controls, true),
         data_symbols(series),
         connection_lines(series),
         trendlines(series),
@@ -488,8 +488,22 @@ pub(super) fn choice(series: &Series) -> rows::Group {
     group
 }
 
-/// The value labels of the series, or those of bubbles.
-fn value_labels(series: &Series, title: &'static str, of_bubbles: bool) -> rows::Group {
+/// The groups of the labels of a series, for the Labels tab.
+pub(super) fn label_groups(series: &Series) -> [rows::Group; 2] {
+    [
+        value_labels(series, n_("Bubble Labels"), true, false),
+        value_labels(series, n_("Value Labels"), false, false),
+    ]
+}
+
+/// The value labels of the series, or those of bubbles, with the row that shows
+/// them or not.
+fn value_labels(
+    series: &Series,
+    title: &'static str,
+    of_bubbles: bool,
+    switch: bool,
+) -> rows::Group {
     const NAME: &str = n_("Value Labels");
     let controls = &series.controls;
     let group = controls.group(title, move |chart| {
@@ -516,7 +530,9 @@ fn value_labels(series: &Series, title: &'static str, of_bubbles: bool) -> rows:
         )
     };
     group.add(&show(n_("Values"), true));
-    group.add(&show(NAME, false));
+    if switch {
+        group.add(&show(NAME, false));
+    }
     let values = &POINT_VALUES[..if of_bubbles { 3 } else { 2 }];
     group.add(&series.combo(
         n_("Value Shown"),
@@ -650,18 +666,20 @@ fn controls_of_bubbles(
     group
 }
 
-/// The sums past the end of the stacks.
-fn summary_labels(controls: &Rc<Controls>) -> rows::Group {
+/// The sums past the end of the stacks, with the row that shows them or not.
+pub(super) fn summary_labels(controls: &Rc<Controls>, switch: bool) -> rows::Group {
     const NAME: &str = n_("Summary Labels");
     let group = controls.group(NAME, |chart| {
         chart.kind.is_stacked() && (!chart.three_d || chart.summary.is_some())
     });
-    group.add(&controls.switch(
-        NAME,
-        NAME,
-        |chart| Some(chart.summary.is_some()),
-        |chart, on| chart.summary = on.then(Default::default),
-    ));
+    if switch {
+        group.add(&controls.switch(
+            NAME,
+            NAME,
+            |chart| Some(chart.summary.is_some()),
+            |chart, on| chart.summary = on.then(Default::default),
+        ));
+    }
     controls.numbers(
         &group,
         |chart| chart.summary.iter().map(|own| own.number.clone()).collect(),

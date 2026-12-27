@@ -1154,6 +1154,7 @@ pub fn lay_out_chart(
             align,
             angle,
             element: _,
+            line: _,
         } = mark
         else {
             continue;

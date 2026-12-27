@@ -5,7 +5,7 @@
 //! itself reads it from `desk:chart`.
 
 use desk_chart::{
-    AxisSide, CategoryAxis, Chart, ChartKind, ChartLine, ChartPart, ErrorAmount, ErrorBars,
+    AxisId, AxisSide, CategoryAxis, Chart, ChartKind, ChartLine, ChartPart, ErrorAmount, ErrorBars,
     ErrorDirection, LabelPosition, NumberStyle, PointPlace, RadarStyle, Scale, SeriesFill,
     SeriesKind, SeriesStyle, Symbol, TickPlace, TrendKind, Trendline, ValueAxis, darker,
     error_lengths,
@@ -220,10 +220,10 @@ impl Looks<'_> {
         self.out.wall.properties.graphic = wall;
         self.out.plot = self.plot();
         self.out.x = match chart.kind.has_x_values() {
-            true => self.values(&chart.x_axis, ChartPart::CategoryAxis),
+            true => self.values(&chart.x_axis, AxisId::X),
             false => self.categories(&chart.category_axis),
         };
-        self.out.y = self.values(&chart.value_axis, ChartPart::ValueAxis);
+        self.out.y = self.values(&chart.value_axis, AxisId::Value);
         if chart.kind.has_bars() {
             // The bars of a set are apart in Desk by a part of their width,
             // and lie over each other in ODF by one.
@@ -254,7 +254,7 @@ impl Looks<'_> {
             (self.out.y.axis.chart).push(("chart:reverse-direction", flag(true)));
         }
         if chart.kind == ChartKind::TwoAxis {
-            let axis = self.values(&chart.value_axis2, ChartPart::ValueAxis);
+            let axis = self.values(&chart.value_axis2, AxisId::Second);
             let title = chart.value_axis2.title.clone();
             self.out.y2 = Some((
                 odf::AxisLook {
@@ -306,7 +306,7 @@ impl Looks<'_> {
     /// The look that the two kinds of axis share.
     fn axis(
         &mut self,
-        part: ChartPart,
+        id: AxisId,
         (labels, line): (bool, bool),
         [ticks, minor]: [Option<TickPlace>; 2],
         angle: i16,
@@ -339,9 +339,9 @@ impl Looks<'_> {
         };
         let g = &mut axis.properties.graphic;
         self.line(g, Some(Border::solid(width, AXIS)));
-        axis.properties.text = self.text(part, 1.0);
+        axis.properties.text = self.text(ChartPart::Axis(id), 1.0);
         let mut title = odf::ChartLook::default();
-        title.properties.text = self.text(part, 1.0);
+        title.properties.text = self.text(ChartPart::AxisName(id), 1.0);
         odf::AxisLook {
             axis,
             title,
@@ -351,10 +351,10 @@ impl Looks<'_> {
     }
 
     /// An axis of values.
-    fn values(&mut self, axis: &ValueAxis, part: ChartPart) -> odf::AxisLook {
+    fn values(&mut self, axis: &ValueAxis, id: AxisId) -> odf::AxisLook {
         let ticks = [axis.ticks, axis.minor_ticks].map(|on| on.then_some(axis.tick_place));
         let shown = (axis.labels, axis.line);
-        let mut out = self.axis(part, shown, ticks, axis.label_angle);
+        let mut out = self.axis(id, shown, ticks, axis.label_angle);
         let own = &mut out.axis.chart;
         if axis.scale == Scale::Logarithmic {
             own.push(("chart:logarithmic", flag(true)));
@@ -392,8 +392,8 @@ impl Looks<'_> {
     fn categories(&mut self, axis: &CategoryAxis) -> odf::AxisLook {
         let ticks = [axis.ticks.then_some(axis.tick_place), None];
         let shown = (axis.labels, axis.line);
-        let part = ChartPart::CategoryAxis;
-        let mut out = self.axis(part, shown, ticks, axis.label_angle);
+        let id = AxisId::Category;
+        let mut out = self.axis(id, shown, ticks, axis.label_angle);
         let all = !axis.fit && axis.every <= 1;
         (out.axis.chart).push(("chart:text-overlap", flag(all)));
         out.major = match self.chart.kind {

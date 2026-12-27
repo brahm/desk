@@ -69,7 +69,7 @@ fn reference_index(kind: ReferenceKind) -> usize {
 }
 
 /// The name of an axis on its button, which says how it lies.
-fn name_of(chart: &Chart, axis: AxisId) -> &'static str {
+pub(super) fn name_of(chart: &Chart, axis: AxisId) -> &'static str {
     let lying = chart.kind.is_horizontal();
     match axis {
         _ if chart.kind == ChartKind::Radar => match axis {
@@ -269,13 +269,22 @@ pub(super) fn groups(controls: &Rc<Controls>) -> [rows::Group; 9] {
         choice(&axis),
         options(&axis),
         scale(&axis),
-        value_labels(&axis),
+        value_labels(&axis, true),
         category_labels(&axis),
         references(&axis),
         gridlines(&axis),
         radial_lines(&axis),
         tick_marks(&axis),
     ]
+}
+
+/// The groups of the labels of an axis, for the Labels tab.
+pub(super) fn label_groups(controls: &Rc<Controls>, at: &Rc<Cell<AxisId>>) -> [rows::Group; 2] {
+    let axis = Axis {
+        controls: controls.clone(),
+        at: at.clone(),
+    };
+    [value_labels(&axis, false), category_labels(&axis)]
 }
 
 /// The buttons of the axes of the chart. Another chart keeps the one chosen, or
@@ -464,16 +473,19 @@ fn scale(axis: &Axis) -> rows::Group {
     group
 }
 
-fn value_labels(axis: &Axis) -> rows::Group {
+/// The labels of an axis of values, with the row that shows them or not.
+fn value_labels(axis: &Axis, switch: bool) -> rows::Group {
     const NAME: &str = n_("Value Labels");
     let controls = &axis.controls;
     let group = axis.group(NAME, |_, at| at != AxisId::Category);
-    group.add(&controls.switch(
-        NAME,
-        NAME,
-        axis.values(|_, axis| Some(axis.labels)),
-        axis.set_values(|axis, on| axis.labels = on),
-    ));
+    if switch {
+        group.add(&controls.switch(
+            NAME,
+            NAME,
+            axis.values(|_, axis| Some(axis.labels)),
+            axis.set_values(|axis, on| axis.labels = on),
+        ));
+    }
     let at = axis.at.clone();
     let number = axis.values(|_, axis| axis.labels.then(|| axis.number.clone()));
     controls.numbers(
@@ -624,6 +636,7 @@ fn references(axis: &Axis) -> rows::Group {
                 show_name: true,
                 show_value: true,
                 line: ChartLine::REFERENCE,
+                text: None,
             });
         }),
     );

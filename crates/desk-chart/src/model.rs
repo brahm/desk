@@ -574,7 +574,7 @@ pub enum TickPlace {
 }
 
 /// An axis of a chart.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum AxisId {
     /// The axis of the values: of y, for a chart of points.
     Value,
@@ -1242,6 +1242,10 @@ pub struct ReferenceLine {
     /// Its line.
     #[serde(default = "reference")]
     pub line: ChartLine,
+    /// The text of its name and its value, when formatted apart from the rest
+    /// of the chart (T121).
+    #[serde(default)]
+    pub text: Option<ChartText>,
 }
 
 impl Default for ValueAxis {
@@ -1745,10 +1749,13 @@ pub enum ChartPart {
     Title,
     /// The legend.
     Legend,
-    /// The value axes: their labels, titles and reference lines.
-    ValueAxis,
-    /// The category axis, or the x axis of a scatter chart.
-    CategoryAxis,
+    /// The labels of an axis.
+    Axis(AxisId),
+    /// The name of an axis.
+    AxisName(AxisId),
+    /// The name and the value of a reference line of an axis, by its place
+    /// among them.
+    Reference(AxisId, usize),
     /// The value labels and the trendline of a series.
     Series(usize),
     /// The sums above the stacks.
@@ -1786,10 +1793,45 @@ pub struct PartText {
     pub title: Option<ChartText>,
     /// The legend.
     pub legend: Option<ChartText>,
-    /// The value axes.
+    /// The labels of the value axis.
     pub value_axis: Option<ChartText>,
-    /// The category axis.
+    /// The labels of the category axis, or of the x axis of a chart of
+    /// points.
     pub category_axis: Option<ChartText>,
+    /// The other texts of the axes. With none, as in a chart of an older file,
+    /// they are in the text of the labels.
+    #[serde(default)]
+    pub axes: Option<AxisTexts>,
+}
+
+/// The texts of the axes of a chart but for their labels (T121); none for one
+/// in the text of the chart.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+pub struct AxisTexts {
+    /// The labels of the second value axis.
+    pub second_axis: Option<ChartText>,
+    /// The name of the value axis.
+    pub value_name: Option<ChartText>,
+    /// The name of the second value axis.
+    pub second_name: Option<ChartText>,
+    /// The name of the category axis, or of the x axis of a chart of points.
+    pub category_name: Option<ChartText>,
+}
+
+impl PartText {
+    /// The text of the labels or of the name of an axis.
+    fn axis(&self, axis: AxisId, name: bool) -> Option<&ChartText> {
+        let first = matches!(axis, AxisId::Value | AxisId::Second);
+        let own = match (&self.axes, name, axis) {
+            (Some(axes), false, AxisId::Second) => &axes.second_axis,
+            (Some(axes), true, AxisId::Value) => &axes.value_name,
+            (Some(axes), true, AxisId::Second) => &axes.second_name,
+            (Some(axes), true, _) => &axes.category_name,
+            _ if first => &self.value_axis,
+            _ => &self.category_axis,
+        };
+        own.as_ref()
+    }
 }
 
 /// How an interactive chart steps through its data sets (W141), as
@@ -1998,17 +2040,7 @@ impl Chart {
             _ => None,
         });
         let legend = self.legend_look.fill.iter();
-        let parts = &self.part_text;
-        let parts = [
-            &parts.title,
-            &parts.legend,
-            &parts.value_axis,
-            &parts.category_axis,
-        ];
-        let sums = self.summary.iter().map(|sums| &sums.text);
-        let labels = self.series.iter().map(|style| &style.labels.text);
-        let texts = parts.into_iter().chain(sums).chain(labels).flatten();
-        let texts = std::iter::once(&self.text).chain(texts);
+        let texts = std::iter::once(&self.text).chain(self.own_texts());
         let behind = texts.filter_map(|text| text.background.as_ref());
         let fills = self.background.iter().chain(series).chain(legend);
         let fills = fills.chain(behind);
@@ -2054,7 +2086,7 @@ impl Chart {
             }
         };
         read(&mut self.text);
-        self.own_texts_mut().for_each(read);
+        self.own_text_places().flatten().for_each(read);
     }
 
     /// The text of a part: its own, or that of the chart (B-013).
@@ -2063,8 +2095,15 @@ impl Chart {
             ChartPart::Chart => None,
             ChartPart::Title => self.part_text.title.as_ref(),
             ChartPart::Legend => self.part_text.legend.as_ref(),
-            ChartPart::ValueAxis => self.part_text.value_axis.as_ref(),
-            ChartPart::CategoryAxis => self.part_text.category_axis.as_ref(),
+            ChartPart::Axis(axis) => self.part_text.axis(axis, false),
+            ChartPart::AxisName(axis) => self.part_text.axis(axis, true),
+            ChartPart::Reference(axis, i) => {
+                let lines = self.values_on(axis).map(|axis| &axis.reference_lines);
+                let own = lines.and_then(|lines| lines.get(i)?.text.as_ref());
+                // Those of an older file are in the text of the labels.
+                let old = self.part_text.axes.is_none();
+                own.or_else(|| self.part_text.axis(axis, false).filter(|_| old))
+            }
             ChartPart::Series(s) => self.series.get(s).and_then(|st| st.labels.text.as_ref()),
             ChartPart::Summary => self.summary.as_ref().and_then(|sums| sums.text.as_ref()),
         };
@@ -2075,15 +2114,29 @@ impl Chart {
     /// change it; the whole chart's for [`ChartPart::Chart`]. A part that
     /// had none of its own takes a copy of that of the chart.
     pub fn text_of_mut(&mut self, part: ChartPart) -> &mut ChartText {
-        let mut base = self.text.clone();
+        let mut base = match part {
+            ChartPart::Reference(..) => self.text_of(part).clone(),
+            _ => self.text.clone(),
+        };
         // The title stays as bold as it shows.
         base.bold |= part == ChartPart::Title && base.weight.is_none();
         let own = match part {
             ChartPart::Chart => return &mut self.text,
             ChartPart::Title => &mut self.part_text.title,
             ChartPart::Legend => &mut self.part_text.legend,
-            ChartPart::ValueAxis => &mut self.part_text.value_axis,
-            ChartPart::CategoryAxis => &mut self.part_text.category_axis,
+            ChartPart::Axis(axis) => self.axis_text_mut(axis, false),
+            ChartPart::AxisName(axis) => self.axis_text_mut(axis, true),
+            ChartPart::Reference(axis, i) => {
+                let lines = self
+                    .values_on(axis)
+                    .map_or(0, |axis| axis.reference_lines.len());
+                match axis {
+                    _ if i >= lines => self.axis_text_mut(axis, false),
+                    AxisId::Second => &mut self.value_axis2.reference_lines[i].text,
+                    AxisId::X => &mut self.x_axis.reference_lines[i].text,
+                    _ => &mut self.value_axis.reference_lines[i].text,
+                }
+            }
             ChartPart::Series(s) => {
                 while self.series.len() <= s {
                     let next = SeriesStyle::nth(self.series.len());
@@ -2094,6 +2147,35 @@ impl Chart {
             ChartPart::Summary => &mut self.summary.get_or_insert_default().text,
         };
         own.get_or_insert(base)
+    }
+
+    /// The text of the labels or of the name of an axis, to change it alone.
+    fn axis_text_mut(&mut self, axis: AxisId, name: bool) -> &mut Option<ChartText> {
+        if self.part_text.axes.is_none() {
+            // What was in the text of the labels keeps it.
+            for axis in [AxisId::Value, AxisId::Second, AxisId::X] {
+                let text = self.part_text.axis(axis, false).cloned();
+                let lines = self.values_on_mut(axis).into_iter();
+                for line in lines.flat_map(|axis| &mut axis.reference_lines) {
+                    line.text = line.text.take().or_else(|| text.clone());
+                }
+            }
+        }
+        let parts = &mut self.part_text;
+        let axes = parts.axes.get_or_insert_with(|| AxisTexts {
+            second_axis: parts.value_axis.clone(),
+            value_name: parts.value_axis.clone(),
+            second_name: parts.value_axis.clone(),
+            category_name: parts.category_axis.clone(),
+        });
+        match (name, axis) {
+            (false, AxisId::Value) => &mut parts.value_axis,
+            (false, AxisId::Second) => &mut axes.second_axis,
+            (false, AxisId::X | AxisId::Category) => &mut parts.category_axis,
+            (true, AxisId::Value) => &mut axes.value_name,
+            (true, AxisId::Second) => &mut axes.second_name,
+            (true, AxisId::X | AxisId::Category) => &mut axes.category_name,
+        }
     }
 
     /// Whether a part has text of its own (B-013).
@@ -2107,22 +2189,66 @@ impl Chart {
     pub fn change_text(&mut self, part: ChartPart, change: impl Fn(&mut ChartText)) {
         change(self.text_of_mut(part));
         if part == ChartPart::Chart {
-            self.own_texts_mut().for_each(change);
+            self.own_text_places().flatten().for_each(change);
         }
     }
 
     /// The texts of the parts that have one of their own.
-    fn own_texts_mut(&mut self) -> impl Iterator<Item = &mut ChartText> {
+    fn own_texts(&self) -> impl Iterator<Item = &ChartText> {
+        let parts = &self.part_text;
+        let own = [
+            &parts.title,
+            &parts.legend,
+            &parts.value_axis,
+            &parts.category_axis,
+        ];
+        let axes = parts.axes.iter().flat_map(|axes| {
+            [
+                &axes.second_axis,
+                &axes.value_name,
+                &axes.second_name,
+                &axes.category_name,
+            ]
+        });
+        let values = [&self.value_axis, &self.value_axis2, &self.x_axis];
+        let lines = values.into_iter().flat_map(|axis| &axis.reference_lines);
+        let lines = lines.map(|line| &line.text);
+        let sums = self.summary.iter().map(|sums| &sums.text);
+        let labels = self.series.iter().map(|style| &style.labels.text);
+        let own = own.into_iter().chain(axes).chain(lines);
+        own.chain(sums).chain(labels).flatten()
+    }
+
+    /// Where the texts of the parts are, in the order of [`Self::own_texts`].
+    fn own_text_places(&mut self) -> impl Iterator<Item = &mut Option<ChartText>> {
         let parts = &mut self.part_text;
-        let parts = [
+        let own = [
             &mut parts.title,
             &mut parts.legend,
             &mut parts.value_axis,
             &mut parts.category_axis,
         ];
+        let axes = parts.axes.iter_mut().flat_map(|axes| {
+            [
+                &mut axes.second_axis,
+                &mut axes.value_name,
+                &mut axes.second_name,
+                &mut axes.category_name,
+            ]
+        });
+        let values = [
+            &mut self.value_axis,
+            &mut self.value_axis2,
+            &mut self.x_axis,
+        ];
+        let lines = values
+            .into_iter()
+            .flat_map(|axis| &mut axis.reference_lines);
+        let lines = lines.map(|line| &mut line.text);
         let sums = self.summary.iter_mut().map(|sums| &mut sums.text);
         let labels = self.series.iter_mut().map(|style| &mut style.labels.text);
-        parts.into_iter().chain(sums).chain(labels).flatten()
+        let own = own.into_iter().chain(axes).chain(lines);
+        own.chain(sums).chain(labels)
     }
 
     /// Sets the size of the text of a part, in thousandths of a point
@@ -2137,7 +2263,7 @@ impl Chart {
         let old = f64::from(self.text.size.max(1));
         let ratio = f64::from(size) / old;
         self.text.size = size;
-        for t in self.own_texts_mut() {
+        for t in self.own_text_places().flatten() {
             t.size = (f64::from(t.size) * ratio).round().clamp(1.0, 4_000_000.0) as u32;
         }
     }
@@ -2179,22 +2305,14 @@ impl Chart {
 
     /// Whether any part has text of its own (B-013).
     pub fn has_part_text(&self) -> bool {
-        self.part_text != PartText::default()
-            || self.series.iter().any(|s| s.labels.text.is_some())
-            || self
-                .summary
-                .as_ref()
-                .is_some_and(|sums| sums.text.is_some())
+        self.own_texts().next().is_some()
     }
 
     /// Gives every part the text of the chart again, as a chart style
     /// does (B-013).
     pub fn clear_part_text(&mut self) {
+        self.own_text_places().for_each(|own| *own = None);
         self.part_text = PartText::default();
-        self.clear_text(ChartPart::Summary);
-        for style in &mut self.series {
-            style.labels.text = None;
-        }
     }
 
     /// Gives a part the text of the chart again (B-013).
@@ -2203,8 +2321,17 @@ impl Chart {
             ChartPart::Chart => {}
             ChartPart::Title => self.part_text.title = None,
             ChartPart::Legend => self.part_text.legend = None,
-            ChartPart::ValueAxis => self.part_text.value_axis = None,
-            ChartPart::CategoryAxis => self.part_text.category_axis = None,
+            ChartPart::Axis(axis) => *self.axis_text_mut(axis, false) = None,
+            ChartPart::AxisName(axis) => *self.axis_text_mut(axis, true) = None,
+            ChartPart::Reference(axis, i) => {
+                // So that it is not in the text of the labels either.
+                self.axis_text_mut(axis, false);
+                let lines = self.values_on_mut(axis);
+                let lines = lines.map(|axis| &mut axis.reference_lines);
+                if let Some(line) = lines.and_then(|lines| lines.get_mut(i)) {
+                    line.text = None;
+                }
+            }
             ChartPart::Summary => {
                 if let Some(sums) = &mut self.summary {
                     sums.text = None;
@@ -2687,6 +2814,7 @@ mod tests {
             show_name: true,
             show_value: false,
             line: ChartLine::REFERENCE,
+            text: None,
         });
         let json = serde_json::to_value(&chart).unwrap();
         let back: Chart = serde_json::from_value(json.clone()).unwrap();
@@ -2784,6 +2912,56 @@ mod tests {
     }
 
     #[test]
+    fn t121_the_texts_of_the_axes_are_apart() {
+        // C5-chart-panes AC-61. T121.
+        let mut chart = Chart::new(ChartKind::TwoAxis);
+        chart.value_axis.reference_lines = vec![ReferenceLine {
+            kind: ReferenceKind::Average,
+            name: String::new(),
+            show_name: true,
+            show_value: true,
+            line: ChartLine::REFERENCE,
+            text: None,
+        }];
+        let others = [
+            ChartPart::Axis(AxisId::Second),
+            ChartPart::AxisName(AxisId::Value),
+            ChartPart::AxisName(AxisId::Second),
+            ChartPart::Reference(AxisId::Value, 0),
+        ];
+        // In a file of an older Desk they were in the text of the labels, and
+        // stay in it when that of the labels changes.
+        chart.part_text.value_axis = Some(ChartText {
+            size: 20_000,
+            ..chart.text.clone()
+        });
+        let mut json = serde_json::to_value(&chart).unwrap();
+        json["part_text"].as_object_mut().unwrap().remove("axes");
+        let mut chart: Chart = serde_json::from_value(json).unwrap();
+        let sizes = |chart: &Chart| others.map(|part| chart.text_of(part).size);
+        assert_eq!(sizes(&chart), [20_000; 4]);
+        chart.set_text_size(ChartPart::Axis(AxisId::Value), 30_000);
+        assert_eq!(sizes(&chart), [20_000; 4]);
+        for part in others {
+            assert!(chart.has_own_text(part), "{part:?}");
+            chart.clear_text(part);
+            assert!(!chart.has_own_text(part), "{part:?}");
+        }
+        assert_eq!(chart.text_of(ChartPart::Axis(AxisId::Value)).size, 30_000);
+        // The size of the whole chart goes to each, and a style to all.
+        for part in others {
+            chart.set_text_size(part, 5_000);
+        }
+        chart.set_text_size(ChartPart::Chart, 2 * chart.text.size);
+        assert_eq!(sizes(&chart), [10_000; 4]);
+        let json = serde_json::to_value(&chart).unwrap();
+        assert_eq!(serde_json::from_value::<Chart>(json).unwrap(), chart);
+        chart.clear_part_text();
+        assert!(!chart.has_part_text());
+        assert_eq!(sizes(&chart), [chart.text.size; 4]);
+    }
+
+    #[test]
     fn w141_an_interactive_chart_is_kept_and_its_data_sets_are_its_categories() {
         let mut chart = Chart::new(ChartKind::Bar);
         chart.interactive = Some(Interactive {
@@ -2862,6 +3040,7 @@ mod tests {
             show_name: true,
             show_value: true,
             line: ChartLine::REFERENCE,
+            text: None,
         });
         let mut old = serde_json::to_value(&chart).unwrap();
         without(

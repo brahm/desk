@@ -237,6 +237,27 @@ fn t131_the_fills_and_the_pictures_of_a_chart_come_back() {
         (text.underline, text.strikethrough) = (true, true);
         text.set_face(300);
     });
+    // Those of the axes (AC-61).
+    chart.value_axis.title = Some("Money".into());
+    chart.value_axis.reference_lines = vec![desk_chart::ReferenceLine {
+        kind: desk_chart::ReferenceKind::Average,
+        name: "Middle".into(),
+        show_name: true,
+        show_value: true,
+        line: desk_chart::ChartLine::REFERENCE,
+        text: None,
+    }];
+    let axis = desk_chart::AxisId::Value;
+    for (i, part) in [
+        desk_chart::ChartPart::Axis(axis),
+        desk_chart::ChartPart::AxisName(axis),
+        desk_chart::ChartPart::Reference(axis, 0),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        chart.change_text(part, |text| text.background = Some(picture(50 + i as u8)));
+    }
     for (format, document) in [
         (Format::Odt, Document::new_word_processing()),
         (Format::Ods, Document::new_spreadsheet("Sheet", "Table")),

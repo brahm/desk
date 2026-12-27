@@ -9,8 +9,9 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::FontWeight;
-use desk_model::chart::{Chart, ChartPart, ChartText};
+use desk_model::chart::{Chart, ChartKind, ChartPart, ChartText};
 
+use super::axis_tab::name_of;
 use super::controls::{Controls, Numbers};
 use crate::editing::chart_series::drawn_series;
 use crate::fill_rows::{color_row, combo};
@@ -20,7 +21,7 @@ use crate::i18n::{n_, tr};
 use crate::rows;
 use crate::table_pane::toggle;
 
-const NAME: &str = n_("Chart Font");
+pub(super) const NAME: &str = n_("Chart Font");
 
 /// The largest size of the text of a chart, in points.
 const MOST: f64 = 400.0;
@@ -28,25 +29,62 @@ const MOST: f64 = 400.0;
 /// The part whose text the rows show; none for no rows.
 pub(super) type Part = Rc<dyn Fn(&Chart) -> Option<ChartPart>>;
 
+/// What a part of a sort is called, by its own name when it has one.
+fn named(sort: &str, name: &str) -> String {
+    match name {
+        "" => tr(sort),
+        name => format!("{}: {name}", tr(sort)),
+    }
+}
+
+/// What a part of a chart is called.
+pub(crate) fn part_name(chart: &Chart, part: ChartPart) -> String {
+    match part {
+        ChartPart::Chart => tr("Whole Chart"),
+        ChartPart::Title => tr("Title"),
+        ChartPart::Legend => tr("Legend"),
+        ChartPart::Axis(axis) => tr(name_of(chart, axis)),
+        ChartPart::AxisName(axis) => {
+            let name = match chart.values_on(axis) {
+                Some(axis) => &axis.title,
+                None => &chart.category_axis.title,
+            };
+            named("Axis Name", name.as_deref().unwrap_or_default())
+        }
+        ChartPart::Reference(axis, i) => {
+            let lines = chart.values_on(axis).map(|axis| &axis.reference_lines);
+            let line = lines.and_then(|lines| lines.get(i));
+            named("Reference Line", line.map_or("", |line| &line.name))
+        }
+        ChartPart::Summary => tr("Summary Labels"),
+        ChartPart::Series(s) => chart.series_name(s).to_owned(),
+    }
+}
+
 /// The parts of a chart with a text of their own, and their names. A chart
 /// with no axes lists none; a chart of points lists the series that it plots,
 /// as its legend does.
 fn parts(chart: &Chart) -> Vec<(ChartPart, String)> {
-    let axes = !chart.kind.is_round();
-    let sums = chart.summary.is_some() && chart.kind.is_stacked();
-    let named = [
-        (ChartPart::Chart, n_("Whole Chart"), true),
-        (ChartPart::Title, n_("Title"), true),
-        (ChartPart::Legend, n_("Legend"), true),
-        (ChartPart::ValueAxis, n_("Value Axis"), axes),
-        (ChartPart::CategoryAxis, n_("Category Axis"), axes),
-        (ChartPart::Summary, n_("Summary Labels"), sums),
-    ];
-    let named = named.into_iter().filter(|(.., there)| *there);
-    let named = named.map(|(part, name, _)| (part, tr(name)));
-    let series = drawn_series(chart).into_iter();
-    let series = series.map(|s| (ChartPart::Series(s), chart.series_name(s).to_owned()));
-    named.chain(series).collect()
+    let mut parts = vec![ChartPart::Chart, ChartPart::Title, ChartPart::Legend];
+    for axis in chart.axes() {
+        parts.push(ChartPart::Axis(*axis));
+        let values = chart.values_on(*axis);
+        let name = values.map_or(&chart.category_axis.title, |axis| &axis.title);
+        // A radar draws no names of its axes.
+        if name.is_some() && chart.kind != ChartKind::Radar {
+            parts.push(ChartPart::AxisName(*axis));
+        }
+        let lines = values.map_or(0, |axis| axis.reference_lines.len());
+        parts.extend((0..lines).map(|i| ChartPart::Reference(*axis, i)));
+    }
+    if chart.summary.is_some() && chart.kind.is_stacked() {
+        parts.push(ChartPart::Summary);
+    }
+    parts.extend(drawn_series(chart).into_iter().map(ChartPart::Series));
+    parts
+        .into_iter()
+        .map(|part| (part, part_name(chart, part)))
+        .collect()
 }
 
 /// Chart Font of the Chart tab: the text of the whole chart, or of the part

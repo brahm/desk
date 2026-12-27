@@ -454,6 +454,10 @@ fn b_352_other_programs_draw_the_axes_of_a_chart() {
         text.background = Some(CellFill::Color(Rgba::rgb(255, 250, 220)));
         text.set_face(300);
     });
+    // The name of an axis is in a text of its own (C5-chart-panes AC-61).
+    worded.value_axis.title = Some("Money".into());
+    let name = desk_model::chart::ChartPart::AxisName(desk_model::chart::AxisId::Value);
+    worded.change_text(name, |text| text.italic = true);
     // The frame of the chart is 300 by 200 points (C5-chart-panes AC-58).
     worded.legend_look.place = Some([0.5, 0.25, 0.4].map(desk_model::table::Num));
     let words = chart_object("words", worded);
@@ -461,6 +465,9 @@ fn b_352_other_programs_draw_the_axes_of_a_chart() {
         attributes(&words, "<chart:legend"),
         &["svg:x=\"150pt\"", "svg:y=\"50pt\""],
     );
+    let italic = "fo:font-style=\"italic\"";
+    has(style_named(&words, "y-title"), &[italic]);
+    assert!(!style_named(&words, "y").contains(italic));
     has(
         style_named(&words, "title"),
         &[
