@@ -154,7 +154,7 @@ T150	3.9 Text and styles	Dictation 🤖🌐	Only 15	15.4	D-001	Out: AI, online o
 T151	3.9 Text and styles	Predictive text 🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Predictive text
 T152	3.9 Text and styles	Translation 🌐🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Translation
 T153	3.9 Text and styles	Equations 🧩 (in '09)	Different	15.4	D-001	In	Done	-	C2	LaTeX/MathML equations
-T154	3.9 Text and styles	Links on text and objects	Different	15.4	D-001	In	Started	-	C3	Links of the text and of objects, with the badge of an object (D-204); links in part of the text of a cell come with C4 (B-317)
+T154	3.9 Text and styles	Links on text and objects	Different	15.4	D-001	In	Done	-	C3	Links of the text, of a part of the text of a cell (D-211) and of objects, with the badge of an object (D-204)
 T155	3.10 Objects: images, shapes, media	Images 🌐💲 (in 15)	Different	15.4	D-001	In	Done	-	C2	PNG, JPEG, SVG, HEIC and PDF, with the mask and Replace
 T156	3.10 Objects: images, shapes, media	Remove background 🤖 (in 15)	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	C2	That of the 15 uses AI; the Instant Alpha of Writer holds
 T157	3.10 Objects: images, shapes, media	Image adjustments	Different	15.4	D-001	In	Done	-	C2	Adjust Image of Writer
@@ -162,7 +162,7 @@ T158	3.10 Objects: images, shapes, media	Image gallery	Only 15	15.4	D-001	In	Don
 T159	3.10 Objects: images, shapes, media	AI for images 🤖🌐💲	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	AI for images
 T160	3.10 Objects: images, shapes, media	Shapes 🤖💲 (in 15)	Different	15.4	D-001	In	Done	-	C2	The shape library, My Shapes, and shapes combined and broken apart
 T161	3.10 Objects: images, shapes, media	Edit points and curves	Equal	Equal in both	-	In	Done	-	C2	The points of a shape and the pen
-T162	3.10 Objects: images, shapes, media	Lines and connections	Equal	Equal in both	-	In	Done	the window changes (D-008)	C2	Connections of Writer, with the ten line ends and the ten patterns of iWork 16.0
+T162	3.10 Objects: images, shapes, media	Lines and connections	Equal	Equal in both	-	In	Done	-	C2	Connections of Writer, with the ten line ends and the ten patterns of iWork 16.0, on a sheet too (B-124-shapes-and-lines)
 T163	3.10 Objects: images, shapes, media	3D objects (USDZ)	Only 15	15.4	D-001	In	Done	-	C2	A 3D object on a sheet, turned by its handle and played, as in Desk Writer
 T164	3.10 Objects: images, shapes, media	Drawings (Apple Pencil)	Only 15	15.4	D-001	In	Done	-	C2	Freehand drawing on a sheet, with the tools of Desk Writer
 T165	3.10 Objects: images, shapes, media	Sound and video	Different	15.4	D-001	In	Done	-	C2	Sound and movie of Writer, with recording and trimming
@@ -177,7 +177,7 @@ T173	3.11 Review and search	Find and replace	Different	15.4, plus what the '09 d
 T174	3.11 Review and search	Comments	Different	15.4	D-001	In	Done	-	C3	Comments on a cell, an object, the text of a box and the sheet itself, kept in ODS. In print: T5 (T035)
 T175	3.11 Review and search	Author name and color	Only 15	15.4	D-001	In	Done	-	C3	The author of Preferences, and View > Author Color, kept in ODS (B-169)
 T176	3.11 Review and search	Change tracking	Equal	Equal in both	-	Not applicable to GNOME (D-005)	Not applicable	-	-	Neither version has change tracking in Numbers
-T177	3.11 Review and search	Spelling and grammar	Equal	Equal in both	-	In	Done	the window changes (D-008)	C3	Spelling of Writer, as a page of the sidebar, also in the text of cells (D-212)
+T177	3.11 Review and search	Spelling and grammar	Equal	Equal in both	-	In	Done	-	C3	The page of the sidebar as mockup 417 draws it, also for the text of cells (D-212)
 T178	3.11 Review and search	Dictionary and lookup 🌐 (in both)	Equal	Equal in both	-	Out: AI, online or paid (D-004)	Out of scope	-	-	Dictionary and lookup (online)
 T179	3.11 Review and search	Writing Tools (AI) 🤖🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Writing Tools
 T180	3.12 Collaboration, cloud, automation and accessibility	Real-time collaboration 🌐 (in both) 💲 (in 15)	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Collaboration
