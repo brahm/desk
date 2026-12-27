@@ -607,6 +607,20 @@ fn sf13_ac2_a_range_finds_its_sheet_by_the_name_in_the_file() {
     assert_eq!(document.sheet_objects(sheets[1].id).len(), 1);
 }
 
+/// The name of a sheet can have the signs that an address has.
+#[test]
+fn sf13_ac2_the_tables_of_a_sheet_named_with_a_colon_come_back() {
+    let mut editor = Editor::new(spreadsheet());
+    let sheet = editor.document().sheets().unwrap()[0].id;
+    editor
+        .edit("Rename", |edit| edit.rename_sheet(sheet, "Rob's: $A$1:.B2"))
+        .unwrap();
+    let document = editor.document();
+    let bytes = write_ods_with_thumbnail(document, None).unwrap();
+    let read = read_ods(&bytes, "Sheet", "Table").unwrap();
+    assert_eq!(content(&read), content(document));
+}
+
 #[test]
 fn sf13_ac8_ranges_past_the_used_columns_pay_for_their_tables() {
     // A column of 10,000 values, and many tables of Desk over the column

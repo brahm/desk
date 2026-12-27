@@ -408,6 +408,8 @@ To make a new table from part of another, select its cells and drag them out ont
 
 The *Table* tab sets the number of header rows, header columns and footer rows, repeats the header rows on each page, alternates the colour of rows, shows the table's title, and turns the table from right to left. <kbd>Alt</kbd> with an arrow key adds a row or column on that side. Merge selected cells, or split them, from the menu of the cells. *Lock* keeps a table from changes.
 
+With cells selected, <kbd>Alt</kbd>+<kbd>Delete</kbd> deletes their rows and <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Delete</kbd> their columns. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> selects the whole rows, and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> the whole columns. <kbd>Ctrl</kbd> with an arrow key goes to the first or the last cell with something in it on that side, and <kbd>Shift</kbd> takes the selection along. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd> merges the cells. The menu of the cells fills them from their first row or column, or from the ones beside them. *Search Commands* also finds *Fit Width to Content*, *Fit Height to Content* and the two that make rows and columns even.
+
 ### Cell formats
 
 The *Cell* tab sets the format of the numbers: number, currency, percentage, fraction, scientific, date and time, duration, or a custom format of your own, as well as the borders and fill of the cells. *Conditional Highlighting* colours cells by their value, such as negative numbers in red.

@@ -57,12 +57,12 @@ T053	3.4 Tables: structure	Create a table from cells	Only 15	15.4	D-001	In	Missi
 T054	3.4 Tables: structure	Header and footer rows and columns	Equal	Equal in both	-	In	Started	-	C4	Up to 5 headers in the engine (desk-table) and in Writer; missing in Tables (NTAB-19)
 T055	3.4 Tables: structure	Freeze headers	Equal	Equal in both	-	In	Missing	-	C4	Freeze headers (NTAB-20)
 T056	3.4 Tables: structure	Repeat headers when printing	Equal	Equal in both	-	In	Missing	-	C4	Repeat headers when printing
-T057	3.4 Tables: structure	Add and delete rows and columns	Equal	Equal in both	-	In	Partial	-	C4	Alt+arrows add rows and columns; deleting and several at once come in phase 3
+T057	3.4 Tables: structure	Add and delete rows and columns	Equal	Equal in both	-	In	Done	-	C4	Alt and the arrows add as many rows or columns as are selected, and Alt+Delete and Shift+Alt+Delete delete them, in the three apps (B-122)
 T058	3.4 Tables: structure	Move rows and columns by dragging	Equal	Equal in both	-	In	Started	-	C4	Moving rows and columns exists in the engine; missing on screen in Tables
 T059	3.4 Tables: structure	Transpose rows and columns	Only 15	15.4	D-001	In	Missing	-	T2	Transpose
 T060	3.4 Tables: structure	Hide and show	Equal	Equal in both	-	In	Missing	-	T2	Hide rows and columns (NTAB-23)
-T061	3.4 Tables: structure	Resize rows and columns	Equal	Equal in both	-	In	Started	-	C4	Resize in the engine and in Writer; missing in Tables
-T062	3.4 Tables: structure	Merge cells	Equal	Equal in both	-	In	Started	-	C4	Merge in the engine and in Writer
+T061	3.4 Tables: structure	Resize rows and columns	Equal	Equal in both	-	In	Started	-	C4	Fit to content and Distribute, in Search Commands (B-122); the size by the bars and the fields of the Table tab are the next steps of part 5 of C4
+T062	3.4 Tables: structure	Merge cells	Equal	Equal in both	-	In	Done	-	C4	Merge Cells and Unmerge Cells, with their keys, in the three apps (B-122)
 T063	3.4 Tables: structure	Split cells	Only '09	'09, in the form of the 15	D-002	In	Started	-	C4	Split cells in the engine and in Writer
 T064	3.4 Tables: structure	Table name	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found the name hidden in a new table and no key that goes to it (B-136)	done	Table name (NTAB-09)
 T065	3.4 Tables: structure	Table outline, grid and cell borders	Different	15.4	D-001	In	Started	-	C4	Borders per segment in the engine; the ready-made border styles of the 15 are missing
@@ -71,14 +71,14 @@ T067	3.4 Tables: structure	Font size of the whole table	Only 15	15.4	D-001	In	Mi
 T068	3.4 Tables: structure	Table styles	Different	15.4	D-001	In	Missing	-	C4	Table styles (phase 5)
 T069	3.4 Tables: structure	Copy and paste style	Equal	Equal in both	-	In	Done	-	done	One Copy Style and one Paste Style for the text, the objects, the cells and the charts, done with S085 (B-126)
 T070	3.4 Tables: structure	Lock table	Equal	Equal in both	-	In	Started	-	C4	Locking objects exists in Writer
-T071	3.4 Tables: structure	Table direction (bidi)	Only 15	15.4	D-001	In	Missing	-	C4	Right-to-left table
+T071	3.4 Tables: structure	Table direction (bidi)	Only 15	15.4	D-001	In	Done	-	C4	Reverse Table Direction and the switch of the Table tab, in the three apps (B-122)
 T072	3.4 Tables: structure	Move objects when the table grows	Only '09	'09, in the form of the 15	D-002	In	Missing	-	C4	Push objects away when the table grows (NTAB-15); checked in Numbers 15.4: the 15 does not have the option
 T073	3.4 Tables: structure	Copy a table between apps	Equal	Equal in both	-	In	Started	-	C4	Copy cells as tab-separated text in Writer; copying the table between apps is missing
-T074	3.5 Cells: content, formats and controls	Type and edit in cells	Equal	Equal in both	-	In	Started	-	C4	Typing and editing cells exists in Writer; Tables does not connect the cells to the engine yet
+T074	3.5 Cells: content, formats and controls	Type and edit in cells	Equal	Equal in both	-	In	Started	-	C4	Cells are typed in where they are (B-317), and Ctrl and the arrows go to the first and the last value (B-122); the other keys of cells are part 9 of C4
 T075	3.5 Cells: content, formats and controls	Return key moves to the next cell	Only '09	'09, in the form of the 15	D-002	In	Started	-	C4	Return goes to the cell below on a sheet and makes a new line in the text of a cell elsewhere, as iWork 16.0; Return Moves to Next Cell, the checkbox that Numbers '09 has for each table, changes it (D-211). Saving the option in the file is left
 T076	3.5 Cells: content, formats and controls	Autocomplete with the values of the column	Equal	Equal in both	-	In	Started	-	C4	Suggestions from the column in Writer
 T077	3.5 Cells: content, formats and controls	Magic Fill 🤖💲	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Magic Fill (AI, subscription)
-T078	3.5 Cells: content, formats and controls	Autofill	Equal	Equal in both	-	In	Started	-	C4	Fill in the engine and in Writer
+T078	3.5 Cells: content, formats and controls	Autofill	Equal	Equal in both	-	In	Started	-	C4	Autofill Cells has its six commands, from the four sides, the row above and the column before (B-122); the handle and the mode of Autofill are the next step of part 5 of C4
 T079	3.5 Cells: content, formats and controls	Copy, move, paste values	Equal	Equal in both	-	In	Started	-	C4	Copy and paste in Writer; pasting values and moving formulas are missing (NFOR-13)
 T080	3.5 Cells: content, formats and controls	Clear	Equal	Equal in both	-	In	Started	-	C4	Clear in the engine
 T081	3.5 Cells: content, formats and controls	Highlight the row and column under the pointer	Only 15	15.4	D-001	In	Missing	-	C4	Highlight the row and column under the pointer

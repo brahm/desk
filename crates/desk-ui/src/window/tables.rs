@@ -9,7 +9,7 @@
 use std::rc::Rc;
 
 use desk_model::chart::ChartKind;
-use desk_model::table::FillDirection;
+use desk_model::table::{FillDirection, Step};
 use gtk::prelude::*;
 use gtk::{gio, glib};
 
@@ -17,7 +17,7 @@ use super::DocumentWindow;
 use crate::editing::TextEditor;
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 21] = [
+pub(super) const TABLE_ACTIONS: [&str; 32] = [
     "insert-table",
     "insert-chart",
     "insert-chart-kind",
@@ -33,6 +33,17 @@ pub(super) const TABLE_ACTIONS: [&str; 21] = [
     "table-sort-descending",
     "table-fill-down",
     "table-fill-right",
+    "table-fill-up",
+    "table-fill-left",
+    "table-fill-from-above",
+    "table-fill-from-before",
+    "table-fit-row",
+    "table-fit-column",
+    "table-insert-date",
+    "table-insert-time",
+    "table-reverse",
+    "table-select",
+    "table-wrap",
     "table-clear-cells",
     "table-auto-align",
     "table-distribute-rows",
@@ -67,7 +78,7 @@ type EditorAction = fn(&TextEditor);
 
 impl DocumentWindow {
     pub(super) fn add_table_actions(self: &Rc<Self>) {
-        let simple: [(&str, EditorAction); 18] = [
+        let simple: [(&str, EditorAction); 27] = [
             ("insert-table", TextEditor::insert_table),
             ("insert-chart", |e| e.insert_chart(ChartKind::Column)),
             ("table-add-row-above", |e| e.add_rows(false)),
@@ -82,6 +93,17 @@ impl DocumentWindow {
             ("table-sort-descending", |e| e.sort_rows(false)),
             ("table-fill-down", |e| e.fill_cells(FillDirection::Down)),
             ("table-fill-right", |e| e.fill_cells(FillDirection::Right)),
+            ("table-fill-up", |e| e.fill_cells(FillDirection::Up)),
+            ("table-fill-left", |e| e.fill_cells(FillDirection::Left)),
+            ("table-fill-from-above", |e| e.fill_cells_from_beside(true)),
+            ("table-fill-from-before", |e| {
+                e.fill_cells_from_beside(false);
+            }),
+            ("table-fit-row", |e| e.fit_cells(true)),
+            ("table-fit-column", |e| e.fit_cells(false)),
+            ("table-insert-date", |e| e.insert_now_in_cell(false)),
+            ("table-insert-time", |e| e.insert_now_in_cell(true)),
+            ("table-reverse", TextEditor::reverse_table),
             ("table-clear-cells", |e| e.clear_cells(true)),
             ("table-auto-align", |e| e.align("auto")),
             ("table-distribute-rows", |e| e.distribute_cells(true)),
@@ -97,6 +119,23 @@ impl DocumentWindow {
             });
             self.actions.add_action(&action);
         }
+        let weak = Rc::downgrade(self);
+        let action = gio::SimpleAction::new("table-select", Some(glib::VariantTy::STRING));
+        action.connect_activate(move |_, parameter| {
+            let what = parameter.and_then(|p| p.get::<String>());
+            if let Some((what, editor)) = what.zip(weak.upgrade().and_then(|this| this.editor())) {
+                select(&editor, &what);
+            }
+        });
+        self.actions.add_action(&action);
+        let weak = Rc::downgrade(self);
+        let action = gio::SimpleAction::new_stateful("table-wrap", None, &false.to_variant());
+        action.connect_activate(move |_, _| {
+            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                editor.toggle_cells_wrap();
+            }
+        });
+        self.actions.add_action(&action);
         let weak = Rc::downgrade(self);
         let action = gio::SimpleAction::new("insert-chart-kind", Some(glib::VariantTy::STRING));
         action.connect_activate(move |_, parameter| {
@@ -138,6 +177,23 @@ impl DocumentWindow {
         });
         self.actions.add_action(&action);
     }
+}
+
+/// Selects what a value of `win.table-select` names.
+fn select(editor: &TextEditor, what: &str) {
+    let (extend, end) = match what.strip_prefix("to-") {
+        Some(end) => (true, end),
+        None => (false, what),
+    };
+    let step = match end {
+        "row" => return editor.select_whole(true),
+        "column" => return editor.select_whole(false),
+        "first-in-row" => Step::Left,
+        "last-in-row" => Step::Right,
+        "first-in-column" => Step::Up,
+        _ => Step::Down,
+    };
+    editor.select_end(step, extend);
 }
 
 /// The Chart submenu of the Insert menu: the kinds in 2D and in 3D.

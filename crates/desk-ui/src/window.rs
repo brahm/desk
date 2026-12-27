@@ -1891,6 +1891,11 @@ impl DocumentWindow {
         }
         let alignment = editor.alignment(&format);
         formatting::set_state(&self.actions, "align", alignment.to_variant());
+        formatting::set_state(
+            &self.actions,
+            "table-wrap",
+            editor.cells_wrap().to_variant(),
+        );
         let is_rtl = format.paragraph.direction.is_rtl()
             && !format.paragraphs_differ(|t| t.paragraph.direction);
         formatting::set_state(&self.actions, "text-direction", is_rtl.to_variant());
@@ -6272,7 +6277,14 @@ pub fn cells_menu(profile: &Profile) -> gio::Menu {
     let cells = section(&["win.table-merge-cells"]);
     cells.append_submenu(
         Some(&tr("Auto_fill Cells")),
-        &section(&["win.table-fill-down", "win.table-fill-right"]),
+        &section(&[
+            "win.table-fill-right",
+            "win.table-fill-left",
+            "win.table-fill-down",
+            "win.table-fill-up",
+            "win.table-fill-from-above",
+            "win.table-fill-from-before",
+        ]),
     );
     menu.append_section(None, &cells);
     let mut sort = vec!["win.table-sort-ascending", "win.table-sort-descending"];

@@ -870,6 +870,46 @@ pub fn table_size(document: &Document, table: &Table, system: &mut TextSystem) -
     })
 }
 
+/// The width that a column needs for the text of each of its cells to stay
+/// in one line, in points. None when nothing in them shows. The cells merged
+/// with those of other columns do not count.
+pub fn column_need(
+    document: &Document,
+    table: &Table,
+    col: u32,
+    system: &mut TextSystem,
+) -> Option<f32> {
+    crate::with_vertical(document, system, |system| {
+        let mut open = table.clone();
+        let alone = |row: &u32| {
+            let span = table.span(*row, col);
+            (span.row, span.col, span.cols) == (*row, col, 1)
+        };
+        let rows: Vec<u32> = (0..table.rows()).filter(alone).collect();
+        for row in &rows {
+            if open.cell(*row, col).style.wrap {
+                open.cell_mut(*row, col).style.wrap = false;
+            }
+        }
+        let locale = document.locale();
+        let values = table.values(desk_model::table::now(), &locale);
+        let numbers = FieldValues::default();
+        let cols: Vec<f32> = (0..=table.cols()).map(|col| col as f32).collect();
+        let look = Cells::new((document, &open), &locale, &values, &numbers, None, &cols);
+        let needs = rows.iter().map(|row| {
+            let cell = look.prepare(*row, col, system);
+            let own = cell_objects(document, table.cell(*row, col), f32::MAX);
+            let objects = own.into_iter().map(|(_, width, _)| width);
+            let text = lines_width(&cell.lines) + lines_width(&cell.symbol);
+            let content = objects.fold(text, f32::max);
+            (content, content + 2.0 * cell.pad)
+        });
+        (needs.filter(|(content, _)| *content > 0.0))
+            .map(|(_, need)| need)
+            .reduce(f32::max)
+    })
+}
+
 /// A line of text of a chart, laid out.
 #[derive(Clone, Debug)]
 pub struct ChartLabel {

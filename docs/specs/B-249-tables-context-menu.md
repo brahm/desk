@@ -24,8 +24,8 @@ Inspector and Delete Table.
   - Cut, Copy, Paste, Paste Formula Results, Clear;
   - Add Row Above, Add Row Below, Delete Row;
   - Add Column Before, Add Column After, Delete Column;
-  - Merge Cells, and the submenu Autofill Cells with Autofill Down and
-    Autofill Right;
+  - Merge Cells, and the submenu Autofill Cells with the four directions
+    and the two that copy the row above and the column before;
   - Sort Ascending, Sort Descending, Show Highlighting Rules…;
   - Add Comment.
 - AC-2. One function of `desk-ui` builds the menu of cells of the three

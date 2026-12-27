@@ -15,7 +15,7 @@
 //! the keys the same way and the rules can be tested without a window; the
 //! apps only turn keys into [`Step`]s and act on the [`Landing`].
 
-use crate::{Area, CellText, LastCellTab, Table};
+use crate::{Area, CellText, LastCellTab, Table, Value, Values};
 
 /// A move of the cell in focus, as a key asks for it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -110,6 +110,25 @@ impl<T: CellText> Table<T> {
         // Onto a merged cell, at its first cell.
         let span = self.span(r, c);
         Landing::Cell(span.row, span.col)
+    }
+
+    /// The first or the last cell that holds something in the row or the
+    /// column of the cell at `from`: the first of the row for
+    /// [`Step::Left`], the last of the column for [`Step::Down`]. None when
+    /// they are all empty.
+    pub fn end_value(&self, from: (u32, u32), step: Step, values: &Values) -> Option<(u32, u32)> {
+        let holds = |&(row, col): &(u32, u32)| {
+            !self.is_covered(row, col)
+                && (!self.cell(row, col).content.is_empty()
+                    || *values.get(row, col) != Value::Empty)
+        };
+        let (row, col) = from;
+        match step {
+            Step::Left | Step::Previous => (0..self.cols()).map(|c| (row, c)).find(holds),
+            Step::Right | Step::Next => (0..self.cols()).rev().map(|c| (row, c)).find(holds),
+            Step::Up => (0..self.rows()).map(|r| (r, col)).find(holds),
+            Step::Down => (0..self.rows()).rev().map(|r| (r, col)).find(holds),
+        }
     }
 }
 

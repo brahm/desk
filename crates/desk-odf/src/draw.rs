@@ -643,12 +643,13 @@ impl DrawObject {
                 .flat_map(Paragraph::objects)
                 .flat_map(Self::embedded)
                 .collect(),
+            DrawKind::Table(table) => table.objects().flat_map(Self::embedded).collect(),
             _ => Vec::new(),
         }
     }
 
-    /// The pictures of the package that it and the objects of a group
-    /// link to.
+    /// The pictures of the package that it, the objects of a group and
+    /// those in its text or its cells link to.
     pub fn hrefs(&self) -> Vec<&str> {
         match &self.kind {
             DrawKind::Image { href, fallback, .. } => std::iter::once(href.as_str())
@@ -671,6 +672,7 @@ impl DrawObject {
                 .collect(),
             DrawKind::Group(objects) => objects.iter().flat_map(Self::hrefs).collect(),
             DrawKind::Object { href, .. } => vec![href.as_str()],
+            DrawKind::Table(table) => table.objects().flat_map(Self::hrefs).collect(),
             _ if !self.text.is_empty() => self
                 .text
                 .iter()

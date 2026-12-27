@@ -146,39 +146,39 @@ NS-0112	Table	Add Row Above	Option-Up	In	NTAB-16 T057	mapped	C4	Insert > Row Abo
 NS-0113	Table	Add Row Below	Option-Down	In	NTAB-16 T057	mapped	C4	Insert > Row Below and the context menu (Alt+Down)	same	test	-	-
 NS-0114	Table	Add Column Before	Option-Left	In	NTAB-16 T057	mapped	C4	Insert > Column Before and the context menu (Alt+Left)	same	test	-	With a header cell selected the item reads Add Header Column Before
 NS-0115	Table	Add Column After	Option-Right	In	NTAB-16 T057	mapped	C4	Insert > Column After and the context menu (Alt+Right)	same	test	-	-
-NS-0116	Table	Delete Row	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Row	differs	test	B-136	It deletes the rows of the cells selected; no key in Desk
-NS-0117	Table	Delete Column	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Column	differs	test	B-136	It deletes the columns of the cells selected; no key in Desk
+NS-0116	Table	Delete Row	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
+NS-0117	Table	Delete Column	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
 NS-0118	Table	Header Rows > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer > Header Rows (− and +)	moved	screen	B-136	Whether Desk stops at 5 was not run
 NS-0119	Table	Freeze Header Rows	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	-
 NS-0120	Table	Header Columns > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer > Header Columns (− and +)	moved	screen	B-136	The menu goes to 5, and a count that would leave no body column is inactive; whether Desk stops at 5 was not run
 NS-0121	Table	Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	-
 NS-0122	Table	Footer Rows > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer > Footer Rows (− and +)	moved	screen	B-136	-
-NS-0123	Table	Resize Row to Fit Content	-	In	NTAB-21 T061	mapped	C4	-	planned	rule	-	-
-NS-0124	Table	Resize Column to Fit Content	-	In	NTAB-21 T061	mapped	C4	-	planned	rule	-	-
-NS-0125	Table	Distribute Rows Evenly	-	In	NTAB-21 T061	mapped	C4	-	planned	rule	-	-
-NS-0126	Table	Distribute Columns Evenly	-	In	NTAB-21 T061	mapped	C4	-	planned	rule	-	-
+NS-0123	Table	Resize Row to Fit Content	-	In	NTAB-21 T061	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
+NS-0124	Table	Resize Column to Fit Content	-	In	NTAB-21 T061	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
+NS-0125	Table	Distribute Rows Evenly	-	In	NTAB-21 T061	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
+NS-0126	Table	Distribute Columns Evenly	-	In	NTAB-21 T061	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
 NS-0127	Table	Hide Row	-	In	NTAB-23 T060	mapped	T2	-	planned	rule	-	-
 NS-0128	Table	Unhide All Rows	-	In	NTAB-23 T060	mapped	T2	-	planned	rule	-	-
 NS-0129	Table	Hide Column	-	In	NTAB-23 T060	mapped	T2	-	planned	rule	-	-
 NS-0130	Table	Unhide All Columns	-	In	NTAB-23 T060	mapped	T2	-	planned	rule	-	-
-NS-0131	Table	Select > Row	Option-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-0132	Table	Select > Column	Ctrl-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-0133	Table	Select > First Value in Row, Last Value in Row	Option-Cmd-Left, Option-Cmd-Right	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-0134	Table	Select > First Value in Column, Last Value in Column	Option-Cmd-Up, Option-Cmd-Down	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-0135	Table	Select > Extend to First Value in Row, to Last Value in Row	Option-Shift-Cmd-Left, Option-Shift-Cmd-Right	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-0136	Table	Select > Extend to First Value in Column, to Last Value in Column	Option-Shift-Cmd-Up, Option-Shift-Cmd-Down	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
+NS-0131	Table	Select > Row	Option-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Alt+Enter (D-214)
+NS-0132	Table	Select > Column	Ctrl-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Shift+Alt+Enter (D-214)
+NS-0133	Table	Select > First Value in Row, Last Value in Row	Option-Cmd-Left, Option-Cmd-Right	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+NS-0134	Table	Select > First Value in Column, Last Value in Column	Option-Cmd-Up, Option-Cmd-Down	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+NS-0135	Table	Select > Extend to First Value in Row, to Last Value in Row	Option-Shift-Cmd-Left, Option-Shift-Cmd-Right	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+NS-0136	Table	Select > Extend to First Value in Column, to Last Value in Column	Option-Shift-Cmd-Up, Option-Shift-Cmd-Down	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 NS-0137	Table	Autofill Cells > Autofill	Cmd-\	In	NCEL-04 T078	mapped	C4	-	planned	rule	-	-
-NS-0138	Table	Autofill Cells > Autofill Right, Left, Down, Up	-	In	NCEL-04 T078	mapped	C4	-	planned	rule	-	-
-NS-0139	Table	Autofill Cells > Autofill from Row Above	Option-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	-	planned	rule	-	-
-NS-0140	Table	Autofill Cells > Autofill from Column Before	Ctrl-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	-	planned	rule	-	-
+NS-0138	Table	Autofill Cells > Autofill Right, Left, Down, Up	-	In	NCEL-04 T078	mapped	C4	Context menu of the cells > Autofill Cells	same	test	-	B-122-rows-columns-bars AC-3 (D-214)
+NS-0139	Table	Autofill Cells > Autofill from Row Above	Option-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Alt+\ (D-214)
+NS-0140	Table	Autofill Cells > Autofill from Column Before	Ctrl-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Ctrl+Alt+\ (D-214)
 NS-0141	Table	Magic Fill	Shift-Cmd-E	Out	T077	-	-	-	out	rule	-	-
-NS-0142	Table	Insert Current Date	Ctrl-Shift-Cmd-D	In	NXVI-22 T074	added	C4	-	planned	rule	-	-
-NS-0143	Table	Insert Current Time	Ctrl-Shift-Cmd-T	In	NXVI-22 T074	added	C4	-	planned	rule	-	-
-NS-0144	Table	Merge Cells	Ctrl-Cmd-M	In	NCEL-08 T062	mapped	C4	Format pane > Cell > Merge Cells, a row that does nothing yet	planned	rule	-	-
-NS-0145	Table	Unmerge Cells	Ctrl-Shift-Cmd-M	In	NCEL-08 T062	mapped	C4	-	planned	rule	-	-
+NS-0142	Table	Insert Current Date	Ctrl-Shift-Cmd-D	In	NXVI-22 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-5. Ctrl+Shift+Alt+D (D-214)
+NS-0143	Table	Insert Current Time	Ctrl-Shift-Cmd-T	In	NXVI-22 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-5. Ctrl+Shift+Alt+H (D-214)
+NS-0144	Table	Merge Cells	Ctrl-Cmd-M	In	NCEL-08 T062	mapped	C4	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
+NS-0145	Table	Unmerge Cells	Ctrl-Shift-Cmd-M	In	NCEL-08 T062	mapped	C4	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
 NS-0146	Table	Transpose Rows and Columns	-	In	NXVI-12 T059	added	T2	-	planned	rule	-	-
-NS-0147	Table	Reverse Table Direction	-	In	NGNM-08 NXVI-13 T071	added	C4	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows after Transpose Rows and Columns once Numbers is reopened. The columns then run from right to left, the header column and the numbers of the rows go to the right, and the table keeps its place on the sheet
-NS-0148	Table	Wrap Text	-	In	NCEL-05 T083	mapped	C4	Format pane > Cell > Wrap Text in Cell, a row that does nothing yet	planned	rule	-	-
+NS-0147	Table	Reverse Table Direction	-	In	NGNM-08 NXVI-13 T071	added	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-5 (D-214)
+NS-0148	Table	Wrap Text	-	In	NCEL-05 T083	mapped	C4	Search Commands; Format pane > Text > Wrap Text in Cell	same	test	-	B-122-rows-columns-bars AC-5 (D-214)
 NS-0149	Organize	Apply Sort Rules	Shift-Cmd-R	In	NTAB-24 T096	mapped	T3	-	planned	rule	-	-
 NS-0150	Organize	Show Sort Options	-	In	NTAB-24 T009 T096	mapped	T3	Inspector > Data > Sort, inactive	planned	rule	-	-
 NS-0151	Organize	Sort Groups (submenu)	-	In	NXVI-34 T100	added	T3	-	planned	rule	-	Empty with no categories: its items were not read
@@ -1653,13 +1653,13 @@ NS-1579	Keys: Tables	Add a row below the selected cells	Option-Down Arrow	In	NTA
 NS-1580	Keys: Tables	Add a column to the right of the selected cells	Option-Right Arrow	In	NTAB-16 T057	mapped	C4	Alt+Right	same	test	-	-
 NS-1581	Keys: Tables	Add a column to the left of the selected cells	Option-Left Arrow	In	NTAB-16 T057	mapped	C4	Alt+Left	same	test	-	-
 NS-1582	Keys: Tables	Add or remove rows and columns with content	Option-drag in the bottom-right corner of the table	In	NTAB-07 NTAB-16 T057	mapped	C4	-	planned	rule	-	-
-NS-1583	Keys: Tables	Delete selected rows	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	-	absent	screen	B-136	No key; the context menu of the cells deletes the rows
-NS-1584	Keys: Tables	Delete selected columns	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	-	absent	screen	B-136	No key; the context menu of the cells deletes the columns
+NS-1583	Keys: Tables	Delete selected rows	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
+NS-1584	Keys: Tables	Delete selected columns	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
 NS-1585	Keys: Tables	Insert a row at the bottom of the table	Select a cell in the bottom row, then press Return	In	NTAB-14 NTAB-16 T075	mapped	C4	-	planned	rule	-	Return in the last row adds a row
 NS-1586	Keys: Tables	Insert a column on the right of the table	Select a cell in the right-most column, then press Tab	In	NTAB-14 NTAB-16 T075	mapped	C4	-	planned	rule	-	Tab in the last column adds a column
 NS-1587	Keys: Tables	Select an entire row or column	Click the table, then click the letter for the column or the number for the row	In	NTAB-07 NTAB-13 T074	mapped	C4	-	planned	rule	-	-
-NS-1588	Keys: Tables	Select all rows that intersect the current selection	Option-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-1589	Keys: Tables	Select all columns that intersect the current selection	Ctrl-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	-	planned	rule	-	-
+NS-1588	Keys: Tables	Select all rows that intersect the current selection	Option-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Alt+Enter (D-214)
+NS-1589	Keys: Tables	Select all columns that intersect the current selection	Ctrl-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Shift+Alt+Enter (D-214)
 NS-1590	Keys: Tables	Select additional rows	Shift-Up Arrow or Shift-Down Arrow	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
 NS-1591	Keys: Tables	Select additional columns	Shift-Right Arrow or Shift-Left Arrow	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
 NS-1592	Keys: Tables	Select additional cells	Shift-click	In	NTAB-13 NGNM-11 T074	mapped	C4	Shift+click selects the cells up to the one pressed	same	code	-	Code: press_table selects the cells up to the one pressed with Shift (editing/tables.rs)
@@ -1711,25 +1711,25 @@ NS-1637	Keys: Tables	Turn Filters on or off	Option-Cmd-F	In	NTAB-25 T097	mapped	
 NS-1638	Keys: Tables	Apply sorting rules	Shift-Cmd-R	In	NTAB-24 T096	mapped	T3	-	planned	rule	-	-
 NS-1639	Keys: Tables	Collapse selected category groups	Cmd-8	In	NTAB-30 NXVI-35 T100	added	T3	-	planned	rule	-	-
 NS-1640	Keys: Tables	Expand selected category groups	Cmd-9	In	NTAB-30 NXVI-35 T100	added	T3	-	planned	rule	-	-
-NS-1641	Keys: Tables	Select the first populated cell in the current row	Option-Cmd-Left Arrow	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-1642	Keys: Tables	Select the last populated cell in the current row	Option-Cmd-Right Arrow	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-1643	Keys: Tables	Select the first populated cell in the current column	Option-Cmd-Up Arrow	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-1644	Keys: Tables	Select the last populated cell in the current column	Option-Cmd-Down Arrow	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
+NS-1641	Keys: Tables	Select the first populated cell in the current row	Option-Cmd-Left Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+NS-1642	Keys: Tables	Select the last populated cell in the current row	Option-Cmd-Right Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+NS-1643	Keys: Tables	Select the first populated cell in the current column	Option-Cmd-Up Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+NS-1644	Keys: Tables	Select the last populated cell in the current column	Option-Cmd-Down Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 NS-1645	Keys: Tables	Select the table name	Shift-Tab	In	NTAB-09 T064	mapped	done	-	absent	code	B-136	With the table selected, Shift+Tab leaves the canvas; no key goes to the name of the table
 NS-1646	Keys: Tables	Paste a formula result	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	-	planned	rule	-	The guide lists this key twice
-NS-1647	Keys: Tables	Expand the current selection to include the first populated cell in the current row	Option-Shift-Cmd-Left Arrow	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-1648	Keys: Tables	Expand the current selection to include the last populated cell in the current row	Option-Shift-Cmd-Right Arrow	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-1649	Keys: Tables	Expand the current selection to include the first populated cell in the current column	Option-Shift-Cmd-Up Arrow	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-1650	Keys: Tables	Expand the current selection to include the last populated cell in the current column	Option-Shift-Cmd-Down Arrow	In	NXVI-18 T074	added	C4	-	planned	rule	-	-
-NS-1651	Keys: Tables	Merge selected cells	Ctrl-Cmd-M	In	NCEL-08 T062	mapped	C4	-	planned	rule	-	-
-NS-1652	Keys: Tables	Unmerge selected cells	Ctrl-Shift-Cmd-M	In	NCEL-08 T062	mapped	C4	-	planned	rule	-	-
+NS-1647	Keys: Tables	Expand the current selection to include the first populated cell in the current row	Option-Shift-Cmd-Left Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+NS-1648	Keys: Tables	Expand the current selection to include the last populated cell in the current row	Option-Shift-Cmd-Right Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+NS-1649	Keys: Tables	Expand the current selection to include the first populated cell in the current column	Option-Shift-Cmd-Up Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+NS-1650	Keys: Tables	Expand the current selection to include the last populated cell in the current column	Option-Shift-Cmd-Down Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+NS-1651	Keys: Tables	Merge selected cells	Ctrl-Cmd-M	In	NCEL-08 T062	mapped	C4	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
+NS-1652	Keys: Tables	Unmerge selected cells	Ctrl-Shift-Cmd-M	In	NCEL-08 T062	mapped	C4	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
 NS-1653	Keys: Tables	Add or remove the top border	Ctrl-Option-Cmd-Up Arrow	In	NCEL-09 NXVI-20 T065	added	C4	-	planned	rule	-	-
 NS-1654	Keys: Tables	Add or remove the bottom border	Ctrl-Option-Cmd-Down Arrow	In	NCEL-09 NXVI-20 T065	added	C4	-	planned	rule	-	-
 NS-1655	Keys: Tables	Add or remove the right border	Ctrl-Option-Cmd-Right Arrow	In	NCEL-09 NXVI-20 T065	added	C4	-	planned	rule	-	-
 NS-1656	Keys: Tables	Add or remove the left border	Ctrl-Option-Cmd-Left Arrow	In	NCEL-09 NXVI-20 T065	added	C4	-	planned	rule	-	-
 NS-1657	Keys: Tables	Turn on autofill mode	Cmd-\	In	NCEL-04 T078	mapped	C4	-	planned	rule	-	-
-NS-1658	Keys: Tables	Autofill from the column before	Ctrl-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	-	planned	rule	-	-
-NS-1659	Keys: Tables	Autofill from the row above	Option-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	-	planned	rule	-	-
+NS-1658	Keys: Tables	Autofill from the column before	Ctrl-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Ctrl+Alt+\ (D-214)
+NS-1659	Keys: Tables	Autofill from the row above	Option-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Alt+\ (D-214)
 NS-1660	Keys: Charts	Edit chart data references	Shift-Cmd-D	In	NGRF-04 NGRF-05 T117	mapped	C5	-	planned	rule	-	-
 NS-1661	Keys: Charts	Move the chart legend one point	Select the legend, then press an arrow key	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	-
 NS-1662	Keys: Charts	Move the chart legend ten points	Select the legend, press and hold Shift, then press an arrow key	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	-

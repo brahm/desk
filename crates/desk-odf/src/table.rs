@@ -37,6 +37,16 @@ pub struct Table {
     pub desk: Option<String>,
 }
 
+impl Table {
+    /// The drawing objects in the text of its cells.
+    pub(crate) fn objects(&self) -> impl Iterator<Item = &crate::draw::DrawObject> {
+        let cells = self.rows.iter().flat_map(|row| &row.cells);
+        cells
+            .flat_map(|c| &c.paragraphs)
+            .flat_map(Paragraph::objects)
+    }
+}
+
 /// A column of a table.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct TableColumn {
