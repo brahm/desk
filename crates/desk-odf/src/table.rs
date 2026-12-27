@@ -6,7 +6,7 @@
 
 use crate::budget::{self, Cost};
 use crate::ns::{DESK, OFFICE, STYLE, TABLE, TEXT};
-use crate::text::{Border, Paragraph};
+use crate::text::{Border, Break, Paragraph};
 use crate::units::{Color, Length};
 use crate::xml::{Element, Writer};
 
@@ -130,6 +130,11 @@ pub struct TableProperties {
     /// `style:writing-mode` of a table: `rl-tb` orders its columns from
     /// the right.
     pub writing_mode: Option<crate::WritingMode>,
+    /// `fo:break-before` of a table that is a line of the text by itself.
+    pub break_before: Option<Break>,
+    /// `style:page-number` of such a table: the number that its page starts
+    /// at, or none for the one after the page before.
+    pub page_number: Option<Option<u32>>,
     /// `style:column-width` of a column.
     pub column_width: Option<Length>,
     /// `style:row-height` of a row.
@@ -648,6 +653,8 @@ pub(crate) fn table_properties(
         writing_mode: table
             .and_then(|t| t.attr(STYLE, "writing-mode"))
             .and_then(crate::WritingMode::parse),
+        break_before: table.and_then(crate::read::break_before),
+        page_number: table.and_then(crate::read::page_number),
         column_width: length(column, STYLE, "column-width"),
         row_height: length(row, STYLE, "row-height"),
         min_row_height: length(row, STYLE, "min-row-height"),
@@ -686,7 +693,11 @@ pub(crate) fn write_table_properties(
     t: &TableProperties,
     border: &dyn Fn(Border) -> String,
 ) {
-    if t.width.is_some() || t.writing_mode.is_some() {
+    if t.width.is_some()
+        || t.writing_mode.is_some()
+        || t.break_before.is_some()
+        || t.page_number.is_some()
+    {
         w.start("style:table-properties");
         if let Some(width) = t.width {
             w.attr("style:width", &width.to_string());
@@ -694,6 +705,7 @@ pub(crate) fn write_table_properties(
         if let Some(mode) = t.writing_mode {
             w.attr("style:writing-mode", mode.name());
         }
+        crate::write::write_break(w, t.break_before, t.page_number);
         w.end();
     }
     if let Some(width) = t.column_width {

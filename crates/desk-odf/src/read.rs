@@ -677,6 +677,24 @@ fn text_position(value: &str) -> (Option<TextPosition>, Option<f64>) {
     (position, scale)
 }
 
+/// `fo:break-before` of the properties of a paragraph or of a table.
+pub(crate) fn break_before(e: &Element) -> Option<Break> {
+    match e.attr(FO, "break-before")? {
+        "auto" => Some(Break::Auto),
+        "page" => Some(Break::Page),
+        "column" => Some(Break::Column),
+        _ => None,
+    }
+}
+
+/// `style:page-number` of the properties of a paragraph or of a table.
+pub(crate) fn page_number(e: &Element) -> Option<Option<u32>> {
+    match e.attr(STYLE, "page-number")?.trim() {
+        "auto" => Some(None),
+        number => number.parse().ok().map(Some),
+    }
+}
+
 fn length(e: &Element, ns: &str, name: &str) -> Option<Length> {
     e.attr(ns, name).and_then(Length::parse)
 }
@@ -716,16 +734,8 @@ fn paragraph_properties(e: &Element) -> ParagraphProperties {
         margin_left: length(e, FO, "margin-left"),
         margin_right: length(e, FO, "margin-right"),
         text_indent: length(e, FO, "text-indent"),
-        break_before: e.attr(FO, "break-before").and_then(|b| match b {
-            "auto" => Some(Break::Auto),
-            "page" => Some(Break::Page),
-            "column" => Some(Break::Column),
-            _ => None,
-        }),
-        page_number: e.attr(STYLE, "page-number").and_then(|n| match n.trim() {
-            "auto" => Some(None),
-            n => n.parse().ok().map(Some),
-        }),
+        break_before: break_before(e),
+        page_number: page_number(e),
         keep_with_next: always("keep-with-next"),
         keep_together: always("keep-together"),
         widows: e.attr(FO, "widows").and_then(|v| v.parse().ok()),
@@ -1124,9 +1134,8 @@ fn read_masters(styles: &Element, document: &mut TextDocument) {
         }
     }
     let of_body = document.body.first().and_then(|paragraph| {
-        master_page_of(paragraph.style.as_deref()?, |name| {
-            document.style(Family::Paragraph, name)
-        })
+        let (family, style) = paragraph.starting_style()?;
+        master_page_of(style, |name| document.style(family, name))
     });
     let first = of_body
         .and_then(|name| places.get(name))
