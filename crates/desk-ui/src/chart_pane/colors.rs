@@ -3,7 +3,8 @@
 
 //! Chart Colors of the Chart tab: the fills that all the series take at once.
 //! The sets are of Desk, made of its palette and its textures (D-011). The
-//! chart shows a set while the pointer is over it.
+//! chart shows a set while the pointer is over it. A drag takes one fill of a
+//! picture to a series (AC-66).
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -14,6 +15,7 @@ use desk_model::{Fill, Frame, GraphicStyle, Shape};
 
 use super::controls::Controls;
 use crate::color_popover::shade;
+use crate::editing::chart_fills::DraggedFill;
 use crate::editing::chart_series::drawn_series;
 use crate::i18n::{n_, tr};
 use crate::object_styles_pane::{PageToShow, page_dots, show_when_reached};
@@ -85,7 +87,11 @@ pub(super) fn group(controls: &Rc<Controls>) -> rows::Group {
         let mut first = 0;
         for (title, sets) in parts {
             content.append(&small(&tr(title)));
-            let pages = adw::Carousel::builder().spacing(12).build();
+            // A drag takes a fill out, and does not turn the page.
+            let pages = adw::Carousel::builder()
+                .spacing(12)
+                .allow_mouse_drag(false)
+                .build();
             for sets in sets.chunks(PAGE) {
                 let page = page(&tr(title), sets, chosen, {
                     let (pick, popover) = (pick.clone(), popover.downgrade());
@@ -145,7 +151,7 @@ fn picture(fills: &Rc<RefCell<Vec<SeriesFill>>>, width: i32, height: i32) -> gtk
         .content_width(width)
         .content_height(height)
         .build();
-    let fills = fills.clone();
+    let (fills, shown) = (fills.clone(), fills.clone());
     area.set_draw_func(move |_, cr, width, height| {
         let fills = fills.borrow();
         let count = fills.len().clamp(1, SHOWN);
@@ -161,7 +167,38 @@ fn picture(fills: &Rc<RefCell<Vec<SeriesFill>>>, width: i32, height: i32) -> gtk
             cr.restore().ok();
         }
     });
+    let drag = gtk::DragSource::builder()
+        .actions(gtk::gdk::DragAction::COPY)
+        .build();
+    drag.connect_prepare(move |drag, x, _| {
+        let fill = fill_at(&shown.borrow(), x / f64::from(drag.widget()?.width()))?;
+        let value = DraggedFill(fill).to_value();
+        Some(gtk::gdk::ContentProvider::for_value(&value))
+    });
+    drag.connect_drag_begin(|source, drag| {
+        // An open popover keeps the pointer from the chart.
+        let own = source.widget();
+        let popover = own.and_then(|own| own.ancestor(gtk::Popover::static_type()));
+        if let Some(popover) = popover.and_downcast::<gtk::Popover>() {
+            popover.popdown();
+        }
+        let value = drag.content().value(DraggedFill::static_type());
+        let fill = value.ok().and_then(|value| value.get().ok());
+        let icon = gtk::DragIcon::for_drag(drag).downcast::<gtk::DragIcon>();
+        if let (Some(DraggedFill(fill)), Ok(icon)) = (fill, icon) {
+            let fills = Rc::new(RefCell::new(vec![fill]));
+            icon.set_child(Some(&picture(&fills, 32, 24)));
+        }
+    });
+    area.add_controller(drag);
     area
+}
+
+/// The fill at a share of the width of a picture of some.
+pub(super) fn fill_at(fills: &[SeriesFill], across: f64) -> Option<SeriesFill> {
+    let count = fills.len().min(SHOWN);
+    let at = (across.clamp(0.0, 1.0) * count as f64) as usize;
+    fills.get(at.min(count.checked_sub(1)?)).cloned()
 }
 
 /// The colors of six sets, whose gradients are sets too.

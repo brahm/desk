@@ -27,7 +27,7 @@ pub(super) fn put(editor: &TextEditor, kind: ChartKind) -> NodeId {
 
 /// A point of the page where a chart shows a series: in the middle of its last
 /// bar, slice or point.
-fn place(editor: &TextEditor, id: NodeId, s: usize) -> (usize, (f32, f32)) {
+pub(super) fn place(editor: &TextEditor, id: NodeId, s: usize) -> (usize, (f32, f32)) {
     let state = editor.state.borrow();
     let (page, placed) = find(&state.layout, id).unwrap();
     let laid = placed.chart.as_ref().unwrap();
