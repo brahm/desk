@@ -45,6 +45,7 @@
 mod budget;
 mod chart;
 mod crypt;
+mod data_style;
 mod draw;
 mod error;
 mod formula;
@@ -64,6 +65,7 @@ pub use budget::{
 };
 pub use chart::{CHART_TYPE, ChartDocument, ChartSeries};
 pub use crypt::{PASSWORD_HINT, decrypt_package, encrypt_package, is_encrypted, password_hint};
+pub use data_style::{DataKind, DataMap, DataPart, DataStyle, DateUnit};
 pub use draw::{
     DashLength, DrawKind, DrawObject, FillImage, GalleryImage, Gradient, GradientStop,
     GraphicProperties, Marker, StrokeDash, parse_transform,

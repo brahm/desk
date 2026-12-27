@@ -16,6 +16,7 @@ use desk_table::{
     Area, Border, CellFill, Content, Format, HAlign, LineStyle, Locale, Num, Rgba, VAlign,
 };
 
+use super::data_styles::{self, currency_code, currency_symbol};
 use super::{Source, odf_color, rgba};
 
 /// A table of the model.
@@ -25,7 +26,12 @@ pub(crate) type Table = desk_model::Table;
 /// which the numbers of its merged cells are written in; without one, the
 /// locale of the system, as [`Document::locale`] takes.
 fn odf_locale(source: &odf::TextDocument) -> Locale {
-    let text = &source.default_style.text;
+    // A document of Desk has it in the default paragraph style.
+    let standard = source.style(odf::Family::Paragraph, super::DEFAULT_STYLE);
+    let standard = standard.map(|style| &style.properties.text);
+    let text = standard
+        .filter(|text| text.language.is_some())
+        .unwrap_or(&source.default_style.text);
     match text.language.as_deref() {
         Some(language) if !language.is_empty() && !matches!(language, "zxx" | "und") => {
             // With the script, as Serbian in Latin letters (B-043).
@@ -100,19 +106,21 @@ pub(crate) fn text_paragraphs(text: &str) -> Vec<odf::Paragraph> {
 
 /// An ISO 8601 date and time of a day count from 30 December 1899.
 fn iso_date(days: f64) -> String {
-    let whole = days.floor();
-    let (y, m, d) = desk_formula::date_from_days(whole as i64);
-    let secs = ((days - whole) * 86_400.0).round() as i64;
-    if secs == 0 {
-        format!("{y:04}-{m:02}-{d:02}")
-    } else {
-        format!(
-            "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}",
-            secs / 3600,
-            secs / 60 % 60,
-            secs % 60
-        )
+    let total = (days * 86_400_000.0).round() as i64;
+    let (y, m, d) = desk_formula::date_from_days(total.div_euclid(86_400_000));
+    let rest = total.rem_euclid(86_400_000);
+    let (secs, parts) = (rest / 1000, rest % 1000);
+    let date = format!("{y:04}-{m:02}-{d:02}");
+    if rest == 0 {
+        return date;
     }
+    let time = format!("{:02}:{:02}:{:02}", secs / 3600, secs / 60 % 60, secs % 60);
+    let parts = if parts > 0 {
+        format!(".{parts:03}")
+    } else {
+        String::new()
+    };
+    format!("{date}T{time}{parts}")
 }
 
 fn parse_iso_date(text: &str) -> Option<f64> {
@@ -134,9 +142,15 @@ fn parse_iso_date(text: &str) -> Option<f64> {
 
 /// `PT12H30M00S` of a length of time in days.
 fn iso_duration(days: f64) -> String {
-    let secs = (days.abs() * 86_400.0).round() as i64;
+    let total = (days.abs() * 86_400_000.0).round() as i64;
+    let (secs, parts) = (total / 1000, total % 1000);
+    let parts = if parts > 0 {
+        format!(".{parts:03}")
+    } else {
+        String::new()
+    };
     format!(
-        "{}PT{}H{:02}M{:02}S",
+        "{}PT{}H{:02}M{:02}{parts}S",
         if days < 0.0 { "-" } else { "" },
         secs / 3600,
         secs / 60 % 60,
@@ -174,6 +188,9 @@ fn parse_iso_duration(text: &str) -> Option<f64> {
 pub(crate) trait TableStyles {
     /// The name of an automatic style of a family with these properties.
     fn table_style(&mut self, family: odf::Family, properties: odf::Properties) -> String;
+
+    /// The name of the data style that writes the values of a cell (T084).
+    fn data_style(&mut self, written: super::data_styles::Written) -> String;
 
     /// The paragraphs of a cell that have looks of their own (B-317).
     fn cell_text(
@@ -380,6 +397,8 @@ pub(crate) fn export_table(
                 Value::Bool(b) => ("boolean", b.to_string()),
                 Value::Date(d) => ("date", iso_date(*d)),
                 Value::Duration(d) => ("time", iso_duration(*d)),
+                // The text of the cell, where its format adds more to it.
+                Value::Text(text) if **text != *shown.text => ("string", text.to_string()),
                 Value::Text(_) | Value::Error(_) => ("string", String::new()),
                 Value::Empty => ("", String::new()),
             };
@@ -394,18 +413,9 @@ pub(crate) fn export_table(
             if let Format::Currency { symbol, .. } = &cell.format
                 && kind == "currency"
             {
-                out_cell.currency = Some(
-                    match symbol.as_str() {
-                        "R$" => "BRL",
-                        "US$" | "$" => "USD",
-                        "€" => "EUR",
-                        "£" => "GBP",
-                        "¥" => "JPY",
-                        other => other,
-                    }
-                    .to_owned(),
-                );
+                out_cell.currency = Some(currency_code(symbol, locale));
             }
+            let data_style = data_styles::export(&cell.format, value, locale);
             let style = &cell.style;
             let format = cell_styles.resolve_character(sample.style(), letter, look.letters());
             let mut letters = if letters_only {
@@ -433,6 +443,7 @@ pub(crate) fn export_table(
                         .to_owned(),
                     ),
                     wrap_option: (!style.wrap).then(|| "no-wrap".to_owned()),
+                    data_style: data_style.map(|written| styles.data_style(written)),
                     ..odf::TableProperties::default()
                 },
                 paragraph: odf::ParagraphProperties {
@@ -489,6 +500,7 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
     {
         return table;
     }
+    let locale = odf_locale(source);
     let mut table = Table::new(rows, cols);
     table.name = odf_table.name.clone().unwrap_or_default();
     // The columns from the right (W139).
@@ -599,6 +611,10 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
                         .and_then(parse_iso_duration)
                         .map_or(Content::Empty, |d| Content::Duration(Num(d))),
                     Some("boolean") => Content::Bool(cell.value.as_deref() == Some("true")),
+                    // The text of a cell whose format writes more.
+                    Some("string") if cell.value.is_some() => {
+                        Content::Text(RichText::Plain(cell.value.clone().unwrap_or_default()))
+                    }
                     _ if text.is_empty() => Content::Empty,
                     _ => Content::Text(RichText::Plain(text)),
                 }
@@ -620,15 +636,7 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
                 }
                 Some("currency") => {
                     target.format = Format::Currency {
-                        symbol: match cell.currency.as_deref() {
-                            Some("BRL") | None => "R$",
-                            Some("USD") => "US$",
-                            Some("EUR") => "€",
-                            Some("GBP") => "£",
-                            Some("JPY") => "¥",
-                            Some(other) => other,
-                        }
-                        .to_owned(),
+                        symbol: currency_symbol(cell.currency.as_deref(), &locale),
                         decimals: Some(2),
                         thousands: true,
                         negative: Default::default(),
@@ -649,6 +657,20 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
             else {
                 continue;
             };
+            // LibreOffice keeps a date whose format writes no more than its
+            // time as a length of thousands of days.
+            let of_dates = matches!(target.content, Content::Date(_))
+                || matches!(target.content, Content::Duration(length) if length.0 >= 1.0);
+            if let Some(format) = source.format(style, of_dates, &locale) {
+                // LibreOffice keeps a time of the day as the length since
+                // midnight.
+                if let Content::Duration(length) = target.content
+                    && !matches!(format, Format::Duration { .. })
+                {
+                    target.content = Content::Date(length);
+                }
+                target.format = format;
+            }
             let p = &style.properties;
             let t = &p.text;
             let look = &mut target.style;
@@ -695,7 +717,6 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
             }
         }
     }
-    let locale = odf_locale(source);
     for area in merges {
         let _ = table.merge(area, &locale);
     }
@@ -989,6 +1010,9 @@ mod tests {
     fn iso_dates_and_durations() {
         assert_eq!(iso_date(45_658.5), "2025-01-01T12:00:00");
         assert_eq!(parse_iso_date("2025-01-01T12:00:00"), Some(45_658.5));
+        assert_eq!(iso_date(45_658.500_005), "2025-01-01T12:00:00.432");
+        // The last instant of a day is the next day, not hour 24.
+        assert_eq!(iso_date(45_658.999_999_999_9), "2025-01-02");
         assert_eq!(parse_iso_duration(&iso_duration(1.25)), Some(1.25));
         assert_eq!(parse_iso_duration("PT1H30M"), Some(1.5 / 24.0));
     }

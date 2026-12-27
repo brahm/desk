@@ -4350,6 +4350,53 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Make custom formats of cells from pieces, with rules (T086) (#668)
+
+##### What this changes
+
+Create Custom Format is the sheet of the approved mockups 514 to 516 and 523, on a page, a sheet and a slide. Until now the format was a pattern typed as text.
+
+- The format is a line of pieces with free text between them. A piece enters by a click or a drag, moves by a drag, and goes away with Backspace.
+- The arrow of a piece opens its forms: the digits, decimals or a fraction, thirteen scales, the currencies with a search, four spaces, and the forms of each part of a date.
+- Dates have the fourteen pieces of iWork, with the era and the weeks of the year and of the month, in the words of each language.
+- A format of numbers has up to three rules, each with a test, a value and a format of its own.
+- A format of text can leave the text of the cell out.
+- The sample at the right follows each change. Editing a format keeps its type and offers Delete Format, Move Up and Move Down.
+
+A time in the last half second of a day is now written as the day after, and not as the start of the same day.
+
+##### Inventory rows and decisions
+
+- This is the second piece of part 6 of C4. T086 is done. S125 waits for the formats in ODF files and for Automatic.
+- Thirty-five rows of the surveys of Numbers and Pages have a new result.
+
+##### Decisions assumed
+
+- D-222: how a new format starts, which pieces have no menu, when a rule writes the minus of a number, and how the weeks are counted. The pictures 514 and 523 draw 1,234.00 beside pieces that write 1,234.
+
+##### How it was tested
+
+- Tests of the engine write each piece, read hostile patterns, and check that a pattern written is read as the same.
+- Tests of the sheet click the pieces, open their menus, add and delete rules, and give the format to cells on a page, a sheet and a slide.
+- Desk Tables was opened and the sheet compared with the mockups. That showed that the menu of a piece closed at once, a fault of GTK with menu buttons inside text. It is fixed, with a test.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+- The automatic reviews found four faults, now fixed, each with a test that failed before. A pattern in a file could write gigabytes of spaces. A pattern with a rule and two formats without one lost one of them when it was edited. Another number of decimals took away the zeros that a format as `.0##` always shows. A fraction with no place for the whole part was wrong for a very large number.
+- A new test shows the ends of each format, and 3,000 patterns put together at random, with 18 numbers. It found two pieces with digits side by side that came back as one, and a date and a percentage that were too large. All are fixed.
+
+##### Risk of merging
+
+- Low. A pattern kept by an older version is read by the same syntax.
+
+##### Left undone
+
+- LibreOffice does not show the custom formats yet. That is the next piece of the same part.
+- The reading of D-222 on the Mac.
+- A format of Excel that leaves out the sign of the numbers under zero, as `#,##0;#,##0`, gets it back when it is edited. That is B-375, for phase T5, with the files of Excel.
+
+##### Records updated
+
+- The specification, the extensions of ODF, the table of components, two surveys, the inventory and D-222.
+
 #### Store the approved pictures of the formulas and the charts (B-272) (#667)
 
 ##### What this changes

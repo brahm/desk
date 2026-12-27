@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Make custom formats of cells from pieces, with rules (T086) (#668)
 * Store the approved pictures of the formulas and the charts (B-272) (#667)
 * Give the Cell tab the options of each data format (B-122) (#666)
 * Select cells in several places of a table (B-122) (#665)

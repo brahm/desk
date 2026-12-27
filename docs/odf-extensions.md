@@ -683,6 +683,8 @@ document.
   or a span that names no style looks as its cell.
 - Fallback: the standard table, with its columns, rows, cells, values
   and formulas in OpenFormula, which other programs show and compute.
+  The format of each cell is a data style of the standard, which writes
+  the value there as in Desk; D-223 lists what has none.
   The title of a table (PXV-15), shown, centered and outlined, is among
   the options it keeps; other programs show the table without it. The
   lock of a table (PXV-16) is the standard `style:protect` of its frame.
@@ -1007,7 +1009,9 @@ sign for is a tag: `[Hundreds]`, `[Thousands]`, `[Millions]`, `[Billions]`,
 text that leaves the text of the cell out. A `*` with a space is the
 flexible space, and a rule is a test before its format, as `[<0]`. A cell keeps its own
 copy of its format in `desk:table`, so a format renamed or deleted in the
-menu stays on the cells that have it. Other programs ignore the item.
+menu stays on the cells that have it. Other programs ignore the item, and
+read the format of each cell from its data style, which has the name in
+`number:title`.
 
 #### Author colours (settings, not an attribute)
 

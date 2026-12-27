@@ -27,6 +27,14 @@ pub struct TextDocument {
     /// The automatic styles, which hold the formatting set directly on
     /// paragraphs and text.
     pub automatic_styles: Vec<Style>,
+    /// The automatic data styles, which the styles of cells name.
+    pub data_styles: Vec<crate::DataStyle>,
+    /// The automatic data styles of `styles.xml`, which the styles of cells
+    /// there name.
+    pub master_data_styles: Vec<crate::DataStyle>,
+    /// The common data styles, which other programs write and Desk only
+    /// reads.
+    pub common_data_styles: Vec<crate::DataStyle>,
     /// The size and margins of the pages.
     pub page_layout: PageLayout,
     /// The paragraphs of the body.

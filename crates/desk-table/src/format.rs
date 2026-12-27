@@ -9,7 +9,9 @@ use std::sync::Arc;
 use desk_formula::{Value, date_from_days, days_from_date};
 
 use crate::cell::{Content, Num};
-use crate::pattern::{Pattern, PatternKind, Piece, read_date, write_date};
+use crate::pattern::{
+    Fill, Pattern, PatternKind, Piece, Scale, Section, Space, push_text, read_date, write_date,
+};
 use crate::words::{Words, of_tag, words_of};
 
 /// How negative numbers are written.
@@ -839,6 +841,29 @@ pub(crate) fn digits_with_groups(int_part: &str, group: Option<char>) -> String 
     out
 }
 
+/// How many digits a number that is not negative has before its decimals. An
+/// infinite one has more than any number.
+fn whole_digits(n: f64) -> usize {
+    if n < 1.0 {
+        0
+    } else {
+        usize::from(n.log10() as u16) + 1
+    }
+}
+
+/// A number that is not negative, with a count of decimals. The half of the
+/// last digit goes up, as in every spreadsheet, and so does a number that
+/// is a half but for how it is stored: 1.005 is 1.01.
+pub(crate) fn rounded(n: f64, places: usize) -> String {
+    // A number has about 15 digits, and this changes none of them.
+    let up = if whole_digits(n) + places <= 15 {
+        1.0 + 2.0 * f64::EPSILON
+    } else {
+        1.0
+    };
+    format!("{:.places$}", n * up)
+}
+
 /// A number with a fixed or the shortest number of decimals, without its
 /// sign.
 pub(crate) fn plain_number(
@@ -852,13 +877,8 @@ pub(crate) fn plain_number(
         Some(d) => {
             // A number has about 15 digits: those past them would be of
             // how it is stored, and are zeros instead.
-            let whole = if n < 1.0 {
-                0
-            } else {
-                (n.log10() as usize).saturating_add(1)
-            };
-            let known = usize::from(d).min(15_usize.saturating_sub(whole));
-            let mut s = format!("{n:.known$}");
+            let known = usize::from(d).min(15_usize.saturating_sub(whole_digits(n)));
+            let mut s = rounded(n, known);
             if known < usize::from(d) {
                 if known == 0 {
                     s.push('.');
@@ -889,7 +909,12 @@ pub(crate) fn plain_number(
 }
 
 pub(crate) fn scientific(n: f64, decimals: Option<u8>, locale: &Locale) -> String {
-    let s = format!("{:.*E}", decimals.map_or(14, usize::from), n);
+    // The half of the last digit goes up, as in `rounded`.
+    let up = match decimals {
+        Some(0..=13) => 1.0 + 2.0 * f64::EPSILON,
+        _ => 1.0,
+    };
+    let s = format!("{:.*E}", decimals.map_or(14, usize::from), n * up);
     let (mut mantissa, exp) = s.split_once('E').unwrap_or((&s, "0"));
     if decimals.is_none() && mantissa.contains('.') {
         mantissa = mantissa.trim_end_matches('0').trim_end_matches('.');
@@ -1024,13 +1049,7 @@ fn date_by_template(days: f64, template: &str, locale: &Locale) -> String {
 }
 
 fn date_text(days: f64, date: DateStyle, time: TimeStyle, locale: &Locale) -> String {
-    let (date, time) = (date.template(locale), time.template(locale));
-    let space = if date.is_empty() || time.is_empty() {
-        ""
-    } else {
-        " "
-    };
-    date_by_template(days, &format!("{date}{space}{time}"), locale)
+    date_by_template(days, &date_template(date, time, locale), locale)
 }
 
 /// A length of time in days, written in the units chosen, or in those it
@@ -1041,6 +1060,48 @@ fn duration_text(
     units: Option<(DurationUnit, DurationUnit)>,
     words: &Words,
 ) -> String {
+    let clock = style == DurationStyle::Clock;
+    let mut out = String::new();
+    let (parts, zero) = duration_parts(days, style, units);
+    for (unit, n) in parts {
+        let (short, forms) = words.units[unit as usize];
+        if clock {
+            out += &match unit {
+                _ if out.is_empty() => n.to_string(),
+                DurationUnit::Milliseconds => format!(".{n:03}"),
+                DurationUnit::Weeks | DurationUnit::Days => format!(":{n}"),
+                _ => format!(":{n:02}"),
+            };
+            continue;
+        }
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        out += &n.to_string();
+        out += &unit_name(n, style, short, forms, words);
+    }
+    if days < 0.0 && !zero {
+        out.insert(0, '-');
+    }
+    out
+}
+
+/// What comes after the count of a unit: `h`, or ` hours`.
+fn unit_name(n: i64, style: DurationStyle, short: &str, forms: &[&str], words: &Words) -> String {
+    if style == DurationStyle::Compact {
+        return short.to_owned();
+    }
+    let form = (words.plural)(n.unsigned_abs()).min(forms.len() - 1);
+    format!(" {}", forms[form])
+}
+
+/// The units that a duration shows, with how many of each, and whether it
+/// is zero in them.
+fn duration_parts(
+    days: f64,
+    style: DurationStyle,
+    units: Option<(DurationUnit, DurationUnit)>,
+) -> (Vec<(DurationUnit, i64)>, bool) {
     let smallest = units.map_or(DurationUnit::Milliseconds, |(_, smallest)| smallest);
     let step = smallest.milliseconds();
     let total = ((days.abs() * 86_400_000.0 / step as f64).round() as i64).saturating_mul(step);
@@ -1057,42 +1118,129 @@ fn duration_text(
         (DurationUnit::Weeks, DurationUnit::Milliseconds)
     });
     let mut rest = total;
-    let mut out = String::new();
-    for (unit, (short, forms)) in DurationUnit::ALL.into_iter().zip(words.units) {
+    let mut parts = Vec::new();
+    for unit in DurationUnit::ALL {
         if unit < first || unit > last {
             continue;
         }
         let n = rest / unit.milliseconds();
         rest %= unit.milliseconds();
-        if clock {
-            out += &match unit {
-                _ if out.is_empty() => n.to_string(),
-                DurationUnit::Milliseconds => format!(".{n:03}"),
-                DurationUnit::Weeks | DurationUnit::Days => format!(":{n}"),
-                _ => format!(":{n:02}"),
-            };
-            continue;
-        }
         // With no units chosen, those that are zero are left out, and a
         // duration of zero has seconds.
-        let shown = n > 0 || units.is_some() || (total == 0 && unit == DurationUnit::Seconds);
-        if !shown {
-            continue;
+        let zero = total == 0 && unit == DurationUnit::Seconds;
+        if clock || n > 0 || units.is_some() || zero {
+            parts.push((unit, n));
         }
-        if !out.is_empty() {
-            out.push(' ');
-        }
-        out += &if style == DurationStyle::Compact {
-            format!("{n}{short}")
-        } else {
-            let form = (words.plural)(n.unsigned_abs()).min(forms.len() - 1);
-            format!("{n} {}", forms[form])
-        };
     }
-    if days < 0.0 && total > 0 {
-        out.insert(0, '-');
+    (parts, total == 0)
+}
+
+/// The pieces that write a duration as [`duration_text`] does, with the
+/// symbols of a time of day: the largest unit has all of it. Weeks, days
+/// and lone milliseconds have no symbol, and it goes in hours, minutes and
+/// seconds instead.
+fn duration_pieces(
+    days: f64,
+    style: DurationStyle,
+    units: Option<(DurationUnit, DurationUnit)>,
+    words: &Words,
+) -> Vec<Piece> {
+    use DurationUnit::{Hours, Milliseconds, Minutes, Seconds};
+    let clock = style == DurationStyle::Clock;
+    let (parts, _) = duration_parts(days, style, units);
+    let has = |wanted| parts.iter().any(|(unit, _)| *unit == wanted);
+    let known = |unit: &DurationUnit| match unit {
+        Hours | Minutes | Seconds => true,
+        Milliseconds => clock && has(Seconds),
+        _ => false,
+    };
+    if !parts.iter().all(|(unit, _)| known(unit)) {
+        let parts = (days.abs() * 86_400_000.0).round() % 1000.0 != 0.0;
+        let last = if parts { Milliseconds } else { Seconds };
+        return duration_pieces(days, DurationStyle::Clock, Some((Hours, last)), words);
+    }
+    let mut out = Vec::new();
+    for (unit, n) in parts {
+        let (short, forms) = words.units[unit as usize];
+        let between = match unit {
+            _ if out.is_empty() => "",
+            Milliseconds => ".",
+            _ if clock => ":",
+            _ => " ",
+        };
+        push_text(&mut out, between);
+        let least = if clock && !between.is_empty() { 2 } else { 1 };
+        out.push(match unit {
+            Hours => Piece::Date('H', least),
+            Minutes => Piece::Date('m', least),
+            Seconds => Piece::Date('s', least),
+            _ => Piece::Date('S', 3),
+        });
+        if !clock {
+            push_text(&mut out, &unit_name(n, style, short, forms, words));
+        }
     }
     out
+}
+
+/// The pieces of a form with its parts between braces, those of
+/// [`date_by_template`].
+fn template_pieces(template: &str) -> Vec<Piece> {
+    let mut pieces = Vec::new();
+    let mut rest = template;
+    while let Some((before, after)) = rest.split_once('{') {
+        push_text(&mut pieces, before);
+        let (part, after) = after.split_once('}').unwrap_or((after, ""));
+        rest = after;
+        let (symbol, n) = match part {
+            "weekday" => ('E', 4),
+            "wd" => ('E', 3),
+            "month" | "alone" => ('M', 4),
+            "mon" => ('M', 3),
+            "d" => ('d', 1),
+            "dd" => ('d', 2),
+            "m" => ('M', 1),
+            "mm" => ('M', 2),
+            "y" => ('y', 4),
+            "yy" => ('y', 2),
+            "hh" => ('H', 2),
+            "h" => ('h', 1),
+            "h0" => ('K', 1),
+            "min" => ('m', 2),
+            "s" => ('s', 2),
+            _ => ('a', 1),
+        };
+        pieces.push(Piece::Date(symbol, n));
+    }
+    push_text(&mut pieces, rest);
+    pieces
+}
+
+/// The form of a date and time.
+fn date_template(date: DateStyle, time: TimeStyle, locale: &Locale) -> String {
+    let (date, time) = (date.template(locale), time.template(locale));
+    let space = if date.is_empty() || time.is_empty() {
+        ""
+    } else {
+        " "
+    };
+    format!("{date}{space}{time}")
+}
+
+/// How a date is written with no format: with its time when it has one,
+/// and a time of day alone as such.
+fn plain_date(days: f64) -> (DateStyle, TimeStyle) {
+    let time = if days.fract() == 0.0 {
+        TimeStyle::None
+    } else {
+        TimeStyle::Short
+    };
+    let date = if days < 1.0 {
+        DateStyle::None
+    } else {
+        DateStyle::Short
+    };
+    (date, time)
 }
 
 impl Format {
@@ -1152,16 +1300,7 @@ impl Format {
                             Pattern::read(&c.pattern).date(*d, locale)
                         }
                         _ => {
-                            let time = if d.fract() == 0.0 {
-                                TimeStyle::None
-                            } else {
-                                TimeStyle::Short
-                            };
-                            let date = if *d < 1.0 {
-                                DateStyle::None
-                            } else {
-                                DateStyle::Short
-                            };
+                            let (date, time) = plain_date(*d);
                             date_text(*d, date, time, locale)
                         }
                     },
@@ -1271,6 +1410,194 @@ impl Format {
                     }
                 }
             }
+        }
+    }
+}
+
+/// The pieces of a number with these decimals. None are as many as the
+/// value has, or as a number may have when there is no value yet.
+fn number_pieces(n: Option<f64>, decimals: Option<u8>, separator: bool) -> Vec<Piece> {
+    let mut pieces = vec![Piece::Integers {
+        digits: 1,
+        fill: Fill::Nothing,
+        separator,
+    }];
+    let (digits, least) = match (decimals, n) {
+        (Some(d), _) => (u32::from(d), u32::from(d)),
+        (None, Some(n)) => {
+            let text = format!("{:.10}", n.abs());
+            let decimals = text.split_once('.').map_or("", |(_, d)| d);
+            let own = decimals.trim_end_matches('0').len() as u32;
+            (own, own)
+        }
+        (None, None) => (10, 0),
+    };
+    if digits > 0 {
+        pieces.push(Piece::Decimals {
+            digits,
+            least,
+            spaces: false,
+        });
+    }
+    pieces
+}
+
+/// The sections of an amount: one, or two when the numbers under zero
+/// have more than a minus sign before their digits.
+fn by_sign(amount: Vec<Piece>, negative: Negative) -> Vec<Section> {
+    let (open, close, red) = match negative {
+        Negative::Minus => ("-", "", false),
+        Negative::Red => ("", "", true),
+        Negative::Parentheses => ("(", ")", false),
+        Negative::RedParentheses => ("(", ")", true),
+    };
+    let section = |red, pieces| Section {
+        rule: None,
+        red,
+        pieces,
+    };
+    if negative == Negative::Minus && matches!(amount.first(), Some(Piece::Integers { .. })) {
+        return vec![section(false, amount)];
+    }
+    let mut under = Vec::new();
+    push_text(&mut under, open);
+    under.extend(amount.iter().cloned());
+    push_text(&mut under, close);
+    vec![section(false, amount), section(red, under)]
+}
+
+impl Format {
+    /// The pattern that writes a value as this format does, for the files
+    /// that other programs read. The value says how many decimals an
+    /// automatic count has and the units that a duration shows; one with
+    /// nothing or text takes the format as it is. None when no pattern
+    /// does it: automatic numbers, numbers in other bases, and true and
+    /// false.
+    pub fn pattern(&self, value: &Value, locale: &Locale) -> Option<Pattern> {
+        let words = locale.words;
+        let of = |kind, sections| Some(Pattern { kind, sections });
+        let dates = |pieces: Vec<Piece>| {
+            let section = Section {
+                pieces,
+                ..Section::default()
+            };
+            (!section.pieces.is_empty()).then_some(Pattern {
+                kind: PatternKind::Date,
+                sections: vec![section],
+            })
+        };
+        let of_date = |date, time| dates(template_pieces(&date_template(date, time, locale)));
+        let n = match value {
+            Value::Bool(_) => return None,
+            Value::Date(days) => {
+                return match self {
+                    Self::DateTime { date, time } => of_date(*date, *time),
+                    Self::Custom(c) if c.kind() == PatternKind::Date => {
+                        Some(Pattern::read(&c.pattern))
+                    }
+                    _ => {
+                        let (date, time) = plain_date(*days);
+                        of_date(date, time)
+                    }
+                };
+            }
+            Value::Duration(days) => {
+                let (style, units) = match self {
+                    Self::Duration { style, units } => (*style, *units),
+                    _ => (DurationStyle::Compact, None),
+                };
+                return dates(duration_pieces(*days, style, units, words));
+            }
+            Value::Number(n) => Some(*n),
+            Value::Empty | Value::Text(_) | Value::Error(_) => None,
+        };
+        match self {
+            Self::Automatic | Self::Base { .. } => None,
+            // Their numbers are written as they are.
+            Self::DateTime { .. } | Self::Duration { .. } if n.is_some() => None,
+            Self::DateTime { date, time } => of_date(*date, *time),
+            Self::Duration { style, units } => {
+                let units = units.or(Some((DurationUnit::Hours, DurationUnit::Seconds)));
+                dates(duration_pieces(0.0, *style, units, words))
+            }
+            Self::Number {
+                decimals: None,
+                thousands: false,
+                negative: Negative::Minus,
+            } => None,
+            Self::Number {
+                decimals,
+                thousands,
+                negative,
+            } => of(
+                PatternKind::Number,
+                by_sign(number_pieces(n, *decimals, *thousands), *negative),
+            ),
+            Self::Currency {
+                symbol,
+                decimals,
+                thousands,
+                negative,
+                accounting,
+            } => {
+                let mut digits = number_pieces(n, *decimals, *thousands);
+                let symbol = Piece::Currency(symbol.clone());
+                if *accounting {
+                    let negative = match negative {
+                        Negative::Minus | Negative::Parentheses => Negative::Parentheses,
+                        Negative::Red | Negative::RedParentheses => Negative::RedParentheses,
+                    };
+                    let mut sections = by_sign(digits, negative);
+                    for section in &mut sections {
+                        let before = [symbol.clone(), Piece::Space(Space::Flexible)];
+                        section.pieces.splice(..0, before);
+                    }
+                    return of(PatternKind::Number, sections);
+                }
+                let space = if words.currency_space { "\u{a0}" } else { "" };
+                let mut amount = Vec::new();
+                if words.currency_after {
+                    amount = digits;
+                    push_text(&mut amount, space);
+                    amount.push(symbol);
+                } else {
+                    amount.push(symbol);
+                    push_text(&mut amount, space);
+                    amount.append(&mut digits);
+                }
+                of(PatternKind::Number, by_sign(amount, *negative))
+            }
+            Self::Percent {
+                decimals,
+                thousands,
+                negative,
+            } => {
+                let digits = number_pieces(n.map(|n| n * 100.0), *decimals, *thousands);
+                let mut sections = by_sign(digits, *negative);
+                for section in &mut sections {
+                    section.pieces.push(Piece::Scale(Scale::PercentSign));
+                }
+                of(PatternKind::Number, sections)
+            }
+            Self::Fraction { precision } => {
+                let mut pieces = number_pieces(None, Some(0), false);
+                pieces.push(Piece::Space(Space::Normal));
+                pieces.push(Piece::Fraction(*precision));
+                of(PatternKind::Number, by_sign(pieces, Negative::Minus))
+            }
+            Self::Scientific { decimals } => {
+                // As many decimals as its mantissa has.
+                let mantissa = n.map(|n| {
+                    let text = format!("{:.14E}", n);
+                    let mantissa = text.split_once('E').map_or("0", |(mantissa, _)| mantissa);
+                    mantissa.parse().unwrap_or(0.0)
+                });
+                let mut pieces = number_pieces(mantissa, *decimals, false);
+                pieces.push(Piece::Scale(Scale::Scientific));
+                of(PatternKind::Number, by_sign(pieces, Negative::Minus))
+            }
+            Self::Text => Some(Pattern::read("@")),
+            Self::Custom(c) => Some(Pattern::read(&c.pattern)),
         }
     }
 }
@@ -2172,6 +2499,41 @@ mod tests {
         );
     }
 
+    /// T084: LibreOffice, Excel and Numbers round the half away from zero.
+    #[test]
+    fn t084_the_half_of_the_last_digit_goes_up() {
+        let en = Locale::en_us();
+        let number = |n: f64, places: u8| {
+            let own = Format::Number {
+                decimals: Some(places),
+                thousands: false,
+                negative: Negative::Minus,
+            };
+            let custom = own.pattern(&Value::Number(n), &en).unwrap();
+            let (_, by_pattern, _) = custom.number(n, &en);
+            let shown = own.show(&Value::Number(n), &en).text;
+            assert_eq!(by_pattern, shown);
+            shown
+        };
+        assert_eq!(number(1234.5, 0), "1235");
+        assert_eq!(number(-2.5, 0), "-3");
+        assert_eq!(number(0.125, 2), "0.13");
+        assert_eq!(number(1.005, 2), "1.01");
+        assert_eq!(number(2.4999, 0), "2");
+        assert_eq!(number(999_999_999_999_999.0, 0), "999999999999999");
+        assert_eq!(number(0.1, 3), "0.100");
+        // The number of digits of an infinite one is not counted.
+        assert_eq!(rounded(f64::INFINITY, 2), "inf");
+        assert_eq!(rounded(f64::MAX, 0).len(), 309);
+        assert_eq!(scientific(12_500.0, Some(1), &en), "1.3E+04");
+        let percent = Format::Percent {
+            decimals: Some(0),
+            thousands: false,
+            negative: Negative::Minus,
+        };
+        assert_eq!(percent.show(&Value::Number(0.285), &en).text, "29%");
+    }
+
     #[test]
     fn tab_18_typed_text_becomes_values() {
         let pt = Locale::pt_br();
@@ -2197,5 +2559,140 @@ mod tests {
         assert_eq!(read("abc", &en).0, Content::Text("abc".into()));
         let as_text = parse_input::<String>("12", &Format::Text, &en).0;
         assert_eq!(as_text, Content::Text("12".into()));
+    }
+
+    /// T084 (B-122-cell-formats AC-11): the pattern of a format, which goes
+    /// to the files of other programs, writes what the format does.
+    #[test]
+    fn b122_t084_a_pattern_writes_as_its_format() {
+        let negatives = [
+            Negative::Minus,
+            Negative::Red,
+            Negative::Parentheses,
+            Negative::RedParentheses,
+        ];
+        let mut formats = vec![
+            Format::Scientific { decimals: None },
+            Format::Scientific { decimals: Some(3) },
+            Format::Fraction {
+                precision: FractionPrecision::UpTo(2),
+            },
+            Format::Fraction {
+                precision: FractionPrecision::Exactly(4),
+            },
+        ];
+        for negative in negatives {
+            for (decimals, thousands) in [(None, true), (Some(0), false), (Some(2), true)] {
+                formats.push(Format::Number {
+                    decimals,
+                    thousands,
+                    negative,
+                });
+                formats.push(Format::Percent {
+                    decimals,
+                    thousands,
+                    negative,
+                });
+                formats.push(Format::Currency {
+                    symbol: "R$".into(),
+                    decimals,
+                    thousands,
+                    negative,
+                    accounting: thousands,
+                });
+                formats.push(Format::Currency {
+                    symbol: "R$".into(),
+                    decimals,
+                    thousands,
+                    negative,
+                    accounting: false,
+                });
+            }
+        }
+        let as_pattern = |format: &Format, value: &Value, locale: &Locale| {
+            let pattern = format.pattern(value, locale).expect("it has a pattern");
+            Format::Custom(CustomFormat {
+                name: String::new(),
+                pattern: pattern.write().into(),
+            })
+        };
+        let locales = [
+            Locale::en_us(),
+            Locale::pt_br(),
+            Locale::from_tag("fr-FR"),
+            Locale::from_tag("ja-JP"),
+        ];
+        for locale in &locales {
+            for format in &formats {
+                for n in [0.0, 1.0, -1.0, 0.75, -1234.5, 1_234_567.891, -0.4] {
+                    let value = Value::Number(n);
+                    let own = as_pattern(format, &value, locale);
+                    let wanted = format.show(&value, locale);
+                    // Without decimals -0.4 is a zero, which no format
+                    // marks and a pattern does, as in every spreadsheet.
+                    if n == -0.4 && !wanted.text.contains('4') {
+                        continue;
+                    }
+                    let shown = own.show(&value, locale);
+                    assert_eq!(shown, wanted, "{format:?} of {n} by {own:?}");
+                }
+            }
+            for date in [DateStyle::None].into_iter().chain(DateStyle::FORMS) {
+                for time in [TimeStyle::None].into_iter().chain(TimeStyle::FORMS) {
+                    let format = Format::DateTime { date, time };
+                    for days in [46_345.0, 39_820.562_5, 0.25] {
+                        let value = Value::Date(days);
+                        if (date, time) == (DateStyle::None, TimeStyle::None) {
+                            assert_eq!(format.pattern(&value, locale), None);
+                            continue;
+                        }
+                        let own = as_pattern(&format, &value, locale);
+                        assert_eq!(
+                            own.show(&value, locale).text,
+                            format.show(&value, locale).text,
+                            "{format:?} of {days} by {own:?}"
+                        );
+                    }
+                }
+            }
+            // A length of time of less than a day is written as a time.
+            for style in [
+                DurationStyle::Compact,
+                DurationStyle::Full,
+                DurationStyle::Clock,
+            ] {
+                for units in [None, Some((DurationUnit::Hours, DurationUnit::Seconds))] {
+                    for seconds in [0.0, 5.0, 65.0, 3605.0, 40_000.0] {
+                        let format = Format::Duration { style, units };
+                        let value = Value::Duration(seconds / 86_400.0);
+                        let pattern = format.pattern(&value, locale).expect("a pattern");
+                        assert_eq!(
+                            pattern.date(seconds / 86_400.0, locale),
+                            format.show(&value, locale).text,
+                            "{format:?} of {seconds}"
+                        );
+                    }
+                }
+            }
+        }
+        // What has no pattern, and what takes another.
+        let automatic = |value: Value| Format::Automatic.pattern(&value, &locales[0]);
+        assert_eq!(automatic(Value::Number(1.5)), None);
+        assert_eq!(automatic(Value::Bool(true)), None);
+        assert_eq!(automatic(Value::Empty), None);
+        let written = |format: Format, value: Value| {
+            let pattern = format.pattern(&value, &locales[0]);
+            pattern.map(|pattern| pattern.write()).unwrap_or_default()
+        };
+        assert_eq!(
+            written(Format::Automatic, Value::Date(46_345.0)),
+            "M/d/yyyy"
+        );
+        assert_eq!(written(Format::Text, Value::Text("a".into())), "@");
+        let weeks = Format::Duration {
+            style: DurationStyle::Compact,
+            units: Some((DurationUnit::Weeks, DurationUnit::Hours)),
+        };
+        assert_eq!(written(weeks, Value::Duration(9.5)), "H:mm:ss");
     }
 }

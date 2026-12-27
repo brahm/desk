@@ -3033,6 +3033,8 @@ pub(super) struct Exporter<'a> {
     pub charts: Vec<(String, odf::ChartDocument)>,
     /// The MathML of the equations, by the folder of each (W104).
     pub formulas: Vec<(String, String)>,
+    /// The data styles of the cells.
+    pub data_styles: Vec<odf::DataStyle>,
     /// The gradients and pictures that fill letters.
     pub text_fills: &'a mut super::TextFills,
     /// The list styles of the items with levels of their own.
@@ -3055,6 +3057,36 @@ impl super::tables::TableStyles for Exporter<'_> {
             _ => "Ce",
         };
         self.style(prefix, family, None, None, properties)
+    }
+
+    fn data_style(&mut self, written: super::data_styles::Written) -> String {
+        let language = self.document.language();
+        let mut tag = language.tag().split('-');
+        let (words, region) = (tag.next(), tag.next_back());
+        let words = words.filter(|tag| !matches!(*tag, "" | "und" | "zxx"));
+        let mut add = |mut style: odf::DataStyle| {
+            style.language = words.map(str::to_owned);
+            style.country = region.filter(|region| region.len() == 2).map(str::to_owned);
+            let same = |own: &&odf::DataStyle| {
+                style.name.clone_from(&own.name);
+                **own == style
+            };
+            if let Some(own) = self.data_styles.iter().find(same) {
+                return own.name.clone();
+            }
+            style.name = format!("N{}", self.data_styles.len() + 1);
+            self.data_styles.push(style.clone());
+            style.name
+        };
+        let mut style = written.style;
+        for (condition, own) in written.maps {
+            let own = add(own);
+            style.maps.push(odf::DataMap {
+                condition,
+                style: own,
+            });
+        }
+        add(style)
     }
 
     fn cell_text(
@@ -4713,6 +4745,7 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
     export_page_templates(exporter, out);
     out.gradients = std::mem::take(&mut exporter.gradients);
     out.markers = std::mem::take(&mut exporter.markers);
+    out.data_styles = std::mem::take(&mut exporter.data_styles);
     out.stroke_dashes = std::mem::take(&mut exporter.stroke_dashes);
     out.fill_images = std::mem::take(&mut exporter.fill_images);
     out.charts.append(&mut exporter.charts);
@@ -4811,6 +4844,7 @@ pub(super) fn export_master_objects(
         fill_images: std::mem::take(&mut out.fill_images),
         charts: Vec::new(),
         formulas: Vec::new(),
+        data_styles: Vec::new(),
         text_fills,
         list_overrides,
         comments,
@@ -4880,6 +4914,7 @@ pub(super) fn export_master_objects(
     out.fill_images = std::mem::take(&mut exporter.fill_images);
     out.charts.append(&mut exporter.charts);
     out.formulas.append(&mut exporter.formulas);
+    out.master_data_styles = std::mem::take(&mut exporter.data_styles);
     out.master_styles = automatic;
 }
 

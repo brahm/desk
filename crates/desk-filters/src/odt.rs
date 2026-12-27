@@ -9,6 +9,7 @@
 //! default paragraph style of the model is written as the ODF style named
 //! `Standard`, which is what other programs use for it.
 
+use std::cell::{OnceCell, RefCell};
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 use std::sync::Arc;
@@ -35,6 +36,7 @@ use crate::sections;
 
 mod changes;
 mod comments;
+mod data_styles;
 mod links;
 pub(crate) mod objects;
 mod sheets;
@@ -1387,6 +1389,12 @@ struct Source<'a> {
     files: HashMap<&'a str, (&'a str, &'a [u8])>,
     charts_by_name: HashMap<&'a str, &'a odf::ChartDocument>,
     formulas_by_name: HashMap<&'a str, &'a str>,
+    data_by_name: HashMap<&'a str, &'a odf::DataStyle>,
+    /// The formats of the data styles read so far, by the name of each and
+    /// whether it writes dates.
+    formats: RefCell<HashMap<(&'a str, bool), Option<desk_table::Format>>>,
+    /// The forms of the date of Desk, for those data styles.
+    date_forms: OnceCell<data_styles::DateForms>,
 }
 
 /// The path of a file of a package, which may be written from the folder
@@ -1438,6 +1446,13 @@ impl<'a> Source<'a> {
                     .iter()
                     .map(|(href, f)| (href.as_str(), f.as_str())),
             ),
+            data_by_name: named(
+                (document.data_styles.iter())
+                    .chain(&document.common_data_styles)
+                    .map(|s| (s.name.as_str(), s)),
+            ),
+            formats: RefCell::default(),
+            date_forms: OnceCell::new(),
         }
     }
 
@@ -1478,6 +1493,29 @@ impl<'a> Source<'a> {
     /// The MathML of an equation in an object of the package.
     fn formula(&self, href: &str) -> Option<&'a str> {
         self.formulas_by_name.get(href).copied()
+    }
+
+    /// The format of a cell by the data style that its style or a parent of
+    /// it names.
+    fn format(
+        &self,
+        style: &'a odf::Style,
+        of_dates: bool,
+        locale: &desk_table::Locale,
+    ) -> Option<desk_table::Format> {
+        let mut style = style;
+        // A damaged file can have a style that is its own parent.
+        for _ in 0..16 {
+            if let Some(name) = style.properties.table.data_style.as_deref() {
+                let data = *self.data_by_name.get(name)?;
+                let mut formats = self.formats.borrow_mut();
+                let named = |name: &str| self.data_by_name.get(name).copied();
+                let read = || data_styles::import(data, &named, of_dates, &self.date_forms, locale);
+                return formats.entry((name, of_dates)).or_insert_with(read).clone();
+            }
+            style = self.style(style.family, style.parent.as_deref()?)?;
+        }
+        None
     }
 
     /// A picture, a movie, a sound or a model of the package, with its
@@ -2653,6 +2691,8 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         default_style: source.default_style.clone(),
         styles: source.styles.clone(),
         automatic_styles: source.master_styles.clone(),
+        data_styles: source.master_data_styles.clone(),
+        common_data_styles: source.common_data_styles.clone(),
         list_styles: source.list_styles.clone(),
         automatic_list_styles: source.master_list_styles.clone(),
         page_layout: source.page_layout.clone(),
@@ -5467,6 +5507,7 @@ pub fn export(document: &Document) -> odf::TextDocument {
             fill_images: Vec::new(),
             charts: Vec::new(),
             formulas: Vec::new(),
+            data_styles: Vec::new(),
             text_fills: &mut fills,
             list_overrides: &mut list_overrides,
             comments: &comment_marks,

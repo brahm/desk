@@ -45,6 +45,7 @@ fn root(w: &mut Writer, name: &'static str) {
         .attr("xmlns:dc", ns::DC)
         .attr("xmlns:xlink", ns::XLINK)
         .attr("xmlns:table", ns::TABLE)
+        .attr("xmlns:number", ns::NUMBER)
         .attr("xmlns:chart", ns::CHART)
         .attr("xmlns:presentation", ns::PRESENTATION)
         .attr("xmlns:script", ns::SCRIPT)
@@ -73,6 +74,9 @@ pub fn write_streams(document: &TextDocument) -> Streams {
     root(&mut w, "office:document-content");
     font_faces(&mut w, &fonts);
     w.start("office:automatic-styles");
+    for style in &document.data_styles {
+        crate::data_style::write(&mut w, style);
+    }
     for style in &document.automatic_styles {
         write_style(&mut w, style);
     }
@@ -125,6 +129,29 @@ fn finish_streams(document: &TextDocument, fonts: &BTreeSet<&str>, content: Stri
         .attr("style:family", "paragraph");
     write_properties(&mut w, &document.default_style);
     w.end();
+    // LibreOffice writes the values of cells in the language of this one.
+    if document.sheets.is_some() {
+        let standard = document.style(Family::Paragraph, "Standard");
+        let text = standard
+            .map(|style| &style.properties.text)
+            .filter(|text| text.language.is_some())
+            .unwrap_or(&document.default_style.text);
+        w.start("style:default-style")
+            .attr("style:family", "table-cell");
+        write_properties(
+            &mut w,
+            &Properties {
+                text: TextProperties {
+                    language: text.language.clone(),
+                    script: text.script.clone(),
+                    country: text.country.clone(),
+                    ..TextProperties::default()
+                },
+                ..Properties::default()
+            },
+        );
+        w.end();
+    }
     for style in &document.styles {
         write_style(&mut w, style);
     }
@@ -162,6 +189,9 @@ fn finish_streams(document: &TextDocument, fonts: &BTreeSet<&str>, content: Stri
     }
     w.end();
     w.start("office:automatic-styles");
+    for style in &document.master_data_styles {
+        crate::data_style::write(&mut w, style);
+    }
     for style in &document.master_styles {
         write_style(&mut w, style);
     }
@@ -569,6 +599,10 @@ fn write_style(w: &mut Writer, style: &Style) {
         .attr_opt("style:parent-style-name", style.parent.as_deref())
         .attr_opt("style:next-style-name", style.next.as_deref())
         .attr_opt("style:list-style-name", style.list_style.as_deref())
+        .attr_opt(
+            "style:data-style-name",
+            style.properties.table.data_style.as_deref(),
+        )
         .attr_opt("style:master-page-name", style.master_page.as_deref());
     write_properties(w, &style.properties);
     w.end();

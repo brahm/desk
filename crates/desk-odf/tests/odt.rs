@@ -4,12 +4,13 @@
 //! Reading and writing text documents.
 
 use desk_odf::{
-    Background, Border, BorderLine, Break, Color, Family, Field, HeaderFooter, HeaderFooterStyle,
-    LINE_BREAK, LeaderStyle, Length, Line, LineColor, LineHeight, ListLabel, ListLevelStyle,
-    ListMember, ListStyle, MasterPage, Meta, Note, OdfError, PageLayout, Paragraph,
-    ParagraphProperties, Properties, Span, Style, StyleShortcut, TabStop, TabType, TextAlign,
-    TextDocument, TextPosition, TextProperties, TextSettings, TextShadow, TextTransform, TocLevel,
-    read_odt, read_streams, write_odt, write_odt_with_thumbnail,
+    Background, Border, BorderLine, Break, Color, DataKind, DataMap, DataPart, DataStyle, DateUnit,
+    Family, Field, HeaderFooter, HeaderFooterStyle, LINE_BREAK, LeaderStyle, Length, Line,
+    LineColor, LineHeight, ListLabel, ListLevelStyle, ListMember, ListStyle, MasterPage, Meta,
+    Note, OdfError, PageLayout, Paragraph, ParagraphProperties, Properties, Span, Style,
+    StyleShortcut, TabStop, TabType, TextAlign, TextDocument, TextPosition, TextProperties,
+    TextSettings, TextShadow, TextTransform, TocLevel, read_odt, read_streams, write_odt,
+    write_odt_with_thumbnail,
 };
 
 const CONTENT_START: &str = r#"<office:document-content
@@ -71,6 +72,108 @@ fn item(level: u8, start: Option<u32>, first: bool, continues: bool) -> Paragrap
         spans: vec![span(None, &format!("item at level {level}"))],
         ..Paragraph::default()
     }
+}
+
+/// Data styles with everything they can have.
+fn data_styles() -> Vec<DataStyle> {
+    let text = |text: &str| DataPart::Text(text.into());
+    let date = |unit, long, textual, decimals| DataPart::Date {
+        unit,
+        long,
+        textual,
+        decimals,
+    };
+    let style = |name: &str, kind, parts| DataStyle {
+        name: name.into(),
+        kind,
+        parts,
+        ..DataStyle::default()
+    };
+    let number = DataPart::Number {
+        decimals: Some(2),
+        least_decimals: Some(1),
+        least_integers: 1,
+        grouping: true,
+        factor: 1000.0,
+        texts: vec![(4, "-".into())],
+    };
+    vec![
+        DataStyle {
+            title: Some("Amounts".into()),
+            language: Some("pt".into()),
+            country: Some("BR".into()),
+            color: Color::parse("#ff0000"),
+            maps: vec![DataMap {
+                condition: "value()>=0".into(),
+                style: "N2".into(),
+            }],
+            ..style(
+                "N1",
+                DataKind::Currency,
+                vec![
+                    DataPart::Currency("R$".into()),
+                    DataPart::Fill(" ".into()),
+                    text("("),
+                    number.clone(),
+                    text(")"),
+                ],
+            )
+        },
+        style("N2", DataKind::Percentage, vec![number, text("%")]),
+        style(
+            "N3",
+            DataKind::Number,
+            vec![DataPart::Scientific {
+                decimals: Some(3),
+                least_decimals: None,
+                least_integers: 1,
+                least_exponent: 2,
+            }],
+        ),
+        style(
+            "N4",
+            DataKind::Number,
+            vec![DataPart::Fraction {
+                least_integers: Some(0),
+                numerator: 1,
+                denominator: 1,
+                value: Some(4),
+            }],
+        ),
+        style(
+            "N5",
+            DataKind::Date,
+            vec![
+                date(DateUnit::Weekday, true, false, 0),
+                text(", "),
+                date(DateUnit::Month, true, true, 0),
+                text(" "),
+                date(DateUnit::Day, false, false, 0),
+                date(DateUnit::Year, true, false, 0),
+                date(DateUnit::HalfOfDay, false, false, 0),
+            ],
+        ),
+        DataStyle {
+            overflows: true,
+            ..style(
+                "N6",
+                DataKind::Time,
+                vec![
+                    date(DateUnit::Hours, false, false, 0),
+                    text(":"),
+                    date(DateUnit::Minutes, true, false, 0),
+                    text(":"),
+                    date(DateUnit::Seconds, true, false, 3),
+                ],
+            )
+        },
+        style(
+            "N7",
+            DataKind::Text,
+            vec![text("a "), DataPart::TextContent],
+        ),
+        style("N8", DataKind::Boolean, vec![DataPart::Boolean]),
+    ]
 }
 
 fn full_document() -> TextDocument {
@@ -404,6 +507,9 @@ fn full_document() -> TextDocument {
             ],
         }],
         automatic_list_styles: Vec::new(),
+        data_styles: data_styles(),
+        master_data_styles: data_styles(),
+        common_data_styles: Vec::new(),
         pictures: vec![("Pictures/bullet1.png".into(), b"\x89PNG picture".to_vec())],
         section_styles: Vec::new(),
         masters: vec![(
