@@ -19,10 +19,10 @@
 
 use std::collections::HashMap;
 
-use super::Reader;
+use super::text::Reader;
+use crate::drawables::{Drawable, DrawableKind, Geometry, Place, ShapePath};
 use crate::iwa::archive::Archive;
 use crate::iwa::proto::{Message, Wire};
-use crate::pages::{Drawable, DrawableKind, Geometry, Place, ShapePath};
 use crate::sf::Properties;
 
 /// The types of the objects.
@@ -260,20 +260,20 @@ impl Reader<'_> {
         if left_out(&drawable) {
             return None;
         }
-        let ident = super::style_ident(id);
+        let ident = super::text::style_ident(id);
         self.attachments.push((ident.clone(), drawable));
         Some(ident)
     }
 
     /// The text of an object, read as text of its own wherever the
     /// object is: in the body, a header or a note.
-    pub(super) fn object_text(&mut self, id: u64) -> Vec<crate::pages::Paragraph> {
+    pub(super) fn object_text(&mut self, id: u64) -> Vec<crate::text::Paragraph> {
         if self.in_object >= MAX_OBJECT_TEXTS {
             self.skip("drawables");
             return Vec::new();
         }
         let depth = self.depth;
-        self.depth = depth.min(super::MAX_DEPTH - 1);
+        self.depth = depth.min(super::text::MAX_DEPTH - 1);
         self.in_object += 1;
         let text = self.text(id);
         self.in_object -= 1;

@@ -6,8 +6,9 @@
 
 use std::path::{Path, PathBuf};
 
-use desk_iwork::pages::{LINE_BREAK, PagesDocument};
+use desk_iwork::pages::PagesDocument;
 use desk_iwork::sf::{Family, LineSpacingMode, Value};
+use desk_iwork::text::LINE_BREAK;
 use desk_iwork::{IworkError, read_pages, read_pages_at};
 
 fn case(name: &str) -> PathBuf {
@@ -159,7 +160,7 @@ fn other_documents_are_refused() {
 }
 
 /// The table of a fixture of Pages '09, in the line of the text.
-fn fixture_table(name: &str) -> desk_iwork::pages::Table {
+fn fixture_table(name: &str) -> desk_iwork::tables::Table {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../corpus/fixtures/pages")
         .join(name);
@@ -168,7 +169,7 @@ fn fixture_table(name: &str) -> desk_iwork::pages::Table {
         .attachments
         .iter()
         .find_map(|(_, d)| match &d.kind {
-            desk_iwork::pages::DrawableKind::Table(t) => Some((**t).clone()),
+            desk_iwork::drawables::DrawableKind::Table(t) => Some((**t).clone()),
             _ => None,
         })
         .expect("a table")
@@ -176,7 +177,7 @@ fn fixture_table(name: &str) -> desk_iwork::pages::Table {
 
 #[test]
 fn tab_01_reads_the_cells_of_a_table_row_by_row() {
-    use desk_iwork::pages::CellContent;
+    use desk_iwork::tables::CellContent;
     let table = fixture_table("tab-01-basic.pages");
     assert_eq!((table.rows(), table.cols()), (5, 3));
     assert_eq!(table.header_rows, 1);
@@ -197,7 +198,7 @@ fn tab_01_reads_the_cells_of_a_table_row_by_row() {
 
 #[test]
 fn tab_23_32_reads_merged_cells_skipped_cells_and_formulas() {
-    use desk_iwork::pages::CellContent;
+    use desk_iwork::tables::CellContent;
     let merged = fixture_table("tab-23-24-merge-split.pages");
     let spans: Vec<(u32, u32, u32, u32)> = merged
         .cells
@@ -240,7 +241,7 @@ fn tab_27_reads_the_cells_that_have_comments() {
 }
 
 /// The look of a cell of a table.
-fn look_of(table: &desk_iwork::pages::Table, r: u32, c: u32) -> &desk_iwork::pages::CellLook {
+fn look_of(table: &desk_iwork::tables::Table, r: u32, c: u32) -> &desk_iwork::tables::CellLook {
     let index = table.cell_looks[(r * table.cols() + c) as usize].expect("a look");
     &table.looks[index]
 }
@@ -291,7 +292,7 @@ fn tab_04_14_reads_the_fills_and_lines_of_cells_and_the_alternating_rows() {
 
 #[test]
 fn tab_21_28_29_reads_the_formats_and_the_rules_of_cells() {
-    use desk_iwork::pages::{CellFormat, CellRule, RuleOperand};
+    use desk_iwork::tables::{CellFormat, CellRule, RuleOperand};
     let table = fixture_table("tab-28-cell-formats.pages");
     let format = |r, c| look_of(&table, r, c).format.clone();
     assert_eq!(format(0, 0), CellFormat::Automatic);
@@ -341,7 +342,7 @@ fn a_table_reads_runs_past_its_lines_and_cells_without_a_table_style() {
             .attachments
             .iter()
             .find_map(|(_, d)| match &d.kind {
-                desk_iwork::pages::DrawableKind::Table(t) => Some((**t).clone()),
+                desk_iwork::drawables::DrawableKind::Table(t) => Some((**t).clone()),
                 _ => None,
             })
             .expect("a table")
@@ -374,7 +375,7 @@ fn every_table_of_the_fixtures_reads_every_cell() {
         }
         let document = read_pages_at(&path).unwrap();
         for (_, drawable) in &document.attachments {
-            if let desk_iwork::pages::DrawableKind::Table(table) = &drawable.kind {
+            if let desk_iwork::drawables::DrawableKind::Table(table) = &drawable.kind {
                 assert!(table.skipped.is_empty(), "{path:?}: {:?}", table.skipped);
             }
         }

@@ -21,8 +21,8 @@ S-017	needs_validation	-	Resource and file handling	crates/desk-ui/src/editing	2
 S-018	confirmed	low	Resource and file handling	crates/desk-filters/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	fbdb2afdba66
 S-019	confirmed	low	Resource and file handling	crates/desk-filters/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	38a9fc066817
 S-020	confirmed	low	Resource and file handling	crates/desk-filters/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	50b5934590fe
-S-021	confirmed	medium	Resource and file handling	crates/desk-iwork/src/iwa/pages	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	341550d513dd
-S-022	confirmed	medium	Resource and file handling	crates/desk-iwork/src/iwa/pages	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	dcec59e28d3c
+S-021	confirmed	medium	Resource and file handling	crates/desk-iwork/src/iwa	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	341550d513dd
+S-022	confirmed	medium	Resource and file handling	crates/desk-iwork/src/iwa	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	dcec59e28d3c
 S-023	confirmed	low	Resource and file handling	crates/desk-model/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	fd3b26c80156
 S-024	confirmed	medium	Resource and file handling	crates/desk-model/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	24a1083a3f98
 S-025	confirmed	low	Resource and file handling	crates/desk-ui/src	2026-12-19	audit 2026-12-19	-	fixed	2026-12-19 SA pull request 2	b80e667e370b

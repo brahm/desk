@@ -17,9 +17,52 @@
 //! the import of Desk reads both.
 
 pub mod archive;
+mod formulas;
+mod looks;
+mod objects;
 pub mod pages;
 pub mod proto;
 pub mod snappy;
+mod tables;
+mod text;
 
 pub use archive::{Archive, write_archive};
+pub use looks::style;
+pub use objects::object;
 pub use proto::{Message, Writer};
+pub use tables::table;
+pub use text::style_ident;
+
+/// The types of the objects that the reader knows.
+pub mod kind {
+    /// The document of Pages.
+    pub const DOCUMENT: u32 = 10000;
+    /// A text: the body, a note, a cell.
+    pub const TEXT: u32 = 2001;
+    /// An object that stands for a text.
+    pub const TEXT_REF: u32 = 6218;
+    /// The start of the text of a note, where its mark is.
+    pub const NOTE_START: u32 = 2004;
+    /// A note.
+    pub const NOTE: u32 = 2008;
+    /// A character style.
+    pub const CHARACTER_STYLE: u32 = 2021;
+    /// A paragraph style.
+    pub const PARAGRAPH_STYLE: u32 = 2022;
+    /// A list style.
+    pub const LIST_STYLE: u32 = 2023;
+    /// The columns of a part of the body.
+    pub const SECTION_STYLE: u32 = 2024;
+    /// A link.
+    pub const LINK: u32 = 2032;
+    /// The reading of a run, its phonetic guide.
+    pub const RUBY: u32 = 2042;
+    /// The number of the page, or the number of pages.
+    pub const PAGE_FIELD: u32 = 2043;
+    /// The objects placed on the pages.
+    pub const PAGE_GROUP: u32 = 10010;
+    /// A page master: the headers and footers of a section.
+    pub const PAGE_MASTER: u32 = 10011;
+    /// The headers and footers of a page master.
+    pub const HEADERS_AND_FOOTERS: u32 = 10143;
+}
