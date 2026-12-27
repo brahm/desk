@@ -22,8 +22,8 @@ use crate::sf::{Color, Ids, Properties, Stroke, Value};
 use crate::xml::Element;
 
 /// The styles that tables refer to by identifier, by the local name of
-/// their element and their identifier: cell, paragraph, layout, vector
-/// and table styles.
+/// their element and their identifier: cell, paragraph, layout, vector and
+/// table styles, and those of charts and of their series.
 pub(crate) type Styles<'a> = HashMap<(&'a str, &'a str), &'a Element>;
 
 /// How many parent styles are followed, so that a cycle ends.
@@ -163,6 +163,26 @@ pub struct NumberFormat {
     pub base_places: Option<u8>,
     /// `sf:format-base-use-minus-sign`.
     pub base_minus: Option<bool>,
+}
+
+impl NumberFormat {
+    pub(crate) fn read(element: &Element) -> Self {
+        let attr = |name: &str| element.attr(SF, name).map(str::trim);
+        let small = |name: &str| attr(name).and_then(|v| v.parse::<u8>().ok());
+        let flag = |name: &str| attr(name).map(|v| v == "true" || v == "1");
+        Self {
+            pattern: attr("format-string").unwrap_or_default().to_owned(),
+            decimals: small("format-decimal-places"),
+            currency: attr("format-currency-code").unwrap_or_default().to_owned(),
+            negative: small("format-negative-style").unwrap_or(0),
+            thousands: flag("format-show-thousands-separator").unwrap_or(false),
+            accounting: flag("format-use-accounting-style").unwrap_or(false),
+            name: attr("format-name").map(str::to_owned),
+            base: small("format-base"),
+            base_places: small("format-base-places"),
+            base_minus: flag("format-base-use-minus-sign"),
+        }
+    }
 }
 
 /// How a cell writes its value, by the format type of its style
@@ -416,27 +436,14 @@ fn property_element<'a>(
 }
 
 /// The parent of a style, by its `sf:parent-ident`.
-fn parent<'a>(styles: &Styles<'a>, style: &Element) -> Option<&'a Element> {
+pub(crate) fn parent<'a>(styles: &Styles<'a>, style: &Element) -> Option<&'a Element> {
     let ident = style.attr(SF, "parent-ident")?;
     styles.get(&(style.name.local.as_str(), ident)).copied()
 }
 
 /// The properties of a style and of its parents, its own first.
-fn properties<'a>(ids: &Ids<'a>, styles: &Styles<'a>, style: &'a Element) -> Properties {
-    let mut out = Properties::default();
-    let mut current = Some(ids.deref(style));
-    for _ in 0..MAX_PARENTS {
-        let Some(style) = current else { break };
-        if let Some(map) = style.child(SF, "property-map") {
-            for (name, value) in Properties::read(ids, map).0 {
-                if out.get(&name).is_none() {
-                    out.0.push((name, value));
-                }
-            }
-        }
-        current = parent(styles, style);
-    }
-    out
+pub(crate) fn properties<'a>(ids: &Ids<'a>, styles: &Styles<'a>, style: &'a Element) -> Properties {
+    Properties::of_style(ids, style, |style| parent(styles, style))
 }
 
 /// The look of a cell style.
@@ -452,7 +459,7 @@ fn look<'a>(ids: &Ids<'a>, styles: &Styles<'a>, style: &'a Element) -> CellLook 
         |name: &str| property_element(ids, styles, style, name).filter(|e| e.name.local != "null");
     let number_format = || {
         element("SFTCellStylePropertyNumberFormat")
-            .map(number_format)
+            .map(NumberFormat::read)
             .unwrap_or_default()
     };
     let pattern = |name: &str| {
@@ -488,28 +495,9 @@ fn look<'a>(ids: &Ids<'a>, styles: &Styles<'a>, style: &'a Element) -> CellLook 
     }
 }
 
-/// A number format (`sf:number-format`).
-fn number_format(element: &Element) -> NumberFormat {
-    let attr = |name: &str| element.attr(SF, name).map(str::trim);
-    let small = |name: &str| attr(name).and_then(|v| v.parse::<u8>().ok());
-    let flag = |name: &str| attr(name).map(|v| v == "true" || v == "1");
-    NumberFormat {
-        pattern: attr("format-string").unwrap_or_default().to_owned(),
-        decimals: small("format-decimal-places"),
-        currency: attr("format-currency-code").unwrap_or_default().to_owned(),
-        negative: small("format-negative-style").unwrap_or(0),
-        thousands: flag("format-show-thousands-separator").unwrap_or(false),
-        accounting: flag("format-use-accounting-style").unwrap_or(false),
-        name: attr("format-name").map(str::to_owned),
-        base: small("format-base"),
-        base_places: small("format-base-places"),
-        base_minus: flag("format-base-use-minus-sign"),
-    }
-}
-
 /// The pairs of a dictionary (`sfa:pair`, with `sfa:key` and
 /// `sfa:value`), by the string of their key.
-fn pairs(dictionary: &Element) -> impl Iterator<Item = (&str, &Element)> {
+pub(crate) fn pairs(dictionary: &Element) -> impl Iterator<Item = (&str, &Element)> {
     dictionary.children_named(SFA, "pair").filter_map(|pair| {
         let key = pair.child(SFA, "key")?.attr(SFA, "string")?;
         Some((key, pair.child(SFA, "value")?))

@@ -59,9 +59,3 @@ pub(crate) fn cost(source: &Chart) -> usize {
 /// The size of a bubble in Office for the same one in Desk: at 100% the largest
 /// is a quarter of the plot across in Office, and a third in Desk.
 const BUBBLES: f64 = 4.0 / 3.0;
-
-/// How much larger than the text of the chart its title is.
-const TITLE: f64 = 1.4;
-
-/// And the labels of its values.
-const LABELS: f64 = 0.9;

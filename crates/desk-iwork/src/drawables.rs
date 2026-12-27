@@ -12,6 +12,7 @@
 
 use std::collections::HashMap;
 
+use crate::charts::{self, Chart};
 use crate::ns::{SF, SFA, SL};
 use crate::pages::PagesDocument;
 use crate::sf::{Guard, Ids, Properties};
@@ -233,6 +234,8 @@ pub enum DrawableKind {
     },
     /// A table (`sf:tabular-info`).
     Table(Box<Table>),
+    /// A chart (`sf:chart-info`). Its style is that of the object.
+    Chart(Box<Chart>),
     /// A 3D object of the current Pages, by the path of its USDZ file in
     /// the package (B-088).
     Model {
@@ -243,8 +246,8 @@ pub enum DrawableKind {
         /// (B-093).
         turn: (f64, f64, f64),
     },
-    /// An object of Pages '09 the reader does not read yet, by its
-    /// element: a picture, a movie or a chart.
+    /// An object of Pages '09 that the reader does not read, by its
+    /// element.
     Other(String),
 }
 
@@ -471,7 +474,7 @@ const MAX_PARENTS: usize = 16;
 struct Reader<'a, 'b> {
     ids: &'a Ids<'a>,
     document: &'b mut PagesDocument,
-    /// The graphic styles with an identifier.
+    /// The graphic styles with an identifier, and those of charts.
     graphic_styles: HashMap<&'a str, &'a Element>,
     /// The styles that tables refer to, by element and identifier.
     table_styles: tables::Styles<'a>,
@@ -484,25 +487,14 @@ struct Reader<'a, 'b> {
 impl<'a> Reader<'a, '_> {
     /// The properties of a graphic style and of its parents.
     fn style(&self, element: &'a Element) -> Properties {
-        let mut out = Properties::default();
-        let mut style = element
-            .child(SF, "style")
-            .and_then(|s| s.elements().next())
-            .map(|s| self.ids.deref(s));
-        for _ in 0..MAX_PARENTS {
-            let Some(current) = style else { break };
-            if let Some(map) = current.child(SF, "property-map") {
-                for (name, value) in Properties::read(self.ids, map).0 {
-                    if out.get(&name).is_none() {
-                        out.0.push((name, value));
-                    }
-                }
-            }
-            style = current
-                .attr(SF, "parent-ident")
-                .and_then(|p| self.graphic_styles.get(p).copied());
-        }
-        out
+        let style = element.child(SF, "style");
+        let Some(style) = style.and_then(|s| s.elements().next()) else {
+            return Properties::default();
+        };
+        Properties::of_style(self.ids, style, |style| {
+            let parent = style.attr(SF, "parent-ident")?;
+            self.graphic_styles.get(parent).copied()
+        })
     }
 
     /// The shadow and the reflection of a graphic style, from the first
@@ -708,9 +700,35 @@ impl<'a> Reader<'a, '_> {
         object
     }
 
-    /// Reads an object that is not a reference.
+    /// Reads an object that is not a reference. The groups inside each other
+    /// go through here, so what is read for one object has functions of its
+    /// own, whose room on the stack is free again before the next group.
     fn object(&mut self, element: &'a Element, place: &Place) -> Option<Drawable> {
-        let kind = match element.name.local.as_str() {
+        let kind = if element.name.local == "group" {
+            self.members(element, place)
+        } else {
+            self.kind(element)
+        };
+        Some(self.placed(element, place, kind))
+    }
+
+    /// The objects of a group.
+    fn members(&mut self, group: &'a Element, place: &Place) -> DrawableKind {
+        let mut objects = Vec::new();
+        for child in group.elements() {
+            if !matches!(
+                child.name.local.as_str(),
+                "geometry" | "wrap" | "style" | "external-text-wrap"
+            ) {
+                objects.extend(self.drawable(child, place));
+            }
+        }
+        DrawableKind::Group(objects)
+    }
+
+    /// What an object that is not a group is.
+    fn kind(&mut self, element: &'a Element) -> DrawableKind {
+        match element.name.local.as_str() {
             "drawable-shape" => {
                 let (text, _) = self.text(element);
                 DrawableKind::Shape {
@@ -722,30 +740,26 @@ impl<'a> Reader<'a, '_> {
                     next: None,
                 }
             }
-            "group" => {
-                let mut objects = Vec::new();
-                for child in element.elements() {
-                    if matches!(
-                        child.name.local.as_str(),
-                        "geometry" | "wrap" | "style" | "external-text-wrap"
-                    ) {
-                        continue;
-                    }
-                    if let Some(object) = self.drawable(child, place) {
-                        objects.push(object);
-                    }
-                }
-                DrawableKind::Group(objects)
-            }
             "media" => media(self.ids, element),
             "tabular-info" => match tables::read(self.ids, &self.table_styles, element) {
                 Some(table) => DrawableKind::Table(Box::new(table)),
                 None => DrawableKind::Other("tabular-info".to_owned()),
             },
+            "chart-info" => {
+                let style = self.style(element);
+                match charts::read(self.ids, &self.table_styles, element, &style) {
+                    Some(chart) => DrawableKind::Chart(Box::new(chart)),
+                    None => DrawableKind::Other("chart-info".to_owned()),
+                }
+            }
             other => DrawableKind::Other(other.to_owned()),
-        };
+        }
+    }
+
+    /// An object with its place and its look.
+    fn placed(&self, element: &'a Element, place: &Place, kind: DrawableKind) -> Drawable {
         let (shadow, reflection) = self.filters(element);
-        Some(Drawable {
+        Drawable {
             id: element.attr(SFA, "ID").map(str::to_owned),
             place: place.clone(),
             order: element
@@ -767,7 +781,7 @@ impl<'a> Reader<'a, '_> {
                 .and_then(|t| t.attr(SF, "layoutstyle"))
                 .map(str::to_owned),
             description: None,
-        })
+        }
     }
 }
 
@@ -780,14 +794,20 @@ pub(crate) fn read(
 ) -> Vec<(String, usize)> {
     let graphic_styles = root
         .descendants()
-        .filter(|e| e.name.is(SF, "graphic-style"))
+        .filter(|e| e.name.is(SF, "graphic-style") || e.name.is(SF, "chart-style"))
         .filter_map(|e| Some((e.attr(SF, "ident")?, e)))
         .collect();
     let mut table_styles = tables::Styles::new();
     for e in root.descendants().filter(|e| {
         matches!(
             e.name.local.as_str(),
-            "cell-style" | "paragraphstyle" | "layoutstyle" | "vector-style" | "tabular-style"
+            "cell-style"
+                | "paragraphstyle"
+                | "layoutstyle"
+                | "vector-style"
+                | "tabular-style"
+                | "chart-style"
+                | "chart-series-style"
         )
     }) {
         if let Some(ident) = e.attr(SF, "ident") {

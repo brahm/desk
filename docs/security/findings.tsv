@@ -47,3 +47,4 @@ S-043	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-1
 S-044	confirmed	medium	Resource and file handling	crates/desk-odf/src	2026-12-27	work on B-355 2026-12-27	-	fixed	2026-12-27 C6 part 238	-
 S-045	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-27	work on B-355 2026-12-27	-	fixed	2026-12-27 C6 part 238	-
 S-066	confirmed	high	Resource and file handling	crates/desk-filters/src	2027-01-02	review of #749	-	fixed	2027-01-02 #749	-
+S-046	confirmed	medium	Resource and file handling	crates/desk-iwork/src	2026-12-27	work on B-365 2026-12-27	-	fixed	2026-12-27 C6 part 249	-

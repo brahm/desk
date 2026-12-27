@@ -212,3 +212,55 @@ fn s022_tables_that_share_a_list_read_it_once() {
         "{many:?} against {once:?}"
     );
 }
+
+/// An index of Pages '09 with styles, and objects on its first page.
+fn index_of(styles: &str, objects: &str) -> String {
+    format!(
+        r#"<?xml version="1.0"?><sl:document xmlns:sl="http://developer.apple.com/namespaces/sl" xmlns:sf="http://developer.apple.com/namespaces/sf" xmlns:sfa="http://developer.apple.com/namespaces/sfa">{styles}<sl:drawables><sl:page-group sl:page="1">{objects}</sl:page-group></sl:drawables></sl:document>"#
+    )
+}
+
+/// S-046: a style with a long text that ten thousand shapes share is not
+/// copied whole for each: the styles of the objects of a document are counted
+/// together.
+#[test]
+fn s046_one_style_of_many_shapes_is_bounded() {
+    let long = "x".repeat(100 << 10);
+    let styles = format!(
+        r#"<sf:graphic-style sfa:ID="s"><sf:property-map><sf:opacity><sf:number sfa:number="0.5" sfa:type="f"/></sf:opacity><sf:long><sf:string sfa:string="{long}"/></sf:long></sf:property-map></sf:graphic-style>"#
+    );
+    let shape = r#"<sf:drawable-shape><sf:geometry><sf:size sfa:w="10" sfa:h="10"/><sf:position sfa:x="0" sfa:y="0"/></sf:geometry><sf:style><sf:graphic-style-ref sfa:IDREF="s"/></sf:style></sf:drawable-shape>"#;
+    let document = parse_pages(&index_of(&styles, &shape.repeat(10_000))).unwrap();
+    assert_eq!(document.drawables.len(), 10_000, "every shape is there");
+    assert_eq!(document.drawables[0].style.number("opacity"), Some(0.5));
+    let looks = document.drawables.iter();
+    let text: usize = looks
+        .map(|d| d.style.string("long").map_or(0, str::len))
+        .sum();
+    assert!(text <= 1 << 28, "{text} bytes");
+}
+
+/// S-046: thousands of series that share a look read it once.
+#[test]
+fn s046_the_series_of_a_chart_share_their_looks() {
+    let long = "x".repeat(100 << 10);
+    let of =
+        |n| format!(r#"<sf:Series_{n}><sf:chart-series-style-ref sfa:IDREF="s"/></sf:Series_{n}>"#);
+    let all: String = (0..6).map(of).collect();
+    let styles = format!(
+        r#"<sf:chart-series-style sfa:ID="s"><sf:property-map><sf:long><sf:string sfa:string="{long}"/></sf:long></sf:property-map></sf:chart-series-style><sf:chart-style sfa:ID="c"><sf:property-map>{all}</sf:property-map></sf:chart-style>"#
+    );
+    let numbers = r#"<sfa:number sfa:number="1" sfa:type="i"/>"#.repeat(60_000);
+    let chart = format!(
+        r#"<sf:chart-info sf:chart-type="2"><sf:style><sf:chart-style-ref sfa:IDREF="c"/></sf:style><sf:chart-model sf:chart-direction="0"><sf:chart-data><sf:mutable-array>{numbers}</sf:mutable-array></sf:chart-data></sf:chart-model></sf:chart-info>"#
+    );
+    let document = parse_pages(&index_of(&styles, &chart)).unwrap();
+    let DrawableKind::Chart(chart) = &document.drawables[0].kind else {
+        panic!("{:?}", document.drawables[0].kind);
+    };
+    assert_eq!((chart.rows.len(), chart.columns.len()), (60_000, 1));
+    assert_eq!((chart.series.len(), chart.looks.len()), (60_000, 6));
+    assert!(chart.looks[0].style.string("long").is_some());
+    // The seventh series looks like the first.
+    assert_eq!(chart.series[6].look, chart.series[0].look);
+}

@@ -536,8 +536,8 @@ fn any_value_range(axis: &ValueAxis, lo: f64, hi: f64, zero: bool) -> Range {
     if axis.scale == Scale::Logarithmic {
         // A decade below the largest double, for the axis to end on one.
         let lo = axis.min.map_or(lo, |m| m.0).clamp(1e-12, 1e300);
-        let hi = axis.max.map_or(hi, |m| m.0).max(lo * 10.0).min(1e307);
         let min = 10f64.powf(lo.log10().floor());
+        let hi = axis.max.map_or(hi, |m| m.0).max(min * 10.0).min(1e307);
         let max = 10f64.powf(hi.log10().ceil());
         return Range {
             min,
@@ -4126,6 +4126,9 @@ mod tests {
             value_range(&log, 3.0, 2000.0, true).ticks(),
             [1.0, 10.0, 100.0, 1000.0, 10000.0]
         );
+        // B-123 AC-28: it ends at the first power of ten over the values.
+        assert_eq!(value_range(&log, 12.0, 30.0, true).ticks(), [10.0, 100.0]);
+        assert_eq!(value_range(&log, 12.0, 12.0, true).ticks(), [10.0, 100.0]);
         let mut chart = Chart::new(ChartKind::StackedColumn);
         chart.value_axis.scale = Scale::Percent;
         let v = series_values(&chart);

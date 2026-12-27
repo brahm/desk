@@ -104,12 +104,21 @@ Charts in the files of Word (B-366):
   look. A chart that Word made opens with its data and its look, with the colors of the
   theme when a series has none of its own.
 
+Charts in the files of iWork (B-365):
+
+- AC-28. A chart of a Pages '09 file opens with its data, its type and its look: the
+  colors, the lines and the marks of each series, the labels, the error bars, the
+  trendlines, the axes, and the font and the size of each text. It stands where Pages has
+  it, and turned as there. A logarithmic axis ends at the first power of ten over its
+  values. A chart in 3D is left out, and the Warnings window lists it.
+
 ## Decided on the record
 
 What no guide says is in D-244 for the lines, in D-245 for the fills and the shadows, in
 D-246 for the labels, in D-247 for the pie, the donut and the radar, in D-248 for the
 mixed and 3D charts and the legend, in D-249 for the charts that other programs open, in
-D-277 for those that they made, and in D-279 for those in the files of Word.
+D-277 for those that they made, in D-279 for those in the files of Word, and in D-280 for
+those in the files of Pages '09.
 
 ## Not here
 

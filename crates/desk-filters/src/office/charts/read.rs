@@ -18,8 +18,8 @@ use desk_table::{Border, CellFill, Format, LineEnd, LineStyle, Locale, Num};
 
 use super::super::fills::{DEGREE, color, read_gradient};
 use super::super::{formats, units};
-use super::{BUBBLES, LABELS, TITLE};
-use crate::charts::{AXIS, FileSeries, give_data};
+use super::BUBBLES;
+use crate::charts::{AXIS, FileSeries, LABELS, TITLE, give_data};
 use crate::odt::data_styles::DateForms;
 
 /// The most series of a chart, and slices of a pie.

@@ -9,6 +9,7 @@ use desk_model::Rgba;
 
 use crate::log::{Content, Warning};
 
+mod charts;
 pub(crate) mod objects;
 mod tables;
 pub(crate) mod text;
