@@ -191,10 +191,21 @@ impl TextEditor {
             gdk::Key::Right | gdk::Key::KP_Right => nudge(step, 0.0),
             gdk::Key::Up | gdk::Key::KP_Up => nudge(0.0, -step),
             gdk::Key::Down | gdk::Key::KP_Down => nudge(0.0, step),
-            gdk::Key::Delete | gdk::Key::KP_Delete | gdk::Key::BackSpace => self.delete_objects(),
+            gdk::Key::Delete | gdk::Key::KP_Delete | gdk::Key::BackSpace => {
+                // A series goes with its data, and not with this key.
+                match self.chosen_series().is_empty() {
+                    true => self.delete_objects(),
+                    false => gtk::prelude::WidgetExt::error_bell(self.view.area()),
+                }
+            }
             // Of an object inside a group, Escape selects nothing either, as
             // in iWork 16.0 (D-154).
-            gdk::Key::Escape => self.select_objects(Vec::new()),
+            // Of a chart with a series chosen, it leaves the whole chart.
+            gdk::Key::Escape => {
+                if !self.choose_every_series(false) {
+                    self.select_objects(Vec::new());
+                }
+            }
             gdk::Key::Return | gdk::Key::KP_Enter
                 if modifiers.contains(gdk::ModifierType::CONTROL_MASK)
                     && self.in_group(self.selected_objects()[0]) =>

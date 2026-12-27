@@ -8,6 +8,7 @@ use desk_model::{Anchor, NodeId, Object, ObjectKind, Story};
 use gtk::gdk;
 
 use super::TextEditor;
+use super::clicks::Click;
 use super::handles::{handle_pointer, handles, turns_by};
 use super::object_drags::DragKind;
 use super::objects::{PRESSED_ON, REACH, find, on_text, pressed};
@@ -337,9 +338,16 @@ impl TextEditor {
         }
         self.leave_story(None);
         let mut selected = self.selected_objects();
-        let media = matches!(object.kind, ObjectKind::Media(_));
-        let clicked = (media && !shift && !control && selected == [id]).then_some(id);
-        self.state.borrow_mut().media_click = clicked;
+        let again = !shift && !control && selected == [id];
+        let click = match object.kind {
+            _ if !again => None,
+            ObjectKind::Media(_) => Some(Click::Media(id)),
+            ObjectKind::Chart(_) if !object.locked => {
+                Some(Click::Chart(self.series_at(id, px, py)))
+            }
+            _ => None,
+        };
+        self.state.borrow_mut().click = click;
         // One in a line of the text is selected alone, as in Pages (PS-3189).
         let in_text = |id: &NodeId| self.object_by_id(*id).anchor == Anchor::InText;
         if shift || control {
@@ -354,6 +362,9 @@ impl TextEditor {
             selected = vec![id];
         }
         self.select_objects(selected.clone());
+        if matches!(click, Some(Click::Chart(_))) && self.start_slice_drag(id, page, (px, py)) {
+            return true;
+        }
         let movable = !screen
             || selected
                 .iter()

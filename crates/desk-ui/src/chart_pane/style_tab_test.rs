@@ -234,3 +234,32 @@ fn t126_each_kind_has_the_rows_of_what_it_draws() {
         });
     });
 }
+
+/// C5-chart-panes AC-53. T126, S132.
+#[test]
+fn t126_s132_a_change_goes_to_each_of_the_series_chosen() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let pane = panes(editor, ChartKind::Column, |chart| {
+                chart.styles_mut()[0].opacity = 50;
+            });
+            editor.choose_series(vec![0, 1]);
+            pane.show(editor);
+            let scale = control::<gtk::Scale>(&pane, "Opacity");
+            assert_eq!(scale.value(), 50.0, "{surface}: that of the first");
+            changes(editor, surface, || scale.set_value(30.0));
+            let opacity = |s: usize| chart(editor).style(s).opacity;
+            assert_eq!([opacity(0), opacity(1)], [30, 30], "{surface}");
+            changes(editor, surface, || choose(&pane, "Fill", 0));
+            let fill = |s: usize| chart(editor).style(s).fill.as_fill();
+            assert_eq!([fill(0), fill(1)], [None, None], "{surface}");
+
+            // The others keep their look.
+            editor.choose_series(vec![1]);
+            pane.show(editor);
+            changes(editor, surface, || choose(&pane, "Fill", 1));
+            assert_eq!(fill(0), None, "{surface}");
+            assert!(fill(1).is_some(), "{surface}");
+        });
+    });
+}

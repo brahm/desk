@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The Style tab, which is there while one series or slice is chosen: its
-//! fill, its outline, its symbols, the line that joins its points and its
-//! shadow.
+//! The Style tab, which is there while series or slices are chosen: their
+//! fill, their outline, their symbols, the line that joins their points and
+//! their shadow.
 
 use desk_model::Fill;
 use desk_model::chart::{Chart, ChartKind, RadarStyle, SeriesFill, SeriesKind};
@@ -34,36 +34,37 @@ pub(super) fn groups(series: &Series) -> [rows::Group; 5] {
     ]
 }
 
-/// A group of what the chosen series has.
-fn of_one(
+/// A group of what each of the chosen series has.
+fn of_each(
     series: &Series,
     title: &str,
     has: impl Fn(&Chart, usize) -> bool + 'static,
 ) -> rows::Group {
-    let one = series.chosen.clone();
+    let chosen = series.chosen.clone();
     series.controls.group(title, move |chart| {
-        one.one(chart).is_some_and(|s| has(chart, s))
+        let own = chosen.own(chart);
+        !own.is_empty() && own.into_iter().all(|s| has(chart, s))
     })
 }
 
-/// What a row shows of the chosen series.
+/// What a row shows of the chosen series: of the first, when they are several.
 fn get<T>(
     series: &Series,
     of: impl Fn(&Chart, usize) -> T + 'static,
 ) -> impl Fn(&Chart) -> Option<T> + 'static {
-    let one = series.chosen.clone();
-    move |chart| Some(of(chart, one.one(chart)?))
+    let chosen = series.chosen.clone();
+    move |chart| Some(of(chart, *chosen.own(chart).first()?))
 }
 
 /// What a row changes in the chosen series.
-fn set<T>(
+fn set<T: Clone>(
     series: &Series,
     of: impl Fn(&mut Chart, usize, T) + 'static,
 ) -> impl Fn(&mut Chart, T) + 'static {
-    let one = series.chosen.clone();
+    let chosen = series.chosen.clone();
     move |chart, value| {
-        if let Some(s) = one.one(chart) {
-            of(chart, s, value);
+        for s in chosen.own(chart) {
+            of(chart, s, value.clone());
         }
     }
 }
@@ -92,7 +93,7 @@ fn is_lined(chart: &Chart, s: usize) -> bool {
 
 fn fill(series: &Series) -> rows::Group {
     const NAME: &str = n_("Fill");
-    let group = of_one(series, NAME, is_filled);
+    let group = of_each(series, NAME, is_filled);
     series.controls.fill(
         &group,
         [NAME, NO_FILL],
@@ -122,7 +123,7 @@ fn fill(series: &Series) -> rows::Group {
 
 fn outline(series: &Series) -> rows::Group {
     const NAME: &str = n_("Stroke");
-    let group = of_one(series, NAME, is_outlined);
+    let group = of_each(series, NAME, is_outlined);
     series.controls.line(
         &group,
         [NAME, n_("Stroke Color"), n_("Stroke Width"), NONE],
@@ -138,7 +139,7 @@ fn outline(series: &Series) -> rows::Group {
 
 fn symbol(series: &Series) -> rows::Group {
     const NAME: &str = n_("Data Symbol");
-    let group = of_one(series, NAME, has_marks);
+    let group = of_each(series, NAME, has_marks);
     symbol_rows(series, &group);
     let marked = |chart: &Chart, s: usize| is_marked(chart, s, &chart.style(s));
     let own = get(series, move |chart, s| {
@@ -178,7 +179,7 @@ fn symbol(series: &Series) -> rows::Group {
 
 fn connection(series: &Series) -> rows::Group {
     const NAME: &str = n_("Connection Lines");
-    let group = of_one(series, n_("Connection Line"), is_lined);
+    let group = of_each(series, n_("Connection Line"), is_lined);
     line_rows(series, &group);
     let own = get(series, |chart, s| {
         // A scatter chart says No Line in the row above.
@@ -203,7 +204,7 @@ fn connection(series: &Series) -> rows::Group {
 }
 
 fn cast(series: &Series) -> rows::Group {
-    let group = of_one(series, n_("Shadow"), |chart, _| {
+    let group = of_each(series, n_("Shadow"), |chart, _| {
         !(chart.three_d && chart.kind == ChartKind::Pie)
     });
     let shown = get(series, |chart, s| {

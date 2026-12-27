@@ -206,6 +206,11 @@ impl Controls {
         self.locale.clone()
     }
 
+    /// The editor of the chart.
+    pub(super) fn editor(&self) -> EditorOf {
+        self.editor.clone()
+    }
+
     /// The chart that the rows show.
     pub(super) fn chart(&self) -> Rc<Cell<Option<NodeId>>> {
         self.chart.clone()

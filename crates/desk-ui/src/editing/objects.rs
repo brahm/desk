@@ -24,6 +24,7 @@ use std::borrow::Cow;
 use desk_layout::{DocumentLayout, PlacedObject, object_at};
 use desk_model::{Anchor, Frame, Length, NodeId, Object, ObjectKind, Wrap};
 
+use super::chart_series::series_marks;
 use super::handles::{
     Handle, Placement, connection_spots, handles, is_equation_in_text, line, line_ends,
     set_line_shape,
@@ -404,6 +405,9 @@ impl TextEditor {
             if state.screen.is_some() {
                 ids.clear();
             }
+            if state.objects != ids {
+                state.chosen_series = None;
+            }
             state.objects = ids;
         }
         if had_cells {
@@ -498,6 +502,9 @@ impl TextEditor {
                                 }
                             }
                             marks.push(marked);
+                            if let Some(chosen) = state.chosen_series() {
+                                marks.extend(series_marks(page, &placed, chosen));
+                            }
                         }
                     }
                     if state.connection_lines {

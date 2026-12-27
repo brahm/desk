@@ -22,6 +22,7 @@
 //! println!("{} pages", layout.pages.len());
 //! ```
 
+mod chart_series;
 mod equations;
 mod joins;
 mod notes;
