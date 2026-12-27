@@ -32,7 +32,7 @@ The code:
 The window:
 
 - AC-4. The header bar is the shared one, at every width, with the
-  breakpoints of 720, 520 and 400 px (`tables/01-window`,
+  breakpoints of 720, 520 and 495 px (`tables/01-window`,
   `tables/90-narrow-640` to `tables/95-narrow-360-insert`). The profile
   of Desk Tables has no Add button.
 - AC-5. The document area is that of the profile. From the top: the

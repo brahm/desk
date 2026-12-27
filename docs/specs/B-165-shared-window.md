@@ -44,10 +44,12 @@ The header bar:
   bar (`90-narrow-640`, `91-narrow-640-sidebar`).
 - AC-8. Below 520 px the Inspector is an overlay too (`92-narrow-500`,
   `93-narrow-500-inspector`).
-- AC-9. Below 400 px Find leaves the header bar and stays in the main
+- AC-9. Below 495 px Find leaves the header bar and stays in the main
   menu and on Ctrl+F, and the Add button of the profile is the first row
   of Insert. At 360 px no button is clipped, in English and in Brazilian
-  Portuguese (`94-narrow-360`, `95-narrow-360-insert`).
+  Portuguese (`94-narrow-360`, `95-narrow-360-insert`). Nor is one at any
+  width when the window has Minimize and Maximize beside Close, and its least
+  width is then 416 px (D-267).
 - AC-10. The Sidebar and the Inspector buttons are pressed exactly while
   their pane shows, at every width.
 - AC-11. The zoom menu is one for the three apps, with the entries of
@@ -105,7 +107,7 @@ The frame of the Inspector:
 
 ## Assumptions
 
-- D-070, assumed: the breakpoint of 400 px.
+- D-070 and D-267, assumed: the breakpoint of 495 px.
 - A level with nothing built keeps the status page of today (AC-19). The
   mockups draw the level with its future panes, and those come with the
   phase that owns them.

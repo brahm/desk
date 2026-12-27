@@ -160,8 +160,8 @@ def view_sections(app):
 
 def insert_menu(app, objects=False, add=False):
     """What Insert holds besides the object buttons; with `objects`, in a
-    window below 720 px, the six objects too; with `add`, below 400 px, the
-    Add button of the profile as its first row (D-070)."""
+    window below 720 px, the six objects too; with `add`, below 495 px, the
+    Add button of the profile as its first row (D-070, D-267)."""
     obj = ['Table', 'Chart', 'Text box', 'Shape', 'Image, movie or sound…', 'Comment']
     line = ('Line', [['Straight', 'Arrow', 'Connection line']])
     if app == 'writer':
@@ -264,7 +264,7 @@ def header(app, narrow=None, find=False, sidebar=True, inspector=True):
                             'head.title'))
     hb.pack_start(icon_button('sidebar-show', 'Sidebar', 'head.sidebar', toggle=True,
                               active=sidebar))
-    if p['add'] and narrow != 'tiny':    # under 400 px the profile's Add is the first row of Insert
+    if p['add'] and narrow != 'tiny':    # under 495 px the profile's Add is the first row of Insert
         icon, tip = p['add']
         if app == 'slides':
             hb.pack_start(menu_button(icon=icon, tip=tip, cid='head.add',
@@ -289,7 +289,7 @@ def header(app, narrow=None, find=False, sidebar=True, inspector=True):
     hb.pack_end(menu_button(icon='open-menu', tip='Main menu', cid='head.menu', menu=main_menu(app)))
     hb.pack_end(icon_button('sidebar-show-right', 'Inspector', 'head.inspector', toggle=True,
                             active=inspector))
-    tiny = narrow == 'tiny'      # under 400 px: Find stays in the main menu and on its shortcut
+    tiny = narrow == 'tiny'      # under 495 px: Find stays in the main menu and on its shortcut
     if not tiny:
         hb.pack_end(icon_button('edit-find', 'Find', 'head.find', toggle=True, active=bool(find)))
     if app == 'slides' and tiny:
@@ -844,7 +844,7 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     `narrow` is 'half' below the 720 px breakpoint (the sidebar is an
     overlay, closed, and the objects go into Insert) and 'small' below
     520 px (the Inspector is an overlay too); 'tiny' is 'small' under
-    400 px, where Find and the profile's Add leave the header bar, so that
+    495 px, where Find and the profile's Add leave the header bar, so that
     the window reaches 360 px. `side` and `insp` say whether
     each pane shows; `narrow='small-insp'` and `'half-side'` show the
     overlay open over the document."""
