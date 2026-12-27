@@ -208,6 +208,15 @@ def _handle(cr, x, y):
     cr.stroke()
 
 
+def _square(cr, x, y):
+    """A square handle, as those of an object."""
+    cr.set_source_rgb(1, 1, 1)
+    cr.rectangle(x - 3.5, y - 3.5, 7, 7)
+    cr.fill_preserve()
+    cr.set_source_rgb(*ACCENT)
+    cr.stroke()
+
+
 def picture(kind='column', part=None, deep=False, moving=False, button=True, selected=True):
     """A chart on the page with its title, its axes and its legend, and what
     shows over it while it is selected."""
@@ -294,14 +303,21 @@ def _part(cr, part, x, y, w, h, px, py, pw, ph):
                 cr.arc(bx + dx, py + ph - bh + dy, 3, 0, 2 * math.pi)
                 cr.fill()
     elif part == 'legend':
-        _handles(cr, x + 32, y + h - 28, 276, 20)
+        cr.rectangle(x + 32, y + h - 28, 276, 20)
+        cr.stroke()
+        for hx in (x + 32, x + 308):
+            _square(cr, hx, y + h - 18)
     elif part == 'title':
         cr.rectangle(x + 4, y + 2, 122, 20)
         cr.stroke()
     elif part == 'axis-labels':
         for c in range(4):
-            cr.rectangle(px + (c + 0.5) * step - 12, py + ph + 1, 26, 15)
+            left = px + (c + 0.5) * step - 12
+            cr.set_source_rgb(*ACCENT)
+            cr.rectangle(left, py + ph + 1, 26, 15)
             cr.stroke()
+            for hx in (left, left + 26):
+                _handle(cr, hx, py + ph + 8.5)
     elif part == 'labels':
         for c, v in enumerate(SERIES[0][1]):
             bx, by = px + c * step + step * 0.02, py + ph - v / TOP * ph - 16
@@ -309,6 +325,8 @@ def _part(cr, part, x, y, w, h, px, py, pw, ph):
             cr.set_source_rgb(*ACCENT)
             cr.rectangle(bx, by - 1, 30, 14)
             cr.stroke()
+            for hx in (bx, bx + 30):
+                _handle(cr, hx, by + 6)
     elif part == 'errors':
         for c, v in enumerate(SERIES[0][1]):
             bx, by = px + c * step + step * 0.26, py + ph - v / TOP * ph
@@ -344,18 +362,20 @@ def cells_field(name, text):
     return build
 
 
-def shadow(kinds=None):
+def shadow(kinds=None, on=False):
     """The shadow of the marks: one for each or one for all, or on and off."""
-    if kinds is None:
+    if kinds is None and not on:
         return [switch('Shadow')]
-    return [combo('Shadow', kinds), ('Shadow Color', [('icon', 'Shadow Color', 'color', False)], []),
+    return [combo('Shadow', kinds) if kinds else switch('Shadow', True),
+            ('Shadow Color', [('icon', 'Shadow Color', 'color', False)], []),
             spin('Shadow Angle', '°', 315), spin('Shadow Offset', 'pt', 3), spin('Shadow Blur', 'pt', 4),
             spin('Shadow Opacity', '%', 50)]
 
 
-def line_rows(name, value='Solid', width=0.5, shaded=True):
+def line_rows(name, value='Solid', width=0.5, shaded=True, short=None):
     """The kind of a line, its colour, its width and its shadow."""
     rows = [combo(name, value)]
+    name = short or name
     if value != 'None':
         rows += [(f'{name} Color', [('icon', f'{name} Color', 'color', False)], []), spin(f'{name} Width', 'pt', width, 2)]
         rows += [switch(f'{name} Shadow')] if shaded else []
@@ -375,10 +395,10 @@ SCHEMES = [[COLORS[(i + n) % 6] for i in range(3)] for n in range(6)]
 
 
 def style_pages(how, deep=False):
-    """The twelve styles in two pages of six, on the kind of the chart. Each
-    is dragged to its place."""
+    """The twelve styles in two pages of six and those that the person made in
+    a third, on the kind of the chart. Each is dragged to its place."""
     pages = Adw.Carousel(spacing=12)
-    for _page in range(2):
+    for _page in range(3):
         pages.append(_grid([drawing(74, 46, lambda cr, w, h, c=c: _sample(cr, w, h, how, c, deep)) for c in SCHEMES], 3))
     return vbox(pages, Adw.CarouselIndicatorDots(carousel=pages), spacing=2, halign=Gtk.Align.CENTER)
 
@@ -406,7 +426,8 @@ def type_row(name, how, deep=False):
 
 def font_rows():
     rows = next(r for title, _f, r in texts.box_text() if title == 'Font')
-    return [r for r in rows if callable(r) or r[0] != 'Character Style']
+    # The letters of a chart have one colour, and no fill.
+    return [r for r in rows if callable(r) or r[0] not in ('Character Style', 'Fill', 'Saved Fills', 'Advanced Options')]
 
 
 def chart_pane(how='column', name=None, deep=False, moving=False, large=False, linked=False):
@@ -452,7 +473,7 @@ def chart_pane(how='column', name=None, deep=False, moving=False, large=False, l
     if not deep:
         rows = [ready('Background', ['No Fill', *[f for f in objects.FILL_ITEMS if f != 'No Fill']],
                       'Ready and Saved Fills', 'insp.ready-fills')]
-        rows += [] if how in ROUND else line_rows('Border Line', width=1, shaded=False)
+        rows += [] if how in ROUND else line_rows('Border Line', width=1, shaded=False, short='Border')
         out.append(('Background and Border', '', rows))
     if not (deep and how == 'pie'):
         each = how in ('area', 'stacked-area', *ROUND) or bars
@@ -479,6 +500,7 @@ def format_rows(value='Same as Source Data', shown=True):
     own = 'Number' if value == 'Same as Source Data' else value
     # The format of the cells has its options there.
     number = [(*row, 'others') for row in NUMBER] if value != own else NUMBER
+    number = [*number, ('Custom Formats', [('icon', 'Create Custom Format…', 'list-add', False)], [])]
     return [(*combo('Format', value), 'tables'), (*combo('Format', own), 'others'), *(number if shown else []),
             *([('Prefix', [('entry', 'Prefix', '')], []), ('Suffix', [('entry', 'Suffix', '')], [])] if shown else [])]
 
@@ -598,16 +620,16 @@ def series_style(how='column'):
                                      combo('Symbol Fill', 'Color of the Series'), saved_fills,
                                      *line_rows('Symbol Stroke', 'None')]),
                 ('Connection Line', '', [combo('Connection Lines', 'Curved'), *line_rows('Line', width=3, shaded=False)]),
-                ('Shadow', '', shadow('On'))]
+                ('Shadow', '', shadow(on=True))]
     return [('Fill', '', [*objects.FILL, objects.slider('Opacity', 100, '100 %')]),
-            ('Stroke', '', line_rows('Stroke', 'None')), ('Shadow', '', shadow('On'))]
+            ('Stroke', '', line_rows('Stroke', 'None')), ('Shadow', '', shadow(on=True))]
 
 
 def wedges_pane(donut=False):
     name = 'Segment' if donut else 'Wedge'
     out = [(f'{name}s', '', [combo(name, f'All {name}s')]),
-           ('Data', 'tables', [cells_field('Value', 'Fixed expenses::F2:F5'), cells_field('Name', 'Fixed expenses::A2:A5'),
-                               combo('Order', 'Multiple')]),
+           # The cells of a wedge show for the one chosen in the first row.
+           ('Data', 'tables', [combo('Order', 'Multiple')]),
            ('Labels', '', [switch('Data Point Names', True), switch('Values', True), *format_rows('Percentage')]),
            ('Label Options', '', [slider('Distance from Center', 60, '110 %')]),
            ('Leader Lines', '', [combo('Leader Lines', 'Angled'), *line_rows('Line', width=1, shaded=False),
@@ -670,9 +692,9 @@ SHOWS = {
     'errors': scene(('chart', 'error-bars'), picture(part='errors'), error_bars=lambda: [
         ('Bar Style', '', [combo('Ends', 'Crossbar'), *line_rows('Line', width=0.75, shaded=False)]), ('Shadow', '', shadow())]),
     'trend': scene(('chart', 'trendline'), picture(part='trend'), trendline=lambda: [
-        ('Stroke', '', line_rows('Stroke', width=2, shaded=False)), ('Shadow', '', shadow('On'))]),
+        ('Stroke', '', line_rows('Stroke', width=2, shaded=False)), ('Shadow', '', shadow(on=True))]),
     'reference': scene(('chart', 'reference-line'), picture(part='reference'), reference_line=lambda: [
-        ('Stroke', '', line_rows('Stroke', width=1.75, shaded=False)), ('Shadow', '', shadow('On'))]),
+        ('Stroke', '', line_rows('Stroke', width=1.75, shaded=False)), ('Shadow', '', shadow(on=True))]),
 }
 TITLES = {'wedges': 'Wedges', 'segments': 'Segments', 'labels': 'Labels', 'title': 'Title', 'error-bars': 'Error Bars',
           'trendline': 'Trendline', 'reference-line': 'Reference Line'}
@@ -778,8 +800,8 @@ def style_dialog(win):
     d = Adw.AlertDialog(heading='Create Chart Style', body='Which series does the style take its look from?')
     first = Gtk.CheckButton(active=True, valign=Gtk.Align.CENTER)
     second = Gtk.CheckButton(group=first, valign=Gtk.Align.CENTER)
-    d.set_extra_child(kit.group(None, action_row('All Series Styles', prefix=first),
-                                action_row('Only the Series Shown', prefix=second)))
+    d.set_extra_child(kit.group(None, action_row('All Series Styles (6)', prefix=first),
+                                action_row('Only the Series Shown (3)', prefix=second)))
     d.add_response('cancel', 'Cancel')
     d.add_response('create', 'Create')
     d.set_response_appearance('create', Adw.ResponseAppearance.SUGGESTED)
@@ -787,10 +809,12 @@ def style_dialog(win):
     d.present(win)
 
 
-MENU = [['Cut', 'Copy', 'Copy as PDF', 'Paste', 'Duplicate', 'Delete'], ['Edit Chart Data'],
-        ['Hide Title', 'Hide Legend', 'Show Border'],
+# As that of the other objects, then what is of a chart.
+MENU = [['Cut', 'Copy', 'Copy as PDF', 'Paste', 'Duplicate', 'Delete'], ['Lock', 'Group', 'Ungroup'],
         ['Bring to Front', 'Bring Forward', 'Send Backward', 'Send to Back'],
-        ['Copy Style', 'Paste Style', 'Add Link…', 'Add Comment', 'Lock']]
+        [('Align Objects', [['Left', 'Center', 'Right'], ['Top', 'Middle', 'Bottom']]),
+         ('Distribute Objects', [['Evenly', 'Horizontally', 'Vertically']])],
+        ['Copy Style', 'Paste Style', 'Add Link…'], ['Edit Chart Data'], ['Hide Title', 'Hide Legend', 'Show Border']]
 
 # ------------------------------------------------------- the data of a chart
 
@@ -830,7 +854,8 @@ def _sheet(cr, w, _h):
         _text(cr, ox + 8, y + 5, name, SANS + ' Bold', 9)
         for c, v in enumerate(values):
             _text(cr, ox + (c + 1) * cw + 8, y + 5, f'{int(v * 100):,}', SANS, 9)
-    _text(cr, 24, oy + 5, '1', SANS, 8, color=(0.35, 0.35, 0.37))
+    for r in (0, *range(len(SERIES) + 1, 7)):       # the empty rows after the data too
+        _text(cr, 24, oy + r * rh + 5, str(r + 1), SANS, 8, color=(0.35, 0.35, 0.37))
     cr.set_source_rgb(*ACCENT)
     cr.set_line_width(2)
     cr.rectangle(ox + cw, oy + 2 * rh, cw, rh)
@@ -850,7 +875,7 @@ def data_editor():
     return tag(vbox(Gtk.Separator(), top, grid), 'chart.data')
 
 
-ROW_MENU = [['Insert Row Above', 'Insert Row Below'], ['Cut', 'Copy', 'Paste'], ['Delete Row']]
+ROW_MENU = [['Add Row Above', 'Add Row Below'], ['Cut', 'Copy', 'Paste'], ['Delete Row']]
 
 
 def references(cr, x, y, w, h):
