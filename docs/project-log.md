@@ -4350,6 +4350,56 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Give rows, columns and cells their commands and keys (B-122) (#658)
+
+##### What this changes
+
+The rows, the columns and the cells of a table have the commands and the keys that iWork 16.0 gives them, in the three apps.
+
+- Alt+Delete deletes the rows of the selected cells, and Shift+Alt+Delete their columns. The menus and Search Commands show the keys.
+- Ctrl+Alt+Enter selects the whole rows, and with Shift the whole columns.
+- Ctrl and an arrow go to the first or the last cell with something in the row or the column. Shift takes the selection along.
+- Autofill Cells has the four directions, and fills from the row above or from the column before.
+- Fit Width to Content and Fit Height to Content are new. Distribute Rows Evenly now shares the height that the rows show.
+- Ctrl+Alt+M merges the cells, and with Shift it unmerges them.
+- Insert Current Date, Insert Current Time, Wrap Text and Reverse Table Direction are in Search Commands.
+- With the whole table selected, a new row or a new column goes at its edge.
+
+It also fixes two faults of files that main has. Both lost what the user made.
+
+- A sheet with a colon in its name lost its tables when the file was opened again: their names, their styles and their places. The reader took the colon of the name for that of the range of cells. The fuzz test of this pull request found it.
+- A picture or an equation in a cell was lost when the file was opened again, if nothing else in the file showed the same one. The file had it, but the reader did not look for the pictures of the cells.
+
+##### Inventory rows and decisions
+
+- T057, T062 and T071 of Desk Tables and S124 of Desk Slides are done.
+- 244 rows of the surveys of iWork have a new result. For most of the 139 menu states of Pages among them, a test compares when each command is on.
+- `docs/specs/B-122-rows-columns-bars.md` is the specification of part 5 of phase C4.
+
+##### Decisions assumed
+
+- D-214: the keys. GNOME logs out with Ctrl+Alt+Delete and changes the workspace with Ctrl+Alt and an arrow, so these commands have other keys. The decision names four points that nobody read in Numbers.
+
+##### How it was tested
+
+- Five new tests run the commands in a table on a page, on a sheet and on a slide, with undo and redo.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+- Two new tests save and open a file for the two faults, and both failed before.
+- After the two fixes, the tests of the ODF reader and of the filters ran again, and not those of the apps, whose code is the same.
+
+##### Risk of merging
+
+- Low. Ctrl and an arrow did nothing on cells before.
+
+##### Left undone
+
+- Delete Row and Delete Column are off with the whole table selected. Pages has them on, and what they delete there was not read. B-122 keeps the two rows of the survey.
+- The bars of letters and numbers, with their handles and menus, are the next parts of phase C4. So are the mode of Autofill, the headers that freeze and the fields of the size of rows and columns.
+
+##### Records updated
+
+- The specification, the surveys, the inventory, both manuals and D-214.
+
 #### Lay out only the rows of a table that an edit changes (B-343) (#657)
 
 ##### What this changes
