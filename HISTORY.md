@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Hold the icons that the apps show (#664)
 * Give a new spreadsheet the table of Numbers 16.0 (B-274) (#663)
 * Split cells, show the cross of a cell and make kinds of tables (B-122) (#662)
 * Keep the headers of a table in sight in Desk Tables (B-122) (#661)
