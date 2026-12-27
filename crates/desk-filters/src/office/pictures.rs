@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use desk_model::{Object, ObjectKind, PictureFormat};
+use desk_model::{Object, ObjectKind, Picture, PictureFormat};
 use desk_ooxml as w;
 
 /// The pictures of a file of Office that were put in the package of ODF,
@@ -72,6 +72,16 @@ pub(crate) fn put(media: &mut Vec<w::Media>, data: Arc<[u8]>, jpeg: bool) -> usi
     media.len() - 1
 }
 
+/// The data of a picture that Office shows as it is, and whether it is JPEG and
+/// not PNG.
+pub(crate) fn as_it_is(picture: &Picture) -> Option<(Arc<[u8]>, bool)> {
+    match picture.format() {
+        PictureFormat::Png => Some((picture.shared_data(), false)),
+        PictureFormat::Jpeg => Some((picture.shared_data(), true)),
+        _ => None,
+    }
+}
+
 /// The picture of an object, and whether it is JPEG and not PNG: as it is
 /// when Office can show it so, or as it is `drawn`.
 pub(crate) fn of_object(
@@ -87,11 +97,7 @@ pub(crate) fn of_object(
         && !object.flip_horizontal
         && !object.flip_vertical;
     let own = match &object.kind {
-        ObjectKind::Image(picture) => match picture.format() {
-            PictureFormat::Png => Some((picture.shared_data(), false)),
-            PictureFormat::Jpeg => Some((picture.shared_data(), true)),
-            _ => None,
-        },
+        ObjectKind::Image(picture) => as_it_is(picture),
         _ => None,
     };
     if plain && own.is_some() {

@@ -5,12 +5,12 @@
 //! EXP-06): the text with its styles and formatting, lists, sections with
 //! their headers and footers, notes, comments with their replies,
 //! tracked insertions, deletions and changes of formatting, bookmarks,
-//! links, fields, tables and pictures, and shapes and text boxes as
-//! shapes of Word with their text, when Word has the shape and its fill
-//! and outline are plain (W172).
+//! links, fields, tables, pictures and charts (B-366), and shapes and
+//! text boxes as shapes of Word with their text, when Word has the shape
+//! and its fill and outline are plain (W172).
 //!
 //! What Word cannot hold as Desk has it (other shapes and those with
-//! gradients, pictures or effects, charts, equations, 3D objects,
+//! gradients, pictures or effects, turned charts, equations, 3D objects,
 //! galleries, drawings and pictures masked or adjusted) goes as a picture
 //! of how it looks, which the caller draws: `desk-filters` has no
 //! renderer.
@@ -30,7 +30,7 @@ use desk_ooxml as w;
 use crate::FilterError;
 use crate::numbers;
 use crate::office::units::{emu, rgb};
-use crate::office::{pictures, shapes};
+use crate::office::{charts, pictures, shapes};
 
 /// What the caller gives that the model alone does not: pictures of
 /// objects as they look, and where the pages start.
@@ -583,6 +583,19 @@ impl<'a> Exporter<'a> {
                 self.close_open(&mut open, &mut shape.text);
             }
             w::DrawingContent::Shape(Box::new(shape))
+        } else if let ObjectKind::Chart(chart) = &object.kind
+            && charts::fits(&object, chart)
+        {
+            let locale = self.document.locale();
+            let now = desk_table::now();
+            let chart = self.document.chart_shown(id, chart, now, &locale);
+            let size = (frame.width.to_pt(), frame.height.to_pt());
+            let media = &mut self.out.media;
+            let written = charts::write(&chart, size, &locale, &mut |picture| {
+                pictures::as_it_is(picture).map(|(data, jpeg)| pictures::put(media, data, jpeg))
+            });
+            self.out.charts.push(written);
+            w::DrawingContent::Chart(self.out.charts.len() - 1)
         } else {
             let drawn = || (self.extras.picture)(object.id);
             let Some((data, jpeg)) = pictures::of_object(&object, drawn) else {

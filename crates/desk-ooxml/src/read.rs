@@ -17,6 +17,7 @@ use std::io::{Cursor, Read};
 
 use zip::ZipArchive;
 
+use crate::chart::{Chart, read as chart};
 use crate::dml::Theme;
 use crate::error::OoxmlError;
 use crate::tree::{Element, parse};
@@ -31,6 +32,9 @@ const MAX_MEDIA: usize = 4096;
 
 /// The most bytes of pictures read from one document.
 const MAX_MEDIA_BYTES: usize = 512 << 20;
+
+/// The most charts read from one document.
+const MAX_CHARTS: usize = 4096;
 
 /// The main document of a package, by the type of its relationship.
 const OFFICE_DOCUMENT: &str = "officeDocument";
@@ -72,6 +76,8 @@ pub fn read_docx(bytes: &[u8]) -> Result<WordDocument, OoxmlError> {
         num_ids: HashMap::new(),
         theme: Theme::default(),
         in_shape: false,
+        charts: HashMap::new(),
+        chart_values: chart::MAX_VALUES,
     };
     reader.read_theme(&rels)?;
     reader.read_numbering(&rels)?;
@@ -330,6 +336,10 @@ struct Reader<'a> {
     /// Whether the text of a shape is being read: a shape in it is not
     /// read as one, and its text goes after the paragraph.
     in_shape: bool,
+    /// The place of each chart by its part; none for one that does not read.
+    charts: HashMap<String, Option<usize>>,
+    /// How many more values the charts can have.
+    chart_values: usize,
 }
 
 /// What the runs of a paragraph hold before the fields are put together.
@@ -1335,6 +1345,10 @@ impl Reader<'_> {
             let shape = self.shape(shape);
             self.in_shape = false;
             DrawingContent::Shape(Box::new(shape))
+        } else if let Some(chart) = graphic.and_then(|g| g.child("c:chart")) {
+            let part = chart.attr("r:id").and_then(|id| self.rel(id));
+            let target = part.filter(|r| !r.external)?.target.clone();
+            DrawingContent::Chart(self.chart(&target)?)
         } else {
             let picture = graphic.and_then(|g| g.child("pic:pic"));
             let blip = picture
@@ -1560,6 +1574,43 @@ impl Reader<'_> {
             vertical: matches!(body.and_then(|b| b.attr("vert")), Some("eaVert" | "vert")),
             text,
         }
+    }
+
+    /// A chart of the package, read once.
+    fn chart(&mut self, target: &str) -> Option<usize> {
+        if let Some(index) = self.charts.get(target) {
+            return *index;
+        }
+        let chart = self.read_chart(target);
+        let index = chart.map(|chart| {
+            self.doc.charts.push(chart);
+            self.doc.charts.len() - 1
+        });
+        self.charts.insert(target.to_owned(), index);
+        index
+    }
+
+    fn read_chart(&mut self, target: &str) -> Option<Chart> {
+        if self.charts.len() >= MAX_CHARTS || self.package.media_bytes > MAX_MEDIA_BYTES {
+            return None;
+        }
+        let bytes = self.package.bytes(target).ok().flatten()?;
+        self.package.media_bytes += bytes.len();
+        let root = parse(&decode(&bytes)?).ok()?;
+        let rels = by_id(self.package.rels(target));
+        let theme = std::mem::take(&mut self.theme);
+        let mut left = self.chart_values;
+        let around = chart::Around {
+            theme: &theme,
+            media: &mut |id| {
+                let picture = rels.get(id).filter(|r| !r.external)?;
+                self.media(&picture.target)
+            },
+            left: &mut left,
+        };
+        let chart = chart::read(&root, around);
+        (self.theme, self.chart_values) = (theme, left);
+        chart
     }
 
     /// A picture of the package, read once.

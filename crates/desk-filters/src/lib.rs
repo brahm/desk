@@ -12,6 +12,7 @@
 //! and reads the text of Pages documents, in the [`pages`] module.
 
 mod cells;
+mod charts;
 pub mod clip;
 mod css;
 pub mod docx;

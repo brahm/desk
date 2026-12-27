@@ -9,6 +9,8 @@
 //! as the text and the place of a drawing, is in the module of the
 //! format: [`crate::docx`] and [`crate::docx_read`] for Word.
 
+pub(crate) mod charts;
+pub(crate) mod formats;
 pub(crate) mod pictures;
 pub(crate) mod shapes;
 pub(crate) mod units;

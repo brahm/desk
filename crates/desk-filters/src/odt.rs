@@ -19,7 +19,8 @@ use captures::import_captures;
 pub use export::export;
 pub(crate) use formats::odf_outline;
 use import::import_text;
-pub(crate) use objects::parametric_shape;
+pub(crate) use objects::{chart_picture, parametric_shape};
+pub(crate) use source::odf_locale;
 
 mod automatic;
 mod body;
@@ -28,7 +29,7 @@ mod changes;
 mod chart_import;
 mod chart_looks;
 mod comments;
-mod data_styles;
+pub(crate) mod data_styles;
 mod export;
 pub(crate) mod fields;
 mod formats;

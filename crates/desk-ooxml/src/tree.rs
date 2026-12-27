@@ -50,6 +50,11 @@ const PREFIXES: &[(&str, &str)] = &[
     ),
     ("http://purl.oclc.org/ooxml/drawingml/picture", "pic"),
     (
+        "http://schemas.openxmlformats.org/drawingml/2006/chart",
+        "c",
+    ),
+    ("http://purl.oclc.org/ooxml/drawingml/chart", "c"),
+    (
         "http://schemas.openxmlformats.org/markup-compatibility/2006",
         "mc",
     ),
