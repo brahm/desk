@@ -373,17 +373,17 @@ NS-0339	Menus: a table with categories	Organize, a group row: Add Row to Group i
 NS-0340	Menus: a table with categories	Organize: Apply Sort Rules, Sort Values, Turn On Filters, Promote and Demote are inactive with one category and no rule	-	In	NTAB-24 NTAB-25 NTAB-28 T001 T100	mapped	C1 T3	-	planned	rule	-	-
 NS-0341	Menus: a table with categories	Organize: with a summary in the group row, Sort Values becomes Sort Summaries > the category (the function) in Ascending or Descending Order	-	In	NXVI-34 T001 T100	added	C1 T3	-	planned	rule	-	-
 NS-0342	Format: Table	Table Styles: 6 thumbnails a page, 2 pages	-	In	NINT-12 NEST-01 NEST-02 T007 T068	mapped	C4	Format pane > Table > Table Styles: thumbnails of the six styles	differs	screen	B-136	Numbers has twelve styles in two pages
-NS-0343	Format: Table	Table Options: Title checkbox	-	In	NTAB-09 T064	mapped	done	Format pane > Table > Title, off in a new table	differs	screen	B-136	The table of the Blank template of Numbers shows its title; that of Desk hides it
+NS-0343	Format: Table	Table Options: Title checkbox	-	In	NTAB-09 T064	mapped	done	Table tab > Title, on in the table of the Blank template	same	test	-	ntab_09 of editing/sheets.rs; B-166-containers-and-surfaces AC-3 (B-274)
 NS-0344	Format: Table	Table Options: Caption checkbox	-	In	NXVI-14 T168	added	C2	Table tab > Table: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0345	Format: Table	Headers & Footer: three menus (header columns, header rows, footer rows)	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer: Header Rows, Header Columns, Footer Rows, each with − and +	same	screen	-	A new table has 1, 1 and 0 in both; each menu of Numbers also holds Freeze, which is a switch in Desk (T055)
-NS-0346	Format: Table	Rows and Columns: two fields with arrows	-	In	NTAB-16 NTAB-18 T057	mapped	C4	Format pane > Table > Rows and Columns: Rows 45, Columns 13	differs	screen	B-136	The table of the Blank template of Numbers has 22 rows and 7 columns; that of Desk has 45 and 13
+NS-0346	Format: Table	Rows and Columns: two fields with arrows	-	In	NTAB-16 NTAB-18 T057	mapped	C4	Table tab > Rows and Columns > Rows and Columns	same	test	-	The table of the Blank template has 22 rows and 7 columns in both (B-274)
 NS-0347	Format: Table	Table Font Size: smaller and larger buttons	-	In	NXVI-15 T067	added	C4	-	planned	rule	-	-
 NS-0348	Format: Table	Table Outline: line style, colour and width	-	In	NCEL-09 NEST-01 T065	mapped	C4	-	planned	rule	-	-
 NS-0349	Format: Table	Table Outline: Outline table title checkbox	-	In	NXVI-16 T065	added	C4	-	planned	rule	-	-
 NS-0350	Format: Table	Gridlines: five buttons (body rows, body columns, header rows, header columns, footer rows)	-	In	NXVI-17 T065	added	C4	-	planned	rule	-	-
 NS-0351	Format: Table	Alternating Row Color: checkbox and colour	-	In	NTAB-22 T066	mapped	C4	-	planned	rule	-	-
 NS-0352	Format: Table	Row & Column Size: Height and Width fields, each with Fit	-	In	NTAB-21 T061	mapped	C4	Table tab > Rows and Columns > Row Height and Column Width, each with Fit	same	test	-	B-122-rows-columns-bars AC-14
-NS-1746	Format: Table	Table Direction: two buttons, left to right and right to left	-	In	NGNM-08 NXVI-13 T071	added	C4	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows at the foot of the Table tab once Numbers is reopened, and does what Table > Reverse Table Direction does
+NS-1746	Format: Table	Table Direction: two buttons, left to right and right to left	-	In	NGNM-08 NXVI-13 T071	added	C4	Table tab > Right to Left; Search Commands > Reverse Table Direction	moved	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 NS-0353	Format: Table	A pivot table: no menus of headers and footer, the counts of rows and columns are read only	-	In	NXVI-42 T101	added	T3	-	planned	rule	-	-
 NS-0354	Format: Cell	Data Format menu: Automatic	-	In	NCEL-12 NCEL-13 T084	mapped	C4	Format pane > Cell > Data Format > Format shows Number on a new cell	differs	screen	B-137	A new cell of Numbers is Automatic; the menu of Desk lists Automatic, Number, Currency, Percentage, Checkbox, Date and Time, Duration, Fraction, Scientific, Text and More Formats, and did not open in this pass
 NS-0355	Format: Cell	Data Format menu: Number, Currency, Percentage	-	In	NCEL-14 T084	mapped	C4	In the Format menu of the Cell tab, which changes nothing yet	planned	rule	-	-
@@ -468,7 +468,7 @@ NS-0432	Format: Arrange	Align and Distribute menus	-	In	NOBJ-12 T171	mapped	C2	T
 NS-0433	Format: Arrange	Size: Width, Height, Constrain proportions	-	In	NTAB-08 NOBJ-12 T171	mapped	C2	Width, Height and Constrain Proportions	same	test	-	B-124 AC-9
 NS-0434	Format: Arrange	Position: X and Y	-	In	NTAB-08 NOBJ-12 T171	mapped	C2	X and Y	same	test	-	B-124 AC-1
 NS-0435	Format: Arrange	Rotate: the wheel, Angle and the two Flip buttons	-	In	NOBJ-12 T172	mapped	C2	Rotate (°) and the row Flip with two buttons	by decision	test	-	The approved mockups have no dial (D-065, B-124)
-NS-0436	Format: Arrange	Lock, Unlock	-	In	NOBJ-12 T070	mapped	C4	-	planned	rule	-	-
+NS-0436	Format: Arrange	Lock, Unlock	-	In	NOBJ-12 T070	mapped	C4	Arrange tab > Lock and Unlock; Ctrl+L	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 NS-0437	Format: Arrange	Group, Ungroup	-	In	NOBJ-12 T172	mapped	C2	The row Group, with Group and Ungroup	same	test	-	B-124 AC-1
 NS-0438	Format: Arrange	No wrap of text around the object, as Pages has	-	In	NOBJ-12 T172	mapped	C2	Desk Tables has no wrap either	same	code	-	-
 NS-0439	Sheet pane	Sheet Name field	-	In	NTAB-04 T039	mapped	done	Inspector > Document > Sheet > Name	same	test	-	Numbers shows the pane with nothing selected; Desk under Document
@@ -629,8 +629,8 @@ NS-1750	Insert > Record Audio	While it records: the time beside the name of the 
 NS-0576	Insert > Record Audio	The panel after a recording: play, trim, Insert	-	In	NXVI-71 T165	added	C2	Play, the handles, Trim, Delete, Record Again and Insert, in the same window	by decision	test	-	B-124-media AC-17 to AC-19. No Edit to press first (D-112, D-139)
 NS-1751	Insert > Record Audio	Edit: the Edit Recording sheet, with the waveform between two trim handles and the times of the two ends, Play, the record button, Trim, Delete and OK	-	In	NXVI-71 T165	added	C2	Edit Recording, with the waveform, the handles and their times, Play, Record Again, Trim, Delete and Done	same	test	-	B-124-media AC-18 and AC-20
 NS-1752	Insert > Record Audio	Insert puts an audio object on the sheet, named Audio Recording, an m4a file; its Audio tab has File Info, Controls, Volume, Repeat, an Edit Recording button and Description	-	In	NOBJ-11 NXVI-71 T165	added	C2	A sound named Audio Recording.wav, with File, Controls, Volume, Edit Recording, Repeat and Description	same	test	-	B-124-media AC-19 and AC-20. A WAVE file, which Desk can edit
-NS-0577	Tables: the kinds and their sizes	A new sheet comes with one table of the kind Headers, of 10 rows by 5 columns	-	In	NTAB-02 NTAB-05 T038 T051	mapped	T1 C4	The + of the bottom bar > Blank Sheet makes a sheet with no table	differs	screen	B-136	Numbers puts a table on each new sheet
-NS-0578	Tables: the kinds and their sizes	The table of the Blank template has 22 rows and 7 columns, with its title showing	-	In	NTAB-05 NMOD-05 T021 T051	mapped	C1 C4	A new document has one table of 45 rows by 13 columns, with its name hidden	differs	screen	B-140	-
+NS-0577	Tables: the kinds and their sizes	A new sheet comes with one table of the kind Headers, of 10 rows by 5 columns	-	In	NTAB-02 NTAB-05 T038 T051	mapped	T1 C4	The + of the bottom bar > Blank Sheet	same	test	-	B-166-containers-and-surfaces AC-3 (B-274)
+NS-0578	Tables: the kinds and their sizes	The table of the Blank template has 22 rows and 7 columns, with its title showing	-	In	NTAB-05 NMOD-05 T021 T051	mapped	C1 C4	The table of a new document	same	test	-	B-166-containers-and-surfaces AC-3 (B-274)
 NS-0579	Tables: the kinds and their sizes	Headers & Footer: each of the three menus goes from 0 to 5	-	In	NTAB-19 T054	mapped	C4	Table tab > Headers and Footer > three fields	same	test	-	B-122-rows-columns-bars AC-16
 NS-0580	Toolbar	View menu button: Show Find & Replace; Show Rulers; Hide Comments	-	In	NINT-07 NGNM-12 T002 T006	mapped	B1	The Sidebar button (F9) and its switcher: Tables and Charts, Table Styles, Comments, Search Results, Formula List	differs	screen	B-136	The button of Numbers opens no sidebar: the sheets are in the tabs; Desk Tables has a navigation sidebar (NGNM-12) and has no Rulers or Find & Replace item in it
 NS-0581	Toolbar	The name of the spreadsheet with its state (Untitled, Edited)	-	In	NINT-02 NXVI-02 T016 T023	added	B1 C1	The title of the header bar: Untitled, then Edited	same	screen	-	A click on the title of Numbers renames the file; that of Desk comes with the files (T023)
@@ -683,7 +683,7 @@ NS-0627	Template chooser	The Language menu of the templates at the foot of the s
 NS-0628	Template chooser	All Templates opens with the strip of the Apple Creator Studio	-	Out	T187	-	-	-	out	rule	-	New in 16.0
 NS-0629	Template chooser	Premium templates carry a badge and come first in each category: 52 in all	-	Out	T187	-	-	-	out	rule	-	New in 16.0
 NS-0630	Template chooser	Recents lists the templates used last	-	In	NINT-01 T020	mapped	W7	-	absent	code	B-330	The chooser of the three apps has no Recents; Open Recent is in the Main Menu
-NS-0631	Template chooser	Basic: Blank	-	In	NDOC-01 T020 T021	mapped	C1	A new document is the Blank template: one sheet with one table of 45 rows by 13 columns	differs	screen	B-140	The Blank of Numbers has a table of 22 rows by 7 columns with its title showing
+NS-0631	Template chooser	Basic: Blank	-	In	NDOC-01 T020 T021	mapped	C1	The template chooser > Blank	same	test	-	B-166-containers-and-surfaces AC-3 (B-274)
 NS-0632	Template chooser	Basic: Blank Black, Table & Chart, Pivot Table Basics, Charting Basics, Checklist, Checklist Total, Categories (7 free templates)	-	In	NDOC-01 NMOD-05 T020	mapped	T5	-	absent	rule	B-332	Those of Apple cannot be copied (D-011), so each is a template of Desk's own
 NS-0633	Template chooser	Business: Employee Schedule, Invoice, Return on Investment, Break-Even Analysis (4 free templates)	-	In	NDOC-01 NMOD-05 T020	mapped	T5	-	absent	rule	B-332	Those of Apple cannot be copied (D-011), so each is a template of Desk's own
 NS-0634	Template chooser	Personal: Calendar, Schedule, Running Log, Home Improvement, Team Organization, Baby Record, Travel Planner, Party Planner, Meal Planner and a recipe template (10 free templates)	-	In	NDOC-01 NMOD-05 T020	mapped	T5	-	absent	rule	B-332	Those of Apple cannot be copied (D-011), so each is a template of Desk's own
@@ -1170,7 +1170,7 @@ NS-1114	Context menu: cell	Delete Row, Delete Column	-	In	NTAB-18 T057	mapped	C4
 NS-1115	Context menu: cell	Show Sort Options	-	In	NTAB-24 T096	mapped	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1116	Context menu: cell	Filter Table by the value of the cell; Quick Filter…; Show Filter Options	-	In	NTAB-25 NXVI-30 T097 T098	added	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1117	Context menu: cell	Show Category Options	-	In	NTAB-26 T100	mapped	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
-NS-1118	Context menu: cell	Merge Cells, Unmerge Cells	-	In	NCEL-08 T062	mapped	C4	Context menu > Merge Cells, off until C4	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
+NS-1118	Context menu: cell	Merge Cells, Unmerge Cells	-	In	NCEL-08 T062	mapped	C4	Context menu of the cells > Merge Cells, which unmerges merged ones; Table tab > Cells	moved	test	-	B-122-rows-columns-bars AC-5
 NS-1119	Context menu: cell	Magic Fill	-	Out	T077	-	-	-	out	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1120	Context menu: cell	Cut, Copy, Paste, Paste and Match Style, Clear All	-	In	NCEL-10 NCEL-01 T079 T080	mapped	C4	Context menu > Cut, Copy, Paste, Paste Formula Results, Clear, off until C4	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1121	Context menu: cell	Copy Snapshot	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
@@ -1279,7 +1279,7 @@ NS-1208	Print view	File > Print… turns the window into the print view: the pag
 NS-1209	Print view	Printer and Page Size: the menu of the printer and the menu of the paper	-	In	NIMP-03 NIMP-07 T049	mapped	T1	-	planned	rule	-	-
 NS-1210	Print view	Page Orientation: portrait or landscape, with the measure of the page	-	In	NIMP-02 T049	mapped	T1	-	planned	rule	-	-
 NS-1211	Print view	Content Scale: slider, field and Fit	-	In	NIMP-02 T045	mapped	T1	-	planned	rule	-	-
-NS-1212	Print view	Repeat table headers	-	In	NIMP-05 T056	mapped	C4	-	planned	rule	-	-
+NS-1212	Print view	Repeat table headers	-	In	NIMP-05 T056	mapped	T1	-	planned	rule	B-344	-
 NS-1213	Print view	Print comments	-	In	NIMP-07 T174	mapped	T5	-	planned	rule	-	The comments are in C3 (T174); printing them comes with Print (T035)
 NS-1214	Print view	Page Numbering: Continue from previous sheet or Start at	-	In	NIMP-02 T047	mapped	T1	-	planned	rule	-	-
 NS-1215	Print view	Page Order: top to bottom then right, or left to right then down	-	In	NIMP-02 T045	mapped	T1	-	planned	rule	-	-
@@ -1338,7 +1338,7 @@ NS-1264	Guide: Connect external agents to Numbers (MCP)	Disconnect takes effect 
 NS-1265	Guide: Connect external agents to Numbers (MCP)	An agent works in the open spreadsheets alone, with full access to them: it adds content and changes the format of what is there	-	In	NXVI-81 T197	added	X1	-	planned	rule	-	Desk has no MCP server yet: phase X1 (D-046)
 NS-1266	Guide: Connect external agents to Numbers (MCP)	The changes of an agent are undone like those of the user	-	In	NXVI-81 T197	added	X1	-	planned	rule	-	Desk has no MCP server yet: phase X1 (D-046)
 NS-1267	Guide: Connect external agents to Numbers (MCP)	The guide names no tool, resource or prompt of the server, and no transport: the list of what Numbers exposes cannot be read without the subscription	-	In	NXVI-81 T197	added	X1	-	unchecked	none	B-148	The design of the MCP of Desk cannot be compared tool by tool; the specification of phase X1 has to read the server of a Numbers with the subscription, or decide the tools from the operations of desk-model
-NS-1268	Guide: tables	Add or delete a table	-	In	NTAB-05 T051	mapped	C4	-	planned	rule	-	-
+NS-1268	Guide: tables	Add or delete a table	-	In	NTAB-05 T051	mapped	C4	Table button; Search Commands; Delete	same	test	-	on every surface: b122_ac22_t051_s122_a_new_table_is_of_a_kind
 NS-1269	Guide: tables	Select cells, rows, and columns	-	In	NTAB-13 T074	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 NS-1270	Guide: tables	Add or remove rows and columns	-	In	NTAB-16 NTAB-18 T057	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-11 (D-215)
 NS-1271	Guide: tables	Move rows and columns	-	In	NTAB-17 T058 T053	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
@@ -1348,7 +1348,7 @@ NS-1274	Guide: tables	Change how table text looks	-	In	NCEL-02 NXVI-15 T067	adde
 NS-1275	Guide: tables	Show, hide, or edit a table title	-	In	NTAB-09 NXVI-14 T064 T168	added	done C2	Table tab > Title and Name	same	test	-	ntab_09 of editing/sheets.rs
 NS-1276	Guide: tables	Change table grid colors	-	In	NCEL-09 NXVI-17 T065 T066	added	C4	-	planned	rule	-	-
 NS-1277	Guide: tables	Use table styles	-	In	NEST-01 NEST-02 NEST-03 NEST-06 T068	mapped	C4	-	planned	rule	-	-
-NS-1278	Guide: tables	Resize, move, or lock a table	-	In	NTAB-08 T061 T070	mapped	C4	-	planned	rule	-	-
+NS-1278	Guide: tables	Resize, move, or lock a table	-	In	NTAB-08 T061 T070	mapped	C4	The handles of the table, its bars, and Lock	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked; B-122-rows-columns-bars AC-10 and AC-11
 NS-1279	Guide: tables	Add text to tables	-	In	NCEL-01 NCEL-02 T074 T076	mapped	C4	-	planned	rule	-	-
 NS-1280	Guide: tables	Add objects to cells	-	In	NXVI-27 T082	added	C4	-	planned	rule	-	An image, a shape, a line, a chart or an equation pasted in a cell becomes its image fill; a shape with text pastes its text alone
 NS-1281	Guide: tables	Add stock information	-	Out	T091	-	-	-	out	rule	-	-
@@ -1359,7 +1359,7 @@ NS-1285	Guide: tables	Create a snapshot of a table	-	In	NXVI-43 T102	added	T3	-	
 NS-1286	Guide: tables	Format dates, currency, and more	-	In	NCEL-12 NCEL-14 NCEL-15 T084	mapped	C4	-	planned	rule	-	-
 NS-1287	Guide: tables	Create a custom cell format	-	In	NCEL-19 NCEL-20 NCEL-21 T086	mapped	C4	-	planned	rule	-	-
 NS-1288	Guide: tables	Add checkboxes and other controls to cells	-	In	NCEL-18 NXVI-24 T088 T089	added	C4	-	planned	rule	-	-
-NS-1289	Guide: tables	Format tables for bidirectional text	-	In	NGNM-08 NXVI-13 T071	added	C4	-	planned	rule	-	-
+NS-1289	Guide: tables	Format tables for bidirectional text	-	In	NGNM-08 NXVI-13 T071	added	C4	Table direction, and the direction of the text of a cell in the Text tab	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 NS-1290	Guide: tables	Wrap text to fit in a cell	-	In	NCEL-05 T083	mapped	C4	-	planned	rule	-	-
 NS-1291	Guide: tables	Highlight cells	-	In	NCEL-06 NXVI-26 T090	added	C4	-	planned	rule	-	-
 NS-1292	Guide: tables	Filter data	-	In	NTAB-25 NXVI-30 T097 T098 T099	added	T3	-	planned	rule	-	-

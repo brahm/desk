@@ -92,8 +92,9 @@ impl TextEditor {
             hit(&state.layout, page, fx, fy, reach, any).and_then(|id| {
                 let (p, placed) = find(&state.layout, id)?;
                 let table = placed.table.as_ref()?;
+                let (x, y) = placed.to_frame(fx, fy);
                 (p == page)
-                    .then(|| (id, table.cell_at(fx - placed.x, fy - placed.y)))
+                    .then(|| (id, table.cell_at(x, y)))
                     .filter(|_| matches!(placed.object.kind, ObjectKind::Table(_)))
                     .map(|(id, cell)| (id, cell, placed.object.locked))
             })

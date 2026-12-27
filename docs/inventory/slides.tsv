@@ -129,7 +129,7 @@ S124	3.10 Tables	Merge and split cells	Different	15.4, plus what the '09 did	D-0
 S125	3.10 Tables	Cell formats	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed; the window changes (D-008)	C4	Formats of Writer
 S126	3.10 Tables	Formulas and functions 🌐 (in 15)	Different	15.4	D-001	In	Started	the window changes (D-008)	C4	The functions of T106, as in Desk Tables
 S127	3.10 Tables	Conditional highlighting, sort, fill	Equal	Equal in both	-	In	Started	the window changes (D-008)	C4	Conditional, sort and fill of Writer
-S128	3.10 Tables	Table title, lock table, bidi direction	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C4	Table title, lock and bidi
+S128	3.10 Tables	Table title, lock table, bidi direction	Only 15	15.4	D-001	In	Done	the window changes (D-008)	C4	The title of a table, its lock and its direction, as in the other apps (PXV-15, PXV-16)
 S129	3.11 Charts	Types	Different	15.4	D-001	In	Started	the window changes (D-008)	C5	Eleven types of Writer; donut, radar and bubble are missing
 S130	3.11 Charts	Interactive chart	Only 15	15.4	D-001	In	Started	the window changes (D-008)	C5	The interactive chart of Writer
 S131	3.11 Charts	Data	Different	15.4	D-001	In	Started	the window changes (D-008)	C5	Data editor of Writer

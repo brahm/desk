@@ -27,19 +27,20 @@ use crate::op::Op;
 use crate::transaction::Edit;
 use crate::units::Length;
 
-/// The width of a column of a new table on a sheet, in points: an inch,
-/// as in Numbers '09.
-pub const COLUMN_WIDTH: f64 = 72.0;
-/// The height of a row of a new table on a sheet, in points: a fifth of
-/// an inch, as in Numbers '09.
-pub const ROW_HEIGHT: f64 = 14.4;
+/// The width of a column of a new table on a sheet, in points, as in
+/// Numbers 16.0 (B-274).
+pub const COLUMN_WIDTH: f64 = 98.0;
+/// The height of a row of a new table on a sheet, in points, as in Numbers
+/// 16.0 (B-274).
+pub const ROW_HEIGHT: f64 = 20.0;
 /// Where the first table of a new sheet is, from the top left corner of
 /// the sheet, in points.
 pub const FIRST_TABLE_ORIGIN: (f64, f64) = (36.0, 36.0);
-/// The rows and the columns of the table of a new sheet, as the Blank
-/// template of Numbers '09 has it, with one header row and one header
-/// column.
-pub const BLANK_TABLE: (u32, u32) = (45, 13);
+/// The rows and the columns of the table of the Blank template, as in
+/// Numbers 16.0, with one header row and one header column.
+pub const BLANK_TABLE: (u32, u32) = (22, 7);
+/// Those of a new table, and of the one of a new sheet (NTAB-05).
+pub const NEW_TABLE: (u32, u32) = (10, 5);
 
 /// A sheet: a named canvas of tables, charts and other objects
 /// (NTAB-01, NTAB-04).
@@ -94,7 +95,7 @@ pub(crate) fn first_free<'a>(
 
 /// A table of `rows` by `columns` on the sheet `sheet`, called `name`,
 /// with its top left corner at `origin`, in points. It has one header
-/// row and one header column, and the sizes of the cells of Numbers '09.
+/// row and one header column, and the sizes of the cells of Numbers 16.0.
 fn sheet_table(
     id: NodeId,
     sheet: NodeId,
@@ -123,24 +124,27 @@ fn sheet_table(
     object
 }
 
-/// The table of a new sheet, called `name`, at the top left of the
-/// sheet `sheet` (NTAB-01, NTAB-02).
-fn blank_table(id: NodeId, sheet: NodeId, name: &str) -> Object {
-    sheet_table(id, sheet, name, BLANK_TABLE, FIRST_TABLE_ORIGIN)
+/// The first table of a sheet, called `name`, at its top left (NTAB-01,
+/// NTAB-02).
+fn first_table(id: NodeId, sheet: NodeId, name: &str, size: (u32, u32)) -> Object {
+    sheet_table(id, sheet, name, size, FIRST_TABLE_ORIGIN)
 }
 
 impl Document {
     /// Makes a spreadsheet as the Blank template starts it: one sheet,
     /// called `sheet` and the number 1, with a table called `table` and
-    /// the number 1, of 13 columns and 45 rows, whose name is hidden
-    /// (NTAB-01).
+    /// the number 1, of 7 columns and 22 rows, whose name shows (NTAB-01).
     pub fn new_spreadsheet(sheet: &str, table: &str) -> Self {
         let mut document = Self::new_word_processing();
         let first = Sheet {
             id: document.new_id(),
             name: format!("{sheet} 1"),
         };
-        let table = blank_table(document.new_id(), first.id, &format!("{table} 1"));
+        let name = format!("{table} 1");
+        let mut table = first_table(document.new_id(), first.id, &name, BLANK_TABLE);
+        if let ObjectKind::Table(table) = &mut table.kind {
+            Arc::make_mut(table).options.show_name = true;
+        }
         let mut objects = Objects::default();
         objects.insert(0, table);
         document.container = Container::Sheets(Sheets {
@@ -335,7 +339,7 @@ impl Edit {
         let id = new.id;
         self.apply(Op::InsertSheet { index, sheet: new })?;
         self.make_room(index)?;
-        let table = blank_table(self.new_id(), id, &format!("{table} 1"));
+        let table = first_table(self.new_id(), id, &format!("{table} 1"), NEW_TABLE);
         self.add_object(table)?;
         Ok(id)
     }
@@ -1003,7 +1007,7 @@ mod tests {
     }
 
     #[test]
-    fn b166_ac3_a_new_sheet_has_a_table_of_13_columns_and_45_rows() {
+    fn b166_ac3_b274_a_new_document_has_the_table_of_the_blank_template() {
         let document = Document::new_spreadsheet("Planilha", "Tabela");
         let sheet = document.sheets().unwrap()[0].clone();
         assert_eq!(sheet.name, "Planilha 1");
@@ -1013,12 +1017,13 @@ mod tests {
             panic!("a table");
         };
         assert_eq!(table.name, "Tabela 1");
-        assert!(!table.options.show_name);
-        assert_eq!((table.rows(), table.cols()), (45, 13));
+        assert!(table.options.show_name);
+        assert_eq!((table.rows(), table.cols()), (22, 7));
+        assert_eq!((table.width(6), table.height(21)), (98_000, 20_000));
         assert_eq!((table.header_rows(), table.header_cols()), (1, 1));
         assert_eq!(
             objects[0].frame,
-            Frame::from_pt(36.0, 36.0, 13.0 * COLUMN_WIDTH, 45.0 * ROW_HEIGHT)
+            Frame::from_pt(36.0, 36.0, 7.0 * COLUMN_WIDTH, 22.0 * ROW_HEIGHT)
         );
     }
 
@@ -1046,8 +1051,8 @@ mod tests {
         assert_eq!(
             sheets.surface_size(sheet),
             Ok((
-                Length::from_pt(36.0 + 13.0 * COLUMN_WIDTH),
-                Length::from_pt(36.0 + 45.0 * ROW_HEIGHT)
+                Length::from_pt(36.0 + 7.0 * COLUMN_WIDTH),
+                Length::from_pt(36.0 + 22.0 * ROW_HEIGHT)
             ))
         );
     }
@@ -1400,6 +1405,20 @@ mod tests {
     }
 
     #[test]
+    fn t051_a_new_sheet_has_a_new_table() {
+        let mut editor = spreadsheet();
+        let sheet = editor
+            .edit("Add", |edit| edit.add_sheet(None, "Planilha", "Tabela"))
+            .unwrap();
+        let objects = editor.document().sheet_objects(sheet);
+        let ObjectKind::Table(table) = &objects[0].kind else {
+            panic!("a table");
+        };
+        assert_eq!((table.rows(), table.cols()), NEW_TABLE);
+        assert_eq!((table.header_rows(), table.header_cols()), (1, 1));
+    }
+
+    #[test]
     fn ntab_05_a_new_table_goes_under_what_is_on_the_sheet() {
         let mut editor = spreadsheet();
         let sheet = first_sheet(&editor);
@@ -1412,7 +1431,7 @@ mod tests {
             object.frame,
             Frame::from_pt(
                 36.0,
-                36.0 + 45.0 * ROW_HEIGHT + NEW_TABLE_GAP,
+                36.0 + 22.0 * ROW_HEIGHT + NEW_TABLE_GAP,
                 5.0 * COLUMN_WIDTH,
                 10.0 * ROW_HEIGHT
             )

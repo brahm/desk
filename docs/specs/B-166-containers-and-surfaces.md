@@ -31,8 +31,10 @@ The containers:
   objects. The order in which the sidebar lists the objects of a sheet
   is kept apart from where they are on it (NTAB-03).
 - AC-3. A table on a sheet is the table object of Desk Writer, and a
-  chart is its chart object. A new sheet has one table of 13 columns
-  and 45 rows, with one header row and one header column, as today.
+  chart is its chart object. A new spreadsheet has one table of 7 columns
+  and 22 rows, with its name showing, and a new sheet one of 5 columns and 10
+  rows, as in Numbers 16.0 (B-274). Each has one header row and one header
+  column, columns of 98 points and rows of 20.
 - AC-4. The container of slides has the size of the slide, 1024 by 768
   points in a new presentation, and one slide at least. A slide has a
   stable id, its objects, its presenter notes and whether it is skipped.

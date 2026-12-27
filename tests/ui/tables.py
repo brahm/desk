@@ -213,7 +213,7 @@ def table_size(app):
 
 def selected(app, sheet):
     """What is selected, as the area of a sheet describes it to a screen
-    reader: "Table 1, A1: 12", or "Table 1, 45 rows, 13 columns"."""
+    reader: "Table 1, A1: 12", or "Table 1, 22 rows, 7 columns"."""
     try:
         area = next(n for n in walk(app) if n.get_role() == Atspi.Role.TEXT and n.get_name() == sheet and showing(n))
         return area.get_description()
@@ -358,27 +358,27 @@ def main():
         # Alt and the arrows add as many rows and columns as are selected,
         # as in the other apps, and Ctrl+Z takes them back (TAB-10, NTAB-06,
         # NDOC-08).
-        check("the table of the Blank template has 45 rows and 13 columns", table_size(app) == (45, 13))
+        check("the table of the Blank template has 22 rows and 7 columns", table_size(app) == (22, 7))
         press("alt+Down")
-        wait_for("three rows added", lambda: table_size(app) == (48, 13))
+        wait_for("three rows added", lambda: table_size(app) == (25, 7))
         check("Alt+Down adds below as many rows as are selected (NTAB-06, TAB-10)", True)
         press("alt+Right")
-        wait_for("a column added", lambda: table_size(app) == (48, 14))
+        wait_for("a column added", lambda: table_size(app) == (25, 8))
         check("Alt+Right adds a column after (NTAB-06)", True)
         press("alt+Up")
         wait_for("three rows added above", lambda: showing_named(app, "B4:B6"))
-        check("Alt+Up adds rows above, and the cells move down with them (NTAB-06)", table_size(app) == (51, 14))
+        check("Alt+Up adds rows above, and the cells move down with them (NTAB-06)", table_size(app) == (28, 8))
         press("alt+Left")
-        wait_for("a column added before", lambda: table_size(app) == (51, 15))
+        wait_for("a column added before", lambda: table_size(app) == (28, 9))
         check("Alt+Left adds a column before (NTAB-06)", True)
         press("ctrl+z", "ctrl+z", "ctrl+z", "ctrl+z")
-        wait_for("the rows back", lambda: table_size(app) == (45, 13))
+        wait_for("the rows back", lambda: table_size(app) == (22, 7))
         check("Ctrl+Z takes the rows and the columns back (NDOC-08)", showing_named(app, "B1:B3"))
         press("ctrl+shift+z")
-        wait_for("the rows again", lambda: table_size(app) == (48, 13))
+        wait_for("the rows again", lambda: table_size(app) == (25, 7))
         check("Ctrl+Shift+Z brings a change back (T019, NDOC-08)", True)
         press("ctrl+z")
-        wait_for("the rows back again", lambda: table_size(app) == (45, 13))
+        wait_for("the rows back again", lambda: table_size(app) == (22, 7))
 
         # The keys of the text format the cells selected (B-125 AC-27).
         check("Bold is off in the new cells", action_state("bold") == "false")

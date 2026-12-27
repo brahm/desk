@@ -53,10 +53,10 @@ T049	3.3 Sheets and pages	Paper size	Equal	Equal in both	-	In	Missing	-	T1	Paper
 T050	3.4 Tables: structure	Several free tables on a sheet	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found no circle at the corner of the table to select and move it (B-136)	done	Several free tables on the sheet (NTAB-05)
 T051	3.4 Tables: structure	Insert table	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed	C4	Four kinds of table in Search Commands, by their headers and their footer (B-122); the kinds in the Table button and those with checkboxes are missing
 T052	3.4 Tables: structure	Reusable tables (Capture Table)	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T2	Reusable tables (phase 5)
-T053	3.4 Tables: structure	Create a table from cells	Only 15	15.4	D-001	In	Missing	-	C4	Create a table by dragging cells
+T053	3.4 Tables: structure	Create a table from cells	Only 15	15.4	D-001	In	Done	-	C4	Cells dragged out of a table make a new one, on a page, a sheet and a slide (TAB-01)
 T054	3.4 Tables: structure	Header and footer rows and columns	Equal	Equal in both	-	In	Done	-	C4	Up to 5 header rows, header columns and footer rows on a page, a sheet and a slide, and one added next to a header is a header (B-122)
 T055	3.4 Tables: structure	Freeze headers	Equal	Equal in both	-	In	Done	-	C4	Header rows and header columns stay at the edge of the window while the sheet scrolls, each by its own switch (NTAB-20, B-122)
-T056	3.4 Tables: structure	Repeat headers when printing	Equal	Equal in both	-	In	Missing	-	C4	Repeat headers when printing
+T056	3.4 Tables: structure	Repeat headers when printing	Equal	Equal in both	-	In	Missing	-	T1	Repeat headers when printing, with the pages of a sheet (B-344)
 T057	3.4 Tables: structure	Add and delete rows and columns	Equal	Equal in both	-	In	Done	-	C4	Alt and the arrows add as many rows or columns as are selected, and Alt+Delete and Shift+Alt+Delete delete them, in the three apps (B-122)
 T058	3.4 Tables: structure	Move rows and columns by dragging	Equal	Equal in both	-	In	Done	-	C4	Selected rows and columns are dragged by their numbers and letters on a page, a sheet and a slide, with Move Row and Move Column for Undo (B-122)
 T059	3.4 Tables: structure	Transpose rows and columns	Only 15	15.4	D-001	In	Missing	-	T2	Transpose
@@ -70,10 +70,10 @@ T066	3.4 Tables: structure	Alternating colors	Equal	Equal in both	-	In	Started	-
 T067	3.4 Tables: structure	Font size of the whole table	Only 15	15.4	D-001	In	Missing	-	C4	Increase and decrease the font of the whole table
 T068	3.4 Tables: structure	Table styles	Different	15.4	D-001	In	Missing	-	C4	Table styles (phase 5)
 T069	3.4 Tables: structure	Copy and paste style	Equal	Equal in both	-	In	Done	-	done	One Copy Style and one Paste Style for the text, the objects, the cells and the charts, done with S085 (B-126)
-T070	3.4 Tables: structure	Lock table	Equal	Equal in both	-	In	Started	-	C4	Locking objects exists in Writer
+T070	3.4 Tables: structure	Lock table	Equal	Equal in both	-	In	Done	-	C4	A table is locked and unlocked as any object, and takes no change meanwhile (PXV-16)
 T071	3.4 Tables: structure	Table direction (bidi)	Only 15	15.4	D-001	In	Done	-	C4	Reverse Table Direction and the switch of the Table tab, in the three apps (B-122)
-T072	3.4 Tables: structure	Move objects when the table grows	Only '09	'09, in the form of the 15	D-002	In	Missing	-	C4	Push objects away when the table grows (NTAB-15); checked in Numbers 15.4: the 15 does not have the option
-T073	3.4 Tables: structure	Copy a table between apps	Equal	Equal in both	-	In	Started	-	C4	Copy cells as tab-separated text in Writer; copying the table between apps is missing
+T072	3.4 Tables: structure	Move objects when the table grows	Only '09	'09, in the form of the 15	D-002	In	Started	-	C4	What is beside or under a table moves as it grows, on a page, a sheet and a slide (NTAB-15, TAB-09); the switch that turns it off is missing in the Preferences of Desk Tables, whose mockup does not draw it
+T073	3.4 Tables: structure	Copy a table between apps	Equal	Equal in both	-	In	Done	-	C4	A table copied in one app keeps its cells, formulas, looks and options in the others (IOP-01, IOP-27)
 T074	3.5 Cells: content, formats and controls	Type and edit in cells	Equal	Equal in both	-	In	Started	-	C4	Cells are typed in where they are (B-317), and Ctrl and the arrows go to the first and the last value (B-122); the other keys of cells are part 9 of C4
 T075	3.5 Cells: content, formats and controls	Return key moves to the next cell	Only '09	'09, in the form of the 15	D-002	In	Started	-	C4	Return goes to the cell below on a sheet and makes a new line in the text of a cell elsewhere, as iWork 16.0; Return Moves to Next Cell, the checkbox that Numbers '09 has for each table, changes it (D-211). Saving the option in the file is left
 T076	3.5 Cells: content, formats and controls	Autocomplete with the values of the column	Equal	Equal in both	-	In	Started	-	C4	Suggestions from the column in Writer

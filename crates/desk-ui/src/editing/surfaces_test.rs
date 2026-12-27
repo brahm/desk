@@ -1863,6 +1863,176 @@ pub(crate) fn select_cells(editor: &TextEditor, id: NodeId, from: (u32, u32), to
     }
 }
 
+/// A table on each surface, at the top left of a wide one, with its cells
+/// filled by their row and column.
+fn with_filled_table(test: impl Fn(&TextEditor, &str, NodeId)) {
+    on_every_surface(|editor, surface| {
+        editor.insert_table_of(None, Some(desk_model::table::TableKind::Headers));
+        let id = last(editor);
+        editor.select_cell(id, (0, 0));
+        editor.change_table("Test", |table, _| {
+            for (row, col) in [(0, 1), (1, 0), (1, 1), (2, 1), (2, 2)] {
+                let text = format!("{row}{col}");
+                table.type_text(row, col, &text, &desk_model::table::Locale::en_us());
+            }
+        });
+        test(editor, surface, id);
+    });
+}
+
+/// T053: cells dragged out of a table make a new one with what they hold, and
+/// leave the others.
+#[test]
+fn t053_cells_dragged_out_make_a_table() {
+    use desk_model::table::Area;
+    crate::with_gtk(|| {
+        with_filled_table(|editor, surface, id| {
+            let text = |id, row, col| {
+                let table = editor.table_of(id).unwrap();
+                table.source_text(row, col, &desk_model::table::Locale::en_us())
+            };
+            let page = editor.view.current_page().unwrap();
+            let count = editor.document().objects().iter().count();
+            // Under the last object, where nothing is.
+            let clear = {
+                let document = editor.document();
+                let bottoms = document.objects().iter().map(|o| {
+                    let frame = &o.frame;
+                    (frame.y + frame.height).to_pt()
+                });
+                bottoms.fold(0.0, f64::max) + 60.0
+            };
+            for copying in [true, false] {
+                editor.start_cell_drag(id, Area::between((1, 1), (2, 2)), (1, 1));
+                assert!(editor.drag_cells(20.0, 20.0, copying));
+                let (x, y) = editor.view.to_area(page, 200.0, clear).unwrap();
+                changes(editor, surface, || {
+                    assert!(editor.end_cell_drag(x, y, copying));
+                });
+                let new = last(editor);
+                assert_eq!(editor.document().objects().iter().count(), count + 1);
+                let table = editor.table_of(new).unwrap();
+                assert_eq!((table.rows(), table.cols()), (2, 2), "on a {surface}");
+                assert_eq!(
+                    (text(new, 0, 0), text(new, 1, 1)),
+                    ("11".into(), "22".into())
+                );
+                let left = if copying { "11" } else { "" };
+                assert_eq!(
+                    (text(id, 1, 1).as_str(), text(id, 1, 0).as_str()),
+                    (left, "10")
+                );
+                editor.undo();
+            }
+        });
+    });
+}
+
+/// T053: cells dropped on a turned table land in the cell under the pointer.
+#[test]
+fn t053_cells_drop_on_the_cell_under_the_pointer_of_a_turned_table() {
+    use desk_model::table::Area;
+    crate::with_gtk(|| {
+        with_filled_table(|editor, surface, id| {
+            editor.select_objects(vec![id]);
+            editor.set_object("Rotate", |object| object.rotation = 9_000);
+            let page = editor.view.current_page().unwrap();
+            let (x, y) = {
+                let state = editor.state.borrow();
+                let (_, placed) = find(&state.layout, id).unwrap();
+                let table = placed.table.as_ref().unwrap();
+                let (x, y, w, h) = table.cell_rect(3, 1).unwrap();
+                placed.to_page(x + w / 2.0, y + h / 2.0)
+            };
+            let (x, y) = editor.view.to_area(page, x.into(), y.into()).unwrap();
+            editor.start_cell_drag(id, Area::cell(1, 1), (1, 1));
+            assert!(editor.drag_cells(20.0, 20.0, true));
+            assert!(editor.end_cell_drag(x, y, true));
+            let table = editor.table_of(id).unwrap();
+            let en = desk_model::table::Locale::en_us();
+            assert_eq!(table.source_text(3, 1, &en), "11", "on a {surface}");
+        });
+    });
+}
+
+/// T072 (NTAB-15): what is beside a table moves as it grows, unless the
+/// preference is off or it is locked.
+#[test]
+fn t072_a_table_that_grows_pushes_what_is_beside_it() {
+    crate::with_gtk(|| {
+        with_filled_table(|editor, surface, id| {
+            let frame = |id| editor.document().objects().get(id).unwrap().frame;
+            let table = frame(id);
+            let (right, below) = (
+                (table.x + table.width).to_pt() + 10.0,
+                (table.y + table.height).to_pt() + 10.0,
+            );
+            let (left, top) = (table.x.to_pt(), table.y.to_pt());
+            let beside = shape(editor, NewShape::Rectangle, (right, top, 30.0, 30.0));
+            let under = shape(editor, NewShape::Rectangle, (left, below, 30.0, 30.0));
+            for on in [true, false] {
+                let grow = || {
+                    editor.select_cell(id, (1, 1));
+                    editor.add_rows(true);
+                    editor.add_cols(true);
+                    let grown = frame(id);
+                    let by = |now: Length, was: Length| if on { now - was } else { Length::ZERO };
+                    let (dx, dy) = (by(grown.width, table.width), by(grown.height, table.height));
+                    assert!(grown.width > table.width && grown.height > table.height);
+                    let near = |a: Length, b: f64| (a.to_pt() - b).abs() < 0.01;
+                    let (moved, kept) = (frame(beside), frame(under));
+                    assert!(
+                        near(moved.x, right + dx.to_pt()) && near(moved.y, top),
+                        "{surface}"
+                    );
+                    assert!(
+                        near(kept.y, below + dy.to_pt()) && near(kept.x, left),
+                        "{surface}"
+                    );
+                    editor.undo();
+                    editor.undo();
+                };
+                crate::preferences::with_changed(|p| p.move_objects_aside = on, grow);
+            }
+        });
+    });
+}
+
+/// T070 and S128: a table shows its name, runs from the right to the left and
+/// takes no change while it is locked.
+#[test]
+fn t070_s128_a_table_is_named_reversed_and_locked() {
+    crate::with_gtk(|| {
+        with_filled_table(|editor, surface, id| {
+            let table = || editor.table_of(id).unwrap();
+            editor.select_objects(vec![id]);
+            changes(editor, surface, || editor.show_table_title(true));
+            assert!(table().options.show_name);
+            editor.select_objects(vec![id]);
+            changes(editor, surface, || editor.rename_table("Rent"));
+            assert_eq!(table().name, "Rent");
+            editor.select_cell(id, (1, 1));
+            changes(editor, surface, || editor.reverse_table());
+            assert!(table().options.right_to_left);
+            editor.select_objects(vec![id]);
+            editor.lock_objects(true);
+            let locked = table();
+            editor.select_cell(id, (1, 1));
+            assert!(editor.selected_cells().is_none());
+            editor.add_rows(true);
+            editor.clear_cells(false);
+            editor.delete_rows();
+            editor.show_table_title(false);
+            assert!(table() == locked, "on a {surface}");
+            editor.select_objects(vec![id]);
+            editor.lock_objects(false);
+            editor.select_cell(id, (1, 1));
+            editor.add_rows(true);
+            assert_eq!(table().rows(), locked.rows() + 1);
+        });
+    });
+}
+
 #[test]
 fn t140_t133_the_keys_of_the_text_change_the_selected_cells() {
     use desk_model::table::HAlign;

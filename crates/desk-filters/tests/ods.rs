@@ -278,10 +278,10 @@ fn sf13_ac2_other_programs_read_a_grid_with_named_tables() {
         ranges,
         [
             // In the order of the objects, from back to front.
-            ("Costs".to_owned(), "$'Sheet 1'.$A$1:.$M$45".to_owned()),
-            ("Table 1".to_owned(), "$'Sheet 2'.$A$1:.$M$45".to_owned()),
+            ("Costs".to_owned(), "$'Sheet 1'.$A$1:.$G$22".to_owned()),
+            ("Table 1".to_owned(), "$'Sheet 2'.$A$1:.$E$10".to_owned()),
             // The first free name on its sheet.
-            ("Table 1".to_owned(), "$'Sheet 1'.$A$47:.$B$49".to_owned()),
+            ("Table 1".to_owned(), "$'Sheet 1'.$A$24:.$B$26".to_owned()),
         ]
     );
     // The chart and the shape are shapes of the second sheet.
@@ -294,7 +294,7 @@ fn sf13_ac2_other_programs_read_a_grid_with_named_tables() {
 fn b_266_the_formulas_of_a_second_table_read_its_own_cells() {
     let document = spreadsheet();
     let first = document.sheets().unwrap()[0].id;
-    // The second table of the first sheet, which starts in row 47 of the
+    // The second table of the first sheet, which starts in row 24 of the
     // grid, with formulas that read its rows.
     let object = document.sheet_objects(first)[1].clone();
     let formulas = ["=SUM(B1:B2)", "=$B$2*A2+ROW(B1)"];
@@ -319,13 +319,13 @@ fn b_266_the_formulas_of_a_second_table_read_its_own_cells() {
     keep("second-table.ods", &bytes);
     let mut source = odf::read_ods_document(&bytes).unwrap();
     let grid = &source.sheets.as_ref().unwrap()[0].grid;
-    let written: Vec<&str> = grid.rows[48].cells[..2]
+    let written: Vec<&str> = grid.rows[25].cells[..2]
         .iter()
         .filter_map(|c| c.formula.as_deref())
         .collect();
     assert_eq!(
         written,
-        ["of:=SUM([.B47:.B48])", "of:=[.$B$48]*[.A48]+ROW([.B47])"]
+        ["of:=SUM([.B24:.B25])", "of:=[.$B$25]*[.A25]+ROW([.B24])"]
     );
     // The prefix of the formulas is declared, or LibreOffice shows an error
     // in place of each.

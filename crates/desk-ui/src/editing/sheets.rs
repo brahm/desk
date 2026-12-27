@@ -10,7 +10,7 @@ use std::rc::Rc;
 
 use desk_layout::DocumentLayout;
 use desk_model::table::TableKind;
-use desk_model::{NodeId, ObjectKind, Slide, StyleId};
+use desk_model::{NEW_TABLE, NodeId, ObjectKind, Slide, StyleId};
 use desk_render::DisplayList;
 
 use super::TextEditor;
@@ -18,10 +18,6 @@ use super::objects::{find, hit};
 use crate::frozen::FrozenTable;
 use crate::i18n::tr;
 use crate::reference_tabs::{ReferenceTabs, Side};
-
-/// The rows and the columns of a new table on a sheet, those of a new
-/// table in Numbers (NTAB-05).
-const NEW_TABLE: (u32, u32) = (10, 5);
 
 /// The surfaces as they are kept and as they are drawn, to tell which one
 /// an undo changed.
@@ -376,12 +372,12 @@ mod tests {
             // The sheet starts at the top left, with the room of its tabs.
             let margin = (crate::geometry::SHEET_MARGIN * view.scale()).floor();
             assert_eq!(view.to_area(0, 0.0, 0.0), Some((margin, margin)));
-            // It is as wide as its table, of 13 columns of an inch at half
+            // It is as wide as its table, of 7 columns of 98 points at half
             // an inch from the corner, and grows with what is put on it.
             let width = view.area().content_width();
             assert_eq!(
                 width,
-                ((36.0 + 13.0 * 72.0) * view.scale() + 2.0 * margin) as i32
+                ((36.0 + 7.0 * 98.0) * view.scale() + 2.0 * margin).round() as i32
             );
             editor.insert_shape(NewShape::Rectangle);
             editor.set_object("Move", |o| {
@@ -609,12 +605,12 @@ mod tests {
             let table = editor.document().sheet_objects(sheets[0])[0].id;
             editor.select_objects(vec![table]);
             editor.change_table("Add Row", |table, _| {
-                table.insert_rows(45, 3).expect("rows");
+                table.insert_rows(22, 3).expect("rows");
             });
-            editor.select_cell(table, (47, 2));
+            editor.select_cell(table, (24, 2));
             editor.undo();
             let cells = editor.selected_cells().expect("cells");
-            assert_eq!((cells.anchor, cells.focus), ((44, 2), (44, 2)));
+            assert_eq!((cells.anchor, cells.focus), ((21, 2), (21, 2)));
         });
     }
 
@@ -630,6 +626,11 @@ mod tests {
                 table.set_rows(90).unwrap();
                 table.set_header_rows(2).unwrap();
                 table.set_header_cols(1).unwrap();
+                // Larger than the window both ways, with cells of an inch.
+                table.insert_cols(7, 6).unwrap();
+                (0..90).for_each(|row| table.set_height(row, 14_400));
+                (0..13).for_each(|col| table.set_width(col, 72_000));
+                table.options.show_name = false;
             });
             let scroll = |x: f64, y: f64| {
                 let sides = [view.widget().hadjustment(), view.widget().vadjustment()];

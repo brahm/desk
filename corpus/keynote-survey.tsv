@@ -177,11 +177,11 @@ KS-0140	Format	Table > Add Row Above, Add Row Below	Option-Up, Option-Down	In	KT
 KS-0141	Format	Table > Add Column Before, Add Column After	Option-Left, Option-Right	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 KS-0142	Format	Table > Delete Row	Option-Cmd-Delete	In	KTAB-05 S123	mapped	C4	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
 KS-0143	Format	Table > Delete Column	Ctrl-Cmd-Delete	In	KTAB-05 S123	mapped	C4	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
-KS-0144	Format	Table > Header Rows, Header Columns, Footer Rows > 0 to 5	-	In	KTAB-04 S123	mapped	C4	-	planned	rule	-	-
+KS-0144	Format	Table > Header Rows, Header Columns, Footer Rows > 0 to 5	-	In	KTAB-04 S123	mapped	C4	Table tab > Headers and Footer > three fields	moved	test	-	B-122-rows-columns-bars AC-16
 KS-0145	Format	Table > Resize Row to Fit Content, Resize Column to Fit Content	-	In	KTAB-06 S123	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
 KS-0146	Format	Table > Distribute Rows Evenly, Distribute Columns Evenly	-	In	KTAB-06 S123	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
 KS-0147	Format	Table > Select (submenu)	-	In	KXVI-51 S123	added	C4	Search Commands; Ctrl and an arrow, with Shift to extend	by decision	test	-	B-122-rows-columns-bars AC-2. Its keys are those of GNOME (D-214)
-KS-0148	Format	Table > Autofill Cells (submenu)	-	In	KTAB-05 S127	mapped	C4	-	planned	rule	-	The items were not listed; Numbers has Autofill, Right, Left, Down, Up, from Row Above and from Column Before
+KS-0148	Format	Table > Autofill Cells (submenu)	-	In	KTAB-05 S127	mapped	C4	Context menu of the cells > Autofill Cells	moved	test	-	B-122-rows-columns-bars AC-3
 KS-0149	Format	Table > Merge Cells	Ctrl-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
 KS-0150	Format	Table > Unmerge Cells	Ctrl-Shift-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
 KS-0151	Format	Chart > Chart Type (the 26 kinds)	-	In	KGRF-01 KXVI-52 S129	added	C5	-	planned	rule	-	-
@@ -424,7 +424,7 @@ KS-0387	Format: table	The tabs Table, Cell, Text and Arrange	-	In	KTAB-06 S122	m
 KS-0388	Format: table	Table: Table Styles, six a page on two pages	-	In	KXVI-30 S086	added	C4	Table Styles: six on one page; Copy Style, Paste Style and Create Style	differs	test	B-122	The pages of the styles and the commands of a sample come with the tables, in C4
 KS-0389	Format: table	Table: Table Options, with Title and Caption	-	In	KXVI-50 KXVI-43 S128 S108	added	C2	Table tab > Table: Title and Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0390	Format: table	Table: Headers & Footer, with header rows, header columns and footer rows	-	In	KTAB-04 S123	mapped	C4	Table tab > Headers and Footer > three fields	same	test	-	B-122-rows-columns-bars AC-16
-KS-0391	Format: table	Table: Rows and Columns, two counters	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-0391	Format: table	Table: Rows and Columns, two counters	-	In	KTAB-05 S123	mapped	C4	Table tab > Rows and Columns > Rows, Columns	same	test	-	B-122-rows-columns-bars AC-14
 KS-0392	Format: table	Table: Table Font Size, smaller and larger	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0393	Format: table	Table: Table Outline, with a stroke, a colour and a width, and Outline Table Title	-	In	KTAB-06 KXVI-50 S128	added	C4	-	planned	rule	-	-
 KS-0394	Format: table	Table: Gridlines, five buttons	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
@@ -438,7 +438,7 @@ KS-0401	Format: table	Cell: Border, with nine positions, Border Styles, a stroke
 KS-0402	Format: table	Cell: Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	-	planned	rule	-	-
 KS-0403	Format: table	Text: the paragraph style, Style and Layout, Font, the character style, Text Color, five alignment buttons with the automatic one of the cell, indent, vertical alignment, Wrap Text in Cell and Spacing	-	In	KTAB-06 KTXT-07 S125	mapped	C4	Format pane > Text, with a table or cells selected	same	test	-	B-317-text-of-cells AC-13 (D-210)
 KS-0404	Format: table	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 S110 S122	mapped	C2 C4	The Arrange tab, with Rotate, Flip and Constrain Proportions off	same	test	-	B-124 AC-7
-KS-0405	Format: table	Lock of a table and the direction of a table for a language that runs from right to left	-	In	KGNM-08 KXVI-50 S128	added	C4	-	planned	rule	-	Read in the guide of 16.0 (Resize, move, or lock a table; Format tables for bidirectional text)
+KS-0405	Format: table	Lock of a table and the direction of a table for a language that runs from right to left	-	In	KGNM-08 KXVI-50 S128	added	C4	Arrange tab > Lock; Table tab > Right to Left	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0406	Format: table	The formula editor of a cell and the Functions browser	-	In	KTAB-10 S126	mapped	C4	-	unchecked	none	B-161	Not opened in Keynote; they are those of Numbers (corpus/numbers-survey.tsv)
 KS-0407	Format: chart	The tabs Chart, Axis, Series and Arrange	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0408	Format: chart	Chart: Chart Styles, six a page on two pages	-	In	KXVI-58 S133	added	C5	The Chart button opens Chart Style 1 to Chart Style 6	planned	rule	-	-
@@ -988,19 +988,19 @@ KS-0951	Guide: text	Add a highlight effect to text	-	In	KXVI-22 S066	added	C3	Te
 KS-0952	Guide: text	Add mathematical equations	-	In	KXVI-45 S113	added	C2	Insert > Equation…	same	test	-	W104
 KS-0953	Guide: text	Add links	-	In	KLNK-01 KLNK-02 KLNK-03 KLNK-04 KXVI-31 S202	added	C3	Popover of the link	same	test	-	B-169 AC-8 to AC-13
 KS-0954	Guide: text	Add borders and rules (lines) to separate text	-	In	KXVI-28 S090	added	C3	Layout tab > Background and Borders > Border and Sides	same	test	-	B-125-text-panes AC-13 and AC-14 (D-181)
-KS-0955	Guide: tables	Add or delete a table	-	In	KTAB-01 S122	mapped	C4	-	planned	rule	-	-
+KS-0955	Guide: tables	Add or delete a table	-	In	KTAB-01 S122	mapped	C4	Table button; Search Commands; Delete	same	test	-	on every surface: b122_ac22_t051_s122_a_new_table_is_of_a_kind
 KS-0956	Guide: tables	Select tables, cells, rows, and columns	-	In	KTAB-05 KXVI-51 S123	added	C4	-	planned	rule	-	-
 KS-0957	Guide: tables	Add or remove rows and columns; Move rows and columns; Resize rows and columns	-	In	KTAB-04 KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 to AC-11 (D-215)
 KS-0958	Guide: tables	Merge or unmerge cells	-	In	KTAB-05 S124	mapped	C4	Context menu of the cells; Table tab > Rows and Columns > Cells	same	test	-	B-122-rows-columns-bars AC-1
 KS-0959	Guide: tables	Change the look of table text	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
-KS-0960	Guide: tables	Show, hide, or edit a table title	-	In	KXVI-50 S128	added	C4	-	planned	rule	-	-
+KS-0960	Guide: tables	Show, hide, or edit a table title	-	In	KXVI-50 S128	added	C4	Table tab > Title and Name	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0961	Guide: tables	Change table gridlines and colors	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
 KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C4	Table Styles: six on one page; Copy Style, Paste Style and Create Style	differs	test	B-122	The pages of the styles and the commands of a sample come with the tables, in C4
-KS-0963	Guide: tables	Resize, move, or lock a table	-	In	KTAB-06 S128	mapped	C4	-	planned	rule	-	-
+KS-0963	Guide: tables	Resize, move, or lock a table	-	In	KTAB-06 S128	mapped	C4	The handles of the table, its bars, and Lock	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4	-	planned	rule	-	-
 KS-0965	Guide: tables	Format dates, currency, and more; Create a custom cell format	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	-
 KS-0966	Guide: tables	Highlight cells conditionally	-	In	KTAB-08 S127	mapped	C4	-	planned	rule	-	-
-KS-0967	Guide: tables	Format tables for bidirectional text	-	In	KGNM-08 S128	mapped	C4	-	planned	rule	-	-
+KS-0967	Guide: tables	Format tables for bidirectional text	-	In	KGNM-08 S128	mapped	C4	Table tab > Right to Left, and the direction of the text of a cell	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0968	Guide: tables	Alphabetize or sort table data	-	In	KTAB-07 S127	mapped	C4	-	planned	rule	-	-
 KS-0969	Guide: tables	Calculate values using data in table cells; Use the Formulas and Functions Help	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
 KS-0970	Guide: charts	Add or delete a chart	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	-	planned	rule	-	-

@@ -185,7 +185,7 @@ pub use pixel_outline::{pixel_outline, pixel_outlines};
 pub use presentation::{Presentation, SLIDE_SIZE, Slide, Topics};
 pub use section::{Columns, Layout, MAX_COLUMNS, PARTS, Section, SectionStart, Start};
 pub use shape_path::{KAPPA, PathSegment, drawn_box};
-pub use sheets::{FIRST_TABLE_ORIGIN, Outline, Sheet, Sheets, Surface, SurfaceKind};
+pub use sheets::{FIRST_TABLE_ORIGIN, NEW_TABLE, Outline, Sheet, Sheets, Surface, SurfaceKind};
 pub use story::Story;
 pub use style::{
     CharacterStyle, ParagraphStyle, Style, StyleFamily, StyleId, Styles, screen_font_size,
