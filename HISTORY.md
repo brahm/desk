@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Show objects with a title or a caption in LibreOffice (W122) (#649)
 * Keep the looks of the text inside the cells of tables (B-317) (#648)
 * Make a new text box as wide as its text on sheets and slides (T132) (#647)
 * Follow what was read in Pages and Keynote on 25 December (B-310) (#646)

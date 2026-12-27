@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Show objects with a title or a caption in LibreOffice (W122) (#649)
+
+##### What this changes
+
+- LibreOffice did not show an object that has a title or a caption in a file saved by Desk. A picture, a shape, a table or a chart was missing, and only the words showed. Now the object shows with its title and its caption in ODT, ODS and ODP.
+- On a page the frame around the object grows with its text, so the caption is not cut. A table on a page is also as tall as its rows are in LibreOffice.
+- On a slide, on a sheet and inside a group, the object and its words are now a group, as LibreOffice shows no object inside a text there.
+- A box of another program that says only the least height of its text now opens with that height.
+
+##### Inventory rows and decisions
+
+- W122, S193, T193 and W171, which were done and stay so. The entry `desk:captions` of `odf-extensions.md` has the new form.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A new test writes a shape with a title, and a caption turned off, in the three formats. It checks the place of each part in the file and reads it all back, with the wrap and its margin.
+- A second test reads the older form in a slide, and a group whose parts do not match.
+- A document with a shape, a picture, a box, a table and a chart, all with captions, was opened in LibreOffice 24.2 before and after. The files are valid by the schema of ODF 1.3.
+
+##### Risk of merging
+
+- Low. Files already saved open as before, and are written in the new form when they are saved again.
+- An older Desk opens such an object of a new slide or sheet as a group with text boxes.
+
+##### Left undone
+
+- The text of a slide shows in LibreOffice at 18 points on the left, without the look of its paragraph style, as LibreOffice reads no common paragraph style there. This is B-341, for phase S1.
+
+##### Records updated
+
+- The page of the extensions of ODF and the backlog.
+
 #### Keep the looks of the text inside the cells of tables (B-317) (#648)
 
 ##### What this changes
