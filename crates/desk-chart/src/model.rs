@@ -251,57 +251,6 @@ impl ChartData {
             }
         }
     }
-
-    /// The data from text pasted from a spreadsheet: a tab between
-    /// cells and a line between rows, with names in the first row and
-    /// column (GRF-03).
-    pub fn from_text(text: &str) -> Self {
-        let lines: Vec<Vec<&str>> = text
-            .lines()
-            .filter(|l| !l.trim().is_empty())
-            .map(|l| l.split('\t').collect())
-            .collect();
-        let Some(first) = lines.first() else {
-            return Self {
-                rows: Vec::new(),
-                cols: Vec::new(),
-                values: Vec::new(),
-                formats: Vec::new(),
-            };
-        };
-        let cols: Vec<String> = first.iter().skip(1).map(|s| s.trim().to_owned()).collect();
-        let mut data = Self {
-            rows: Vec::new(),
-            cols,
-            values: Vec::new(),
-            formats: Vec::new(),
-        };
-        for line in &lines[1..] {
-            data.rows
-                .push(line.first().map_or(String::new(), |s| s.trim().to_owned()));
-            data.values.push(
-                line.iter()
-                    .skip(1)
-                    .map(|s| {
-                        let t = s.trim().replace(' ', "");
-                        // With both marks, the last is the decimal one, as
-                        // in 1,234.56 and 1.234,56; a comma alone is one.
-                        let t = match (t.rfind(','), t.rfind('.')) {
-                            (Some(comma), Some(dot)) if comma > dot => {
-                                t.replace('.', "").replace(',', ".")
-                            }
-                            (Some(_), Some(_)) => t.replace(',', ""),
-                            (Some(_), None) => t.replace(',', "."),
-                            _ => t,
-                        };
-                        t.parse::<f64>().ok().map(Num)
-                    })
-                    .collect(),
-            );
-        }
-        data.normalize();
-        data
-    }
 }
 
 /// A fill of a series: a color, a gradient or a texture of the
@@ -2806,14 +2755,6 @@ impl Chart {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn pasted_numbers_take_the_last_mark_as_the_decimal_one() {
-        // Review RV, batch 4: 1.234,56 was read as 1.23456.
-        let data = ChartData::from_text("\tA\tB\tC\tD\nx\t1.234,56\t1,234.56\t2,5\t3.5");
-        let row: Vec<Option<f64>> = (0..4).map(|c| data.get(0, c)).collect();
-        assert_eq!(row, [Some(1234.56), Some(1234.56), Some(2.5), Some(3.5)]);
-    }
 
     #[test]
     fn w141_w142_scatter_and_bubble_series_take_their_values_by_groups() {

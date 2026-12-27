@@ -40,6 +40,7 @@ impl TextEditor {
                 if let Some(this) = weak.upgrade() {
                     this.show_surface_comments();
                     this.show_cell_control();
+                    this.show_chart_data_button();
                     this.show_formula();
                     this.show_name();
                     this.suggest_values();

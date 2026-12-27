@@ -215,7 +215,7 @@ impl TextEditor {
     }
 
     /// The table of an object.
-    pub(super) fn table_of(&self, id: NodeId) -> Option<Arc<desk_model::Table>> {
+    pub(crate) fn table_of(&self, id: NodeId) -> Option<Arc<desk_model::Table>> {
         let state = self.state.borrow();
         match &Self::main_document(&state).objects().get(id)?.kind {
             ObjectKind::Table(table) => Some(table.clone()),

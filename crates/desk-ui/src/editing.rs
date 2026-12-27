@@ -41,6 +41,7 @@ mod cell_typing;
 mod changes;
 #[cfg(test)]
 mod chart_cells_test;
+mod chart_data_button;
 pub(crate) mod chart_fills;
 #[cfg(test)]
 mod chart_fills_test;
@@ -244,6 +245,8 @@ struct State {
     surface_comments: Rc<crate::surface_comments::SurfaceComments>,
     /// The slider, the buttons or the menu of the selected cell.
     cell_control: Rc<cell_controls::CellControl>,
+    /// The button below the selected chart.
+    chart_data_button: Rc<chart_data_button::ChartDataButton>,
     /// The value of a rule that waits for a click on a cell.
     pick: Option<cell_rules::Pick>,
     selection: Selection,
@@ -400,6 +403,9 @@ struct State {
     raised_name: Option<(desk_model::NodeId, f32)>,
     /// A drag of the bars of a table (B-122).
     bar_drag: Option<table_bars::BarDrag>,
+    /// The colors of the series beside the bars, in the table of the data of a
+    /// chart.
+    samples: Option<Rc<crate::reference_tabs::Samples>>,
     /// Opens the menu of a letter or a number at a point of the area.
     on_bar_menu: Option<Rc<dyn Fn(f64, f64)>>,
     /// The editor of formulas, once one was edited.
@@ -635,6 +641,7 @@ impl TextEditor {
                 comments_hidden: false,
                 surface_comments: Rc::default(),
                 cell_control: Rc::default(),
+                chart_data_button: Rc::default(),
                 pick: None,
                 selection: Selection::default(),
                 goal: None,
@@ -705,6 +712,7 @@ impl TextEditor {
                 more_cells: None,
                 raised_name: None,
                 bar_drag: None,
+                samples: None,
                 on_bar_menu: None,
                 formula_editor: None,
                 name_field: None,
@@ -750,6 +758,7 @@ impl TextEditor {
         this.follow_objects();
         this.follow_surface_comments();
         this.follow_cell_controls();
+        this.follow_chart_data_button();
         this.view.area().grab_focus();
         this
     }
@@ -1301,6 +1310,11 @@ impl TextEditor {
     /// Gives the keyboard back to the document.
     pub fn focus(&self) {
         self.view.area().grab_focus();
+    }
+
+    /// Whether the keyboard is in the document.
+    pub(crate) fn has_focus(&self) -> bool {
+        self.view.area().is_focus()
     }
 
     /// Shows or hides the invisible characters (INT-10).

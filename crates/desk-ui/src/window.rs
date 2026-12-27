@@ -23,6 +23,7 @@ use desk_model::{CaseChange, Document, Field};
 use gtk::{gdk, gio, glib};
 
 use crate::app_area::{AppArea, SidebarPage};
+use crate::chart_data::ChartDataPanel;
 use crate::editing::{BarMenu, BreakKind, FieldKind, LetterMark, LetterStep, Match, TextEditor};
 use crate::find::{self, FindWindow, Search, SearchSidebar};
 use crate::fonts::FontsSlot;
@@ -126,6 +127,8 @@ pub struct DocumentWindow {
     /// The functions, which take the place of the Inspector while a formula is
     /// edited (T104).
     functions: Rc<FunctionsPane>,
+    /// The data of the selected chart, under the document (C5-chart-data).
+    chart_data: Rc<ChartDataPanel>,
     /// The Inspector or the functions.
     side: gtk::Stack,
     /// The styles, a page of the navigation sidebar (INT-18).
@@ -348,6 +351,12 @@ fn is_read_only(path: &Path) -> bool {
 /// save over that file (D-031).
 fn waits_to_ask(left_out: bool, save_over: Option<&Path>, path: &Path) -> bool {
     left_out && save_over != Some(path)
+}
+
+/// Whether the clipboard holds something.
+pub(crate) fn can_paste(widget: &impl IsA<gtk::Widget>) -> bool {
+    let formats = widget.clipboard().formats();
+    !formats.mime_types().is_empty() || !formats.types().is_empty()
 }
 
 /// Runs a command in the field with the focus, as a row of the Inspector,
@@ -929,6 +938,16 @@ impl DocumentWindow {
         if let Some(slides) = &slides {
             content.append(&slides.notes_revealer);
         }
+        // The data of a chart go under all of them, with an edge that a drag
+        // moves.
+        let chart_data = ChartDataPanel::new(editor_of());
+        let content = gtk::Paned::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .start_child(&content)
+            .end_child(chart_data.widget())
+            .resize_end_child(false)
+            .shrink_end_child(false)
+            .build();
         // In a window narrower than the Inspector, it scrolls sideways
         // (HEADER_TINY), so that the window can still reach 360 px.
         let side_scroller = gtk::ScrolledWindow::builder()
@@ -1061,6 +1080,7 @@ impl DocumentWindow {
             editor,
             inspector,
             functions,
+            chart_data,
             side,
             drawer,
             fonts: FontsSlot::default(),
@@ -1805,6 +1825,7 @@ impl DocumentWindow {
                 this.bubble.refresh();
                 this.outline.document_changed();
                 this.slides_changed();
+                this.chart_data.follow();
             }
         });
         let weak = Rc::downgrade(self);
@@ -1840,6 +1861,7 @@ impl DocumentWindow {
                 this.show_format();
                 this.show_count();
                 this.show_review_bar();
+                this.chart_data.follow();
                 if this.nav_shows("comments") {
                     this.comments
                         .show_current(this.editor().and_then(|e| e.comment_at_cursor()));
@@ -2360,12 +2382,11 @@ impl DocumentWindow {
         let in_text =
             cells || (state.objects == 0 && (!editor.is_page_layout() || editor.story().is_some()));
         let table = editor.table_shown(true).map(|(table, _)| table);
-        let formats = self.window().clipboard().formats();
         Some(commands::State {
             in_text,
             text,
             body_text: text && !cells && editor.story().is_none(),
-            clipboard: !formats.mime_types().is_empty() || !formats.types().is_empty(),
+            clipboard: can_paste(&self.window()),
             copied_cells: editor.copied_cells_have_formulas(),
             marked_cells: editor.has_marked_cells(),
             comments: editor.review_position().1 > 0,
@@ -2837,6 +2858,7 @@ impl DocumentWindow {
     /// of formulas.
     fn confirm_typing(&self) {
         crate::rows::confirm_typing(&self.window());
+        self.chart_data.keep();
         if let Some(editor) = self.editor().filter(TextEditor::formula_open) {
             editor.accept_formula();
         }
@@ -4889,7 +4911,7 @@ impl DocumentWindow {
             let action = gio::SimpleAction::new(name, None);
             action.connect_activate(move |_, _| {
                 let Some(this) = weak.upgrade() else { return };
-                if field_takes(&this.window(), name) {
+                if field_takes(&this.window(), name) || this.chart_data.takes(name) {
                     return;
                 }
                 // Pages selected in the thumbnails take Cut, Copy and Paste.
@@ -6642,6 +6664,11 @@ fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
         equation.append_item(&commands::item("win.edit-equation"));
         menu.append_section(None, &equation);
     }
+    if state.charts > 0 {
+        let chart = gio::Menu::new();
+        chart.append_item(&commands::item("win.edit-chart-data"));
+        menu.append_section(None, &chart);
+    }
     menu
 }
 
@@ -8302,6 +8329,67 @@ mod tests {
         // The same box selected: the order commands that would move it
         // back are off for the place it has, not for the editing.
         assert_eq!(at_back, [true, true, false, false]);
+    }
+
+    /// The panel of the data of a chart in the window of each app (S131, W142,
+    /// C5-chart-data).
+    #[test]
+    fn b217_s131_w142_ac1_ac9_the_panel_chart_data_in_a_window() {
+        const APPS: [Profile; 3] = [
+            crate::profile::tests::profile("Pages", crate::ContainerKind::Pages),
+            crate::profile::tests::profile("Tables", crate::ContainerKind::Sheets),
+            crate::profile::tests::profile("Slides", crate::ContainerKind::Slides),
+        ];
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.ChartDataTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            for profile in &APPS {
+                let name = profile.info.name;
+                let document = DocumentWindow::new_window(&app, profile);
+                let new = match profile.container {
+                    crate::ContainerKind::Pages => Document::new_page_layout(),
+                    crate::ContainerKind::Sheets => Document::new_spreadsheet("Sheet", "Table"),
+                    crate::ContainerKind::Slides => Document::new_presentation(),
+                };
+                document.load_untitled(new, document.untitled());
+                let editor = document.editor().expect("a document");
+                let is_on = || {
+                    document.apply_rules();
+                    document.actions.is_action_enabled("edit-chart-data")
+                };
+                editor.select_objects(Vec::new());
+                assert!(!is_on(), "{name}");
+                editor.insert_chart(desk_model::chart::ChartKind::Column);
+                let chart = editor.selected_objects();
+                assert!(is_on(), "{name}");
+                editor.lock_objects(true);
+                assert!(!is_on(), "{name}");
+                editor.lock_objects(false);
+                let panel = document.chart_data.widget().clone();
+                assert!(!panel.is_visible(), "{name}");
+                document.window().present();
+                document.actions.activate_action("edit-chart-data", None);
+                assert!(panel.is_visible(), "{name}");
+                assert_eq!(editor.selected_objects(), chart, "{name}");
+                // Copy, Paste and Select All are of the cells, and Undo is of the
+                // document.
+                for (command, takes) in [("select-all", true), ("copy", true), ("undo", false)] {
+                    assert_eq!(
+                        document.chart_data.takes(command),
+                        takes,
+                        "{name}: {command}"
+                    );
+                }
+                assert_eq!(editor.selected_objects(), chart, "{name}");
+                editor.focus();
+                assert!(!document.chart_data.takes("copy"), "{name}");
+                document.window().destroy();
+            }
+        });
     }
 
     /// NS-0306, NS-0307, NS-0317 and NS-0318 (B-125-text-panes AC-82): what

@@ -848,6 +848,8 @@ fn load_css() {
          .desk-rule-look { border-radius: 6px; }\n\
          .desk-chart-name { min-height: 0; padding-top: 4px; padding-bottom: 4px; \
          background-color: var(--popover-bg-color); color: var(--popover-fg-color); }\n\
+         .desk-chart-data { border-radius: 999px; padding: 2px 12px; min-height: 0; \
+         font-size: smaller; }\n\
          .desk-osd-pill { border-radius: 999px; padding: 2px 6px; }\n\
          .desk-object-bar { border-radius: 12px; padding: 6px 10px; }\n\
          .desk-histogram { border-radius: 8px; \

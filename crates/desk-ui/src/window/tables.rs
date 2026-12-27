@@ -317,8 +317,8 @@ impl DocumentWindow {
         let weak = Rc::downgrade(self);
         let action = gio::SimpleAction::new("edit-chart-data", None);
         action.connect_activate(move |_, _| {
-            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
-                editor.edit_chart_data();
+            if let Some(this) = weak.upgrade() {
+                this.chart_data.open();
             }
         });
         self.actions.add_action(&action);

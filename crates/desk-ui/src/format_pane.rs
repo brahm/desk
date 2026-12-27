@@ -559,6 +559,7 @@ pub(crate) fn object_menu() -> gio::Menu {
     menu.append_section(None, &copy);
     let defaults = gio::Menu::new();
     defaults.append_item(&commands::item("win.reapply-defaults"));
+    defaults.append_item(&commands::item("win.edit-chart-data"));
     defaults.append_item(&commands::item("win.default-text-box"));
     defaults.append_item(&commands::item("win.connection-lines"));
     menu.append_section(None, &defaults);

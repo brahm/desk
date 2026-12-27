@@ -165,6 +165,8 @@ pub struct State {
     pub tables: usize,
     /// The charts among them.
     pub charts: usize,
+    /// The unlocked ones among these that have data of their own.
+    pub chart_data: usize,
     /// The document is a text, and no spreadsheet or presentation.
     pub writes: bool,
     /// The rows and the columns of the cells selected, none without.
@@ -336,6 +338,8 @@ pub enum When {
     Movie,
     /// One equation and nothing else is selected: Edit Equation….
     EditEquation,
+    /// One chart that may change, with data of its own: Edit Chart Data.
+    ChartData,
     /// One image, or an image and a shape that can become its mask, are
     /// selected: Edit Mask.
     Mask,
@@ -550,6 +554,7 @@ impl When {
             When::Connection => state.connections > 0,
             When::Movie => state.objects == 1 && state.media == 1 && state.sounds == 0,
             When::EditEquation => state.objects == 1 && state.equations == 1,
+            When::ChartData => state.objects == 1 && state.chart_data == 1,
             // An image takes the place of an equation too, but for one in
             // the line of a text.
             When::Image => {
@@ -1387,6 +1392,10 @@ pub const SHARED: &[Command] = &[
     Command::run("win.edit-equation", "", &[], Objects, Nothing)
         .label(n_("Edit E_quation…"))
         .when(When::EditEquation),
+    // Shift-Cmd-D of iWork duplicates the document in Desk.
+    Command::run("win.edit-chart-data", "", &[], Objects, Nothing)
+        .label(n_("Edit Chart _Data"))
+        .when(When::ChartData),
     // Ctrl+Shift+V is Paste Special in GNOME, so Choose… of Pages moves to
     // Ctrl+Alt+P, for picture.
     Command::run(
@@ -2931,6 +2940,7 @@ mod tests {
             "a chart selected" | "an image gallery selected" => State {
                 styled: usize::from(selection == "a chart selected"),
                 charts: usize::from(selection == "a chart selected"),
+                chart_data: usize::from(selection == "a chart selected"),
                 back: false,
                 ..moving
             },
@@ -3125,6 +3135,7 @@ mod tests {
             "Flip Vertically" => "flip-vertical",
             "Define as Media Placeholder" => "define-media-placeholder",
             "Lock" => "lock",
+            "Show Chart Data Editor" => "edit-chart-data",
             "Unlock" => "unlock",
             "Group" => "group",
             "Ungroup" => "ungroup",

@@ -11,8 +11,9 @@
 //! which of them is under a point.
 
 use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, PI};
+use std::rc::Rc;
 
-use desk_model::table::{Area, CellRef};
+use desk_model::table::{Area, CellRef, Rgba};
 use gtk::cairo::Context;
 
 use crate::geometry::PageRect;
@@ -38,6 +39,9 @@ const EDGE_REACH: f64 = 4.0;
 /// The room of the arrow that opens the menu of a letter or a number, and
 /// the least that is left for the name beside it.
 const ARROW: f64 = 11.0;
+/// The side of the sample of the color of a series, and its gap before it.
+const SAMPLE: f64 = 10.0;
+const SAMPLE_GAP: f64 = 5.0;
 /// The accent color of GNOME.
 const ACCENT: (f64, f64, f64) = (0.21, 0.52, 0.89);
 
@@ -107,6 +111,18 @@ pub(crate) enum Side {
     Right,
 }
 
+/// The samples of the colors of the series that a table holds, which is that of
+/// the data of a chart: it has no round buttons and no dots
+/// (C5-chart-data AC-4).
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct Samples {
+    /// Whether the rows are the series, and not the columns.
+    pub rows: bool,
+    /// The color of each, from the one after the names; none for one that is
+    /// not drawn, as the x values.
+    pub colors: Vec<Option<Rgba>>,
+}
+
 /// The tabs of a table on a page, in points.
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct ReferenceTabs {
@@ -135,6 +151,8 @@ pub(crate) struct ReferenceTabs {
     /// What a drag would leave: the outline of the cells, or a line where
     /// one goes.
     pub hint: Option<Box>,
+    /// The colors of its series, for the table of the data of a chart.
+    pub samples: Option<Rc<Samples>>,
 }
 
 impl ReferenceTabs {
@@ -148,7 +166,13 @@ impl ReferenceTabs {
     /// the number of the last row.
     fn row_tab(&self) -> f64 {
         let digits = self.rows.len().to_string().len();
-        ROW_TAB.max(8.0 + 6.7 * digits as f64)
+        ROW_TAB.max(8.0 + 6.7 * digits as f64) + self.sample_room()
+    }
+
+    /// The room of the samples in the bar of numbers.
+    fn sample_room(&self) -> f64 {
+        let has = self.samples.as_ref().is_some_and(|samples| samples.rows);
+        if has { SAMPLE_GAP + SAMPLE } else { 0.0 }
     }
 
     /// The cells of the table, without the bars.
@@ -160,6 +184,9 @@ impl ReferenceTabs {
 
     /// The middle of each round button.
     fn buttons(&self, scale: f64) -> Option<[(Part, (f64, f64)); 4]> {
+        if self.samples.is_some() {
+            return None;
+        }
         let (left, top, right, bottom) = self.grid()?;
         let left = left - (self.row_tab() + GAP) / 2.0 / scale;
         let top = top - (COLUMN_TAB + GAP) / 2.0 / scale;
@@ -176,7 +203,7 @@ impl ReferenceTabs {
     /// The middle of each dot: none while a text is edited, or with cells
     /// selected in other places.
     fn dots(&self) -> Vec<(Part, (f64, f64))> {
-        if self.typing || !self.others.is_empty() {
+        if self.typing || !self.others.is_empty() || self.samples.is_some() {
             return Vec::new();
         }
         let (x0, y0, x1, y1) = self.range;
@@ -207,7 +234,8 @@ impl ReferenceTabs {
         if let Some(dot) = near(&self.dots(), DOT_REACH.min(small * 0.3)) {
             return Some(dot);
         }
-        if let Some(button) = near(&self.buttons(scale)?, BUTTON + 1.0) {
+        let buttons = self.buttons(scale);
+        if let Some(button) = buttons.and_then(|all| near(&all, BUTTON + 1.0)) {
             return Some(button);
         }
         let reach = EDGE_REACH / scale;
@@ -354,11 +382,12 @@ impl ReferenceTabs {
             if y1 >= first && y0 <= last {
                 let number = (row + 1).to_string();
                 let open = hover == Some((true, row as u32));
-                let bar = (left - row_tab, left - gap);
+                let bar = (left - row_tab + self.sample_room() * px, left - gap);
                 self.name(cr, &number, bar, (y0 + y1) / 2.0, (open, scale));
             }
         }
         self.draw_buttons(cr, scale);
+        self.draw_samples(cr, scale);
         if let Some(hint) = self.hint {
             cr.set_source_rgb(r, g, b);
             cr.set_line_width(2.0 * px);
@@ -378,6 +407,33 @@ impl ReferenceTabs {
             cr.stroke().ok();
         }
         cr.restore().ok();
+    }
+
+    /// Draws the colors of the series, before their numbers or letters.
+    fn draw_samples(&self, cr: &Context, scale: f64) {
+        let Some((samples, (left, top, ..))) = self.samples.as_ref().zip(self.grid()) else {
+            return;
+        };
+        let px = 1.0 / scale;
+        for (color, line) in samples.colors.iter().zip(1..) {
+            let Some(color) = color else { continue };
+            let (x, y) = if samples.rows {
+                let Some((y0, y1)) = self.rows.get(line) else {
+                    break;
+                };
+                (left - self.row_tab() * px, (y0 + y1) / 2.0)
+            } else {
+                let Some((x0, x1)) = self.columns.get(line) else {
+                    break;
+                };
+                (x0.min(*x1), top - (COLUMN_TAB + GAP) / 2.0 * px)
+            };
+            let [r, g, b] = [color.r, color.g, color.b].map(|part| f64::from(part) / 255.0);
+            cr.set_source_rgb(r, g, b);
+            let (x, y) = (x + SAMPLE_GAP * px, y - SAMPLE / 2.0 * px);
+            crate::trim_bar::rounded(cr, (x, y, SAMPLE * px, SAMPLE * px), 2.0 * px);
+            cr.fill().ok();
+        }
     }
 
     /// Draws a name between two edges, with the arrow of its menu while the
@@ -491,6 +547,7 @@ mod tests {
             hover: None,
             side: Side::Bottom,
             hint: None,
+            samples: None,
         }
     }
 

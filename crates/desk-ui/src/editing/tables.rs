@@ -643,7 +643,7 @@ impl TextEditor {
 
     /// The values of the cells of a table of the document, with its formulas
     /// computed.
-    pub(super) fn table_values(&self, table: &Table) -> Arc<desk_model::table::Values> {
+    pub(crate) fn table_values(&self, table: &Table) -> Arc<desk_model::table::Values> {
         let document = self.document();
         document.table_values(table, desk_model::table::now(), &document.locale())
     }
@@ -1085,7 +1085,10 @@ impl TextEditor {
             }
             if presses > 1 {
                 self.select_objects(vec![id]);
-                self.edit_chart_data();
+                let _ = self
+                    .view
+                    .area()
+                    .activate_action("win.edit-chart-data", None);
                 return true;
             }
             return false;
@@ -1390,7 +1393,7 @@ impl TextEditor {
 
     /// Leaves the cell being edited, in its text or in the editor of its
     /// formula, keeping what was typed or not.
-    pub(super) fn close_cell_editor(&self, keep: bool) {
+    pub(crate) fn close_cell_editor(&self, keep: bool) {
         if self.types_in_cell() {
             if !keep {
                 self.restore_cell();
@@ -1402,30 +1405,6 @@ impl TextEditor {
         } else {
             self.drop_formula();
         }
-    }
-
-    /// Opens the Chart Data Editor of the selected chart (GRF-02).
-    pub fn edit_chart_data(&self) {
-        let Some(chart) = self.selected_chart().filter(|c| c.cells.is_none()) else {
-            return;
-        };
-        let parent = self.view.area().root().and_downcast::<gtk::Window>();
-        let weak = self.downgrade();
-        let locale = self.locale();
-        crate::chart_data::open(
-            parent.as_ref(),
-            &chart,
-            locale,
-            move |data, series_in_rows, share_x| {
-                if let Some(this) = weak.upgrade() {
-                    this.change_chart("Edit Chart Data", |chart| {
-                        chart.data = data;
-                        chart.series_in_rows = series_in_rows;
-                        chart.share_x = share_x;
-                    });
-                }
-            },
-        );
     }
 
     /// The text of the selected cells as they show, by tabs and lines,
