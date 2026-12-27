@@ -1056,7 +1056,7 @@ impl TextEditor {
         if !self.sync_story() {
             let mut guard = self.state.borrow_mut();
             let state = &mut *guard;
-            let before = growing::heights(&state.layout);
+            let before = growing::fits(&state.layout);
             state.layout = state.lay_out(state.editor.document());
             if growing::grow(&mut state.editor, &before, &state.layout) {
                 state.layout = state.lay_out(state.editor.document());

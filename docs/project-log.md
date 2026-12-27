@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Follow what was read in Pages and Keynote on 25 December (B-310) (#646)
+
+##### What this changes
+
+- What is typed right at the pin of an object goes before the pin, so the object follows the text.
+- A click on a ready style of a shape or a text box sets its text plain too, as any other style sets it. An object whose text differs from its ready style shows the asterisk.
+- Create Style from Image makes a style of one color, the main one of the image.
+- The style copied from an object with text can be pasted on text.
+- The lists of quotes have the eight double and the eight single quotes of Pages, in its order. « abc » has its spaces inside, and the straight ones are there. The corner brackets left.
+- Convert Quotes keeps the spaces outside the quotes, and takes only those inside a pair.
+- Change Back to leaves that spelling as it was typed from then on, in every document, with its mark of a mistake. Desk corrects it again once a correction is chosen for it.
+- Another language of the document keeps the region chosen, at the top of the list when it is not one of its own.
+- Equation is off with a chart selected on a page too.
+- A choice in Text Of, or in the lists of axes, series, reference lines and data sets of a chart, hung the app. It no longer does. The fault was in the main branch, and a test of a later part found it.
+
+##### Inventory rows and decisions
+
+- B-339 and B-340 are new. PS-3286 is a new row of the survey of Pages, and four of its rows that waited for a reading have an answer.
+- The criteria are AC-34 of `B-124-arrange.md`, and AC-45, AC-48, AC-53, AC-55, AC-62 and AC-64 of `B-125-text-panes.md`.
+
+##### Decisions assumed
+
+- D-207 says what the reading of 25 December changes, what it confirms and what stays Desk's own.
+
+##### How it was tested
+
+- Each change has a test that fails without it, on a page, a sheet and a slide where the feature is on the three.
+- A test makes a choice in each of the five lists of a chart, on a page, a sheet and a slide. Without the fix it never ended for any of them.
+- The tests of the workspace passed before that fix, which came last, and the tests of the rows and of the chart tabs pass with it. The tests of the workspace ran with 40 random documents in each app.
+- The review of the pull request found that Convert Quotes took a space outside angled quotes. A test showed it before the fix, and the tests of the quotes pass.
+
+##### Risk of merging
+
+- Low. A preference with the corner brackets goes back to the first quotes of the list. The words put back by Change Back go in a file of their own beside the learned words.
+
+##### Left undone
+
+- A turned object still stands upright while its text is edited, where Pages and Keynote keep it turned. It moves from C3 to C4 (B-339), with the text of the cells.
+- The readings of the phonetic guide for words in Latin letters move from C3 to W7 (B-340).
+- A check that refuses a list filled again without a need comes with the types of chart, in phase C5.
+- The width of a new text box, which follows its text in Numbers and Keynote, comes in the next part.
+
+##### Records updated
+
+- The specifications, the decisions, the backlog and the surveys of the three apps.
+
 #### Follow what was read in Pages and Numbers on 25 December (B-310) (#645)
 
 ##### What this changes

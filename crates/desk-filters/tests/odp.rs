@@ -395,11 +395,13 @@ fn t132_a_box_that_grows_says_so_in_its_style() {
     let content = r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0">
 <office:automatic-styles>
 <style:style style:name="tall" style:family="graphic"><style:graphic-properties draw:auto-grow-height="true"/></style:style>
+<style:style style:name="wide" style:family="graphic"><style:graphic-properties draw:auto-grow-height="true" draw:auto-grow-width="true"/></style:style>
 <style:style style:name="kept" style:family="graphic"><style:graphic-properties draw:auto-grow-height="false"/></style:style>
 </office:automatic-styles>
 <office:body><office:presentation><draw:page draw:name="Start">
 <draw:frame draw:style-name="tall" svg:width="100pt" svg:height="200pt"><draw:text-box><text:p>One</text:p></draw:text-box></draw:frame>
 <draw:frame draw:style-name="kept" svg:width="100pt" svg:height="200pt"><draw:text-box><text:p>One</text:p></draw:text-box></draw:frame>
+<draw:frame draw:style-name="wide" svg:width="100pt" svg:height="200pt"><draw:text-box><text:p>One</text:p></draw:text-box></draw:frame>
 <draw:frame draw:style-name="tall" svg:width="100pt" svg:height="200pt"><draw:text-box draw:chain-next-name="next"><text:p>One</text:p></draw:text-box></draw:frame>
 <draw:frame draw:name="next" draw:style-name="tall" svg:width="100pt" svg:height="200pt"><draw:text-box><text:p/></draw:text-box></draw:frame>
 </draw:page></office:presentation></office:body></office:document-content>"#;
@@ -408,17 +410,21 @@ fn t132_a_box_that_grows_says_so_in_its_style() {
     let boxes: Vec<_> = read
         .objects()
         .iter()
-        .map(|o| (read.grows(o), o.frame.height.to_pt()))
+        .map(|o| {
+            let (tall, wide) = (read.grows(o), read.widest(o).is_some());
+            (tall, wide, o.frame.height.to_pt())
+        })
         .collect();
     // The last two are linked, and the text goes from one to the other: each
     // keeps its height, or the first would never fill.
     assert_eq!(
         boxes,
         [
-            (true, 200.0),
-            (false, 200.0),
-            (false, 200.0),
-            (false, 200.0)
+            (true, false, 200.0),
+            (false, false, 200.0),
+            (true, true, 200.0),
+            (false, false, 200.0),
+            (false, false, 200.0)
         ]
     );
 }

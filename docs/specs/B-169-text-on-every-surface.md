@@ -176,14 +176,20 @@ The reference is the guides of
 
 - AC-30. On a sheet and on a slide, a new text box is as tall as its text.
   Typing, a format and another width change the height in the same step of
-  the history, so Undo takes back both. The top left corner stays where it
-  is, for a turned box too. A box inside a group does the same (D-178).
+  the history, so Undo takes back both. Its left side stays where it is, and its
+  top on a sheet or its middle on a slide, for a turned box too. A box inside a
+  group does the same (D-178, D-208).
+- AC-30a. A new box of a sheet or a slide is as wide as its longest line too. Its
+  lines break at 500 points on a sheet and at the width of the slide on a slide.
+  The left side stays, or the middle or the right for text aligned there. A
+  width set by a handle or in the Arrange tab stays, and the text no longer
+  changes it (D-208).
 - AC-31. Such a box has two handles, on the left and on the right, and
   Height is off in the Arrange tab.
 - AC-32. A text box of a page, a shape, a placeholder, a box of several
   columns and boxes linked to each other keep their height and their eight
   handles.
-- AC-33. ODF keeps this as `draw:auto-grow-height`. A file opens with the
+- AC-33. ODF keeps this as `draw:auto-grow-height` and `draw:auto-grow-width`. A file opens with the
   heights that it has, until the text of a box takes another height.
 
 ### Links in a PDF (W173, T154, S202, B-315)

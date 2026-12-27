@@ -1873,6 +1873,7 @@ fn import_one(
             g.auto_grow_height
         };
         text.grows = grows == Some(true) && object.placeholder.is_none();
+        text.widens = text.grows && !text.top_to_bottom && g.auto_grow_width == Some(true);
     }
     let (mut x, mut y, w, h, rotation) = placement(object);
     let anchor_type = object.anchor.as_deref().unwrap_or("paragraph");
@@ -3557,6 +3558,7 @@ impl Exporter<'_> {
                     g.auto_grow_width = text.grows.then_some(true);
                 } else {
                     g.auto_grow_height = text.grows.then_some(true);
+                    g.auto_grow_width = (text.grows && text.widens).then_some(true);
                 }
                 g.writing_mode = text_mode(text);
                 odf::DrawKind::TextBox {
