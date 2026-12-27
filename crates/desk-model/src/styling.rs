@@ -6,6 +6,7 @@
 //! style of text, finding where a style is used and importing styles from
 //! another document (STY-02 to STY-10).
 
+use std::cell::Cell;
 use std::collections::HashMap;
 use std::ops::Range;
 
@@ -935,28 +936,32 @@ impl Edit {
     ) -> Result<usize, ModelError> {
         let uses = |p: &&Paragraph| p.uses_style(id);
         let objects: Vec<crate::Object> = self.document().objects().iter().cloned().collect();
-        let mut count = 0;
+        let count = Cell::new(0);
         for object in objects {
-            let mut changed = Vec::new();
-            for paragraph in object.every_paragraph().into_iter().filter(uses) {
-                let mut copy = self.document().with_body(vec![paragraph.clone()]);
-                copy.transact("Style", |edit| change(edit))?;
-                changed.extend(copy.body().iter().cloned());
-            }
-            if changed.is_empty() {
+            if !object.every_paragraph().iter().any(uses) {
                 continue;
             }
-            count += changed.len();
-            let new = |p: &Paragraph| {
-                changed
-                    .iter()
-                    .find(|c| c.id() == p.id())
-                    .unwrap_or(p)
-                    .clone()
-            };
-            self.replace_object(object.map_paragraphs(&new))?;
+            let failed = Cell::new(None);
+            let new = object.map_paragraphs(&|p: &Paragraph| {
+                if !p.uses_style(id) {
+                    return p.clone();
+                }
+                count.set(count.get() + 1);
+                let mut copy = self.document().with_body(vec![p.clone()]);
+                match copy.transact("Style", |edit| change(edit)) {
+                    Ok(_) => copy.body().get(0).unwrap_or(p).clone(),
+                    Err(error) => {
+                        failed.set(Some(error));
+                        p.clone()
+                    }
+                }
+            });
+            if let Some(error) = failed.take() {
+                return Err(error);
+            }
+            self.replace_object(new)?;
         }
-        Ok(count)
+        Ok(count.get())
     }
 
     /// Gives all the text that uses a paragraph or a character style the

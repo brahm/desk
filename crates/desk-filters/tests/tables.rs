@@ -398,10 +398,10 @@ fn w139_a_table_from_right_to_left_survives_odt_and_word() {
     // the right, as Word showed on the Mac; a cell on the left of Desk is
     // at the end of Word's paragraph from right to left (step 12).
     let cells = &body[body.find("<w:tbl>").unwrap()..];
-    assert!(!cells.contains("<w:p><w:pPr><w:spacing"), "{cells}");
-    assert!(cells.contains("<w:pPr><w:bidi/>"), "{cells}");
+    assert!(!cells.contains(r#""Normal"/><w:spacing"#), "{cells}");
+    assert!(cells.contains(r#""Normal"/><w:bidi/>"#), "{cells}");
     assert!(
-        cells.contains(r#"<w:spacing w:before="0" w:after="0"/><w:jc w:val="right"/>"#),
+        cells.contains(r#"<w:spacing w:before="0" w:after="0"/><w:ind w:left="0" w:right="0"/><w:jc w:val="right"/>"#),
         "{cells}"
     );
     let after = desk_filters::read_docx(&bytes).unwrap();

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Make a new text box as wide as its text on sheets and slides (T132) (#647)
 * Follow what was read in Pages and Keynote on 25 December (B-310) (#646)
 * Follow what was read in Pages and Numbers on 25 December (B-310) (#645)
 * Store the approved mockups of the tables (B-271) (#644)

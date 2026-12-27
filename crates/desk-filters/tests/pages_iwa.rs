@@ -12,6 +12,7 @@ use desk_filters::log::{Content, Warning};
 use desk_filters::{read_pages, read_pages_at, read_pages_logged};
 use desk_iwork::iwa::pages::kind;
 use desk_iwork::iwa::{Writer, write_archive};
+use desk_model::table::CellText;
 use desk_model::{Alignment, Field, Length, LineSpacing, StyleFamily};
 
 fn entry(at: u64, id: u64) -> Writer {
@@ -954,7 +955,7 @@ fn w169_tables_are_read_with_what_their_cells_hold() {
     assert_eq!(table.cell(0, 1).content, Content::Number(Num(42.0)));
     assert!(matches!(
         &table.cell(0, 2).content,
-        Content::Text(t) if t.to_string().contains("lines")
+        Content::Text(t) if t.plain().contains("lines")
     ));
     assert_eq!(table.cell(1, 0).content, Content::Date(Num(36_893.0)));
 }

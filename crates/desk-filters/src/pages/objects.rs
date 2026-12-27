@@ -1013,7 +1013,7 @@ fn table_of(source: &iwork::Table) -> desk_model::Table {
     for cell in &source.cells {
         let content = match &cell.content {
             iwork::CellContent::Empty => Content::Empty,
-            iwork::CellContent::Text(text) => Content::Text(text.clone()),
+            iwork::CellContent::Text(text) => Content::Text(text.as_str().into()),
             iwork::CellContent::Number(n) => Content::Number(Num(*n)),
             iwork::CellContent::Date(d) => Content::Date(Num(*d)),
             iwork::CellContent::Duration(d) => Content::Duration(Num(*d)),
@@ -1023,7 +1023,7 @@ fn table_of(source: &iwork::Table) -> desk_model::Table {
                 (false, iwork::CellContent::Number(n)) => Content::Number(Num(*n)),
                 (false, iwork::CellContent::Date(d)) => Content::Date(Num(*d)),
                 (false, iwork::CellContent::Duration(d)) => Content::Duration(Num(*d)),
-                (false, iwork::CellContent::Text(text)) => Content::Text(text.clone()),
+                (false, iwork::CellContent::Text(text)) => Content::Text(text.as_str().into()),
                 _ => Content::Formula(f.clone()),
             },
         };

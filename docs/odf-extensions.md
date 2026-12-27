@@ -664,14 +664,17 @@ document.
 
 #### `desk:table`
 
-- **Feature:** everything Desk keeps of a table: cells with their values,
+- Feature: everything Desk keeps of a table: cells with their values,
   formulas and formats, merged cells, styles, headers and footers, and
   options that ODF tables cannot hold (the TAB rows).
-- **On:** `table:table`.
-- **Value:** the table of `desk-model` (`desk_model::Table`) as JSON,
+- On: `table:table`.
+- Value: the table of `desk-model` (`desk_model::Table`) as JSON,
   written with `serde_json`. Desk reads it back first; when it is absent
-  or cannot be read, Desk reads the standard table.
-- **Fallback:** the standard table, with its columns, rows, cells, values
+  or cannot be read, Desk reads the standard table. A text with looks of
+  its own in a cell (B-317) has only its letters there: Desk reads the
+  looks from the paragraphs of the `table:table-cell`, where a paragraph
+  or a span that names no style looks as its cell.
+- Fallback: the standard table, with its columns, rows, cells, values
   and formulas in OpenFormula, which other programs show and compute.
   The title of a table (PXV-15), shown, centered and outlined, is among
   the options it keeps; other programs show the table without it. The
@@ -687,7 +690,7 @@ document.
   not in the JSON: each is a `draw:frame` anchored `as-char`, in a
   `text:p` of its own after the text of the `table:table-cell`, as ODF
   1.3 holds them, and Desk reads them from there into the cell.
-- **Versioning:** as for `desk:chart`.
+- Versioning: as for `desk:chart`.
 
 ### The tables of a sheet (`table:named-range`)
 

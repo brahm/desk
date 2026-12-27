@@ -10,10 +10,10 @@
 //! data, and Desk keeps all of it in `desk:chart`.
 
 use desk_chart::{BarShape, Chart, ChartData, ChartKind};
-use desk_model::{Document, NodeId};
+use desk_model::{Document, NodeId, Paragraph, RichText};
 use desk_odf as odf;
 use desk_table::{
-    Area, Border, CellFill, CellText, Content, Format, HAlign, LineStyle, Locale, Num, Rgba, VAlign,
+    Area, Border, CellFill, Content, Format, HAlign, LineStyle, Locale, Num, Rgba, VAlign,
 };
 
 use super::{Source, odf_color, rgba};
@@ -174,6 +174,13 @@ fn parse_iso_duration(text: &str) -> Option<f64> {
 pub(crate) trait TableStyles {
     /// The name of an automatic style of a family with these properties.
     fn table_style(&mut self, family: odf::Family, properties: odf::Properties) -> String;
+
+    /// The paragraphs of a cell that have looks of their own (B-317).
+    fn cell_text(
+        &mut self,
+        paragraphs: &[Paragraph],
+        track: &mut super::Track,
+    ) -> Vec<odf::Paragraph>;
 }
 
 /// The paragraphs of a cell with the places of the objects in it, each
@@ -214,6 +221,8 @@ pub(crate) fn export_table(
     document: &Document,
 ) -> odf::Table {
     let values = table.values(desk_table::now(), locale);
+    let mut track = super::Track::new(document);
+    let slides = document.is_presentation();
     // The comments of the cells are their annotations; the identifiers
     // the cells keep are those of this document only.
     // So are those of the objects in the cells, which are written in the
@@ -237,8 +246,9 @@ pub(crate) fn export_table(
         } else {
             table.name.clone()
         }),
-        header_columns: table.header_cols() as usize,
-        header_rows: table.header_rows() as usize,
+        // LibreOffice reads no header of a table of a slide.
+        header_columns: if slides { 0 } else { table.header_cols() } as usize,
+        header_rows: if slides { 0 } else { table.header_rows() } as usize,
         desk: serde_json::to_string(kept.as_ref().unwrap_or(table)).ok(),
         ..odf::Table::default()
     };
@@ -301,7 +311,12 @@ pub(crate) fn export_table(
             let cell = table.cell(r, c);
             let shown = table.shown(&values, r, c, locale);
             let value = values.get(r, c);
-            let mut paragraphs = text_paragraphs(&shown.text);
+            let mut paragraphs = match &cell.content {
+                Content::Text(text) if !text.is_plain() => {
+                    styles.cell_text(&text.paragraphs(), &mut track)
+                }
+                _ => text_paragraphs(&shown.text),
+            };
             if let Some(link) = table.link(&values, r, c) {
                 for span in paragraphs.iter_mut().flat_map(|p| &mut p.spans) {
                     span.link = Some(link.to_string());
@@ -362,15 +377,11 @@ pub(crate) fn export_table(
                 );
             }
             let style = &cell.style;
-            let fill = match &style.fill {
-                Some(CellFill::Color(c)) => Some(odf_color(*c)),
-                Some(CellFill::Gradient { start, .. }) => Some(odf_color(*start)),
-                _ => None,
-            };
             let text = &style.text;
             let properties = odf::Properties {
                 table: odf::TableProperties {
-                    background: fill,
+                    background: table.background(r, c).map(odf_color),
+                    padding: Some(pt(table.style.padding)),
                     border_top: odf_border(table.h_border(r, c)),
                     border_bottom: odf_border(table.h_border(span.row_end(), c)),
                     border_left: odf_border(table.v_border(r, c)),
@@ -397,8 +408,8 @@ pub(crate) fn export_table(
                     ..odf::ParagraphProperties::default()
                 },
                 text: odf::TextProperties {
-                    font_family: text.font.clone(),
-                    font_size: text.size.map(pt),
+                    font_family: Some(text.font.as_ref().unwrap_or(&table.style.font).clone()),
+                    font_size: Some(pt(text.size.unwrap_or(table.style.font_size))),
                     font_weight: text.bold.then_some(700),
                     italic: text.italic.then_some(true),
                     underline: text.underline.then_some(odf::Line::Single),
@@ -549,13 +560,13 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
                         .map_or(Content::Empty, |d| Content::Duration(Num(d))),
                     Some("boolean") => Content::Bool(cell.value.as_deref() == Some("true")),
                     _ if text.is_empty() => Content::Empty,
-                    _ => Content::Text(String::from_plain(&text)),
+                    _ => Content::Text(RichText::Plain(text)),
                 }
             };
             let target = table.cell_mut(r, c);
             target.content = content;
-            // Desk links all the text of a cell, where its first link goes.
-            // shortcut: one link for each cell, until cells have rich text.
+            // Where all of its text links; the links of a text with several
+            // come with its paragraphs.
             let mut spans = cell.paragraphs.iter().flat_map(|p| &p.spans);
             let link = spans.find_map(|span| span.link.as_deref());
             target.link = link.map(Into::into);

@@ -8,6 +8,7 @@
 use std::io::{Cursor, Write};
 
 use desk_filters::{DocxExtras, read_docx, read_docx_logged, read_odt, write_docx};
+use desk_model::table::CellText;
 use desk_model::{
     Alignment, ChangeKind, Direction, Document, Field, FontWeight, Frame, Length, MarginKind,
     MarginPages, MarginPlace, Object, ObjectKind, Picture, Position, Start,
@@ -241,7 +242,7 @@ fn doc_23_fields_tables_and_pictures_come_back() {
     let table = &tables[0];
     assert_eq!((table.rows(), table.cols()), (2, 2));
     let cell = |r, c| match &table.cell(r, c).content {
-        desk_table::Content::Text(t) => t.clone(),
+        desk_table::Content::Text(t) => t.plain(),
         other => format!("{other:?}"),
     };
     assert_eq!(cell(0, 0), "Both");
@@ -650,6 +651,7 @@ fn doc_23_what_the_review_of_the_reader_found() {
     let desk_table::Content::Text(cell) = &table.cell(0, 0).content else {
         panic!("{:?}", table.cell(0, 0).content);
     };
+    let cell = cell.plain();
     assert!(!cell.contains("gone"), "{cell:?}");
     assert!(cell.contains("kept") && cell.contains("stays"), "{cell:?}");
 

@@ -1223,9 +1223,8 @@ fn draw_object_at(
             }
         }
         "frame" => {
-            let table = e
-                .child(DRAW, "text-box")
-                .and_then(|t| t.child(crate::ns::TABLE, "table"));
+            let holder = e.child(DRAW, "text-box").unwrap_or(e);
+            let table = holder.child(crate::ns::TABLE, "table");
             if let Some(object) = e.child(DRAW, "object") {
                 DrawKind::Object {
                     href: object.attr(XLINK, "href")?.to_owned(),
@@ -1843,9 +1842,16 @@ fn write_shape(w: &mut Writer, object: &DrawObject, flow: &dyn Fn(&mut Writer, &
                 w.text_element("svg:desc", description);
             }
         }
+        // A table of a slide is in its frame, and one of a page in a text box,
+        // each where LibreOffice looks for it. A paragraph is after the one of
+        // a page, as LibreOffice asks.
+        DrawKind::Table(table) if object.anchor.is_none() => {
+            crate::table::write_table(w, table, flow);
+        }
         DrawKind::Table(table) => {
             w.start("draw:text-box");
             crate::table::write_table(w, table, flow);
+            w.start("text:p").end();
             w.end();
         }
         DrawKind::Object { href, desk, latex } => {

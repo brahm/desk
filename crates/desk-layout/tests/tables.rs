@@ -17,6 +17,7 @@ fn lay_out(table: &Table) -> TableLayout {
         &mut TextSystem::new(),
         &Locale::pt_br(),
         0.0,
+        &desk_text::FieldValues::default(),
     )
 }
 
@@ -181,6 +182,7 @@ fn w106_objects_in_a_cell_go_under_its_text_no_wider_than_it() {
         &mut TextSystem::new(),
         &Locale::pt_br(),
         0.0,
+        &desk_text::FieldValues::default(),
     );
     table.cell_mut(1, 1).objects = [wide_id.nonzero(), small_id.nonzero()].into();
     let layout = lay_out_table(
@@ -189,6 +191,7 @@ fn w106_objects_in_a_cell_go_under_its_text_no_wider_than_it() {
         &mut TextSystem::new(),
         &Locale::pt_br(),
         0.0,
+        &desk_text::FieldValues::default(),
     );
     let laid = cell(&layout, 1, 1);
     let ids: Vec<_> = laid.objects.iter().map(|(id, _)| *id).collect();
@@ -289,4 +292,48 @@ fn w139_text_of_a_table_from_right_to_left_starts_on_the_right() {
     assert!(!long.overflow);
     let (rect, start, end) = ends(0, 0);
     assert!(start < rect.0 && (end - (rect.0 + rect.2 - pad)).abs() < 0.5);
+}
+
+/// B-317 (B-317-text-of-cells AC-5), T082. A cell lays out its paragraphs as
+/// a box of text does, each with its look, over that of the cell.
+#[test]
+fn b317_ac5_a_cell_lays_out_its_paragraphs() {
+    use desk_model::table::Content;
+    use desk_model::{
+        Alignment, CELL_STYLE, CharAttrs, Length, NodeId, ParaAttrs, Paragraph, RichText, Run,
+    };
+    let paragraph = |text, attrs, size: Option<i32>| {
+        let letters = CharAttrs {
+            font_size: size.map(Length::from_millipoints),
+            ..CharAttrs::default()
+        };
+        let runs = [Run::with_attrs(text, None, letters)];
+        Paragraph::from_runs(NodeId::new(1).unwrap(), CELL_STYLE, attrs, runs).unwrap()
+    };
+    let centered = ParaAttrs {
+        alignment: Some(Alignment::Center),
+        ..ParaAttrs::default()
+    };
+    let mut table = Table::new(3, 2);
+    table.type_text(1, 1, "Rice\nBeans", &Locale::pt_br());
+    let plain = lay_out(&table);
+    let text = RichText::from_paragraphs([
+        paragraph("Rice", ParaAttrs::default(), None),
+        paragraph("Beans", centered, Some(20_000)),
+    ]);
+    table.set_content(1, 1, Content::Text(text));
+    let layout = lay_out(&table);
+    let (before, after) = (cell(&plain, 1, 1), cell(&layout, 1, 1));
+    assert_eq!(after.lines.len(), 2);
+    // The first paragraph looks as the cell, so it is where it was.
+    assert_eq!(after.lines[0].origin, before.lines[0].origin);
+    let (left, _, width, _) = after.rect;
+    let line = &after.lines[1];
+    let start = line.origin.0 + line.line.caret_x(line.line.range.start);
+    let end = line.origin.0 + line.line.caret_x(line.line.range.end);
+    let middle = (start + end) / 2.0;
+    assert!((middle - left - width / 2.0).abs() < 0.5, "{start} {end}");
+    // The row grows with the letters of 20 points.
+    let height = |layout: &TableLayout| layout.rows[2] - layout.rows[1];
+    assert!(height(&layout) > height(&plain) + 8.0);
 }

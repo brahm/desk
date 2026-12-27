@@ -83,7 +83,7 @@ T079	3.5 Cells: content, formats and controls	Copy, move, paste values	Equal	Equ
 T080	3.5 Cells: content, formats and controls	Clear	Equal	Equal in both	-	In	Started	-	C4	Clear in the engine
 T081	3.5 Cells: content, formats and controls	Highlight the row and column under the pointer	Only 15	15.4	D-001	In	Missing	-	C4	Highlight the row and column under the pointer
 T082	3.5 Cells: content, formats and controls	Objects inside cells	Different	15.4	D-001	In	Started	-	C4	Image as cell background in the engine; shape, chart and equation are missing
-T083	3.5 Cells: content, formats and controls	Wrap text in the cell	Equal	Equal in both	-	In	Started	-	C4	Text wrap in the cell in Writer
+T083	3.5 Cells: content, formats and controls	Wrap text in the cell	Equal	Equal in both	-	In	Started	-	C4	Text wrap in the cell in Writer; text with looks of its own in a cell is laid out and saved (B-317), and typing it comes next
 T084	3.5 Cells: content, formats and controls	Automatic, number, currency, percentage, date and time, duration, fraction, scientific and text formats	Equal	Equal in both	-	In	Started	-	C4	Formats in the engine and in Writer
 T085	3.5 Cells: content, formats and controls	Numeral system (bases 2 to 36, two's complement)	Equal	Equal in both	-	In	Started	-	C4	Numeral system in the engine; Numbers 16.0 has the format too, in the Data Format menu (read on the Mac on 16 December)
 T086	3.5 Cells: content, formats and controls	Custom formats	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed	C4	Custom formats in the engine; the window to manage them is missing
@@ -93,7 +93,7 @@ T089	3.5 Cells: content, formats and controls	Star rating	Only 15	15.4	D-001	In	
 T090	3.5 Cells: content, formats and controls	Conditional highlighting	Different	15.4	D-001	In	Started	-	C4	Conditional formatting of the '09 in the engine; the rule types of the 15 are missing
 T091	3.5 Cells: content, formats and controls	Stock quotes 🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Stock quotes (online)
 T092	3.5 Cells: content, formats and controls	Comments on cells	Different	15.4	D-001	In	Done	-	C3	Comments on cells, with replies, a corner in the color of the author, and kept in ODS (B-169)
-T093	3.5 Cells: content, formats and controls	Links in cells	Different	15.4	D-001	In	Started	-	C3	Links in cells
+T093	3.5 Cells: content, formats and controls	Links in cells	Different	15.4	D-001	In	Started	-	C3	Links in cells, of the whole text and in files of part of it (B-317); making one inside the cell comes with typing in it
 T094	3.5 Cells: content, formats and controls	Smart Cell View (the actual value of the cell)	Only 15	15.4	D-001	In	Missing	-	T2	Actual value of the cell in the bottom bar; today the formula bar plays that role
 T095	3.6 Sort, filter, categories and pivot tables	Sort by the column	Equal	Equal in both	-	In	Started	-	C4	Sort in the engine and in Writer
 T096	3.6 Sort, filter, categories and pivot tables	Sort rules with several columns	Equal	Equal in both	-	In	Started	-	T3	Sort by several columns in the engine

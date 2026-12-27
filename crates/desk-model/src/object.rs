@@ -870,11 +870,13 @@ impl Object {
     }
 
     /// Every paragraph that it holds: its [`Self::paragraphs`], its title
-    /// and its caption, also while they do not show, and the captions of
-    /// the pictures of a gallery.
+    /// and its caption, also while they do not show, the captions of the
+    /// pictures of a gallery, and the paragraphs of the cells of a table that
+    /// have looks of their own.
     pub(crate) fn every_paragraph(&self) -> Vec<&Paragraph> {
         let mut all: Vec<&Paragraph> = match &self.kind {
             ObjectKind::Group(members) => members.iter().flat_map(Self::every_paragraph).collect(),
+            ObjectKind::Table(table) => crate::cell_text::paragraphs(table).collect(),
             _ => self.paragraphs().collect(),
         };
         if let Some(captions) = &self.captions {
@@ -913,6 +915,7 @@ impl Object {
                 }
                 *images = captioned.into();
             }
+            ObjectKind::Table(table) => crate::cell_text::map_paragraphs(table, f),
             _ => {}
         }
         object

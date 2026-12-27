@@ -9,7 +9,7 @@
 use std::sync::Arc;
 
 use desk_layout::PlacedObject;
-use desk_model::table::{Area, Cell, Content};
+use desk_model::table::{Area, CellText, Content};
 use desk_model::{Edit, ModelError, NodeId, ObjectKind, Table};
 
 use super::objects::{find, hit};
@@ -18,15 +18,18 @@ use crate::text_nav::SpanRect;
 
 /// The link of the text at a point of the frame of a table.
 pub(super) fn link_at(placed: &PlacedObject, x: f32, y: f32) -> Option<Arc<str>> {
+    let ObjectKind::Table(table) = &placed.object.kind else {
+        return None;
+    };
     let layout = placed.table.as_ref()?;
     let at = layout.cell_at(x, y)?;
     let cell = layout.cells.iter().find(|c| (c.row, c.col) == at)?;
-    let link = cell.link.as_ref()?;
-    let over = cell.lines.iter().any(|line| {
-        let left = line.origin.0 + line.line.x;
-        (left..left + line.line.width).contains(&x) && (line.top()..line.bottom()).contains(&y)
-    });
-    over.then(|| link.clone())
+    let mut links = desk_render::cell_links(table, cell).into_iter();
+    links
+        .find(|(_, (left, top, right, bottom))| {
+            (*left..*right).contains(&x) && (*top..*bottom).contains(&y)
+        })
+        .map(|(link, _)| link)
 }
 
 /// Links the cells of an area that hold text to a place, or takes their
@@ -70,7 +73,7 @@ impl TextEditor {
         let cell = table.cell(area.row, area.col);
         let one = table.span(area.row, area.col) == area;
         match &cell.content {
-            Content::Text(text) if one && cell.link.is_some() => Some(text.clone()),
+            Content::Text(text) if one && cell.link.is_some() => Some(text.plain()),
             _ => None,
         }
     }
@@ -79,7 +82,7 @@ impl TextEditor {
     pub(super) fn set_linked_cell_text(&self, text: &str) {
         self.change_table("Link", |table, cells| {
             let area = cells.area(table);
-            table.cell_mut(area.row, area.col).content = Content::Text(text.to_owned());
+            table.cell_mut(area.row, area.col).content = Content::Text(text.into());
         });
     }
 
@@ -88,11 +91,11 @@ impl TextEditor {
     pub(super) fn insert_cell_links(&self) {
         self.rearrange_table("Insert Link", |table, cells| {
             for (row, col) in cells.area(table).cells() {
-                let cell: &mut Cell<String> = table.cell_mut(row, col);
+                let cell = table.cell_mut(row, col);
                 if cell.link.is_none()
                     && let Content::Text(text) = &cell.content
                 {
-                    cell.link = Some(self.link_for(text).into());
+                    cell.link = Some(self.link_for(&text.plain()).into());
                 }
             }
         });

@@ -21,11 +21,14 @@ use std::collections::{HashMap, HashSet};
 use std::fmt::Write as _;
 use std::io::{Cursor, Write as _};
 
+use desk_model::table::Content;
 use desk_model::{
-    Alignment, Baseline, Capitalization, ChangeKind, CharAttrs, CharFormat, Document, Field,
-    LineSpacing, LineStyle, NodeId, ObjectKind, Paragraph, PictureFormat, Start, StyleId,
+    Alignment, Baseline, CELL_STYLE, Capitalization, ChangeKind, CharAttrs, CharFormat, Document,
+    Field, LineSpacing, LineStyle, NodeId, ObjectKind, ParaAttrs, Paragraph, PictureFormat, Start,
+    StyleId,
 };
 
+use crate::cells;
 use crate::css;
 use crate::odt::FilterError;
 
@@ -341,6 +344,7 @@ struct NavEntry {
 }
 
 /// A chapter of a reflowable book, as it is written.
+#[derive(Default)]
 struct Chapter {
     body: String,
     notes: String,
@@ -606,8 +610,15 @@ impl<'a> Book<'a> {
                     let _ = write!(out, " style=\"{}\"", escape(&css));
                 }
                 out.push('>');
-                let lines: Vec<String> = shown.text.split('\n').map(escape).collect();
-                let lines = lines.join("<br/>");
+                let lines = match &cell.content {
+                    Content::Text(text) if !text.is_plain() => {
+                        self.cell_text(&text.paragraphs(), cells::cell_look(t, r, c), here)
+                    }
+                    _ => {
+                        let lines: Vec<String> = shown.text.split('\n').map(escape).collect();
+                        lines.join("<br/>")
+                    }
+                };
                 // As the links of the text, but those to a page (B-079).
                 let link = t.link(&values, r, c);
                 match link.filter(|l| desk_model::linked_page(l).is_none()) {
@@ -623,6 +634,33 @@ impl<'a> Book<'a> {
         }
         out.push_str("</table>\n");
         out
+    }
+
+    /// The paragraphs of a cell with looks of their own (B-317), over the
+    /// look that the cell has in the page.
+    fn cell_text(
+        &mut self,
+        paragraphs: &[Paragraph],
+        (look, letters): (ParaAttrs, CharAttrs),
+        here: usize,
+    ) -> String {
+        let styles = self.document.styles().with_cell_look(look, letters);
+        let mut html = String::new();
+        for paragraph in paragraphs {
+            let own = |css: &str| format!("<p style=\"{}\">", escape(css));
+            html.push_str(&if cells::is_as_cell(paragraph) {
+                own("margin:0")
+            } else if paragraph.style() != CELL_STYLE && paragraph.attrs().is_empty() {
+                format!("<p class=\"{}\">", self.class(paragraph.style()))
+            } else {
+                let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
+                own(&para_css(&format))
+            });
+            let mut none = Chapter::default();
+            self.runs(paragraph, &mut html, &mut none, &mut 0, here);
+            html.push_str("</p>");
+        }
+        html
     }
 
     /// The CSS class of a paragraph style, made once.

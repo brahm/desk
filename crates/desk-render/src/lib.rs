@@ -51,7 +51,7 @@ pub use contour::{object_contour, object_contours, trace_contour};
 pub use display::{
     DisplayList, GlyphOutline, Item, LinkTarget, PageLink, Paint, PathOp, PathStroke, PlacedGlyph,
 };
-pub use links::Links;
+pub use links::{Links, cell_links};
 pub use object_items::{SOUND_BUTTON, drawing_items, shape_path};
 pub use print::{
     MarkKind, OutlineEntry, PrintOptions, Printed, PrintedBar, PrintedComment, PrintedDestination,

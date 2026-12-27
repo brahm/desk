@@ -1554,64 +1554,16 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
             let cell = t.cell(r, c);
             let style = &cell.style;
             let shown = t.shown(&values, r, c, &locale);
-            let text = &style.text;
-            let props = w::RunProps {
-                font: text.font.clone(),
-                size: text.size.map(|s| (s / 500).max(2)),
-                bold: text.bold.then_some(true),
-                italic: text.italic.then_some(true),
-                underline: text.underline.then_some(w::Underline::Single),
-                strike: text.strike.then_some(true),
-                color: text.color.map(|c| w::Rgb(c.r, c.g, c.b)),
-                ..w::RunProps::default()
-            };
-            // From right to left, the cells read from right to left: Word
-            // reads left and right as the start and the end of such a
-            // paragraph, and Desk's left and right are the sides of the
-            // cell (W139).
-            let rtl = t.options.right_to_left;
-            let alignment = match (style.h_align, rtl) {
-                (desk_table::HAlign::Auto, _) => None,
-                (desk_table::HAlign::Left, false) | (desk_table::HAlign::Right, true) => {
-                    Some(w::Justification::Left)
-                }
-                (desk_table::HAlign::Center, _) => Some(w::Justification::Center),
-                (desk_table::HAlign::Right, false) | (desk_table::HAlign::Left, true) => {
-                    Some(w::Justification::Right)
-                }
-                (desk_table::HAlign::Justify, _) => Some(w::Justification::Both),
-            };
-            let link = t
-                .link(&values, r, c)
-                .and_then(|link| exporter.link_target(link));
-            let mut content: Vec<w::Block> = shown
-                .text
-                .split('\n')
-                .map(|line| {
-                    w::Block::Paragraph(w::Paragraph {
-                        props: w::ParaProps {
-                            alignment,
-                            bidi: rtl.then_some(true),
-                            space_before: Some(0),
-                            space_after: Some(0),
-                            ..w::ParaProps::default()
-                        },
-                        content: if line.is_empty() {
-                            Vec::new()
-                        } else {
-                            let run = w::Inline::Run(w::Run::text(props.clone(), line));
-                            vec![match link.clone() {
-                                Some(target) => w::Inline::Hyperlink {
-                                    target,
-                                    content: vec![run],
-                                },
-                                None => run,
-                            }]
-                        },
-                        ..w::Paragraph::default()
+            let styles = document.styles();
+            let mut open = Open::default();
+            let mut content: Vec<w::Block> =
+                crate::cells::cell_paragraphs(styles, &t, &values, (r, c), &shown.text)
+                    .iter()
+                    .map(|paragraph| {
+                        let (paragraph, _) = exporter.paragraph(paragraph, Story::Shape, &mut open);
+                        w::Block::Paragraph(paragraph)
                     })
-                })
-                .collect();
+                    .collect();
             let comments: Vec<u32> = exporter
                 .cell_comments
                 .get(&(id, r, c))
@@ -1628,18 +1580,11 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
                     first.content.push(comment_reference(*id));
                 }
             }
-            let fill = match &style.fill {
-                Some(desk_table::CellFill::Color(c)) => Some(w::Rgb(c.r, c.g, c.b)),
-                Some(desk_table::CellFill::Gradient { start, .. }) => {
-                    Some(w::Rgb(start.r, start.g, start.b))
-                }
-                _ => None,
-            };
             row.cells.push(w::Cell {
                 width,
                 span: cols,
                 vertical_merge: (span.rows > 1).then_some(true),
-                shading: fill,
+                shading: t.background(r, c).map(|c| w::Rgb(c.r, c.g, c.b)),
                 borders: w::ParaBorders {
                     top: border(t.h_border(r, c)),
                     bottom: border(t.h_border(span.row_end(), c)),

@@ -13,11 +13,12 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
+use desk_model::table::Content;
 use desk_model::{
     Anchor, BorderStyle, ConnectionKind, Document, FIELD_CHARACTER, Field, Fill, Frame, ImageFill,
     Length, Media, Model3d, NodeId, Object, ObjectKind, Op, POLYGON_SCALE, PageSetup, PageTemplate,
     PageTemplates, ParaAttrs, Paragraph, PathSegment, Pin, Placeholder, PlaceholderKind, Repeat,
-    Shape, Stroke, TextBox, VerticalAlignment, Wrap,
+    RichText, Shape, Stroke, TextBox, VerticalAlignment, Wrap,
 };
 use desk_odf as odf;
 
@@ -1300,6 +1301,7 @@ fn kind(
         odf::DrawKind::Table(table) => {
             let mut built = super::tables::import_table(source, table);
             super::comments::import_cell_comments(document, &mut built, table)?;
+            import_cell_texts(source, document, &mut built, table, paragraph)?;
             import_cell_objects(source, document, &mut built, table, paragraph, depth)?;
             ObjectKind::Table(Arc::new(built))
         }
@@ -2339,13 +2341,101 @@ fn import_text_objects(
     Ok(())
 }
 
+/// Gives the cells of a table the paragraphs that have looks of their own
+/// (B-317).
+fn import_cell_texts(
+    source: &Source<'_>,
+    document: &mut Document,
+    table: &mut desk_model::Table,
+    odf_table: &odf::Table,
+    paragraph: &mut ReadParagraph<'_>,
+) -> Result<(), FilterError> {
+    for (r, row) in odf_table.rows.iter().enumerate() {
+        for (c, cell) in row.cells.iter().enumerate() {
+            let (r, c) = (r as u32, c as u32);
+            if cell.covered
+                || r >= table.rows()
+                || c >= table.cols()
+                || !matches!(table.cell(r, c).content, Content::Text(_))
+            {
+                continue;
+            }
+            // The objects of a cell come after its text (W106).
+            let text: Vec<odf::Paragraph> = (cell.paragraphs.iter())
+                .filter(|p| !super::tables::holds_objects_only(p))
+                .map(|p| {
+                    let mut text = p.clone();
+                    text.spans
+                        .retain(|s| !matches!(s.field, Some(odf::Field::Object(_))));
+                    text
+                })
+                .collect();
+            if !has_looks(&text, odf_table.desk.is_some()) {
+                continue;
+            }
+            let mut restarts = super::ListRestarts::default();
+            let mut built = Vec::with_capacity(text.len());
+            for p in &text {
+                let read = paragraph(document, p, &mut restarts)?;
+                // With no style of its own, it looks as the cell.
+                let style = if names_style(source, p) {
+                    read.style()
+                } else {
+                    desk_model::CELL_STYLE
+                };
+                let runs = read.runs().cloned();
+                built.push(Paragraph::from_runs(
+                    read.id(),
+                    style,
+                    read.attrs().clone(),
+                    runs,
+                )?);
+            }
+            let target = table.cell_mut(r, c);
+            target.content = Content::Text(RichText::from_paragraphs(built));
+            target.link = None;
+        }
+    }
+    Ok(())
+}
+
+/// Whether a paragraph of a cell has a paragraph style of the document.
+fn names_style(source: &Source<'_>, paragraph: &odf::Paragraph) -> bool {
+    paragraph.style.as_deref().is_some_and(|name| {
+        let automatic = source.automatic(odf::Family::Paragraph, name);
+        automatic.is_none_or(|style| style.parent.is_some())
+    })
+}
+
+/// Whether the text of a cell has looks of its own. Other programs name the
+/// styles of the text of every cell, which are its looks where they change
+/// inside the cell; Desk names only those that are (`by_desk`).
+fn has_looks(text: &[odf::Paragraph], by_desk: bool) -> bool {
+    let spans = || text.iter().flat_map(|p| &p.spans);
+    let paragraph = text.first().and_then(|p| p.style.as_ref());
+    let first = spans().next();
+    let letters = first.and_then(|span| span.style.as_ref());
+    // A link over all of the text is that of the cell.
+    let link = first.and_then(|span| span.link.as_ref());
+    let named = by_desk && (paragraph.is_some() || letters.is_some());
+    named
+        || (text.iter()).any(|p| p.list.is_some() || p.style.as_ref() != paragraph)
+        || spans().any(|span| {
+            span.style.as_ref() != letters
+                || span.link.as_ref() != link
+                || span.field.is_some()
+                || span.ruby.is_some()
+                || span.bookmark.is_some()
+        })
+}
+
 /// Adds the objects in the paragraphs of the cells of a table, as
 /// characters, and puts them in their cells, in their order (W106).
 /// Identifiers that a table kept from another document are left aside.
 fn import_cell_objects(
     source: &Source<'_>,
     document: &mut Document,
-    table: &mut desk_table::Table<String>,
+    table: &mut desk_model::Table,
     odf_table: &odf::Table,
     paragraph: &mut ReadParagraph<'_>,
     depth: usize,
@@ -2405,6 +2495,11 @@ fn import_cell_objects(
     }
     Ok(())
 }
+
+/// The style that LibreOffice looks for above that of a frame, to take it as
+/// a frame of a page. It takes another as a shape, which holds no table and
+/// no object.
+pub(super) const FRAME: &str = "Frame";
 
 /// The name that holds the place of an object in the text while the
 /// objects are written.
@@ -2893,6 +2988,14 @@ impl super::tables::TableStyles for Exporter<'_> {
         };
         self.style(prefix, family, None, None, properties)
     }
+
+    fn cell_text(
+        &mut self,
+        paragraphs: &[Paragraph],
+        track: &mut super::Track,
+    ) -> Vec<odf::Paragraph> {
+        self.story(paragraphs, track)
+    }
 }
 
 /// The way of the lines of the text of an object, or of its columns.
@@ -3023,7 +3126,9 @@ impl Exporter<'_> {
     fn paragraph(&mut self, paragraph: &Paragraph, track: &mut super::Track) -> odf::Paragraph {
         let styles = self.document.styles();
         let names = self.names;
-        let style_name = names[&paragraph.style()].clone();
+        // That of a cell has no style in the file: the cell has its look
+        // (B-317).
+        let style_name = names.get(&paragraph.style()).cloned();
         let own = ParaAttrs {
             list_level: None,
             list_start: None,
@@ -3043,13 +3148,7 @@ impl Exporter<'_> {
             };
             let prefix = if self.master { "MOP" } else { "OP" };
             let list = super::list_style_name(&own, names);
-            self.style(
-                prefix,
-                odf::Family::Paragraph,
-                Some(style_name),
-                list,
-                properties,
-            )
+            Some(self.style(prefix, odf::Family::Paragraph, style_name, list, properties))
         };
         let comments = self.comments;
         let mut spans = export_spans(paragraph, None, comments, Some(track), |run| {
@@ -3108,7 +3207,7 @@ impl Exporter<'_> {
             },
         );
         odf::Paragraph {
-            style: Some(style),
+            style,
             spans,
             ..odf::Paragraph::default()
         }
@@ -3645,6 +3744,8 @@ impl Exporter<'_> {
             g.shadow.get_or_insert_with(|| "hidden".into());
             g.opacity.get_or_insert(100.0);
         }
+        let framed = matches!(kind, odf::DrawKind::Table(_)) && !self.document.is_presentation();
+        let parent = parent.or_else(|| framed.then(|| FRAME.to_owned()));
         let style = self.style(
             "gr",
             odf::Family::Graphic,
@@ -3866,7 +3967,7 @@ impl Exporter<'_> {
         let style = self.style(
             "gr",
             odf::Family::Graphic,
-            None,
+            (!self.document.is_presentation()).then(|| FRAME.to_owned()),
             None,
             odf::Properties {
                 graphic: g,

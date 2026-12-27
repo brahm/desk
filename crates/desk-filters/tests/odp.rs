@@ -254,6 +254,12 @@ fn written(out: &odf::TextDocument) -> (Vec<odf::DrawObject>, Vec<odf::ChartDocu
         object.anchor = None;
         object.anchor_page = None;
         object.z_index = None;
+        // The frame of a table has a style on a page alone, so the names
+        // of the others differ.
+        object.style = object.style.take().map(|name| {
+            let style = out.style(odf::Family::Graphic, &name).unwrap();
+            format!("{:?}", style.properties)
+        });
         match &mut object.kind {
             odf::DrawKind::Table(table) => {
                 *object = odf::DrawObject::new(odf::DrawKind::Table(odf::Table {

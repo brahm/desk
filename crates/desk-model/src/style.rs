@@ -410,6 +410,20 @@ impl Styles {
         self.styles.insert(style.id(), style)
     }
 
+    /// The styles with the look of a cell of a table as [`CELL_STYLE`], over
+    /// the default paragraph style, for its text to resolve by (B-317).
+    ///
+    /// [`CELL_STYLE`]: crate::CELL_STYLE
+    #[must_use]
+    pub fn with_cell_look(&self, paragraph: ParaAttrs, character: CharAttrs) -> Self {
+        let mut look = ParagraphStyle::new(crate::CELL_STYLE, "");
+        look.parent = Some(self.default_paragraph);
+        (look.paragraph, look.character) = (paragraph, character);
+        let mut styles = self.clone();
+        styles.insert(Style::Paragraph(Box::new(look)));
+        styles
+    }
+
     pub(crate) fn remove(&mut self, id: StyleId) -> Option<Style> {
         self.styles.remove(&id)
     }
