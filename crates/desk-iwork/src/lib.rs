@@ -47,13 +47,17 @@ pub fn read_pages(bytes: &[u8]) -> Result<PagesDocument, IworkError> {
     if !bytes.starts_with(b"PK\x03\x04") {
         return parse_pages(&read_index(bytes)?);
     }
-    read_zip(&mut zip::ZipArchive::new(std::io::Cursor::new(bytes))?)
+    read_zip(
+        &mut zip::ZipArchive::new(std::io::Cursor::new(bytes))?,
+        package::most_files(bytes.len() as u64),
+    )
 }
 
 /// Reads a Pages document from a flat file, opening the zip once for the
-/// index and every file.
+/// index and every file, which take at most the bytes `left`.
 fn read_zip<R: std::io::Read + std::io::Seek>(
     archive: &mut zip::ZipArchive<R>,
+    mut left: u64,
 ) -> Result<PagesDocument, IworkError> {
     if let Some(objects) = zip_archives(archive, false)? {
         let names: Vec<String> = archive
@@ -64,7 +68,7 @@ fn read_zip<R: std::io::Read + std::io::Seek>(
             names.iter().any(|n| package::zip_name_is(n, path))
         })?;
         for name in document.file_paths() {
-            if let Some(file) = package::zip_file(archive, &name) {
+            if let Some(file) = package::zip_file(archive, &name, &mut left) {
                 document.files.push((name, file));
             }
         }
@@ -72,7 +76,7 @@ fn read_zip<R: std::io::Read + std::io::Seek>(
     }
     let mut document = parse_pages(&package::zip_index(archive)?)?;
     for name in document.file_paths() {
-        if let Some(file) = package::zip_file(archive, &name) {
+        if let Some(file) = package::zip_file(archive, &name, &mut left) {
             document.files.push((name, file));
         }
     }
@@ -101,7 +105,10 @@ pub fn read_pages_at(path: &Path) -> Result<PagesDocument, IworkError> {
     }
     if !path.is_dir() {
         return match package::open_zip(path)? {
-            Some(mut archive) => read_zip(&mut archive),
+            Some(mut archive) => {
+                let size = std::fs::metadata(path).map_or(0, |m| m.len());
+                read_zip(&mut archive, package::most_files(size))
+            }
             None => parse_pages(&read_index_at(path)?),
         };
     }
@@ -110,8 +117,9 @@ pub fn read_pages_at(path: &Path) -> Result<PagesDocument, IworkError> {
 
 /// A document with the files of its package folder that it uses.
 fn package_files(path: &Path, mut document: PagesDocument) -> Result<PagesDocument, IworkError> {
+    let mut left = package::MOST_IN_FOLDER;
     for name in document.file_paths() {
-        if let Some(file) = package::read_file_at(path, &name) {
+        if let Some(file) = package::read_file_within(path, &name, &mut left) {
             document.files.push((name, file));
         }
     }
@@ -148,7 +156,8 @@ fn zip_archives<R: std::io::Read + std::io::Seek>(
                 || n.split_once('/')
                     .is_some_and(|(_, rest)| rest == "Index.zip")
         });
-        return match inner.and_then(|name| package::zip_file(archive, name)) {
+        let mut left = MAX_INDEX;
+        return match inner.and_then(|name| package::zip_file(archive, name, &mut left)) {
             Some(bytes) => zip_archives(
                 &mut zip::ZipArchive::new(std::io::Cursor::new(bytes))?,
                 true,

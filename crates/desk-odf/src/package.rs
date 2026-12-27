@@ -26,6 +26,27 @@ pub const TEMPLATE_MEDIA_TYPE: &str = "application/vnd.oasis.opendocument.text-t
 /// file cannot take all the memory.
 pub const MAX_STREAM: u64 = 64 << 20;
 
+/// The most bytes that the pictures and the other files of a package of
+/// this size may take together, uncompressed, so that a small hostile
+/// file cannot take all the memory.
+///
+/// Those of a person are compressed already, and grow little: a large
+/// package may hold as much as four times its size.
+pub fn most_files(package: usize) -> u64 {
+    (512 << 20).max(4 * package as u64)
+}
+
+/// The bytes of a file of a package; `None` when it is larger than
+/// [`MAX_STREAM`] or than what is `left`, from which it takes its size.
+fn file_within(file: impl Read, left: &mut u64) -> std::io::Result<Option<Vec<u8>>> {
+    let most = MAX_STREAM.min(*left);
+    let mut bytes = Vec::new();
+    file.take(most + 1).read_to_end(&mut bytes)?;
+    let read = bytes.len() as u64;
+    *left = left.saturating_sub(read);
+    Ok((read <= most).then_some(bytes))
+}
+
 fn stream(
     archive: &mut ZipArchive<Cursor<&[u8]>>,
     name: &'static str,
@@ -50,7 +71,14 @@ fn stream(
 /// A package encrypted with a password gives [`OdfError::Encrypted`]:
 /// [`crate::decrypt_package`] opens it with the password first.
 pub fn read_odt(bytes: &[u8]) -> Result<TextDocument, OdfError> {
-    let document = read_package(bytes, [MEDIA_TYPE, TEMPLATE_MEDIA_TYPE])?;
+    read_odt_within(bytes, &mut most_files(bytes.len()))
+}
+
+/// Reads a text document as [`read_odt`], whose files take at most the
+/// bytes `left`, and take them from it: those of several documents share
+/// one amount.
+pub fn read_odt_within(bytes: &[u8], left: &mut u64) -> Result<TextDocument, OdfError> {
+    let document = read_package(bytes, [MEDIA_TYPE, TEMPLATE_MEDIA_TYPE], left)?;
     if document.sheets.is_some() {
         return Err(OdfError::WrongType(crate::SPREADSHEET_TYPE.to_owned()));
     }
@@ -63,7 +91,11 @@ pub fn read_odt(bytes: &[u8]) -> Result<TextDocument, OdfError> {
 /// Reads a spreadsheet (ODS) whole from the bytes of its package, as
 /// [`read_odt`] reads a text document (SF-13).
 pub fn read_ods_document(bytes: &[u8]) -> Result<TextDocument, OdfError> {
-    let document = read_package(bytes, [crate::SPREADSHEET_TYPE, SPREADSHEET_TEMPLATE_TYPE])?;
+    let document = read_package(
+        bytes,
+        [crate::SPREADSHEET_TYPE, SPREADSHEET_TEMPLATE_TYPE],
+        &mut most_files(bytes.len()),
+    )?;
     if document.sheets.is_none() || document.slides.is_some() {
         return Err(OdfError::Missing("office:spreadsheet"));
     }
@@ -76,6 +108,7 @@ pub fn read_odp_document(bytes: &[u8]) -> Result<TextDocument, OdfError> {
     let document = read_package(
         bytes,
         [crate::PRESENTATION_TYPE, crate::PRESENTATION_TEMPLATE_TYPE],
+        &mut most_files(bytes.len()),
     )?;
     if document.slides.is_none() {
         return Err(OdfError::Missing("office:presentation"));
@@ -107,8 +140,12 @@ pub const SPREADSHEET_TEMPLATE_TYPE: &str =
 
 /// Reads a document whose `mimetype`, when it has one, is one of
 /// `media_types`: a document and its template, which reads as a
-/// document.
-fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, OdfError> {
+/// document. Its files take the bytes `left` ([`most_files`]).
+fn read_package(
+    bytes: &[u8],
+    media_types: [&str; 2],
+    left: &mut u64,
+) -> Result<TextDocument, OdfError> {
     let mut archive = ZipArchive::new(Cursor::new(bytes))?;
     if crate::crypt::is_encrypted(bytes) {
         return Err(OdfError::Encrypted);
@@ -189,12 +226,9 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
         let path = href.strip_prefix("./").unwrap_or(&href);
         let folder = path.trim_end_matches('/');
         if let Some(place) = place(&archive, &format!("{folder}/content.xml"))
-            && let Ok(mut file) = archive.by_index(place)
+            && let Ok(file) = archive.by_index(place)
         {
-            let mut bytes = Vec::new();
-            (&mut file).take(MAX_STREAM + 1).read_to_end(&mut bytes)?;
-            drop(file);
-            if bytes.len() as u64 <= MAX_STREAM
+            if let Some(bytes) = file_within(file, left)?
                 && let Ok(text) = String::from_utf8(bytes)
             {
                 if let Ok(Some(chart)) = crate::chart::read_chart(&text) {
@@ -211,12 +245,9 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
             unread.push((href, Unread::Missing));
             continue;
         };
-        let mut bytes = Vec::new();
-        file.take(MAX_STREAM + 1).read_to_end(&mut bytes)?;
-        if bytes.len() as u64 <= MAX_STREAM {
-            document.pictures.push((href, bytes));
-        } else {
-            unread.push((href, Unread::TooLarge));
+        match file_within(file, left)? {
+            Some(bytes) => document.pictures.push((href, bytes)),
+            None => unread.push((href, Unread::TooLarge)),
         }
     }
     // The pages captured to insert again (EST-20), in order.
@@ -240,10 +271,7 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
         let Ok(file) = archive.by_name(&name) else {
             continue;
         };
-        let mut bytes = Vec::new();
-        if file.take(MAX_STREAM + 1).read_to_end(&mut bytes).is_ok()
-            && bytes.len() as u64 <= MAX_STREAM
-        {
+        if let Ok(Some(bytes)) = file_within(file, left) {
             document.captures.push(bytes);
         }
     }
