@@ -5,6 +5,8 @@
 //! WordprocessingML, their relationships and the content types, in a zip
 //! container, as ECMA-376 part 2 (Open Packaging Conventions) puts them.
 
+use std::collections::HashMap;
+use std::collections::hash_map::Entry;
 use std::io::{Cursor, Write};
 
 use zip::write::SimpleFileOptions;
@@ -38,22 +40,25 @@ const WML: &str = "application/vnd.openxmlformats-officedocument.wordprocessingm
 #[derive(Default)]
 struct Rels {
     entries: Vec<(String, String, String, bool)>,
+    /// The identifier of each, by its kind, its target and whether it is
+    /// external.
+    ids: HashMap<(String, String, bool), String>,
 }
 
 impl Rels {
     /// The identifier of a relationship, added when it is new.
     fn add(&mut self, kind: &str, target: &str, external: bool) -> String {
-        if let Some((id, ..)) = self
-            .entries
-            .iter()
-            .find(|(_, k, t, e)| k == kind && t == target && *e == external)
+        let entry = match self
+            .ids
+            .entry((kind.to_owned(), target.to_owned(), external))
         {
-            return id.clone();
-        }
+            Entry::Occupied(known) => return known.get().clone(),
+            Entry::Vacant(entry) => entry,
+        };
         let id = format!("rId{}", self.entries.len() + 1);
         self.entries
             .push((id.clone(), kind.to_owned(), target.to_owned(), external));
-        id
+        entry.insert(id).clone()
     }
 
     fn xml(&self) -> String {

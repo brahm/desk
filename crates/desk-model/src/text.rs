@@ -14,6 +14,7 @@
 
 use std::ops::Range;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use imbl::Vector;
 
@@ -420,6 +421,30 @@ impl Paragraph {
     }
 }
 
+/// Where a paragraph was found last, to look near it first. It is no part
+/// of what a flow holds: two flows are equal wherever they were read.
+#[derive(Debug, Default)]
+struct LastFound(AtomicUsize);
+
+impl LastFound {
+    /// How far from it a paragraph is looked for before the whole flow is.
+    const NEAR: usize = 32;
+}
+
+impl Clone for LastFound {
+    fn clone(&self) -> Self {
+        Self(AtomicUsize::new(self.0.load(Ordering::Relaxed)))
+    }
+}
+
+impl PartialEq for LastFound {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+
+impl Eq for LastFound {}
+
 /// A sequence of paragraphs: the body of a document and, later, the text
 /// of a text box, a shape or a table cell.
 ///
@@ -431,6 +456,7 @@ pub struct TextFlow {
     /// The identifiers of the paragraphs: a file adds them one by one,
     /// and each is checked to be new without going through the others.
     ids: imbl::HashSet<NodeId>,
+    last_found: LastFound,
 }
 
 impl TextFlow {
@@ -439,7 +465,11 @@ impl TextFlow {
         let mut paragraphs = Vector::new();
         let ids = imbl::HashSet::unit(first.id);
         paragraphs.push_back(first);
-        Self { paragraphs, ids }
+        Self {
+            paragraphs,
+            ids,
+            last_found: LastFound::default(),
+        }
     }
 
     /// The number of paragraphs.
@@ -464,12 +494,19 @@ impl TextFlow {
 
     /// The index of a paragraph.
     pub fn index_of(&self, id: NodeId) -> Option<usize> {
-        // Only a paragraph of the flow is looked for; an index from
-        // identifiers to positions can come with long documents.
+        // Only a paragraph of the flow is looked for.
         if !self.ids.contains(&id) {
             return None;
         }
-        self.paragraphs.iter().position(|p| p.id == id)
+        // One paragraph after the other is what a reader, a walk over the
+        // text and typing ask for, so most are near the last one found.
+        let last = self.last_found.0.load(Ordering::Relaxed);
+        let found = (0..=LastFound::NEAR)
+            .flat_map(|by| [last.wrapping_add(by), last.wrapping_sub(by)])
+            .find(|&index| self.get(index).is_some_and(|p| p.id == id))
+            .or_else(|| self.paragraphs.iter().position(|p| p.id == id))?;
+        self.last_found.0.store(found, Ordering::Relaxed);
+        Some(found)
     }
 
     /// Whether a paragraph of the flow has an identifier.

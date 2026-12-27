@@ -632,3 +632,121 @@ fn many_bookmarks_are_written_in_a_book_in_linear_time() {
         );
     }
 }
+
+/// A Word document of `count` paragraphs, each with a style, a note, a
+/// comment, a change and a link of its own.
+fn word_of_many_parts(count: u32) -> desk_ooxml::WordDocument {
+    use desk_ooxml as w;
+    let run = |text: String| w::Inline::Run(w::Run::text(w::RunProps::default(), &text));
+    let mark = |content| {
+        w::Inline::Run(w::Run {
+            content: vec![content],
+            ..w::Run::default()
+        })
+    };
+    let mut word = w::WordDocument::default();
+    for i in 1..=count {
+        word.styles.push(w::Style {
+            id: format!("s{i}"),
+            name: format!("Style {i}"),
+            kind: w::StyleKind::Paragraph,
+            based_on: None,
+            next: None,
+            default: false,
+            paragraph: w::ParaProps::default(),
+            run: w::RunProps::default(),
+        });
+        let note = w::Paragraph {
+            content: vec![run("Note".into())],
+            ..w::Paragraph::default()
+        };
+        word.footnotes.push(w::Note {
+            id: i,
+            content: vec![w::Block::Paragraph(note.clone())],
+        });
+        word.comments.push(w::Comment {
+            id: i,
+            content: vec![note],
+            ..w::Comment::default()
+        });
+        let change = |id| w::Revision {
+            id,
+            author: format!("Author {i}"),
+            date: None,
+        };
+        let mut paragraph = w::Paragraph {
+            content: vec![
+                w::Inline::CommentStart(i),
+                run("Text".into()),
+                w::Inline::CommentEnd(i),
+                mark(w::RunContent::CommentReference(i)),
+                mark(w::RunContent::FootnoteReference(i)),
+                w::Inline::Inserted {
+                    change: change(2 * i),
+                    content: vec![run("new".into())],
+                },
+                w::Inline::Deleted {
+                    change: change(2 * i + 1),
+                    content: vec![run("old".into())],
+                },
+                w::Inline::Hyperlink {
+                    target: w::LinkTarget::External(format!("https://example.org/{i}")),
+                    content: vec![run("link".into())],
+                },
+            ],
+            ..w::Paragraph::default()
+        };
+        paragraph.props.style = Some(format!("s{i}"));
+        paragraph.props.page_break_before = Some(true);
+        paragraph.props.left = Some(i as i32);
+        word.body.push(w::Block::Paragraph(paragraph));
+    }
+    word
+}
+
+/// B-267: the styles, the notes, the comments, the changes and the links
+/// of a Word file are found by their identifiers, so it opens in linear
+/// time.
+#[test]
+fn many_parts_of_a_word_file_open_in_linear_time() {
+    let open = |count| {
+        let word = word_of_many_parts(count);
+        let started = Instant::now();
+        let bytes = desk_ooxml::write_docx(&word).unwrap();
+        let written = started.elapsed();
+        let started = Instant::now();
+        let document = desk_filters::read_docx(&bytes).unwrap();
+        let read = started.elapsed();
+        assert_eq!(document.body().len(), count as usize);
+        (written, read)
+    };
+    let (few, many) = (open(200), open(4000));
+    for (few, many) in [(few.0, many.0), (few.1, many.1)] {
+        assert!(
+            many < few * 40 + Duration::from_secs(1),
+            "{many:?} against {few:?}"
+        );
+    }
+}
+
+/// B-267: comments of Word that answer one another without end are read
+/// one after the other, not each inside the one before.
+#[test]
+fn a_long_chain_of_answers_in_a_word_file_opens() {
+    let mut word = word_of_many_parts(1);
+    let first = word.comments[0].clone();
+    word.comments
+        .extend((2..=30_000).map(|id| desk_ooxml::Comment {
+            id,
+            parent: Some(id - 1),
+            ..first.clone()
+        }));
+    let bytes = desk_ooxml::write_docx(&word).unwrap();
+    let document = desk_filters::read_docx(&bytes).unwrap();
+    let answers: Vec<usize> = document
+        .comments()
+        .iter()
+        .map(|c| c.replies.len())
+        .collect();
+    assert_eq!(answers, [29_999]);
+}

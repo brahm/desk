@@ -1400,7 +1400,7 @@ pub enum Field {
 }
 
 /// What a tracked change did (`text:changed-region`).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum ChangeKind {
     /// `text:insertion`.
     #[default]

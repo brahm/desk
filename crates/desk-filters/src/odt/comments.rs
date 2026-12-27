@@ -13,7 +13,7 @@
 //! without an end, as other programs write a comment at a point, is on the
 //! word there, as Pages 15.4 puts a comment made at the cursor.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 use std::sync::Arc;
 
 use desk_model::{
@@ -86,18 +86,23 @@ pub(super) fn by_text(document: &Document, events: Events) -> Vec<(Option<Story>
 /// Puts the comments found in the body on the text they are on.
 fn add(edit: &mut Edit, events: Events) -> Result<(), ModelError> {
     // Each annotation with the text it is on, in the order of the file.
-    let mut open: Vec<(String, Position, odf::Annotation)> = Vec::new();
+    let mut open: Vec<Option<(Position, odf::Annotation)>> = Vec::new();
+    // The places of those of each name there, the first one first.
+    let mut names: HashMap<String, VecDeque<usize>> = HashMap::new();
     let mut found: Vec<(Position, Position, odf::Annotation)> = Vec::new();
     for (paragraph, offset, field) in events {
         let at = Position::new(paragraph, offset);
         match field {
             odf::Field::Annotation(annotation) => match annotation.name.clone() {
-                Some(name) => open.push((name, at, *annotation)),
+                Some(name) => {
+                    names.entry(name).or_default().push_back(open.len());
+                    open.push(Some((at, *annotation)));
+                }
                 None => found.push((at, at, *annotation)),
             },
             odf::Field::AnnotationEnd { name } => {
-                if let Some(i) = open.iter().position(|(n, _, _)| *n == name) {
-                    let (_, start, annotation) = open.remove(i);
+                let place = names.get_mut(&name).and_then(VecDeque::pop_front);
+                if let Some((start, annotation)) = place.and_then(|i| open[i].take()) {
                     found.push((start, at, annotation));
                 }
             }
@@ -105,7 +110,7 @@ fn add(edit: &mut Edit, events: Events) -> Result<(), ModelError> {
         }
     }
     // One whose end never comes is at its point.
-    found.extend(open.into_iter().map(|(_, at, a)| (at, at, a)));
+    found.extend(open.into_iter().flatten().map(|(at, a)| (at, at, a)));
     if found.is_empty() {
         return Ok(());
     }
@@ -134,27 +139,35 @@ fn threads(annotations: &[&odf::Annotation]) -> Vec<(usize, Vec<usize>)> {
         .enumerate()
         .filter_map(|(i, a)| a.name.as_deref().map(|n| (n, i)))
         .collect();
-    let root = |mut i: usize| {
-        for _ in 0..annotations.len() {
-            match annotations[i].parent.as_deref().and_then(|p| names.get(p)) {
-                Some(&parent) if parent != i => i = parent,
-                _ => break,
-            }
-        }
-        i
-    };
-    let mut threads: Vec<(usize, Vec<usize>)> = Vec::new();
+    // The first comment of the thread of each, once it is known, so that a
+    // long chain of answers is walked once.
+    let mut roots: Vec<Option<usize>> = vec![None; annotations.len()];
+    let mut threads: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
     for i in 0..annotations.len() {
-        let r = root(i);
-        match threads.iter_mut().find(|(t, _)| *t == r) {
-            Some((_, replies)) if r != i => replies.push(i),
-            Some(_) => {}
-            None if r == i => threads.push((i, Vec::new())),
-            None => threads.push((r, vec![i])),
+        let mut path = Vec::new();
+        let mut at = i;
+        let root = loop {
+            if let Some(root) = roots[at] {
+                break root;
+            }
+            // Its own until the end of the path says otherwise: comments
+            // that answer in a circle are the thread of the one it closes at.
+            roots[at] = Some(at);
+            path.push(at);
+            match annotations[at].parent.as_deref().and_then(|p| names.get(p)) {
+                Some(&parent) => at = parent,
+                None => break at,
+            }
+        };
+        for step in path {
+            roots[step] = Some(root);
+        }
+        let replies = threads.entry(root).or_default();
+        if root != i {
+            replies.push(i);
         }
     }
-    threads.sort_by_key(|(r, _)| *r);
-    threads
+    threads.into_iter().collect()
 }
 
 /// A comment with its replies, from their annotations.
