@@ -4478,7 +4478,7 @@ impl DocumentWindow {
                 if let Some(popover) = weak_popover.upgrade() {
                     popover.popdown();
                 }
-                target.insert_table_of(Some(style));
+                target.insert_table_of(Some(style), None);
             });
             holder.append(&grid);
         });

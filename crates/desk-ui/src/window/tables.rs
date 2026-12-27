@@ -9,7 +9,7 @@
 use std::rc::Rc;
 
 use desk_model::chart::ChartKind;
-use desk_model::table::{FillDirection, Step};
+use desk_model::table::{FillDirection, Split, Step, TableKind};
 use gtk::prelude::*;
 use gtk::{gio, glib};
 
@@ -17,8 +17,9 @@ use super::DocumentWindow;
 use crate::editing::TextEditor;
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 35] = [
+pub(super) const TABLE_ACTIONS: [&str; 38] = [
     "insert-table",
+    "insert-table-kind",
     "insert-chart",
     "insert-chart-kind",
     "table-add-row-above",
@@ -29,6 +30,8 @@ pub(super) const TABLE_ACTIONS: [&str; 35] = [
     "table-delete-column",
     "table-merge-cells",
     "table-unmerge-cells",
+    "table-split-rows",
+    "table-split-columns",
     "table-sort-ascending",
     "table-sort-descending",
     "table-autofill",
@@ -86,7 +89,7 @@ type EditorAction = fn(&TextEditor);
 
 impl DocumentWindow {
     pub(super) fn add_table_actions(self: &Rc<Self>) {
-        let simple: [(&str, EditorAction); 28] = [
+        let simple: [(&str, EditorAction); 30] = [
             ("insert-table", TextEditor::insert_table),
             ("insert-chart", |e| e.insert_chart(ChartKind::Column)),
             ("table-add-row-above", |e| e.add_rows(false)),
@@ -98,6 +101,8 @@ impl DocumentWindow {
             ("table-delete-column", TextEditor::delete_cols),
             ("table-merge-cells", TextEditor::merge_cells),
             ("table-unmerge-cells", TextEditor::unmerge_cells),
+            ("table-split-rows", |e| e.split_cell(Split::Rows)),
+            ("table-split-columns", |e| e.split_cell(Split::Columns)),
             ("table-sort-ascending", |e| e.sort_rows(true)),
             ("table-sort-descending", |e| e.sort_rows(false)),
             ("table-fill-down", |e| e.fill_cells(FillDirection::Down)),
@@ -155,6 +160,21 @@ impl DocumentWindow {
             });
             self.actions.add_action(&action);
         }
+        let weak = Rc::downgrade(self);
+        let action = gio::SimpleAction::new("insert-table-kind", Some(glib::VariantTy::STRING));
+        action.connect_activate(move |_, parameter| {
+            let kind = match parameter.and_then(|p| p.str()) {
+                Some("headers") => TableKind::Headers,
+                Some("basic") => TableKind::Basic,
+                Some("plain") => TableKind::Plain,
+                Some("sums") => TableKind::Sums,
+                _ => return,
+            };
+            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                editor.insert_table_of(None, Some(kind));
+            }
+        });
+        self.actions.add_action(&action);
         let weak = Rc::downgrade(self);
         let action = gio::SimpleAction::new("insert-chart-kind", Some(glib::VariantTy::STRING));
         action.connect_activate(move |_, parameter| {

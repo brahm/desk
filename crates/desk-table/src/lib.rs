@@ -37,7 +37,7 @@ pub use format::{
     parse_number,
 };
 pub use nav::{Landing, Step};
-pub use ops::{FillDirection, Split};
+pub use ops::{FillDirection, Split, TableKind};
 pub use table::{
     Area, Border, BorderSet, DEFAULT_BORDER, LastCellTab, LineStyle, MAX_CELLS, MAX_HEADERS,
     MAX_INSET, Region, Table, TableError, TableOptions, TableStyle,

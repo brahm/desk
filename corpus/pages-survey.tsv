@@ -130,10 +130,10 @@ PS-0101	Insert	Table of Contents > Document	-	In	EST-22 W100	Insert > Table of C
 PS-0102	Insert	Table of Contents > Section	-	In	EST-22 W100	Insert > Table of Contents > Section	same	test	-	-
 PS-0103	Insert	Table of Contents > To Next Occurrence	-	In	EST-22 W100	Insert > Table of Contents > To Next Occurrence	same	test	-	-
 PS-0104	Insert	Footnote	-	In	EST-13 W099	Insert > Footnote	same	test	-	-
-PS-0105	Insert	Table > Headers	-	In	TAB-01 W127	Table button > Basic, Plain, Blue, Green, Orange, Striped	differs	screen	B-122	Insert > Table of Desk has no kinds; the six styles of the Table button replace the four of this menu
-PS-0106	Insert	Table > Basic	-	In	TAB-01 W127	Table button > Basic	same	test	-	-
-PS-0107	Insert	Table > Plain	-	In	TAB-01 W127	Table button > Plain	same	test	-	-
-PS-0108	Insert	Table > Sums	-	In	TAB-01 TAB-32 W127	-	absent	screen	B-122	A table with a footer row that sums each column
+PS-0105	Insert	Table > Headers	-	In	TAB-01 W127	Search Commands > Table With Headers	moved	test	-	B-122-rows-columns-bars AC-22
+PS-0106	Insert	Table > Basic	-	In	TAB-01 W127	Search Commands > Basic Table	moved	test	-	B-122-rows-columns-bars AC-22
+PS-0107	Insert	Table > Plain	-	In	TAB-01 W127	Search Commands > Plain Table	moved	test	-	B-122-rows-columns-bars AC-22
+PS-0108	Insert	Table > Sums	-	In	TAB-01 TAB-32 W127	Search Commands > Table With Sums	moved	test	-	B-122-rows-columns-bars AC-22
 PS-0109	Insert	Chart > Column 2D	-	In	GRF-01 W140	Insert > Chart > Column	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
 PS-0110	Insert	Chart > Stacked Column 2D	-	In	GRF-01 W140	Insert > Chart > Stacked Column	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
 PS-0111	Insert	Chart > Bar 2D	-	In	GRF-01 W140	Insert > Chart > Bar	same	test	-	GNOME form: one list, 3D and interactive after the 2D kinds
@@ -1106,7 +1106,7 @@ PS-1077	Guide: mail merge	A merge field copied and pasted keeps its settings, al
 PS-1078	Guide: text	Vertical text in a text box or a shape: Turn On Vertical Text in its context menu	-	In	PXV-41 W071	Vertical Text, in the Text tab of a text box or a shape	moved	test	-	In the context menu too in Pages; mockup 66 does not draw it there (D-091, D-196)
 PS-1079	Guide: text	Numbered lists with the number and letter sequences of Chinese, Japanese and Korean	-	In	PXV-45 W071	Text tab > Bullets & Numbering > Number Format: twelve sequences after those of Latin letters	same	test	-	The sequences of Pages were not read on the screen (D-199)
 PS-1080	Guide: text	Standard font sizes of China mainland in the font size menu	-	In	PXV-46 W071	Fonts > Size: the sixteen named sizes, with the region China mainland in the system	same	test	-	In the list of the Fonts popover, as the size of the Text tab has no menu (D-199)
-PS-1081	Guide: tables	With Option held, the pointer over a cell highlights its row and column	-	In	PXV-49 W128	-	unchecked	none	B-133	Not probed
+PS-1081	Guide: tables	With Option held, the pointer over a cell highlights its row and column	-	In	PXV-49 W128	Alt held as the pointer goes over a cell	same	test	-	B-122-rows-columns-bars AC-21
 PS-1082	Guide: charts	Large Data Set notice in the Chart tab	-	In	PXV-50 W142	-	absent	code	B-123	Code: no such text in the chart pane
 PS-1083	Guide: charts	Summary Labels of stacked charts, with a number format	-	In	PXV-51 W143	-	absent	code	B-123	Code: no such control in the chart pane
 PS-1084	Guide: files	Open an iBooks Author book (.iba)	-	In	PXV-55 W179	-	absent	screen	B-127	No reader of that format

@@ -15,7 +15,7 @@
 use std::sync::Arc;
 
 use desk_model::chart::{Chart, ChartKind};
-use desk_model::table::{Area, BorderSet, CellRef, Format, Landing, Locale, Step};
+use desk_model::table::{Area, BorderSet, CellRef, Format, Landing, Locale, Step, TableKind};
 use desk_model::{CellStyle, Document, NodeId, Object, ObjectKind, Table, Wrap};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
@@ -285,6 +285,24 @@ impl TextEditor {
         into.columns_full =
             area.col_end() <= table.header_cols() && full(table.header_cols(), area.cols);
         into.merged = table.merge_at(area.row, area.col) == Some(area);
+        let one = table.span(area.row, area.col) == area;
+        // Each half has room for a line of its text (T063).
+        let style = &table.cell(area.row, area.col).style;
+        let sample = desk_model::cell_sample(style);
+        let (lines, letters) = desk_model::table_look(&table.style, false);
+        let styles = Self::main_document(&state).styles();
+        let look = styles.with_cell_look(lines, letters);
+        let size = sample.runs().next().map_or(0.0, |run| {
+            look.resolve_character(sample.style(), run.style, &run.attrs)
+                .font_size
+                .to_pt()
+        });
+        let inset = f64::from(2 * table.inset(area.row, area.col)) / 1000.0;
+        let fits = |whole: u32, line: f64| f64::from(whole) / 2000.0 >= line + inset;
+        into.split_rows =
+            one && (area.rows > 1 || (!into.rows_full && fits(table.height(area.row), size * 1.2)));
+        into.split_columns =
+            one && (area.cols > 1 || (!into.columns_full && fits(table.width(area.col), size)));
         let holds = |row, col| {
             !matches!(
                 table.cell(row, col).content,
@@ -383,14 +401,15 @@ impl TextEditor {
     /// first cell (TAB-01): five rows and four columns with a header row
     /// and a header column, as iWork makes them.
     pub fn insert_table(&self) {
-        self.insert_table_of(None);
+        self.insert_table_of(None, None);
     }
 
     /// Puts a new table in the look of a table style, as a click on the
     /// style in the popover of the Table button does (PXV-14), or in the
-    /// look of new tables.
-    pub fn insert_table_of(&self, style: Option<desk_model::StyleId>) {
-        if self.insert_table_on_sheet(style) {
+    /// look of new tables, with the headers and the footer of a kind of table
+    /// when one is given (T051).
+    pub fn insert_table_of(&self, style: Option<desk_model::StyleId>, kind: Option<TableKind>) {
+        if self.insert_table_on_sheet(style, kind) {
             return;
         }
         let setup = self.state.borrow().layout.setup;
@@ -404,7 +423,11 @@ impl TextEditor {
         if let Some(entry) = style.and_then(|s| self.document().table_styles().get(s).cloned()) {
             entry.look.apply_to(&mut table);
         }
-        self.add_table(table, None, (1, 0), "Insert Table", |_| Ok(()));
+        if let Some(kind) = kind {
+            table.set_kind(kind);
+        }
+        let first = (table.header_rows(), 0);
+        self.add_table(table, None, first, "Insert Table", |_| Ok(()));
     }
 
     /// The name of the next table: Table and the number after those of

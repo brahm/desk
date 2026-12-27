@@ -15,9 +15,10 @@ use gtk::gdk;
 
 use super::TextEditor;
 use super::object_drags::DragKind;
+use super::objects::{find, hit};
 use super::tables::CellSelection;
 use crate::reference_tabs::{Box, Part, ReferenceTabs, Side};
-use crate::view::DragLabel;
+use crate::view::{Cross, DragLabel};
 
 /// How far, in pixels, the pointer goes before a press becomes a drag.
 const SLOP: f64 = 4.0;
@@ -915,9 +916,41 @@ fn apply(table: &mut Table, cells: &mut CellSelection, change: Change) {
     }
 }
 
+impl TextEditor {
+    /// The row and the column of the cell at a point of the area, for Alt to
+    /// show them (T081).
+    pub(super) fn cross_at(&self, x: f64, y: f64) -> Option<Cross> {
+        let (page, x, y) = self.view.page_at(x, y)?;
+        let (x, y) = (x as f32, y as f32);
+        let state = self.state.borrow();
+        let id = hit(&state.layout, page, x, y, 0.0, state.selectable)?;
+        let (_, placed) = find(&state.layout, id)?;
+        let table = placed.table.as_ref()?;
+        let (x, y) = placed.to_frame(x, y);
+        let (row, col) = table.cell_at(x, y)?;
+        let (x, y, width, height) = table.cell_rect(row, col)?;
+        let (right, bottom) = (table.width(), table.height());
+        let part = |x0, y0, x1, y1| {
+            [(x0, y0), (x1, y0), (x1, y1), (x0, y1)].map(|(x, y)| {
+                let (x, y) = placed.to_page(x, y);
+                (f64::from(x), f64::from(y))
+            })
+        };
+        Some((
+            page,
+            vec![
+                part(0.0, y, right, y + height),
+                part(x, 0.0, x + width, bottom),
+            ],
+        ))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use desk_model::NodeId;
+    use gtk::glib::translate::IntoGlib;
+    use gtk::prelude::*;
 
     use super::*;
     use crate::editing::cell_typing::tests::{CONTROL, NONE, press, with_table, write};
@@ -1219,6 +1252,63 @@ mod tests {
             drag(editor, Part::Fill, (0.8 * wide, -0.1), false);
             assert_eq!(text(editor, id, 2, 2), "1");
             assert_eq!(at(editor), ((2, 1), (2, 2)));
+        });
+    }
+
+    /// AC-21 of docs/specs/B-122-rows-columns-bars.md, T081.
+    #[test]
+    fn b122_ac21_t081_alt_shows_the_row_and_the_column_of_a_cell() {
+        with_table(|editor, id| {
+            editor.change_table("Test", |table, _| {
+                let across = Area::between((1, 1), (1, 2));
+                table.merge(across, &editor.locale()).unwrap();
+            });
+            let boxes = |area| editor.view.with_bars(|tabs| tabs.around(area)).unwrap();
+            let (cell, whole) = (
+                boxes(Area::between((1, 1), (1, 2))),
+                editor.view.with_bars(|tabs| tabs.grid()).unwrap(),
+            );
+            let page = editor.view.with_bars(|tabs| Some(tabs.page)).unwrap();
+            // Over the second of the merged cells, which count as one.
+            let over = boxes(Area::cell(1, 2));
+            let point = (f64::midpoint(over.0, over.2), f64::midpoint(over.1, over.3));
+            let (x, y) = editor.view.to_area(page, point.0, point.1).unwrap();
+            let near = |corners: [(f64, f64); 4], (x0, y0, x1, y1): Box| {
+                let wanted = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)];
+                corners
+                    .iter()
+                    .zip(wanted)
+                    .all(|(is, was)| (is.0 - was.0).hypot(is.1 - was.1) < 0.01)
+            };
+            let (on, parts) = editor.cross_at(x, y).unwrap();
+            assert_eq!((on, parts.len()), (page, 2));
+            assert!(near(parts[0], (whole.0, cell.1, whole.2, cell.3)));
+            assert!(near(parts[1], (cell.0, whole.1, cell.2, whole.3)));
+            // They go as soon as Alt does, with the pointer at rest: the event
+            // of the key says that Alt is held still.
+            let controllers = editor.view.area().observe_controllers();
+            let all = || (0..controllers.n_items()).filter_map(|i| controllers.item(i));
+            for motion in all().filter_map(|c| c.downcast::<gtk::EventControllerMotion>().ok()) {
+                motion.emit_by_name::<()>("motion", &[&x, &y]);
+            }
+            let alt = |signal: &str, state: gtk::gdk::ModifierType| {
+                let key = gtk::gdk::Key::Alt_L.into_glib();
+                for keys in all().filter_map(|c| c.downcast::<gtk::EventControllerKey>().ok()) {
+                    keys.emit_by_name_with_values(
+                        signal,
+                        &[key.into(), 0_u32.into(), state.into()],
+                    );
+                }
+                editor.view.has_cross()
+            };
+            assert!(alt("key-pressed", gtk::gdk::ModifierType::empty()));
+            assert!(!alt("key-released", gtk::gdk::ModifierType::ALT_MASK));
+            // Any table does, not only the one selected, and nothing else.
+            editor.select_objects(Vec::new());
+            assert!(editor.cross_at(x, y).is_some());
+            editor.select_objects(vec![id]);
+            editor.delete_objects();
+            assert_eq!(editor.cross_at(x, y), None);
         });
     }
 

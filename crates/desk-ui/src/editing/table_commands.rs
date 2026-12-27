@@ -5,7 +5,9 @@
 //! on a page, a sheet and a slide: delete, merge, sort, fill, resize, select
 //! (B-122, SF-47).
 
-use desk_model::table::{Area, Content, DateStyle, FillDirection, Format, Num, Step, TimeStyle};
+use desk_model::table::{
+    Area, Content, DateStyle, FillDirection, Format, Num, Split, Step, TimeStyle,
+};
 
 use super::TextEditor;
 use super::objects::find;
@@ -55,6 +57,18 @@ impl TextEditor {
                 {
                     table.unmerge(r, c);
                 }
+            }
+        });
+    }
+
+    /// Splits the selected cell into two rows or two columns, which the other
+    /// cells of its row or its column go across (T063).
+    pub fn split_cell(&self, how: Split) {
+        self.rearrange_table("Split Cell", |table, cells| {
+            let area = cells.area(table);
+            if table.split(area.row, area.col, how).is_ok() {
+                cells.anchor = (area.row, area.col);
+                cells.focus = cells.anchor;
             }
         });
     }
@@ -403,7 +417,7 @@ impl TextEditor {
 
 #[cfg(test)]
 mod tests {
-    use desk_model::table::{Content, Step, Value};
+    use desk_model::table::{Content, Step, TableKind, Value};
     use gtk::gdk;
 
     use super::super::cell_typing::tests::{CONTROL, press, with_table};
@@ -433,6 +447,90 @@ mod tests {
             Value::Number(n) => *n,
             other => panic!("{other:?} at {row}, {col}"),
         }
+    }
+
+    /// AC-20 of docs/specs/B-122-rows-columns-bars.md, T063.
+    #[test]
+    fn b122_ac20_t063_a_cell_is_split_in_two() {
+        with_table(|editor, id| {
+            let room = || {
+                let mut state = crate::commands::State::default();
+                editor.selected_cell_state(&mut state);
+                (state.split_rows, state.split_columns)
+            };
+            // A row as low as its text has no room for two.
+            editor.select_cell(id, (2, 1));
+            editor.change_table("Test", |table, _| table.set_height(2, 15_000));
+            assert_eq!(room(), (false, true));
+            editor.change_table("Test", |table, _| {
+                table.set_height(2, 60_000);
+                table.set_width(1, 12_000);
+            });
+            assert_eq!(room(), (true, false));
+            editor.change_table("Test", |table, _| table.set_width(1, 90_000));
+            assert_eq!(room(), (true, true));
+            let size = || {
+                let table = editor.table_of(id).unwrap();
+                (table.rows(), table.cols())
+            };
+            let (rows, cols) = size();
+            changes(editor, "rows", || editor.split_cell(Split::Rows));
+            assert_eq!(size(), (rows + 1, cols));
+            editor.select_cell(id, (2, 2));
+            changes(editor, "columns", || editor.split_cell(Split::Columns));
+            assert_eq!(size(), (rows + 1, cols + 1));
+            let table = editor.table_of(id).unwrap();
+            assert_eq!(table.span(2, 0), Area::between((2, 0), (3, 0)));
+            assert_eq!((table.height(2), table.height(3)), (30_000, 30_000));
+            // The merged cells beside it split too, and more than one cell not.
+            select_cells(editor, id, (2, 0), (3, 0));
+            assert_eq!(room(), (true, true));
+            select_cells(editor, id, (4, 0), (4, 1));
+            assert_eq!(room(), (false, false));
+            // Five headers are the most that a table has.
+            editor.change_table("Test", |table, _| {
+                table
+                    .set_header_rows(desk_model::table::MAX_HEADERS)
+                    .unwrap();
+                table.set_height(0, 60_000);
+            });
+            editor.select_cell(id, (0, 1));
+            assert_eq!(room(), (false, true));
+        });
+    }
+
+    /// AC-22 of docs/specs/B-122-rows-columns-bars.md, T051 and S122.
+    #[test]
+    fn b122_ac22_t051_s122_a_new_table_is_of_a_kind() {
+        with_table(|editor, _| {
+            for (kind, parts) in [
+                (TableKind::Headers, (1, 1, 0)),
+                (TableKind::Basic, (1, 0, 0)),
+                (TableKind::Plain, (0, 0, 0)),
+                (TableKind::Sums, (1, 1, 1)),
+            ] {
+                editor.select_objects(Vec::new());
+                changes(editor, "a kind", || {
+                    editor.insert_table_of(None, Some(kind))
+                });
+                let id = super::super::surfaces_test::last(editor);
+                let table = editor.table_of(id).unwrap();
+                let is = (
+                    table.header_rows(),
+                    table.header_cols(),
+                    table.footer_rows(),
+                );
+                assert_eq!(is, parts, "{kind:?}");
+                let foot = table.rows() - 1;
+                let sum = |col| table.cell(foot, col).content.formula().map(str::to_owned);
+                if kind == TableKind::Sums {
+                    assert_eq!(sum(0), None);
+                    assert_eq!(sum(1), Some(format!("=SUM(B2:B{foot})")));
+                } else {
+                    assert!((0..table.cols()).all(|col| sum(col).is_none()));
+                }
+            }
+        });
     }
 
     /// AC-1 and AC-2 of docs/specs/B-122-rows-columns-bars.md, T074.

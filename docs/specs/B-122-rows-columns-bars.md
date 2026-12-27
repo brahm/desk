@@ -103,3 +103,19 @@ draw them (D-205).
   scrolling. A cell that comes in sight is not left under them.
 - AC-19. Only the part of the page in sight is drawn, also when the headers are
   drawn again over it, and what shows is the same as before.
+
+### Splitting a cell, the cross and the kinds of table
+
+- AC-20. Split into Rows and Split into Columns cut the selected cell in two
+  halves, and the other cells of its row or its column go across both, as in
+  iWork '09 (T063, NS-1679). The text stays in the first half. A half of a
+  header is a header, and of a footer a footer. Merged cells split in the
+  middle. The command is off when a half has no room for a line of its text, or
+  for a letter across, and when the headers are five already (D-218).
+- AC-21. With Alt held, the row and the column of the cell under the pointer
+  are tinted, in any table of the page, the sheet or the slide (T081, PS-1081,
+  NS-1607, KS-1234). Merged cells count as one.
+- AC-22. Search Commands makes a table with headers, a basic one, a plain one
+  and one with sums, in the size of a new table of the app (T051, S122,
+  NS-0087). The one with sums has a footer row that adds each column but the
+  header.

@@ -146,6 +146,7 @@ const NAMES: &[&str] = &[
     n_("Make Lower Case"),
     n_("Make Upper Case"),
     n_("Merge Cells"),
+    n_("Split Cell"),
     n_("Move"),
     n_("Move Topic"),
     n_("New Style"),

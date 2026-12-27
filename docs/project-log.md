@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Keep the headers of a table in sight in Desk Tables (B-122) (#661)
+
+##### What this changes
+
+The headers of a table of Desk Tables can stay in sight while its sheet scrolls, as in Numbers 16.0.
+
+- Freeze Header Rows and Freeze Header Columns are switches of the Table tab and items of the menus of the bars.
+- The headers stand at the edge of the window with the letters and the numbers. A press, a drag and typing there work on the headers themselves.
+- The end of the table takes its headers along.
+- The view draws only the part of a sheet that is in sight, also across. Before, a sheet was drawn whole at each scroll.
+
+##### Inventory rows and decisions
+
+- T055 of Desk Tables is done.
+- Six rows of the survey of Numbers have a new result.
+- `docs/specs/B-122-rows-columns-bars.md` has the acceptance criteria AC-17 to AC-19.
+
+##### Decisions assumed
+
+- D-217: four points that nobody read in Numbers, such as whether a new table freezes its headers. In Desk it does not.
+
+##### How it was tested
+
+- New tests scroll a sheet both ways and check where each header shows, what is under the pointer there and what scrolls.
+- Another one draws parts of a table of 400 rows with and without the items out of sight. The pictures are the same.
+- Desk Tables was opened, frozen both ways and scrolled.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Medium. The points that the view maps between the window and the page go through the frozen headers, in Desk Tables only.
+- Every document is now drawn only where it is in sight.
+
+##### Left undone
+
+- The dots of a selected header at the edge are cut in half by the cells next to it.
+- The size and the kinds of a new table are the next step of this part of phase C4.
+
+##### Records updated
+
+- The specification, the survey of Numbers, the inventory and D-217.
+
 #### Give the Table tab the sizes of rows and columns (B-122) (#660)
 
 ##### What this changes

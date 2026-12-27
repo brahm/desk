@@ -6,10 +6,10 @@
 
 use std::cmp::Ordering;
 
-use desk_formula::{Formula, Value};
+use desk_formula::{CellRef, Formula, Value};
 
 use crate::cell::{Cell, CellText, Content, Num};
-use crate::table::{Area, Region, Table, TableError};
+use crate::table::{Area, MAX_HEADERS, Region, Table, TableError};
 
 /// Which way cells are filled (TAB-19).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -22,6 +22,20 @@ pub enum FillDirection {
     Down,
     /// Up.
     Up,
+}
+
+/// The kinds of a new table, by its headers and its footer (T051).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TableKind {
+    /// A header row and a header column.
+    Headers,
+    /// A header row.
+    Basic,
+    /// Neither.
+    Plain,
+    /// A header row, a header column and a footer row with the sum of each
+    /// other column.
+    Sums,
 }
 
 /// How a cell is split (TAB-24).
@@ -386,6 +400,26 @@ impl<T: CellText> Table<T> {
             .count()
     }
 
+    /// Gives an empty table the headers and the footer of a kind (T051). One
+    /// too small for them keeps those it has.
+    pub fn set_kind(&mut self, kind: TableKind) {
+        let (rows, cols, footer) = match kind {
+            TableKind::Headers => (1, 1, 0),
+            TableKind::Basic => (1, 0, 0),
+            TableKind::Plain => (0, 0, 0),
+            TableKind::Sums => (1, 1, 1),
+        };
+        if self.rows() <= rows + footer || self.cols() <= cols {
+            return;
+        }
+        (self.header_rows, self.header_cols, self.footer_rows) = (rows, cols, footer);
+        for col in (0..self.cols()).filter(|col| footer > 0 && *col >= cols) {
+            let ends = [self.body_start(), self.body_end() - 1].map(|row| CellRef::new(col, row));
+            let sum = format!("=SUM({}:{})", ends[0], ends[1]);
+            self.set_content(self.rows() - 1, col, Content::Formula(sum));
+        }
+    }
+
     /// Splits merged cells back into their cells.
     pub fn unmerge(&mut self, row: u32, col: u32) {
         if let Some(merged) = self.merge_at(row, col) {
@@ -441,55 +475,79 @@ impl<T: CellText> Table<T> {
             }
             return Ok(());
         }
+        // The new line is of the part of the table of the one it halves.
+        let (at, headers, footers) = match how {
+            Split::Rows => (span.row_end(), self.header_rows(), self.footer_rows()),
+            Split::Columns => (span.col_end(), self.header_cols(), 0),
+        };
+        let header = at <= headers;
+        let footer = footers > 0 && at > self.body_end();
+        if (header && headers == MAX_HEADERS) || (footer && footers == MAX_HEADERS) {
+            return Err(TableError::BadSize);
+        }
         match how {
             Split::Rows => {
-                let at = span.row_end();
-                let h = self.height(span.row);
+                let half = self.height(span.row) / 2;
                 self.insert_rows(at, 1)?;
-                self.set_height(span.row, h / 2);
-                self.set_height(at, h / 2);
-                for c in 0..self.cols() {
-                    if c >= span.col && c < span.col_end() {
-                        continue;
-                    }
-                    // A cell beside the split one grows over the new row
-                    // when it ends with it. One that went past it was
-                    // grown by the insertion already.
-                    let s = self.span(span.row, c);
-                    if s.row_end() == at {
-                        let grown = Area {
-                            rows: s.rows + 1,
-                            ..s
-                        };
-                        self.merges_mut().remove(s);
-                        self.merges_mut().add(grown);
-                    }
-                }
-                for c in span.col..span.col_end() {
-                    let fresh = self.cell(at, c).cleared();
-                    *self.cell_mut(at, c) = fresh;
+                self.set_height(span.row, half);
+                self.set_height(at, half);
+                if header {
+                    self.set_header_rows(headers + 1)?;
                 }
             }
             Split::Columns => {
-                let at = span.col_end();
-                let w = self.width(span.col);
+                let half = self.width(span.col) / 2;
                 self.insert_cols(at, 1)?;
-                self.set_width(span.col, w / 2);
-                self.set_width(at, w / 2);
-                for r in 0..self.rows() {
-                    if r >= span.row && r < span.row_end() {
-                        continue;
-                    }
-                    let s = self.span(r, span.col);
-                    if s.col_end() == at {
-                        let grown = Area {
-                            cols: s.cols + 1,
-                            ..s
-                        };
-                        self.merges_mut().remove(s);
-                        self.merges_mut().add(grown);
-                    }
+                self.set_width(span.col, half);
+                self.set_width(at, half);
+                if header {
+                    self.set_header_cols(headers + 1)?;
                 }
+            }
+        }
+        let new = match how {
+            Split::Rows => Area { row: at, ..span },
+            Split::Columns => Area { col: at, ..span },
+        };
+        if new.rows * new.cols > 1 {
+            self.merges_mut().add(new);
+        }
+        // The other cells of the line grow over the new one when they end with
+        // it. One that went past it was grown by the insertion already.
+        let beside = match how {
+            Split::Rows => Area::between((span.row, 0), (span.row, self.cols() - 1)),
+            Split::Columns => Area::between((0, span.col), (self.rows() - 1, span.col)),
+        };
+        for (r, c) in beside.cells() {
+            if span.contains(r, c) {
+                continue;
+            }
+            let was = self.span(r, c);
+            let grown = match how {
+                Split::Rows if was.row_end() == at => Area {
+                    rows: was.rows + 1,
+                    ..was
+                },
+                Split::Columns if was.col_end() == at => Area {
+                    cols: was.cols + 1,
+                    ..was
+                },
+                _ => continue,
+            };
+            if was.rows * was.cols > 1 {
+                self.merges_mut().remove(was);
+            }
+            self.merges_mut().add(grown);
+        }
+        // The insertion may have filled them with the formula of the column.
+        let fresh = match how {
+            Split::Rows => Area::between((at, 0), (at, self.cols() - 1)),
+            Split::Columns => Area::between((0, at), (self.rows() - 1, at)),
+        };
+        for (r, c) in fresh.cells() {
+            if !self.cell(r, c).content.is_empty() {
+                let cleared = self.cell(r, c).cleared();
+                *self.cell_mut(r, c) = cleared;
             }
         }
         Ok(())
@@ -813,6 +871,52 @@ mod tests {
         t.split(0, 2, Split::Rows).unwrap();
         assert_eq!(t.rows(), 3);
         assert_eq!(t.span(0, 0), Area::between((0, 0), (1, 0)));
+    }
+
+    #[test]
+    fn t063_a_split_keeps_the_headers_the_merges_and_the_sums() {
+        let en = Locale::en_us();
+        let rows: Vec<Vec<&str>> = vec![vec!["", "", ""]; 5];
+        let rows: Vec<&[&str]> = rows.iter().map(Vec::as_slice).collect();
+        // The last header row, halved, is two header rows, and the first
+        // footer row two of the footer.
+        let mut t = table(&rows);
+        t.set_header_rows(1).unwrap();
+        t.set_header_cols(1).unwrap();
+        t.set_footer_rows(1).unwrap();
+        t.split(0, 1, Split::Rows).unwrap();
+        assert_eq!((t.header_rows(), t.footer_rows(), t.rows()), (2, 1, 6));
+        assert_eq!(t.span(0, 0), Area::between((0, 0), (1, 0)));
+        t.split(5, 2, Split::Rows).unwrap();
+        assert_eq!((t.header_rows(), t.footer_rows(), t.rows()), (2, 2, 7));
+        t.split(4, 1, Split::Rows).unwrap();
+        assert_eq!((t.header_rows(), t.footer_rows(), t.rows()), (2, 2, 8));
+        t.split(3, 0, Split::Columns).unwrap();
+        assert_eq!((t.header_cols(), t.cols()), (2, 4));
+        // No more than five.
+        t.set_header_rows(5).unwrap();
+        assert_eq!(t.split(2, 0, Split::Rows), Err(TableError::BadSize));
+        assert_eq!(t.rows(), 8);
+        // A cell merged across is halved into two merged across.
+        let mut t = table(&rows);
+        let across = Area::between((2, 0), (2, 1));
+        t.merge(across, &en).unwrap();
+        t.split(2, 0, Split::Rows).unwrap();
+        assert_eq!(t.span(2, 0), across);
+        assert_eq!(t.span(3, 0), Area::between((3, 0), (3, 1)));
+        assert_eq!(t.span(2, 2), Area::between((2, 2), (3, 2)));
+        // The formula that the rows of a column repeat does not enter the
+        // cells under the others, which no one would see.
+        let mut t = table(&[&["1", "=A1"], &["2", "=A2"], &["3", "=A3"]]);
+        t.set_header_rows(0).unwrap();
+        t.split(2, 0, Split::Rows).unwrap();
+        assert!(t.cell(3, 1).content.is_empty());
+        assert_eq!(t.source_text(2, 1, &en), "=A3");
+        // A long table is split at once.
+        let mut t: Table<String> = Table::new(crate::MAX_CELLS, 2);
+        let last = t.rows() - 1;
+        t.split(3, 1, Split::Columns).unwrap();
+        assert_eq!(t.span(last, 1), Area::between((last, 1), (last, 2)));
     }
 
     #[test]

@@ -302,20 +302,27 @@ impl TextEditor {
             last.set(None);
             if let Some(this) = weak.upgrade() {
                 this.view.hover_bars(None);
+                this.view.set_cross(None);
             }
         });
         self.attach(motion);
         // Ctrl makes a handle turn its object (B-112).
         let keys = gtk::EventControllerKey::new();
         let (weak, last) = (self.downgrade(), at.clone());
-        keys.connect_modifiers(move |_, state| {
+        let show = Rc::new(move |key, state, pressed| {
             if let (Some(this), Some((x, y))) = (weak.upgrade(), last.get())
+                && let Some(state) = held_after(key, state, pressed)
                 && !this.dragging_objects()
             {
                 this.show_pointer(x, y, state);
             }
+        });
+        let pressed = show.clone();
+        keys.connect_key_pressed(move |_, key, _, state| {
+            pressed(key, state, true);
             glib::Propagation::Proceed
         });
+        keys.connect_key_released(move |_, key, _, state| show(key, state, false));
         self.attach(keys);
         let weak = self.downgrade();
         self.connect_selection_changed(move || {
@@ -346,6 +353,9 @@ impl TextEditor {
             return;
         }
         self.view.hover_bars(self.view.page_at(x, y));
+        let alt = state.contains(gdk::ModifierType::ALT_MASK);
+        self.view
+            .set_cross(alt.then(|| self.cross_at(x, y)).flatten());
         pointers::show(self.view.area(), self.pointer_at(x, y, state));
     }
 
@@ -418,4 +428,16 @@ impl TextEditor {
         });
         self.state.borrow_mut().attached.handlers.push(handler);
     }
+}
+
+/// What is held down once a key goes down or up, as its event has the state of
+/// before it; none for a key that changes no pointer.
+fn held_after(key: gdk::Key, state: gdk::ModifierType, pressed: bool) -> Option<gdk::ModifierType> {
+    let own = match key {
+        gdk::Key::Alt_L | gdk::Key::Alt_R => gdk::ModifierType::ALT_MASK,
+        gdk::Key::Control_L | gdk::Key::Control_R => gdk::ModifierType::CONTROL_MASK,
+        gdk::Key::Shift_L | gdk::Key::Shift_R => gdk::ModifierType::SHIFT_MASK,
+        _ => return None,
+    };
+    Some(if pressed { state | own } else { state - own })
 }
