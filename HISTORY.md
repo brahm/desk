@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Follow what was read in Pages and Keynote on 25 December (B-310) (#646)
 * Follow what was read in Pages and Numbers on 25 December (B-310) (#645)
 * Store the approved mockups of the tables (B-271) (#644)
 * Show the badge of an object with a link (B-316) (#643)
