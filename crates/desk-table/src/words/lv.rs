@@ -26,6 +26,7 @@ pub static WORDS: Words = Words {
     weekday_date: "{wd}, {y}. g. {d}. {mon}",
     clock: "{h}:{min} {ap}",
     day_periods: ["priekšp.", "pēcp."],
+    eras: ["p.m.ē.", "m.ē."],
     true_word: "PATIESS",
     false_word: "APLAMS",
     plural: latvian,

@@ -4459,7 +4459,7 @@ def tables_and_charts(work):
                 (
                     n
                     for n in walk(app)
-                    if n.get_role() == Atspi.Role.BUTTON and n.get_name() == "OK" and showing(n)
+                    if n.get_role() == Atspi.Role.BUTTON and n.get_name() == "Done" and showing(n)
                 ),
                 None,
             ),

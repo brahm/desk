@@ -26,6 +26,7 @@ pub static WORDS: Words = Words {
     weekday_date: "{wd}, {d}. {mon} {y}",
     clock: "{h}:{min} {ap}",
     day_periods: ["dop.", "pop."],
+    eras: ["pr. Kr.", "po Kr."],
     true_word: "RESNIČNO",
     false_word: "NERESNIČNO",
     plural: slovenian,

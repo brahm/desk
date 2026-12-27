@@ -94,6 +94,7 @@ mod page_templates;
 mod page_templates_pane;
 mod paragraph_borders;
 mod password;
+mod pattern_field;
 mod phonetic_popover;
 mod picture_pane;
 mod playback;
@@ -821,7 +822,7 @@ fn load_css() {
         // the thumbnails has an outline and no fill, as in Pages
         // (EST-17), in the accent color in place of its yellow. The
         // controls over the document are pills of the osd style (GNM-13).
-        &(crate::surface_comments::css() + ".desk-document { background-color: color-mix(in srgb, var(--window-fg-color) 10%, transparent); }\n\
+        &(crate::surface_comments::css() + crate::pattern_field::CSS + ".desk-document { background-color: color-mix(in srgb, var(--window-fg-color) 10%, transparent); }\n\
          .desk-ruler { background-color: var(--headerbar-bg-color); \
          box-shadow: inset 0 -1px color-mix(in srgb, var(--window-fg-color) 15%, transparent); }\n\
          .desk-thumb-section { padding: 2px; border: 2px solid transparent; border-radius: 5px; }\n\

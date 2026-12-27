@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-26 03:32+0000\n"
+"POT-Creation-Date: 2026-12-26 04:18+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Punjabi\n"
@@ -169,7 +169,7 @@ msgid "Rename Sheet"
 msgstr "ਸ਼ੀਟ ਦਾ ਨਾਂ ਬਦਲੋ"
 
 #: crates/desk-tables/src/area.rs:517 crates/desk-tables/src/inspector.rs:129
-#: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
+#: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:436
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:589
 #: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:180
 #: crates/desk-ui/src/window/format_actions.rs:515
@@ -180,8 +180,8 @@ msgstr "ਨਾਂ"
 
 #: crates/desk-tables/src/area.rs:519 crates/desk-ui/src/auto_numbers.rs:91
 #: crates/desk-ui/src/comments_page.rs:755
-#: crates/desk-ui/src/custom_format.rs:270
-#: crates/desk-ui/src/custom_format.rs:304
+#: crates/desk-ui/src/custom_format.rs:532
+#: crates/desk-ui/src/custom_format.rs:636
 #: crates/desk-ui/src/editing/links.rs:329
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:560
 #: crates/desk-ui/src/export_dialog.rs:454
@@ -506,7 +506,7 @@ msgstr "ਸੱਜੇ ਲਿਜਾਓ (_R)"
 
 #: crates/desk-tables/src/main.rs:141 crates/desk-tables/src/main.rs:149
 #: crates/desk-ui/src/commands.rs:1326 crates/desk-ui/src/commands.rs:2142
-#: crates/desk-ui/src/custom_format.rs:305
+#: crates/desk-ui/src/custom_format.rs:637
 #: crates/desk-ui/src/record_dialog.rs:93
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:574
 #: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3258
@@ -903,8 +903,8 @@ msgid "Moves with the text, as a character"
 msgstr "ਟੈਕਸਟ ਦੇ ਨਾਲ ਹਿੱਲਦਾ ਹੈ, ਇੱਕ ਅੱਖਰ ਵਾਂਗ"
 
 #: crates/desk-ui/src/arrange_pane.rs:371
-#: crates/desk-ui/src/cell_format_pane.rs:318
-#: crates/desk-ui/src/cell_format_pane.rs:602
+#: crates/desk-ui/src/cell_format_pane.rs:346
+#: crates/desk-ui/src/cell_format_pane.rs:629
 #: crates/desk-ui/src/format_pane.rs:50 crates/desk-ui/src/preferences.rs:1121
 #: crates/desk-ui/src/spelling_page.rs:371
 msgid "Automatic"
@@ -1231,7 +1231,6 @@ msgid "Insert"
 msgstr "ਪਾਓ"
 
 #: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1739
-#: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
@@ -1240,7 +1239,7 @@ msgid "Delete"
 msgstr "ਮਿਟਾਓ"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:213
-#: crates/desk-ui/src/lib.rs:228 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:229 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
 #: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2661
 #: crates/desk-ui/src/window.rs:3891 crates/desk-ui/src/window.rs:5925
@@ -1254,13 +1253,14 @@ msgid "C_apture"
 msgstr "ਕੈਪਚਰ ਕਰੋ (_A)"
 
 #: crates/desk-ui/src/cell_format_pane.rs:26
-#: crates/desk-ui/src/custom_format.rs:20
+#: crates/desk-ui/src/custom_format.rs:28
 msgid "Number"
 msgstr "ਨੰਬਰ"
 
 #: crates/desk-ui/src/cell_format_pane.rs:27
-#: crates/desk-ui/src/cell_format_pane.rs:269
-#: crates/desk-ui/src/custom_format.rs:33
+#: crates/desk-ui/src/cell_format_pane.rs:297
+#: crates/desk-ui/src/pattern_field.rs:87
+#: crates/desk-ui/src/pattern_field.rs:173
 msgid "Currency"
 msgstr "ਮੁਦਰਾ"
 
@@ -1278,15 +1278,12 @@ msgid "Numeral System"
 msgstr "ਸੰਖਿਆ ਪ੍ਰਣਾਲੀ"
 
 #: crates/desk-ui/src/cell_format_pane.rs:31
-#: crates/desk-ui/src/custom_format.rs:71
+#: crates/desk-ui/src/pattern_field.rs:39
 msgid "Scientific"
 msgstr "ਵਿਗਿਆਨਕ"
 
 #: crates/desk-ui/src/cell_format_pane.rs:32
-#: crates/desk-ui/src/cell_format_pane.rs:885
-#: crates/desk-ui/src/custom_format.rs:20
-#: crates/desk-ui/src/custom_format.rs:46
-#: crates/desk-ui/src/custom_format.rs:95
+#: crates/desk-ui/src/custom_format.rs:30
 #: crates/desk-ui/src/editing/object_inserts.rs:274
 #: crates/desk-ui/src/editing/threads.rs:140
 #: crates/desk-ui/src/editing/threads.rs:494
@@ -1304,7 +1301,7 @@ msgid "Text"
 msgstr "ਟੈਕਸਟ"
 
 #: crates/desk-ui/src/cell_format_pane.rs:33
-#: crates/desk-ui/src/commands.rs:1658 crates/desk-ui/src/custom_format.rs:20
+#: crates/desk-ui/src/commands.rs:1658 crates/desk-ui/src/custom_format.rs:29
 msgid "Date & Time"
 msgstr "ਤਾਰੀਖ਼ ਅਤੇ ਸਮਾਂ"
 
@@ -1367,12 +1364,10 @@ msgid "Days"
 msgstr "ਦਿਨ"
 
 #: crates/desk-ui/src/cell_format_pane.rs:65
-#: crates/desk-ui/src/custom_format.rs:42
 msgid "Hours"
 msgstr "ਘੰਟੇ"
 
 #: crates/desk-ui/src/cell_format_pane.rs:66
-#: crates/desk-ui/src/custom_format.rs:43
 msgid "Minutes"
 msgstr "ਮਿੰਟ"
 
@@ -1382,99 +1377,109 @@ msgid "Seconds"
 msgstr "ਸਕਿੰਟ"
 
 #: crates/desk-ui/src/cell_format_pane.rs:68
+#: crates/desk-ui/src/pattern_field.rs:65
 msgid "Milliseconds"
 msgstr "ਮਿਲੀਸਕਿੰਟ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:267
+#: crates/desk-ui/src/cell_format_pane.rs:224
+msgid "Sample Text"
+msgstr "ਨਮੂਨਾ ਲਿਖਤ"
+
 #: crates/desk-ui/src/cell_format_pane.rs:295
+#: crates/desk-ui/src/cell_format_pane.rs:323
 #: crates/desk-ui/src/undo_names.rs:39
 msgid "Data Format"
 msgstr "ਡਾਟਾ ਫ਼ਾਰਮੈਟ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:277
-#: crates/desk-ui/src/chart_pane.rs:466
+#: crates/desk-ui/src/cell_format_pane.rs:305
+#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/pattern_field.rs:85
+#: crates/desk-ui/src/pattern_field.rs:160
+#: crates/desk-ui/src/pattern_field.rs:164
+#: crates/desk-ui/src/pattern_field.rs:166
+#: crates/desk-ui/src/pattern_field.rs:265
+#: crates/desk-ui/src/pattern_field.rs:294
 msgid "Decimals"
 msgstr "ਦਸ਼ਮਲਵ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:278
+#: crates/desk-ui/src/cell_format_pane.rs:306
 msgid "Auto"
 msgstr "ਆਪੇ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:280
+#: crates/desk-ui/src/cell_format_pane.rs:308
 msgid "Edit Custom Format…"
 msgstr "ਕਸਟਮ ਫ਼ਾਰਮੈਟ ਸੋਧੋ…"
 
-#: crates/desk-ui/src/cell_format_pane.rs:285
-#: crates/desk-ui/src/cell_format_pane.rs:289
-#: crates/desk-ui/src/cell_format_pane.rs:608
+#: crates/desk-ui/src/cell_format_pane.rs:313
+#: crates/desk-ui/src/cell_format_pane.rs:317
+#: crates/desk-ui/src/cell_format_pane.rs:635
 msgid "Create Custom Format…"
 msgstr "ਕਸਟਮ ਫ਼ਾਰਮੈਟ ਬਣਾਓ…"
 
-#: crates/desk-ui/src/cell_format_pane.rs:291
+#: crates/desk-ui/src/cell_format_pane.rs:319
 msgid "Custom Formats"
 msgstr "ਪਸੰਦੀਦਾ ਫਾਰਮੈਟ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:300
-#: crates/desk-ui/src/cell_format_pane.rs:313
+#: crates/desk-ui/src/cell_format_pane.rs:328
+#: crates/desk-ui/src/cell_format_pane.rs:341
 msgid "Negative Numbers"
 msgstr "ਰਿਣਾਤਮਕ ਅੰਕ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:304
+#: crates/desk-ui/src/cell_format_pane.rs:332
 msgid "Thousands Separator"
 msgstr "ਹਜ਼ਾਰ ਵੱਖਰੇਵਾਂ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:307
+#: crates/desk-ui/src/cell_format_pane.rs:335
 msgid "Accounting Style"
 msgstr "ਲੇਖਾ ਸ਼ੈਲੀ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:309
+#: crates/desk-ui/src/cell_format_pane.rs:337
 msgid "Accuracy"
 msgstr "ਸ਼ੁੱਧਤਾ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:310
+#: crates/desk-ui/src/cell_format_pane.rs:338
 msgid "Base"
 msgstr "ਆਧਾਰ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:311
+#: crates/desk-ui/src/cell_format_pane.rs:339
 msgctxt "numeral system"
 msgid "Places"
 msgstr "ਅੰਕ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:314
+#: crates/desk-ui/src/cell_format_pane.rs:342
 msgid "Minus Sign"
 msgstr "ਘਟਾਓ ਨਿਸ਼ਾਨ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:314
+#: crates/desk-ui/src/cell_format_pane.rs:342
 msgid "Two’s Complement"
 msgstr "ਦੋ ਦਾ ਪੂਰਕ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:316
+#: crates/desk-ui/src/cell_format_pane.rs:344
 msgid "Date"
 msgstr "ਤਾਰੀਖ਼"
 
-#: crates/desk-ui/src/cell_format_pane.rs:317
+#: crates/desk-ui/src/cell_format_pane.rs:345
 msgid "Time"
 msgstr "ਸਮਾਂ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:318
+#: crates/desk-ui/src/cell_format_pane.rs:346
 #: crates/desk-ui/src/chart_pane.rs:81
 msgid "Custom"
 msgstr "ਕਸਟਮ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:318
+#: crates/desk-ui/src/cell_format_pane.rs:346
 #: crates/desk-ui/src/preferences.rs:1239
 msgid "Units"
 msgstr "ਇਕਾਈਆਂ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:319
+#: crates/desk-ui/src/cell_format_pane.rs:347
 msgid "Largest Unit"
 msgstr "ਸਭ ਤੋਂ ਵੱਡੀ ਇਕਾਈ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:320
+#: crates/desk-ui/src/cell_format_pane.rs:348
 msgid "Smallest Unit"
 msgstr "ਸਭ ਤੋਂ ਛੋਟੀ ਇਕਾਈ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:321
+#: crates/desk-ui/src/cell_format_pane.rs:349
 #: crates/desk-ui/src/editing/object_looks.rs:156
 #: crates/desk-ui/src/editing/object_looks.rs:186
 #: crates/desk-ui/src/formatting.rs:365 crates/desk-ui/src/formatting.rs:372
@@ -1485,16 +1490,16 @@ msgstr "ਸਭ ਤੋਂ ਛੋਟੀ ਇਕਾਈ"
 msgid "Style"
 msgstr "ਸ਼ੈਲੀ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:323
+#: crates/desk-ui/src/cell_format_pane.rs:351
 msgid "Everything is kept as it is typed, numbers too"
 msgstr "ਸਭ ਕੁਝ ਟਾਈਪ ਕੀਤੇ ਵਾਂਗ ਰਹਿੰਦਾ ਹੈ, ਅੰਕ ਵੀ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:325
+#: crates/desk-ui/src/cell_format_pane.rs:353
 msgid "Sample"
 msgstr "ਨਮੂਨਾ"
 
-#: crates/desk-ui/src/cell_format_pane.rs:666
 #: crates/desk-ui/src/cell_format_pane.rs:678
+#: crates/desk-ui/src/cell_format_pane.rs:690
 #: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/chart_pane.rs:108
 #: crates/desk-ui/src/chart_pane.rs:441 crates/desk-ui/src/chart_pane.rs:575
 #: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:86
@@ -1809,12 +1814,13 @@ msgstr "ਬਾਰਾਂ ਵਿਚਕਾਰ ਫ਼ਾਸਲਾ"
 
 #: crates/desk-ui/src/chart_pane.rs:336 crates/desk-ui/src/chart_pane.rs:340
 #: crates/desk-ui/src/chart_pane.rs:342 crates/desk-ui/src/chart_pane.rs:347
-#: crates/desk-ui/src/chart_pane.rs:380 crates/desk-ui/src/custom_format.rs:59
-#: crates/desk-ui/src/drop_cap_pane.rs:96 crates/desk-ui/src/effects.rs:335
-#: crates/desk-ui/src/effects.rs:406 crates/desk-ui/src/fill_rows.rs:259
-#: crates/desk-ui/src/fill_rows.rs:266 crates/desk-ui/src/fill_rows.rs:268
-#: crates/desk-ui/src/fonts.rs:572 crates/desk-ui/src/graphic_pane.rs:225
+#: crates/desk-ui/src/chart_pane.rs:380 crates/desk-ui/src/drop_cap_pane.rs:96
+#: crates/desk-ui/src/effects.rs:335 crates/desk-ui/src/effects.rs:406
+#: crates/desk-ui/src/fill_rows.rs:259 crates/desk-ui/src/fill_rows.rs:266
+#: crates/desk-ui/src/fill_rows.rs:268 crates/desk-ui/src/fonts.rs:572
+#: crates/desk-ui/src/graphic_pane.rs:225
 #: crates/desk-ui/src/graphic_pane.rs:234 crates/desk-ui/src/lists_pane.rs:504
+#: crates/desk-ui/src/pattern_field.rs:27
 msgid "Percent"
 msgstr "ਪ੍ਰਤੀਸ਼ਤ"
 
@@ -2016,8 +2022,11 @@ msgstr "ਕਦਮ"
 msgid "0 for automatic"
 msgstr "ਆਟੋਮੈਟਿਕ ਲਈ 0"
 
-#: crates/desk-ui/src/chart_pane.rs:461 crates/desk-ui/src/custom_format.rs:51
-#: crates/desk-ui/src/fill_rows.rs:199
+#: crates/desk-ui/src/chart_pane.rs:461 crates/desk-ui/src/fill_rows.rs:199
+#: crates/desk-ui/src/pattern_field.rs:86
+#: crates/desk-ui/src/pattern_field.rs:167
+#: crates/desk-ui/src/pattern_field.rs:170
+#: crates/desk-ui/src/pattern_field.rs:172
 msgid "Scale"
 msgstr "ਪੈਮਾਨਾ"
 
@@ -2085,12 +2094,13 @@ msgstr "ਸੰਦਰਭ ਲਾਈਨ"
 msgid "Remove Reference Line"
 msgstr "ਸੰਦਰਭ ਲਾਈਨ ਹਟਾਓ"
 
-#: crates/desk-ui/src/chart_pane.rs:534 crates/desk-ui/src/custom_format.rs:114
+#: crates/desk-ui/src/chart_pane.rs:534 crates/desk-ui/src/custom_format.rs:142
 #: crates/desk-ui/src/object_text_pane.rs:144
 msgid "Type"
 msgstr "ਕਿਸਮ"
 
-#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:296
+#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/custom_format.rs:329
+#: crates/desk-ui/src/table_pane.rs:296
 msgid "Value"
 msgstr "ਮੁੱਲ"
 
@@ -4329,6 +4339,7 @@ msgid "Comment by {author}"
 msgstr "{author} ਵੱਲੋਂ ਟਿੱਪਣੀ"
 
 #: crates/desk-ui/src/comments_page.rs:757
+#: crates/desk-ui/src/custom_format.rs:122
 #: crates/desk-ui/src/drawing_bar.rs:101
 #: crates/desk-ui/src/language_region.rs:433
 #: crates/desk-ui/src/object_bar.rs:96 crates/desk-ui/src/record_dialog.rs:120
@@ -4365,134 +4376,101 @@ msgstr "ਉਹ ਸ਼ੈਲੀਆਂ ਚੁਣੋ ਜੋ ਵਿਸ਼ਾ-ਸੂ�
 msgid "Insert a table of contents at the cursor"
 msgstr "ਕਰਸਰ ਉੱਤੇ ਵਿਸ਼ਾ-ਸੂਚੀ ਪਾਓ"
 
-#: crates/desk-ui/src/custom_format.rs:30
-msgid "Integer"
-msgstr "ਪੂਰਨ ਅੰਕ"
+#: crates/desk-ui/src/custom_format.rs:35
+msgid "less than"
+msgstr "ਤੋਂ ਘੱਟ"
 
-#: crates/desk-ui/src/custom_format.rs:31 crates/desk-ui/src/tab_stops.rs:44
-msgid "Decimal"
-msgstr "ਦਸ਼ਮਲਵ"
-
-#: crates/desk-ui/src/custom_format.rs:34
-#: crates/desk-ui/src/custom_format.rs:44
-#: crates/desk-ui/src/custom_format.rs:46
-msgid "Space"
-msgstr "ਖਾਲੀ ਥਾਂ"
+#: crates/desk-ui/src/custom_format.rs:36
+msgid "less than or equal to"
+msgstr "ਤੋਂ ਘੱਟ ਜਾਂ ਬਰਾਬਰ"
 
 #: crates/desk-ui/src/custom_format.rs:37
-msgid "Day"
-msgstr "ਦਿਨ"
+msgid "greater than"
+msgstr "ਤੋਂ ਵੱਧ"
 
 #: crates/desk-ui/src/custom_format.rs:38
-msgid "Weekday"
-msgstr "ਹਫ਼ਤੇ ਦਾ ਦਿਨ"
+msgid "greater than or equal to"
+msgstr "ਤੋਂ ਵੱਧ ਜਾਂ ਬਰਾਬਰ"
 
 #: crates/desk-ui/src/custom_format.rs:39
-msgid "Month"
-msgstr "ਮਹੀਨਾ"
+msgid "equal to"
+msgstr "ਦੇ ਬਰਾਬਰ"
 
-#: crates/desk-ui/src/custom_format.rs:40
-msgid "Month Name"
-msgstr "ਮਹੀਨੇ ਦਾ ਨਾਂ"
+#: crates/desk-ui/src/custom_format.rs:133
+msgid "Include cell text in the format"
+msgstr "ਫਾਰਮੈਟ ਵਿੱਚ ਸੈੱਲ ਦੀ ਲਿਖਤ ਸ਼ਾਮਲ ਕਰੋ"
 
-#: crates/desk-ui/src/custom_format.rs:41
-msgid "Year"
-msgstr "ਸਾਲ"
+#: crates/desk-ui/src/custom_format.rs:148
+msgid "When no rule holds"
+msgstr "ਜਦੋਂ ਕੋਈ ਨਿਯਮ ਲਾਗੂ ਨਾ ਹੋਵੇ"
 
-#: crates/desk-ui/src/custom_format.rs:60
-msgid "Percent (%)"
-msgstr "ਪ੍ਰਤੀਸ਼ਤ (%)"
+#: crates/desk-ui/src/custom_format.rs:161
+msgid "Add Rule"
+msgstr "ਨਿਯਮ ਜੋੜੋ"
 
-#: crates/desk-ui/src/custom_format.rs:61
-msgid "Hundreds"
-msgstr "ਸੈਂਕੜੇ"
-
-#: crates/desk-ui/src/custom_format.rs:62
-msgid "Hundreds (C)"
-msgstr "ਸੈਂਕੜੇ (C)"
-
-#: crates/desk-ui/src/custom_format.rs:63
-msgid "Thousands"
-msgstr "ਹਜ਼ਾਰ"
-
-#: crates/desk-ui/src/custom_format.rs:64
-msgid "Thousands (K)"
-msgstr "ਹਜ਼ਾਰ (K)"
-
-#: crates/desk-ui/src/custom_format.rs:65
-msgid "Millions"
-msgstr "ਮਿਲੀਅਨ"
-
-#: crates/desk-ui/src/custom_format.rs:66
-msgid "Millions (M)"
-msgstr "ਮਿਲੀਅਨ (M)"
-
-#: crates/desk-ui/src/custom_format.rs:67
-msgid "Billions"
-msgstr "ਬਿਲੀਅਨ"
-
-#: crates/desk-ui/src/custom_format.rs:68
-msgid "Billions (B)"
-msgstr "ਬਿਲੀਅਨ (B)"
-
-#: crates/desk-ui/src/custom_format.rs:69
-msgid "Trillions"
-msgstr "ਟ੍ਰਿਲੀਅਨ"
-
-#: crates/desk-ui/src/custom_format.rs:70
-msgid "Trillions (T)"
-msgstr "ਟ੍ਰਿਲੀਅਨ (T)"
-
-#: crates/desk-ui/src/custom_format.rs:105 crates/desk-ui/src/undo_names.rs:58
-msgid "Edit Custom Format"
-msgstr "ਕਸਟਮ ਫ਼ਾਰਮੈਟ ਸੋਧੋ"
-
-#: crates/desk-ui/src/custom_format.rs:107 crates/desk-ui/src/undo_names.rs:57
-msgid "Create Custom Format"
-msgstr "ਕਸਟਮ ਫ਼ਾਰਮੈਟ ਬਣਾਓ"
-
-#: crates/desk-ui/src/custom_format.rs:117
+#: crates/desk-ui/src/custom_format.rs:245
 #: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:172
 #: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4575
 msgid "Format"
 msgstr "ਫ਼ਾਰਮੈਟ"
 
-#: crates/desk-ui/src/custom_format.rs:119
-#: crates/desk-ui/src/drawing_pane.rs:60
-#: crates/desk-ui/src/equation_editor.rs:110
-#: crates/desk-ui/src/mail_merge.rs:277
-msgid "Preview"
-msgstr "ਝਲਕ"
+#: crates/desk-ui/src/custom_format.rs:292
+msgid "Rule {n}"
+msgstr "ਨਿਯਮ {n}"
 
-#: crates/desk-ui/src/custom_format.rs:130
+#: crates/desk-ui/src/custom_format.rs:293
+msgid "Delete Rule {n}"
+msgstr "ਨਿਯਮ {n} ਹਟਾਓ"
+
+#: crates/desk-ui/src/custom_format.rs:308
+msgid "not equal to"
+msgstr "ਦੇ ਬਰਾਬਰ ਨਹੀਂ"
+
+#: crates/desk-ui/src/custom_format.rs:323
+msgid "When the Value Is"
+msgstr "ਜਦੋਂ ਮੁੱਲ ਹੋਵੇ"
+
+#: crates/desk-ui/src/custom_format.rs:335
+msgid "Format of the rule"
+msgstr "ਨਿਯਮ ਦਾ ਫਾਰਮੈਟ"
+
+#: crates/desk-ui/src/custom_format.rs:425
 msgid "Custom Format {n}"
 msgstr "ਕਸਟਮ ਫ਼ਾਰਮੈਟ {n}"
 
-#: crates/desk-ui/src/custom_format.rs:219
-msgid "Click a piece to put it in the format"
-msgstr "ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਰੱਖਣ ਲਈ ਕਿਸੇ ਹਿੱਸੇ ’ਤੇ ਕਲਿੱਕ ਕਰੋ"
+#: crates/desk-ui/src/custom_format.rs:467
+msgid "Drag a piece to the format, or type in it"
+msgstr "ਕਿਸੇ ਹਿੱਸੇ ਨੂੰ ਫਾਰਮੈਟ ਵਿੱਚ ਖਿੱਚੋ ਜਾਂ ਉਸ ਵਿੱਚ ਲਿਖੋ"
 
-#: crates/desk-ui/src/custom_format.rs:249
-msgid "Move Up"
-msgstr "ਉੱਪਰ ਲਿਜਾਓ"
+#: crates/desk-ui/src/custom_format.rs:528 crates/desk-ui/src/undo_names.rs:58
+msgid "Edit Custom Format"
+msgstr "ਕਸਟਮ ਫ਼ਾਰਮੈਟ ਸੋਧੋ"
 
-#: crates/desk-ui/src/custom_format.rs:254
-msgid "Move Down"
-msgstr "ਹੇਠਾਂ ਲਿਜਾਓ"
+#: crates/desk-ui/src/custom_format.rs:530 crates/desk-ui/src/undo_names.rs:57
+msgid "Create Custom Format"
+msgstr "ਕਸਟਮ ਫ਼ਾਰਮੈਟ ਬਣਾਓ"
 
-#: crates/desk-ui/src/custom_format.rs:271 crates/desk-ui/src/reduce.rs:549
-msgid "_OK"
-msgstr "ਠੀਕ ਹੈ (_O)"
-
-#: crates/desk-ui/src/custom_format.rs:284
+#: crates/desk-ui/src/custom_format.rs:563
 msgid "Custom Format"
 msgstr "ਕਸਟਮ ਫ਼ਾਰਮੈਟ"
 
-#: crates/desk-ui/src/custom_format.rs:298
+#: crates/desk-ui/src/custom_format.rs:607
+msgid "Delete Format"
+msgstr "ਫਾਰਮੈਟ ਹਟਾਓ"
+
+#: crates/desk-ui/src/custom_format.rs:614
+msgid "Move Up"
+msgstr "ਉੱਪਰ ਲਿਜਾਓ"
+
+#: crates/desk-ui/src/custom_format.rs:619
+msgid "Move Down"
+msgstr "ਹੇਠਾਂ ਲਿਜਾਓ"
+
+#: crates/desk-ui/src/custom_format.rs:630
 msgid "Delete Format?"
 msgstr "ਫ਼ਾਰਮੈਟ ਮਿਟਾਉਣਾ ਹੈ?"
 
-#: crates/desk-ui/src/custom_format.rs:300
+#: crates/desk-ui/src/custom_format.rs:632
 msgid "The cells that use “{name}” will take the Automatic format."
 msgstr "“{name}” ਵਰਤਣ ਵਾਲੇ ਸੈੱਲ ਆਟੋਮੈਟਿਕ ਫ਼ਾਰਮੈਟ ਲੈ ਲੈਣਗੇ।"
 
@@ -4762,6 +4740,12 @@ msgstr "ਖ਼ਤਮ ਹੋਣ ’ਤੇ ਮੁੜ ਸ਼ੁਰੂ ਹੁੰਦ�
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "Play"
 msgstr "ਚਲਾਓ"
+
+#: crates/desk-ui/src/drawing_pane.rs:60
+#: crates/desk-ui/src/equation_editor.rs:110
+#: crates/desk-ui/src/mail_merge.rs:277
+msgid "Preview"
+msgstr "ਝਲਕ"
 
 #: crates/desk-ui/src/drawing_pane.rs:142 crates/desk-ui/src/media_pane.rs:127
 #: crates/desk-ui/src/waveform.rs:57
@@ -5881,7 +5865,8 @@ msgstr "ਅਨੁਪਾਤੀ ਅੰਕ"
 msgid "Tabular Figures"
 msgstr "ਸਾਰਣੀ ਅੰਕ"
 
-#: crates/desk-ui/src/fonts.rs:154
+#: crates/desk-ui/src/fonts.rs:154 crates/desk-ui/src/pattern_field.rs:267
+#: crates/desk-ui/src/pattern_field.rs:295
 msgid "Fractions"
 msgstr "ਭਿੰਨਾਂ"
 
@@ -7295,22 +7280,22 @@ msgstr "ਚਿੱਟਾ ਬਿੰਦੂ"
 msgid "Histogram of the colors of the picture"
 msgstr "ਤਸਵੀਰ ਦੇ ਰੰਗਾਂ ਦਾ ਹਿਸਟੋਗ੍ਰਾਮ"
 
-#: crates/desk-ui/src/lib.rs:223
+#: crates/desk-ui/src/lib.rs:224
 msgid "Cannot Open Help"
 msgstr "ਮਦਦ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ"
 
-#: crates/desk-ui/src/lib.rs:225
+#: crates/desk-ui/src/lib.rs:226
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr "ਗਾਈਡ ਪੜ੍ਹਨ ਲਈ ਡੈਸਕਟਾਪ ਦੇ ਮਦਦ ਬ੍ਰਾਊਜ਼ਰ, Yelp, ਦੀ ਲੋੜ ਹੈ।"
 
-#: crates/desk-ui/src/lib.rs:678
+#: crates/desk-ui/src/lib.rs:679
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
 msgstr ""
 "ਫ਼ੌਂਟ {requested} ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ {used} ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਜਿਸ ਦੇ ਮਾਪ ਉਹੀ ਹਨ।"
 
-#: crates/desk-ui/src/lib.rs:681
+#: crates/desk-ui/src/lib.rs:682
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -7318,7 +7303,7 @@ msgstr ""
 "ਫ਼ੌਂਟ {requested} ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ {used} ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਜੋ ਮਿਲਦਾ-ਜੁਲਦਾ ਦਿਸਦਾ ਹੈ; "
 "ਲਾਈਨਾਂ ਕਿਤੇ ਹੋਰ ਟੁੱਟ ਸਕਦੀਆਂ ਹਨ।"
 
-#: crates/desk-ui/src/lib.rs:684
+#: crates/desk-ui/src/lib.rs:685
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -7326,39 +7311,39 @@ msgstr ""
 "ਫ਼ੌਂਟ {requested} ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ {used} ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ; ਲਾਈਨਾਂ ਕਿਤੇ ਹੋਰ ਟੁੱਟ ਸਕਦੀਆਂ "
 "ਹਨ।"
 
-#: crates/desk-ui/src/lib.rs:1035 crates/desk-ui/src/window.rs:1649
+#: crates/desk-ui/src/lib.rs:1036 crates/desk-ui/src/window.rs:1649
 #: crates/desk-ui/src/window.rs:3480
 msgid "Untitled"
 msgstr "ਬੇਨਾਮ"
 
-#: crates/desk-ui/src/lib.rs:1038
+#: crates/desk-ui/src/lib.rs:1039
 msgid "Recover Unsaved Changes?"
 msgstr "ਨਾ ਸੰਭਾਲੀਆਂ ਤਬਦੀਲੀਆਂ ਮੁੜ ਹਾਸਲ ਕਰਨੀਆਂ ਹਨ?"
 
-#: crates/desk-ui/src/lib.rs:1044
+#: crates/desk-ui/src/lib.rs:1045
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr "{app} ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਿਆ। ਇਸ ਦਸਤਾਵੇਜ਼ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ: {names}।"
 
-#: crates/desk-ui/src/lib.rs:1046
+#: crates/desk-ui/src/lib.rs:1047
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr "{app} ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਿਆ। ਇਹਨਾਂ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ: {names}।"
 
-#: crates/desk-ui/src/lib.rs:1052 crates/desk-ui/src/window.rs:4244
+#: crates/desk-ui/src/lib.rs:1053 crates/desk-ui/src/window.rs:4244
 #: crates/desk-ui/src/window.rs:4298
 msgid "_Discard"
 msgstr "ਛੱਡ ਦਿਓ (_D)"
 
-#: crates/desk-ui/src/lib.rs:1053
+#: crates/desk-ui/src/lib.rs:1054
 msgid "_Recover"
 msgstr "ਮੁੜ ਹਾਸਲ ਕਰੋ (_R)"
 
-#: crates/desk-ui/src/lib.rs:1088
+#: crates/desk-ui/src/lib.rs:1089
 msgid "Open a Document"
 msgstr "ਦਸਤਾਵੇਜ਼ ਖੋਲ੍ਹੋ"
 
-#: crates/desk-ui/src/lib.rs:1110
+#: crates/desk-ui/src/lib.rs:1111
 msgid "All Documents"
 msgstr "ਸਾਰੇ ਦਸਤਾਵੇਜ਼"
 
@@ -8509,6 +8494,174 @@ msgstr "ਖੋਲ੍ਹਣ ਲਈ ਪਾਸਵਰਡ ਲੋੜੀਂਦਾ (_P)"
 msgid "The file opens only with this password, which cannot be recovered"
 msgstr "ਫਾਇਲ ਸਿਰਫ਼ ਇਸ ਪਾਸਵਰਡ ਨਾਲ ਖੁੱਲ੍ਹਦੀ ਹੈ, ਜੋ ਮੁੜ ਹਾਸਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ"
 
+#: crates/desk-ui/src/pattern_field.rs:28
+msgid "Percent (%)"
+msgstr "ਪ੍ਰਤੀਸ਼ਤ (%)"
+
+#: crates/desk-ui/src/pattern_field.rs:29
+msgid "Hundreds"
+msgstr "ਸੈਂਕੜੇ"
+
+#: crates/desk-ui/src/pattern_field.rs:30
+msgid "Hundreds (C)"
+msgstr "ਸੈਂਕੜੇ (C)"
+
+#: crates/desk-ui/src/pattern_field.rs:31
+msgid "Thousands"
+msgstr "ਹਜ਼ਾਰ"
+
+#: crates/desk-ui/src/pattern_field.rs:32
+msgid "Thousands (K)"
+msgstr "ਹਜ਼ਾਰ (K)"
+
+#: crates/desk-ui/src/pattern_field.rs:33
+msgid "Millions"
+msgstr "ਮਿਲੀਅਨ"
+
+#: crates/desk-ui/src/pattern_field.rs:34
+msgid "Millions (M)"
+msgstr "ਮਿਲੀਅਨ (M)"
+
+#: crates/desk-ui/src/pattern_field.rs:35
+msgid "Billions"
+msgstr "ਬਿਲੀਅਨ"
+
+#: crates/desk-ui/src/pattern_field.rs:36
+msgid "Billions (B)"
+msgstr "ਬਿਲੀਅਨ (B)"
+
+#: crates/desk-ui/src/pattern_field.rs:37
+msgid "Trillions"
+msgstr "ਟ੍ਰਿਲੀਅਨ"
+
+#: crates/desk-ui/src/pattern_field.rs:38
+msgid "Trillions (T)"
+msgstr "ਟ੍ਰਿਲੀਅਨ (T)"
+
+#: crates/desk-ui/src/pattern_field.rs:44
+msgid "Narrow"
+msgstr "ਤੰਗ"
+
+#: crates/desk-ui/src/pattern_field.rs:45
+msgid "Normal"
+msgstr "ਸਧਾਰਨ"
+
+#: crates/desk-ui/src/pattern_field.rs:46
+msgid "Wide"
+msgstr "ਚੌੜਾ"
+
+#: crates/desk-ui/src/pattern_field.rs:47
+msgid "Flexible"
+msgstr "ਲਚਕਦਾਰ"
+
+#: crates/desk-ui/src/pattern_field.rs:52
+msgid "Day of Week"
+msgstr "ਹਫ਼ਤੇ ਦਾ ਦਿਨ"
+
+#: crates/desk-ui/src/pattern_field.rs:53
+msgid "Month"
+msgstr "ਮਹੀਨਾ"
+
+#: crates/desk-ui/src/pattern_field.rs:54
+msgid "Day of Month"
+msgstr "ਮਹੀਨੇ ਦਾ ਦਿਨ"
+
+#: crates/desk-ui/src/pattern_field.rs:55
+msgid "Year"
+msgstr "ਸਾਲ"
+
+#: crates/desk-ui/src/pattern_field.rs:56
+msgid "Era"
+msgstr "ਯੁੱਗ"
+
+#: crates/desk-ui/src/pattern_field.rs:57
+msgid "Day of Year"
+msgstr "ਸਾਲ ਦਾ ਦਿਨ"
+
+#: crates/desk-ui/src/pattern_field.rs:58
+msgid "Week of Year"
+msgstr "ਸਾਲ ਦਾ ਹਫ਼ਤਾ"
+
+#: crates/desk-ui/src/pattern_field.rs:59
+msgid "Week of Month"
+msgstr "ਮਹੀਨੇ ਦਾ ਹਫ਼ਤਾ"
+
+#: crates/desk-ui/src/pattern_field.rs:60
+msgid "Day of Week in Month"
+msgstr "ਮਹੀਨੇ ਵਿੱਚ ਹਫ਼ਤੇ ਦਾ ਦਿਨ"
+
+#: crates/desk-ui/src/pattern_field.rs:61
+msgid "Hour"
+msgstr "ਘੰਟਾ"
+
+#: crates/desk-ui/src/pattern_field.rs:62
+msgid "Minute"
+msgstr "ਮਿੰਟ"
+
+#: crates/desk-ui/src/pattern_field.rs:63
+msgid "Second"
+msgstr "ਸਕਿੰਟ"
+
+#: crates/desk-ui/src/pattern_field.rs:64
+msgid "AM/PM"
+msgstr "AM/PM"
+
+#: crates/desk-ui/src/pattern_field.rs:84
+#: crates/desk-ui/src/pattern_field.rs:150
+msgid "Integers"
+msgstr "ਪੂਰਨ ਅੰਕ"
+
+#: crates/desk-ui/src/pattern_field.rs:88
+#: crates/desk-ui/src/pattern_field.rs:174
+#: crates/desk-ui/src/pattern_field.rs:177
+msgid "Space"
+msgstr "ਖਾਲੀ ਥਾਂ"
+
+#: crates/desk-ui/src/pattern_field.rs:94
+#: crates/desk-ui/src/pattern_field.rs:179
+msgid "Cell Text"
+msgstr "ਸੈੱਲ ਦਾ ਟੈਕਸਟ"
+
+#: crates/desk-ui/src/pattern_field.rs:202
+msgid "Add Digit"
+msgstr "ਅੰਕ ਜੋੜੋ"
+
+#: crates/desk-ui/src/pattern_field.rs:203
+msgid "Remove Digit"
+msgstr "ਅੰਕ ਹਟਾਓ"
+
+#: crates/desk-ui/src/pattern_field.rs:237
+msgid "Hide Separator"
+msgstr "ਵੱਖਰੇਵਾਂ ਲੁਕਾਓ"
+
+#: crates/desk-ui/src/pattern_field.rs:239
+msgid "Show Separator"
+msgstr "ਵੱਖਰੇਵਾਂ ਵੇਖਾਓ"
+
+#: crates/desk-ui/src/pattern_field.rs:244
+msgid "Show Zeros for Unused Digits"
+msgstr "ਨਾ ਵਰਤੇ ਅੰਕਾਂ ਲਈ ਸਿਫ਼ਰ ਵੇਖਾਓ"
+
+#: crates/desk-ui/src/pattern_field.rs:245
+msgid "Use Spaces for Unused Digits"
+msgstr "ਨਾ ਵਰਤੇ ਅੰਕਾਂ ਲਈ ਖਾਲੀ ਥਾਂ ਵਰਤੋ"
+
+#: crates/desk-ui/src/pattern_field.rs:274
+msgid "Show Trailing Zeros"
+msgstr "ਅਖੀਰਲੇ ਸਿਫ਼ਰ ਵੇਖਾਓ"
+
+#: crates/desk-ui/src/pattern_field.rs:279
+msgid "Use Spaces for Trailing Zeros"
+msgstr "ਅਖੀਰਲੇ ਸਿਫ਼ਰਾਂ ਲਈ ਖਾਲੀ ਥਾਂ ਵਰਤੋ"
+
+#: crates/desk-ui/src/pattern_field.rs:393
+msgid "Drag the pieces or type here to change the format"
+msgstr "ਫਾਰਮੈਟ ਬਦਲਣ ਲਈ ਹਿੱਸੇ ਖਿੱਚੋ ਜਾਂ ਇੱਥੇ ਲਿਖੋ"
+
+#: crates/desk-ui/src/pattern_field.rs:630
+msgid "Number of Digits"
+msgstr "ਅੰਕਾਂ ਦੀ ਗਿਣਤੀ"
+
 #: crates/desk-ui/src/phonetic_popover.rs:26
 msgid "Hiragana"
 msgstr "ਹਿਰਾਗਾਨਾ"
@@ -9293,6 +9446,10 @@ msgid ""
 "The document has no images, movies or audio whose file size can be reduced."
 msgstr ""
 "ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਕੋਈ ਅਜਿਹੇ ਚਿੱਤਰ, ਫ਼ਿਲਮਾਂ ਜਾਂ ਆਡੀਓ ਨਹੀਂ ਜਿਨ੍ਹਾਂ ਦਾ ਫ਼ਾਈਲ ਆਕਾਰ ਘਟਾਇਆ ਜਾ ਸਕੇ।"
+
+#: crates/desk-ui/src/reduce.rs:549
+msgid "_OK"
+msgstr "ਠੀਕ ਹੈ (_O)"
 
 #: crates/desk-ui/src/reduce.rs:556
 msgid "Images, movies and audio are made smaller; Undo brings them back."
@@ -10433,6 +10590,10 @@ msgstr "ਟਿੱਪਣੀ ਹਿਲਾਓ"
 #: crates/desk-ui/src/surface_comments.rs:446
 msgid "Use the arrow keys"
 msgstr "ਤੀਰ ਕੁੰਜੀਆਂ ਵਰਤੋ"
+
+#: crates/desk-ui/src/tab_stops.rs:44
+msgid "Decimal"
+msgstr "ਦਸ਼ਮਲਵ"
 
 #: crates/desk-ui/src/tab_stops.rs:51
 msgid "Dots"
@@ -12262,6 +12423,15 @@ msgstr ""
 "Desk Writer OpenDocument ਟੈਕਸਟ (.odt), Pages ਦਸਤਾਵੇਜ਼ (.pages) ਅਤੇ Word ਦਸਤਾਵੇਜ਼ "
 "(.docx) ਖੋਲ੍ਹਦਾ ਹੈ।"
 
+#~ msgid "Day"
+#~ msgstr "ਦਿਨ"
+
+#~ msgid "Weekday"
+#~ msgstr "ਹਫ਼ਤੇ ਦਾ ਦਿਨ"
+
+#~ msgid "Month Name"
+#~ msgstr "ਮਹੀਨੇ ਦਾ ਨਾਂ"
+
 #, fuzzy
 #~ msgid "_Headers"
 #~ msgstr "ਹੈਡਰ"
@@ -12283,9 +12453,6 @@ msgstr ""
 
 #~ msgid "Justified"
 #~ msgstr "ਦੋਵੇਂ ਪਾਸੇ ਇਕਸਾਰ"
-
-#~ msgid "Cell Text"
-#~ msgstr "ਸੈੱਲ ਦਾ ਟੈਕਸਟ"
 
 #, fuzzy
 #~ msgid "Bigger"

@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Store the approved pictures of the formulas and the charts (B-272) (#667)
+
+##### What this changes
+
+The pictures of the formulas, the cells, the settings of Desk Tables and the charts are in docs/mockups with their rows, now that the maker approved them. The parts that build those screens have their reference in the repository.
+The register of decisions shows as current, with no mark, the decisions of the phases up to C3 that were assumed. The maker agreed with them on 27 December.
+
+##### Inventory rows and decisions
+
+- B-272 closes.
+- D-281 records the approval of the formulas, the cells and the settings.
+- D-282 records the approval of the charts.
+- The mark leaves 126 decisions up to D-212. Seven of them are older than the lists that the maker received: D-041, D-042, D-044, D-048, D-055, D-056 and D-057.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The check of the mockups passes: each row has its picture, and each picture has its row.
+- No code changes, so no test of the apps was run for this change.
+
+##### Risk of merging
+
+- Low. Only pictures and records change.
+
+##### Left undone
+
+- The programs that draw these pictures come with the parts of phase C5 that follow, with the reviews of the rows of the inventory.
+- The row Hidden Data of a chart enters in phase T2 (T118). The chart that keeps its link to a spreadsheet enters in phase X1 (B-014).
+- The decisions of phases C4 to C6 wait for a list of their own.
+
+##### Records updated
+
+- docs/mockups, the register of decisions and the backlog.
+
 #### Give the Cell tab the options of each data format (B-122) (#666)
 
 ##### What this changes

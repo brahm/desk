@@ -26,6 +26,7 @@ pub static WORDS: Words = Words {
     weekday_date: "{y}-{mm}-{dd}, {wd}",
     clock: "{h}:{min} {ap}",
     day_periods: ["priešpiet", "popiet"],
+    eras: ["pr. Kr.", "po Kr."],
     true_word: "TIESA",
     false_word: "NETIESA",
     plural: lithuanian,

@@ -26,6 +26,7 @@ pub static WORDS: Words = Words {
     weekday_date: "{wd}, {d} {mon} {y} р.",
     clock: "{h}:{min} {ap}",
     day_periods: ["дп", "пп"],
+    eras: ["до н. е.", "н. е."],
     true_word: "ІСТИНА",
     false_word: "ХИБНІСТЬ",
     plural: east_slavic,

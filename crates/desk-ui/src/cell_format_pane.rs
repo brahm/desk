@@ -12,7 +12,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::table::{
     CURRENCIES, CustomFormat, DateStyle, DurationStyle, DurationUnit, Format, FractionPrecision,
-    Locale, Negative, TimeStyle, Value,
+    Locale, Negative, PatternKind, TimeStyle, Value,
 };
 use gtk::{gio, glib};
 
@@ -46,7 +46,7 @@ const NEGATIVES: [(Negative, &str); 4] = [
 ];
 
 /// How exact a fraction can be.
-const ACCURACIES: [(FractionPrecision, &str); 9] = [
+pub(crate) const ACCURACIES: [(FractionPrecision, &str); 9] = [
     (FractionPrecision::UpTo(1), n_("Up to 1 Digit (3/4)")),
     (FractionPrecision::UpTo(2), n_("Up to 2 Digits (23/40)")),
     (FractionPrecision::UpTo(3), n_("Up to 3 Digits (487/853)")),
@@ -77,7 +77,7 @@ const DURATIONS: [DurationStyle; 3] = [
 
 /// Seven past seven in the evening of 5 January 2014, which the menus of
 /// the date and of the time write in each form.
-const SAMPLE_DATE: f64 = 41_644.0 + 68_889.0 / 86_400.0;
+pub(crate) const SAMPLE_DATE: f64 = 41_644.0 + 68_889.0 / 86_400.0;
 
 /// Automatic decimals, as the row counts them.
 const AUTO: f64 = -1.0;
@@ -185,7 +185,7 @@ fn shared<T: PartialEq>(formats: &[Format], read: impl Fn(&Format) -> Option<T>)
         .then_some(first)
 }
 
-fn strings(names: &[String]) -> gtk::StringList {
+pub(crate) fn strings(names: &[String]) -> gtk::StringList {
     let names: Vec<&str> = names.iter().map(String::as_str).collect();
     gtk::StringList::new(&names)
 }
@@ -195,6 +195,34 @@ fn combo(title: &str, names: &[String]) -> rows::ComboRow {
         .title(title)
         .model(&strings(names))
         .build()
+}
+
+/// The currencies by name and sign: that of the region, then the others
+/// by their names.
+pub(crate) fn named_currencies(locale: &Locale) -> Vec<(String, String)> {
+    let named = |name: &str, sign: &str| {
+        let name = glib::dgettext(Some("iso_4217"), name);
+        (format!("{name} ({sign})"), sign.to_owned())
+    };
+    let mut all: Vec<(String, String)> = CURRENCIES
+        .iter()
+        .filter(|c| c.code != locale.money)
+        .map(|c| named(c.name, c.sign_in(locale)))
+        .collect();
+    all.sort_by_key(|(name, _)| name.to_lowercase());
+    if let Some(own) = desk_model::table::currency(locale.money) {
+        all.insert(0, named(own.name, &locale.currency));
+    }
+    all
+}
+
+/// The value on which a custom format shows how it writes (NS-0392).
+pub(crate) fn sample_of(kind: PatternKind) -> Value {
+    match kind {
+        PatternKind::Number => Value::Number(1234.0),
+        PatternKind::Date => Value::Date(SAMPLE_DATE),
+        PatternKind::Text => Value::Text(tr("Sample Text")),
+    }
 }
 
 /// A line between the parts of a menu.
@@ -621,23 +649,7 @@ impl FormatRows {
             other.into(),
         );
         if self.signs_for.borrow().as_ref() != Some(&made_for) {
-            let named = |name: &str, sign: &str| {
-                let name = glib::dgettext(Some("iso_4217"), name);
-                format!("{name} ({sign})")
-            };
-            let mut all: Vec<(String, String)> = CURRENCIES
-                .iter()
-                .filter(|c| c.code != locale.money)
-                .map(|c| (c.name, c.sign_in(locale)))
-                .map(|(name, sign)| (named(name, sign), sign.to_owned()))
-                .collect();
-            all.sort_by_key(|(name, _)| name.to_lowercase());
-            if let Some(own) = desk_model::table::currency(locale.money) {
-                all.insert(
-                    0,
-                    (named(own.name, &locale.currency), locale.currency.clone()),
-                );
-            }
+            let mut all = named_currencies(locale);
             if !known {
                 all.push((other.to_owned(), other.to_owned()));
             }
@@ -882,13 +894,7 @@ impl FormatRows {
         let custom = kind.filter(|f| matches!(f, Format::Custom(_)));
         rows::Row::show(&self.sample, custom.is_some());
         if let Some(format @ Format::Custom(own)) = custom {
-            let sample = if own.pattern.contains('@') {
-                Value::Text(tr("Text"))
-            } else if desk_model::table::is_date_pattern(&own.pattern) {
-                Value::Date(SAMPLE_DATE)
-            } else {
-                Value::Number(1234.0)
-            };
+            let sample = sample_of(own.kind());
             let text = format.show(&sample, &locale).text;
             self.sample.set_subtitle(&glib::markup_escape_text(&text));
         }

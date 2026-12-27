@@ -26,6 +26,7 @@ pub static WORDS: Words = Words {
     weekday_date: "{wd} {d}. {m}. {y}",
     clock: "{h}:{min} {ap}",
     day_periods: ["AM", "PM"],
+    eras: ["pred Kr.", "po Kr."],
     true_word: "PRAVDA",
     false_word: "NEPRAVDA",
     plural: czech,

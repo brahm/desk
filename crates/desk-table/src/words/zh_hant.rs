@@ -26,6 +26,7 @@ pub static WORDS: Words = Words {
     weekday_date: "{y}年{m}月{d}日{wd}",
     clock: "{ap}{h}:{min}",
     day_periods: ["上午", "下午"],
+    eras: ["西元前", "西元"],
     true_word: "TRUE",
     false_word: "FALSE",
     plural: one_form,

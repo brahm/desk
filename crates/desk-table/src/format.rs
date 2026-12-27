@@ -9,6 +9,7 @@ use std::sync::Arc;
 use desk_formula::{Value, date_from_days, days_from_date};
 
 use crate::cell::{Content, Num};
+use crate::pattern::{Pattern, PatternKind, Piece, read_date, write_date};
 use crate::words::{Words, of_tag, words_of};
 
 /// How negative numbers are written.
@@ -285,9 +286,16 @@ pub struct CustomFormat {
     pub name: String,
     /// The pattern, in the syntax of spreadsheets: `#,##0.00 "kg"` for
     /// numbers, with sections for negatives and zero after semicolons and
-    /// conditions such as `[>1000]`; `dd/MM/yyyy HH:mm` for dates; and
-    /// `@` for the text of a text format.
+    /// rules such as `[>1000]`; `dd/MM/yyyy HH:mm` for dates; and `@` for
+    /// the text of a text format. [`Pattern`] has its pieces.
     pub pattern: Arc<str>,
+}
+
+impl CustomFormat {
+    /// What it writes.
+    pub fn kind(&self) -> PatternKind {
+        crate::pattern::kind_of(&self.pattern)
+    }
 }
 
 /// How a cell writes its value (TAB-28).
@@ -390,6 +398,9 @@ pub struct Locale {
     pub day_first: bool,
     /// What separates the day, the month and the year of a short date.
     pub date_separator: char,
+    /// The day that starts a week, from 0 for Sunday, and how many days of
+    /// a year its first week has at least.
+    pub week: (u8, u8),
     /// Whether short dates start with the year, as 2009-01-06.
     pub year_first: bool,
     /// The words of the language: months, days, durations, true and
@@ -690,6 +701,29 @@ pub const REGIONS: &[Place] = &[
     Place { code: "ZW", name: "Zimbabwe", continent: Continent::Africa, decimal: '.', group: ',', day_first: false, year_first: true, separator: '-', currency: "ZWG", money: "ZWG" },
 ];
 
+/// How the weeks of a region are counted (CLDR 49, where those of Iceland
+/// start on Sunday): the day that starts them, from 0 for Sunday, and how
+/// many days of a year the first has at least.
+fn week_of(region: &str) -> (u8, u8) {
+    const SUNDAY: &str = "AG AS BD BR BS BT BW BZ CA CO DM DO ET GT GU HK HN ID IL IN IS JM JP \
+        KE KH KR LA MH MM MO MT MX MZ NI NP PA PE PH PK PR PT PY SA SG SV TH TT TW US VE VI WS YE \
+        ZA ZW";
+    const SATURDAY: &str = "AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY";
+    const FOUR_DAYS: &str = "AD AT AX BE BG CH CZ DE DK EE ES FI FJ FO FR GB GF GG GI GP GR HU IE \
+        IM IS IT JE LI LT LU MC MQ NL NO PL PT RE RU SE SJ SK SM VA";
+    let has = |list: &str| list.split(' ').any(|code| code == region);
+    let first = if has(SUNDAY) {
+        0
+    } else if has(SATURDAY) {
+        6
+    } else if region == "MV" {
+        5
+    } else {
+        1
+    };
+    (first, if has(FOUR_DAYS) { 4 } else { 1 })
+}
+
 impl Locale {
     /// Brazilian Portuguese.
     pub fn pt_br() -> Self {
@@ -720,6 +754,7 @@ impl Locale {
             money: region.money,
             day_first: region.day_first,
             date_separator: region.separator,
+            week: week_of(region.code),
             year_first: region.year_first,
             words,
         }
@@ -730,49 +765,13 @@ impl Locale {
     /// date fields of the text are (EST-27, PXV-09). Unlike the patterns of
     /// cells, a lone `y` is the whole year.
     pub fn date(&self, days: f64, pattern: &str) -> String {
-        let with_day = has_day(pattern);
-        let chars: Vec<char> = pattern.chars().collect();
-        let mut out = String::new();
-        // The symbols since the last quoted text.
-        let mut symbols = String::new();
-        let mut i = 0;
-        while i < chars.len() {
-            let c = chars[i];
-            if c == '\'' {
-                out += &custom_date(days, &std::mem::take(&mut symbols), self, with_day);
-                // Quoted text, where '' is a quote, inside quotes or out.
-                if chars.get(i + 1) == Some(&'\'') {
-                    out.push('\'');
-                    i += 2;
-                    continue;
-                }
-                let mut j = i + 1;
-                while j < chars.len() {
-                    if chars[j] == '\'' {
-                        if chars.get(j + 1) == Some(&'\'') {
-                            out.push('\'');
-                            j += 2;
-                            continue;
-                        }
-                        break;
-                    }
-                    out.push(chars[j]);
-                    j += 1;
-                }
-                i = j + 1;
-                continue;
+        let mut pieces = read_date(pattern);
+        for piece in &mut pieces {
+            if let Piece::Date('y', n @ 1) = piece {
+                *n = 4;
             }
-            let lone =
-                c == 'y' && (i == 0 || chars[i - 1] != 'y') && chars.get(i + 1) != Some(&'y');
-            if lone {
-                symbols.push_str("yyyy");
-            } else {
-                symbols.push(c);
-            }
-            i += 1;
         }
-        out += &custom_date(days, &symbols, self, with_day);
-        out
+        write_date(days, &pieces, self)
     }
 
     /// The locale of the system: the words of its language, and the numbers,
@@ -825,7 +824,7 @@ pub struct Shown {
     pub left_symbol: Option<String>,
 }
 
-fn digits_with_groups(int_part: &str, group: Option<char>) -> String {
+pub(crate) fn digits_with_groups(int_part: &str, group: Option<char>) -> String {
     let Some(g) = group else {
         return int_part.to_owned();
     };
@@ -842,13 +841,22 @@ fn digits_with_groups(int_part: &str, group: Option<char>) -> String {
 
 /// A number with a fixed or the shortest number of decimals, without its
 /// sign.
-fn plain_number(n: f64, decimals: Option<u8>, thousands: bool, locale: &Locale) -> String {
+pub(crate) fn plain_number(
+    n: f64,
+    decimals: Option<u8>,
+    thousands: bool,
+    locale: &Locale,
+) -> String {
     let n = n.abs();
     let s = match decimals {
         Some(d) => {
             // A number has about 15 digits: those past them would be of
             // how it is stored, and are zeros instead.
-            let whole = if n < 1.0 { 0 } else { n.log10() as usize + 1 };
+            let whole = if n < 1.0 {
+                0
+            } else {
+                (n.log10() as usize).saturating_add(1)
+            };
             let known = usize::from(d).min(15_usize.saturating_sub(whole));
             let mut s = format!("{n:.known$}");
             if known < usize::from(d) {
@@ -880,7 +888,7 @@ fn plain_number(n: f64, decimals: Option<u8>, thousands: bool, locale: &Locale) 
     out
 }
 
-fn scientific(n: f64, decimals: Option<u8>, locale: &Locale) -> String {
+pub(crate) fn scientific(n: f64, decimals: Option<u8>, locale: &Locale) -> String {
     let s = format!("{:.*E}", decimals.map_or(14, usize::from), n);
     let (mut mantissa, exp) = s.split_once('E').unwrap_or((&s, "0"));
     if decimals.is_none() && mantissa.contains('.') {
@@ -907,9 +915,10 @@ fn signed(body: String, negative: bool, style: Negative) -> (String, bool) {
     }
 }
 
-fn fraction(n: f64, precision: FractionPrecision) -> String {
-    let negative = n < 0.0;
-    let n = n.abs();
+/// A number that is not negative as a whole part and a fraction: 1.5 is
+/// (1, 1, 2). Halves, quarters and the rest keep their name: 2/4, and not
+/// 1/2. The whole part has no limit.
+pub(crate) fn fraction_parts(n: f64, precision: FractionPrecision) -> (f64, u64, u64) {
     let whole = n.trunc();
     let frac = n - whole;
     let (num, den) = match precision {
@@ -924,24 +933,24 @@ fn fraction(n: f64, precision: FractionPrecision) -> String {
                     best = (num, den, err);
                 }
             }
-            (best.0, best.1)
+            let shared = gcd(best.0, best.1).max(1);
+            (best.0 / shared, best.1 / shared)
         }
     };
-    let (mut whole, mut num) = (whole as u64, num);
     if num == den {
-        whole += 1;
-        num = 0;
+        (whole + 1.0, 0, den)
+    } else {
+        (whole, num, den)
     }
-    // Halves, quarters and the rest keep their name: 2/4, and not 1/2.
-    let g = match precision {
-        FractionPrecision::Exactly(_) => 1,
-        FractionPrecision::UpTo(_) => gcd(num, den).max(1),
-    };
-    let sign = if negative { "-" } else { "" };
-    match (whole, num) {
-        (w, 0) => format!("{sign}{w}"),
-        (0, n) => format!("{sign}{}/{}", n / g, den / g),
-        (w, n) => format!("{sign}{w} {}/{}", n / g, den / g),
+}
+
+fn fraction(n: f64, precision: FractionPrecision) -> String {
+    let (whole, num, den) = fraction_parts(n.abs(), precision);
+    let sign = if n < 0.0 { "-" } else { "" };
+    match num {
+        0 => format!("{sign}{whole}"),
+        _ if whole == 0.0 => format!("{sign}{num}/{den}"),
+        _ => format!("{sign}{whole} {num}/{den}"),
     }
 }
 
@@ -981,7 +990,7 @@ fn date_by_template(days: f64, template: &str, locale: &Locale) -> String {
     let (y, m, d) = date_from_days(day as i64);
     let words = locale.words;
     let month = (m as usize).saturating_sub(1).min(11);
-    let weekday = ((day as i64 + 6).rem_euclid(7)) as usize;
+    let weekday = (((day as i64).rem_euclid(7) + 6) % 7) as usize;
     let seconds = ((days - day) * 86_400.0).round() as i64;
     let (h, min, s) = (seconds / 3600 % 24, seconds / 60 % 60, seconds % 60);
     let mut out = String::new();
@@ -1086,333 +1095,6 @@ fn duration_text(
     out
 }
 
-/// The tag of a custom pattern that shows a number in hundreds.
-pub const HUNDREDS: &str = "[Hundreds]";
-
-/// The tag of a custom pattern that shows a number in percent, without
-/// the sign that `%` adds.
-pub const PERCENT: &str = "[Percent]";
-
-/// A number written by a custom pattern (TAB-29).
-fn custom_number(n: f64, pattern: &str, locale: &Locale) -> (String, bool) {
-    let sections: Vec<&str> = split_sections(pattern);
-    // Conditions such as [>1000] pick a section; otherwise the second
-    // section is for negatives and the third for zero.
-    let mut chosen = None;
-    for s in &sections {
-        if let Some(rest) = s.strip_prefix('[')
-            && let Some((cond, body)) = rest.split_once(']')
-            && let Some(ok) = condition(cond, n)
-        {
-            if ok {
-                chosen = Some((body, false));
-                break;
-            }
-            continue;
-        }
-    }
-    let (section, abs) = chosen.unwrap_or_else(|| {
-        let plain: Vec<&str> = sections
-            .iter()
-            .copied()
-            .filter(|s| !has_condition(s))
-            .collect();
-        match (plain.len(), n) {
-            (0, _) => ("General", false),
-            (3.., 0.0) => (plain[2], true),
-            (2.., x) if x < 0.0 => (plain[1], true),
-            _ => (plain[0], false),
-        }
-    });
-    let red = section.contains("[Red]") || section.contains("[Vermelho]");
-    let section = section.replace("[Red]", "").replace("[Vermelho]", "");
-    let mut value = if abs { n.abs() } else { n };
-    // The scales of Pages 15.4 that have no symbol of their own in the
-    // pattern: hundreds, and percent without the sign (PXV-18).
-    let mut section = section.as_str().to_owned();
-    for (tag, by) in [(HUNDREDS, 0.01), (PERCENT, 100.0)] {
-        if section.contains(tag) {
-            section = section.replace(tag, "");
-            value *= by;
-        }
-    }
-    (number_by_pattern(value, &section, locale), red)
-}
-
-fn split_sections(pattern: &str) -> Vec<&str> {
-    let mut out = Vec::new();
-    let mut start = 0;
-    let mut quoted = false;
-    for (i, c) in pattern.char_indices() {
-        match c {
-            '"' => quoted = !quoted,
-            ';' if !quoted => {
-                out.push(&pattern[start..i]);
-                start = i + 1;
-            }
-            _ => {}
-        }
-    }
-    out.push(&pattern[start..]);
-    out
-}
-
-fn has_condition(section: &str) -> bool {
-    section
-        .strip_prefix('[')
-        .and_then(|rest| rest.split_once(']'))
-        .is_some_and(|(cond, _)| condition(cond, 0.0).is_some())
-}
-
-fn condition(cond: &str, n: f64) -> Option<bool> {
-    let ops = [">=", "<=", "<>", ">", "<", "="];
-    let op = ops.iter().find(|op| cond.starts_with(**op))?;
-    let v: f64 = cond[op.len()..].trim().replace(',', ".").parse().ok()?;
-    Some(match *op {
-        ">=" => n >= v,
-        "<=" => n <= v,
-        "<>" => n != v,
-        ">" => n > v,
-        "<" => n < v,
-        _ => n == v,
-    })
-}
-
-fn number_by_pattern(n: f64, pattern: &str, locale: &Locale) -> String {
-    if pattern.trim().eq_ignore_ascii_case("general") {
-        return plain_number(n, None, false, locale);
-    }
-    // Literal text before and after the digits.
-    let mut prefix = String::new();
-    let mut suffix = String::new();
-    let mut digits = String::new();
-    let mut chars = pattern.chars().peekable();
-    let mut seen_digits = false;
-    let mut scientific_at = false;
-    while let Some(c) = chars.next() {
-        let lit = |s: &mut String, prefix: &mut String, suffix: &mut String, seen: bool| {
-            if seen {
-                suffix.push_str(s);
-            } else {
-                prefix.push_str(s);
-            }
-        };
-        match c {
-            '"' => {
-                let mut s = String::new();
-                for d in chars.by_ref() {
-                    if d == '"' {
-                        break;
-                    }
-                    s.push(d);
-                }
-                lit(&mut s, &mut prefix, &mut suffix, seen_digits);
-            }
-            '\\' => {
-                let mut s = chars.next().map(String::from).unwrap_or_default();
-                lit(&mut s, &mut prefix, &mut suffix, seen_digits);
-            }
-            '#' | '0' | '?' | ',' | '.' if !seen_digits || suffix.is_empty() => {
-                seen_digits = true;
-                digits.push(c);
-            }
-            // E+00 after the digits writes the number in scientific
-            // notation (PXV-18).
-            'E' if seen_digits
-                && suffix.is_empty()
-                && !scientific_at
-                && matches!(chars.peek(), Some('+' | '-')) =>
-            {
-                chars.next();
-                while chars.next_if(|d| matches!(d, '0' | '#')).is_some() {}
-                scientific_at = true;
-            }
-            c => {
-                let mut s = c.to_string();
-                lit(&mut s, &mut prefix, &mut suffix, seen_digits);
-            }
-        }
-    }
-    if digits.is_empty() {
-        return format!("{prefix}{suffix}");
-    }
-    let mut value = n;
-    if prefix.contains('%') || suffix.contains('%') {
-        value *= 100.0;
-    }
-    // Commas after the last digit scale by thousands (TAB-29).
-    let trailing = digits.len() - digits.trim_end_matches(',').len();
-    let digits = digits.trim_end_matches(',');
-    value /= 1000f64.powi(trailing as i32);
-    let (int_pat, frac_pat) = digits.split_once('.').unwrap_or((digits, ""));
-    let decimals = frac_pat
-        .chars()
-        .filter(|c| matches!(c, '0' | '#' | '?'))
-        .count();
-    if scientific_at {
-        let sign = if value < 0.0 { "-" } else { "" };
-        let s = scientific(value.abs(), Some(decimals.min(15) as u8), locale);
-        return format!("{prefix}{sign}{s}{suffix}");
-    }
-    let min_decimals = frac_pat.chars().filter(|c| *c == '0').count();
-    let grouped = int_pat.contains(',');
-    let min_int = int_pat.chars().filter(|c| *c == '0').count();
-    let s = format!("{:.*}", decimals, value.abs());
-    let (ip, fp) = s.split_once('.').unwrap_or((&s, ""));
-    let mut fp = fp.to_owned();
-    while fp.len() > min_decimals && fp.ends_with('0') {
-        fp.pop();
-    }
-    // The zeros the pattern asks for, put at once: one at a time, a long
-    // pattern from a file took quadratic time.
-    let ip = ip.trim_start_matches('0');
-    let ip = "0".repeat(min_int.saturating_sub(ip.len())) + ip;
-    let mut out = digits_with_groups(&ip, grouped.then_some(locale.group));
-    if !fp.is_empty() {
-        out.push(locale.decimal);
-        out.push_str(&fp);
-    }
-    let sign = if value < 0.0 && !out.chars().all(|c| c == '0' || c == locale.decimal) {
-        "-"
-    } else {
-        ""
-    };
-    format!("{prefix}{sign}{out}{suffix}")
-}
-
-/// Whether a pattern of a date has its day, outside quoted text: a month
-/// beside a day is declined in some languages.
-fn has_day(pattern: &str) -> bool {
-    let mut quoted = false;
-    pattern.chars().any(|c| {
-        if c == '\'' {
-            quoted = !quoted;
-        }
-        !quoted && c == 'd'
-    })
-}
-
-/// A date written by a custom pattern such as `dd/MM/yyyy HH:mm`
-/// (TAB-30), with the months declined when `with_day`.
-fn custom_date(days: f64, pattern: &str, locale: &Locale, with_day: bool) -> String {
-    let day = days.floor();
-    let (y, m, d) = date_from_days(day as i64);
-    let seconds = ((days - day) * 86_400.0).round() as i64;
-    let (h, mi, s) = (seconds / 3600 % 24, seconds / 60 % 60, seconds % 60);
-    let words = locale.words;
-    let weekday = ((day as i64 + 6).rem_euclid(7)) as usize;
-    let month = (m as usize).saturating_sub(1).min(11);
-    let mut out = String::new();
-    let chars: Vec<char> = pattern.chars().collect();
-    let mut i = 0;
-    while i < chars.len() {
-        let c = chars[i];
-        let mut n = 1;
-        while i + n < chars.len() && chars[i + n] == c {
-            n += 1;
-        }
-        match c {
-            'y' => {
-                out += &if n <= 2 {
-                    format!("{:02}", y % 100)
-                } else {
-                    format!("{y:04}")
-                }
-            }
-            'M' => {
-                out += &match n {
-                    1 => m.to_string(),
-                    2 => format!("{m:02}"),
-                    3 => words.short_months[month].to_owned(),
-                    // The month declined, or with its preposition, only
-                    // beside a day: "18 ноября", but "ноябрь 2026".
-                    _ if with_day => words.months_of[month].to_owned(),
-                    _ => words.months[month].to_owned(),
-                }
-            }
-            'd' => {
-                out += &if n == 1 {
-                    d.to_string()
-                } else {
-                    format!("{d:02}")
-                }
-            }
-            'E' => {
-                out += if n <= 3 {
-                    words.short_weekdays[weekday]
-                } else {
-                    words.weekdays[weekday]
-                }
-            }
-            'H' => {
-                out += &if n == 1 {
-                    h.to_string()
-                } else {
-                    format!("{h:02}")
-                }
-            }
-            'h' => {
-                let h12 = if h % 12 == 0 { 12 } else { h % 12 };
-                out += &if n == 1 {
-                    h12.to_string()
-                } else {
-                    format!("{h12:02}")
-                }
-            }
-            'm' => {
-                out += &if n == 1 {
-                    mi.to_string()
-                } else {
-                    format!("{mi:02}")
-                }
-            }
-            's' => {
-                out += &if n == 1 {
-                    s.to_string()
-                } else {
-                    format!("{s:02}")
-                }
-            }
-            'a' => out += words.day_periods[usize::from(h >= 12)],
-            '\'' => {
-                let mut j = i + 1;
-                while j < chars.len() && chars[j] != '\'' {
-                    out.push(chars[j]);
-                    j += 1;
-                }
-                i = j + 1;
-                continue;
-            }
-            _ => {
-                for _ in 0..n {
-                    out.push(c);
-                }
-            }
-        }
-        i += n;
-    }
-    out
-}
-
-/// Whether a custom pattern writes dates: letters of dates outside
-/// quotes and brackets. E+00 is the scientific notation of a number.
-pub fn is_date_pattern(pattern: &str) -> bool {
-    let mut quoted = false;
-    let mut bracket = false;
-    let mut chars = pattern.chars().peekable();
-    while let Some(c) = chars.next() {
-        match c {
-            '\'' | '"' => quoted = !quoted,
-            'E' if matches!(chars.peek(), Some('+' | '-')) => {}
-            '[' if !quoted => bracket = true,
-            ']' if !quoted => bracket = false,
-            'y' | 'd' | 'M' | 'H' | 'E' if !quoted && !bracket => return true,
-            _ => {}
-        }
-    }
-    false
-}
-
 impl Format {
     /// Whether the format writes numbers, so that typed numbers stay
     /// numbers.
@@ -1439,7 +1121,10 @@ impl Format {
             }
             Value::Text(t) => {
                 let text = match self {
-                    Self::Custom(c) if c.pattern.contains('@') => c.pattern.replace('@', t),
+                    Self::Custom(c) => match Pattern::read(&c.pattern) {
+                        pattern if pattern.kind == PatternKind::Text => pattern.text(t),
+                        _ => t.clone(),
+                    },
                     _ => t.clone(),
                 };
                 return Shown {
@@ -1463,8 +1148,8 @@ impl Format {
                 return numeric(
                     match self {
                         Self::DateTime { date, time } => date_text(*d, *date, *time, locale),
-                        Self::Custom(c) if is_date_pattern(&c.pattern) => {
-                            custom_date(*d, &c.pattern, locale, has_day(&c.pattern))
+                        Self::Custom(c) if c.kind() == PatternKind::Date => {
+                            Pattern::read(&c.pattern).date(*d, locale)
                         }
                         _ => {
                             let time = if d.fract() == 0.0 {
@@ -1570,14 +1255,21 @@ impl Format {
                 numeric(if n < 0.0 { format!("-{s}") } else { s }, false)
             }
             Self::Custom(c) => {
-                if is_date_pattern(&c.pattern) {
-                    return numeric(
-                        custom_date(n, &c.pattern, locale, has_day(&c.pattern)),
+                let pattern = Pattern::read(&c.pattern);
+                match pattern.kind {
+                    PatternKind::Date => numeric(pattern.date(n, locale), false),
+                    PatternKind::Text => numeric(
+                        pattern.text(&Self::Automatic.show(value, locale).text),
                         false,
-                    );
+                    ),
+                    PatternKind::Number => {
+                        let (left_symbol, text, red) = pattern.number(n, locale);
+                        Shown {
+                            left_symbol,
+                            ..numeric(text, red)
+                        }
+                    }
                 }
-                let (text, red) = custom_number(n, &c.pattern, locale);
-                numeric(text, red)
             }
         }
     }

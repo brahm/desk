@@ -26,6 +26,7 @@ pub static WORDS: Words = Words {
     weekday_date: "{wd}, {d} {mon} {y}",
     clock: "{h}:{min} {ap}",
     day_periods: ["a.m.", "p.m."],
+    eras: ["î.Hr.", "d.Hr."],
     true_word: "ADEVĂRAT",
     false_word: "FALS",
     plural: romanian,
