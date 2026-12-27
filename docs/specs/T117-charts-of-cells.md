@@ -51,8 +51,9 @@ its picture (B-272).
   document reads the cells of the first one. In a document of text or a
   presentation the copy has the values alone, in their formats (NGRF-08).
 - AC-11. A chart with its own data that is pasted on a sheet keeps it (IOP-22).
-- AC-12. The file keeps which cells a chart shows, and other programs see the
-  values that they had when it was saved.
+- AC-12. The file keeps which cells a chart shows. LibreOffice changes the chart
+  with them, and Desk shows the cells of a chart that LibreOffice made (B-357).
+  Other programs see the values that the cells had when the file was saved.
 - AC-13. A chart reads a million cells at most, and those of a document four
   millions. Past that a chart keeps its last values, so that a file cannot hold the
   app.

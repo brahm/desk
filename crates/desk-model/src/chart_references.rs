@@ -82,17 +82,32 @@ impl Document {
         Some((sheet, chart))
     }
 
+    /// The references of a chart of cells, and what they name on its sheet.
+    fn cells_of_chart(&self, id: NodeId) -> Option<(&ChartCells, FormulaNames<'_>)> {
+        let (sheet, chart) = self.chart_on(id)?;
+        let on = self.sheets()?.iter().position(|own| own.id == sheet)?;
+        Some((
+            chart.cells.as_ref()?,
+            self.chart_names(u32::try_from(on).ok()),
+        ))
+    }
+
+    /// Where the cells with the names of the categories of a chart are, by the
+    /// parts of their reference; none for a part that names nothing.
+    pub fn chart_categories_at(&self, id: NodeId) -> Vec<Option<CellsAt>> {
+        let Some((cells, mut names)) = self.cells_of_chart(id) else {
+            return Vec::new();
+        };
+        let categories = cells.categories.iter();
+        categories.map(|one| cells_at(&mut names, one)).collect()
+    }
+
     /// Where the cells of each series of a chart are: empty for a chart with data
     /// of its own.
     pub fn chart_references(&self, id: NodeId) -> Vec<SeriesAt> {
-        let found = self.chart_on(id);
-        let Some((sheet, cells)) =
-            found.and_then(|(sheet, chart)| Some((sheet, chart.cells.as_ref()?)))
-        else {
+        let Some((cells, mut names)) = self.cells_of_chart(id) else {
             return Vec::new();
         };
-        let on = (self.sheets()).and_then(|all| all.iter().position(|own| own.id == sheet));
-        let mut names = self.chart_names(on.and_then(|on| u32::try_from(on).ok()));
         let series = cells.series.iter().map(|series| SeriesAt {
             name: (series.name.as_deref()).and_then(|name| cells_at(&mut names, name)),
             values: (series.values.iter())

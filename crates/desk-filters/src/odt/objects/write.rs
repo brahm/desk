@@ -71,6 +71,8 @@ pub(in crate::odt) struct Exporter<'a> {
     pub fill_images: Vec<odf::FillImage>,
     /// The charts, by the folder of each in the package.
     pub charts: Vec<(String, odf::ChartDocument)>,
+    /// Where the tables are in the sheets of the file, once a chart shows some.
+    places_of_tables: Option<HashMap<NodeId, (String, u32)>>,
     /// The MathML of the equations, by the folder of each (W104).
     pub formulas: Vec<(String, String)>,
     /// The data styles of the cells.
@@ -210,6 +212,7 @@ impl<'a> Exporter<'a> {
             stroke_dashes: Vec::new(),
             fill_images: Vec::new(),
             charts: Vec::new(),
+            places_of_tables: None,
             formulas: Vec::new(),
             data_styles: Vec::new(),
             validations: Default::default(),
@@ -646,7 +649,24 @@ impl<'a> Exporter<'a> {
                     .stories
                     .document
                     .chart_shown(object.id, chart, now, &locale);
-                let written = crate::odt::tables::export_chart(chart, w, h, &locale, &pictures);
+                let mut written = crate::odt::tables::export_chart(chart, w, h, &locale, &pictures);
+                // LibreOffice loses the amounts of error bars, which are in no
+                // sheet, when the rest of the chart is.
+                let amounts = |series: &odf::ChartSeries| {
+                    let mut look = series.look.iter().flat_map(|look| &look.errors);
+                    look.any(|errors| errors.amounts.is_some())
+                };
+                if chart.cells.is_some() && !written.series.iter().any(amounts) {
+                    let document = self.stories.document;
+                    let places = (self.places_of_tables)
+                        .get_or_insert_with(|| crate::odt::sheets::places_of_tables(document));
+                    crate::odt::sheets::link_chart(
+                        document,
+                        places,
+                        (object.id, chart),
+                        &mut written,
+                    );
+                }
                 self.charts.push((href.clone(), written));
                 odf::DrawKind::Object {
                     href,

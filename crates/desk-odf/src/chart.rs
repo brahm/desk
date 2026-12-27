@@ -14,6 +14,7 @@ use crate::draw::{FillImage, Gradient, StrokeDash};
 use crate::error::OdfError;
 use crate::ns::{CHART, DESK, DRAW, OFFICE, STYLE, SVG, TABLE, TEXT};
 use crate::read::Reader;
+use crate::sheet::CellRange;
 use crate::text::Properties;
 use crate::units::{Color, Length};
 use crate::write::VERSION;
@@ -60,6 +61,8 @@ pub struct ChartDocument {
     pub y_title: Option<String>,
     /// The names of the categories.
     pub categories: Vec<String>,
+    /// The cells of a sheet that have those names (B-357).
+    pub category_cells: Vec<CellRange>,
     /// The series.
     pub series: Vec<ChartSeries>,
     /// How it looks.
@@ -215,6 +218,22 @@ pub struct ChartSeries {
     pub points: Vec<Option<Color>>,
     /// How it looks, in the place of its color.
     pub look: Option<SeriesLook>,
+    /// The cells of a sheet that it shows (B-357).
+    pub cells: SeriesCells,
+}
+
+/// The cells of a sheet that a series of a chart shows: none for what is in the
+/// table of the chart alone.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct SeriesCells {
+    /// That of its name.
+    pub name: Vec<CellRange>,
+    /// Those of [`ChartSeries::values`].
+    pub values: Vec<CellRange>,
+    /// Those of [`ChartSeries::x_values`]: none for those of a series before it.
+    pub x_values: Vec<CellRange>,
+    /// Those of [`ChartSeries::sizes`].
+    pub sizes: Vec<CellRange>,
 }
 
 /// The look of a series of a chart and of what goes with it.
@@ -281,6 +300,63 @@ fn cell_ref(s: &str) -> Option<(usize, usize)> {
     Some((col, row))
 }
 
+/// The data table of a chart.
+#[derive(Default)]
+struct Grid {
+    rows: Vec<Vec<Datum>>,
+    marks: Marks,
+    /// Whether its rows are the series, and not its columns: the cells of
+    /// a sheet go on along a row then.
+    across: bool,
+}
+
+/// Where the cells of a sheet are in the table of a chart, by the text that
+/// names them: the column and the row of the first, and how many they are.
+type Marks = HashMap<String, (usize, usize, usize)>;
+
+/// The longest address that is read, as each series may name the same one.
+const MAX_ADDRESS: usize = 1 << 16;
+
+impl Grid {
+    /// The cells of the table that an address names, by column and row, at
+    /// most `limit`: some of the table itself, or those that it has of a sheet.
+    fn cells(&self, address: &str, limit: usize) -> Vec<(usize, usize)> {
+        if address.len() > MAX_ADDRESS {
+            return Vec::new();
+        }
+        let Some(&(col, row, count)) = self.marks.get(address) else {
+            return range(address, &self.rows, limit);
+        };
+        let last = |first: usize, len: usize| first.saturating_add(count.min(limit)).min(len);
+        if self.across {
+            let width = self.rows.get(row).map_or(0, Vec::len);
+            (col..last(col, width)).map(|col| (col, row)).collect()
+        } else {
+            let rows = row..last(row, self.rows.len());
+            rows.map(|row| (col, row)).collect()
+        }
+    }
+}
+
+/// The cells of a sheet that an address names, within what the charts of the
+/// document may still read: none for those of the table of the chart.
+fn on_sheet(address: Option<&str>) -> Vec<CellRange> {
+    let address = address.filter(|address| address.len() <= MAX_ADDRESS);
+    let ranges = address.map(CellRange::parse_list).unwrap_or_default();
+    // A range takes many times the bytes of a short address.
+    let bytes = |range: &CellRange| size_of::<CellRange>() + range.sheet.len();
+    let bytes = ranges.iter().map(bytes).sum();
+    let local = ranges.iter().any(|range| range.sheet == LOCAL_TABLE);
+    if local || bytes > budget::bytes_left() {
+        return Vec::new();
+    }
+    budget::spend_chart_values(0, bytes);
+    ranges
+}
+
+/// The name of the data table of a chart.
+const LOCAL_TABLE: &str = "local-table";
+
 /// The cells of a range of the data table such as
 /// `local-table.$B$2:.$B$5`, by column and row, in order: cut to the grid
 /// that holds the data, and to at most `limit` cells.
@@ -330,7 +406,7 @@ fn address(col: usize, row: usize) -> String {
 
 fn local_range(from: (usize, usize), to: (usize, usize)) -> String {
     format!(
-        "local-table.{}:.{}",
+        "{LOCAL_TABLE}.{}:.{}",
         address(from.0, from.1),
         address(to.0, to.1)
     )
@@ -338,10 +414,10 @@ fn local_range(from: (usize, usize), to: (usize, usize)) -> String {
 
 /// The rows of the data table of a chart, within what the charts of the
 /// document may still read.
-fn grid(table: &Element) -> Vec<Vec<Datum>> {
-    let mut rows = Vec::new();
-    collect_rows(table, &mut rows);
-    rows
+fn grid(table: &Element) -> Grid {
+    let mut grid = Grid::default();
+    collect_rows(table, &mut grid.rows, &mut grid.marks);
+    grid
 }
 
 fn datum_bytes(datum: &Datum) -> usize {
@@ -351,7 +427,7 @@ fn datum_bytes(datum: &Datum) -> usize {
     }
 }
 
-fn collect_rows(e: &Element, rows: &mut Vec<Vec<Datum>>) {
+fn collect_rows(e: &Element, rows: &mut Vec<Vec<Datum>>, marks: &mut Marks) {
     for child in e.elements() {
         if child.name.is(TABLE, "table-row") {
             if rows.len() >= 10_000 {
@@ -379,6 +455,15 @@ fn collect_rows(e: &Element, rows: &mut Vec<Vec<Datum>>) {
                         }
                     }
                 };
+                let mark = cell.child(DRAW, "g").and_then(|g| g.child(SVG, "desc"));
+                if let Some(mark) = mark {
+                    let address = mark.text();
+                    let ranges = CellRange::parse_list(&address);
+                    let count = ranges.iter().map(CellRange::len);
+                    let count = count.fold(0, usize::saturating_add);
+                    let place = (row.len(), rows.len(), count);
+                    marks.entry(address).or_insert(place);
+                }
                 let n = cell
                     .attr(TABLE, "number-columns-repeated")
                     .and_then(|n| n.parse::<usize>().ok())
@@ -420,19 +505,19 @@ fn collect_rows(e: &Element, rows: &mut Vec<Vec<Datum>>) {
                 rows.push(row.clone());
             }
         } else if child.name.ns == TABLE {
-            collect_rows(child, rows);
+            collect_rows(child, rows, marks);
         }
     }
 }
 
 /// The values of a range, within what the charts of the document may
 /// still read; the text they copy is counted too.
-fn range_values<T>(address: &str, grid: &[Vec<Datum>], most: usize, of: fn(&Datum) -> T) -> Vec<T> {
-    let cells = range(address, grid, most.min(budget::chart_values_left()));
+fn range_values<T>(address: &str, grid: &Grid, most: usize, of: fn(&Datum) -> T) -> Vec<T> {
+    let cells = grid.cells(address, most.min(budget::chart_values_left()));
     let mut left = budget::bytes_left();
     let mut out = Vec::with_capacity(cells.len());
     for at in cells {
-        let d = datum(grid, at);
+        let d = datum(&grid.rows, at);
         let bytes = datum_bytes(d);
         if bytes > left {
             break;
@@ -528,8 +613,15 @@ impl<'a> Looks<'a> {
         }
     }
 
+    /// Whether the series of a plot are the rows of its cells.
+    fn plots_rows(&self, plot: &Element) -> bool {
+        let style = (plot.attr(CHART, "style-name")).and_then(|name| self.styles.get(name));
+        let own = style.and_then(|style| style.child(STYLE, "chart-properties"));
+        own.and_then(|own| own.attr(CHART, "series-source")) == Some("rows")
+    }
+
     /// The cells that say how long the error bars of a style are.
-    fn amounts(&self, errors: &Element, grid: &[Vec<Datum>]) -> Option<[Vec<Option<f64>>; 2]> {
+    fn amounts(&self, errors: &Element, grid: &Grid) -> Option<[Vec<Option<f64>>; 2]> {
         let style = self.styles.get(errors.attr(CHART, "style-name")?)?;
         let own = style.child(STYLE, "chart-properties")?;
         let ends = ["error-upper-range", "error-lower-range"].map(|name| own.attr(CHART, name));
@@ -539,7 +631,7 @@ impl<'a> Looks<'a> {
     }
 
     /// The look of a series, whose values are so many.
-    fn series(&self, series: &Element, values: usize, grid: &[Vec<Datum>]) -> SeriesLook {
+    fn series(&self, series: &Element, values: usize, grid: &Grid) -> SeriesLook {
         let trend = series.child(CHART, "regression-curve").map(|curve| {
             let caption = curve.child(CHART, "equation").map(|caption| TrendCaption {
                 equation: caption.attr(CHART, "display-equation") != Some("false"),
@@ -661,7 +753,8 @@ pub(crate) fn read_chart(
     looks.plot = others.cloned().collect();
     looks.wall = (*read.of(plot.child(CHART, "wall"))).clone();
     let table = chart.child(TABLE, "table");
-    let grid = table.map(grid).unwrap_or_default();
+    let mut grid = table.map(grid).unwrap_or_default();
+    grid.across = read.plots_rows(plot);
     let mut values_axis = false;
     for axis in plot.children_named(CHART, "axis") {
         let dimension = axis.attr(CHART, "dimension");
@@ -677,6 +770,7 @@ pub(crate) fn read_chart(
                 .and_then(|c| c.attr(TABLE, "cell-range-address"))
             {
                 out.categories = range_values(categories, &grid, usize::MAX, text_of);
+                out.category_cells = on_sheet(Some(categories));
             }
         } else if dimension == Some("y") && !second && !values_axis {
             values_axis = true;
@@ -693,9 +787,10 @@ pub(crate) fn read_chart(
     for series in plot.children_named(CHART, "series").take(MAX_SERIES) {
         let numbers =
             |address: Option<&str>| address.map(|a| range_values(a, &grid, usize::MAX, number_of));
-        let values = numbers(series.attr(CHART, "values-cell-range-address")).unwrap_or_default();
-        let name = series
-            .attr(CHART, "label-cell-address")
+        let own = series.attr(CHART, "values-cell-range-address");
+        let values = numbers(own).unwrap_or_default();
+        let label = series.attr(CHART, "label-cell-address");
+        let name = label
             .and_then(|a| range_values(a, &grid, 1, text_of).into_iter().next())
             .unwrap_or_default();
         let mut domains = series
@@ -710,6 +805,17 @@ pub(crate) fn read_chart(
         let (values, sizes) = match numbers(y) {
             Some(y) => (y, Some(values)),
             None => (values, None),
+        };
+        let (y, size) = if sizes.is_some() {
+            (y, own)
+        } else {
+            (own, None)
+        };
+        let cells = SeriesCells {
+            name: on_sheet(label),
+            values: on_sheet(y),
+            x_values: on_sheet(x),
+            sizes: on_sheet(size),
         };
         let look = read.series(series, values.len(), &grid);
         // LibreOffice keeps the solid type on each series as well.
@@ -728,6 +834,7 @@ pub(crate) fn read_chart(
             color: color_of(&look.series),
             points,
             look: Some(look),
+            cells,
         });
     }
     // The chart has a value of each series for each category.
@@ -737,6 +844,7 @@ pub(crate) fn read_chart(
     out.series.truncate(kept);
     // Charts with no ranges keep their data in the order of the table:
     // names in the first row, categories in the first column.
+    let grid = &grid.rows;
     if out.series.is_empty() && grid.len() > 1 {
         let columns = grid.iter().map(Vec::len).max().unwrap_or(0);
         let columns = 1 + take_series(
@@ -750,9 +858,9 @@ pub(crate) fn read_chart(
             .collect();
         for col in 1..columns {
             out.series.push(ChartSeries {
-                name: text_of(datum(&grid, (col, 0))),
+                name: text_of(datum(grid, (col, 0))),
                 values: (1..grid.len())
-                    .map(|r| number_of(datum(&grid, (col, r))))
+                    .map(|r| number_of(datum(grid, (col, r))))
                     .collect(),
                 ..ChartSeries::default()
             });
@@ -797,20 +905,39 @@ fn root(w: &mut Writer, name: &'static str) {
         .attr("office:version", VERSION);
 }
 
-fn text_cell(w: &mut Writer, text: &str) {
+/// Writes which cells of a sheet a cell of the data table is the first of, as
+/// LibreOffice does.
+fn write_mark(w: &mut Writer, mark: Option<String>) {
+    if let Some(mark) = mark {
+        w.start("draw:g");
+        w.text_element("svg:desc", &mark);
+        w.end();
+    }
+}
+
+/// Whether a series shows cells of a sheet in all that it draws.
+fn shows_cells(series: &ChartSeries) -> bool {
+    let own = &series.cells;
+    let all = |values: &Option<_>, cells: &[_]| values.is_none() || !cells.is_empty();
+    !own.values.is_empty() && all(&series.x_values, &own.x_values) && all(&series.sizes, &own.sizes)
+}
+
+fn text_cell(w: &mut Writer, text: &str, mark: Option<String>) {
     w.start("table:table-cell")
         .attr("office:value-type", "string");
     w.text_element("text:p", text);
+    write_mark(w, mark);
     w.end();
 }
 
-fn number_cell(w: &mut Writer, value: Option<f64>) {
+fn number_cell(w: &mut Writer, value: Option<f64>, mark: Option<String>) {
     w.start("table:table-cell");
     if let Some(v) = value {
         w.attr("office:value-type", "float")
             .attr("office:value", &v.to_string());
         w.text_element("text:p", &v.to_string());
     }
+    write_mark(w, mark);
     w.end();
 }
 
@@ -933,8 +1060,13 @@ struct Places {
     errors: Vec<Option<[usize; 2]>>,
 }
 
-/// A column of the table of a chart: its name and its values.
-type Column<'a> = (String, &'a [Option<f64>]);
+/// A column of the table of a chart.
+struct Column<'a> {
+    name: String,
+    values: &'a [Option<f64>],
+    /// The cells of a sheet that have the name and the values.
+    cells: [&'a [CellRange]; 2],
+}
 
 /// The columns of the table of a chart after that of the categories, and where
 /// the series have theirs.
@@ -942,21 +1074,27 @@ fn columns(chart: &ChartDocument) -> (Vec<Column<'_>>, Vec<Places>) {
     let mut table: Vec<Column<'_>> = Vec::new();
     let mut places = Vec::new();
     for s in &chart.series {
-        let mut add = |what: &str, values| {
-            table.push((format!("{}{what}", s.name), values));
+        let mut add = |what: &str, values, cells| {
+            let name = format!("{}{what}", s.name);
+            table.push(Column {
+                name,
+                values,
+                cells,
+            });
             table.len()
         };
+        let own = &s.cells;
         places.push(Places {
-            x: s.x_values.as_ref().map(|x| add(" X", x)),
-            values: add("", &s.values),
-            sizes: s.sizes.as_ref().map(|sizes| add(" Size", sizes)),
+            x: (s.x_values.as_ref()).map(|x| add(" X", x, [&[], &own.x_values])),
+            values: add("", &s.values, [&own.name, &own.values]),
+            sizes: (s.sizes.as_ref()).map(|sizes| add(" Size", sizes, [&[], &own.sizes])),
             errors: (s.look.iter().flat_map(|look| &look.errors))
                 .map(|errors| {
                     let along = if errors.along_x { " X" } else { "" };
                     let [up, down] = errors.amounts.as_ref()?;
                     Some([
-                        add(&format!("{along} +"), up),
-                        add(&format!("{along} −"), down),
+                        add(&format!("{along} +"), up, [&[], &[]]),
+                        add(&format!("{along} −"), down, [&[], &[]]),
                     ])
                 })
                 .collect(),
@@ -973,9 +1111,19 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
     // The table: names in the first row, categories in the first column, and
     // then what each series shows.
     let (table, places) = columns(chart);
-    let rows = table.iter().map(|(_, values)| values.len()).max();
+    let rows = table.iter().map(|column| column.values.len()).max();
     let rows = rows.unwrap_or(0).max(chart.categories.len());
     let column = |col: usize| local_range((col, 1), (col, rows.max(1)));
+    // A chart shows the cells of its sheet when each of its series does: other
+    // programs take the data of all of them from one place.
+    let linked = !chart.series.is_empty() && chart.series.iter().all(shows_cells);
+    let on_sheet = |cells: &[CellRange]| linked.then(|| CellRange::addresses(cells));
+    let of_column = |col: usize| {
+        let cells = table
+            .get(col - 1)
+            .and_then(|column| on_sheet(column.cells[1]));
+        cells.unwrap_or_else(|| column(col))
+    };
     let fonts = fonts(chart);
     if !fonts.is_empty() {
         crate::write::font_faces(&mut w, &fonts);
@@ -1067,6 +1215,10 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
     w.start("office:body").start("office:chart");
     w.start("chart:chart")
         .attr("chart:class", &format!("chart:{}", chart.class));
+    if linked {
+        // The data is that of the document around the chart.
+        w.attr("xlink:href", "..").attr("xlink:type", "simple");
+    }
     if let Some(width) = chart.width {
         w.attr("svg:width", &width.to_string());
     }
@@ -1087,15 +1239,19 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
         w.attr_opt("chart:style-name", looks.map(|_| "legend"));
         w.end();
     }
-    w.start("chart:plot-area")
-        .attr("chart:style-name", "pa")
-        .attr(
+    w.start("chart:plot-area").attr("chart:style-name", "pa");
+    if !linked {
+        w.attr(
             "table:cell-range-address",
             &local_range((0, 0), (table.len(), rows)),
         )
         .attr("chart:data-source-has-labels", "both");
-    let categories =
-        (rows > 0 && !chart.categories.is_empty()).then(|| local_range((0, 1), (0, rows)));
+    }
+    let categories = if linked {
+        on_sheet(&chart.category_cells).filter(|cells| !cells.is_empty())
+    } else {
+        (rows > 0 && !chart.categories.is_empty()).then(|| local_range((0, 1), (0, rows)))
+    };
     write_axis(
         &mut w,
         ("x", "primary-x", "x"),
@@ -1119,12 +1275,14 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
             .attr("chart:style-name", &format!("s{}", i + 1))
             .attr(
                 "chart:values-cell-range-address",
-                &column(places.sizes.unwrap_or(places.values)),
-            )
-            .attr(
-                "chart:label-cell-address",
-                &local_range((places.values, 0), (places.values, 0)),
+                &of_column(places.sizes.unwrap_or(places.values)),
             );
+        let label = if linked {
+            on_sheet(&s.cells.name).filter(|cells| !cells.is_empty())
+        } else {
+            Some(local_range((places.values, 0), (places.values, 0)))
+        };
+        w.attr_opt("chart:label-cell-address", label.as_deref());
         if let Some(class) = &s.class {
             w.attr("chart:class", &format!("chart:{class}"));
         }
@@ -1136,7 +1294,7 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
         let y = places.sizes.map(|_| places.values);
         for domain in y.into_iter().chain(places.x) {
             w.start("chart:domain")
-                .attr("table:cell-range-address", &column(domain))
+                .attr("table:cell-range-address", &of_column(domain))
                 .end();
         }
         let name = format!("s{}", i + 1);
@@ -1171,7 +1329,7 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
         w.start("chart:wall").attr("chart:style-name", "wall").end();
     }
     w.end();
-    w.start("table:table").attr("table:name", "local-table");
+    w.start("table:table").attr("table:name", LOCAL_TABLE);
     w.start("table:table-header-columns");
     w.start("table:table-column").end();
     w.end();
@@ -1185,18 +1343,25 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
     w.end();
     w.start("table:table-header-rows");
     w.start("table:table-row");
-    text_cell(&mut w, "");
-    for (name, _) in &table {
-        text_cell(&mut w, name);
+    // The first cell of those of a sheet says which they are.
+    let mark = |cells: &[CellRange], row: usize| {
+        let first = linked && row == 0 && !cells.is_empty();
+        first.then(|| CellRange::addresses(cells))
+    };
+    text_cell(&mut w, "", None);
+    for column in &table {
+        text_cell(&mut w, &column.name, mark(column.cells[0], 0));
     }
     w.end();
     w.end();
     w.start("table:table-rows");
     for r in 0..rows {
         w.start("table:table-row");
-        text_cell(&mut w, chart.categories.get(r).map_or("", String::as_str));
-        for (_, values) in &table {
-            number_cell(&mut w, values.get(r).copied().flatten());
+        let name = chart.categories.get(r).map_or("", String::as_str);
+        text_cell(&mut w, name, mark(&chart.category_cells, r));
+        for column in &table {
+            let value = column.values.get(r).copied().flatten();
+            number_cell(&mut w, value, mark(column.cells[1], r));
         }
         w.end();
     }
@@ -1266,6 +1431,134 @@ mod tests {
         assert_eq!(read_again(&chart), chart);
         assert_eq!(column_name(27), "AB");
         assert_eq!(cell_ref("$AB$3"), Some((27, 2)));
+    }
+
+    /// A chart as LibreOffice keeps one of the cells of a sheet, whose series
+    /// are the columns of the cells or their rows.
+    fn of_a_sheet(source: &str, table: &str, plot: &str) -> ChartDocument {
+        let content = format!(
+            r#"<office:document-content xmlns:office="{OFFICE}" xmlns:chart="{CHART}" xmlns:style="{STYLE}" xmlns:draw="{DRAW}" xmlns:svg="{SVG}" xmlns:table="{TABLE}" xmlns:text="{TEXT}"><office:automatic-styles><style:style style:name="ch2" style:family="chart"><style:chart-properties {source}/></style:style></office:automatic-styles><office:body><office:chart><chart:chart chart:class="chart:bar"><chart:plot-area chart:style-name="ch2">{plot}</chart:plot-area><table:table table:name="local-table">{table}</table:table></chart:chart></office:chart></office:body></office:document-content>"#
+        );
+        read_chart(&content, None).unwrap().unwrap()
+    }
+
+    #[test]
+    fn b_357_the_cells_of_a_sheet_are_found_in_the_table_of_the_chart() {
+        let cell = |text: &str, mark: &str| {
+            let mark = match mark {
+                "" => String::new(),
+                mark => format!("<draw:g><svg:desc>{mark}</svg:desc></draw:g>"),
+            };
+            match text.parse::<f64>() {
+                Ok(n) => format!(
+                    r#"<table:table-cell office:value-type="float" office:value="{n}">{mark}</table:table-cell>"#
+                ),
+                Err(_) => {
+                    format!("<table:table-cell><text:p>{text}</text:p>{mark}</table:table-cell>")
+                }
+            }
+        };
+        let row = |cells: [(&str, &str); 3]| {
+            let cells = cells.map(|(text, mark)| cell(text, mark)).concat();
+            format!("<table:table-row>{cells}</table:table-row>")
+        };
+        let series = |cells: &str, label: &str| {
+            format!(
+                r#"<chart:series chart:values-cell-range-address="{cells}" chart:label-cell-address="{label}"/>"#
+            )
+        };
+        let axis = |cells: &str| {
+            format!(
+                r#"<chart:axis chart:dimension="x"><chart:categories table:cell-range-address="{cells}"/></chart:axis>"#
+            )
+        };
+        let texts = |texts: [&str; 2]| texts.map(str::to_owned).to_vec();
+        let range = |start, end| {
+            vec![CellRange {
+                sheet: "It's".into(),
+                start,
+                end,
+            }]
+        };
+
+        let table = [
+            row([
+                ("", ""),
+                ("North", "'It''s'.C3:'It''s'.C3"),
+                ("South", "'It''s'.D3:'It''s'.D3"),
+            ]),
+            row([
+                ("Jan", "'It''s'.B4:'It''s'.B5"),
+                ("1", "'It''s'.C4:'It''s'.C5"),
+                ("2", "'It''s'.D4:'It''s'.D5"),
+            ]),
+            row([("Feb", ""), ("3", ""), ("4", "")]),
+        ]
+        .concat();
+        let plot = [
+            axis("'It''s'.B4:'It''s'.B5"),
+            series("'It''s'.C4:'It''s'.C5", "'It''s'.C3:'It''s'.C3"),
+            series("'It''s'.D4:'It''s'.D5", "'It''s'.D3:'It''s'.D3"),
+        ]
+        .concat();
+        let chart = of_a_sheet("", &table, &plot);
+        assert_eq!(chart.categories, texts(["Jan", "Feb"]));
+        assert_eq!(chart.category_cells, range((3, 1), (4, 1)));
+        assert_eq!(chart.series[1].name, "South");
+        assert_eq!(chart.series[1].values, [Some(2.0), Some(4.0)]);
+        assert_eq!(chart.series[1].cells.name, range((2, 3), (2, 3)));
+        assert_eq!(chart.series[1].cells.values, range((3, 3), (4, 3)));
+
+        // Its table has the rows of the sheet as rows.
+        let table = [
+            row([("", ""), ("North", "'It''s'.C3:'It''s'.D3"), ("South", "")]),
+            row([
+                ("Jan", "'It''s'.B4:'It''s'.B4"),
+                ("1", "'It''s'.C4:'It''s'.D4"),
+                ("2", ""),
+            ]),
+            row([
+                ("Feb", "'It''s'.B5:'It''s'.B5"),
+                ("3", "'It''s'.C5:'It''s'.D5"),
+                ("4", ""),
+            ]),
+        ]
+        .concat();
+        let plot = [
+            axis("'It''s'.C3:'It''s'.D3"),
+            series("'It''s'.C4:'It''s'.D4", "'It''s'.B4:'It''s'.B4"),
+            series("'It''s'.C5:'It''s'.D5", "'It''s'.B5:'It''s'.B5"),
+        ]
+        .concat();
+        let chart = of_a_sheet(r#"chart:series-source="rows""#, &table, &plot);
+        assert_eq!(chart.categories, texts(["North", "South"]));
+        assert_eq!(chart.series[1].name, "Feb");
+        assert_eq!(chart.series[1].values, [Some(3.0), Some(4.0)]);
+        assert_eq!(chart.series[1].cells.values, range((4, 2), (4, 3)));
+
+        // An address past the longest is not read.
+        let long = "'It''s'.C4:'It''s'.C5 ".repeat(MAX_ADDRESS / 20);
+        let chart = of_a_sheet("", &table, &series(&long, ""));
+        assert!(chart.series[0].values.is_empty());
+        assert!(chart.series[0].cells.values.is_empty());
+    }
+
+    /// B-357: a short address of a sheet takes many times its bytes once read.
+    #[test]
+    fn b_357_the_cells_that_charts_name_have_a_limit() {
+        let address = "S.A1 ".repeat(10_000);
+        let series =
+            format!(r#"<chart:series chart:values-cell-range-address="{address}"/>"#).repeat(200);
+        budget::start_document();
+        let chart = of_a_sheet("", "", &series);
+        let named = chart
+            .series
+            .iter()
+            .map(|s| s.cells.values.len())
+            .sum::<usize>();
+        let most = budget::MAX_DOCUMENT_BYTES / size_of::<CellRange>();
+        assert!(named > most / 2 && named < most, "{named} of {most}");
+        budget::start_document();
     }
 
     #[test]

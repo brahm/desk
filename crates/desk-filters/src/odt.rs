@@ -224,8 +224,8 @@ fn spreadsheet(
         .flatten()
         .map(|s| s.grid.name.clone().unwrap_or_default())
         .collect();
-    let (pages, cells) = sheets::on_pages(source, table);
-    let mut document = import_text(&pages)?.into_spreadsheet(&names, sheet);
+    let (pages, cells, charts) = sheets::on_pages(source, table);
+    let mut document = import_text(&pages, charts)?.into_spreadsheet(&names, sheet);
     let sheets = source.sheets.iter().flatten();
     comments::import_on_surfaces(&mut document, sheets.map(|s| &s.annotations[..]))?;
     let names: Vec<Option<&str>> = names.iter().map(|name| Some(name.as_str())).collect();
@@ -313,14 +313,14 @@ pub fn import(source: &odf::TextDocument) -> Result<Document, FilterError> {
             first.spans.clear();
             first.frames.clear();
         }
-        let mut document = import_text(&source)?;
+        let mut document = import_text(&source, sheets::ChartSheets::default())?;
         changes::prune(&mut document)?;
         let mut setup = *document.page_setup();
         setup.layout_pages = Some(pages);
         document.apply(Op::SetPageSetup { page: setup })?;
         return import_captures(&source, document);
     }
-    let mut document = import_text(source)?;
+    let mut document = import_text(source, sheets::ChartSheets::default())?;
     changes::prune(&mut document)?;
     import_captures(source, document)
 }

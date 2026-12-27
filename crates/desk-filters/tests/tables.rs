@@ -1275,3 +1275,271 @@ fn t117_a_file_keeps_the_cells_of_a_chart() {
         Some(Format::Percent { .. })
     ));
 }
+
+/// A spreadsheet with a table on each of its two sheets, the second table of the
+/// first sheet below the other, and charts of their cells: one of columns, one of
+/// rows, a pie, a scatter chart, a bubble chart and a line chart of the other
+/// sheet.
+fn sheets_with_charts() -> Document {
+    let mut document = Document::new_spreadsheet("Sales", "Table");
+    let first = document.sheets().unwrap()[0].id;
+    document
+        .transact("Sheet", |edit| {
+            edit.add_sheet(Some(first), "It's: two", "Table")
+        })
+        .unwrap();
+    let mut editor = Editor::new(document);
+    let sheets: Vec<_> = editor
+        .document()
+        .sheets()
+        .unwrap()
+        .iter()
+        .map(|s| s.id)
+        .collect();
+    let add = |editor: &mut Editor, sheet, kind| {
+        editor
+            .edit("Insert", |edit| {
+                let frame = Frame::from_pt(400.0, 20.0, 260.0, 180.0);
+                let mut object = Object::new(edit.new_id(), kind, frame);
+                object.anchor = Anchor::Sheet(sheet);
+                let id = object.id;
+                edit.add_object(object)?;
+                Ok(id)
+            })
+            .unwrap()
+    };
+    let rows = [
+        ["", "North", "South", "East"],
+        ["Jan", "10", "20", "5"],
+        ["Feb", "12", "18", "9"],
+        ["Mar", "15", "22", "7"],
+    ];
+    let table = |name: &str| {
+        let mut table = desk_model::Table::new(4, 4);
+        table.name = name.into();
+        table.set_header_rows(1).unwrap();
+        table.set_header_cols(1).unwrap();
+        for (r, row) in (0..).zip(rows) {
+            for (c, text) in (0..).zip(row) {
+                table.type_text(r, c, text, &desk_table::Locale::en_us());
+            }
+        }
+        ObjectKind::Table(Arc::new(table))
+    };
+    let own: Vec<_> = (editor.document().objects().iter()).map(|o| o.id).collect();
+    editor
+        .edit("Delete", |edit| {
+            own.iter().try_for_each(|id| edit.remove_object(*id))
+        })
+        .unwrap();
+    add(&mut editor, sheets[0], table("First"));
+    let below = add(&mut editor, sheets[0], table("Second"));
+    let other = add(&mut editor, sheets[1], table("Third"));
+    let body = Area::between((1, 1), (3, 3));
+    for (kind, table, by_rows) in [
+        (ChartKind::Column, below, false),
+        (ChartKind::StackedBar, below, true),
+        (ChartKind::Pie, below, false),
+        (ChartKind::Scatter, below, false),
+        (ChartKind::Bubble, below, false),
+        (ChartKind::Line, other, false),
+    ] {
+        let area = match kind {
+            ChartKind::Pie => Area::between((1, 1), (1, 3)),
+            ChartKind::Scatter => Area::between((1, 1), (3, 2)),
+            _ => body,
+        };
+        let document = editor.document();
+        let cells = document
+            .chart_cells(sheets[0], &[(table, area)], Some(by_rows))
+            .unwrap();
+        let chart = document.chart_with_cells(sheets[0], Chart::new(kind), cells);
+        add(&mut editor, sheets[0], ObjectKind::Chart(Arc::new(chart)));
+    }
+    editor.document().clone()
+}
+
+/// The charts of a document, with what they show.
+fn charts_shown(document: &Document) -> Vec<Chart> {
+    let charts = document
+        .objects()
+        .iter()
+        .filter_map(|object| match &object.kind {
+            ObjectKind::Chart(chart) => Some((object.id, chart)),
+            _ => None,
+        });
+    let locale = document.locale();
+    let shown = |(id, chart)| {
+        document
+            .chart_shown(id, chart, desk_table::now(), &locale)
+            .into_owned()
+    };
+    charts
+        .map(|(id, chart): (_, &Arc<Chart>)| shown((id, chart)))
+        .collect()
+}
+
+/// A spreadsheet that another program saved.
+fn opened(source: &odf::TextDocument) -> Document {
+    let bytes = odf::write_ods_with_thumbnail(source, None).unwrap();
+    desk_filters::read_ods(&bytes, "Sheet", "Table").unwrap()
+}
+
+/// B-357, T117 AC-12: the chart object names the cells of the sheets, where the
+/// grid of each has them, and a file with nothing of Desk gives them back.
+#[test]
+fn b_357_the_cells_of_a_chart_are_in_its_object() {
+    let document = sheets_with_charts();
+    let bytes = desk_filters::write_ods_with_thumbnail(&document, None).unwrap();
+    if let Some(dir) = std::env::var_os("DESK_ODF_OUT") {
+        std::fs::write(std::path::Path::new(&dir).join("chart-cells.ods"), &bytes).unwrap();
+    }
+    let source = odf::read_ods_document(&bytes).unwrap();
+    let range = |sheet: &str, start, end| {
+        vec![odf::CellRange {
+            sheet: sheet.into(),
+            start,
+            end,
+        }]
+    };
+    // The second table starts at the row 6 of the sheet, below an empty one.
+    let here = |start, end| range("Sales 1", start, end);
+    let chart = |at: usize| &source.charts[at].1;
+    assert_eq!(chart(0).category_cells, here((6, 0), (8, 0)));
+    assert_eq!(chart(0).series[1].cells.name, here((5, 2), (5, 2)));
+    assert_eq!(chart(0).series[1].cells.values, here((6, 2), (8, 2)));
+    assert_eq!(chart(1).category_cells, here((5, 1), (5, 3)));
+    assert_eq!(chart(1).series[2].cells.values, here((8, 1), (8, 3)));
+    // The slices of a pie are the values of one series.
+    assert_eq!(chart(2).category_cells, here((5, 1), (5, 3)));
+    assert_eq!(chart(2).series[0].cells.values, here((6, 1), (6, 3)));
+    assert_eq!(chart(2).series[0].cells.name, here((6, 0), (6, 0)));
+    let points = &chart(3).series[0].cells;
+    assert_eq!(points.x_values, here((6, 1), (8, 1)));
+    assert_eq!(points.values, here((6, 2), (8, 2)));
+    let bubbles = &chart(4).series[0].cells;
+    assert_eq!(bubbles.sizes, here((6, 3), (8, 3)));
+    assert_eq!(
+        chart(5).series[0].cells.values,
+        range("It's: two 1", (1, 1), (3, 1))
+    );
+
+    // Another program keeps the tables as cells of the sheets, and the charts
+    // without what Desk wrote of them.
+    let mut plain = source.clone();
+    plain.named_ranges.clear();
+    for object in plain
+        .sheets
+        .iter_mut()
+        .flatten()
+        .flat_map(|sheet| &mut sheet.shapes)
+    {
+        if let odf::DrawKind::Object { desk, .. } = &mut object.kind {
+            *desk = None;
+        }
+    }
+    let read = opened(&plain);
+    let (was, now) = (charts_shown(&document), charts_shown(&read));
+    assert_eq!(now.len(), 6);
+    let cells = now[0].cells.as_ref().unwrap();
+    assert_eq!(cells.categories, ["Table 1::A7:A9"]);
+    assert_eq!(cells.series[1].name.as_deref(), Some("Table 1::C6"));
+    assert_eq!(cells.series[1].values, ["Table 1::C7:C9"]);
+    let other = &now[5].cells.as_ref().unwrap().series[0];
+    assert_eq!(other.values, ["'It''s: two 1'::Table 1::B2:B4"]);
+    for (was, now) in was.iter().zip(&now) {
+        assert_eq!(was.kind, now.kind);
+        assert_eq!(was.data.values, now.data.values, "{:?}", was.kind);
+        if !was.kind.has_x_values() {
+            assert_eq!(was.data.cols, now.data.cols);
+            assert_eq!(was.data.rows, now.data.rows);
+        }
+    }
+
+    // The charts follow the cells.
+    let table = read
+        .objects()
+        .iter()
+        .find(|o| matches!(o.kind, ObjectKind::Table(_)));
+    let mut table = table.unwrap().clone();
+    if let ObjectKind::Table(own) = &mut table.kind {
+        Arc::make_mut(own).type_text(6, 1, "99", &desk_table::Locale::en_us());
+    }
+    let mut editor = Editor::new(read);
+    editor
+        .edit("Typing", |edit| edit.replace_object(table))
+        .unwrap();
+    let after = charts_shown(editor.document());
+    assert!(
+        after[..3]
+            .iter()
+            .all(|chart| chart.value(0, 0) == Some(99.0))
+    );
+
+    // A chart of cells past those that the table has shows the ones it has, and
+    // one of a sheet that is not there keeps its data.
+    let mut past = plain.clone();
+    for (_, chart) in &mut past.charts {
+        for series in &mut chart.series {
+            for range in &mut series.cells.values {
+                range.end.0 += 1000;
+            }
+        }
+    }
+    let read = opened(&past);
+    let cells = charts_shown(&read)[0].cells.clone().unwrap();
+    assert_eq!(cells.series[0].values, ["Table 1::B7:B9"]);
+    for (_, chart) in &mut past.charts {
+        for series in &mut chart.series {
+            for range in &mut series.cells.values {
+                range.sheet = "Gone".into();
+            }
+        }
+    }
+    let read = opened(&past);
+    let kept = charts_shown(&read);
+    assert_eq!(kept[0].data.values, was[0].data.values);
+    assert_eq!(kept[0].cells, None);
+}
+
+/// B-357, T117 AC-12: a chart whose cells are not all in the sheets has its data
+/// alone, and so has one with an amount for each error bar, which LibreOffice
+/// loses beside the cells of a sheet.
+#[test]
+fn b_357_a_chart_of_cells_that_are_gone_has_its_data() {
+    let document = sheets_with_charts();
+    let mut editor = Editor::new(document);
+    let tables = |document: &Document| -> Vec<_> {
+        let tables = document
+            .objects()
+            .iter()
+            .filter(|o| matches!(o.kind, ObjectKind::Table(_)));
+        tables.map(|o| o.id).collect()
+    };
+    let third = tables(editor.document())[2];
+    editor
+        .edit("Delete", |edit| edit.remove_object(third))
+        .unwrap();
+    let is_chart = |o: &&Object| matches!(o.kind, ObjectKind::Chart(_));
+    let bars = editor.document().objects().iter().find(is_chart);
+    let mut bars = bars.unwrap().clone();
+    let amounts = [1, 2, 3].map(|n| (Num(f64::from(n)), Num(4.0)));
+    if let ObjectKind::Chart(chart) = &mut bars.kind {
+        Arc::make_mut(chart).styles_mut()[0].errors =
+            Some(ErrorBars::new(ErrorAmount::Custom(amounts.into())));
+    }
+    editor
+        .edit("Error Bars", |edit| edit.replace_object(bars))
+        .unwrap();
+    let bytes = desk_filters::write_ods_with_thumbnail(editor.document(), None).unwrap();
+    let source = odf::read_ods_document(&bytes).unwrap();
+    assert!(!source.charts[1].1.series[0].cells.values.is_empty());
+    for at in [0, 5] {
+        let own = &source.charts[at].1;
+        assert!(own.category_cells.is_empty());
+        for series in &own.series {
+            assert_eq!(series.cells, odf::SeriesCells::default());
+            assert_eq!(series.values.len(), 3);
+        }
+    }
+}

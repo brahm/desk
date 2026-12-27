@@ -65,8 +65,8 @@ pub use budget::{
     MAX_CHART_CELLS, MAX_CHART_VALUES, MAX_DOCUMENT_BYTES, MAX_DOCUMENT_CELLS, MAX_MASTER_BYTES,
 };
 pub use chart::{
-    AxisLook, CHART_TYPE, ChartDocument, ChartLook, ChartLooks, ChartSeries, ErrorLook, SeriesLook,
-    TrendCaption,
+    AxisLook, CHART_TYPE, ChartDocument, ChartLook, ChartLooks, ChartSeries, ErrorLook,
+    SeriesCells, SeriesLook, TrendCaption,
 };
 pub use crypt::{PASSWORD_HINT, decrypt_package, encrypt_package, is_encrypted, password_hint};
 pub use data_style::{DataKind, DataMap, DataPart, DataStyle, DateUnit};
@@ -85,7 +85,7 @@ pub use package::{
 };
 pub use read::read_streams;
 pub use sheet::{
-    MAX_SHEET_ROWS, MAX_SHEETS, NamedRange, SPREADSHEET_TYPE, Sheet, SheetBody,
+    CellRange, MAX_SHEET_ROWS, MAX_SHEETS, NamedRange, SPREADSHEET_TYPE, Sheet, SheetBody,
     read_package_sheets, read_sheets,
 };
 pub use slides::{

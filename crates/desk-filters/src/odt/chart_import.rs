@@ -8,10 +8,10 @@ use std::cell::{OnceCell, RefCell};
 use std::collections::HashMap;
 
 use desk_chart::{
-    AxisId, BarShape, Chart, ChartData, ChartKind, ChartLine, ChartPart, ChartText, ChartTitle,
-    ErrorAmount, ErrorBars, ErrorDirection, LabelPosition, NumberStyle, PointPlace, RADAR_OPACITY,
-    RadarStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, TickPlace, TrendKind,
-    Trendline, darker,
+    AxisId, BarShape, Chart, ChartCells, ChartData, ChartKind, ChartLine, ChartPart, ChartText,
+    ChartTitle, ErrorAmount, ErrorBars, ErrorDirection, LabelPosition, NumberStyle, PointPlace,
+    RADAR_OPACITY, RadarStyle, Scale, SeriesCells, SeriesFill, SeriesKind, SeriesStyle, Symbol,
+    TickPlace, TrendKind, Trendline, darker,
 };
 use desk_model::Picture;
 use desk_odf as odf;
@@ -21,14 +21,21 @@ use super::data_styles::{self, DateForms};
 use super::formats::rgba;
 use super::objects::{image_mode, model_gradient};
 
+/// What a chart takes from the document around it.
+pub(super) struct Around<'a> {
+    pub(super) locale: &'a Locale,
+    /// The pictures, by their path in the folder of the chart.
+    pub(super) picture: &'a dyn Fn(&str) -> Option<Picture>,
+    /// The references of cells of its sheets.
+    pub(super) cells: &'a dyn Fn(&odf::CellRange) -> Option<String>,
+}
+
 /// A chart of the model from ODF: what Desk wrote of it, or what the
-/// standard keeps, whose pictures `picture` gives by their path in the folder
-/// of the chart.
+/// standard keeps.
 pub(super) fn import_chart(
     desk: Option<&str>,
     odf_chart: Option<&odf::ChartDocument>,
-    locale: &Locale,
-    picture: &dyn Fn(&str) -> Option<Picture>,
+    around: &Around<'_>,
 ) -> Option<Chart> {
     // What Desk wrote, when its data has a value for each row and column.
     if let Some(chart) = desk
@@ -42,6 +49,13 @@ pub(super) fn import_chart(
     let source = odf_chart?;
     let mut chart = Chart::new(kind_of(source));
     data(&mut chart, source);
+    if let Some(cells) = cells(&chart, source, around.cells) {
+        if chart.series_in_rows {
+            chart.data = turned(chart.data);
+            chart.series_in_rows = false;
+        }
+        chart.cells = Some(cells);
+    }
     if source.cylinder && chart.kind.has_bars() {
         chart.scene.bar_shape = BarShape::Cylinder;
     }
@@ -67,7 +81,7 @@ pub(super) fn import_chart(
     let looks = source.looks.as_ref().unwrap_or(&none);
     let mut reading = Reading {
         looks,
-        locale,
+        locale: around.locale,
         numbers: looks.numbers.iter().map(|own| (&*own.name, own)).collect(),
         dashes: looks.dashes.iter().map(|own| (&*own.name, own)).collect(),
         gradients: looks
@@ -78,7 +92,7 @@ pub(super) fn import_chart(
         images: (looks.fill_images.iter())
             .map(|own| (&*own.name, &*own.href))
             .collect(),
-        picture,
+        picture: around.picture,
         formats: RefCell::default(),
         forms: OnceCell::new(),
         chart: &mut chart,
@@ -168,6 +182,115 @@ fn data(chart: &mut Chart, source: &odf::ChartDocument) {
     // Each slice is a series of Desk, and a category of ODF.
     chart.series_in_rows = chart.kind.is_round();
     chart.series.clear();
+}
+
+/// The most slices of a pie that show cells, each of which is a series.
+const MOST_SLICES: usize = 1000;
+
+/// The cells of the sheets that a chart shows, in the order of its data (B-357):
+/// none when it has data of its own, or shows cells of no table.
+fn cells(
+    chart: &Chart,
+    source: &odf::ChartDocument,
+    reference: &dyn Fn(&odf::CellRange) -> Option<String>,
+) -> Option<ChartCells> {
+    if source.series.is_empty() || source.series.iter().any(|s| s.cells.values.is_empty()) {
+        return None;
+    }
+    let all = |ranges: &[odf::CellRange]| ranges.iter().map(reference).collect::<Option<Vec<_>>>();
+    // A name is that of one range.
+    let name = |ranges: &[odf::CellRange]| match ranges.first() {
+        Some(first) => reference(first).map(Some),
+        None => Some(None),
+    };
+    if chart.kind.is_round() {
+        let slices = chart.series_count();
+        if slices > MOST_SLICES {
+            return None;
+        }
+        // Up to the first cell that is not there.
+        let each = |ranges| {
+            one_by_one(ranges)
+                .take(slices)
+                .map_while(|cell| reference(&cell))
+        };
+        let names = each(&source.category_cells).map(Some);
+        let names = names.chain(std::iter::repeat(None)).take(slices);
+        let slice = |name| SeriesCells {
+            name,
+            values: Vec::new(),
+        };
+        let mut series: Vec<SeriesCells> = names.map(slice).collect();
+        for own in &source.series {
+            let cells = each(&own.cells.values);
+            for (slice, cell) in series.iter_mut().zip(cells) {
+                slice.values.push(cell);
+            }
+        }
+        let categories = source.series.iter().map(|own| name(&own.cells.name));
+        let categories = categories.collect::<Option<Vec<_>>>()?;
+        return Some(ChartCells {
+            // Those of a pie with one series or of a donut with rings that all
+            // have a name.
+            categories: categories
+                .into_iter()
+                .collect::<Option<_>>()
+                .unwrap_or_default(),
+            series,
+        });
+    }
+    let mut series = Vec::new();
+    let mut push = |name: Option<String>, values: Vec<String>| {
+        series.push(SeriesCells { name, values });
+    };
+    // Those along x of the first series are of the series that have none.
+    let shared = source.series.iter().map(|s| &s.cells.x_values);
+    let shared = shared.clone().find(|x| !x.is_empty());
+    for (i, s) in source.series.iter().enumerate() {
+        if chart.kind.has_x_values() && (i == 0 || !chart.share_x) {
+            let own = Some(&s.cells.x_values).filter(|x| !x.is_empty());
+            // A series with none counts its points.
+            push(None, all(own.or(shared).map_or(&[], Vec::as_slice))?);
+        }
+        push(name(&s.cells.name)?, all(&s.cells.values)?);
+        if chart.kind == ChartKind::Bubble {
+            push(name(&s.cells.name)?, all(&s.cells.sizes)?);
+        }
+    }
+    let categories = if chart.kind.has_x_values() {
+        Vec::new()
+    } else {
+        all(&source.category_cells)?
+    };
+    Some(ChartCells { categories, series })
+}
+
+/// Each cell of some ranges, by rows.
+fn one_by_one(ranges: &[odf::CellRange]) -> impl Iterator<Item = odf::CellRange> {
+    ranges.iter().flat_map(|range| {
+        let columns = range.start.1..=range.end.1;
+        let rows = range.start.0..=range.end.0;
+        rows.flat_map(move |row| columns.clone().map(move |col| (row, col)))
+            .map(|cell| odf::CellRange {
+                sheet: range.sheet.clone(),
+                start: cell,
+                end: cell,
+            })
+    })
+}
+
+/// The data of a chart with its rows as columns.
+fn turned(data: ChartData) -> ChartData {
+    let values = (0..data.cols.len()).map(|col| {
+        let of = |row: &Vec<Option<Num>>| row.get(col).copied().flatten();
+        data.values.iter().map(of).collect()
+    });
+    ChartData {
+        values: values.collect(),
+        rows: data.cols,
+        cols: data.rows,
+        formats: Vec::new(),
+    }
 }
 
 /// Whether a property of a look is on, or what it is when the look does not
