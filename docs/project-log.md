@@ -4348,6 +4348,56 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-27
+
+#### Give the formulas 302 of the functions of Numbers (T106) (#641)
+
+##### What this changes
+
+Desk computes 302 of the 349 functions of Numbers 16.0 that need no internet. Before, it had 111.
+
+- The 191 new functions cover dates, durations, engineering, finance, conditions, matrices, statistics, text with regular expressions, and trigonometry.
+- The 111 older ones were compared with the guide of Numbers, and about 40 of them changed. The sum or the largest of some durations is a duration, and that of dates is a date. LEFT, MID and LEN count an emoji of several parts as one character. MATCH and VLOOKUP find the nearest value in a list that is not in order. FIND, SUBSTITUTE, COUNTIF and others take a regular expression from REGEX.
+- An argument may be left out between commas, as in `DURATION(,,12)`.
+- Text that reads as a number or a date counts as the document writes it: with a decimal comma in Portuguese.
+- A date may be typed with the name of its month, as `6 de abril de 1988` or `Apr 6, 1988`.
+- A file of Desk Tables says how its conditions compare, so LibreOffice reads `*` and `?` in them as Desk does. Functions with another name in OpenFormula, as FDIST and CEILING, are written with the name that LibreOffice knows.
+- The browser of functions has the categories Duration and Engineering.
+
+##### Inventory rows and decisions
+
+- T106, W133 and S126, all still in progress. The survey of Numbers has a test for each of the 302 rows.
+- B-143 keeps only its rows of the keys and of the Formula List.
+
+##### Decisions assumed
+
+- D-202: the functions follow the guide of Apple. The 18 that the guide only names follow Excel.
+
+##### How it was tested
+
+- 26 tests with the examples of the guide, by group of functions.
+- LibreOffice opened the same formulas. What differs does so by the guide of Numbers, such as the kind of a result.
+- A test gives each function 200 lists of arguments by chance, with very large numbers, empty ones and errors. Another gives long texts and lists to the functions that go through them step by step.
+- The review found seven defects of the new code, all fixed before this pull request. Dates and places too large stopped the program, and so did a beta distribution of very large numbers. Some regular expressions, WORKDAY, the inverse distributions, SUBTOTAL and two functions of text could hold it for minutes.
+- The automatic review found two more points. A header such as `Duration(min)` changed its name when an ODS file opened, and now it stays. The time of regular expressions counts in the limit of work, and D-202 now says so. The second one led to a third defect: an expression that went past the limit took nothing from it. A second pass of the automatic review found a formula that never ended, CRITBINOM with more than 2^53 trials, and it is fixed. Each of the three defects has a test that failed first.
+- A new test gives every function all the lists of up to three numbers at the ends of what it takes. No function held it.
+- The unit, widget and file tests of all the crates pass, and random actions on 40 documents.
+
+##### Risk of merging
+
+- Past about 2.7 seconds of regular expressions in a table, a slow computer may give an error where a fast one gives a value.
+- Medium. Results of older functions change where they differed from Numbers. A formula that asks for too much work gives an error, as before.
+- Two new dependencies: `fancy-regex` and `libm`, both MIT. The check of licences and advisories passes.
+
+##### Left undone
+
+- The 47 functions of arrays, lambdas and references come next in this phase, with the results that fill other cells (T107).
+- Whether some functions of text take `*` and `?`, and a few results that the guide does not tell, were not read in Numbers. They are on the list of the next reading.
+
+##### Records updated
+
+- The survey of Numbers, the inventory, the backlog, the decisions, the shared functions and the translations in 39 languages.
+
 ### 2026-12-26
 
 #### Compute large tables whole, and write formulas that LibreOffice reads (#640)
