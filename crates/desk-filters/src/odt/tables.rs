@@ -289,12 +289,15 @@ pub(crate) fn export_table(
             default_cell_style: None,
         });
     }
+    let fixed = table.options.fixed_rows;
     for r in 0..table.rows() {
+        let height = Some(pt(table.height(r)));
         let style = styles.table_style(
             odf::Family::TableRow,
             odf::Properties {
                 table: odf::TableProperties {
-                    min_row_height: Some(pt(table.height(r))),
+                    row_height: height.filter(|_| fixed),
+                    min_row_height: height.filter(|_| !fixed),
                     ..odf::TableProperties::default()
                 },
                 ..odf::Properties::default()
@@ -459,6 +462,16 @@ fn style_of<'a>(
     name: Option<&str>,
 ) -> Option<&'a odf::Style> {
     source.style(family, name?)
+}
+
+/// Whether every row of a table of a text document has the height it is
+/// given, and no more: with one that grows, all of them do in Desk.
+pub(super) fn keeps_heights(source: &Source<'_>, table: &odf::Table) -> bool {
+    let fixed = |row: &odf::TableRow| {
+        style_of(source, odf::Family::TableRow, row.style.as_deref())
+            .is_some_and(|style| style.properties.table.row_height.is_some())
+    };
+    !table.rows.is_empty() && table.rows.iter().all(fixed)
 }
 
 /// A table of the model from ODF.

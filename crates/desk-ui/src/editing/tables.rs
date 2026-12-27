@@ -278,6 +278,12 @@ impl TextEditor {
         into.columns = area.cols;
         into.every_row = area.rows == table.rows();
         into.every_column = area.cols == table.cols();
+        let full = |taken: u32, more: u32| taken + more > desk_model::table::MAX_HEADERS;
+        into.rows_full = (area.row_end() <= table.header_rows()
+            && full(table.header_rows(), area.rows))
+            || (area.row >= table.body_end() && full(table.footer_rows(), area.rows));
+        into.columns_full =
+            area.col_end() <= table.header_cols() && full(table.header_cols(), area.cols);
         into.merged = table.merge_at(area.row, area.col) == Some(area);
         let holds = |row, col| {
             !matches!(
@@ -696,7 +702,12 @@ impl TextEditor {
             let area = cells.area(table);
             let at = if below { area.row_end() } else { area.row };
             let count = if one { 1 } else { area.rows };
-            if table.insert_rows(at, count).is_ok() && !below {
+            let headers = table.header_rows();
+            // One after the last header is a header too.
+            let header = below && at == headers && !one;
+            if header && headers > 0 && table.insert_rows(at, count).is_ok() {
+                let _ = table.set_header_rows(headers + count);
+            } else if table.insert_rows(at, count).is_ok() && !below {
                 cells.anchor.0 += count;
                 cells.focus.0 += count;
             }
@@ -710,7 +721,11 @@ impl TextEditor {
             let area = cells.area(table);
             let at = if after { area.col_end() } else { area.col };
             let count = if one { 1 } else { area.cols };
-            if table.insert_cols(at, count).is_ok() && !after {
+            let headers = table.header_cols();
+            let header = after && at == headers && !one;
+            if header && headers > 0 && table.insert_cols(at, count).is_ok() {
+                let _ = table.set_header_cols(headers + count);
+            } else if table.insert_cols(at, count).is_ok() && !after {
                 cells.anchor.1 += count;
                 cells.focus.1 += count;
             }

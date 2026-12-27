@@ -545,9 +545,9 @@ PS-0516	Table > Table	Table Outline: line style, color, thickness	-	In	TAB-25	-	
 PS-0517	Table > Table	Outline Table Title checkbox	-	In	PXV-15	Outline Table Title switch	same	test	-	-
 PS-0518	Table > Table	Gridlines: five buttons (horizontal and vertical of the body, of the header column, of the header row, of the footer row)	-	In	TAB-04 TAB-25	-	absent	screen	B-122	-
 PS-0519	Table > Table	Alternating Row Color: checkbox and color	-	In	TAB-14	Alternating Row Color switch	differs	screen	B-122	A switch with no color of its own: the color comes from the table style
-PS-0520	Table > Table	Row & Column Size: Height with a Fit button	-	In	TAB-13	-	absent	screen	B-122	No field for the height of the row; the action table-distribute-rows has no control either
-PS-0521	Table > Table	Row & Column Size: Width with a Fit button	-	In	TAB-13	-	absent	screen	B-122	No field for the width of the column
-PS-0522	Table > Table	Resize rows to fit cell contents checkbox	-	In	TAB-13	-	absent	screen	B-122	-
+PS-0520	Table > Table	Row & Column Size: Height with a Fit button	-	In	TAB-13	Table tab > Rows and Columns > Row Height, with Fit	same	test	-	B-122-rows-columns-bars AC-14
+PS-0521	Table > Table	Row & Column Size: Width with a Fit button	-	In	TAB-13	Table tab > Rows and Columns > Column Width, with Fit	same	test	-	B-122-rows-columns-bars AC-14
+PS-0522	Table > Table	Resize rows to fit cell contents checkbox	-	In	TAB-13	Table tab > Rows and Columns > Resize Rows to Fit Cell Contents	same	test	-	B-122-rows-columns-bars AC-15 (D-216)
 PS-0523	Table > Table (Desk only)	Name	-	In	TAB-32	Table tab	same	test	-	Kept for formulas
 PS-0524	Table > Table (Desk only)	Repeat Header Rows on Each Page	-	In	TAB-12	Table tab	moved	test	-	Pages has it in the context menu of the table and in Format > Table
 PS-0525	Table > Table (Desk only)	Return Moves to Next Cell; Tab in the Last Cell (Adds a Row, Adds a Column, Goes to the First Cell)	-	In	TAB-08	Table tab	same	test	-	Kept from Pages '09 (D-003)
@@ -1075,10 +1075,10 @@ PS-1046	Context: table cell	Wrap Text	-	In	TAB-20	Cell tab > Wrap Text in Cell	m
 PS-1047	Context: column bar	Sort Ascending, Sort Descending	-	In	TAB-15	Table tab > Sort (ascending only)	differs	code	B-122	Code (table_pane.rs): the button sorts ascending; Sort Descending has no control; there is no column bar
 PS-1048	Context: column bar	Add Column Before, Add Column After, Delete Column	-	In	TAB-10 TAB-11	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 PS-1049	Context: column bar	Resize the Width to Fit the Content	-	In	TAB-13	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
-PS-1050	Context: column bar	Add Header Column Before, Add Header Column After (on a header column)	-	In	TAB-12	Table tab > Header Columns	differs	screen	B-122	By the count only
+PS-1050	Context: column bar	Add Header Column Before, Add Header Column After (on a header column)	-	In	TAB-12	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-16
 PS-1051	Context: row bar	Add Row Above, Add Row Below, Delete Row	-	In	TAB-10 TAB-11	Menu of the number of the row	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 PS-1052	Context: row bar	Resize the Height to Fit the Content	-	In	TAB-13	Menu of the number of the row	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
-PS-1053	Context: row bar	Show Table Title; Add Header Row Above, Add Header Row Below (on a header row)	-	In	PXV-15 TAB-12	Table tab > Title; Header Rows	differs	screen	B-122	By the switch and the count only
+PS-1053	Context: row bar	Show Table Title; Add Header Row Above, Add Header Row Below (on a header row)	-	In	PXV-15 TAB-12	Menu of the number of the row; Table tab > Title	same	test	-	B-122-rows-columns-bars AC-16
 PS-1054	Context: table	Distribute Rows Evenly, Distribute Columns Evenly	-	In	TAB-13	Menu of the round button of the table	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 PS-1055	Context: table	Bring to Front, Send to Back, Align Objects, Distribute Objects, Lock, Unlock	-	In	OBJ-24 OBJ-26 OBJ-32	Context menu of objects; Arrange tab	moved	test	-	-
 PS-1056	Context: equation	Edit Equation…	-	In	PXV-22	Edit Equation…	same	test	-	B-124-equations AC-7
@@ -1117,10 +1117,10 @@ PS-1088	Menu state with a table cell selected: Format > Table	Add Column Before 
 PS-1089	Menu state with a table cell selected: Format > Table	Add Column After (on)	-	In	TAB-10 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1090	Menu state with a table cell selected: Format > Table	Delete Row (on)	Option-Cmd-Delete	In	TAB-11 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1091	Menu state with a table cell selected: Format > Table	Delete Column (on)	Ctrl-Cmd-Delete	In	TAB-11 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
-PS-1092	Menu state with a table cell selected: Format > Table	Header Rows > 0 to 5 (1 checked, 5 off in a table of five rows)	-	In	TAB-12 W128	Table tab > Header Rows, 0 to 5	unchecked	none	B-133	The field of Desk takes 0 to 5; what it does with a count the table is too small for was not run
+PS-1092	Menu state with a table cell selected: Format > Table	Header Rows > 0 to 5 (1 checked, 5 off in a table of five rows)	-	In	TAB-12 W128	Table tab > Headers and Footer > Header Rows	moved	test	-	B-122-rows-columns-bars AC-16
 PS-1093	Menu state with a table cell selected: Format > Table	Repeat Header Rows on Each Page (on, checked)	-	In	TAB-12 W128	Table tab > Repeat Header Rows on Each Page	same	test	-	-
-PS-1094	Menu state with a table cell selected: Format > Table	Header Columns > 0 to 5 (1 checked, 4 and 5 off)	-	In	TAB-12 W128	Table tab > Header Columns, 0 to 5	unchecked	none	B-133	See Header Rows
-PS-1095	Menu state with a table cell selected: Format > Table	Footer Rows > 0 to 5 (0 checked, 4 and 5 off)	-	In	TAB-12 W128	Table tab > Footer Rows, 0 to 5	unchecked	none	B-133	See Header Rows
+PS-1094	Menu state with a table cell selected: Format > Table	Header Columns > 0 to 5 (1 checked, 4 and 5 off)	-	In	TAB-12 W128	Table tab > Headers and Footer > Header Columns	moved	test	-	B-122-rows-columns-bars AC-16
+PS-1095	Menu state with a table cell selected: Format > Table	Footer Rows > 0 to 5 (0 checked, 4 and 5 off)	-	In	TAB-12 W128	Table tab > Headers and Footer > Footer Rows	moved	test	-	B-122-rows-columns-bars AC-16
 PS-1096	Menu state with a table cell selected: Format > Table	Resize Row to Fit Content (off in an empty cell)	-	In	TAB-13 W128	Search Commands	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1097	Menu state with a table cell selected: Format > Table	Resize Column to Fit Content (off in an empty cell)	-	In	TAB-13 W128	Search Commands	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1098	Menu state with a table cell selected: Format > Table	Distribute Rows Evenly (off with one row selected)	-	In	TAB-13 W128	Search Commands	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
@@ -2354,7 +2354,7 @@ PS-2325	Menu state with a table row selected: Format	Paste Style (off)	Option-Cm
 PS-2326	Menu state with a table row selected: Format	Conditional Highlighting… (on)	-	In	TAB-21 W134	Cell tab > Conditional Highlighting	same	screen	-	Seen on screen (b10-z1-table-2-cell): Conditional Highlighting is in the Cell tab of the table
 PS-2327	Menu state with a table row selected: Format > Table	Add Row Above (on)	-	In	TAB-10 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-2328	Menu state with a table row selected: Format > Table	Add Row Below (on)	-	In	TAB-10 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
-PS-2329	Menu state with a table row selected: Format > Table	Add Header Columns Before (on)	-	In	TAB-10 W128	-	absent	code	B-122	Code: the action table-add-column-before is there and on, and nothing reaches it, as the row of the menu says
+PS-2329	Menu state with a table row selected: Format > Table	Add Header Columns Before (on)	-	In	TAB-10 W128	Menu of the letter of the column	moved	test	-	B-122-rows-columns-bars AC-16. The menu of the cells has it too
 PS-2330	Menu state with a table row selected: Format > Table	Add Columns After (on)	-	In	TAB-10 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-2331	Menu state with a table row selected: Format > Table	Delete Row (on)	Option-Cmd-Delete	In	TAB-11 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-2332	Menu state with a table row selected: Format > Table	Delete Column (off)	Ctrl-Cmd-Delete	In	TAB-11 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
@@ -2413,7 +2413,7 @@ PS-2384	Menu state with a table column selected: Format > Table > Header Rows	1 
 PS-2385	Menu state with a table column selected: Format > Table > Header Rows	2 (on)	-	In	TAB-12 W128	Table tab > Header Rows	same	screen	-	Seen on screen (b10-z2-row-1-table): the field of the Table tab takes 0 to 5
 PS-2386	Menu state with a table column selected: Format > Table > Header Rows	3 (on)	-	In	TAB-12 W128	Table tab > Header Rows	same	screen	-	Seen on screen (b10-z2-row-1-table): the field of the Table tab takes 0 to 5
 PS-2387	Menu state with a table column selected: Format > Table > Header Rows	4 (on)	-	In	TAB-12 W128	Table tab > Header Rows	same	screen	-	Seen on screen (b10-z2-row-1-table): the field of the Table tab takes 0 to 5
-PS-2388	Menu state with a table column selected: Format > Table > Header Rows	5 (off in a table of five rows)	-	In	TAB-12 W128	Table tab > Header Rows	unchecked	none	B-133	The field of Desk takes 0 to 5; what it does with a count the table is too small for was not run
+PS-2388	Menu state with a table column selected: Format > Table > Header Rows	5 (off in a table of five rows)	-	In	TAB-12 W128	Table tab > Headers and Footer > Header Rows	moved	test	-	B-122-rows-columns-bars AC-16
 PS-2389	Menu state with a table column selected: Format > Table > Header Columns	0 to 5 (on)	-	In	TAB-12 W128	Table tab > Header Columns	same	screen	-	Seen on screen (b10-z2-row-1-table): the field of the Table tab takes 0 to 5
 PS-2390	Menu state with a table column selected: Format > Table > Footer Rows	0 to 5 (on)	-	In	TAB-12 W128	Table tab > Footer Rows	same	screen	-	Seen on screen (b10-z2-row-1-table): the field of the Table tab takes 0 to 5
 PS-2391	Menu state with a page template being edited: Insert	Page (off)	-	In	GNM-12 INT-03 W017	Add Page button > Blank Page	same	code	-	Read on the Mac on 25 December 2026: Insert > Page is off while a page template is edited. Code (window.rs): add-page is off there

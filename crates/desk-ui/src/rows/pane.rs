@@ -341,6 +341,12 @@ impl SpinRow {
         self.number.set_title(title);
     }
 
+    /// Adds a button at the end of the row, made by `button`: the line of
+    /// different values has one too.
+    pub fn add_button(&self, button: impl Fn() -> gtk::Button) {
+        self.number.add_button(button);
+    }
+
     /// Shows the symbol of `unit` under the title, and `hint`, which says
     /// what the value measures in words, as the tooltip. The row never reads
     /// the unit from a translated text (B-200).

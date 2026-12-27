@@ -148,9 +148,9 @@ NS-0114	Table	Add Column Before	Option-Left	In	NTAB-16 T057	mapped	C4	Insert > C
 NS-0115	Table	Add Column After	Option-Right	In	NTAB-16 T057	mapped	C4	Insert > Column After and the context menu (Alt+Right)	same	test	-	-
 NS-0116	Table	Delete Row	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
 NS-0117	Table	Delete Column	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
-NS-0118	Table	Header Rows > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer > Header Rows (− and +)	moved	screen	B-136	Whether Desk stops at 5 was not run
+NS-0118	Table	Header Rows > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Table tab > Headers and Footer > Header Rows	moved	test	-	B-122-rows-columns-bars AC-16
 NS-0119	Table	Freeze Header Rows	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	-
-NS-0120	Table	Header Columns > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer > Header Columns (− and +)	moved	screen	B-136	The menu goes to 5, and a count that would leave no body column is inactive; whether Desk stops at 5 was not run
+NS-0120	Table	Header Columns > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Table tab > Headers and Footer > Header Columns	moved	test	-	B-122-rows-columns-bars AC-16
 NS-0121	Table	Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	-
 NS-0122	Table	Footer Rows > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer > Footer Rows (− and +)	moved	screen	B-136	-
 NS-0123	Table	Resize Row to Fit Content	-	In	NTAB-21 T061	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
@@ -382,7 +382,7 @@ NS-0348	Format: Table	Table Outline: line style, colour and width	-	In	NCEL-09 N
 NS-0349	Format: Table	Table Outline: Outline table title checkbox	-	In	NXVI-16 T065	added	C4	-	planned	rule	-	-
 NS-0350	Format: Table	Gridlines: five buttons (body rows, body columns, header rows, header columns, footer rows)	-	In	NXVI-17 T065	added	C4	-	planned	rule	-	-
 NS-0351	Format: Table	Alternating Row Color: checkbox and colour	-	In	NTAB-22 T066	mapped	C4	-	planned	rule	-	-
-NS-0352	Format: Table	Row & Column Size: Height and Width fields, each with Fit	-	In	NTAB-21 T061	mapped	C4	-	planned	rule	-	-
+NS-0352	Format: Table	Row & Column Size: Height and Width fields, each with Fit	-	In	NTAB-21 T061	mapped	C4	Table tab > Rows and Columns > Row Height and Column Width, each with Fit	same	test	-	B-122-rows-columns-bars AC-14
 NS-1746	Format: Table	Table Direction: two buttons, left to right and right to left	-	In	NGNM-08 NXVI-13 T071	added	C4	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows at the foot of the Table tab once Numbers is reopened, and does what Table > Reverse Table Direction does
 NS-0353	Format: Table	A pivot table: no menus of headers and footer, the counts of rows and columns are read only	-	In	NXVI-42 T101	added	T3	-	planned	rule	-	-
 NS-0354	Format: Cell	Data Format menu: Automatic	-	In	NCEL-12 NCEL-13 T084	mapped	C4	Format pane > Cell > Data Format > Format shows Number on a new cell	differs	screen	B-137	A new cell of Numbers is Automatic; the menu of Desk lists Automatic, Number, Currency, Percentage, Checkbox, Date and Time, Duration, Fraction, Scientific, Text and More Formats, and did not open in this pass
@@ -631,7 +631,7 @@ NS-1751	Insert > Record Audio	Edit: the Edit Recording sheet, with the waveform 
 NS-1752	Insert > Record Audio	Insert puts an audio object on the sheet, named Audio Recording, an m4a file; its Audio tab has File Info, Controls, Volume, Repeat, an Edit Recording button and Description	-	In	NOBJ-11 NXVI-71 T165	added	C2	A sound named Audio Recording.wav, with File, Controls, Volume, Edit Recording, Repeat and Description	same	test	-	B-124-media AC-19 and AC-20. A WAVE file, which Desk can edit
 NS-0577	Tables: the kinds and their sizes	A new sheet comes with one table of the kind Headers, of 10 rows by 5 columns	-	In	NTAB-02 NTAB-05 T038 T051	mapped	T1 C4	The + of the bottom bar > Blank Sheet makes a sheet with no table	differs	screen	B-136	Numbers puts a table on each new sheet
 NS-0578	Tables: the kinds and their sizes	The table of the Blank template has 22 rows and 7 columns, with its title showing	-	In	NTAB-05 NMOD-05 T021 T051	mapped	C1 C4	A new document has one table of 45 rows by 13 columns, with its name hidden	differs	screen	B-140	-
-NS-0579	Tables: the kinds and their sizes	Headers & Footer: each of the three menus goes from 0 to 5	-	In	NTAB-19 T054	mapped	C4	-	planned	rule	-	A count of header columns that leaves no body column is inactive
+NS-0579	Tables: the kinds and their sizes	Headers & Footer: each of the three menus goes from 0 to 5	-	In	NTAB-19 T054	mapped	C4	Table tab > Headers and Footer > three fields	same	test	-	B-122-rows-columns-bars AC-16
 NS-0580	Toolbar	View menu button: Show Find & Replace; Show Rulers; Hide Comments	-	In	NINT-07 NGNM-12 T002 T006	mapped	B1	The Sidebar button (F9) and its switcher: Tables and Charts, Table Styles, Comments, Search Results, Formula List	differs	screen	B-136	The button of Numbers opens no sidebar: the sheets are in the tabs; Desk Tables has a navigation sidebar (NGNM-12) and has no Rulers or Find & Replace item in it
 NS-0581	Toolbar	The name of the spreadsheet with its state (Untitled, Edited)	-	In	NINT-02 NXVI-02 T016 T023	added	B1 C1	The title of the header bar: Untitled, then Edited	same	screen	-	A click on the title of Numbers renames the file; that of Desk comes with the files (T023)
 NS-0582	Toolbar	Insert menu button (formula): New Formula; Sum, Average, Minimum, Maximum, Count, Product; Stock Quote	-	In	NFOR-04 NINT-07 T105	mapped	C4	The Function button of the formula bar lists Sum, Average, Minimum, Maximum, Count, Product and More Functions…, all inactive	differs	screen	B-137	In Numbers it is a button of the toolbar; in Desk it is in the formula bar, and the Insert button of the header bar holds the objects, the sheet, rows and columns
@@ -1161,7 +1161,7 @@ NS-1105	Table: handles	The bar of column letters and the bar of row numbers: a c
 NS-1106	Table: handles	The button at the right of the column bar adds or removes columns by dragging	-	In	NTAB-07 NTAB-16 T057	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-11 (D-215)
 NS-1107	Table: handles	The button under the row bar adds or removes rows by dragging	-	In	NTAB-07 NTAB-16 T057	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-11 (D-215)
 NS-1108	Table: handles	The handle at the bottom right corner adds rows and columns at once	-	In	NTAB-07 NTAB-16 T057	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-11 (D-215)
-NS-1109	Table: handles	With the table selected as an object: resize handles on its edges	-	In	NTAB-08 T061	mapped	C4	The table selected whole draws its handles	planned	rule	-	Whether they resize the table was not run
+NS-1109	Table: handles	With the table selected as an object: resize handles on its edges	-	In	NTAB-08 T061	mapped	C4	On the page, the handles of the table	same	test	-	A test cites TAB-03: the columns and the rows take the size in proportion. Shift keeps the proportion of any object
 NS-1110	Table: handles	In the cell selected: the yellow autofill handle in the middle of each edge, under the pointer	-	In	NCEL-04 T078	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 NS-1111	Table: handles	In the cell selected: the dots at the corners of the selection extend it	-	In	NTAB-13 T074	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 NS-1112	Context menu: cell	Freeze Header Rows, Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
@@ -1343,7 +1343,7 @@ NS-1269	Guide: tables	Select cells, rows, and columns	-	In	NTAB-13 T074	mapped	C
 NS-1270	Guide: tables	Add or remove rows and columns	-	In	NTAB-16 NTAB-18 T057	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-11 (D-215)
 NS-1271	Guide: tables	Move rows and columns	-	In	NTAB-17 T058 T053	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
 NS-1272	Guide: tables	Resize rows and columns	-	In	NTAB-21 T061	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-10 (D-215)
-NS-1273	Guide: tables	Merge or unmerge cells	-	In	NCEL-08 T062	mapped	C4	-	planned	rule	-	-
+NS-1273	Guide: tables	Merge or unmerge cells	-	In	NCEL-08 T062	mapped	C4	Context menu of the cells; Table tab > Rows and Columns > Cells	same	test	-	B-122-rows-columns-bars AC-1
 NS-1274	Guide: tables	Change how table text looks	-	In	NCEL-02 NXVI-15 T067	added	C4	-	planned	rule	-	-
 NS-1275	Guide: tables	Show, hide, or edit a table title	-	In	NTAB-09 NXVI-14 T064 T168	added	done C2	Table tab > Title and Name	same	test	-	ntab_09 of editing/sheets.rs
 NS-1276	Guide: tables	Change table grid colors	-	In	NCEL-09 NXVI-17 T065 T066	added	C4	-	planned	rule	-	-
@@ -1689,7 +1689,7 @@ NS-1615	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	NCE
 NS-1616	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
 NS-1617	Keys: Tables	Move the selected table one point	Press an arrow key	In	NTAB-08 T171	mapped	C2	An arrow key	same	test	-	b124_t172_s111_s112 of editing/objects.rs
 NS-1618	Keys: Tables	Move the selected table ten points	Press Shift and an arrow key	In	NTAB-08 T171	mapped	C2	Shift and an arrow key	same	test	-	b124_t172_s111_s112 of editing/objects.rs
-NS-1619	Keys: Tables	Resize all columns in a table proportionately	Select the table, then Shift-drag a resize handle	In	NTAB-08 NTAB-21 T061	mapped	C4	-	planned	rule	-	-
+NS-1619	Keys: Tables	Resize all columns in a table proportionately	Select the table, then Shift-drag a resize handle	In	NTAB-08 NTAB-21 T061	mapped	C4	On the page, the handles of the table	same	test	-	A test cites TAB-03: the columns and the rows take the size in proportion. Shift keeps the proportion of any object
 NS-1620	Keys: Tables	Select the next cell or, if the last cell of a row is selected, add a new column	Tab	In	NTAB-14 T075	mapped	C4	Tab	same	presence	B-143	Listed in Keyboard Shortcuts; whether Tab in the last column adds a column was not run
 NS-1621	Keys: Tables	Select the previous cell	Shift-Tab	In	NTAB-14 T075	mapped	C4	Shift+Tab	same	presence	B-143	Listed in Keyboard Shortcuts; not run
 NS-1622	Keys: Tables	Select the cell below	Return	In	NTAB-14 T075	mapped	C4	Return	same	test	B-143	tests/ui/tables.py

@@ -1527,6 +1527,7 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
     for r in 0..t.rows() {
         let mut row = w::Row {
             height: Some(thousandths(t.height(r))),
+            exact: t.options.fixed_rows,
             header: r < t.header_rows(),
             cells: Vec::new(),
         };

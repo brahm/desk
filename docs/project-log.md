@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Give tables their bars of letters and numbers with menus (B-122) (#659)
+
+##### What this changes
+
+A table whose cells are selected shows the bars of iWork 16.0 on a page, on a sheet and on a slide, as the approved mockups draw them.
+
+- Letters stand over the columns and numbers beside the rows. A click selects a column or a row, and Shift or a drag takes more.
+- A drag of a selected letter or number moves it, and a line shows the place.
+- A drag of the edge after a letter or under a number changes the size, with the size next to the pointer. A double click fits it to what the cells hold.
+- Round buttons at the corners select and move the table, or add rows, columns or both.
+- White dots extend the selection. The yellow dot fills the cells beside it. Ctrl+\ does the same with the arrows, and Enter fills.
+- A right click on a letter, a number or a button opens the menu of the column, the row or the table.
+
+Before, only Desk Tables had letters and numbers, and they did nothing but show and select.
+
+##### Inventory rows and decisions
+
+- T058 and T078 of Desk Tables are done. T061 and S123 wait for the fields of size.
+- 52 rows of the surveys of iWork have a new result.
+- `docs/specs/B-122-rows-columns-bars.md` has the acceptance criteria AC-7 to AC-13.
+
+##### Decisions assumed
+
+- D-215: how the bars behave on seven points that nobody read in iWork, such as what a drag from a letter that is not selected does.
+
+##### How it was tested
+
+- Eight new tests run each part on a page, a sheet and a slide, with undo and redo. The engine has tests for formulas that follow the rows and the columns moved.
+- The three apps were opened, and what they show was compared with the mockups 517 to 519 and 522.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Medium. The presses on a table in Desk Writer and Desk Slides go through the bars first.
+
+##### Left undone
+
+- Hide, filters, categories and pivot tables show in the menus and are off until phases T2 and T3.
+- Convert Table to Text is not in the menu of the table yet. It stays with B-264, in part 9 of phase C4.
+- Headers that stay in sight, the fields of the size of rows and columns, and the size of a new table are the next step of this part of phase C4.
+- Rows and columns move with the pointer only, as in iWork: no key or command moves them.
+
+##### Records updated
+
+- The specification, the surveys, the inventory, the table of components, both manuals and D-215.
+
 #### Give rows, columns and cells their commands and keys (B-122) (#658)
 
 ##### What this changes

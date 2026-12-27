@@ -72,3 +72,20 @@ draw them (D-205).
   `tables/519-menu-table` draw them. The arrow that shows by a letter or a
   number under the pointer opens it too (NS-1105). An app has only the items
   of its own commands, and one of a later phase shows off (D-094).
+
+### The Table tab
+
+- AC-14. Row Height and Column Width show the size of the selected rows and
+  columns, or of all of them with the whole table selected, in the units of the
+  rulers. A number goes to each of them, and rows and columns of different sizes
+  show "…". The button Fit beside each one runs the command of AC-4 (PS-0520,
+  PS-0521, NS-0352).
+- AC-15. With Resize Rows to Fit Cell Contents off, the rows stay at the height
+  they show (PS-0522). Text that does not fit is cut after its first lines, with
+  the mark of cut text. The row whose text is being edited grows until the
+  editing ends, so that the cursor stays in sight (D-216). A row can then be
+  lower than its text. LibreOffice and Word keep the heights too.
+- AC-16. Header Rows, Header Columns and Footer Rows go from 0 to 5 and leave a
+  row and a column of the body (NS-0579, PS-1092 to PS-1095). A row or a column
+  added next to a selected header is a header too, and the menus of the bars
+  say so (PS-1050, PS-1053). The commands are off when the table has five.

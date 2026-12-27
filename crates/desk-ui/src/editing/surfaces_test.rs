@@ -1159,8 +1159,9 @@ fn b277_the_cells_of_a_table_inside_a_group_are_edited() {
     });
 }
 
-/// TAB-03: a table takes the size it is given, and one inside a group grows
-/// and shrinks with the group.
+/// TAB-03, T061 (NS-1109, NS-1619): a table takes the size it is given, its
+/// columns in proportion, and one inside a group grows and shrinks with the
+/// group.
 #[test]
 fn tab_03_a_table_takes_the_size_of_its_frame_or_its_group() {
     crate::with_gtk(|| {
@@ -1189,9 +1190,18 @@ fn tab_03_a_table_takes_the_size_of_its_frame_or_its_group() {
             };
             editor.insert_table();
             let table = editor.selected_objects()[0];
+            editor.change_table("Test", |table, _| table.set_width(1, 40_000));
+            let widths = || {
+                let table = editor.table_selection().unwrap().0;
+                [0, 1, 2].map(|col| i64::from(table.width(col)))
+            };
+            let before = widths();
             let start = sizes(table).1;
             double();
             fits(table, "a table");
+            for (width, before) in widths().into_iter().zip(before) {
+                assert!((width - before * 2).abs() < 100, "{surface}");
+            }
             assert!((sizes(table).1.0 - start.0 * 2.0).abs() < 1.0, "{surface}");
             let other = shape(editor, NewShape::Rectangle, (20.0, 500.0, 60.0, 40.0));
             editor.select_objects(vec![table, other]);

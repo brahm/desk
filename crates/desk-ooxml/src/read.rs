@@ -1627,6 +1627,9 @@ impl Reader<'_> {
                     .and_then(|p| p.child("w:trHeight"))
                     .and_then(|h| twips(h.attr("w:val")))
                     .map(|h| h.max(0) as u32),
+                exact: trp
+                    .and_then(|p| p.child("w:trHeight"))
+                    .is_some_and(|h| h.attr("w:hRule") == Some("exact")),
                 header: trp.and_then(|p| on(p, "w:tblHeader")).unwrap_or(false),
                 cells,
             });

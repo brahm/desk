@@ -204,7 +204,7 @@ mod tests {
         add("item", item_menu());
         add("cells", desk_ui::cells_menu(&crate::PROFILE));
         for bar in [BarMenu::Column, BarMenu::Row, BarMenu::Table] {
-            let menu = desk_ui::bar_menu(&crate::PROFILE, bar, "Total");
+            let menu = desk_ui::bar_menu(&crate::PROFILE, bar, "Total", false);
             add(&format!("{bar:?}"), menu);
         }
         add("functions", crate::bars::function_menu());

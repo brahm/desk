@@ -152,6 +152,7 @@ fn sample() -> WordDocument {
                 grid: vec![1440, 1440],
                 rows: vec![Row {
                     height: Some(400),
+                    exact: false,
                     header: true,
                     cells: vec![
                         Cell {

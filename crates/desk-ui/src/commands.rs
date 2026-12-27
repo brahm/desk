@@ -169,6 +169,10 @@ pub struct State {
     pub every_row: bool,
     /// They are of every column.
     pub every_column: bool,
+    /// They are headers, or a footer, that cannot be as many more.
+    pub rows_full: bool,
+    /// See `rows_full`.
+    pub columns_full: bool,
     /// A cell of the first row of the cells selected holds something,
     /// which Autofill Down copies.
     pub fill_down: bool,
@@ -346,6 +350,10 @@ pub enum When {
     /// A table is selected, or cells of it and not of every row: Add Row
     /// Above.
     RowsAbove,
+    /// A table is selected, or cells of it: Add Row Below.
+    RowsBelow,
+    /// The same for the columns: Add Column Before and After.
+    MoreColumns,
     /// Cells are selected, and not of every row: Delete Row.
     Rows,
     /// Cells are selected, and not of every column: Delete Column.
@@ -510,7 +518,9 @@ impl When {
             When::ManyColumns => state.columns > 1 || state.whole_table(),
             When::Table => state.rows > 0 || state.whole_table(),
             When::Cells => state.rows > 0,
-            When::RowsAbove => !state.every_row && When::Table.holds(state),
+            When::RowsAbove => !state.every_row && When::RowsBelow.holds(state),
+            When::RowsBelow => When::Table.holds(state) && !state.rows_full,
+            When::MoreColumns => When::Table.holds(state) && !state.columns_full,
             When::Rows => state.rows > 0 && !state.every_row,
             When::Columns => state.columns > 0 && !state.every_column,
             When::CellsLook => state.cells_look,
@@ -1723,7 +1733,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("Add Row _Below"))
-    .when(When::Table),
+    .when(When::RowsBelow),
     // Option-Cmd-Delete in iWork 16.0. Ctrl+Alt+Delete logs out of GNOME.
     Command::run(
         "win.table-delete-row",
@@ -1742,7 +1752,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("Add Column B_efore"))
-    .when(When::Table),
+    .when(When::MoreColumns),
     Command::run(
         "win.table-add-column-after",
         n_("Add column after"),
@@ -1751,7 +1761,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("Add Column A_fter"))
-    .when(When::Table),
+    .when(When::MoreColumns),
     Command::run(
         "win.table-delete-column",
         n_("Delete the columns"),

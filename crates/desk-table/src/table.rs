@@ -226,6 +226,10 @@ pub struct TableOptions {
     /// right, as Reverse Table Direction of Pages 15.4 orders them
     /// (W139).
     pub right_to_left: bool,
+    /// Whether the rows keep the height given to them and cut the text that
+    /// does not fit, rather than grow with it: Resize Rows to Fit Cell
+    /// Contents turned off (PS-0522).
+    pub fixed_rows: bool,
 }
 
 impl Default for TableOptions {
@@ -239,6 +243,7 @@ impl Default for TableOptions {
             last_cell_tab: LastCellTab::AddRow,
             autocomplete: true,
             right_to_left: false,
+            fixed_rows: false,
         }
     }
 }
@@ -499,7 +504,8 @@ impl<T: CellText> Table<T> {
         }
     }
 
-    /// Sets the least height of a row, at least 6 points (TAB-13).
+    /// Sets the height of a row, at least 6 points (TAB-13): the least one,
+    /// unless the rows keep theirs.
     pub fn set_height(&mut self, row: u32, height: u32) {
         let height = height.max(6_000);
         if row < self.rows() && self.height(row) != height {

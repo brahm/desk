@@ -161,10 +161,12 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
             add(&format!("{app} context menu of {kind}"), menu());
         }
         for bar in [BarMenu::Column, BarMenu::Row, BarMenu::Table] {
-            add(
-                &format!("{app} {bar:?} of a table"),
-                bar_menu(profile, bar, "Total"),
-            );
+            for (header, of) in [(false, "a table"), (true, "the headers of a table")] {
+                add(
+                    &format!("{app} {bar:?} of {of}"),
+                    bar_menu(profile, bar, "Total", header),
+                );
+            }
         }
     }
     add("Slides Add Slide", slides::add_slide_menu());

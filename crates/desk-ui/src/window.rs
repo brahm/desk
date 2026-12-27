@@ -5819,7 +5819,9 @@ impl DocumentWindow {
             .is_some_and(|e| e.selected_cells().is_some());
         let menu = if let Some(bar) = bar {
             let title = editor.as_ref().and_then(TextEditor::column_title);
-            bar_menu(self.profile, bar, &title.unwrap_or_default())
+            let header = |editor: &TextEditor| editor.header_selected(bar == BarMenu::Row);
+            let header = editor.as_ref().is_some_and(header);
+            bar_menu(self.profile, bar, &title.unwrap_or_default(), header)
         } else {
             match ContextKind::of(&state, cells) {
                 ContextKind::Text => {
@@ -6253,7 +6255,7 @@ fn fill_change(menu: &gio::Menu, editor: Option<&TextEditor>) {
 /// Desk Tables draw them, without what the app does not have (NS-1126 to
 /// NS-1150, PS-1048 to PS-1054). `title` names the column in the item that
 /// makes a category of it.
-pub fn bar_menu(profile: &Profile, bar: BarMenu, title: &str) -> gio::Menu {
+pub fn bar_menu(profile: &Profile, bar: BarMenu, title: &str, header: bool) -> gio::Menu {
     let paste = "win.paste-match-style";
     let edit = [
         "win.cut",
@@ -6336,6 +6338,10 @@ pub fn bar_menu(profile: &Profile, bar: BarMenu, title: &str) -> gio::Menu {
                 "win.paste-style" => tr("P_aste Style"),
                 "win.lock" => tr("Loc_k"),
                 "win.send-to-back" => tr("Send to _Back"),
+                "win.table-add-row-above" if header => tr("Add Header Row _Above"),
+                "win.table-add-row-below" if header => tr("Add Header Row _Below"),
+                "win.table-add-column-before" if header => tr("Add Header Column B_efore"),
+                "win.table-add-column-after" if header => tr("Add Header Column A_fter"),
                 _ => profile.label(action),
             };
             section.append_item(&profile.item_as(action, &label));

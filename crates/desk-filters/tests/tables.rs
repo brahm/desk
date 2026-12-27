@@ -416,6 +416,33 @@ fn w139_a_table_from_right_to_left_survives_odt_and_word() {
     assert!(table_of(&after).options.right_to_left);
 }
 
+/// B-122, T061 (AC-15): rows that keep their height keep it in other
+/// programs and in Word, and come back so.
+#[test]
+fn b122_ac15_rows_that_keep_their_height_come_back() {
+    for fixed in [true, false] {
+        let document = document_with(|t| {
+            t.options.fixed_rows = fixed;
+            t.set_height(1, 40_000);
+        });
+        let mut plain = odf::read_odt(&write_odt(&document).unwrap()).unwrap();
+        for o in objects(&mut plain) {
+            if let odf::DrawKind::Table(t) = &mut o.kind {
+                t.desk = None;
+            }
+        }
+        let odt = read_odt(&odf::write_odt(&plain).unwrap()).unwrap();
+        let bytes =
+            desk_filters::write_docx(&document, &desk_filters::DocxExtras::default()).unwrap();
+        let word = desk_filters::read_docx(&bytes).unwrap();
+        for (program, after) in [("ODF", odt), ("Word", word)] {
+            let table = table_of(&after);
+            assert_eq!(table.options.fixed_rows, fixed, "{program}");
+            assert!(table.height(1).abs_diff(40_000) < 60, "{program}");
+        }
+    }
+}
+
 /// B-317, T140, NS-0427: the room between the borders of a cell and its text
 /// in the files of Desk, of other programs and of Word, and in a book.
 #[test]

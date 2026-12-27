@@ -54,14 +54,14 @@ T050	3.4 Tables: structure	Several free tables on a sheet	Equal	Equal in both	-	
 T051	3.4 Tables: structure	Insert table	Different	15.4, plus what the '09 did	D-001, D-003	In	Partial	the target changed	C4	Insert table from the template (NTAB-05); ready-made formulas and styles in view are missing
 T052	3.4 Tables: structure	Reusable tables (Capture Table)	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T2	Reusable tables (phase 5)
 T053	3.4 Tables: structure	Create a table from cells	Only 15	15.4	D-001	In	Missing	-	C4	Create a table by dragging cells
-T054	3.4 Tables: structure	Header and footer rows and columns	Equal	Equal in both	-	In	Started	-	C4	Up to 5 headers in the engine (desk-table) and in Writer; missing in Tables (NTAB-19)
+T054	3.4 Tables: structure	Header and footer rows and columns	Equal	Equal in both	-	In	Done	-	C4	Up to 5 header rows, header columns and footer rows on a page, a sheet and a slide, and one added next to a header is a header (B-122)
 T055	3.4 Tables: structure	Freeze headers	Equal	Equal in both	-	In	Missing	-	C4	Freeze headers (NTAB-20)
 T056	3.4 Tables: structure	Repeat headers when printing	Equal	Equal in both	-	In	Missing	-	C4	Repeat headers when printing
 T057	3.4 Tables: structure	Add and delete rows and columns	Equal	Equal in both	-	In	Done	-	C4	Alt and the arrows add as many rows or columns as are selected, and Alt+Delete and Shift+Alt+Delete delete them, in the three apps (B-122)
 T058	3.4 Tables: structure	Move rows and columns by dragging	Equal	Equal in both	-	In	Done	-	C4	Selected rows and columns are dragged by their numbers and letters on a page, a sheet and a slide, with Move Row and Move Column for Undo (B-122)
 T059	3.4 Tables: structure	Transpose rows and columns	Only 15	15.4	D-001	In	Missing	-	T2	Transpose
 T060	3.4 Tables: structure	Hide and show	Equal	Equal in both	-	In	Missing	-	T2	Hide rows and columns (NTAB-23)
-T061	3.4 Tables: structure	Resize rows and columns	Equal	Equal in both	-	In	Started	-	C4	The edges of the bars resize one or several rows and columns, and Fit to content and Distribute are commands (B-122); the fields of the Table tab are step 3 of part 5 of C4
+T061	3.4 Tables: structure	Resize rows and columns	Equal	Equal in both	-	In	Done	-	C4	The edges of the bars and the fields of the Table tab resize one or several rows and columns, the handles the whole table, and the rows can keep their height (B-122)
 T062	3.4 Tables: structure	Merge cells	Equal	Equal in both	-	In	Done	-	C4	Merge Cells and Unmerge Cells, with their keys, in the three apps (B-122)
 T063	3.4 Tables: structure	Split cells	Only '09	'09, in the form of the 15	D-002	In	Started	-	C4	Split cells in the engine and in Writer
 T064	3.4 Tables: structure	Table name	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found the name hidden in a new table and no key that goes to it (B-136)	done	Table name (NTAB-09)

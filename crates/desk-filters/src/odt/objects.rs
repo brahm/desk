@@ -1300,6 +1300,11 @@ fn kind(
         }
         odf::DrawKind::Table(table) => {
             let mut built = super::tables::import_table(source, table);
+            // The other programs write the height of every row of a sheet
+            // or a slide, also of those that grow.
+            if table.desk.is_none() && !document.is_presentation() && !document.is_spreadsheet() {
+                built.options.fixed_rows = super::tables::keeps_heights(source, table);
+            }
             super::comments::import_cell_comments(document, &mut built, table)?;
             import_cell_texts(source, document, &mut built, table, paragraph)?;
             import_cell_objects(source, document, &mut built, table, paragraph, depth)?;
