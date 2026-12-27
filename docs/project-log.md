@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Give a new spreadsheet the table of Numbers 16.0 (B-274) (#663)
+
+##### What this changes
+
+A new spreadsheet starts as the Blank template of Numbers 16.0 does: one table of 22 rows and 7 columns, with its title showing. It had the 45 rows and 13 columns of Numbers '09, with cells smaller than those of the current version.
+
+- The columns of a new table on a sheet are 98 points wide and its rows 20 points high.
+- A new sheet has a table of 10 rows and 5 columns, as every other new table.
+- Cells dropped on a turned table land in the cell under the pointer. They landed in another one, or nowhere.
+
+The rest of the change is proof. Cells dragged out of a table, a table that grows, its title, its direction, its lock and its copy in another app now have a test on a page, a sheet and a slide.
+
+##### Inventory rows and decisions
+
+- T053, T070, T073 of Desk Tables and S128 of Desk Slides are done. T072 lacks its switch in Desk Tables.
+- B-274 is closed, and B-344 is new.
+- Nineteen rows of the surveys of Numbers and Keynote have a new result.
+
+##### Decisions assumed
+
+- D-219: the title of the first table shows, and that of the other new tables stays hidden until it is read in Numbers.
+
+##### How it was tested
+
+- The test of the turned table failed before the fix.
+- The interface test of Desk Tables runs on the new table.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. Files keep the tables they have. Only new spreadsheets and new sheets differ.
+
+##### Left undone
+
+- Repeating the headers of a table on each printed page of a sheet (T056) moves from C4 to T1, with the pages of a sheet (B-344).
+- The switch that stops a table from moving what is beside it is in the Preferences of Desk Writer alone. The mockup of Desk Tables does not draw it, so it waits for the maker, in the same phase C4.
+
+##### Records updated
+
+- The specification, the two surveys, the inventory, the backlog, the plan of C4 and D-219.
+
 #### Split cells, show the cross of a cell and make kinds of tables (B-122) (#662)
 
 ##### What this changes

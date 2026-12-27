@@ -63,6 +63,7 @@ mod graphic_pane;
 mod grip;
 mod headers_pane;
 pub mod i18n;
+mod icons;
 pub mod import_warnings;
 mod inspector;
 mod item_menu;
@@ -722,13 +723,15 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
         .build();
 
     app.connect_startup(move |app| {
-        if let Some(display) = gtk::gdk::Display::default() {
-            gtk::IconTheme::for_display(&display).add_resource_path(ICONS);
-        }
         gtk::Window::set_default_icon_name(info.id);
         // Hebrew and Persian mirror the windows (GNM-08).
         if i18n::interface_is_rtl() {
             gtk::Widget::set_default_direction(gtk::TextDirection::Rtl);
+        }
+        if let Some(display) = gtk::gdk::Display::default() {
+            gtk::IconTheme::for_display(&display).add_resource_path(ICONS);
+            // Their names depend on the direction, set above.
+            icons::hold(&display);
         }
         media::remove_old_files(&gtk::glib::user_cache_dir());
         load_css();

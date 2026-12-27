@@ -175,21 +175,10 @@ pub fn open(
         b.update_property(&[gtk::accessible::Property::Label(&tip)]);
         b
     };
-    let add_row = button("desk-add-row-symbolic", tr("Add Row"));
-    let remove_row = button("desk-remove-row-symbolic", tr("Delete Row"));
-    let add_col = button("desk-add-column-symbolic", tr("Add Column"));
-    let remove_col = button("desk-remove-column-symbolic", tr("Delete Column"));
-    for (b, fallback) in [
-        (&add_row, "list-add-symbolic"),
-        (&remove_row, "list-remove-symbolic"),
-        (&add_col, "list-add-symbolic"),
-        (&remove_col, "list-remove-symbolic"),
-    ] {
-        let theme = gtk::IconTheme::for_display(&b.display());
-        if !theme.has_icon(&b.icon_name().unwrap_or_default()) {
-            b.set_icon_name(fallback);
-        }
-    }
+    let add_row = button("list-add-symbolic", tr("Add Row"));
+    let remove_row = button("list-remove-symbolic", tr("Delete Row"));
+    let add_col = button("list-add-symbolic", tr("Add Column"));
+    let remove_col = button("list-remove-symbolic", tr("Delete Column"));
     let in_rows = adw::ToggleGroup::builder().css_classes(["round"]).build();
     for (name, label) in [
         ("rows", tr("Series in Rows")),
