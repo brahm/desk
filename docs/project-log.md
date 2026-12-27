@@ -4350,6 +4350,38 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Draw Inside Margin in the mockups of the Layout tab (D-213) (#654)
+
+##### What this changes
+
+- The approved pictures of the Layout tab in Desk Tables and Desk Slides show Inside Margin in place of the four margins of a layout of pages. The text of a box has no layout of pages around it.
+- No code of the apps changes: the tab is like this since [PR 614](https://github.com/brahm/desk/pull/614).
+
+##### Inventory rows and decisions
+
+- D-213 is new. The maker approved the change of the pictures on 25 December.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- The scenes were drawn again and compared with the pictures stored. Only the two whole panes change.
+- `docs/interface/mockups/store.py --check` passes.
+
+##### Risk of merging
+
+- None for the apps.
+
+##### Left undone
+
+- Nothing.
+
+##### Records updated
+
+- The decisions, the pictures with their list, and the plan that draws them in English and Portuguese.
+
 #### Give the text of a cell lists, spelling and readings (B-324) (#653)
 
 ##### What this changes
