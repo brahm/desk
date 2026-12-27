@@ -4587,33 +4587,7 @@ impl DocumentWindow {
             ));
         });
 
-        // The chart styles of the document, in the same way: a click
-        // inserts a column chart of the style (W080).
-        let holder = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        holder.set_margin_top(6);
-        holder.set_margin_bottom(6);
-        holder.set_margin_start(6);
-        holder.set_margin_end(6);
-        let popover = gtk::Popover::builder().child(&holder).build();
-        self.chart_button.set_popover(Some(&popover));
-        let weak = Rc::downgrade(self);
-        popover.connect_show(move |popover| {
-            let Some(editor) = weak.upgrade().and_then(|this| this.editor()) else {
-                return;
-            };
-            while let Some(child) = holder.first_child() {
-                holder.remove(&child);
-            }
-            let weak_popover = popover.downgrade();
-            let target = editor.clone();
-            let grid = crate::chart_styles::grid(&editor.chart_styles(), None, move |style| {
-                if let Some(popover) = weak_popover.upgrade() {
-                    popover.popdown();
-                }
-                target.insert_chart_of(desk_model::chart::ChartKind::Column, Some(style));
-            });
-            holder.append(&grid);
-        });
+        self.add_chart_popover();
 
         // The Media Browser goes in the popover when it first opens.
         let (popover, holder) = header::media_popover();

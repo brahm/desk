@@ -553,9 +553,7 @@ impl MailMergeGroup {
         let several = records.tables.len() > 1;
         self.table.set_visible(several);
         if several {
-            self.table.set_model(Some(&crate::tab_stops::string_list(
-                records.tables.iter().cloned(),
-            )));
+            self.table.set_names(&records.tables);
             let chosen = match source {
                 MergeSource::Spreadsheet {
                     table: Some(name), ..

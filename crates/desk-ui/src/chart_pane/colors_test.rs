@@ -6,21 +6,8 @@
 use adw::prelude::*;
 use desk_model::chart::{ChartKind, SeriesFill};
 
-use super::pane_test::{Pane, chart, control, descendants};
+use super::pane_test::{Pane, chart, control, pages, until};
 use crate::editing::surfaces_test::{changes, drawn, on_every_surface};
-
-/// Lets GTK work until something is so.
-fn until(done: impl Fn() -> bool) {
-    while !done() {
-        gtk::glib::MainContext::default().iteration(true);
-    }
-}
-
-/// The pages of sets of a popover.
-fn pages(popover: &gtk::Popover) -> Vec<gtk::FlowBox> {
-    let all = descendants(popover.upcast_ref()).into_iter();
-    all.filter_map(|widget| widget.downcast().ok()).collect()
-}
 
 /// The pointer that comes over a set, or leaves it.
 fn point(set: &gtk::FlowBoxChild, over: bool) {
@@ -55,7 +42,7 @@ fn t126_a_set_of_colors_shows_under_the_pointer_and_goes_to_every_series() {
             let open = || {
                 button.popup();
                 until(|| popover.is_mapped());
-                pages(&popover)
+                pages(popover.upcast_ref())
             };
             // Two pages of colors, one of gradients and one of textures, with
             // the colors of a new chart chosen.

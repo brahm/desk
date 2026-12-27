@@ -439,8 +439,7 @@ pub(super) fn choice(series: &Series) -> rows::Group {
         let mut new = vec![tr(every)];
         new.extend(all.iter().map(|s| chart.series_name(*s).to_owned()));
         if *names.borrow() != new {
-            let list: Vec<&str> = new.iter().map(String::as_str).collect();
-            shown.set_model(Some(&gtk::StringList::new(&list)));
+            shown.set_names(&new);
             names.replace(new);
         }
         let one = own.one(chart);

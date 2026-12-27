@@ -428,8 +428,8 @@ Charts from your data, in two and three dimensions.
 
 #### To add a chart
 
-1.  Press *Chart* in the header bar and click a chart style.
-2.  Choose the kind of chart in *Chart Type*, in the Chart tab.
+1.  Press *Chart* in the header bar, choose *2D*, *3D* or *Interactive*, and click a type of chart. The dots at the foot show it in other colours. Hold Alt while you click to draw the chart on the page with a drag.
+2.  To change the type later, press *Chart Type* in the Chart tab.
 3.  Press *Edit Data* to type the data of the chart in its own table.
 
 [<img src="clips/en/writer/chart.webp" width="640" alt="A chart added from the header bar, then given other chart styles." />](clips/en/writer/chart.mp4)  

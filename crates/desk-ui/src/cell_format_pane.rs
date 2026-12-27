@@ -895,6 +895,7 @@ impl FormatRows {
 
     /// The menu of the formats: Automatic, those of iWork, the custom ones
     /// and Create Custom Format, with a line between them.
+    #[expect(clippy::disallowed_methods, reason = "a list of three parts")]
     fn show_menu(&self, editor: &TextEditor, format: Option<&Format>) {
         let mut custom = editor.custom_formats();
         self.saved.set(custom.len());
@@ -945,7 +946,7 @@ impl FormatRows {
                 all.push((other.to_owned(), other.to_owned()));
             }
             let (names, signs): (Vec<String>, Vec<String>) = all.into_iter().unzip();
-            self.currency.set_model(Some(&strings(&names)));
+            self.currency.set_names(&names);
             *self.signs.borrow_mut() = signs;
             *self.signs_for.borrow_mut() = Some(made_for);
         }
@@ -976,11 +977,11 @@ impl FormatRows {
                 dates.push(form);
             }
         }
-        self.date.set_model(Some(&strings(&names)));
+        self.date.set_names(&names);
         *self.dates.borrow_mut() = dates;
         let times = TimeStyle::FORMS.map(|form| written(DateStyle::None, form));
         let names: Vec<String> = std::iter::once(tr("None")).chain(times).collect();
-        self.time.set_model(Some(&strings(&names)));
+        self.time.set_names(&names);
         *self.dates_for.borrow_mut() = Some(locale.clone());
     }
 
@@ -1238,7 +1239,7 @@ impl FormatRows {
                 };
                 format.show(&Value::Duration(0.0), &locale).text
             });
-            self.style.set_model(Some(&strings(&names)));
+            self.style.set_names(&names);
             let style = shared(formats, |f| read(f).map(|r| r.0));
             let at = style.and_then(|s| DURATIONS.iter().position(|d| *d == s));
             choose(&self.style, at);

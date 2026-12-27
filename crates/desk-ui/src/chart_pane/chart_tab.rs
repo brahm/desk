@@ -3,15 +3,17 @@
 
 //! The Chart tab, from the 3D scene down: what the kind of chart has.
 
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::chart::{BarShape, Chart, ChartKind, Lighting, RadarStyle};
+use desk_model::chart::{BarShape, Chart, ChartKind, Lighting, RadarStyle, SeriesFill};
 use desk_model::table::{Border, Rgba};
 
 use super::colors;
 use super::controls::{Controls, NO_FILL, Numbers};
 use super::shadow::{self, Cast, Shown};
+use crate::chart_types::{ChartType, all_types};
 use crate::document_controls::grouped;
 use crate::i18n::{n_, tr};
 use crate::rows;
@@ -47,6 +49,69 @@ fn degrees(range: (f64, f64), hint: &'static str) -> Numbers {
         step: 1.0,
         unit: Some((rows::Unit::Degrees, hint)),
     }
+}
+
+/// The row Chart Type: a picture and the name of the type, and a button that
+/// opens them all, in the fills of the chart (GRF-04).
+pub(super) fn chart_type(controls: &Rc<Controls>) -> rows::ActionRow {
+    const NAME: &str = n_("Chart Type");
+    let looks = |chart: &Chart| {
+        let fills: Vec<SeriesFill> = (0..4).map(|n| chart.style(n).fill).collect();
+        (ChartType::of(chart), fills)
+    };
+    let picture = gtk::DrawingArea::builder()
+        .content_width(38)
+        .content_height(26)
+        .valign(gtk::Align::Center)
+        .build();
+    let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    // As tall as the types, or as there is room for.
+    let scroller = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .propagate_natural_height(true)
+        .max_content_height(640)
+        .child(&content)
+        .build();
+    let popover = gtk::Popover::builder().child(&scroller).build();
+    let button = gtk::MenuButton::builder()
+        .popover(&popover)
+        .always_show_arrow(true)
+        .valign(gtk::Align::Center)
+        .css_classes(["flat"])
+        .build();
+    let row = rows::ActionRow::builder()
+        .title(tr(NAME))
+        .activatable_widget(&button)
+        .build();
+    row.add_suffix(&picture);
+    row.add_suffix(&button);
+
+    let shown = RefCell::new(None);
+    controls.on_show(move |chart| {
+        let now = looks(chart);
+        if shown.borrow().as_ref() != Some(&now) {
+            button.set_label(&now.0.name());
+            picture.set_draw_func(now.0.drawing(&now.1));
+            shown.replace(Some(now));
+        }
+    });
+    let pick = Rc::new(controls.changes(NAME, |chart, of: ChartType| of.give(chart)));
+    let current = controls.asks(looks);
+    popover.connect_show(move |popover| {
+        while let Some(child) = content.first_child() {
+            content.remove(&child);
+        }
+        if let Some((of, fills)) = current() {
+            let (pick, popover) = (pick.clone(), popover.downgrade());
+            content.append(&all_types(&fills, of, move |of| {
+                if let Some(popover) = popover.upgrade() {
+                    popover.popdown();
+                }
+                pick(of);
+            }));
+        }
+    });
+    row
 }
 
 /// The row Large Data Set, there for a chart that draws a sample of its points

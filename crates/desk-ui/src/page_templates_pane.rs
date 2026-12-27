@@ -124,7 +124,7 @@ impl TemplateGroup {
         self.group.set_visible(true);
         if *self.names.borrow() != *names {
             let list = std::iter::once(tr("None")).chain(names.iter().map(|n| n.to_string()));
-            self.template.set_model(Some(&string_list(list)));
+            self.template.set_names(&list.collect::<Vec<_>>());
             *self.names.borrow_mut() = names.clone();
         }
         let at = current

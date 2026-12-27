@@ -6,20 +6,22 @@
 //! selected table, the data of the selected chart and the Function
 //! Browser.
 
+use std::cell::Cell;
 use std::rc::Rc;
 
 use desk_model::StyleId;
 use desk_model::chart::ChartKind;
 use desk_model::table::{Axis, BorderSet, FillDirection, Split, Step, TableKind};
 use gtk::prelude::*;
-use gtk::{gio, glib};
+use gtk::{gdk, gio, glib};
 
 use super::DocumentWindow;
+use crate::chart_types::ChartType;
 use crate::editing::TextEditor;
 use crate::object_styles_pane::{style_of_target, style_target};
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 70] = [
+pub(super) const TABLE_ACTIONS: [&str; 71] = [
     "paste-formula-results",
     "insert-copied-rows",
     "insert-copied-columns",
@@ -30,6 +32,7 @@ pub(super) const TABLE_ACTIONS: [&str; 70] = [
     "insert-table-kind",
     "insert-chart",
     "insert-chart-kind",
+    "draw-chart",
     "edit-cell-as-formula",
     "formula-message",
     "quick-formula",
@@ -92,28 +95,6 @@ pub(super) const TABLE_ACTIONS: [&str; 70] = [
     "function-browser",
 ];
 
-/// The kind of chart a name of the Insert menu stands for.
-pub(crate) fn chart_kind(name: &str) -> (ChartKind, bool) {
-    let three_d = name.ends_with("-3d");
-    let kind = match name.trim_end_matches("-3d") {
-        "stacked-column" => ChartKind::StackedColumn,
-        "bar" => ChartKind::Bar,
-        "stacked-bar" => ChartKind::StackedBar,
-        "line" => ChartKind::Line,
-        "area" => ChartKind::Area,
-        "stacked-area" => ChartKind::StackedArea,
-        "pie" => ChartKind::Pie,
-        "donut" => ChartKind::Donut,
-        "scatter" => ChartKind::Scatter,
-        "bubble" => ChartKind::Bubble,
-        "radar" => ChartKind::Radar,
-        "mixed" => ChartKind::Mixed,
-        "two-axis" => ChartKind::TwoAxis,
-        _ => ChartKind::Column,
-    };
-    (kind, three_d && kind.has_3d())
-}
-
 /// The commands that keep the headers of a table in sight, and whether they
 /// are for its header rows (T055).
 pub(super) const FREEZE_ACTIONS: [(&str, bool); 2] =
@@ -122,9 +103,60 @@ pub(super) const FREEZE_ACTIONS: [(&str, bool); 2] =
 type EditorAction = fn(&TextEditor);
 
 impl DocumentWindow {
+    /// The popover of the Chart button: the types of chart in the first chart
+    /// styles of the document, drawn again each time it opens. A click inserts
+    /// one. With Alt, on the button or on the type, the next drag draws it.
+    pub(super) fn add_chart_popover(self: &Rc<Self>) {
+        let holder = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        let popover = gtk::Popover::builder().child(&holder).build();
+        self.chart_button.set_popover(Some(&popover));
+        let draws = Rc::new(Cell::new(false));
+        for widget in [
+            self.chart_button.upcast_ref::<gtk::Widget>(),
+            holder.upcast_ref(),
+        ] {
+            let click = gtk::GestureClick::builder()
+                .propagation_phase(gtk::PropagationPhase::Capture)
+                .build();
+            let draws = draws.clone();
+            click.connect_pressed(move |click, _, _, _| {
+                let state = click.current_event_state();
+                draws.set(draws.get() || state.contains(gdk::ModifierType::ALT_MASK));
+            });
+            widget.add_controller(click);
+        }
+        let held = draws.clone();
+        popover.connect_closed(move |_| held.set(false));
+        let weak = Rc::downgrade(self);
+        popover.connect_show(move |popover| {
+            let Some(editor) = weak.upgrade().and_then(|this| this.editor()) else {
+                return;
+            };
+            while let Some(child) = holder.first_child() {
+                holder.remove(&child);
+            }
+            let (weak, draws) = (popover.downgrade(), draws.clone());
+            let styles = editor.chart_styles();
+            holder.append(&crate::chart_types::new_charts(
+                &styles,
+                move |style, of| {
+                    let draws = draws.get();
+                    if let Some(popover) = weak.upgrade() {
+                        popover.popdown();
+                    }
+                    if draws {
+                        editor.start_chart_drawing(of, Some(style));
+                    } else {
+                        editor.insert_chart_of(of, Some(style));
+                    }
+                },
+            ));
+        });
+    }
+
     pub(super) fn add_table_actions(self: &Rc<Self>) {
         self.add_table_style_actions();
-        let simple: [(&str, EditorAction); 45] = [
+        let simple: [(&str, EditorAction); 46] = [
             ("paste-formula-results", TextEditor::paste_formula_results),
             ("insert-copied-rows", |e| e.insert_copied_cells(Axis::Rows)),
             ("insert-copied-columns", |e| {
@@ -138,6 +170,9 @@ impl DocumentWindow {
             ("reapply-table-style", TextEditor::reapply_table_style),
             ("insert-table", TextEditor::insert_table),
             ("draw-table", TextEditor::start_table_drawing),
+            ("draw-chart", |e| {
+                e.start_chart_drawing(ChartKind::Column.into(), None)
+            }),
             ("insert-chart", |e| e.insert_chart(ChartKind::Column)),
             ("edit-cell-as-formula", TextEditor::edit_as_formula),
             ("formula-message", TextEditor::show_formula_message),
@@ -270,19 +305,12 @@ impl DocumentWindow {
         let weak = Rc::downgrade(self);
         let action = gio::SimpleAction::new("insert-chart-kind", Some(glib::VariantTy::STRING));
         action.connect_activate(move |_, parameter| {
-            let Some(value) = parameter.and_then(|p| p.get::<String>()) else {
-                return;
-            };
-            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
-                if let Some(name) = value.strip_suffix("-interactive") {
-                    editor.insert_interactive_chart(chart_kind(name).0);
-                    return;
-                }
-                let (kind, three_d) = chart_kind(&value);
-                editor.insert_chart(kind);
-                if three_d {
-                    editor.change_chart("3D", |chart| chart.three_d = true);
-                }
+            let of = parameter
+                .and_then(|p| p.str())
+                .and_then(ChartType::from_action);
+            let editor = weak.upgrade().and_then(|this| this.editor());
+            if let Some((of, editor)) = of.zip(editor) {
+                editor.insert_chart_of(of, None);
             }
         });
         self.actions.add_action(&action);
@@ -431,88 +459,9 @@ fn select(editor: &TextEditor, what: &str) {
     editor.select_end(step, extend);
 }
 
-/// The Chart submenu of the Insert menu: the kinds in 2D and in 3D.
-pub(crate) fn chart_menu() -> gio::Menu {
-    use crate::i18n::tr;
-    let menu = gio::Menu::new();
-    let two = gio::Menu::new();
-    let three = gio::Menu::new();
-    for (name, label) in [
-        ("column", tr("Column")),
-        ("stacked-column", tr("Stacked Column")),
-        ("bar", tr("Bar")),
-        ("stacked-bar", tr("Stacked Bar")),
-        ("line", tr("Line")),
-        ("area", tr("Area")),
-        ("stacked-area", tr("Stacked Area")),
-        ("pie", tr("Pie")),
-        ("donut", tr("Donut")),
-        ("scatter", tr("Scatter")),
-        ("bubble", tr("Bubble")),
-        ("radar", tr("Radar")),
-        ("mixed", tr("Mixed")),
-        ("two-axis", tr("2-Axis")),
-    ] {
-        two.append(
-            Some(&label),
-            Some(&format!("win.insert-chart-kind('{name}')")),
-        );
-        if chart_kind(name).0.has_3d() {
-            three.append(
-                Some(&format!("{label} 3D")),
-                Some(&format!("win.insert-chart-kind('{name}-3d')")),
-            );
-        }
-    }
-    // The interactive charts of Pages 15.4 (W141).
-    let interactive = gio::Menu::new();
-    for (name, label) in [
-        ("column", tr("Column")),
-        ("bar", tr("Bar")),
-        ("scatter", tr("Scatter")),
-        ("bubble", tr("Bubble")),
-    ] {
-        debug_assert!(chart_kind(name).0.can_be_interactive());
-        interactive.append(
-            Some(&label),
-            Some(&format!("win.insert-chart-kind('{name}-interactive')")),
-        );
-    }
-    menu.append_section(Some(&tr("2D")), &two);
-    menu.append_section(Some(&tr("3D")), &three);
-    menu.append_section(Some(&tr("Interactive")), &interactive);
-    menu
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn grf_01_every_kind_has_a_name_in_the_menu() {
-        for kind in ChartKind::ALL.iter() {
-            let names = [
-                "column",
-                "stacked-column",
-                "bar",
-                "stacked-bar",
-                "line",
-                "area",
-                "stacked-area",
-                "pie",
-                "donut",
-                "scatter",
-                "bubble",
-                "radar",
-                "mixed",
-                "two-axis",
-            ];
-            assert!(names.iter().any(|n| chart_kind(n).0 == *kind));
-        }
-        assert_eq!(chart_kind("pie-3d"), (ChartKind::Pie, true));
-        assert_eq!(chart_kind("scatter-3d"), (ChartKind::Scatter, false));
-        assert_eq!(chart_kind("donut-3d"), (ChartKind::Donut, false));
-    }
 
     /// B-122, T090, S127 (AC-10; NS-0217, KS-0177, PS-0276): the commands of
     /// the three apps show the rules of the cells selected.

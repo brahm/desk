@@ -17,12 +17,15 @@ use desk_model::chart::{Chart, ChartCells, ChartKind};
 use desk_model::table::{
     Area, Border, BorderSet, CellRef, Format, Landing, Locale, Region, Step, TableKind,
 };
-use desk_model::{Anchor, CellStyle, Document, Length, NodeId, Object, ObjectKind, Table, Wrap};
+use desk_model::{
+    Anchor, CellStyle, Document, Frame, Length, NodeId, Object, ObjectKind, Table, Wrap,
+};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
 use super::TextEditor;
 use super::objects::find;
+use crate::chart_types::ChartType;
 
 /// How far a chart of the cells of a table goes under it, in points.
 const UNDER_TABLE: f64 = 20.0;
@@ -546,31 +549,33 @@ impl TextEditor {
     /// Puts a new chart of a kind in the middle of the page shown, with
     /// the data of iWork, and selects it (GRF-01, GRF-03).
     pub fn insert_chart(&self, kind: ChartKind) {
-        self.insert_chart_of(kind, None);
+        self.insert_chart_of(kind.into(), None);
     }
 
-    /// Puts a new chart of a kind in the look of a chart style, as a click
-    /// on the style in the popover of the Chart button does (W080), or in
-    /// the look of new charts.
-    pub fn insert_chart_of(&self, kind: ChartKind, style: Option<usize>) {
-        let mut chart = Chart::new(kind);
+    /// Puts a new chart of a type in the colors and the text of a chart
+    /// style, as a click in the popover of the Chart button does (W080), or
+    /// in those of new charts.
+    pub fn insert_chart_of(&self, of: ChartType, style: Option<usize>) {
+        let (page, frame) =
+            self.placed_frame(|(w, _)| (w.min(360.0), w.min(360.0) * 2.0 / 3.0), None);
+        let (chart, frame) = self.new_chart(of, style, page, frame);
+        self.add_chart(chart, page, frame);
+    }
+
+    /// A new chart for a frame on a page, with the cells selected or the
+    /// sample data. One of cells goes under them.
+    pub(super) fn new_chart(
+        &self,
+        of: ChartType,
+        style: Option<usize>,
+        page: usize,
+        mut frame: Frame,
+    ) -> (Chart, Frame) {
+        let mut chart = Chart::new(of.kind);
+        of.give(&mut chart);
         if let Some(style) = style.and_then(|s| self.document().chart_styles().get(s).cloned()) {
             style.apply_to(&mut chart);
         }
-        self.insert_new_chart(chart);
-    }
-
-    /// Puts a new interactive chart of a kind, as Insert > Chart >
-    /// Interactive does (W141): it shows its first data set.
-    pub fn insert_interactive_chart(&self, kind: ChartKind) {
-        let mut chart = Chart::new(kind);
-        chart.interactive = Some(desk_model::chart::Interactive::default());
-        self.insert_new_chart(chart);
-    }
-
-    fn insert_new_chart(&self, mut chart: Chart) {
-        let (page, mut frame) =
-            self.placed_frame(|(w, _)| (w.min(360.0), w.min(360.0) * 2.0 / 3.0), None);
         if let Some((cells, (x, y))) = self.cells_to_chart(page) {
             let document = self.document();
             if let Anchor::Sheet(sheet) = document.anchor_on(page) {
@@ -583,6 +588,11 @@ impl TextEditor {
                 *row = format!("{} {}", crate::i18n::tr("Region"), i + 1);
             }
         }
+        (chart, frame)
+    }
+
+    /// Puts a chart in a frame of a page, and selects it.
+    pub(super) fn add_chart(&self, chart: Chart, page: usize, frame: Frame) {
         self.leave_story(None);
         self.close_cell_editor(false);
         let selection = self.selection();
@@ -1620,7 +1630,8 @@ mod tests {
                 &crate::view::DocumentView::new(),
                 desk_model::Document::new_word_processing(),
             );
-            editor.insert_interactive_chart(ChartKind::Column);
+            let of = ChartType::from_action("column-interactive").unwrap();
+            editor.insert_chart_of(of, None);
             let id = editor.selected_objects()[0];
             let shown = |editor: &TextEditor| {
                 editor
@@ -1684,7 +1695,8 @@ mod tests {
                 &crate::view::DocumentView::new(),
                 desk_model::Document::new_word_processing(),
             );
-            editor.insert_interactive_chart(ChartKind::Column);
+            let of = ChartType::from_action("column-interactive").unwrap();
+            editor.insert_chart_of(of, None);
             let id = editor.selected_objects()[0];
             let shown_in_document = |editor: &TextEditor| {
                 editor

@@ -31,6 +31,7 @@ mod change_bubble;
 mod chart_data;
 mod chart_pane;
 mod chart_styles;
+mod chart_types;
 mod color_popover;
 pub mod commands;
 mod comments_page;

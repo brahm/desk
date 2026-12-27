@@ -426,8 +426,8 @@ Gráficos a partir dos seus dados, em duas e três dimensões.
 
 #### Para adicionar um gráfico
 
-1.  Pressione *Gráfico* na barra de cabeçalho e clique num estilo de gráfico.
-2.  Escolha o tipo de gráfico em *Tipo de gráfico*, na aba Gráfico.
+1.  Pressione *Gráfico* na barra de cabeçalho, escolha *2D*, *3D* ou *Interativo* e clique em um tipo de gráfico. Os pontos no pé mostram outras cores. Segure Alt ao clicar para desenhar o gráfico na página, arrastando.
+2.  Para mudar o tipo depois, pressione *Tipo de gráfico*, na aba Gráfico.
 3.  Pressione *Editar dados* para digitar os dados do gráfico na sua própria tabela.
 
 [<img src="clips/pt-BR/writer/chart.webp" width="640" alt="Um gráfico adicionado pela barra de cabeçalho, depois com outros estilos de gráfico." />](clips/pt-BR/writer/chart.mp4)  

@@ -606,14 +606,17 @@ impl ComboRow {
     /// Lists some names. A list that has them stays as it is: a new one would
     /// tell of another choice, and a row that fills its list when a choice is
     /// made would never end.
-    pub fn set_names(&self, names: &[&str]) {
+    #[expect(clippy::disallowed_methods, reason = "a list that differs")]
+    pub fn set_names(&self, names: &[impl AsRef<str>]) {
         let list = self.dropdown.model().and_downcast::<gtk::StringList>();
         let same = list.is_some_and(|list| {
             let own = (0..list.n_items()).map(|at| list.string(at));
-            own.map(Option::unwrap_or_default).eq(names.iter().copied())
+            own.map(Option::unwrap_or_default)
+                .eq(names.iter().map(AsRef::as_ref))
         });
         if !same {
-            self.dropdown.set_model(Some(&gtk::StringList::new(names)));
+            let names: Vec<&str> = names.iter().map(AsRef::as_ref).collect();
+            self.dropdown.set_model(Some(&gtk::StringList::new(&names)));
         }
     }
 
@@ -722,6 +725,7 @@ impl ComboRowBuilder {
     }
 
     /// The row.
+    #[expect(clippy::disallowed_methods, reason = "a new row tells nobody")]
     pub fn build(self) -> ComboRow {
         let row = ComboRow::new();
         if let Some(title) = self.title {
@@ -1147,9 +1151,9 @@ mod tests {
             // The choices that a list gets later are those of its other list.
             let combo = ComboRow::builder().title("Language").build();
             group.add(&combo);
-            combo.set_model(Some(&gtk::StringList::new(&["None", "German"])));
+            combo.set_names(&["None", "German"]);
             combo.set_different(true);
-            combo.set_model(Some(&gtk::StringList::new(&["None", "German", "Thai"])));
+            combo.set_names(&["None", "German", "Thai"]);
             assert_eq!(combo.different.get().unwrap().model().unwrap().n_items(), 4);
             combo.choose_different(3);
             assert_eq!(combo.selected(), 2);

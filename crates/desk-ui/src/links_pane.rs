@@ -419,16 +419,12 @@ impl LinksGroup {
             return false;
         };
         let (kinds, places) = std::mem::replace(&mut *self.offered.borrow_mut(), offered.clone());
-        let list = |names: &[String]| {
-            let names: Vec<&str> = names.iter().map(String::as_str).collect();
-            gtk::StringList::new(&names)
-        };
         if kinds != offered.0 {
             let names: Vec<String> = offered.0.iter().map(|kind| kind.name()).collect();
-            self.kind.set_model(Some(&list(&names)));
+            self.kind.set_names(&names);
         }
         if places != offered.1 {
-            self.place.set_model(Some(&list(&offered.1)));
+            self.place.set_names(&offered.1);
         }
         kinds != offered.0 || places != offered.1
     }

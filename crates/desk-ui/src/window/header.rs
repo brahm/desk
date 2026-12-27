@@ -683,7 +683,7 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
         items.append_item(&commands::item("win.insert-table"));
         items.append_submenu(
             Some(&commands::label("win.insert-chart-kind")),
-            &super::tables::chart_menu(),
+            &crate::chart_types::menu(),
         );
         items.append_item(&commands::item("win.insert-text-box"));
         items.append_submenu(Some(&commands::label("win.insert-shape")), &shape_menu());

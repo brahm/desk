@@ -13,6 +13,19 @@ use desk_model::chart::{Chart, ChartKind};
 use super::ChartGroups;
 use crate::editing::TextEditor;
 
+/// Lets GTK work until something is so.
+pub(super) fn until(done: impl Fn() -> bool) {
+    while !done() {
+        gtk::glib::MainContext::default().iteration(true);
+    }
+}
+
+/// The grids of pictures in a widget.
+pub(super) fn pages(of: &gtk::Widget) -> Vec<gtk::FlowBox> {
+    let all = descendants(of).into_iter();
+    all.filter_map(|widget| widget.downcast().ok()).collect()
+}
+
 /// A tab of a new chart.
 pub(super) struct Pane {
     groups: Rc<ChartGroups>,
@@ -51,6 +64,11 @@ impl Pane {
         self.groups.show(editor);
     }
 
+    /// Whether the rows of an interactive chart show.
+    pub(super) fn is_interactive(&self) -> bool {
+        self.groups.interactive.widget().get_visible()
+    }
+
     /// The widgets of a type in sight.
     pub(super) fn all<T: IsA<gtk::Widget>>(&self) -> Vec<T> {
         let all = self.in_sight().into_iter();
@@ -81,7 +99,8 @@ impl Pane {
         let groups = match self.tab {
             0 => {
                 let own = self.groups.kind_groups.iter();
-                own.chain([&self.groups.chart]).collect()
+                own.chain([&self.groups.chart, &self.groups.interactive])
+                    .collect()
             }
             tab => self.groups.tabs()[tab].clone(),
         };
@@ -102,7 +121,7 @@ pub(super) fn descendants(widget: &gtk::Widget) -> Vec<gtk::Widget> {
     all
 }
 
-/// The titles of the rows in sight in the groups after Interactive Chart.
+/// The titles of the rows in sight in the groups after Chart Font.
 pub(super) fn titles(pane: &Pane) -> Vec<String> {
     let chart = pane.groups.chart.widget().clone().upcast::<gtk::Widget>();
     pane.in_sight()

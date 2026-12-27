@@ -1776,6 +1776,8 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.masters", n_("_Master Slides")),
     Command::menu("win.light-table", n_("Light _Table")),
     Command::menu("win.insert-chart", n_("C_hart")),
+    // A click on the Charts button with Option, in iWork '09.
+    Command::menu("win.draw-chart", n_("Draw a Chart")),
     Command::menu("win.duplicate-slide", n_("_Duplicate Slide")),
     Command::menu("win.delete-slide", n_("_Delete Slide")),
     Command::menu(
