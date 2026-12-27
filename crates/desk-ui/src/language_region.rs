@@ -229,7 +229,7 @@ fn preview(locale: &Locale, day: f64) -> [String; 4] {
     };
     let amount = Format::Currency {
         symbol: locale.currency.clone(),
-        decimals: 2,
+        decimals: Some(2),
         thousands: true,
         negative: Negative::Minus,
         accounting: false,

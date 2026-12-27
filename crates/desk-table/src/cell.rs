@@ -8,7 +8,8 @@ use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 
 use crate::conditional::Rule;
-use crate::format::Format;
+use crate::format::{Format, Locale, Negative, parse_input};
+use desk_formula::Value;
 
 /// The text of a cell, as the app keeps it: plain text in Desk Tables and
 /// formatted paragraphs in Desk Writer and Desk Slides.
@@ -327,6 +328,43 @@ impl<T: CellText> Cell<T> {
             objects: Arc::from([]),
             link: None,
         }
+    }
+
+    /// Writes the value in another format. A number, a date or a duration
+    /// in a cell that becomes Text is the text that showed, and a text that
+    /// was in one is what it says again (NCEL-17).
+    pub fn set_format(&mut self, format: Format, locale: &Locale) {
+        if format.is_text() != self.format.is_text() {
+            let value = match &self.content {
+                Content::Number(n) => Some(Value::Number(n.0)),
+                Content::Date(d) => Some(Value::Date(d.0)),
+                Content::Duration(d) => Some(Value::Duration(d.0)),
+                Content::Bool(b) => Some(Value::Bool(*b)),
+                Content::Empty | Content::Text(_) | Content::Formula(_) => None,
+            };
+            if let Some(value) = value.filter(|_| format.is_text()) {
+                // Text has no red to tell that a number is negative.
+                let mut own = self.format.clone();
+                if let Format::Number { negative, .. }
+                | Format::Currency { negative, .. }
+                | Format::Percent { negative, .. } = &mut own
+                    && *negative == Negative::Red
+                {
+                    *negative = Negative::Minus;
+                }
+                let shown = own.show(&value, locale);
+                let sign = shown.left_symbol.unwrap_or_default();
+                self.content = Content::Text(T::from_plain(&(sign + &shown.text)));
+            } else if let Content::Text(text) = &self.content
+                && self.format.is_text()
+            {
+                let read = parse_input::<T>(&text.plain(), &Format::Automatic, locale).0;
+                if !matches!(read, Content::Text(_) | Content::Formula(_)) {
+                    self.content = read;
+                }
+            }
+        }
+        self.format = format;
     }
 
     /// Where its text links to: a cell links while it holds text.

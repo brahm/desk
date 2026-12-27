@@ -629,7 +629,7 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
                             Some(other) => other,
                         }
                         .to_owned(),
-                        decimals: 2,
+                        decimals: Some(2),
                         thousands: true,
                         negative: Default::default(),
                         accounting: false,

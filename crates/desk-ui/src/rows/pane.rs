@@ -354,6 +354,26 @@ impl SpinRow {
         self.number.set_unit(unit, hint);
     }
 
+    /// Writes the least number of the row as `name`, such as Auto. An empty
+    /// field and the name typed are that number too.
+    pub fn set_nothing(&self, name: &str) {
+        let nothing = |row: &adw::SpinRow| row.value() <= row.adjustment().lower();
+        let shown = name.to_owned();
+        self.connect_output(move |row| {
+            let nothing = nothing(row);
+            if nothing && row.text() != shown {
+                row.set_text(&shown);
+            }
+            nothing
+        });
+        let typed = name.to_lowercase();
+        self.connect_input(move |row| {
+            let text = row.text().trim().to_lowercase();
+            (text.is_empty() || text == typed).then(|| Ok(row.adjustment().lower()))
+        });
+        self.update();
+    }
+
     /// Shows a field with "…" in place of the number, while the selected
     /// objects do not share it, or the number again. A number typed there
     /// is a new value of the row, also when it is the one it had.

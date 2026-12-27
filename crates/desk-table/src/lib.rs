@@ -17,6 +17,7 @@ mod cell;
 mod clock;
 mod conditional;
 mod copy;
+mod currency;
 mod drag;
 mod eval;
 mod format;
@@ -30,11 +31,12 @@ mod words;
 pub use cell::{Cell, CellFill, CellStyle, CellText, Content, HAlign, Num, Rgba, Tracked, VAlign};
 pub use clock::now;
 pub use conditional::{Condition, Operand, Rule, RuleStyle};
+pub use currency::{CURRENCIES, Currency, currency};
 pub use eval::{Values, WorkScope, header_range, share_work};
 pub use format::{
-    Continent, CustomFormat, DateStyle, DurationStyle, Format, FractionPrecision, HUNDREDS, Locale,
-    Negative, PERCENT, Place, REGIONS, Shown, TimeStyle, is_date_pattern, parse_date, parse_input,
-    parse_number,
+    Continent, CustomFormat, DateStyle, DurationStyle, DurationUnit, Format, FractionPrecision,
+    HUNDREDS, Locale, Negative, PERCENT, Place, REGIONS, Shown, TimeStyle, is_date_pattern,
+    parse_date, parse_input, parse_number,
 };
 pub use nav::{Landing, Step};
 pub use ops::{FillDirection, Split, TableKind};

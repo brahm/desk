@@ -724,7 +724,34 @@ impl TextEditor {
 
     /// Sets how the selected cells write their values (TAB-28).
     pub fn set_cell_format(&self, format: Format) {
-        self.change_cells("Data Format", |cell| cell.format = format.clone());
+        self.change_cell_formats(|own| *own = format.clone());
+    }
+
+    /// Changes how each of the selected cells writes its value: one option
+    /// of a format, in all of them.
+    pub fn change_cell_formats(&self, change: impl Fn(&mut Format)) {
+        let locale = self.locale();
+        self.change_cells("Data Format", |cell| {
+            let mut format = cell.format.clone();
+            change(&mut format);
+            cell.set_format(format, &locale);
+        });
+    }
+
+    /// The formats that the selected cells have, each once, the first cell's
+    /// first.
+    pub fn cell_formats(&self) -> Vec<Format> {
+        let mut formats: Vec<Format> = Vec::new();
+        let Some((table, areas)) = self.table_areas(true) else {
+            return formats;
+        };
+        for (row, col) in areas.iter().flat_map(Area::cells) {
+            let format = &table.cell(row, col).format;
+            if !formats.contains(format) && !table.is_covered(row, col) {
+                formats.push(format.clone());
+            }
+        }
+        formats
     }
 
     /// Sets the look of the selected cells.

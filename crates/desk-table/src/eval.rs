@@ -631,7 +631,7 @@ impl<T: CellText> Context for Evaluator<'_, T> {
     fn money(&self, amount: f64, decimals: u8) -> String {
         let format = Format::Currency {
             symbol: self.locale.currency.clone(),
-            decimals,
+            decimals: Some(decimals),
             thousands: true,
             negative: Negative::Parentheses,
             accounting: false,
