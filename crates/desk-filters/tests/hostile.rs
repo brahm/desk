@@ -490,6 +490,35 @@ fn s031_the_copies_of_master_pages_have_a_limit() {
     assert!(whole > 40 && whole < 3000 && told, "{whole} {told}");
 }
 
+/// S-031: the master pages that one big page follows have copies of its
+/// headers up to a limit too.
+#[test]
+fn s031_the_pages_that_another_follows_have_a_limit() {
+    let header = "<text:p>of a page</text:p>".repeat(2000);
+    let masters = |n: usize| {
+        let first = |i| {
+            format!(r#"<style:master-page style:name="F{i}" style:next-style-name="Standard"/>"#)
+        };
+        let firsts: String = (0..n).map(first).collect();
+        let bytes = package(
+            "",
+            "",
+            &format!(
+                r#"<style:master-page style:name="Standard"><style:header>{header}</style:header></style:master-page>{firsts}"#
+            ),
+            "<text:p>x</text:p>",
+            &[],
+        );
+        let read = desk_odf::read_odt(&bytes).unwrap();
+        assert_eq!(read.masters.len(), n);
+        let copied = read.masters.iter().filter(|(_, m)| m.header.is_some());
+        copied.count()
+    };
+    assert_eq!(masters(20), 20);
+    let many = masters(4000);
+    assert!(many > 20 && many < 1000, "{many}");
+}
+
 /// S-033: a paragraph of a web page takes the looks of all its words in one
 /// step, not in one for each of them.
 #[test]

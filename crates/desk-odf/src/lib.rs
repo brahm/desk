@@ -107,6 +107,7 @@ pub use text::{
     ParagraphProperties, PlacedAnnotation, Properties, SectionStart, SectionStyle, Span, Style,
     StyleShortcut, TabStop, TabType, TextAlign, TextDocument, TextPosition, TextProperties,
     TextSettings, TextShadow, TextTransform, TocLevel, Unread, ViewSettings, Weight, WritingMode,
+    master_page_of,
 };
 pub use units::{Color, Length};
 pub use validation::Validation;

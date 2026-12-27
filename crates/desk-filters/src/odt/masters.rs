@@ -8,11 +8,11 @@ use std::collections::HashMap;
 
 use desk_model::{
     Document, Fill, MarginField, MarginKind, MarginPages, MarginPlace, NodeId, Op, PageSetup,
-    Paragraph, Section, Start,
+    Paragraph, Start,
 };
 use desk_odf as odf;
 
-use super::body::{Body, first_master};
+use super::body::{Body, SectionMaster, first_master};
 use super::changes::{self, Events};
 use super::formats::{length, page_fill};
 use super::lists::ListRestarts;
@@ -21,8 +21,43 @@ use super::source::Source;
 use super::text::Reader;
 use crate::FilterError;
 
-/// The master pages of some sections, by the paragraph that starts each.
-type Parts<'a, 'f> = &'a [(Option<NodeId>, &'f odf::MasterPage)];
+impl<'f> SectionMaster<'f> {
+    /// The headers and the footers of the section, each with its place.
+    fn margins(&self) -> impl Iterator<Item = (MarginPlace, &'f odf::HeaderFooter)> {
+        let (page, other) = (self.page, self.other);
+        let (_, left) = page.varies();
+        [
+            (
+                MarginKind::Header,
+                [&page.header, &page.header_first, &page.header_left],
+            ),
+            (
+                MarginKind::Footer,
+                [&page.footer, &page.footer_first, &page.footer_left],
+            ),
+        ]
+        .into_iter()
+        .flat_map(move |(kind, [all, of_first, of_left])| {
+            // In LibreOffice a header alone may be different in the left
+            // pages, which then have the footer of all. First pages have
+            // both of their own.
+            let of_left = of_left.as_ref();
+            let of_left = match all {
+                Some(all) if other && left => {
+                    Some(of_left.filter(|part| part.display).unwrap_or(all))
+                }
+                _ => of_left,
+            };
+            [
+                (MarginPages::Default, all.as_ref()),
+                (MarginPages::First, of_first.as_ref()),
+                (MarginPages::Left, of_left),
+            ]
+            .into_iter()
+            .filter_map(move |(pages, part)| Some((MarginPlace::new(kind, pages), part?)))
+        })
+    }
+}
 
 /// What the texts and the objects of the master pages of a file are read
 /// from: their automatic styles are those of styles.xml.
@@ -143,31 +178,45 @@ pub(super) fn import_margins(
     content: &Reader<'_, '_>,
     reader: &Reader<'_, '_>,
     document: &mut Document,
-    masters: Parts<'_, '_>,
+    masters: &[SectionMaster<'_>],
     setup: &mut PageSetup,
 ) -> Result<(), FilterError> {
-    // Whether the first section is as other programs make it, before the
-    // headers and footers of first and left pages change it.
-    let default_section = setup.section == Section::default();
-    for &(section, master) in masters {
-        for (place, part) in [
-            (MarginPages::Default, &master.header, MarginKind::Header),
-            (MarginPages::First, &master.header_first, MarginKind::Header),
-            (MarginPages::Left, &master.header_left, MarginKind::Header),
-            (MarginPages::Default, &master.footer, MarginKind::Footer),
-            (MarginPages::First, &master.footer_first, MarginKind::Footer),
-            (MarginPages::Left, &master.footer_left, MarginKind::Footer),
-        ]
-        .into_iter()
-        .filter_map(|(pages, part, kind)| Some((MarginPlace::new(kind, pages), part.as_ref()?)))
-        // Its three fields (W096).
-        .flat_map(|(place, part)| {
-            [
-                (place, &part.paragraphs),
-                (place.with_field(MarginField::Centre), &part.centre),
-                (place.with_field(MarginField::Right), &part.right),
-            ]
-        }) {
+    // Headers are on in Desk when a section shows one.
+    for (place, part) in masters.iter().flat_map(SectionMaster::margins) {
+        let shown = part.display && !part.paragraphs.is_empty();
+        match place.kind {
+            MarginKind::Header => setup.headers |= shown,
+            MarginKind::Footer => setup.footers |= shown,
+        }
+    }
+    for master in masters {
+        let section = master.section;
+        // Other programs show those of first and left pages whenever they
+        // are there; Desk, when the section asks for them.
+        if section.is_none() && master.other {
+            let (first, left) = master.page.varies();
+            setup.section.first_page_different |= first;
+            setup.section.left_right_different |= left;
+        }
+        for (place, part) in master
+            .margins()
+            // A hidden one stays hidden when another section shows its own.
+            .filter(|(place, part)| {
+                let on = match place.kind {
+                    MarginKind::Header => setup.headers,
+                    MarginKind::Footer => setup.footers,
+                };
+                part.display || !on
+            })
+            // Its three fields (W096).
+            .flat_map(|(place, part)| {
+                [
+                    (place, &part.paragraphs),
+                    (place.with_field(MarginField::Centre), &part.centre),
+                    (place.with_field(MarginField::Right), &part.right),
+                ]
+            })
+        {
             let mut paragraphs = Vec::new();
             let mut restarts = ListRestarts::default();
             // Its comments, put on its text once it is there (W149).
@@ -182,15 +231,6 @@ pub(super) fn import_margins(
                 && !events.iter().any(|(_, _, field)| changes::is_mark(field))
             {
                 continue;
-            }
-            // Other programs show the first and left ones whenever they
-            // are there; Desk, when the section asks for them.
-            if section.is_none() && default_section {
-                match place.pages {
-                    MarginPages::First => setup.section.first_page_different = true,
-                    MarginPages::Left => setup.section.left_right_different = true,
-                    MarginPages::Default => {}
-                }
             }
             document.apply(Op::SetHeaderFooter {
                 section,
@@ -207,7 +247,7 @@ pub(super) fn import_margins(
 pub(super) fn import_objects(
     reader: &Reader<'_, '_>,
     document: &mut Document,
-    masters: Parts<'_, '_>,
+    masters: &[SectionMaster<'_>],
     events: &mut Events,
 ) -> Result<(), FilterError> {
     let setup = *document.page_setup();
@@ -215,27 +255,30 @@ pub(super) fn import_objects(
     let footer_height = footer
         .and_then(|f| f.min_height)
         .map_or(0.0, |h| length(h).to_pt());
-    for &(section, master) in masters {
-        // The objects of the paragraphs of the header and the footer,
+    for master in masters {
+        // The objects of the paragraphs of the headers and the footers,
         // from their tops: the header margin below the top of the paper,
         // and the height of the footer above its margin.
-        let frames = |part: &Option<odf::HeaderFooter>| -> Vec<odf::DrawObject> {
-            part.iter()
-                .flat_map(|p| &p.paragraphs)
-                .flat_map(|p| p.frames.iter().cloned())
-                .collect()
-        };
-        let framed = [
-            (frames(&master.header), setup.header_margin.to_pt()),
-            (
-                frames(&master.footer),
-                (setup.height - setup.footer_margin).to_pt() - footer_height,
-            ),
-        ];
+        let framed: Vec<_> = master
+            .margins()
+            .map(|(place, part)| {
+                let frames = part
+                    .paragraphs
+                    .iter()
+                    .flat_map(|p| p.frames.iter().cloned());
+                let top = match place.kind {
+                    MarginKind::Header => setup.header_margin.to_pt(),
+                    MarginKind::Footer => {
+                        (setup.height - setup.footer_margin).to_pt() - footer_height
+                    }
+                };
+                (frames.collect(), top, place.pages)
+            })
+            .collect();
         objects::import_master_objects(
             reader.source,
-            master,
-            section,
+            master.page,
+            master.section,
             &framed,
             document,
             &mut |document, paragraph, restarts| reader.next(document, paragraph, restarts, events),

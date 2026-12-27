@@ -65,15 +65,22 @@ fn own_style<'f>(source: &Source<'f>, paragraph: &odf::Paragraph) -> Option<&'f 
     source.automatic(odf::Family::Paragraph, name)
 }
 
-/// The master page that an ODF paragraph of the body starts, through its
-/// automatic style, when it has headers and footers of its own: not one
-/// that matches the page before (W098).
-fn own_master_page<'f>(source: &Source<'f>, paragraph: &odf::Paragraph) -> Option<&'f str> {
-    let master = own_style(source, paragraph)?.master_page.as_deref()?;
-    source
-        .master_page(master)
-        .filter(|page| !page.match_previous)
-        .map(|_| master)
+/// The master page that an ODF paragraph of the body starts, with its name.
+fn master_of<'f>(
+    source: &Source<'f>,
+    paragraph: &odf::Paragraph,
+) -> Option<(&'f str, &'f odf::MasterPage)> {
+    let style = |name: &str| source.style(odf::Family::Paragraph, name);
+    let name = odf::master_page_of(paragraph.style.as_deref()?, style)?;
+    Some((name, source.master_page(name)?))
+}
+
+/// Whether Desk wrote the section that starts at a paragraph, which says
+/// whether its first and its left pages are different.
+fn of_desk(source: &Source<'_>, paragraph: &odf::Paragraph) -> bool {
+    let style = paragraph.section.as_deref();
+    let style = style.and_then(|name| source.section_style(name));
+    style.is_some_and(|style| sections::section(style, None).is_some())
 }
 
 /// The layout outside any section: the columns of the pages.
@@ -201,8 +208,10 @@ fn taken_start(
 fn taken_master<'f>(source: &Source<'f>, paragraph: &odf::Paragraph) -> Option<&'f str> {
     let section = paragraph.section.as_deref()?;
     (!section.is_empty())
-        .then(|| own_master_page(source, paragraph))
+        .then(|| master_of(source, paragraph))
         .flatten()
+        .filter(|(_, page)| !page.match_previous)
+        .map(|(name, _)| name)
 }
 
 /// A paragraph with its id and what it starts: its entry of a table of
@@ -254,10 +263,8 @@ pub(super) fn placed_taken(
 pub(super) fn first_master<'f>(source: &Source<'f>) -> &'f odf::MasterPage {
     let first = source.document.body.first();
     first
-        .and_then(|paragraph| own_style(source, paragraph))
-        .and_then(|style| style.master_page.as_deref())
-        .and_then(|name| source.master_page(name))
-        .unwrap_or(&source.document.master)
+        .and_then(|paragraph| master_of(source, paragraph))
+        .map_or(&source.document.master, |(_, page)| page)
 }
 
 /// The paper of a document, its margins and where its headers and footers
@@ -319,13 +326,25 @@ fn page_setup(source: &Source<'_>) -> PageSetup {
     setup
 }
 
+/// The master page of a section.
+pub(super) struct SectionMaster<'f> {
+    /// The paragraph that starts the section, none for the first one.
+    pub(super) section: Option<NodeId>,
+    pub(super) page: &'f odf::MasterPage,
+    /// Whether the section is of another program, whose first and left
+    /// pages are different when the master page has headers or footers for
+    /// them.
+    pub(super) other: bool,
+}
+
 /// What the body of a document says of the rest of it.
 pub(super) struct Body {
     /// The pages, with the first section and its layout.
     pub(super) setup: PageSetup,
     /// The sections with headers and footers of their own, by the paragraph
-    /// that starts each, with the names of their master pages (EST-16).
-    pub(super) own_masters: Vec<(NodeId, String)>,
+    /// that starts each, with the names of their master pages (EST-16) and
+    /// whether another program made it.
+    own_masters: Vec<(NodeId, String, bool)>,
     /// Those that start at a paragraph a deletion took (B-076).
     pub(super) taken_masters: Vec<(NodeId, String)>,
     /// Every section with a master page, for its background (W098).
@@ -342,15 +361,25 @@ pub(super) struct Body {
 impl Body {
     /// The master pages with the headers, the footers and the objects of
     /// the sections, the first one's first.
-    pub(super) fn masters<'f>(
-        &self,
-        source: &Source<'f>,
-    ) -> Vec<(Option<NodeId>, &'f odf::MasterPage)> {
-        let own = self.own_masters.iter().chain(&self.taken_masters);
-        let own = own.filter_map(|(id, name)| Some((Some(*id), source.master_page(name)?)));
-        std::iter::once((None, &source.document.master))
-            .chain(own)
-            .collect()
+    pub(super) fn masters<'f>(&self, source: &Source<'f>) -> Vec<SectionMaster<'f>> {
+        let part = |id: &NodeId, name: &str, other| {
+            Some(SectionMaster {
+                section: Some(*id),
+                page: source.master_page(name)?,
+                other,
+            })
+        };
+        let own = self.own_masters.iter();
+        let taken = self.taken_masters.iter();
+        let first = source.document.body.first();
+        std::iter::once(SectionMaster {
+            section: None,
+            page: &source.document.master,
+            other: !first.is_some_and(|paragraph| of_desk(source, paragraph)),
+        })
+        .chain(own.filter_map(|(id, name, other)| part(id, name, *other)))
+        .chain(taken.filter_map(|(id, name)| part(id, name, false)))
+        .collect()
     }
 }
 
@@ -373,10 +402,7 @@ impl Sections<'_, '_> {
         let number = first_number(source, paragraph);
         // A master page other than the one of the first section gives the
         // section headers and footers of its own (EST-16).
-        let master = own
-            .and_then(|s| s.master_page.as_deref())
-            .filter(|_| index > 0)
-            .and_then(|name| Some((name, source.master_page(name)?)));
+        let master = (index > 0).then(|| master_of(source, paragraph)).flatten();
         let breaks = own.is_some_and(|s| {
             master.is_some() || s.properties.paragraph.break_before == Some(odf::Break::Page)
         });
@@ -391,12 +417,25 @@ impl Sections<'_, '_> {
                 // One that only gives the section its background keeps
                 // the headers and footers of the section before (W098).
                 let own = !page.match_previous && self.copies.take(name, page);
+                let other = !of_desk(source, paragraph);
                 if own {
-                    self.body.own_masters.push((id, name.to_owned()));
+                    self.body.own_masters.push((id, name.to_owned(), other));
                 }
                 self.body.section_pages.push((id, name.to_owned()));
                 self.format = format_of(source, name);
-                Some(in_master(start, self.format, own, number, self.layout))
+                let start = in_master(start, self.format, own, number, self.layout);
+                Some(match start {
+                    Start::Section(section, layout) if own && other => {
+                        let (first_page_different, left_right_different) = page.varies();
+                        let section = Section {
+                            first_page_different,
+                            left_right_different,
+                            ..section
+                        };
+                        Start::Section(section, layout)
+                    }
+                    start => start,
+                })
             }
             // It goes on in the master page before.
             (None, Some(Start::Section(section, layout))) => {

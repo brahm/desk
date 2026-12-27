@@ -78,7 +78,10 @@ impl<'a> Source<'a> {
                     .map(list),
             ),
             sections: named(document.section_styles.iter().map(|s| (s.name.as_str(), s))),
-            master_pages: named(document.masters.iter().map(|(name, m)| (name.as_str(), m))),
+            master_pages: named(
+                std::iter::once((document.master_name(), &document.master))
+                    .chain(document.masters.iter().map(|(name, m)| (name.as_str(), m))),
+            ),
             gradients_by_name: named(document.gradients.iter().map(|g| (g.name.as_str(), g))),
             dashes_by_name: named(document.stroke_dashes.iter().map(|d| (d.name.as_str(), d))),
             fill_images_by_name: named(document.fill_images.iter().map(|i| (i.name.as_str(), i))),
