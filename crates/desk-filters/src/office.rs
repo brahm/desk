@@ -10,6 +10,7 @@
 //! format: [`crate::docx`] and [`crate::docx_read`] for Word.
 
 pub(crate) mod charts;
+pub(crate) mod fills;
 pub(crate) mod formats;
 pub(crate) mod pictures;
 pub(crate) mod shapes;

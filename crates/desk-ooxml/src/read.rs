@@ -466,7 +466,7 @@ fn run_props(e: &Element, theme: &Theme) -> RunProps {
         spacing: twips(e.val("w:spacing")),
         outline: on(e, "w:outline"),
         text_line: text_line(e, theme),
-        text_fill: (e.child("w14:textFill")).and_then(|fill| theme.fill_in(&fill.as_drawing())),
+        text_fill: (e.child("w14:textFill")).and_then(|fill| theme.paint_in(&fill.as_drawing())),
         shadow: on(e, "w:shadow"),
         language: e.val("w:lang").map(str::to_owned),
         emphasis: e.val("w:em").map(str::to_owned),

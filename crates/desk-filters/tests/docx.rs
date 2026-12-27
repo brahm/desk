@@ -9,8 +9,9 @@ use std::io::{Cursor, Read, Write};
 
 use desk_filters::{DocxExtras, read_docx, read_odt, write_docx};
 use desk_model::{
-    BorderSides, BorderStyle, CharAttrs, Document, Frame, Length, LineColor, Object, ObjectKind,
-    ParaAttrs, ParaBorder, Picture, Position, Rgba, Run, TextOutline,
+    BorderSides, BorderStyle, CharAttrs, Document, Fill, Frame, Gradient, GradientStop, ImageFill,
+    Length, LineColor, Object, ObjectKind, ParaAttrs, ParaBorder, Picture, Position, Rgba, Run,
+    TextOutline,
 };
 
 fn odt(content: &str) -> Vec<u8> {
@@ -83,6 +84,18 @@ fn well_formed(parts: &[(String, String)]) {
             }
         }
     }
+}
+
+/// A white picture, in PNG.
+fn pixels() -> Vec<u8> {
+    let mut out = Vec::new();
+    let mut encoder = png::Encoder::new(&mut out, 2, 2);
+    encoder.set_color(png::ColorType::Rgb);
+    encoder.set_depth(png::BitDepth::Eight);
+    let mut writer = encoder.write_header().unwrap();
+    writer.write_image_data(&[255; 12]).unwrap();
+    drop(writer);
+    out
 }
 
 /// Keeps a written file when `DESK_DOCX_OUT` names a directory, to open
@@ -261,18 +274,7 @@ fn exp_06_tables_and_pictures_go_to_word() {
     );
     let mut document = read_odt(&odt(&content)).unwrap();
     // A PNG picture in the line of the text.
-    let png = {
-        let mut out = Vec::new();
-        let mut encoder = png::Encoder::new(&mut out, 2, 2);
-        encoder.set_color(png::ColorType::Rgb);
-        encoder.set_depth(png::BitDepth::Eight);
-        encoder
-            .write_header()
-            .unwrap()
-            .write_image_data(&[255; 12])
-            .unwrap();
-        out
-    };
+    let png = pixels();
     document
         .transact("Picture", |edit| {
             let start = edit.document().start();
@@ -573,4 +575,111 @@ fn b_321_the_line_around_letters_follows_the_text_to_word() {
         .nth(1)
         .unwrap();
     assert!(line.contains("<w14:srgbClr w14:val=\"008000\"/>"), "{line}");
+}
+
+/// T133, PXV-04, B-125 AC-88: a gradient that fills the letters goes to Word, from a style and
+/// from the text in it, and comes back (B-370).
+#[test]
+fn b_370_letters_filled_with_a_gradient_go_to_word() {
+    let (red, blue) = (Rgba::rgb(0xC0, 0, 0), Rgba::rgb(0, 0, 0xFF));
+    let clear = Rgba { a: 51, ..red };
+    let gradient = Fill::Gradient {
+        from: red,
+        to: clear,
+        angle: 27_000,
+    };
+    let advanced = |center: Option<(u16, u16)>, stops: &[u16]| {
+        let color = |n: usize| if n.is_multiple_of(2) { red } else { blue };
+        let stops = (stops.iter().enumerate()).map(|(n, at)| GradientStop::new(*at, color(n)));
+        Fill::Advanced(Gradient {
+            stops: stops.collect(),
+            angle: if center.is_none() { 4_500 } else { 0 },
+            center,
+        })
+    };
+    let every: Vec<u16> = (0..=20).map(|n| n * 50).collect();
+    // The places of the ten stops that Word lets a gradient have.
+    let ten = [0, 100, 200, 300, 400, 550, 650, 750, 850, 1000];
+    let picture = Picture::from_png(pixels()).unwrap();
+    let hollow = TextOutline {
+        width: Some(Length::from_pt(2.0)),
+        color: LineColor::Custom(blue),
+        ..TextOutline::HOLLOW
+    };
+    let cases = [
+        gradient.clone(),
+        advanced(None, &[0, 250, 1000]),
+        advanced(Some((200, 700)), &[100, 900]),
+        advanced(None, &every),
+    ];
+    let set = |fill: Option<Fill>| CharAttrs {
+        fill: Some(fill),
+        ..CharAttrs::default()
+    };
+    for under in [None, Some(gradient)] {
+        let mut document = Document::new_word_processing();
+        let style = document.body().get(0).unwrap().style();
+        let mut style = document.styles().paragraph(style).unwrap().clone();
+        style.character = CharAttrs {
+            color: Some(blue),
+            ..set(under.clone())
+        };
+        document.put_style(style).unwrap();
+        let line = |outline| CharAttrs {
+            outline: Some(Some(outline)),
+            ..CharAttrs::default()
+        };
+        let image = Fill::Image {
+            picture: picture.clone(),
+            mode: ImageFill::Stretch,
+            tint: None,
+        };
+        let others = [
+            CharAttrs::default(),
+            set(None),
+            set(Some(image)),
+            line(hollow),
+            line(TextOutline::HOLLOW),
+        ];
+        document
+            .transact("Letters", |edit| {
+                let start = edit.document().start();
+                edit.insert_text(start, "012345678")?;
+                let filled = cases.iter().cloned().map(|fill| set(Some(fill)));
+                for (n, attrs) in filled.chain(others).enumerate() {
+                    let letter = |offset| Position { offset, ..start };
+                    edit.set_character_attrs(letter(n), letter(n + 1), &attrs)?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let bytes = write_docx(&document, &DocxExtras::default()).unwrap();
+        keep(&format!("gradients-{}.docx", under.is_some()), &bytes);
+        well_formed(&parts(&bytes));
+
+        let read = read_docx(&bytes).unwrap();
+        let paragraph = read.body().get(0).unwrap();
+        // The format of each letter: those alike come back in one run.
+        let mut formats = Vec::new();
+        for run in paragraph.runs() {
+            let styles = read.styles();
+            let format = styles.resolve_character(paragraph.style(), run.style, &run.attrs);
+            formats.extend(run.text().chars().map(|_| format.clone()));
+        }
+        let fills: Vec<_> = formats.iter().map(|format| format.fill.clone()).collect();
+        // Letters that are empty have no fill in Word, and a picture is one color there.
+        let mut wanted = cases.to_vec();
+        let Some(Fill::Advanced(most)) = wanted.last_mut() else {
+            panic!("no gradient");
+        };
+        most.stops.retain(|stop| ten.contains(&stop.at));
+        assert_eq!(fills[..4], wanted.into_iter().map(Some).collect::<Vec<_>>());
+        assert_eq!(fills[4], under);
+        assert_eq!(fills[5..7], [None, None]);
+        assert_eq!(formats[7].outline, Some(hollow));
+        assert_eq!(formats[8].outline, Some(TextOutline::HOLLOW));
+        for format in &formats {
+            assert_eq!(format.color, blue);
+        }
+    }
 }

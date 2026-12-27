@@ -9,10 +9,11 @@ use std::ops::Range;
 
 use super::book::{self, Cells, Column, SHEET, letters};
 use super::{
-    Axis, AxisKind, CHART, Chart, Dash, Drawn, ErrorAmount, Errors, Fill, GradientWay, Group,
-    Grouping, Labels, Legend, Look, Marker, Marks, OPAQUE, Paint, PictureFit, Place, Point, Series,
-    Side, Symbol, TextLook, Title, Trend, TrendKind,
+    Axis, AxisKind, CHART, Chart, Dash, Drawn, ErrorAmount, Errors, Fill, Group, Grouping, Labels,
+    Legend, Look, Marker, Marks, OPAQUE, Paint, PictureFit, Place, Point, Series, Side, Symbol,
+    TextLook, Title, Trend, TrendKind,
 };
+use crate::dml::{write_color, write_fill};
 use crate::error::OoxmlError;
 use crate::xml::Xml;
 
@@ -170,53 +171,12 @@ impl Writer<'_> {
         self.x.close("c:chartSpace");
     }
 
-    fn color(&mut self, (color, opacity): Paint) {
-        let hex = color.hex();
-        if opacity >= OPAQUE {
-            self.x.empty("a:srgbClr", &[("val", &hex)]);
-        } else {
-            self.x.open("a:srgbClr", &[("val", &hex)]);
-            self.number("a:alpha", opacity);
-            self.x.close("a:srgbClr");
-        }
-    }
-
     fn solid(&mut self, color: Paint) {
-        self.x.open("a:solidFill", &[]);
-        self.color(color);
-        self.x.close("a:solidFill");
+        write_fill(&mut self.x, &Fill::Solid(color), false);
     }
 
     fn fill(&mut self, fill: &Fill) {
         match fill {
-            Fill::None => self.x.empty("a:noFill", &[]),
-            Fill::Solid(color) => self.solid(*color),
-            Fill::Gradient { stops, way } => {
-                self.x.open("a:gradFill", &[("rotWithShape", "1")]);
-                self.x.open("a:gsLst", &[]);
-                for (at, color) in stops {
-                    let at = (*at).min(OPAQUE).to_string();
-                    self.x.open("a:gs", &[("pos", &at)]);
-                    self.color(*color);
-                    self.x.close("a:gs");
-                }
-                self.x.close("a:gsLst");
-                match way {
-                    GradientWay::Line(angle) => {
-                        let angle = angle.rem_euclid(21_600_000).to_string();
-                        (self.x).empty("a:lin", &[("ang", &angle), ("scaled", "0")]);
-                    }
-                    GradientWay::Point(x, y) => {
-                        let (x, y) = ((*x).min(OPAQUE), (*y).min(OPAQUE));
-                        let sides = [x, y, OPAQUE - x, OPAQUE - y].map(|side| side.to_string());
-                        let [l, t, r, b] = &sides;
-                        self.x.open("a:path", &[("path", "circle")]);
-                        (self.x).empty("a:fillToRect", &[("l", l), ("t", t), ("r", r), ("b", b)]);
-                        self.x.close("a:path");
-                    }
-                }
-                self.x.close("a:gradFill");
-            }
             Fill::Picture {
                 media,
                 fit,
@@ -256,6 +216,7 @@ impl Writer<'_> {
                 }
                 self.x.close("a:blipFill");
             }
+            _ => write_fill(&mut self.x, fill, false),
         }
     }
 
@@ -307,7 +268,7 @@ impl Writer<'_> {
                     ("rotWithShape", "0"),
                 ],
             );
-            self.color(shadow.color);
+            write_color(&mut self.x, shadow.color, false);
             self.x.close("a:outerShdw");
             self.x.close("a:effectLst");
         }

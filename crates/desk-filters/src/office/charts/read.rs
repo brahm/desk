@@ -12,12 +12,13 @@ use desk_chart::{
     RadarStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, TickPlace, TrendKind,
     Trendline, darker,
 };
-use desk_model::{Gradient, GradientStop, ImageFill, Length, Picture, Rgba, Shadow};
+use desk_model::{ImageFill, Length, Picture, Rgba, Shadow};
 use desk_ooxml::chart as c;
 use desk_table::{Border, CellFill, Format, LineEnd, LineStyle, Locale, Num};
 
+use super::super::fills::{DEGREE, color, read_gradient};
 use super::super::{formats, units};
-use super::{BUBBLES, DEGREE, LABELS, TITLE};
+use super::{BUBBLES, LABELS, TITLE};
 use crate::charts::{AXIS, FileSeries, give_data};
 use crate::odt::data_styles::DateForms;
 
@@ -121,19 +122,10 @@ fn kind_of(source: &c::Chart) -> Option<ChartKind> {
     })
 }
 
-/// A color with its opacity.
-fn paint((color, opacity): c::Paint) -> Rgba {
-    let alpha = f64::from(opacity.min(c::OPAQUE)) / f64::from(c::OPAQUE) * 255.0;
-    Rgba {
-        a: alpha.round() as u8,
-        ..Rgba::rgb(color.0, color.1, color.2)
-    }
-}
-
 fn border(line: c::Stroke) -> Border {
     Border {
         width: (line.width as f64 / 12.7).round().clamp(0.0, 100_000.0) as u32,
-        color: paint(line.color),
+        color: color(line.color),
         style: match line.dash {
             c::Dash::Solid => LineStyle::Solid,
             c::Dash::Dash => LineStyle::Dashed,
@@ -156,7 +148,7 @@ fn shadow(shadow: Option<c::Shadow>) -> Option<Shadow> {
         offset: length(shadow.distance),
         blur: length(shadow.blur),
         opacity: opacity.round().clamp(0.0, 100.0) as u8,
-        color: paint((shadow.color.0, c::OPAQUE)),
+        color: color((shadow.color.0, c::OPAQUE)),
     })
 }
 
@@ -231,33 +223,8 @@ impl Reading<'_> {
     fn fill(&self, fill: &c::Fill) -> CellFill {
         match fill {
             c::Fill::None => CellFill::NOTHING,
-            c::Fill::Solid(color) => CellFill::Color(paint(*color)),
-            c::Fill::Gradient { stops, way } => {
-                let turned = |angle: i64| (36_000 - angle * 100 / DEGREE).rem_euclid(36_000) as i32;
-                let part = |share: u32| (share / 100).min(1000) as u16;
-                match (&stops[..], way) {
-                    ([(0, from), (c::OPAQUE, to)], c::GradientWay::Line(angle)) => {
-                        CellFill::Gradient {
-                            from: paint(*from),
-                            to: paint(*to),
-                            angle: turned(*angle),
-                        }
-                    }
-                    _ => CellFill::Advanced(Gradient {
-                        stops: (stops.iter())
-                            .map(|(at, color)| GradientStop::new(part(*at), paint(*color)))
-                            .collect(),
-                        angle: match way {
-                            c::GradientWay::Line(angle) => turned(*angle),
-                            c::GradientWay::Point(..) => 0,
-                        },
-                        center: match way {
-                            c::GradientWay::Line(_) => None,
-                            c::GradientWay::Point(x, y) => Some((part(*x), part(*y))),
-                        },
-                    }),
-                }
-            }
+            c::Fill::Solid(own) => CellFill::Color(color(*own)),
+            c::Fill::Gradient { stops, way } => read_gradient(stops, *way),
             c::Fill::Picture { media, fit, .. } => match (self.picture)(*media) {
                 Some(picture) => CellFill::Image {
                     picture,

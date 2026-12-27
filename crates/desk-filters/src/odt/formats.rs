@@ -368,14 +368,14 @@ pub(super) fn page_fill(source: &Source<'_>, fill: &odf::PageFill) -> Option<Fil
 
 /// The gradients and pictures that fill letters (PXV-04), which go to
 /// `office:styles` beside those of the objects, under names of their own.
-pub(super) struct TextFills {
+pub(crate) struct TextFills {
     gradients: Gradients,
     images: Vec<odf::FillImage>,
     pictures: Vec<(String, Arc<[u8]>)>,
 }
 
 impl TextFills {
-    pub(super) fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             gradients: Gradients::new("Text_Gradient_", Vec::new()),
             images: Vec::new(),
@@ -404,7 +404,7 @@ impl TextFills {
     }
 
     /// Adds the gradients and pictures to a document and its pictures.
-    pub(super) fn finish(
+    pub(crate) fn finish(
         self,
         out: &mut odf::TextDocument,
         pictures: &mut Vec<(String, Arc<[u8]>)>,
@@ -468,7 +468,7 @@ impl TextFills {
     }
 
     /// The fill attributes of ODF text properties for a fill of letters.
-    pub(super) fn properties(&mut self, fill: Option<&Fill>, t: &mut odf::TextProperties) {
+    pub(crate) fn properties(&mut self, fill: Option<&Fill>, t: &mut odf::TextProperties) {
         match fill {
             None => t.fill = Some("none".into()),
             Some(&Fill::Gradient { from, to, angle }) => {

@@ -44,13 +44,14 @@ use std::sync::Arc;
 use desk_model::{BorderStyle, Document, Frame, Length, LineColor, Picture, Rgba, TextOutline};
 use desk_odf as odf;
 use desk_ooxml as w;
+use desk_ooxml::chart::Fill;
 
 use crate::FilterError;
 use crate::log::{Content, ImportLog, Warning};
 use crate::numbers;
-use crate::odt::chart_picture;
+use crate::odt::{TextFills, chart_picture};
 use crate::office::units::color;
-use crate::office::{charts, pictures, shapes, units};
+use crate::office::{charts, fills, pictures, shapes, units};
 use crate::picture::{OBJECT_MAX_SIDE, picture_within};
 
 /// The most columns a table of Word gets: a span of millions would
@@ -77,6 +78,8 @@ pub(crate) fn convert(word: &w::WordDocument) -> (odf::TextDocument, ImportLog) 
     converter.lists();
     converter.body();
     converter.settings();
+    // The letters have no pictures.
+    (converter.fills).finish(&mut converter.out, &mut Vec::new());
     (converter.out, converter.log)
 }
 
@@ -125,7 +128,7 @@ fn text_properties(r: &w::RunProps) -> odf::TextProperties {
         small_caps: r.small_caps,
         letter_spacing: r.spacing.map(|s| twips(i64::from(s))),
         outline: match r.text_line {
-            Some(Some(_)) => Some(r.text_fill == Some(None)),
+            Some(Some(_)) => Some(r.text_fill == Some(Fill::None)),
             line => r.outline.or(line.map(|_| false)),
         },
         outline_line: r.text_line.flatten().and_then(|line| {
@@ -139,7 +142,7 @@ fn text_properties(r: &w::RunProps) -> odf::TextProperties {
                 },
                 color: LineColor::Custom(Rgba::rgb(line.color.0, line.color.1, line.color.2)),
                 width: Some(Length::from_pt(f64::from(line.width) / 12_700.0)),
-                filled: r.text_fill != Some(None),
+                filled: r.text_fill != Some(Fill::None),
             };
             crate::odt::odf_outline(line)
         }),
@@ -666,6 +669,8 @@ struct Converter<'a> {
     word: &'a w::WordDocument,
     parts: Parts<'a>,
     out: odf::TextDocument,
+    /// The gradients of the letters.
+    fills: TextFills,
     log: ImportLog,
     /// The automatic styles made, by their content and the part of the
     /// file they are in, with their names.
@@ -735,6 +740,7 @@ impl<'a> Converter<'a> {
             word,
             parts: Parts::new(word),
             out: odf::TextDocument::default(),
+            fills: TextFills::new(),
             log: ImportLog::default(),
             automatic: HashMap::new(),
             made: 0,
@@ -760,6 +766,24 @@ impl<'a> Converter<'a> {
             charts_made: 0,
             chart_pictures: HashMap::new(),
         }
+    }
+
+    /// The text properties of ODF for the formatting of text of Word, with the
+    /// color or the gradient inside the letters.
+    fn text_properties(&mut self, r: &w::RunProps) -> odf::TextProperties {
+        let mut t = text_properties(r);
+        match &r.text_fill {
+            Some(Fill::Solid((inside, _))) => {
+                t.color = Some(color(*inside));
+                self.fills.properties(None, &mut t);
+            }
+            Some(Fill::Gradient { stops, way }) => {
+                let gradient = fills::read_gradient(stops, *way);
+                self.fills.properties(Some(&gradient), &mut t);
+            }
+            _ => {}
+        }
+        t
     }
 
     /// An automatic style with some properties, the same one for the same
@@ -873,7 +897,7 @@ impl<'a> Converter<'a> {
         let mut defaults = paragraph_properties(paragraph, false);
         defaults.text = odf::TextProperties {
             hyphenate: defaults.text.hyphenate,
-            ..text_properties(run)
+            ..self.text_properties(run)
         };
         defaults.paragraph.tab_stop_distance =
             Some(twips(i64::from(word.settings.default_tab_stop)));
@@ -891,7 +915,7 @@ impl<'a> Converter<'a> {
                     );
                     properties.text = odf::TextProperties {
                         hyphenate: properties.text.hyphenate,
-                        ..text_properties(&style.run)
+                        ..self.text_properties(&style.run)
                     };
                     odf::Style {
                         name,
@@ -929,7 +953,7 @@ impl<'a> Converter<'a> {
                             .and_then(|b| self.text_names.get(b))
                             .cloned(),
                         properties: odf::Properties {
-                            text: text_properties(&style.run),
+                            text: self.text_properties(&style.run),
                             ..odf::Properties::default()
                         },
                         ..odf::Style::default()
@@ -1589,7 +1613,7 @@ impl<'a> Converter<'a> {
             .as_deref()
             .and_then(|s| self.text_names.get(s))
             .cloned();
-        let text = text_properties(props);
+        let text = self.text_properties(props);
         if text == odf::TextProperties::default() {
             return parent;
         }
@@ -2203,7 +2227,7 @@ impl<'a> Converter<'a> {
                 _ => None,
             });
             if let Some(run) = run {
-                properties.text = text_properties(&run.props);
+                properties.text = self.text_properties(&run.props);
             }
         }
         let style = (properties != odf::Properties::default())

@@ -134,8 +134,18 @@ impl Element {
 
     /// The element with the names of DrawingML in place of those that Word
     /// gives to the same things for its text: `a:solidFill` for
-    /// `w14:solidFill`, and `val` for `w14:val`.
+    /// `w14:solidFill`, and `val` for `w14:val`. Word says how clear a color is
+    /// where DrawingML says how opaque.
     pub fn as_drawing(&self) -> Self {
+        if self.name == "w14:alpha" {
+            let clear = self.attr("w14:val").and_then(|clear| clear.parse().ok());
+            let opaque = 100_000_u32.saturating_sub(clear.unwrap_or(0));
+            return Self {
+                name: "a:alpha".to_owned(),
+                attrs: vec![("val".to_owned(), opaque.to_string())],
+                children: Vec::new(),
+            };
+        }
         let name = |name: &str, prefix: &str| match name.strip_prefix("w14:") {
             Some(local) => format!("{prefix}{local}"),
             None => name.to_owned(),

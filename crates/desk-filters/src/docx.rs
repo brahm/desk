@@ -26,11 +26,12 @@ use desk_model::{
     SectionStart, Start, Style, StyleId, TabAlignment, TabLeader, TextOutline, Wrap,
 };
 use desk_ooxml as w;
+use desk_ooxml::chart::{Fill, OPAQUE};
 
 use crate::FilterError;
 use crate::numbers;
 use crate::office::units::{emu, rgb};
-use crate::office::{charts, pictures, shapes};
+use crate::office::{charts, fills, pictures, shapes};
 
 /// What the caller gives that the model alone does not: pictures of
 /// objects as they look, and where the pages start.
@@ -207,7 +208,7 @@ fn run_props(attrs: &CharAttrs, resolved: &CharFormat) -> w::RunProps {
         spacing: attrs
             .tracking
             .map(|t| (f64::from(t) / 1000.0 * size * 20.0).round() as i32),
-        // `text_line` says the rest of it.
+        // `letters` says the rest of it.
         outline: None,
         text_line: None,
         text_fill: None,
@@ -232,55 +233,67 @@ fn run_props(attrs: &CharAttrs, resolved: &CharFormat) -> w::RunProps {
     }
 }
 
-/// Gives `props` the line around the letters that `attrs` sets, for what
-/// `resolved` says and the style `under` it (FMT-04). `w:outline` is the fine
-/// line of Desk around empty letters, and what an older program draws. Word has
-/// `w14:textOutline` for any other line, and `w14:textFill` empties the letters
-/// (B-321).
-fn text_line(
+/// Gives `props` the line around the letters and what is inside them, which
+/// `attrs` sets, for what `resolved` says and the style `under` it (FMT-04).
+/// `w:outline` is the fine line of Desk around empty letters, and what an older
+/// program draws. Word has `w14:textOutline` for any other line, and
+/// `w14:textFill` for empty letters (B-321) and those with a gradient (B-370).
+fn letters(
     props: &mut w::RunProps,
     attrs: &CharAttrs,
     resolved: &CharFormat,
-    under: impl FnOnce() -> Option<TextOutline>,
+    under: impl FnOnce() -> Option<CharFormat>,
 ) {
-    let own = |outline: Option<TextOutline>| outline.filter(|line| *line != TextOutline::HOLLOW);
-    let line = own(resolved.outline);
+    let own = |f: &CharFormat| f.outline.filter(|line| *line != TextOutline::HOLLOW);
+    let line = own(resolved);
     // A line that takes its color or its width from the text is another one
     // when these change.
     let follows = line.is_some_and(|line| {
         (attrs.color.is_some() && line.color == LineColor::Text)
             || (attrs.font_size.is_some() && line.width.is_none())
     });
-    if attrs.outline.is_none() && !follows {
+    let lined = attrs.outline.is_some() || follows;
+    if !lined && attrs.fill.is_none() {
         return;
     }
-    let under = own(under());
-    props.outline = Some(resolved.outline.is_some_and(|line| !line.filled));
-    let written = |line: TextOutline| w::TextLine {
-        color: rgb(match line.color {
-            LineColor::Text => resolved.color,
-            LineColor::Custom(color) => color,
-        }),
-        width: (line.width_of(resolved.font_size.to_pt()) * 12_700.0).round() as u32,
-        dash: match line.style {
-            BorderStyle::Solid | BorderStyle::Artistic(_) => w::TextDash::Solid,
-            BorderStyle::Dashed => w::TextDash::Dash,
-            BorderStyle::LongDashed => w::TextDash::LongDash,
-            BorderStyle::Dotted => w::TextDash::Dot,
-            BorderStyle::RoundDots => w::TextDash::RoundDot,
-        },
+    let under = under();
+    if lined {
+        props.outline = Some(resolved.outline.is_some_and(|line| !line.filled));
+        let written = |line: TextOutline| w::TextLine {
+            color: rgb(match line.color {
+                LineColor::Text => resolved.color,
+                LineColor::Custom(color) => color,
+            }),
+            width: (line.width_of(resolved.font_size.to_pt()) * 12_700.0).round() as u32,
+            dash: match line.style {
+                BorderStyle::Solid | BorderStyle::Artistic(_) => w::TextDash::Solid,
+                BorderStyle::Dashed => w::TextDash::Dash,
+                BorderStyle::LongDashed => w::TextDash::LongDash,
+                BorderStyle::Dotted => w::TextDash::Dot,
+                BorderStyle::RoundDots => w::TextDash::RoundDot,
+            },
+        };
+        // It takes away what the style under it has.
+        props.text_line = match line {
+            Some(line) => Some(Some(written(line))),
+            None => (under.as_ref().and_then(own)).map(|_| None),
+        };
+    }
+    // `w:color` says all that is inside other letters.
+    let gradient = |f: &CharFormat| {
+        f.fill
+            .as_ref()
+            .and_then(|fill| fills::gradient(fill, 100.0))
     };
-    // Each of the two takes away what the style under it has.
-    props.text_line = match line {
-        Some(line) => Some(Some(written(line))),
-        None => under.map(|_| None),
-    };
-    props.text_fill = match line {
-        Some(line) if !line.filled => Some(None),
-        _ => under
-            .filter(|under| !under.filled)
-            .map(|_| Some(rgb(resolved.color))),
-    };
+    let special = |f: &CharFormat| own(f).is_some_and(|line| !line.filled) || gradient(f).is_some();
+    if special(resolved) || under.as_ref().is_some_and(special) {
+        let empty = resolved.outline.is_some_and(|line| !line.filled);
+        let color = || Fill::Solid((rgb(resolved.color), OPAQUE));
+        props.text_fill = Some(match empty {
+            true => Fill::None,
+            false => gradient(resolved).unwrap_or_else(color),
+        });
+    }
 }
 
 fn border(width: Length, color: Rgba, style: BorderStyle, offset: Length) -> w::Border {
@@ -531,23 +544,23 @@ impl<'a> Exporter<'a> {
             .resolve_character(paragraph, run.style, &run.attrs)
     }
 
-    fn text_line(
+    fn letters(
         &self,
         props: &mut w::RunProps,
         paragraph: StyleId,
         run: &Run,
         resolved: &CharFormat,
     ) {
-        text_line(props, &run.attrs, resolved, || {
+        letters(props, &run.attrs, resolved, || {
             let plain = Run::with_attrs("", run.style, CharAttrs::default());
-            self.resolved(paragraph, &plain).outline
+            Some(self.resolved(paragraph, &plain))
         });
     }
 
     fn run_props_of(&self, paragraph: StyleId, run: &Run) -> w::RunProps {
         let resolved = self.resolved(paragraph, run);
         let mut props = run_props(&run.attrs.without_field(), &resolved);
-        self.text_line(&mut props, paragraph, run, &resolved);
+        self.letters(&mut props, paragraph, run, &resolved);
         props.style = run.style.and_then(|id| self.style_ids.get(&id).cloned());
         props
     }
@@ -1091,7 +1104,7 @@ impl<'a> Exporter<'a> {
                 let was_run = Run::with_attrs("", was_style, was_attrs.clone());
                 let was = self.resolved(style, &was_run);
                 let mut was_props = run_props(&was_attrs, &was);
-                self.text_line(&mut was_props, style, &was_run, &was);
+                self.letters(&mut was_props, style, &was_run, &was);
                 was_props.style = was_style.and_then(|id| self.style_ids.get(&id).cloned());
                 Some((self.revision(id), was_props))
             });
@@ -1771,7 +1784,7 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
     let blank = CharFormat::default();
     let every = CharAttrs::from(blank.clone());
     let mut defaults = run_props(&every, &blank);
-    text_line(&mut defaults, &every, &blank, || None);
+    letters(&mut defaults, &every, &blank, || None);
     exporter.out.defaults = (
         defaults,
         para_props(
@@ -1790,8 +1803,8 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
             Style::Paragraph(p) => {
                 let resolved = styles.printed_character(p.id);
                 let mut run = run_props(&p.character.without_field(), &resolved);
-                text_line(&mut run, &p.character, &resolved, || {
-                    styles.printed_character(p.parent?).outline
+                letters(&mut run, &p.character, &resolved, || {
+                    Some(styles.printed_character(p.parent?))
                 });
                 let format = styles.resolve_paragraph(p.id, &ParaAttrs::default());
                 exporter.out.styles.push(w::Style {
@@ -1813,8 +1826,8 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
                 let resolve = |id| styles.resolve_character(default, id, &CharAttrs::default());
                 let resolved = resolve(Some(c.id));
                 let mut run = run_props(&c.character.without_field(), &resolved);
-                text_line(&mut run, &c.character, &resolved, || {
-                    resolve(c.parent).outline
+                letters(&mut run, &c.character, &resolved, || {
+                    Some(resolve(c.parent))
                 });
                 exporter.out.styles.push(w::Style {
                     id,

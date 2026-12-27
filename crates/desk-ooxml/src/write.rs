@@ -13,7 +13,8 @@ use std::io::{Cursor, Write};
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipWriter};
 
-use crate::chart;
+use crate::chart::{self, Fill, OPAQUE};
+use crate::dml::write_fill;
 use crate::error::OoxmlError;
 use crate::wml::*;
 use crate::xml::Xml;
@@ -202,14 +203,6 @@ fn borrowed<'a>(attrs: &'a [(&'a str, String)]) -> Vec<(&'a str, &'a str)> {
 /// The line around the letters and the fill inside them, after the other
 /// properties, as Word writes them.
 fn text_effects(x: &mut Xml, p: &RunProps) {
-    let fill = |x: &mut Xml, color: Option<Rgb>| match color {
-        Some(color) => {
-            x.open("w14:solidFill", &[]);
-            x.empty("w14:srgbClr", &[("w14:val", &color.hex())]);
-            x.close("w14:solidFill");
-        }
-        None => x.empty("w14:noFill", &[]),
-    };
     if let Some(line) = p.text_line {
         let (cap, dash) = match line.map_or(TextDash::Solid, |line| line.dash) {
             TextDash::Solid => ("flat", "solid"),
@@ -228,14 +221,15 @@ fn text_effects(x: &mut Xml, p: &RunProps) {
                 ("w14:algn", "ctr"),
             ],
         );
-        fill(x, line.map(|line| line.color));
+        let color = line.map_or(Fill::None, |line| Fill::Solid((line.color, OPAQUE)));
+        write_fill(x, &color, true);
         x.empty("w14:prstDash", &[("w14:val", dash)]);
         x.empty("w14:round", &[]);
         x.close("w14:textOutline");
     }
-    if let Some(color) = p.text_fill {
+    if let Some(fill) = &p.text_fill {
         x.open("w14:textFill", &[]);
-        fill(x, color);
+        write_fill(x, fill, true);
         x.close("w14:textFill");
     }
 }
