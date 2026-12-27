@@ -130,7 +130,7 @@ pub(super) fn moved_from(document: &Document, moved: &desk_model::Moved) -> Opti
     let anchor = match moved.anchor {
         Anchor::Page(page) => format!("page {}", page + 1),
         Anchor::Paragraph(id, _) => {
-            let index = document.body().iter().position(|p| p.id() == id)?;
+            let index = document.body().index_of(id)?;
             format!("paragraph {index}")
         }
         Anchor::InText | Anchor::Master(..) | Anchor::Sheet(_) => return None,

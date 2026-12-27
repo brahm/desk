@@ -1218,6 +1218,11 @@ pub(crate) fn paginate_with_footnotes(
     let mut ahead: Vec<NoteAhead> = Vec::new();
     let mut blocks = HashMap::new();
     let mut passes = 0;
+    let floats = room.map(|r| r.floats.clone()).unwrap_or_default();
+    let mut floats_of: HashMap<Place, Vec<usize>> = HashMap::new();
+    for (index, float) in floats.iter().enumerate() {
+        floats_of.entry(float.anchor).or_default().push(index);
+    }
     let mut layout = loop {
         let mut paginator = Paginator {
             setup,
@@ -1226,7 +1231,8 @@ pub(crate) fn paginate_with_footnotes(
             sum,
             footnotes: footnotes.clone(),
             blocks: std::mem::take(&mut blocks),
-            floats: room.map(|r| r.floats.clone()).unwrap_or_default(),
+            floats: &floats,
+            floats_of: &floats_of,
             pages: Vec::new(),
             sections: Vec::new(),
             section_margins: Vec::new(),
@@ -1440,7 +1446,9 @@ struct Paginator<'a> {
     /// The paragraphs laid out so far, by index and column width.
     blocks: HashMap<(usize, u32), Rc<Block>>,
     /// The floating objects.
-    floats: std::sync::Arc<Vec<Floating>>,
+    floats: &'a [Floating],
+    /// The indexes of those of each place, in their order.
+    floats_of: &'a HashMap<Place, Vec<usize>>,
     pages: Vec<Page>,
     /// The sections that have pages, in order.
     sections: Vec<Section>,
@@ -1538,9 +1546,9 @@ impl Paginator<'_> {
         (left, width): (f32, f32),
         above: Option<f32>,
     ) -> Vec<PlacedObject> {
-        self.floats
-            .iter()
-            .filter(|f| f.anchor == Place::Paragraph(paragraph) && f.pin.at == 0)
+        self.floats_at(Place::Paragraph(paragraph))
+            .map(|index| &self.floats[index])
+            .filter(|f| f.pin.at == 0)
             .map(|f| {
                 if !crate::objects::floats_in_text(&f.object) {
                     let top = top - f.pin.down.to_pt() as f32;
@@ -1556,14 +1564,17 @@ impl Paginator<'_> {
             .collect()
     }
 
+    /// The indexes of the floating objects of a place, from back to front.
+    fn floats_at(&self, place: Place) -> impl Iterator<Item = usize> {
+        self.floats_of.get(&place).into_iter().flatten().copied()
+    }
+
     /// The objects pinned in the text of a paragraph, by index, in the
     /// order of the text (B-313).
     fn pinned(&self, paragraph: usize) -> Vec<usize> {
-        let mut pinned: Vec<usize> = (0..self.floats.len())
-            .filter(|&i| {
-                let float = &self.floats[i];
-                float.anchor == Place::Paragraph(paragraph) && float.pin.at > 0
-            })
+        let mut pinned: Vec<usize> = self
+            .floats_at(Place::Paragraph(paragraph))
+            .filter(|&i| self.floats[i].pin.at > 0)
             .collect();
         pinned.sort_by_key(|&i| self.floats[i].pin.at);
         pinned
@@ -1629,10 +1640,8 @@ impl Paginator<'_> {
             _ => None,
         };
         let objects = self
-            .floats
-            .iter()
-            .filter(|f| f.anchor == Place::Page(index))
-            .map(|f| f.place(None, 0.0))
+            .floats_at(Place::Page(index))
+            .map(|i| self.floats[i].place(None, 0.0))
             .collect();
         self.pages.push(Page {
             number,

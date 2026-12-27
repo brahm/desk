@@ -10,7 +10,7 @@ mod book;
 pub(crate) mod read;
 pub(crate) mod write;
 
-pub use read::MAX_VALUES;
+pub use read::{MAX_CODE, MAX_VALUES};
 
 use crate::wml::Rgb;
 

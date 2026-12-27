@@ -777,7 +777,7 @@ impl Floating {
 }
 
 /// Where a floating object goes.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub(crate) enum Place {
     /// On a page or a sheet, by index.
     Page(usize),

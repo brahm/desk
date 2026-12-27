@@ -1646,7 +1646,7 @@ impl Document {
             }
             Op::SetSectionBackground { section, fill } => {
                 if let Some(id) = section
-                    && !self.body().iter().any(|p| p.id() == id)
+                    && !self.body().contains(id)
                 {
                     return Err(ModelError::UnknownParagraph(id));
                 }

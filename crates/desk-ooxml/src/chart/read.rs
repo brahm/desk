@@ -16,6 +16,16 @@ use crate::tree::Element;
 /// a point says its place, and a small file can say one far away.
 pub const MAX_VALUES: usize = 1 << 22;
 
+/// What a series takes of the room for the values, for the look that it has.
+const SERIES: usize = 64;
+
+/// What a point with a look or labels of its own takes of that room.
+const POINT: usize = 16;
+
+/// The longest code of a format that is kept: the labels of a group give theirs
+/// to each of its series.
+pub const MAX_CODE: usize = 1024;
+
 /// The most characters of the name of a font.
 const MAX_FONT: usize = 255;
 
@@ -171,6 +181,7 @@ impl Reader<'_> {
         let labels = e.child("c:dLbls").and_then(|labels| self.labels(labels));
         let mut series = Vec::new();
         for one in e.children_named("c:ser") {
+            self.spend(SERIES)?;
             let (place, mut own) = self.series(one, drawn, marks, *order)?;
             if one.child("c:dLbls").is_none() {
                 own.labels.clone_from(&labels);
@@ -254,7 +265,7 @@ impl Reader<'_> {
                     }),
                     _ => None,
                 },
-                points: self.points(e),
+                points: self.points(e)?,
                 explosion: explosion(e).unwrap_or(0),
                 labels: e.child("c:dLbls").and_then(|labels| self.labels(labels)),
                 trend: e.child("c:trendline").map(|trend| self.trend(trend)),
@@ -297,7 +308,7 @@ impl Reader<'_> {
     }
 
     /// The points with a look or a label of their own.
-    fn points(&mut self, e: &Element) -> Vec<Point> {
+    fn points(&mut self, e: &Element) -> Option<Vec<Point>> {
         let mut points: std::collections::BTreeMap<u32, Point> = std::collections::BTreeMap::new();
         let mut point = |e: &Element, change: &mut dyn FnMut(&mut Point)| {
             let own = e.child("c:idx").and_then(|e| e.attr("val"));
@@ -308,6 +319,7 @@ impl Reader<'_> {
             }
         };
         for own in e.children_named("c:dPt") {
+            self.spend(POINT)?;
             let look = self.look(own.child("c:spPr"));
             point(own, &mut |point| {
                 point.look = look.clone();
@@ -316,10 +328,11 @@ impl Reader<'_> {
         }
         let labels = e.child("c:dLbls");
         for own in labels.iter().flat_map(|e| e.children_named("c:dLbl")) {
+            self.spend(POINT)?;
             let labels = self.labels(own).unwrap_or_default();
             point(own, &mut |point| point.labels = Some(labels.clone()));
         }
-        points.into_values().collect()
+        Some(points.into_values().collect())
     }
 
     /// The labels of a series or of a point; none when they do not show.
@@ -592,7 +605,12 @@ fn code(e: &Element) -> Option<String> {
     let format = e.child("c:numFmt")?;
     let linked = matches!(format.attr("sourceLinked"), Some("1" | "true"));
     let code = format.attr("formatCode").filter(|_| !linked)?;
-    Some(code.to_owned())
+    short(code)
+}
+
+/// A code of a format, when it is one to keep.
+fn short(code: &str) -> Option<String> {
+    (code.len() <= MAX_CODE).then(|| code.to_owned())
 }
 
 /// What an element that names cells keeps of them, or the list in their place.
@@ -614,7 +632,8 @@ fn cached(e: &Element) -> Cached {
         return out;
     };
     out.numbers = from.is("c:numCache") || from.is("c:numLit");
-    out.code = from.child("c:formatCode").map(Element::text);
+    let code = from.child("c:formatCode").map(Element::text);
+    out.code = code.and_then(|code| short(&code));
     let points = from.children_named("c:pt");
     out.points = points
         .filter_map(|point| Some((index(point)?, point.child("c:v")?.text())))

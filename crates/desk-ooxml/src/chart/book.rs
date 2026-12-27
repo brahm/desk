@@ -74,13 +74,15 @@ fn sheet(columns: &[Column<'_>]) -> String {
     x.open("worksheet", &[("xmlns", MAIN)]);
     x.open("sheetData", &[]);
     let rows = columns.iter().map(|column| column.cells.len()).max();
-    let columns: Vec<_> = (0..).map(letters).zip(columns).collect();
+    let mut columns: Vec<_> = (0..).map(letters).zip(columns).collect();
     x.open("row", &[("r", "1")]);
     for (letters, column) in &columns {
         text_cell(&mut x, &format!("{letters}1"), column.name);
     }
     x.close("row");
     for row in 0..rows.unwrap_or(0) {
+        // A long column does not go through the many that ended before it.
+        columns.retain(|(_, column)| column.cells.len() > row);
         let number = (row + 2).to_string();
         x.open("row", &[("r", &number)]);
         for (letters, column) in &columns {

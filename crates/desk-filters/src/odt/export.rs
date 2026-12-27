@@ -61,18 +61,17 @@ fn page_layout_body(out: &mut odf::TextDocument, automatic: &mut Automatic, page
 }
 
 /// The sections that start a master page of their own, in order, each
-/// with the index of the paragraph that starts it and whether it has
-/// headers and footers of its own: those with their own headers and
-/// footers, and those whose pages differ from those of the master page
-/// in effect, by their background (W098) or the format of their numbers
-/// (W094), which other programs would otherwise show.
-fn master_sections(document: &Document) -> Vec<(usize, NodeId, bool)> {
+/// with whether it has headers and footers of its own: those with their own
+/// headers and footers, and those whose pages differ from those of the
+/// master page in effect, by their background (W098) or the format of their
+/// numbers (W094), which other programs would otherwise show.
+fn master_sections(document: &Document) -> Vec<(NodeId, bool)> {
     let mut out = Vec::new();
     let mut shown = (
         document.section_background(None),
         document.page_setup().section.number_format,
     );
-    for (index, paragraph) in document.body().iter().enumerate().skip(1) {
+    for paragraph in document.body().iter().skip(1) {
         if let Some(Some(start)) = &paragraph.attrs().start
             && let Start::Section(section, _) = &**start
         {
@@ -81,7 +80,7 @@ fn master_sections(document: &Document) -> Vec<(usize, NodeId, bool)> {
                 section.number_format,
             );
             if section.own_margins || own != shown {
-                out.push((index, paragraph.id(), section.own_margins));
+                out.push((paragraph.id(), section.own_margins));
                 shown = own;
             }
         }
@@ -95,7 +94,7 @@ fn section_masters(document: &Document) -> HashMap<NodeId, String> {
     master_sections(document)
         .into_iter()
         .enumerate()
-        .map(|(n, (_, id, _))| (id, format!("Desk{}", n + 1)))
+        .map(|(n, (id, _))| (id, format!("Desk{}", n + 1)))
         .collect()
 }
 
@@ -103,11 +102,16 @@ fn section_masters(document: &Document) -> HashMap<NodeId, String> {
 /// their own (W098), each with the section whose headers, footers and
 /// master objects its master page copies.
 pub(super) fn background_masters(document: &Document) -> HashMap<NodeId, Option<NodeId>> {
-    master_sections(document)
-        .into_iter()
-        .filter(|(_, _, own)| !own)
-        .map(|(index, id, _)| (id, document.headers_section(index)))
-        .collect()
+    let mut shown = None;
+    let mut copies = HashMap::new();
+    for (id, own) in master_sections(document) {
+        if own {
+            shown = Some(id);
+        } else {
+            copies.insert(id, shown);
+        }
+    }
+    copies
 }
 
 /// The headers and footers of a document in its master pages, the first
@@ -179,10 +183,8 @@ fn export_margins(stories: &mut Stories<'_>, out: &mut odf::TextDocument) {
             let mut page = master(document.section_headers_footers(margins));
             page.match_previous = copied.is_some();
             page.background = backgrounds.remove(&Some(id));
-            page.num_format = document
-                .body()
-                .iter()
-                .position(|p| p.id() == id)
+            page.num_format = (document.body())
+                .index_of(id)
                 .and_then(|index| num_format(document.section_at(index).1.number_format));
             (name, page)
         })

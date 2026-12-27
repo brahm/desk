@@ -33,7 +33,9 @@ pub(crate) fn cost(source: &Chart) -> usize {
     let looks = if round { longest } else { series().count() };
     let texts = series().map(|s| {
         let names = s.categories.iter().map(String::len).sum::<usize>();
-        names + s.name.as_ref().map_or(0, String::len)
+        // Numbers and dates show by their format, whose words each one repeats.
+        let code = s.category_code.as_ref().map_or(0, String::len);
+        names + code * s.categories.len() + s.name.as_ref().map_or(0, String::len)
     });
     // The numbers of a point.
     let numbers = |group: &Group| match group.drawn {
