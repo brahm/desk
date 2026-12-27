@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Give the text of a cell lists, spelling and readings (B-324) (#653)
+
+##### What this changes
+
+- A cell takes lists while its text is edited, from Bullets & Numbering or by typing a number, a period and a space.
+- The marks of the spelling and the grammar show under the words of the cells. Check Document Now goes through them, starting at the cell selected. The guesses, the automatic corrections and Change Back to work there too.
+- The phonetic guide goes over letters selected in a cell.
+- An address that is all the text of a cell takes the style Link when the cursor leaves the cell.
+- The words of a web or mail address no longer show as mistakes, in any text.
+- Two defects of the change before this one are fixed. In Desk Tables, letters selected inside a cell did not show as selected. A cell whose looks were all taken off got them back when the cursor left.
+
+##### Inventory rows and decisions
+
+- T139, T148 and T177 are done. S125 has a part of it.
+- B-324, B-325 and B-326 are closed. B-343 is new.
+- D-212 is new.
+
+##### Decisions assumed
+
+- D-212. A right click offers the guesses only in the cell being edited; on a cell that is only selected, the menu is that of the cells. The order in which Numbers checks the cells was not read, nor whether it marks the words of an address.
+
+##### How it was tested
+
+- Seven new tests type lists, readings and addresses in the cells of a page, a sheet and a slide, and check, correct and change back their words.
+- One test writes and reads the lists and the readings of cells in ODT, ODS, ODP, Word and EPUB.
+- The ODF files of the tests of cells pass the ODF 1.3 schema.
+- Desk Tables and Desk Writer were used on the screen, with lists, marks and the check of the document.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. The marks of the cells read again only the rows that changed.
+- An older Desk opens the new files as before.
+
+##### Left undone
+
+- Each edit still lays out the whole table, 0.2 seconds with 2,000 rows of text. This was so before, and is part 5 of this phase (B-343).
+- The words of a table that is turned have no marks until its text is edited.
+- LibreOffice Impress shows the text of the lists of boxes and cells without their numbers and bullets. This was so for boxes before, and is a change of its own in this phase.
+
+##### Records updated
+
+- The specification, the decisions, the backlog, the inventory, the survey of Numbers, the shared functions and the manuals of the Writer.
+
 #### Type in the text of a cell itself (B-317) (#652)
 
 ##### What this changes

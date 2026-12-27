@@ -178,8 +178,12 @@ COLUMNS = [('Column 1', [('spin', 'Width of Column 1', 'Width, cm', 9.5, 1)], []
            ('Column 2', [('spin', 'Width of Column 2', 'Width, cm', 5.7, 1)], [])]
 
 
-def layout_pane(columns=False):
-    """The Layout tab of the text."""
+# The margins of a layout of pages, which the text of a box has not.
+MARGINS = ('Before Layout', 'After Layout', 'Left Margin', 'Right Margin')
+
+
+def layout_pane(columns=False, box=False):
+    """The Layout tab of the text, or of the text of a box."""
     out = []
     for title, flag, rows in panes.PANES['text.layout']:
         if title == 'Tab Stops':
@@ -190,6 +194,9 @@ def layout_pane(columns=False):
                                 'Equal Column Width': [('Equal Column Width', [('switch', '', False)], []),
                                                        *COLUMNS],
                                 'Gap Between Columns': []})
+        if title == 'Layout' and box:
+            rows = [*[r for r in rows if r[0] not in MARGINS],
+                    ('Inside Margin', [('spin', 'Inside Margin', 'cm', 0.1, 1)], [])]
         if title == 'Background and Borders':
             shown = [sides_row, ('Line Color', [('icon', 'Line Color: Color', 'color', False)], []),
                      ('Line Width', [('spin', 'Line Width', 'pt', 1, 0)], []),
@@ -243,10 +250,13 @@ PANES = {'text.style': style_pane, 'text.layout': layout_pane, 'text.more': lamb
 _shown = None
 
 
-def pane(key):
-    """The groups of a tab of the text, as the scene shows it."""
+def pane(key, app):
+    """The groups of a tab of the text, as the scene shows it. The text of
+    a sheet and of a slide is that of a box."""
     if _shown and SHOWS[_shown][0] == key:
         return SHOWS[_shown][1]()
+    if key == 'text.layout' and app != 'writer':
+        return layout_pane(box=True)
     return PANES[key]() if key in PANES else None
 
 
