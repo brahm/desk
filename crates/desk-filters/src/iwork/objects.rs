@@ -8,13 +8,13 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use desk_iwork::drawables::{Drawable, DrawableKind, Place, ShadowKind, ShapePath};
+use desk_iwork::drawables::{Drawable, DrawableKind, Geometry, Place, ShadowKind, ShapePath};
 use desk_iwork::pages::PagesDocument;
 use desk_iwork::sf::{StrokePattern, Value};
 use desk_model::{
-    Anchor, BorderStyle, Fill, Frame, GraphicStyle, Length, LineEnd, MAX_SHAPE_SIDES, NodeId,
-    Object, ObjectKind, Op, POLYGON_SCALE, PathPoint, Shape, Stroke, TextBox, VerticalAlignment,
-    Wrap,
+    Anchor, Balloon, BorderStyle, Fill, Frame, GraphicStyle, Length, LineEnd, MAX_SHAPE_SIDES,
+    NodeId, Object, ObjectKind, Op, POLYGON_SCALE, PathPoint, Shape, Stroke, TextBox,
+    VerticalAlignment, Wrap,
 };
 
 use super::rgba;
@@ -65,8 +65,13 @@ fn shape(path: &ShapePath, natural: (f64, f64)) -> (Shape, bool) {
                 closed,
             })
         }
-        ShapePath::Scalar { kind: 0, scalar } => Shape::RoundedRectangle {
-            radius: Length::from_pt(scalar.clamp(0.0, w.min(h) / 2.0)),
+        // A balloon goes past the object by its tail, as [`balloon`] says.
+        ShapePath::Scalar {
+            kind: 0,
+            scalar: radius,
+        }
+        | ShapePath::Callout { radius, .. } => Shape::RoundedRectangle {
+            radius: Length::from_pt(radius.clamp(0.0, w.min(h) / 2.0)),
         },
         ShapePath::Scalar { scalar, .. } => Shape::RegularPolygon {
             sides: scalar.clamp(3.0, f64::from(MAX_SHAPE_SIDES)) as u8,
@@ -85,21 +90,39 @@ fn shape(path: &ShapePath, natural: (f64, f64)) -> (Shape, bool) {
                 tail: part(point.1),
             }
         }
-        // TODO(B-284): where the tail of the balloon points.
-        ShapePath::Callout { radius } => match Shape::balloon(true) {
-            Shape::Balloon {
-                body, tip, base, ..
-            } => Shape::Balloon {
-                radius: Length::from_pt(radius.clamp(0.0, w.min(h) / 2.0)),
-                body,
-                tip,
-                base,
-            },
-            other => other,
-        },
         ShapePath::Other(_) => Shape::Rectangle,
     };
     (shape, false)
+}
+
+/// The balloon that an outline is, with the frame of it all: that of the object,
+/// `frame`, is the one of its body in iWork (B-284). Its flips are in the place
+/// of its tail.
+fn balloon(path: &ShapePath, geometry: &Geometry, frame: Frame) -> Option<(Shape, Frame)> {
+    let ShapePath::Callout { radius, tip, tail } = *path else {
+        return None;
+    };
+    let ((w, h), natural) = (geometry.size, geometry.natural);
+    let scale = |size: f64, natural: f64| if natural > 0.0 { size / natural } else { 1.0 };
+    let (across, down) = (scale(w, natural.0), scale(h, natural.1));
+    let place = |at: f64, side: f64, flip: bool| if flip { side - at } else { at };
+    let all = Balloon {
+        radius: (radius * across.min(down)).clamp(0.0, w.min(h) / 2.0),
+        body: (0.0, 0.0, w, h),
+        tip: (
+            place(tip.0 * across, w, geometry.flip_horizontal),
+            place(tip.1 * down, h, geometry.flip_vertical),
+        ),
+        base: tail.abs() * 2.0 * across.min(down),
+    };
+    let ((x, y, width, height), shape) = all.framed();
+    let part = Frame {
+        x: frame.x + Length::from_pt(x),
+        y: frame.y + Length::from_pt(y),
+        width: Length::from_pt(width),
+        height: Length::from_pt(height),
+    };
+    Some((shape, part.turned_in(frame, geometry.angle.to_radians())))
 }
 
 /// The plain shape that a closed path is: a rectangle, a polygon or an
@@ -587,6 +610,12 @@ impl Builder<'_, '_> {
             .map(|(_, picture)| picture.clone())
     }
 
+    /// The name that a file of the package had before it was in it (B-288).
+    fn file_name(&self, path: &str) -> Option<Arc<str>> {
+        let name = self.source.file_names.get(path)?.rsplit('/').next()?;
+        (!name.is_empty()).then(|| name.into())
+    }
+
     /// The object for a drawable, placed from `origin`, or none for one
     /// that the import leaves out.
     fn object(
@@ -611,6 +640,7 @@ impl Builder<'_, '_> {
         };
         let mut text = Vec::new();
         let mut swap_ends = false;
+        let mut flips = (geometry.flip_horizontal, geometry.flip_vertical);
         let mut traced_contour = None;
         let mut picture_frames = None;
         let kind = match &drawable.kind {
@@ -634,6 +664,9 @@ impl Builder<'_, '_> {
                     text_box.next = next.as_ref().and_then(|n| self.ids.get(n)).copied();
                     self.lay_out(&mut text_box, drawable, false);
                     ObjectKind::TextBox(text_box)
+                } else if let Some((shape, all)) = balloon(path, geometry, frame) {
+                    (frame, flips) = (all, (false, false));
+                    ObjectKind::Shape(shape)
                 } else {
                     let (shape, reversed) = shape(path, geometry.natural);
                     swap_ends = reversed;
@@ -666,34 +699,41 @@ impl Builder<'_, '_> {
                 traced,
                 alpha_mask,
             } => {
-                let Some(picture) = self.picture(path) else {
+                let Some(mut picture) = self.picture(path) else {
                     return Ok(None);
                 };
+                picture.name = self.file_name(path);
                 let whole = frame;
                 // Masked, the object is the part that shows, and the
                 // picture lies around it.
                 if let Some(mask) = mask {
                     let (mw, mh) = mask.size;
                     let (mx, my) = mask.center();
-                    let shown = Frame::from_pt(
+                    let mut shown = Frame::from_pt(
                         origin.0 + mx - mw / 2.0,
                         origin.1 + my - mh / 2.0,
                         mw.max(0.0),
                         mh.max(0.0),
                     );
+                    // A mask of another shape than a rectangle (OBJ-04).
+                    if let Some(path) = mask_path {
+                        let outline = match balloon(path, mask, shown) {
+                            Some((outline, all)) => {
+                                shown = all;
+                                outline
+                            }
+                            None => shape(path, mask.natural).0,
+                        };
+                        if !matches!(outline, Shape::Rectangle | Shape::Line { .. }) {
+                            picture_settings.mask_shape = Some(outline);
+                        }
+                    }
                     picture_settings.mask = Some(Frame {
                         x: frame.x - shown.x,
                         y: frame.y - shown.y,
                         ..frame
                     });
                     frame = shown;
-                    // A mask of another shape than a rectangle (OBJ-04).
-                    if let Some(path) = mask_path {
-                        let (outline, _) = shape(path, mask.natural);
-                        if !matches!(outline, Shape::Rectangle | Shape::Line { .. }) {
-                            picture_settings.mask_shape = Some(outline);
-                        }
-                    }
                 }
                 picture_settings.adjust = adjustments(adjust);
                 picture_settings.description = drawable.description.as_deref().map(Arc::from);
@@ -720,6 +760,7 @@ impl Builder<'_, '_> {
                 else {
                     return Ok(None);
                 };
+                media.name = self.file_name(path);
                 media.poster = poster.as_deref().and_then(|p| self.picture(p));
                 // Pages counts it in the time scale of the movie, as
                 // QuickTime does, 600 a second unless the movie says.
@@ -757,6 +798,7 @@ impl Builder<'_, '_> {
                 let (yaw, pitch, roll) = model_turn((-turn.0, turn.1, turn.2));
                 let mut model = model.turned(yaw, pitch).rolled(roll);
                 model.description = drawable.description.as_deref().map(Arc::from);
+                model.name = self.file_name(path);
                 ObjectKind::Model(model)
             }
             DrawableKind::Other(_) => return Ok(None),
@@ -765,8 +807,7 @@ impl Builder<'_, '_> {
         let mut object = Object::new(id, kind, frame);
         object.anchor = anchor;
         object.rotation = (geometry.angle * 100.0).round().rem_euclid(36_000.0) as i32;
-        object.flip_horizontal = geometry.flip_horizontal;
-        object.flip_vertical = geometry.flip_vertical;
+        (object.flip_horizontal, object.flip_vertical) = flips;
         object.style = graphic_style(drawable, |path| self.picture(path));
         if swap_ends && let Some(stroke) = &mut object.style.stroke {
             std::mem::swap(&mut stroke.start, &mut stroke.end);
@@ -1086,6 +1127,55 @@ mod tests {
         assert_eq!(dashes(&[4.0, 2.0]), BorderStyle::LongDashed);
         assert_eq!(dashes(&[0.001, 2.0]), BorderStyle::RoundDots);
         assert_eq!(pattern(&StrokePattern::Solid), BorderStyle::Solid);
+    }
+
+    /// B-124 AC-62: the body of a balloon and the point of its tail stay on the
+    /// page, also when it is turned, flipped and scaled (B-284).
+    #[test]
+    fn b_284_a_balloon_stays_where_it_is() {
+        let path = ShapePath::Callout {
+            radius: 9.0,
+            tip: (-20.0, 100.0),
+            tail: 10.0,
+        };
+        let frame = Frame::from_pt(200.0, 300.0, 200.0, 90.0);
+        for angle in [0.0, 90.0, 213.0] {
+            for flip in [false, true] {
+                let geometry = Geometry {
+                    natural: (100.0, 90.0),
+                    size: (200.0, 90.0),
+                    angle,
+                    flip_horizontal: flip,
+                    ..Geometry::default()
+                };
+                let (shape, all) = balloon(&path, &geometry, frame).unwrap();
+                let size = (all.width.to_pt(), all.height.to_pt());
+                let drawn = Balloon::of(&shape, size.0, size.1).unwrap();
+                // Each place on the page, turned about the middle of what has it.
+                let (sin, cos) = angle.to_radians().sin_cos();
+                let on_page = |at: (f64, f64), of: Frame| {
+                    let half = (of.width.to_pt() / 2.0, of.height.to_pt() / 2.0);
+                    let (x, y) = (at.0 - half.0, at.1 - half.1);
+                    (
+                        of.x.to_pt() + half.0 + x * cos + y * sin,
+                        of.y.to_pt() + half.1 + y * cos - x * sin,
+                    )
+                };
+                let tip = if flip { 240.0 } else { -40.0 };
+                let (x, y, w, h) = drawn.body;
+                for (is, expected) in [
+                    (drawn.tip, (tip, 100.0)),
+                    ((x, y), (0.0, 0.0)),
+                    ((x + w, y + h), (200.0, 90.0)),
+                ] {
+                    let (is, expected) = (on_page(is, all), on_page(expected, frame));
+                    let far = (is.0 - expected.0).hypot(is.1 - expected.1);
+                    assert!(far < 0.1, "{angle} {flip}: {is:?} is not {expected:?}");
+                }
+                assert!((drawn.radius - 9.0).abs() < 0.01);
+                assert!((drawn.base - 20.0).abs() < 0.1);
+            }
+        }
     }
 
     #[test]

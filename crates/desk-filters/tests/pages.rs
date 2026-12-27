@@ -952,7 +952,26 @@ fn obj_08_obj_11_shapes_saved_by_pages_are_read() {
     );
     assert!(matches!(shapes[6], Shape::Arrow { double: true, .. }));
     assert!(matches!(&shapes[7], Shape::Polygon(p) if p.len() == 4));
-    assert!(matches!(shapes[8], Shape::Balloon { .. }));
+    // B-284: the body where Pages has the object, and the point of the tail out of
+    // it, as Pages prints them.
+    let balloon = &objects[8];
+    let frame = desk_model::Frame::from_pt(40.0, 370.0, 120.0, 100.0);
+    assert_eq!(balloon.frame, frame);
+    let all = desk_model::Balloon::of(&shapes[8], 120.0, 100.0).unwrap();
+    let near = |a: f64, b: f64| assert!((a - b).abs() < 0.02, "{a} is not {b}");
+    let (x, y, width, height) = all.body;
+    for (is, expected) in [
+        (x, 20.0),
+        (y, 0.0),
+        (width, 100.0),
+        (height, 90.0),
+        (all.tip.0, 0.0),
+        (all.tip.1, 100.0),
+        (all.base, 20.0),
+        (all.radius, 45.0),
+    ] {
+        near(is, expected);
+    }
     assert_eq!(
         shapes[9],
         Shape::Star {
@@ -1135,6 +1154,21 @@ fn obj_01_obj_02_obj_18_obj_19_pictures_and_movies_saved_by_pages_are_read() {
     // Every format of picture that Pages takes.
     let (_, objects) = fixture_objects("obj-02-image-formats.pages");
     assert_eq!(objects.len(), 5);
+    // B-288, W108, B-124 AC-63: the names of their files.
+    let name = |object: &desk_model::Object| match &object.kind {
+        ObjectKind::Image(picture) => picture.name.as_deref().map(str::to_owned),
+        ObjectKind::Media(media) => media.name.as_deref().map(str::to_owned),
+        _ => None,
+    };
+    let names: Vec<_> = objects.iter().filter_map(name).collect();
+    assert_eq!(names.len(), 5);
+    assert!(
+        names[..3]
+            .iter()
+            .zip(["png", "jpg", "tiff"])
+            .all(|(name, kind)| { *name == format!("test-picture.{kind}") }),
+        "{names:?}"
+    );
     assert!(
         objects
             .iter()
@@ -1150,6 +1184,8 @@ fn obj_01_obj_02_obj_18_obj_19_pictures_and_movies_saved_by_pages_are_read() {
         })
         .collect();
     assert_eq!(kinds, [(true, false), (false, true)]);
+    let names: Vec<_> = objects.iter().filter_map(name).collect();
+    assert_eq!(names, ["desk-tone.aiff", "desk-pattern.mov"]);
     let (_, objects) = fixture_objects("obj-19-movie-settings.pages");
     assert!(matches!(&objects[0].kind, ObjectKind::Media(m) if m.repeat == Repeat::BackAndForth));
     // Its poster frame, at 16049 of the 1000 units a second of the movie.

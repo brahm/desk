@@ -103,6 +103,8 @@ The file (D-134):
   kind of its file, as PNG.
 - AC-61. A file of Word keeps the name of the file of an image, and Desk reads the one
   that Word gives, with no folder (B-288).
+- AC-63. The images, the movies and the sounds of a file of iWork keep the names of
+  their files (B-288).
 
 The Gallery tab (D-164):
 

@@ -4,7 +4,7 @@
 //! The shapes and the text boxes of DrawingML (W170, W172).
 
 use desk_model::{
-    Balloon, BorderStyle, Field, Fill, Frame, Length, LineEnd, Object, ObjectKind, Shape, TextBox,
+    Balloon, BorderStyle, Field, Fill, Frame, LineEnd, Object, ObjectKind, Shape, TextBox,
     VerticalAlignment,
 };
 use desk_odf as odf;
@@ -45,7 +45,7 @@ pub(crate) fn read(
     } else if let Some(balloon) = balloon(shape, size) {
         let ((x, y, width, height), balloon) = balloon.framed();
         let part = Frame::from_pt(x, y, width, height);
-        frame = turned(part, frame, rotation(shape));
+        frame = part.turned_in(frame, rotation(shape));
         (crate::odt::parametric_shape(&balloon, width, height), text)
     } else {
         (preset(shape, size), text)
@@ -72,24 +72,6 @@ pub(crate) fn read(
     }
     object.text = text;
     Some((object, graphic, frame))
-}
-
-/// Where `part` of an object goes for it to be turned about its own middle, and
-/// not about that of `whole`, by an angle in radians counterclockwise.
-fn turned(part: Frame, whole: Frame, angle: f64) -> Frame {
-    let middle = |f: Frame| {
-        let (x, y) = (f.x.to_pt(), f.y.to_pt());
-        (x + f.width.to_pt() / 2.0, y + f.height.to_pt() / 2.0)
-    };
-    let ((x, y), (cx, cy)) = (middle(part), middle(whole));
-    let (sin, cos) = angle.sin_cos();
-    let (dx, dy) = (x - cx, y - cy);
-    let (moved_x, moved_y) = (dx * cos + dy * sin, dy * cos - dx * sin);
-    Frame {
-        x: part.x + Length::from_pt(moved_x - dx),
-        y: part.y + Length::from_pt(moved_y - dy),
-        ..part
-    }
 }
 
 /// The balloon that a callout of Office is, in points from the corner of its
@@ -359,7 +341,7 @@ pub(crate) fn write(object: &Object) -> Option<(w::Shape, Option<&TextBox>, Fram
                     }
                     let (x, y, ..) = balloon.body;
                     let body = Frame::from_pt(frame.x.to_pt() + x, frame.y.to_pt() + y, w, h);
-                    frame = turned(body, frame, f64::from(object.rotation).to_radians() / 100.0);
+                    frame = body.turned_in(frame, f64::from(object.rotation).to_radians() / 100.0);
                     let mut set = |name: &str, v: f64, side: f64| {
                         let part = (v / side.max(1.0) * 100_000.0).round() as i64;
                         adjust.push((name.to_owned(), part));
