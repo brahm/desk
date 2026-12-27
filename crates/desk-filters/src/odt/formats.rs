@@ -270,7 +270,7 @@ pub(super) fn outline(t: &odf::TextProperties) -> Option<Option<TextOutline>> {
 }
 
 /// `desk:text-outline` of an outline, none for the fine one that ODF has.
-fn odf_outline(outline: TextOutline) -> Option<String> {
+pub(crate) fn odf_outline(outline: TextOutline) -> Option<String> {
     (outline != TextOutline::HOLLOW).then(|| {
         let width = outline
             .width

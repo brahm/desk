@@ -9,8 +9,8 @@ use std::io::{Cursor, Read, Write};
 
 use desk_filters::{DocxExtras, read_docx, read_odt, write_docx};
 use desk_model::{
-    BorderSides, Document, Frame, Length, Object, ObjectKind, ParaAttrs, ParaBorder, Picture,
-    Position,
+    BorderSides, BorderStyle, CharAttrs, Document, Frame, Length, LineColor, Object, ObjectKind,
+    ParaAttrs, ParaBorder, Picture, Position, Rgba, Run, TextOutline,
 };
 
 fn odt(content: &str) -> Vec<u8> {
@@ -450,4 +450,127 @@ fn fmt_21_the_sides_with_a_line_go_to_word() {
             .resolve_paragraph(paragraph.style(), paragraph.attrs());
         assert_eq!(format.border.sides, border.sides);
     }
+}
+
+/// T133, S067, B-125 AC-86: the line around the letters goes to Word with its color, its width and
+/// its style, and comes back (B-321). A style and the text in it say it apart.
+#[test]
+fn b_321_the_line_around_letters_goes_to_word() {
+    use desk_model::Brush;
+    let red = Rgba::rgb(0xC0, 0, 0);
+    let line = |style, width: f64, filled| TextOutline {
+        style,
+        color: LineColor::Custom(red),
+        width: Some(Length::from_pt(width)),
+        filled,
+    };
+    let kept = [
+        line(BorderStyle::Solid, 1.0, true),
+        line(BorderStyle::Dashed, 2.5, true),
+        line(BorderStyle::LongDashed, 0.5, false),
+        line(BorderStyle::Dotted, 1.0, false),
+        line(BorderStyle::RoundDots, 3.0, true),
+        TextOutline::HOLLOW,
+    ];
+    let of_the_text = TextOutline {
+        color: LineColor::Text,
+        width: None,
+        ..line(BorderStyle::Artistic(Brush::Chalk), 1.0, true)
+    };
+    // Each line in the style of the paragraph, and each one set on its text.
+    let under = [None].into_iter().chain(kept.map(Some));
+    for under in under {
+        let mut document = Document::new_word_processing();
+        let set = |outline| CharAttrs {
+            outline: Some(outline),
+            ..CharAttrs::default()
+        };
+        let style = document.body().get(0).unwrap().style();
+        let mut style = document.styles().paragraph(style).unwrap().clone();
+        style.character = CharAttrs {
+            color: Some(Rgba::rgb(0, 0, 0xFF)),
+            font_size: Some(Length::from_points(50)),
+            ..set(under)
+        };
+        document.put_style(style).unwrap();
+        document
+            .transact("Lines", |edit| {
+                let mut at = edit.document().start();
+                let outlines = kept.map(Some).into_iter().chain([None, Some(of_the_text)]);
+                for (i, outline) in outlines.enumerate() {
+                    let end = edit.insert_text(at, &i.to_string())?;
+                    edit.set_character_attrs(at, end, &set(outline))?;
+                    at = end;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let bytes = write_docx(&document, &DocxExtras::default()).unwrap();
+        keep("outlines.docx", &bytes);
+        let written = parts(&bytes);
+        well_formed(&written);
+        // Word would draw nothing for letters that are empty and have no line.
+        let body = part(&written, "word/document.xml");
+        let run = body.split("<w:r>").find(|run| run.contains(">6<")).unwrap();
+        let filled = run.contains("<w14:textFill><w14:solidFill><w14:srgbClr w14:val=\"0000FF\"/>");
+        let empty = under.is_some_and(|under| under != TextOutline::HOLLOW && !under.filled);
+        assert_eq!(filled, empty, "{under:?}: {run}");
+
+        let read = read_docx(&bytes).unwrap();
+        let paragraph = read.body().get(0).unwrap();
+        let styles = read.styles();
+        let format = |run: &Run| {
+            let format = styles.resolve_character(paragraph.style(), run.style, &run.attrs);
+            format.outline
+        };
+        let outlines = paragraph.runs().map(format);
+        assert_eq!(format(&Run::new("")), under);
+        // A line in the color and for the size of the text has them as its own there.
+        let of_the_text = TextOutline {
+            style: BorderStyle::Solid,
+            color: LineColor::Custom(Rgba::rgb(0, 0, 0xFF)),
+            width: Some(Length::from_pt(0.5)),
+            filled: true,
+        };
+        let wanted = kept.map(Some).into_iter().chain([None, Some(of_the_text)]);
+        assert_eq!(
+            outlines.collect::<Vec<_>>(),
+            wanted.collect::<Vec<_>>(),
+            "{under:?}"
+        );
+    }
+}
+
+/// T133: a line in the color and for the size of the text goes with them, when the text
+/// has others than its style (B-321).
+#[test]
+fn b_321_the_line_around_letters_follows_the_text_to_word() {
+    let mut document = Document::new_word_processing();
+    let style = document.body().get(0).unwrap().style();
+    let mut style = document.styles().paragraph(style).unwrap().clone();
+    style.character.outline = Some(Some(TextOutline {
+        filled: true,
+        ..TextOutline::HOLLOW
+    }));
+    document.put_style(style).unwrap();
+    document
+        .transact("Text", |edit| {
+            let at = edit.document().start();
+            let end = edit.insert_text(at, "Text")?;
+            let attrs = CharAttrs {
+                color: Some(Rgba::rgb(0, 0x80, 0)),
+                font_size: Some(Length::from_points(40)),
+                ..CharAttrs::default()
+            };
+            edit.set_character_attrs(at, end, &attrs)
+        })
+        .unwrap();
+    let written = parts(&write_docx(&document, &DocxExtras::default()).unwrap());
+    let body = part(&written, "word/document.xml");
+    // A hundredth of the size, 0.4 points, is 5,080 EMU.
+    let line = body
+        .split("<w14:textOutline w14:w=\"5080\"")
+        .nth(1)
+        .unwrap();
+    assert!(line.contains("<w14:srgbClr w14:val=\"008000\"/>"), "{line}");
 }

@@ -476,8 +476,12 @@ pub struct RunProps {
     pub small_caps: Option<bool>,
     /// The space added between letters, in twips.
     pub spacing: Option<i32>,
-    /// Drawn as an outline.
+    /// Drawn as an outline: a fine line around empty letters.
     pub outline: Option<bool>,
+    /// `w14:textOutline`: a line of its own around the letters, or none.
+    pub text_line: Option<Option<TextLine>>,
+    /// `w14:textFill`: the color inside the letters, or none for empty ones.
+    pub text_fill: Option<Option<Rgb>>,
     /// With a shadow.
     pub shadow: Option<bool>,
     /// The language, as `pt-BR`.
@@ -485,6 +489,32 @@ pub struct RunProps {
     /// `w:em`: an emphasis mark, as `dot`, `comma`, `circle`,
     /// `underDot` or `none`.
     pub emphasis: Option<String>,
+}
+
+/// The line around the letters of a text.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TextLine {
+    /// Its color.
+    pub color: Rgb,
+    /// Its width, in EMU.
+    pub width: u32,
+    /// Its dashes.
+    pub dash: TextDash,
+}
+
+/// The dashes of the line around letters.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TextDash {
+    /// None: a solid line.
+    Solid,
+    /// Short dashes.
+    Dash,
+    /// Long dashes.
+    LongDash,
+    /// Square dots.
+    Dot,
+    /// Round dots.
+    RoundDot,
 }
 
 /// An underline.
