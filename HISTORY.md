@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Give tables their bars of letters and numbers with menus (B-122) (#659)
 * Give rows, columns and cells their commands and keys (B-122) (#658)
 * Lay out only the rows of a table that an edit changes (B-343) (#657)
 * Close phases C2 and C3, the objects and the text of the three apps (#656)
