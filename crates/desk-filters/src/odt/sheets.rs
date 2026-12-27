@@ -51,7 +51,7 @@ pub(super) fn export_object(
     z: usize,
     mut drawn: odf::DrawObject,
 ) {
-    let document = exporter.document;
+    let document = exporter.stories.document;
     let (Ok(index), Ok(name)) = (
         document.sheet_index(sheet),
         document.sheet(sheet).map(|s| s.name.clone()),

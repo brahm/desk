@@ -28,9 +28,9 @@ use desk_model::{
     Styles, spread,
 };
 
+use crate::FilterError;
 use crate::cells;
 use crate::css;
-use crate::odt::FilterError;
 
 /// How the text of a book flows.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

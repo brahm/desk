@@ -27,8 +27,8 @@ use desk_model::{
 };
 use desk_ooxml as w;
 
+use crate::FilterError;
 use crate::numbers;
-use crate::odt::FilterError;
 
 /// What the caller gives that the model alone does not: pictures of
 /// objects as they look, and where the pages start.

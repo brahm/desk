@@ -556,3 +556,49 @@ fn s039_a_table_of_many_looks_is_saved_in_time() {
         );
     }
 }
+
+/// B-308: a document whose paragraphs, letters and shapes have a look each
+/// is saved in linear time.
+#[test]
+fn many_looks_of_text_and_shapes_are_saved_in_linear_time() {
+    use desk_model::{
+        CharAttrs, Document, Fill, Frame, Length, Object, ObjectKind, Op, ParaAttrs, Paragraph,
+        Rgba, Run, Shape,
+    };
+    let save = |looks: u32| {
+        let mut document = Document::new_word_processing();
+        let style = document.styles().default_paragraph();
+        for at in 0..looks {
+            let gradient = || Fill::Gradient {
+                from: Rgba::rgb((at >> 8) as u8, at as u8, 0),
+                to: Rgba::rgb(0, 0, 255),
+                angle: 0,
+            };
+            let letters = CharAttrs {
+                fill: Some(Some(gradient())),
+                ..CharAttrs::default()
+            };
+            let attrs = ParaAttrs {
+                space_before: Some(Length::from_pt(f64::from(at) / 100.0)),
+                ..ParaAttrs::default()
+            };
+            let runs = [Run::with_attrs("Text", None, letters)];
+            let paragraph = Paragraph::from_runs(document.new_id(), style, attrs, runs).unwrap();
+            let index = at as usize;
+            document
+                .apply(Op::InsertParagraph { index, paragraph })
+                .unwrap();
+            let shape = ObjectKind::Shape(Shape::Rectangle);
+            let frame = Frame::from_pt(0.0, 0.0, 50.0, 50.0);
+            let mut object = Object::new(document.new_id(), shape, frame);
+            object.style.fill = Some(gradient());
+            document.apply(Op::InsertObject { index, object }).unwrap();
+        }
+        let started = Instant::now();
+        desk_filters::write_odt(&document).unwrap();
+        started.elapsed()
+    };
+    // Eight times the looks: sixty-four times the work, were each compared with all.
+    let (few, many) = (save(750), save(6000));
+    assert!(many < few * 20, "{many:?} against {few:?}");
+}

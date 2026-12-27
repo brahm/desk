@@ -22,7 +22,8 @@ use desk_model::{
 };
 use desk_odf as odf;
 
-use super::{FilterError, Source};
+use super::source::Source;
+use crate::FilterError;
 
 /// The changes met in the body, by paragraph and offset, in its order.
 pub(super) type Events = Vec<(NodeId, usize, odf::Field)>;
@@ -507,7 +508,7 @@ fn restore(
 /// Takes the deleted text of the body out to the regions of its
 /// deletions, joining the paragraphs whose breaks they took, and names
 /// the regions of insertions, after those already in `regions` (W148).
-/// The text comes with the marks that [`super::export_spans`] puts, which
+/// The text comes with the marks that [`super::text::export_spans`] puts, which
 /// name changes by their identifiers.
 fn export(
     body: &mut Vec<odf::Paragraph>,
@@ -911,7 +912,7 @@ pub(super) fn import_moves(
         return Ok(());
     }
     let body: Vec<NodeId> = document.body().iter().map(Paragraph::id).collect();
-    let regions = super::named(
+    let regions = super::source::named(
         source
             .tracked_changes
             .iter()

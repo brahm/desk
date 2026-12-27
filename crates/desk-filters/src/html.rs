@@ -18,9 +18,9 @@ use desk_model::{
     LineStyle, ListLabel, NO_BREAK_SPACE, Op, ParaAttrs, ParaFormat, Rgba, Run,
 };
 
+use crate::FilterError;
 use crate::css;
 use crate::numbers;
-use crate::odt::FilterError;
 
 /// The media type of HTML on the clipboard.
 pub const HTML_TYPE: &str = "text/html";

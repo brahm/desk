@@ -17,6 +17,7 @@ mod css;
 pub mod docx;
 pub mod docx_read;
 pub mod epub;
+mod error;
 pub mod files;
 pub mod html;
 mod iwork;
@@ -44,9 +45,10 @@ pub use desk_ooxml::encrypt_docx;
 pub use docx::{DocxExtras, write_docx};
 pub use docx_read::{read_docx, read_docx_logged};
 pub use epub::{EpubCover, EpubExtras, EpubLayout, EpubOptions, write_epub};
+pub use error::FilterError;
 pub use log::ImportLog;
 pub use odt::{
-    FilterError, read_odp, read_odp_logged, read_ods, read_ods_logged, read_odt, read_odt_logged,
+    read_odp, read_odp_logged, read_ods, read_ods_logged, read_odt, read_odt_logged,
     write_odp_with_thumbnail, write_ods_with_thumbnail, write_odt, write_odt_with_thumbnail,
     write_otp_with_thumbnail, write_ots_with_thumbnail, write_ott_with_thumbnail,
 };

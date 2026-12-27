@@ -22,7 +22,7 @@ use desk_model::{
 };
 use desk_odf as odf;
 
-use super::FilterError;
+use crate::FilterError;
 
 /// The comments and their ends met in some text, by paragraph and offset.
 pub(super) type Events = Vec<(NodeId, usize, odf::Field)>;
