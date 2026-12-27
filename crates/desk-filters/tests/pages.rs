@@ -1707,6 +1707,32 @@ fn fmt_08_font_features_saved_by_pages_are_read_as_opentype_features() {
     );
 }
 
+/// S-047: a file can give an object, its mask or its outline a size less than
+/// nothing, which Pages never writes.
+#[test]
+fn s047_an_object_of_less_than_no_size_opens() {
+    let less = r#"sfa:w="-20" sfa:h="-10""#;
+    let geometry = format!(
+        r#"<sf:geometry><sf:naturalSize {less}/><sf:size {less}/><sf:position sfa:x="0" sfa:y="0"/></sf:geometry>"#
+    );
+    let shapes = [
+        r#"<sf:scalar-path sf:type="0" sf:scalar="5"/>"#,
+        r#"<sf:callout2-path sf:cornerRadius="5" sf:tailPositionX="9" sf:tailPositionY="30" sf:tailSize="4"/>"#,
+    ]
+    .map(|path| {
+        format!("<sf:drawable-shape>{geometry}<sf:style/><sf:path>{path}</sf:path></sf:drawable-shape>")
+    })
+    .concat();
+    let source = index(STYLES, &anon(), BODY).replace(
+        "<sf:text-storage sf:kind=\"body\"",
+        &format!(
+            r#"<sl:drawables><sl:page-group sl:page="1">{shapes}</sl:page-group></sl:drawables><sf:text-storage sf:kind="body""#
+        ),
+    );
+    let document = read_pages(source.as_bytes()).unwrap();
+    assert_eq!(document.objects().iter().count(), 2);
+}
+
 #[test]
 fn obj_28_the_guides_of_each_page_stay_on_it() {
     let drawables = r#"<sl:drawables><sl:page-group sl:page="1"><sl:alignment-guide sf:offset="102" sf:orientation="horizontal"/></sl:page-group><sl:page-group sl:page="3"><sl:alignment-guide sf:offset="200.5" sf:orientation="vertical"/></sl:page-group></sl:drawables>

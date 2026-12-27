@@ -77,10 +77,12 @@ impl Geometry {
                 .map(|e| (number(e, SFA, a), number(e, SFA, b)))
                 .unwrap_or_default()
         };
-        let size = pair("size", "w", "h");
+        // No side is less than nothing, whatever the file says (S-047).
+        let sides = |(w, h): (f64, f64)| (w.max(0.0), h.max(0.0));
+        let size = sides(pair("size", "w", "h"));
         let natural = element
             .child(SF, "naturalSize")
-            .map_or(size, |e| (number(e, SFA, "w"), number(e, SFA, "h")));
+            .map_or(size, |e| sides((number(e, SFA, "w"), number(e, SFA, "h"))));
         Self {
             natural,
             size,
