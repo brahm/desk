@@ -648,11 +648,8 @@ fn chart_paint(paint: &desk_model::chart::SeriesFill, bounds: (f32, f32, f32, f3
             // The grain of a texture, as bands of its two colors.
             start: (bounds.0, bounds.1),
             end: (bounds.2, bounds.3),
-            stops: (0..=8)
-                .map(|i| {
-                    let c = if i % 2 == 0 { t.base() } else { t.grain() };
-                    (i as f32 / 8.0, c)
-                })
+            stops: (t.stops().iter())
+                .map(|stop| (f32::from(stop.at) / 1000.0, stop.color))
                 .collect(),
         },
     }

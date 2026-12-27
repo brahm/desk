@@ -649,6 +649,36 @@ fn t128_the_labels_of_slices_go_to_other_programs() {
 }
 
 #[test]
+fn t126_the_look_of_one_series_goes_to_other_programs() {
+    // C5-chart-panes AC-38 to AC-41. T126.
+    let red = desk_table::Border::solid(2_000, Rgba::rgb(200, 0, 0));
+    let mut chart = Chart::new(ChartKind::Column);
+    chart.styles_mut()[0].fill = SeriesFill::from(None);
+    chart.set_outline(0, Some(red));
+    let xml = chart_object("series-outline", chart);
+    let own = style_named(&xml, "s1");
+    has(own, &["draw:fill=\"none\"", "svg:stroke-color=\"#c80000\""]);
+    has(style_named(&xml, "s2"), &["draw:stroke=\"none\""]);
+
+    // The points of a line alone, in a color of theirs.
+    let mut chart = Chart::new(ChartKind::Line);
+    chart.set_line(0, None);
+    chart.styles_mut()[0].symbol_fill = Some(SeriesFill::Color(red.color));
+    chart.set_line(1, Some(red));
+    let xml = chart_object("series-points", chart);
+    let points = &["chart:lines=\"false\"", "draw:fill-color=\"#c80000\""];
+    has(style_named(&xml, "s1"), points);
+    let line = &["chart:lines=\"true\"", "svg:stroke-color=\"#c80000\""];
+    has(style_named(&xml, "s2"), line);
+
+    let mut chart = Chart::new(ChartKind::Pie);
+    chart.set_outline(0, None);
+    let xml = chart_object("slice-outline", chart);
+    has(style_named(&xml, "s1-1"), &["draw:stroke=\"none\""]);
+    has(style_named(&xml, "s1-2"), &["svg:stroke-color=\"#ffffff\""]);
+}
+
+#[test]
 fn w141_an_interactive_chart_survives_odt_and_others_read_all_its_data_sets() {
     let mut chart = Chart::new(ChartKind::Bar);
     chart.interactive = Some(desk_model::chart::Interactive {

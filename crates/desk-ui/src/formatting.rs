@@ -11,7 +11,7 @@
 
 use crate::arrange_pane::{Around, ArrangePane};
 use crate::rows;
-use std::cell::{Cell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -19,14 +19,23 @@ use adw::prelude::*;
 use desk_model::{Alignment, Length, PageSetup, ParaAttrs, ParaFormat, Rgba, StyleId};
 use gtk::{gdk, glib};
 
+use crate::chart_pane::ChartGroups;
 use crate::editing::{Format, TextEditor};
 use crate::effects::Effects;
 use crate::i18n::{n_, tr};
 use crate::inspector::{Context, Levels, Tab};
 use crate::layout_pane::LayoutGroups;
 use crate::lists_pane::ListsGroup;
+use crate::page_templates_pane::PlaceholderGroup;
 use crate::preferences::{self, Units};
 use crate::tab_stops::{self, TabStopsGroup};
+
+/// The Arrange tab of the objects that have a placeholder.
+fn arrange_tab(arrange: &ArrangePane, placeholder: &PlaceholderGroup) -> Tab {
+    let mut groups: Vec<gtk::Widget> = arrange.groups().into_iter().cloned().collect();
+    groups.insert(groups.len() - 1, placeholder.widget().clone().upcast());
+    Tab::of(crate::inspector::ARRANGE, n_("Arrange"), groups)
+}
 
 /// Finds the editor of the window, if it shows a document.
 pub type EditorOf = Rc<dyn Fn() -> Option<TextEditor>>;
@@ -120,7 +129,7 @@ pub struct Inspector {
     /// The Page Template of the Section tab and the Placeholder of the
     /// Arrange tab of a page layout document (W095).
     page_template: Rc<crate::page_templates_pane::TemplateGroup>,
-    placeholder: Rc<crate::page_templates_pane::PlaceholderGroup>,
+    placeholder: Rc<PlaceholderGroup>,
     lists: Rc<ListsGroup>,
     effects: Rc<Effects>,
     /// Those of the text of cells.
@@ -140,8 +149,10 @@ pub struct Inspector {
     object_styles: Rc<crate::object_styles_pane::StylesGroup>,
     /// The Table, Cell and Text tabs of a selected table (TAB-02).
     table: Rc<crate::table_pane::TableGroups>,
-    /// The Chart, Axis and Series tabs of a selected chart (GRF-03).
-    chart: Rc<crate::chart_pane::ChartGroups>,
+    /// The tabs of a selected chart (GRF-03), made when one is first
+    /// selected: they are half of all the rows of the pane, which a window
+    /// waits for.
+    chart: OnceCell<Rc<ChartGroups>>,
     /// The units of the indents, those of the rulers.
     units: Cell<Units>,
     /// The paragraph format shown, to show again in other units.
@@ -267,7 +278,7 @@ impl Inspector {
         let toc = crate::links_pane::TocGroup::new(editor.clone());
         let mail_merge = crate::mail_merge::MailMergeGroup::new(editor.clone());
         let page_template = crate::page_templates_pane::TemplateGroup::new(editor.clone());
-        let placeholder = crate::page_templates_pane::PlaceholderGroup::new(editor.clone());
+        let placeholder = PlaceholderGroup::new(editor.clone());
         let objects = crate::objects_pane::ObjectGroups::new(editor.clone(), units);
         let object_text = crate::object_text_pane::ObjectTextGroups::new(editor.clone());
         let text = crate::format_pane::TextFormat::new(editor.clone());
@@ -289,7 +300,6 @@ impl Inspector {
         }
         let object_styles = crate::object_styles_pane::StylesGroup::new(editor.clone());
         let table = crate::table_pane::TableGroups::new(editor.clone());
-        let chart = crate::chart_pane::ChartGroups::new(editor.clone());
 
         let spacing = rows::Group::builder().title(tr("Spacing")).build();
         for row in line_spacing.rows() {
@@ -356,11 +366,7 @@ impl Inspector {
             Some(editor)
         });
         let arrange_pane = ArrangePane::new(outside, units, &link_popover);
-        let arrange = || {
-            let mut groups: Vec<gtk::Widget> = arrange_pane.groups().into_iter().cloned().collect();
-            groups.insert(groups.len() - 1, placeholder.widget().clone().upcast());
-            Tab::of(crate::inspector::ARRANGE, n_("Arrange"), groups)
-        };
+        let arrange = || arrange_tab(&arrange_pane, &placeholder);
         let styles = object_styles.group();
         let style = || Tab::new("style", n_("Style"), &[styles, graphic, shape]);
         let mut contexts = HashMap::new();
@@ -533,27 +539,6 @@ impl Inspector {
                 arrange(),
             ],
         );
-        let [chart_tab, axis_tab, series_tab, slices] = chart.tabs();
-        contexts.insert(
-            Context::Chart,
-            vec![
-                Tab::new("chart", n_("Chart"), &chart_tab),
-                Tab::new("axis", n_("Axis"), &axis_tab),
-                Tab::new("series", n_("Series"), &series_tab),
-                arrange(),
-            ],
-        );
-        for (context, name, title) in [
-            (Context::Pie, "wedges", n_("Wedges")),
-            (Context::Donut, "segments", n_("Segments")),
-        ] {
-            let tabs = vec![
-                Tab::new("chart", n_("Chart"), &chart_tab),
-                Tab::new(name, title, &slices),
-                arrange(),
-            ];
-            contexts.insert(context, tabs);
-        }
         // The style of an equation has its size and its color too (W104).
         let equation = vec![objects.equation_group(), graphic.widget().clone().upcast()];
         contexts.insert(
@@ -648,7 +633,7 @@ impl Inspector {
             object_styling,
             object_styles,
             table,
-            chart,
+            chart: OnceCell::new(),
             units: Cell::new(units),
             shown: RefCell::new(None),
             updating: Cell::new(false),
@@ -986,6 +971,42 @@ impl Inspector {
         self.table.show_rules();
     }
 
+    /// The tabs of a chart, of one of its series and of its slices.
+    fn chart(&self) -> &Rc<ChartGroups> {
+        self.chart.get_or_init(|| {
+            let chart = ChartGroups::new(self.editor.clone());
+            let [whole, axis, series, slices, style] = chart.tabs();
+            let whole = || Tab::new("chart", n_("Chart"), &whole);
+            let series = || Tab::new("series", n_("Series"), &series);
+            let wedges = || Tab::new("wedges", n_("Wedges"), &slices);
+            let segments = || Tab::new("segments", n_("Segments"), &slices);
+            let style = || Tab::new("style", n_("Style"), &style);
+            let arrange = || arrange_tab(&self.arrange, &self.placeholder);
+            let axis = Tab::new("axis", n_("Axis"), &axis);
+            for (context, tabs) in [
+                (Context::Chart, vec![whole(), axis, series(), arrange()]),
+                (Context::Pie, vec![whole(), wedges(), arrange()]),
+                (Context::Donut, vec![whole(), segments(), arrange()]),
+                // One series has its look in place of the axes and of Arrange.
+                (Context::Series, vec![whole(), series(), style()]),
+                (Context::Wedge, vec![whole(), wedges(), style()]),
+                (Context::Segment, vec![whole(), segments(), style()]),
+            ] {
+                self.levels.add_context(context, tabs);
+            }
+            let (groups, editor) = (Rc::downgrade(&chart), self.editor.clone());
+            let levels = Rc::downgrade(&self.levels);
+            chart.connect_chosen(move || {
+                if let (Some(groups), Some(levels)) = (groups.upgrade(), levels.upgrade())
+                    && let Some(context) = editor().and_then(|editor| groups.context(&editor))
+                {
+                    levels.show(context);
+                }
+            });
+            chart
+        })
+    }
+
     /// Shows the formatting at the selection.
     pub fn show(&self, format: &Format) {
         *self.shown.borrow_mut() = Some(format.clone());
@@ -994,6 +1015,7 @@ impl Inspector {
         self.text_font.show_text(format);
         self.object_styles.show(format.object.as_ref());
         let mut context = Context::of(format.object.as_ref());
+        let mut tabs = None;
         let mut page_layout = false;
         let mut paged = true;
         if let Some(editor) = (self.editor)() {
@@ -1011,8 +1033,18 @@ impl Inspector {
             }
             match context {
                 Context::Table => self.table.show(&editor),
-                Context::Chart | Context::Pie | Context::Donut => self.chart.show(&editor),
-                _ => {}
+                Context::Chart | Context::Pie | Context::Donut => {
+                    self.chart().show(&editor);
+                    // A locked chart has only the tab that unlocks it.
+                    if !editor.selection_locked() {
+                        tabs = self.chart().context(&editor);
+                    }
+                }
+                _ => {
+                    if let Some(chart) = self.chart.get() {
+                        chart.choose_all();
+                    }
+                }
             }
         }
         let object = format.object.as_ref();
@@ -1025,7 +1057,7 @@ impl Inspector {
         let locked = object.is_some_and(|info| info.all_locked);
         self.levels.set_locked(locked);
         self.levels.set_paged(paged);
-        self.levels.show_in(context, page_layout);
+        self.levels.show_in(tabs.unwrap_or(context), page_layout);
         self.show_statistics();
         self.updating.set(true);
         let paragraph = &format.paragraph;
@@ -1336,6 +1368,7 @@ mod tests {
             let _ = adw::init();
             crate::load_css();
             let inspector = Inspector::new(Rc::new(|| None));
+            inspector.chart();
             let root: gtk::Widget = inspector.root.clone().upcast();
             let mut widths = Vec::new();
             for level in [FORMAT, DOCUMENT] {
@@ -1354,6 +1387,9 @@ mod tests {
                     Context::Chart,
                     Context::Pie,
                     Context::Donut,
+                    Context::Series,
+                    Context::Wedge,
+                    Context::Segment,
                     Context::Equation,
                     Context::EquationInText,
                     Context::Gallery,
@@ -1381,7 +1417,98 @@ mod tests {
             assert_eq!(width(FORMAT, Context::Table), Some(404));
             assert_eq!(width(FORMAT, Context::Chart), Some(404));
             assert_eq!(width(FORMAT, Context::Pie), Some(372));
+            assert_eq!(width(FORMAT, Context::Series), Some(372));
             assert_eq!(width(DOCUMENT, Context::Text), Some(404));
+        });
+    }
+
+    /// C5-chart-panes AC-37. T126.
+    #[test]
+    fn t126_one_series_has_the_tabs_chart_series_and_style() {
+        use desk_model::chart::ChartKind;
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::on_every_surface(|editor, surface| {
+                let held = editor.clone();
+                let inspector = Inspector::new(Rc::new(move || Some(held.clone())));
+                let shows = || {
+                    inspector.show(&editor.format());
+                    inspector.levels.tabs_shown()
+                };
+                assert!(
+                    inspector.chart.get().is_none(),
+                    "no chart yet on a {surface}"
+                );
+                for (kind, whole, one) in [
+                    (
+                        ChartKind::Column,
+                        &["chart", "axis", "series", "arrange"][..],
+                        ["chart", "series", "style"],
+                    ),
+                    (
+                        ChartKind::Pie,
+                        &["chart", "wedges", "arrange"],
+                        ["chart", "wedges", "style"],
+                    ),
+                    (
+                        ChartKind::Donut,
+                        &["chart", "segments", "arrange"],
+                        ["chart", "segments", "style"],
+                    ),
+                ] {
+                    editor.insert_chart(kind);
+                    let id = editor.selected_objects()[0];
+                    assert_eq!(shows().0, whole, "{kind:?} on a {surface}");
+                    inspector.levels.show_tab(one[1]);
+                    // The list of the series stays in front.
+                    let list = inspector.chart().list_of_series();
+                    list.set_selected(1);
+                    assert_eq!(shows().0, one, "{kind:?} on a {surface}");
+                    assert_eq!(shows().1, one[1], "{kind:?} on a {surface}");
+                    inspector.levels.show_tab("style");
+                    assert_eq!(shows().1, "style");
+                    list.set_selected(0);
+                    assert_eq!(shows().0, whole, "{kind:?} on a {surface}");
+                    // A locked chart has only Arrange, and another object ends
+                    // the choice.
+                    list.set_selected(1);
+                    editor.lock_objects(true);
+                    assert_eq!(shows().0, ["arrange"], "{kind:?} on a {surface}");
+                    editor.lock_objects(false);
+                    assert_eq!(shows().0, one, "{kind:?} on a {surface}");
+                    editor.select_objects(Vec::new());
+                    shows();
+                    editor.select_objects(vec![id]);
+                    assert_eq!(shows().0, whole, "{kind:?} on a {surface}");
+                }
+            });
+        });
+    }
+
+    /// C5-chart-panes AC-37. T126: the list goes to other tabs, and the
+    /// keyboard with it.
+    #[test]
+    fn t126_the_keyboard_stays_on_the_list_of_the_series() {
+        crate::with_gtk(|| {
+            let page = desk_model::Document::new_page_layout();
+            let editor = TextEditor::new(&crate::DocumentView::new(), page);
+            let held = editor.clone();
+            let inspector = Inspector::new(Rc::new(move || Some(held.clone())));
+            editor.insert_chart(desk_model::chart::ChartKind::Line);
+            inspector.show(&editor.format());
+            inspector.levels.show_tab("series");
+            let window = gtk::Window::builder().child(&inspector.root).build();
+            window.present();
+            let list = inspector.chart().list_of_series();
+            let context = glib::MainContext::default();
+            while !list.is_mapped() {
+                context.iteration(true);
+            }
+            assert!(list.grab_focus());
+            list.set_selected(2);
+            assert_eq!(inspector.levels.tabs_shown().0.last().unwrap(), "style");
+            let focus = gtk::prelude::GtkWindowExt::focus(&window).unwrap();
+            assert!(focus.is_ancestor(&list), "{focus:?}");
+            window.destroy();
         });
     }
 

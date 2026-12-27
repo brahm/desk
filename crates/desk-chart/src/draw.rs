@@ -6,7 +6,7 @@
 
 use std::f32::consts::PI;
 
-use desk_table::{CellFill, Format, LineEnd, Locale, Num, Rgba, Shadow};
+use desk_table::{Border, CellFill, Format, LineEnd, Locale, Num, Rgba, Shadow};
 
 use crate::model::{
     AxisId, AxisSide, BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW,
@@ -646,9 +646,11 @@ impl Ctx<'_> {
         opacity: f32,
         shadow: Option<Shadow>,
     ) {
+        // What is not there has no shadow either.
+        let nothing = SeriesFill::from(None);
         self.out.marks.push(Mark::Shape {
             path,
-            fill,
+            fill: fill.filter(|fill| *fill != nothing),
             stroke,
             opacity,
             shadow,
@@ -1231,7 +1233,7 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
                 cx.shape(
                     polyline(&ends, false),
                     None,
-                    Some(line_of(&style)),
+                    stroke_of(chart.line(&style)),
                     1.0,
                     None,
                 );
@@ -1243,7 +1245,12 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
                 }
             } else {
                 let fill = Some(style.fill.clone());
-                cx.shape(rect(x, sy, swatch, swatch), fill, None, 1.0, None);
+                // As thick as the outline is, it leaves room for the fill.
+                let mut stroke = stroke_of(style.stroke.and(chart.outline(&style)));
+                if let Some((width, ..)) = &mut stroke {
+                    *width = width.min(swatch / 4.0);
+                }
+                cx.shape(rect(x, sy, swatch, swatch), fill, stroke, 1.0, None);
             }
             cx.out.hits.push(Hit {
                 series: *s,
@@ -1487,7 +1494,7 @@ fn prism(
     cx.shape(
         rect(x, y, w, h),
         Some(fill.clone()),
-        stroke_of(style),
+        stroke_of(cx.chart.outline(style)),
         opacity,
         style.cast(),
     );
@@ -1644,7 +1651,7 @@ fn cylinder(
     cx.shape(
         body,
         Some(fill.clone()),
-        stroke_of(style),
+        stroke_of(cx.chart.outline(style)),
         opacity,
         style.cast(),
     );
@@ -1660,7 +1667,7 @@ fn cylinder(
     cx.shape(
         end,
         Some(shade(fill, end_shade)),
-        stroke_of(style),
+        stroke_of(cx.chart.outline(style)),
         opacity,
         None,
     );
@@ -1671,23 +1678,18 @@ fn cylinder(
     });
 }
 
-fn stroke_of(style: &SeriesStyle) -> Option<(f32, Rgba, Vec<f32>)> {
-    style.stroke.map(|(w, c)| {
-        let width = w as f32 / 1000.0;
-        (width, c, style.stroke_style.dashes(width))
+/// How a line of the look of a series is drawn.
+fn stroke_of(line: Option<Border>) -> Option<(f32, Rgba, Vec<f32>)> {
+    line.map(|line| {
+        let width = line.width as f32 / 1000.0;
+        (width, line.color, line.style.dashes(width))
     })
-}
-
-/// The line that connects the points of a series.
-fn line_of(style: &SeriesStyle) -> (f32, Rgba, Vec<f32>) {
-    let width = style.line_width as f32 / 1000.0;
-    (width, style.color(), style.line_style.dashes(width))
 }
 
 /// The mark of a point of a series, which an area has apart.
 fn symbol(cx: &mut Ctx<'_>, style: &SeriesStyle, kind: Symbol, x: f32, y: f32) {
     let size = f32::from(style.mark_size());
-    let color = style.point_color.unwrap_or(style.color());
+    let fill = style.symbol_fill.clone();
     let r = size / 2.0;
     let path = match kind {
         Symbol::None => return,
@@ -1697,14 +1699,10 @@ fn symbol(cx: &mut Ctx<'_>, style: &SeriesStyle, kind: Symbol, x: f32, y: f32) {
         Symbol::Diamond => polygon(&[(x, y - r), (x + r, y), (x, y + r), (x - r, y)]),
         Symbol::InvertedTriangle => polygon(&[(x, y + r), (x - r, y - r), (x + r, y - r)]),
     };
-    let stroke = style.symbol_stroke.map(|line| {
-        let width = line.width as f32 / 1000.0;
-        (width, line.color, line.style.dashes(width))
-    });
     cx.shape(
         path,
-        Some(SeriesFill::Color(color)),
-        stroke,
+        Some(fill.unwrap_or(SeriesFill::Color(style.color()))),
+        stroke_of(style.symbol_stroke),
         1.0,
         style.cast(),
     );
@@ -2450,7 +2448,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             cx.shape(
                                 rounded_rect(x, y, bw, bh, corners),
                                 Some(style.fill.clone()),
-                                stroke_of(&style),
+                                stroke_of(chart.outline(&style)),
                                 opacity,
                                 style.cast(),
                             );
@@ -2565,7 +2563,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         cx.shape(
                             polygon(&poly),
                             Some(style.fill.clone()),
-                            stroke_of(&style),
+                            stroke_of(chart.outline(&style)),
                             opacity,
                             style.cast(),
                         );
@@ -2638,7 +2636,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         cx.shape(
                             polyline(&xy, style.curved),
                             None,
-                            Some(line_of(&style)),
+                            stroke_of(chart.line(&style)),
                             opacity,
                             style.cast(),
                         );
@@ -3249,7 +3247,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             cx.shape(
                 polyline(&sorted, style.curved),
                 None,
-                Some(line_of(&style)),
+                stroke_of(chart.line(&style)),
                 1.0,
                 style.cast(),
             );
@@ -3276,19 +3274,16 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             .collect();
         for i in order {
             let (x, y) = xy[i];
-            let color = style.point_color.unwrap_or(style.color());
             if bubble {
                 let Some(r) = radii[p][i] else { continue };
                 // A negative size shows as a ring.
                 let negative = pts[i].2.is_some_and(|v| v < 0.0);
+                let bare = style.stroke.is_none_or(|(width, _)| width == 0);
+                let ring = (negative && bare).then(|| (1.5, style.color(), Vec::new()));
                 cx.shape(
                     circle(x, y, r),
                     (!negative).then(|| style.fill.clone()),
-                    stroke_of(&style).or(Some((
-                        if negative { 1.5 } else { 0.75 },
-                        if negative { color } else { Rgba::WHITE },
-                        Vec::new(),
-                    ))),
+                    ring.or(stroke_of(chart.outline(&style))),
                     f32::from(style.opacity) / 100.0,
                     style.cast(),
                 );
@@ -3542,7 +3537,7 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 at(c, f)
             })
             .collect();
-        let line = stroke_of(&style).or(Some(line_of(&style)));
+        let line = stroke_of(chart.line(&style));
         let present = |c: usize| chart.value(s, c).is_some();
         if (0..nc).all(present) {
             let path = ring(&pts, style.curved);
@@ -3715,7 +3710,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         cx.shape(
             polygon(&pts),
             Some(style.fill.clone()),
-            stroke_of(&style).or(Some((0.75, Rgba::WHITE, Vec::new()))),
+            stroke_of(chart.outline(&style)),
             f32::from(style.opacity) / 100.0,
             style.cast(),
         );
@@ -5381,6 +5376,67 @@ mod tests {
     }
 
     #[test]
+    fn t126_what_a_series_does_not_have_is_not_drawn() {
+        // C5-chart-panes AC-38 to AC-41. T126.
+        let nothing = || SeriesFill::from(None);
+        let outlined = |chart: &Chart, color: Rgba| {
+            let own = |mark: &&Mark| matches!(mark, Mark::Shape { stroke: Some(stroke), .. } if stroke.1 == color);
+            drawn(chart).iter().filter(own).count()
+        };
+        // A bar with no fill has its outline alone, in the legend too.
+        let mut chart = Chart::new(ChartKind::Column);
+        let own = chart.style(0).color();
+        assert_eq!(
+            filled(&chart)
+                .iter()
+                .filter(|(f, _)| *f == SeriesFill::Color(own))
+                .count(),
+            5
+        );
+        chart.series[0].fill = nothing();
+        chart.set_outline(0, Some(Border::solid(4_000, RED)));
+        assert!(!filled(&chart).iter().any(|(fill, _)| *fill == nothing()));
+        let lines = ruled(&chart, RED);
+        assert_eq!(lines.len(), 5);
+        // That of the legend is thinner.
+        let mut widths: Vec<f32> = lines.iter().map(|line| line.1.0).collect();
+        widths.sort_by(f32::total_cmp);
+        assert!(widths[0] > 1.0 && widths[0] < 4.0, "{widths:?}");
+        assert_eq!(widths[1..], [4.0; 4]);
+        for kind in [ChartKind::Pie, ChartKind::Donut, ChartKind::Bubble] {
+            let mut chart = Chart::new(kind);
+            chart.legend = false;
+            let first = outlined(&chart, Rgba::WHITE);
+            chart.set_outline(if kind == ChartKind::Bubble { 1 } else { 0 }, None);
+            assert!(outlined(&chart, Rgba::WHITE) < first, "{kind:?}");
+        }
+        // A line can hide and leave its marks, which have a fill of their own.
+        for kind in [ChartKind::Line, ChartKind::Radar] {
+            let mut chart = Chart::new(kind);
+            chart.set_line(0, Some(Border::solid(2_000, RED)));
+            let shown = ruled(&chart, RED).len();
+            assert!(shown > 0, "{kind:?}");
+            let gradient = SeriesFill::Fill(CellFill::Gradient {
+                from: TEAL,
+                to: RED,
+                angle: 0,
+            });
+            chart.series[0].symbol_fill = Some(gradient.clone());
+            chart.set_line(0, None);
+            assert!(ruled(&chart, RED).is_empty(), "{kind:?}");
+            let marks = |chart: &Chart, fill: &SeriesFill| {
+                filled(chart).iter().filter(|(own, _)| own == fill).count()
+            };
+            assert!(
+                marks(&chart, &gradient) >= chart.category_count(),
+                "{kind:?}"
+            );
+            chart.series[0].symbol_fill = Some(nothing());
+            assert_eq!(marks(&chart, &gradient) + marks(&chart, &nothing()), 0);
+        }
+    }
+
+    #[test]
     fn t126_an_area_has_its_own_symbols_and_a_point_can_have_none() {
         // C5-chart-panes AC-26. T126.
         let squares = |chart: &Chart, size: f32| {
@@ -5834,7 +5890,7 @@ mod tests {
                 assert_eq!(tall(&chart), tall(&plain), "{kind:?}");
                 // Nor are there marks at its points.
                 chart.series[y].symbol = Symbol::Diamond;
-                chart.series[y].point_color = Some(TEAL);
+                chart.series[y].symbol_fill = Some(SeriesFill::Color(TEAL));
                 let marks = filled(&chart);
                 let own = SeriesFill::Color(TEAL);
                 assert!(marks.iter().all(|(fill, _)| *fill != own), "{kind:?}");

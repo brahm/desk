@@ -8,8 +8,8 @@ use std::sync::Arc;
 
 use crate::cells::ChartCells;
 use desk_table::{
-    Border, CellFill, Format, Length, LineEnd, LineStyle, Locale, Negative, Num, Picture, Rgba,
-    Shadow,
+    Border, CellFill, Format, Gradient, GradientStop, Length, LineEnd, LineStyle, Locale, Negative,
+    Num, Picture, Rgba, Shadow,
 };
 
 /// What a chart draws (GRF-01).
@@ -318,6 +318,37 @@ pub enum SeriesFill {
     Fill(CellFill),
 }
 
+impl SeriesFill {
+    /// This fill as that of a cell or an object, with the same colors in the
+    /// same places; none for no fill.
+    pub fn as_fill(&self) -> Option<CellFill> {
+        let fill = match self {
+            Self::Color(color) => CellFill::Color(*color),
+            Self::Gradient(from, to) => CellFill::Gradient {
+                from: *from,
+                to: *to,
+                angle: 27_000,
+            },
+            Self::Texture(texture) => CellFill::Advanced(Gradient {
+                stops: texture.stops(),
+                angle: 0,
+                center: None,
+            }),
+            Self::Fill(fill) => fill.clone(),
+        };
+        (fill != CellFill::NOTHING).then_some(fill)
+    }
+}
+
+impl From<Option<CellFill>> for SeriesFill {
+    fn from(fill: Option<CellFill>) -> Self {
+        match fill.unwrap_or(CellFill::NOTHING) {
+            CellFill::Color(color) => Self::Color(color),
+            fill => Self::Fill(fill),
+        }
+    }
+}
+
 /// The textures of the fill collections (GRF-11).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub enum Texture {
@@ -334,6 +365,20 @@ pub enum Texture {
 }
 
 impl Texture {
+    /// Its grain, as bands of its two colors from left to right.
+    pub fn stops(self) -> Vec<GradientStop> {
+        let color = |i: u16| {
+            if i.is_multiple_of(2) {
+                self.base()
+            } else {
+                self.grain()
+            }
+        };
+        (0..=8)
+            .map(|i| GradientStop::new(i * 125, color(i)))
+            .collect()
+    }
+
     /// The main color of the texture.
     pub fn base(self) -> Rgba {
         match self {
@@ -955,8 +1000,15 @@ pub struct SeriesStyle {
     /// The outline of the mark, if it has one.
     #[serde(default = "symbol_stroke")]
     pub symbol_stroke: Option<Border>,
+    /// What fills the mark; none for the color of the line.
+    #[serde(default)]
+    pub symbol_fill: Option<SeriesFill>,
     /// Whether the line between points is a curve.
     pub curved: bool,
+    /// Whether a line chart or a radar shows its points alone, without the
+    /// line that joins them. A scatter chart has [`Self::connect`].
+    #[serde(default)]
+    pub no_line: bool,
     /// The width of its line, in thousandths of a point.
     pub line_width: u32,
     /// How its line is drawn.
@@ -966,9 +1018,6 @@ pub struct SeriesStyle {
     /// for every other series, as a new chart has them.
     #[serde(default)]
     pub second_axis: Option<bool>,
-    /// For a scatter chart: the color of the points, apart from the line
-    /// (GRF-18); none for that of the fill.
-    pub point_color: Option<Rgba>,
     /// Whether points of a scatter chart are joined by a line.
     pub connect: bool,
     /// The value labels.
@@ -1005,11 +1054,12 @@ impl SeriesStyle {
             area_symbol: Symbol::None,
             symbol_size: 6,
             symbol_stroke: symbol_stroke(),
+            symbol_fill: None,
             curved: false,
+            no_line: false,
             line_width: 2_000,
             line_style: LineStyle::Solid,
             second_axis: None,
-            point_color: None,
             connect: false,
             labels: ValueLabels {
                 fit: true,
@@ -1043,12 +1093,24 @@ impl SeriesStyle {
 
     /// The main color of the fill.
     pub fn color(&self) -> Rgba {
-        match &self.fill {
-            SeriesFill::Color(c) => *c,
-            SeriesFill::Gradient(_, c) => *c,
-            SeriesFill::Texture(t) => t.base(),
-            // A picture has no color: the line of its series is gray.
-            SeriesFill::Fill(fill) => fill.one_color().unwrap_or(Rgba::rgb(0x77, 0x76, 0x7b)),
+        let color = match &self.fill {
+            SeriesFill::Color(c) => Some(*c),
+            SeriesFill::Gradient(_, c) => Some(*c),
+            SeriesFill::Texture(t) => Some(t.base()),
+            SeriesFill::Fill(fill) => fill.one_color(),
+        };
+        // A picture and no fill have no color: the line of their series is
+        // gray.
+        let shown = color.filter(|color| color.a > 0);
+        shown.unwrap_or(Rgba::rgb(0x77, 0x76, 0x7b))
+    }
+
+    /// The line that joins its points.
+    fn joining(&self) -> Border {
+        Border {
+            width: self.line_width,
+            color: self.color(),
+            style: self.line_style,
         }
     }
 }
@@ -1814,6 +1876,59 @@ impl Chart {
         together && self.can_cast_one_shadow()
     }
 
+    /// The outline of a bar, an area, a slice or a bubble of a series. Slices
+    /// and bubbles have a white one until they get their own.
+    pub fn outline(&self, style: &SeriesStyle) -> Option<Border> {
+        let apart = self.kind.is_round() || self.kind == ChartKind::Bubble;
+        let own = style.stroke.map(|(width, color)| Border {
+            width,
+            color,
+            style: style.stroke_style,
+        });
+        own.or(apart.then_some(Border::solid(750, Rgba::WHITE)))
+            .filter(|line| line.width > 0)
+    }
+
+    /// Gives a series an outline, or takes away the one it has.
+    pub fn set_outline(&mut self, s: usize, line: Option<Border>) {
+        let style = &mut self.styles_mut()[s];
+        style.stroke = Some(line.map_or((0, Rgba::BLACK), |line| (line.width, line.color)));
+        style.stroke_style = line.map_or(LineStyle::Solid, |line| line.style);
+    }
+
+    /// The line that joins the points of a series of lines, of a radar or of a
+    /// scatter chart. That of a radar has a color apart from its area once it
+    /// changes.
+    pub fn line(&self, style: &SeriesStyle) -> Option<Border> {
+        match self.kind {
+            ChartKind::Scatter => style.connect.then(|| style.joining()),
+            _ if style.no_line => None,
+            ChartKind::Radar => self.outline(style).or(Some(style.joining())),
+            _ => Some(style.joining()),
+        }
+    }
+
+    /// Changes the line that joins the points of a series, or hides it.
+    pub fn set_line(&mut self, s: usize, line: Option<Border>) {
+        let scatter = self.kind == ChartKind::Scatter;
+        let radar = self.kind == ChartKind::Radar;
+        let style = &mut self.styles_mut()[s];
+        if scatter {
+            style.connect = line.is_some();
+        } else {
+            style.no_line = line.is_none();
+        }
+        let Some(line) = line else { return };
+        if radar {
+            self.set_outline(s, Some(line));
+            return;
+        }
+        if line.color != style.color() {
+            style.fill = SeriesFill::Color(line.color);
+        }
+        (style.line_width, style.line_style) = (line.width, line.style);
+    }
+
     /// Whether a series goes by the second value axis of a 2-axis chart.
     pub fn on_second_axis(&self, s: usize) -> bool {
         self.kind == ChartKind::TwoAxis && self.style(s).second_axis.unwrap_or(s % 2 == 1)
@@ -1824,7 +1939,10 @@ impl Chart {
     /// chart of a file does not have them, for each is a part of the file of
     /// its own.
     pub fn pictures(&self) -> impl Iterator<Item = &Picture> {
-        let series = self.series.iter().filter_map(|style| match &style.fill {
+        let series = self.series.iter();
+        let series =
+            series.flat_map(|style| std::iter::once(&style.fill).chain(&style.symbol_fill));
+        let series = series.filter_map(|fill| match fill {
             SeriesFill::Fill(fill) => Some(fill),
             _ => None,
         });
@@ -1855,6 +1973,11 @@ impl Chart {
                 && !keeps(fill)
             {
                 style.fill = Collection::Default.fill(i);
+            }
+            if let Some(SeriesFill::Fill(fill)) = &mut style.symbol_fill
+                && !keeps(fill)
+            {
+                style.symbol_fill = None;
             }
         }
         let legend = &mut self.legend_look.fill;
@@ -2355,6 +2478,8 @@ impl Chart {
             s.area_symbol = fresh.area_symbol;
             s.symbol_size = fresh.symbol_size;
             s.symbol_stroke = fresh.symbol_stroke;
+            s.symbol_fill = fresh.symbol_fill;
+            s.no_line = fresh.no_line;
             s.line_style = fresh.line_style;
             // Only a scatter and a bubble chart have error bars along x.
             if !kind.has_x_values() {
@@ -2700,6 +2825,8 @@ mod tests {
                 "shadow_look",
                 "symbol_stroke",
                 "area_symbol",
+                "symbol_fill",
+                "no_line",
                 "x_errors",
                 "ends",
                 "width",
@@ -2721,6 +2848,8 @@ mod tests {
         look.stroke_style = LineStyle::Dashed;
         look.symbol = Symbol::InvertedTriangle;
         look.symbol_stroke = None;
+        look.symbol_fill = Some(SeriesFill::from(None));
+        look.no_line = true;
         let axis = &mut chart.value_axis;
         axis.grid.shadow = Some(DEFAULT_SHADOW);
         axis.grid.line.style = LineStyle::Dotted;
@@ -2738,14 +2867,94 @@ mod tests {
         let mut chart = Chart::new(ChartKind::Column);
         chart.background = Some(image.clone());
         chart.series[1].fill = SeriesFill::Fill(image.clone());
+        chart.series[1].symbol_fill = Some(SeriesFill::Fill(image.clone()));
         chart.legend_look.fill = Some(image);
-        assert_eq!(chart.pictures().count(), 3);
+        assert_eq!(chart.pictures().count(), 4);
         let mut asked = Vec::new();
         chart.read_pictures(|at| {
             asked.push(at);
             None
         });
-        assert_eq!(asked, [0, 1, 2]);
+        assert_eq!(asked, [0, 1, 2, 3]);
         assert_eq!(chart, Chart::new(ChartKind::Column));
+    }
+
+    #[test]
+    fn t126_a_fill_of_a_series_is_one_of_an_object_with_the_same_colors() {
+        // C5-chart-panes AC-38. T126.
+        for collection in Collection::ALL {
+            let own = collection.fill(1);
+            let fill = own.as_fill().unwrap();
+            let back = SeriesFill::from(Some(fill.clone()));
+            assert_eq!(back.as_fill(), Some(fill), "{collection:?}");
+        }
+        let gradient = Collection::Gradients.fill(0).as_fill();
+        assert!(matches!(
+            gradient,
+            Some(CellFill::Gradient { angle: 27_000, .. })
+        ));
+        let Some(CellFill::Advanced(wood)) = SeriesFill::Texture(Texture::Wood).as_fill() else {
+            panic!("bands");
+        };
+        let ends = [wood.stops[0], wood.stops[1], wood.stops[8]].map(|stop| (stop.at, stop.color));
+        let (base, grain) = (Texture::Wood.base(), Texture::Wood.grain());
+        assert_eq!(ends, [(0, base), (125, grain), (1000, base)]);
+        assert_eq!(SeriesFill::from(None).as_fill(), None);
+        // A line of a series with no fill still shows.
+        let mut style = SeriesStyle::nth(0);
+        style.fill = SeriesFill::from(None);
+        assert_eq!(style.color().a, 255);
+    }
+
+    #[test]
+    fn t126_the_lines_of_a_series_are_those_of_its_kind() {
+        // C5-chart-panes AC-39 and AC-41. T126.
+        let red = Border {
+            style: LineStyle::Dashed,
+            ..Border::solid(3_000, Rgba::rgb(200, 0, 0))
+        };
+        let looks = |chart: &Chart| {
+            let style = chart.style(0);
+            (chart.outline(&style), chart.line(&style))
+        };
+        let white = Some(Border::solid(750, Rgba::WHITE));
+        for (kind, first) in [
+            (ChartKind::Column, None),
+            (ChartKind::Pie, white),
+            (ChartKind::Donut, white),
+            (ChartKind::Bubble, white),
+        ] {
+            let mut chart = Chart::new(kind);
+            assert_eq!(looks(&chart).0, first, "{kind:?}");
+            chart.set_outline(0, Some(red));
+            assert_eq!(looks(&chart).0, Some(red), "{kind:?}");
+            chart.set_outline(0, None);
+            assert_eq!(looks(&chart).0, None, "{kind:?}");
+        }
+        for kind in [ChartKind::Line, ChartKind::Scatter, ChartKind::Radar] {
+            let mut chart = Chart::new(kind);
+            let fill = chart.style(0).fill;
+            chart.set_line(0, Some(red));
+            assert_eq!(looks(&chart).1, Some(red), "{kind:?}");
+            // The area of a radar keeps its color.
+            let kept = chart.style(0).fill == fill;
+            assert_eq!(kept, kind == ChartKind::Radar, "{kind:?}");
+            chart.set_line(0, None);
+            assert_eq!(looks(&chart).1, None, "{kind:?}");
+            chart.set_line(0, Some(red));
+            assert_eq!(looks(&chart).1, Some(red), "{kind:?}");
+        }
+        // Only a new color takes the place of a gradient.
+        let mut chart = Chart::new(ChartKind::Line);
+        chart.apply_collection(Collection::Gradients);
+        let (fill, line) = (chart.style(0).fill, looks(&chart).1.unwrap());
+        chart.set_line(
+            0,
+            Some(Border {
+                width: 5_000,
+                ..line
+            }),
+        );
+        assert_eq!(chart.style(0).fill, fill);
     }
 }

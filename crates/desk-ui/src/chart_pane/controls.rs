@@ -22,6 +22,9 @@ use crate::i18n::{n_, tr};
 use crate::rows;
 use crate::table_lines::{Change, LineRows};
 
+/// What the lack of a fill is called.
+pub(super) const NO_FILL: &str = n_("No Fill");
+
 /// What shows a chart in a row.
 type Show = Rc<dyn Fn(&Chart)>;
 
@@ -523,17 +526,19 @@ impl Controls {
         });
     }
 
-    /// The rows of a fill, which can be none.
+    /// The rows of a fill, named by `title`, and where there is none by
+    /// `plain`. With another name than No Fill, that is one more choice, a
+    /// fill of [`Fill::NOTHING`].
     pub(super) fn fill(
         self: &Rc<Self>,
         group: &rows::Group,
-        title: &str,
+        [title, plain]: [&str; 2],
         name: &'static str,
-        get: impl Fn(&Chart) -> Option<Fill> + 'static,
+        get: impl Fn(&Chart) -> Option<Option<Fill>> + 'static,
         set: impl Fn(&mut Chart, Option<Fill>) + 'static,
-    ) -> Rc<FillRows> {
+    ) {
         // In the order of Numbers 16.0 (NS-0453).
-        let kinds = [
+        let mut kinds = vec![
             Kind::Plain,
             Kind::Color,
             Kind::Gradient,
@@ -541,20 +546,37 @@ impl Controls {
             Kind::Image,
             Kind::TintedImage,
         ];
-        let fill = FillRows::new(&kinds, &tr("No Fill"));
+        let own = plain != NO_FILL;
+        if own {
+            kinds.push(Kind::Hollow);
+        }
+        let fill = FillRows::new(&kinds, &tr(plain));
+        fill.offer_hollow(own);
         fill.set_title(&tr(title));
         for row in fill.rows() {
+            group.add(row);
+        }
+        if let Some(row) = fill.ready_row() {
             group.add(row);
         }
         let change = self.changes(name, set);
         let weak = Rc::downgrade(&fill);
         fill.connect_changed(move || {
             if let Some(fill) = weak.upgrade() {
-                change(fill.value());
+                let nothing = fill.kind() == Kind::Hollow;
+                change(fill.value().or(nothing.then_some(Fill::NOTHING)));
             }
         });
-        let shown = fill.clone();
-        self.on_show(move |chart| shown.show(get(chart).as_ref(), BLUE));
-        fill
+        self.on_show(move |chart| {
+            let own = get(chart);
+            fill.set_shown(own.is_some());
+            if let Some(row) = fill.ready_row() {
+                row.set_visible(own.is_some());
+            }
+            match own.flatten() {
+                Some(Fill::NOTHING) => fill.show_hollow(),
+                own => fill.show(own.as_ref(), BLUE),
+            }
+        });
     }
 }

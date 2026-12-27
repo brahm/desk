@@ -6,7 +6,8 @@
 //! the chart; the scale, gridlines, labels and reference lines of its
 //! axes; and the colors, value labels, trendlines and error bars of each
 //! series. A pie has the Wedges tab in place of the last two, and a donut
-//! the Segments tab.
+//! the Segments tab. While one series or slice is chosen, the Style tab has
+//! its look.
 
 mod axis_tab;
 #[cfg(test)]
@@ -23,6 +24,9 @@ mod series_tab;
 #[cfg(test)]
 mod series_tab_test;
 mod shadow;
+mod style_tab;
+#[cfg(test)]
+mod style_tab_test;
 mod wedges_tab;
 #[cfg(test)]
 mod wedges_tab_test;
@@ -37,6 +41,7 @@ use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
 use crate::formatting::{from_gdk, to_gdk};
 use crate::i18n::{n_, tr};
+use crate::inspector::Context;
 use crate::rows;
 use crate::table_pane::toggle;
 use controls::Controls;
@@ -100,6 +105,9 @@ pub struct ChartGroups {
     series_groups: [rows::Group; 10],
     /// The rows of all the slices of a pie or a donut, or of one of them.
     wedge_groups: [rows::Group; 6],
+    /// The look of the series or the slice that is chosen.
+    style_groups: [rows::Group; 5],
+    chosen: Chosen,
     rows: Rc<Controls>,
     /// Chart Font of the Chart tab: the text of the whole chart or of one
     /// of its parts (GRF-08, B-013).
@@ -293,6 +301,8 @@ impl ChartGroups {
             choice: series_tab::choice(&series),
             series_groups: series_tab::groups(&series),
             wedge_groups: wedges_tab::groups(&series),
+            style_groups: style_tab::groups(&series),
+            chosen: series.chosen,
             rows: controls_of,
             text_part,
             font,
@@ -330,9 +340,43 @@ impl ChartGroups {
         this
     }
 
-    /// The groups of the Chart tab, of the Axis tab, of the Series tab, and of
-    /// the tab that a pie and a donut have in place of these two.
-    pub fn tabs(&self) -> [Vec<&rows::Group>; 4] {
+    /// Calls `follow` when one series is chosen, or all of them.
+    pub fn connect_chosen(&self, follow: impl Fn() + 'static) {
+        self.chosen.connect_changed(follow);
+    }
+
+    /// The tabs to show for a chart that is not locked, by what is chosen of
+    /// it.
+    pub fn context(&self, editor: &TextEditor) -> Option<Context> {
+        let chart = editor.selected_chart()?;
+        let one = self.chosen.one(&chart).is_some();
+        Some(match chart.kind {
+            ChartKind::Pie if one => Context::Wedge,
+            ChartKind::Pie => Context::Pie,
+            ChartKind::Donut if one => Context::Segment,
+            ChartKind::Donut => Context::Donut,
+            _ if one => Context::Series,
+            _ => Context::Chart,
+        })
+    }
+
+    /// The list that chooses a series.
+    #[cfg(test)]
+    pub(crate) fn list_of_series(&self) -> gtk::DropDown {
+        let rows = pane_test::descendants(self.choice.widget().upcast_ref());
+        let mut lists = rows.into_iter().filter_map(|row| row.downcast().ok());
+        lists.next().unwrap()
+    }
+
+    /// Leaves the series that was chosen, for all of them.
+    pub fn choose_all(&self) {
+        self.chosen.choose(None);
+    }
+
+    /// The groups of the Chart tab, of the Axis tab, of the Series tab, of the
+    /// tab that a pie and a donut have in place of these two, and of the Style
+    /// tab.
+    pub fn tabs(&self) -> [Vec<&rows::Group>; 5] {
         let first = [
             &self.styles,
             &self.chart,
@@ -350,6 +394,7 @@ impl ChartGroups {
                 .into_iter()
                 .chain(&self.wedge_groups)
                 .collect(),
+            self.style_groups.iter().collect(),
         ]
     }
 
@@ -651,6 +696,11 @@ impl ChartGroups {
         let Some(chart) = editor.selected_chart() else {
             return;
         };
+        // Another chart starts with all of its series.
+        let own = editor.selected_objects();
+        if own.len() != 1 || own.first() != self.rows.chart().get().as_ref() {
+            self.choose_all();
+        }
         self.updating.set(true);
         // A locked chart is not edited either (PXV-16).
         let editable = !editor.selection_locked();

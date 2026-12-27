@@ -41,6 +41,12 @@ impl Pane {
         Self { groups, tab }
     }
 
+    /// Chooses one series, as the list of the Series tab does.
+    pub(super) fn choose_one(&self, editor: &TextEditor, s: usize) {
+        self.groups.chosen.choose(Some(s));
+        self.show(editor);
+    }
+
     pub(super) fn show(&self, editor: &TextEditor) {
         self.groups.show(editor);
     }

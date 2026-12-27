@@ -583,12 +583,18 @@ def series_pane(how='column', which='All Series', opened=False):
     return out
 
 
+def saved_fills():
+    return action_row('Saved Fills', suffix=menu_button(
+        icon='view-grid', tip='Ready and Saved Fills', cid='insp.ready-fills', popover=objects.POPOVERS['insp.ready-fills']()))
+
+
 def series_style(how='column'):
     """The Style tab of one series."""
     if how == 'line':
-        return [('Data Symbol', '', [combo('Data Symbol', 'Circle'), spin('Symbol Size', 'pt', 7), *objects.FILL,
+        return [('Data Symbol', '', [combo('Data Symbol', 'Circle'), spin('Symbol Size', 'pt', 7),
+                                     combo('Symbol Fill', 'Color of the Series'), saved_fills,
                                      *line_rows('Symbol Stroke', 'None')]),
-                ('Connection Line', '', [combo('Connection Line', 'Curved'), *line_rows('Line', width=3, shaded=False)]),
+                ('Connection Line', '', [combo('Connection Lines', 'Curved'), *line_rows('Line', width=3, shaded=False)]),
                 ('Shadow', '', shadow('On'))]
     return [('Fill', '', objects.FILL), ('Stroke', '', line_rows('Stroke', 'None')), ('Shadow', '', shadow('On'))]
 
