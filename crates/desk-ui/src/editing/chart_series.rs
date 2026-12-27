@@ -125,7 +125,8 @@ impl TextEditor {
 
     /// A press on a chart that chooses what is there at once: with Ctrl a
     /// series joins the ones chosen, or leaves them, and a double click
-    /// chooses a slice, or a part that is no series. Whether it did.
+    /// chooses a slice, or a part that is no series, and goes into its text.
+    /// Whether it did.
     pub(super) fn press_chart_part(
         &self,
         id: NodeId,
@@ -140,6 +141,9 @@ impl TextEditor {
         if presses > 1 && !control && (!series || chart.kind.is_round()) {
             self.select_objects(vec![id]);
             self.choose_elements(&[part]);
+            if self.on_text(id, part, (x, y)) {
+                self.edit_name();
+            }
             return true;
         }
         if presses != 1 || !control || !series || self.selected_objects() != [id] {

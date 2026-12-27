@@ -45,6 +45,9 @@ pub(crate) mod chart_fills;
 #[cfg(test)]
 mod chart_fills_test;
 mod chart_looks;
+mod chart_names;
+#[cfg(test)]
+mod chart_names_test;
 mod chart_parts;
 #[cfg(test)]
 mod chart_parts_test;
@@ -401,6 +404,8 @@ struct State {
     on_bar_menu: Option<Rc<dyn Fn(f64, f64)>>,
     /// The editor of formulas, once one was edited.
     formula_editor: Option<Rc<formula::FormulaEditor>>,
+    /// The field of the names of a chart, once one was typed in.
+    name_field: Option<Rc<chart_names::NameField>>,
     /// The list of values under the cell being typed in, once one was.
     value_suggestions: Option<Rc<value_suggestions::ValueSuggestions>>,
     /// Where Tab started, for the Return that ends the row.
@@ -702,6 +707,7 @@ impl TextEditor {
                 bar_drag: None,
                 on_bar_menu: None,
                 formula_editor: None,
+                name_field: None,
                 value_suggestions: None,
                 tabbed: None,
                 on_formula: Vec::new(),
@@ -1205,6 +1211,7 @@ impl TextEditor {
 
     fn changed(&self) {
         self.follow_points();
+        self.show_name();
         self.follow_mask();
         self.follow_placing();
         self.follow_media();
@@ -1327,6 +1334,7 @@ impl TextEditor {
         self.forget_tabs();
         self.suggest_values();
         self.follow_points();
+        self.show_name();
         self.follow_mask();
         self.follow_placing();
         self.follow_media();

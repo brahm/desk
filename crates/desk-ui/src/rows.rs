@@ -506,6 +506,10 @@ pub fn confirm_typing(window: &impl IsA<gtk::Window>) {
             None => cursor,
         };
         gtk::prelude::GtkWindowExt::set_focus(window, None::<&gtk::Widget>);
+        // A field over the canvas closes with its typing.
+        if !field.is_mapped() {
+            return;
+        }
         gtk::prelude::GtkWindowExt::set_focus(window, Some(&field));
         // The focus selects the whole text, which the next key would replace.
         field.select_region(other_end, cursor);

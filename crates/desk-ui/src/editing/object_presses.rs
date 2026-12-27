@@ -146,6 +146,7 @@ impl TextEditor {
             return false;
         };
         let (px, py) = (px as f32, py as f32);
+        self.close_name(true);
         // A press outside the cell being edited leaves it.
         if self.types_in_cell() {
             if self.in_typed_cell(page, px, py) {

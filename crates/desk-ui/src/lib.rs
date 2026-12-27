@@ -846,6 +846,8 @@ fn load_css() {
          .desk-shapes > row { padding: 0; background: none; }\n\
          .desk-guesses > row:selected { background: none; color: inherit; }\n\
          .desk-rule-look { border-radius: 6px; }\n\
+         .desk-chart-name { min-height: 0; padding-top: 4px; padding-bottom: 4px; \
+         background-color: var(--popover-bg-color); color: var(--popover-fg-color); }\n\
          .desk-osd-pill { border-radius: 999px; padding: 2px 6px; }\n\
          .desk-object-bar { border-radius: 12px; padding: 6px 10px; }\n\
          .desk-histogram { border-radius: 8px; \
