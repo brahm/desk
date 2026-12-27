@@ -1,0 +1,314 @@
+ABS		Absoluta valoro de numero.	Numero	La nombro kies absoluta valoro estas liverenda.
+ACCRINT	ALDINT	Liveras la aldonita interezo por valorpapero kiu pagas periodan interezon	Eldono	Emisia dato de la valorpapero	Unua interezo	Unua intereza dato de la valorpapero	Finpago	La finpago	Procento	La interezo	Nominala	La nominala valoro	Frekvenco	La frekvenco	Bazo	La bazo
+ACCRINTM	ALDINTM	Liveras la aldonita interezo por valorpapero kiu pagas interezon je matureco	Eldono	La eldona dato	Finpago	La finpago	Procento	La interezo	Nominala	La nominala valoro	Bazo	La bazo
+ACOS	ARKKOS	Liveras la arkkosinuson de nombro.	Numero	Valoro inter -1 kaj 1 por kiu la arkkosinuso estas liverenda.
+ACOSH	ARKOSH	Liveras la inversan hiperbolan kosinuson de nombro.	Numero	Valoro pli granda ol aŭ egala al 1, por kiu liveri la inversan hiperbolan kosinuson.
+ACOT	ARKKOTANG	Liveras la inversan kotangento de nombro.	Numero	La valoro por kiu la inversa kotangento estas liverenda.
+ACOTH	ARKOTANGH	Liveras la inversan hiperbolan kotangenton de nombro.	Numero	Valoro malpli ol -1 aŭ pli granda ol 1 por kiu la inversa hiperbola kotangento estas liverenda.
+ADDRESS	ADRESO	Liveras la referencon al ĉelo kiel teksto.	Vico	La vica numero de la ĉelo.	Kolumno	La kolumna numero de la ĉelo.		Specifas ĉu absoluta ĉu relativa referencado estas uzenda.		La referenca stilo: 0 aŭ FALSA signifas R1C1-stilon; alia valoro aŭ neniu valoro signifas A1-stilon.	Folio	La kalkultabela nomo de la ĉela referenco.
+AND	KAJ	Liveras VERAN se ĉiuj argumentoj estas VERAJ.	Logika valoro	Logika valoro 1, logika valoro 2,... estas kondiĉoj testendaj, kiuj liveras ĉu VERA ĉu FALSA.
+AREAS	AREOJ	Liveras la nombron de unuopaj ampleksoj kiuj apartenas al (multopa) amplekso.	Referenco	La referenco al (multopa) amplekso.
+ASIN	ARKSIN	Liveras la arksinuso de nombro.	Numero	Valoro inter -1 kaj 1 por kiu la arksinuso estas liverenda.
+ASINH	ARKSINH	Liveras la inversan hiperbolan sinuson de nombro.	Numero	La valoro por kiu la inversa hiperbola sinuso estas liverenda.
+ATAN	ARKTANG	Liveras la arktangento de nombro.	Numero	La valoro por kiu la arktangento estas liverenda.
+ATAN2	ARKTANG2	Liveras la arktangento por l a specifitaj koordinatoj.	Numero X	La valoro por la x-koordinato.	Numero Y	La valoro por la y-koordinato.
+ATANH	ARTANGH	Liveras la inversan hiperbolan tangenton de nombro.	Numero	Valoro inter -1 kaj 1 por kiu la inversa hiperbola tangento estas liverenda.
+AVEDEV	MEZUMA.DEVIO	Liveras la mezumon de la absolutaj devioj de muestro for de la mezumo.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj pri muestro.
+AVERAGE	MEZUMO	Liveras la mezumon de muestro.	Numero	Nombro 1; nombro 2;... estas numeraj argumentoj pri muestro de specimenaro.
+AVERAGEA	MEZUMOA	Liveras la mezuman valoron de muestro. Teksto estas komputata kiel nulo.	Valoro	Valoro 1; valoro 2;... estas argumentoj prezentantaj muestron prenitan el la populacio.
+AVERAGEIF	MEZO.SE	Mezigas la argumentojn kiuj plenumas la kondiĉojn.	Amplekso	La amplekso evaluenda per la donitaj kriterioj.	Kriterioj	La kriterioj aplikotaj al la amplekso.	Mezuma amplekso	La ĉelaro el kiu la valoroj estas mezigotaj.
+AVERAGEIFS	MEZO.SEOJ	Mezigas la valoron de la ĉeloj kiuj plenumas plurajn kondiĉojn en pluraj ĉelaroj.	Mezuma amplekso	La ĉelaro el kiu la valoroj estas mezigotaj.	Amplekso	Ĉelaro 1, ĉelaro 2,... estas ĉelaroj taksotaj laŭ la kriterioj donitaj.	Kriterioj	Kriterio 1, kriterio 2,... estas la kriterioj aplikotaj al la donitaj ampleksoj.
+BASETONUM	DEKUMA	Konvertas tekston de la specifita nombra sistemo al pozitiva entjero en la bazo donita.	Teksto	La teksto konvertota.	Bazo	La baza nombro por konverto estu en la amplekso 2 - 36.
+BESSELJ	BESELJ	Liveras la Bessel-funkcion Jn(x)		La valoro ĉe kiu la funkcio estas kalkulota		La ordo de la Besel-funkcio
+BESSELY	BESELY	Liveras la Bessel-funkcion Yn(x)		La valoro ĉe kiu la funkcio estas kalkulota		La ordo de la Besel-funkcio
+BETADIST		Valoro de la beta-distribuo.	Numero	La valoro por kiu la beta-distribuo estas kalkulenda.	Alfo	La Alfa parametro de la Beta-distribuo.	Beto	La Beta parametro de la Beta-distribuo.	Komenco	La komenca valoro por la valora intervalo de la distribuo.	Fino	La fina valoro por la valora intervalo de la distribuo.
+BETAINV		Valoroj de la inversa beta-distribuo.	Numero	La probableca valoro por kiu la inversa beta-distribuo estas kalkulenda.	Alfo	La Alfa parametro de la Beta-distribuo.	Beto	La Beta parametro de la Beta-distribuo.	Komenco	La komenca valoro por la valora intervalo de la distribuo.	Fino	La fina valoro por la valora intervalo de la distribuo.
+BIN2DEC	BAZ2AL10	Konvertas duuman nombron al dekuma nombro	Numero	La duuma nombro konvertota (al teksto)
+BIN2HEX	BAZ2AL16	Konvertas duuman nombron al deksesuma nombro	Numero	La duuma nombro konvertota (al teksto)	Pozicioj	Nombro da uzataj pozicioj.
+BIN2OCT	BAZ2AL8	Konvertas duuman nombron al okuma nombro	Numero	La duuma nombro konvertota (al teksto)	Pozicioj	Nombro da uzataj pozicioj
+BINOMDIST		Valoroj de la binomiala distribuo.		La nombro de sukcesoj en serio de elprovoj.	Provoj	La totala nombro da provoj.		La probablo de sukcesa provo.		Akumula. C=0 kalkulas la unuopan probablecon, C=1 la akumulan probablecon.
+BITAND	BITKAJ		Nombro 1	Pozitiva entjero malpli ol 2^48.	Nombro 2	Pozitiva entjero malpli ol 2^48.
+BITLSHIFT	BITLMOVO	Laŭbita maldekstrenmovo de entjera valoro.	Numero	La valoro movota. Pozitiva entjero malpli ol 2^48.	Movi	La entjera nombro da bitoj laŭ kiu movi la valoron.
+BITOR	BITAŬ		Nombro 1	Pozitiva entjero malpli ol 2^48.	Nombro 2	Pozitiva entjero malpli ol 2^48.
+BITRSHIFT	BITDMOVO	Laŭbita dekstrenmovo de entjera valoro.	Numero	La valoro movota. Pozitiva entjero malpli ol 2^48.	Movi	La entjera nombro da bitoj laŭ kiu movi la valoron.
+BITXOR	BITEKSAŬ		Nombro 1	Pozitiva entjero malpli ol 2^48.	Nombro 2	Pozitiva entjero malpli ol 2^48.
+BONDDURATION		Liveras la jaran Macaulay-daŭron de valorpaperon kun periodaj interezaj pagoj	Finpago	La finpago	Maturiĝo	La maturiĝo	Kupono	La kupona interezo	Rendimento	La rendimento	Frekvenco	La frekvenco	Bazo	La bazo
+BONDMDURATION	MDAŬRO	Liveras la Macaulay modifita daŭro por valorpapero kun supozita alpara valoro de 100 valutaj unuoj	Finpago	La finpago	Maturiĝo	La maturiĝo	Kupono	La kupona interezo	Rendimento	La rendimento	Frekvenco	La frekvenco	Bazo	La bazo
+CEILING	PLAFONO	Rondigas nombron supren al la plej proksima multoblo de precizeco.	Numero	La nombro rondigenda supren.	Precizeco	Se donita, la nombro al kies oblo la valoro estas rondigota, alie -1 aŭ 1 depende de signumo de Numero.
+CHAR	SIGNO	Konvertas kodnumeron en signon aŭ literon.	Numero	La koda valoro por la signo.
+CHIDIST	ĤIDIST	Liveras dekstra-vostan probablon de la ĥi-kvadrata distribuo.	Numero	La valoro por kiu la ĥi-kvadrata distribuo estas kalkulenda.	Gradoj de libereco	La gradoj de libereco de la ĥi-kvadrata distribuo.
+CHIINV	ĤIINV	Valoroj de la inverso de ĤIDIST(x;GradojDeLibero)	Numero	La probableca valoro por kiu la inversa ĥi-kvadrata distribuo estas kalkulenda.	Gradoj de libereco	La gradoj de libereco de la ĥi-kvadrata distribuo.
+CHITEST	ĤITESTO	Liveras la ĥi-kvadratan sendependecan teston.	Datumo B	La tabelo de observitaj datumoj.	Datumo E	La tabelo de atenditaj datumoj.
+CHOOSE	ELEKTI	Elektas valoron el listo de ĝis 30 valorargumentoj.	Indekso	La indico de la valoro (1..30) elektita.	Valoro	Valoro 1, valoro 2,... La listo de argumentoj el kiuj valoro estas elektata.
+CHOOSECOLS	ELEKTIKOLUMNOJN	Liveros specifajn kolumnojn el tabelo.	Tabelo	La tabelo enhavanta la kolumnojn liverotajn en la nova tabelo.	Kolumno	Kolumno 1, kolumno 2,... La listo de kolumnaj numeroj liverotaj.
+CHOOSEROWS	ELEKTIVICOJN	Liveras la agorditajn vicojn el tabelo.	Tabelo	La tabelo enhavanta la vicojn liverotajn en la nova tabelo.	Vico	Vico 1, vico 2,... La listo de vicaj nombroj liverotaj.
+CLEAN	PURIGI	Forigas ĉiujn nepreseblajn signojn el la teksto.	Teksto	La teksto el kiuj nepreseblaj signoj estas forigendaj.
+CODE	KODO	Liveras numeran kodon por la unua signo en teksta ĉeno.	Teksto	Ĉi tio estas la teksto por kiu la kodo de la unua signo estas trovenda.
+COLUMN	KOLUMNO	Liveras la internan kolumnan numeron de referenco.	Referenco	La referenco de ĉelo aŭ amplekso.
+COLUMNS	KOLUMNOJ	Liveras la nombron de kolumnoj en tabelo aŭ referenco.	Tabelo	La tabelo (referenco) por kiu la nombro de kolumnoj estas determinenda.
+COMBIN	KOMBIN	Kalkulas la nombron de kombinoj por elementoj sen ripetado.	Nombro 1	La totala nombro da elementoj.	Nombro 2	La nombro de elementoj elektitaj.
+COMBINA	KOMBIN2	Kalkulas la nombron de kombinoj por elementoj inkluzive de ripetado.	Nombro 1	La totala nombro da elementoj.	Nombro 2	La nombro de elementoj elektitaj.
+CONCAT	KUNMETI	Unuigas kelkajn teksterojn, akceptas ĉelarojn kiel argumentojn.	Teksto	Tekso kaj/aŭ ĉelaroj por la kunmeto.
+CONCATENATE	KROĈI	Kombinas plurajn tekstelementojn en unu.	Teksto	Teksto por la kroĉado.
+CONFIDENCE	INTERVALO.FIDO	Liveras la (1-alfan) fidan intervalon por norma distribuo.	Alfo	La nivelo de la fidindeca intervalo.	VAR.RAD	La norma devio de la populacio.	Grando	La populacia grando.
+CONVERT	KONVERTI	Konvertas nombron de unu mezura sistemo al alia	Numero	La nombro	De unuo	Unuo de mezuro por nombro	Al unuo	Unuo de mezuro por la rezulto
+CORREL	KOREL	Liveras la korelacian koeficienton.	Datumo 1	La unua rikorda tabelo.	Datumo 2	La dua rikorda tabelo.
+COS	KOS	Liveras la kosinuson de nombro.	Numero	La angulo laŭ radianoj por kiu la kosinuso estas liverenda.
+COSH	KOSH	Liveras la hiperbolan kosinuson de nombro.	Numero	La valoro por kiu la hiperbola kosinuso estas liverenda.
+COT	KOT	Liveras la kotangenton de nombro.	Numero	La angulo laŭ radianoj kies kotangenta valoro estas liverenda.
+COTH	KOTANGH	Liveras la hiperbolan kotangenton de nombro.	Numero	Valoro ne egala al 0 por kiu la hiperbola kotangento estas kalkulenda.
+COUNT	NOMBRI	Nombras kiom da nombroj estas en la listo de argumentoj.	Valoro	Valoro 1, valoro 2, ... estas argumentoj enhavantaj diversajn datumtipojn sed kie nur nombroj estas nombrataj.
+COUNTA	NOMBRIA	Nombras kiom da valoroj estas en la listo de argumentoj.	Valoro	Valoro 1, valoro 2, ... estas argumentoj por la nombrendaj valoroj.
+COUNTBLANK	NOMBRI.MALPLENAJN	Nombru la malplenajn ĉelojn en specifita amplekso.	Amplekso	La amplekso en kiu malplenaj ĉeloj estas nombrendaj.
+COUNTIF	NOMBRI.SE	Nombras la argumentojn kiuj verigas la agorditajn kondiĉojn.	Amplekso	La amplekso de ĉeloj taksotaj per la donitaj kriterioj.	Kriterioj	La kriterioj aplikotaj al la amplekso.
+COUNTIFS	NOMBRI.SEOJ	Nombras la ĉelojn kiuj plenumas plurajn kriteriojn en pluraj ĉelaroj.	Amplekso	Ĉelaro 1, ĉelaro 2,... estas ĉelaroj taksotaj laŭ la kriterioj donitaj.	Kriterioj	Kriterio 1, kriterio 2,... estas la kriterioj aplikotaj al la donitaj ampleksoj.
+COUPDAYBS	KUPTAGKF	Liveras la nombron de tagoj ekde la komenco de la kupona periodo al la fiksa dato	Finpago	La finpago	Maturiĝo	La maturiĝo	Frekvenco	La frekvenco	Bazo	La bazo
+COUPDAYS	KUPTAGF	Liveras la nombron de tagoj en la kupona periodo enhavanta la fiksan daton	Finpago	La finpago	Maturiĝo	La maturiĝo	Frekvenco	La frekvenco	Bazo	La bazo
+COUPDAYSNC	KUPFSK	Liveras la nombron de tagoj ekde la fiksa dato al la sekva kupona dato	Finpago	La finpago	Maturiĝo	La maturiĝo	Frekvenco	La frekvenco	Bazo	La bazo
+COUPNUM	KUPNOMBR	Liveras la nombron de kuponoj pagendaj inter la fiksa kaj matureca datoj	Finpago	La finpago	Maturiĝo	La maturiĝo	Frekvenco	La frekvenco	Bazo	La bazo
+COVAR	KOV	Kalkulas la kovariancon de populacio.	Datumo 1	La unua rikorda tabelo.	Datumo 2	La dua rikorda tabelo.
+CRITBINOM	KRITERIO.LEĜO.BINOMIA	Liveras la plej malgrandan valoron por kiu la akumula binoma distribuo estas pligranda ol aŭ egala al kriteria valoro.	Provoj	La totala nombro da provoj.		La probablo de sukcesa provo.	Alfo	La bordera probableco kiu estas atingita aŭ superita.
+CSC	KSK	Liveri la kosekanton de angulo. CSC(x)=1/SIN(x)	Angulo	La angulo en radianoj por kiu kalkuli la kosekanton.
+CSCH	KSKH	Liveri la hiperbolan kosekanton de hiperbola angulo. CSCH(x)=1/SINH(x)	Angulo	La hiperbola angulo en radianoj por kiu kalkuli la hiperbolan kosekanton.
+CUMIPMT	AKUM.INTEREZO	Akumula kunmetita interezo. Kalkulas la totalan sumon de la intereza parto dum periodo por investo kun konstanta interezoprocento.	Procento	La interezoprocento ĉiu-periode.		Paga periodo. La totala nombro de periodoj dum kiuj la rento (pensio) estas pagata.	VA	La nuna valoro. La nuna valoro aŭ la sumo kiun la rento aktuale valoras.	Komenca periodo	La starta periodo. La unua periodo pritraktota. S = 1 indikas la unuan periodon.	La fina periodo	La fina periodo. La lasta periodo konsiderenda.	Tipo	Tipo = 1 indikas pagendon je la komenco de la periodo, = 0 je la fino.
+CUMPRINC	AKUM.ĈEFA	Akumulita Kapitalo. Kalkulas la tutan sumon de la repaga kvoto dum periodo por investo kun konstanta interezoprocento.	Procento	La interezoprocento ĉiu-periode.		Paga periodo. La totala nombro de periodoj dum kiuj la rento (pensio) estas pagata.	VA	La nuna valoro. La nuna valoro aŭ la sumo kiun la rento aktuale valoras.		La komenca periodo. La unua periodo pritraktota. S = 1 indikas la unuan periodon.	Fina periodo	Fina periodo. La lasta periodo konsiderenda.	Tipo	Tipo = 1 indikas pagendon je la komenco de la periodo, = 0 je la fino.
+DATE	DATO	Provizas internan numeron por la donita dato.	Jaro	Entjero inter 1583 kaj 9956 aŭ 0 kaj 99 (19xx aŭ 20xx depende de la difinita agordaĵo).	Monato	Entjero inter 1 kaj 12 reprezentanta la monaton.	Tago	Entjero inter 1 kaj 31 reprezentanta la tagon de la monato.
+DATEDIF		Liveras la nombron de tutaj tagoj, monatoj aŭ jaroj inter la 'komenca dato' kaj la 'fina dato'.	Komenca dato	La komenca dato.	Fina dato	La fina dato.	Intervalo
+DATEVALUE	DATOVALORO	Liveras internan nombron por teksto havanta eblan datan formaton.	Teksto	Teksto inter kvotoj kiu liveras daton en %PRODUCTNAME-a data formato
+DAY	TAGO	Liveras la sinsekvan daton de la monato kiel entjero (1-31) rilate al la data valoro.	Numero	La interna numero por la dato.
+DAYS	TAGOJ	Kalkulas la nombron da tagoj inter du datoj.	Dato 2	La findato por kalkuli la diferencon en tagoj.	Dato 1	La komencodato por kalkuli la diferencon en tagoj.
+DAYS360	TAGOJ360	Kalkulas la nombron da tagoj inter du datoj bazitan sur 360-taga jaro.	Dato 1	La komencodato por kalkuli la diferencon en tagoj.	Dato 2	La findato por kalkuli la diferencon en tagoj.	Tipo	Metodo uzita por formi diferencojn: Tipo = 0 indikas usonan methodon (NASD), Tipo = 1 indikas eŭropan metodon.
+DB	DEPRECO.FIKSITA	Liveras la realan senvaloriĝon de valoraĵo por specifa periodo uzante la fikse malpliiĝantan bilancan metodon.	Kosto	Akiraj kostoj: La komenca kosto de havaĵo.	Postsavi	Retrovo: la restanta valoro de la valoraĵo fine de sia vivdaŭro.	Vivo utila	Utila vivdaŭro. La nombro de periodoj dum la utila vivdaŭro de la valoraĵo.	Periodo	Periodoj: La periodo por kiu la senvaloriĝo estas kalkulata. La tempa unuo uzata por periodo estu identa al tiu por utila vivdaŭro.	Monato	Monatoj: La nombro de monatoj en la unua jaro de senvaloriĝo.
+DDB	DEPRECO	Kalkulas la senvaloriĝo de valoraĵo por specifa periodo uzante la duoble malpliiĝantan bilancan metodon aŭ malpliiĝantan bilancan faktoron.	Kosto	Akira kosto. La komenca kosto de la valoraĵo.	Postsavi	Retrovo: la restanta valoro de la valoraĵo fine de sia vivdaŭro.	Vivo utila	Utila vivdaŭro. La nombro de periodoj dum la utila vivdaŭro de la valoraĵo.	Periodo	Periodo. La senvaloriĝa periodo laŭ la sama tempa unuo kiel la mezuma utila vivdaŭra elemento.	Faktoro	Faktoro. La faktoro por bilanca malpliiĝo. F = 2 signifas duoble malpliiĝantan bilancan faktoron
+DEC2BIN	BAZ10AL2	Konvertas dekuma nombro al duuma nombro	Numero	La dekuma entjero konvertota	Pozicioj	Nombro da uzataj pozicioj
+DEC2HEX	BAZ10AL16	Konvertas dekuman nombron al deksesuma nombro	Numero	La dekuma entjero konvertota	Pozicioj	Nombro da uzataj pozicioj
+DEC2OCT	BAZ10AL8	Konvertas dekuman nombron en okuman nombron	Numero	La dekuma nombro	Pozicioj	Nombro da uzataj pozicioj
+DEGREES	GRADOJ	Konvertas radianojn al gradoj	Numero	La angulo laŭ radianoj
+DELTA		Testas ĉu du valoroj egalas	Nombro 1	La unua numero	Nombro 2	La dua nombro
+DEVSQ	DEVKV	Liveras la sumon de kvadratoj de devioj for de la sampla mezuma valoro.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj pri muestro.
+DISC	RABAT	Liveras la rabatan procenton por valorpapero	Finpago	La finpago	Maturiĝo	La maturiĝo	Prezo	La prezo	Amortizo	La amortiza valoro	Bazo	La bazo
+DOLLAR	DOLARO	Konvertas nombron al teksto en valuta formato.	Valoro	Valoro estas nombro, referenco al ĉelo enhavantan nombron aŭ formulon kiu rezultiĝas en nombo.	Dekumoj	Dekumaj pozicioj. Indikas la nombron de ciferoj dekstre de la dekuma markilo.
+DROP	DEMETI	Ekskludas agorditan nombron da koneksaj vicoj aŭ kolumnoj ek de la komenco aŭ fino de tabelo.	Tabelo	La tabelo de kiu forigi vicojn aŭ kolumnojn.	Vicoj	La nombro da vicoj forigotaj. Negativa valoro forigas de la fino de la tabelo.	Kolumnoj	La nombro da kolumnoj forigotaj. Negativa valoro forigas de la fino de la tabelo.
+EDATE	FINDAT	Liveras la serian numeron de la dato kiu estas specifita nombro de monatoj antaŭ aŭ post la komenca dato	Komenca dato	La komenca dato	Monatoj	Nombro de monatoj antaŭ aŭ post la komenca dato
+EFFECT	EFEKTO	Kalkulas la jaran netan interezan elcenton por nominala intereza elcento.	nominala_interezo	Nominala Interezo		Periodoj. La nombro da interezpagoj en jaro.
+EOMONTH	MONFIN	Liveras la serian numeron de la lasta tago de la monato kiu okazas certan nombron de monatoj antaŭ aŭ post la komenca dato	Komenca dato	La komenca dato	Monatoj	Nombro de monatoj antaŭ aŭ post la komenca dato
+ERF		Liveras la erarfunkcion	Suba limo	La malsupra limo por integrado	Supra limo	La supra limo por integralado
+ERFC	ERFK	Liveras la komplementan erarfunkcion	Suba limo	La malsupra limo por integrado
+EVEN	PARIGI	Rondigas nombron supren al la plej proksima para entjero.	Numero	La nombro rondigenda supren.
+EXACT	EKZAKTA	Specifas ĉu du tekstoj estas identaj.	Teksto 1	La unua teksto uzata por kompari tekstojn.
+EXP	EKSP	Kalkulas la eksponenton por bazo e.	Numero	La eksponento aplikita laŭ bazo e.
+EXPAND	ETENDI	Etendas aŭ ŝtopas tabelon ĝis agorditaj vicaj kaj kolumnaj dimensioj.	Tabelo	La tabelo etendota.	Vicoj	La nombro da vicoj en la etendota tabelo. Se mankanta, vicoj ne etendiĝos.	Kolumnoj	La nombro da kolumnoj en la etendota tabelo. Se mankanta, vicoj ne etendiĝos.	Ŝtopi per	La valoro per kiu ŝtopi. La defaŭlto estas #N/A.
+EXPONDIST	EKSPONDIST	Valoroj de la eksponenciala distribuo.	Numero	La valoro je kiu la eksponenciala distribuo estas kalkulenda.	Lambdo	La parametroj de la eksponenciala distribuo.		Akumulita. C=0 kalkulas la densecan funkcion, C=1 la distribuon.
+FACT	FAKT	Kalkulas la faktorialon de nombro.	Numero	La nombro por kiu la faktorialo estas kalkulenda.
+FACTDOUBLE	FAKTDUOBL	Liveras la duobla faktorialo de Nombro	Numero	La nombro
+FALSE	FALSA	Difinas la logikan valoron FALSA.
+FDIST		Valoroj de la F-a probableca distribuo.	Numero	La valoro por kiu la F-distribuo estas kalkulenda.	Gradoj de libereco 1	La gradoj de libereco en la numeratoro de la F-distribuo.	Gradoj de libereco 2	La gradoj de libereco en la denominatoro de la F-distribuo.
+FILTER	FILTRILO	Filtras tabelon surbaze de bulea (vera/falsa) tabelo.	Amplekso	La tabelo aŭ amplekso filtrota.	Inkluzivi	La bulea tabelo kies alto aŭ larĝo samas kiel la tabelo.	Rezulto se vaka	La valoro liverota se ĉiuj valoroj en la inkludita tabelo estas vakaj (filtrilo liveras nenion).
+FIND	TROVI	Serĉas tekstoĉenon en alia (usklecodistinge)	Serĉi tekston	La trovenda teksto.	Teksto	La teksto en kiu serĉo estas farenda.	Pozicio	La pozicio en la teksto ekde kiu la serĉo komenciĝas.
+FINV		Valoroj de la inversa F-distribuo.	Numero	La probableca valoro por kiu la inversa F-distribuo estas kalkulenda.	Gradoj de libereco 1	La gradoj de libereco en la numeratoro de la F-distribuo.	Gradoj de libereco 2	La gradoj de libereco en la denominatoro de la F-distribuo.
+FISHER	FIŜER	Liveras la Fiŝer-transformon.	Numero	La valoro transformenda (-1 < VALORO < 1).
+FISHERINV	FIŜERINV	Liveras la inverson de la Fiŝer-transformon.	Numero	La valoro kiu estas retransformenda.
+FIXED	FIKSITA	Formatas nombron kun fiksita nombro de pozicioj malantaŭ la dekuma markilo kaj disigilo de miloj.	Numero	La numero formatota.	Dekumoj	Dekumaj pozicioj. La nombro de fiksitaj dekumaj pozicioj kiuj estas vidigendaj. Apriore 2.	Neniu disigilo de miloj.	Apartigilo de miloj. Se 0 aŭ mankanta, uzas la lokaĵaran grupan apartigilon, alie kaŝas la apartigilon.
+FLOOR	PLANKO	Rondigas nombron malsupren la la plej proksima multoblo de precizeco.	Numero	La nombro rondigenda malsupren.	Precizeco	La nombro al kies multoblo la valoro estas rondigata malsupren.
+FORECAST	PROGNOZO	Liveras valoron laŭlonge de linia regresio	Valoro	La X-valoro por kiu la Y-valoro sur la regresia linio estas kalkulenda.	Datumo Y	La Y-datuma tabelo.	Datumo X	La X-datuma tabelo.
+FORMULATEXT	FORMULO	Liveras la formulon de formula ĉelo.	Referenco	La formula ĉelo.
+FREQUENCY	FREKVENCO	Liveras frekvencan distribuon kiel vertikala tabelo.	Datumoj	La datuma tabelo.	Klasoj	La tabelo por formi klasojn.
+FV	VF	Estonta valoro. Liveras la estontan valoron de investo bazita sur regulaj pagoj kaj konstanta interezoprocento.	Procento	La interezoprocento ĉiu-periode.		Paga periodo. La totala nombro de periodoj dum kiuj la rento (pensio) estas pagata.	PAGO	Regulaj pagoj. La konstanta pagenda rento dum ĉiu periodo.	VA	Nuna valoro. La aktuala valoro de serio de pagoj	Tipo	Tipo = 1 indikas pagendon je la komenco de la periodo, = 0 je la fino.
+GAMMA	GAMO	Liveras la valoron de la Gama-funkcio.	Numero	La valoro por kiu la gama-funkcio estas kalkulota.
+GAMMADIST	GAMADIST	Liveras la valoron de la probabla denseca funkcio aŭ la akumula distribua funkcio por la Gama-distribuo.	Numero	La valoro por kiu la gama-distribuo estas kalkulenda.	Alfo	La Alfa-parametro de la Gama-distribuo.	Beto	La Beta-parametro de la Gama-distribuo.	Akumula	0 aŭ FALSA kalkulas la probablan densan funkcion. Iu alia valoro aŭ VERA aŭ neniu valoro kalkulas la akumulan distribuan funkcion.
+GAMMAINV	GAMAINV	Valoroj de la inversa gama-distribuo.	Numero	La probableca valoro por kiu la inversa gama-distribuo estas kalkulenda.	Alfo	La Alfa-(forma)-parametro de la Gama-distribuo.	Beto	La Alfa-(skala)-parametro de la Gama-distribuo.
+GAMMALN	GAMALN	Liveras la naturan logaritmon de la gama-funkcio.	Numero	La valoro por kiu la natura logaritmo de la gama-funkcio estas kalkulenda
+GCD	PGKD	Plej Granda Komuna Divizoro	Entjero	Entjero 1; entjero 2,... estas entjeroj por kiuj la plej granda komuna divizoro estas kalkulenda.
+GEOMEAN	GEOMEZNB	Liveras la geometrian mezumon de muestro.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj pri muestro.
+GESTEP	GESALT	Testas ĉu nombro estas pli granda ol sojla valoro	Numero	La valoro por testi rilate al salto	Paŝo	La sojla valoro
+HARMEAN	HARMEZNB	Liveras la harmonian mezumon de muestro.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj pri muestro.
+HEX2BIN	BAZ16AL2	Konvertas deksesuman nombron al duuma nombro	Numero	La deksesuma nombro konvertota (al teksto)	Pozicioj	Nombro da uzataj pozicioj
+HEX2DEC	BAZ16AL10	Konvertas deksesuman nombron al dekuma nombro	Numero	La deksesuma nombro konvertota (al teksto)
+HEX2OCT	BAZ16AL8	Konvertas deksesuman nombron al okuma nombro	Numero	La deksesuma nombro konvertota (al teksto)	Pozicioj	Nombro da uzataj pozicioj
+HLOOKUP	HSERĈO	Horizontala serĉo kaj referenco al la ĉeloj lokitaj sube.	Serĉa kriterio	La valoro trovenda en la unua vico.	Tabelo	La vico de la amplekso por la referenco.	indekso	La vica indico en la tabelo.	Serĉi ordigitan amplekson	Se la valoro estas VERA aŭ ne donita, la serĉa vico de la tabelo prezentas serion de ampleksoj, kaj devas esti ordigita en kreska ordo.
+HOUR	HORO	Determinas la sinsekvan numeron de la horo de la tago (0-23) por la tempa valoro.	Numero	Interna hora valoro
+HSTACK	HSTAKI	Postgluas tabelojn horizontale por krei pli grandan tabelon.	Tabelo	La unua tabelo postgluota.
+HYPERLINK	HIPERLIGILO	Konstrui hiperligilon.		La alklakebla URL.	Ĉela teksto	La ĉela teksto vidigota.
+IF	SE	Specifas logikan teston plenumendan.	Testo	Iu ajn valoro aŭ esprimo kiu povas esti ĉu VERA ĉu FALSA.	Tiama valoro	La rezulto de la funkcio se la logika testo liveras VERAN.	Aliokaza valoro	La rezulto de la funkcio se la logika testo liveras FALSAN.
+IFERROR	SEERARA	Liveras valoron se ne valoro de eraro, alie alternativon.	Valoro	La kalkulota valoro.	Alternativa valoro	La alternativo liverota, se la valoro estas pri eraro.
+IFS	SEOJ	Kontrolas unu aŭ pliajn kondiĉojn kaj liveras valoron rilatan al la unua vera kondiĉo.	Testo	Iu ajn valoro aŭ esprimo kiu povas esti aŭ VERA aŭ FALSA.	Rezulto	La rezulto de la funkcio se la testo estas VERA.
+INDEX	INDEKSO	Liveras referencon al ĉelo el difinita amplekso.	Referenco	La referenco al (multopa) amplekso.	Vico	La vico en la amplekso.	Kolumno	La kolumno en la amplekso.	Amplekso	La indico de la subamplekso se referanta al multopa amplekso.
+INDIRECT	NEREKTA	Liveras la enhavon de ĉelo kiu estas referencita en teksta formo.	Referenco			La referenca stilo: 0 aŭ FALSA signifas R1C1-stilon; alia valoro aŭ neniu valoro signifas A1-stilon.
+INT	ENT	Rondigas nombron malsupren al la plej proksima entjero.	Numero	La nombro rondigenda malsupren.
+INTERCEPT	ĈEORIGINA.ORDINATO	Liveras la interkapton de la linia regresia linio kaj la Y-akso.	Datumo Y	La Y-datuma tabelo.	Datumo X	La X-datuma tabelo.
+INTRATE	INTPROC	Liveras la interezan procenton por tute investita valorpapero	Finpago	La finpago	Maturiĝo	La maturiĝo	Investo	La investo	Amortizo	La amortiza valoro	Bazo	La bazo
+IPMT	IPAGO	Kunmetita interezo. Kalkulas la interezan pagon surbaze de investo kun regulaj pagoj kaj konstanta interezoprocento por donita periodo.	Procento	La interezoprocento ĉiu-periode.	Periodo	Periodoj. La periodoj por kiuj la kunmetita interezo estas kalkulenda. P = 1 indikas por la unua periodo, P = NPER por la lasta.		Paga periodo. La totala nombro de periodoj dum kiuj la rento (pensio) estas pagata.	VA	Nuna valoro. La aktuala valoro de serio de pagoj	VF	Estonta valoro. La valoro (fina valoro) atingenda post la fina pago.	Tipo	Tipo = 1 indikas pagendon je la komenco de la periodo, = 0 je la fino.
+IRR	IRK	Liveras la asekurteknika procento de interezo de investo ekskludante kostojn aŭ profitojn.	Valoroj	Tabelo aŭ referenco al ĉeloj kies enhavo rilatas al la pagoj.	Konjekto	Konjekto. Taksata valoro de la returna procento, uzota por la iteracia kalkulo.
+ISBLANK	ESTASMALPLENA	Liveras VERA-n se valoro referencas al malplena ĉelo.	Valoro	La valoro testota.
+ISERROR	ESTASERARA	Liveras VERA-n se valoro estas erarvaloro.	Valoro	La valoro testota.
+ISEVEN	ESTASPARA	Liveras je VERA se la valoro detranĉita al enjero estas para.	Valoro	La valoro testota.
+ISNUMBER	ESTASNUMERO	Liveras VERA-n se valoro estas nombro.	Valoro	La valoro testota.
+ISODD	ESTASNEPARA	Liveras VERA se la valoro detranĉita al enjero estas nepara.	Valoro	La valoro testota.
+ISOWEEKNUM	NRO.SEMAJNO.ISO	Kalkulas la kalendaran semajnon laŭ ISO 8601 por al la donita dato.	Numero	La interna nombro de la dato.
+ISPMT	ESTASPAGO	Liveras la sumon de interezo por konstantaj amortizaj procentoj.	Rapido	Intereza procento por sola amortiza procento.	Periodo	Nombro de amortizaj periodoj por la kalkulado de la interezo.	Totalo de periodoj	Suma totalo de amortizaj periodoj.	Investo	Sumo de la investo.
+ISTEXT	ESTASTEKSTO	Liveras VERA-n se valoro estas teksto.	Valoro	La valoro testota.
+LARGE	GRANDA	Liveras la k-a plej granda valoro de muestro.	Datumoj	La vico de datumoj en la muestro.	Rango c	La rango de la valoro.
+LCM	PMKO	Plej malgranda komuna oblo	Entjero	Entjero 1; entjero 2,... estas entjeroj kies plej malgranda komuna multoblo estas kalkulenda.
+LEFT	MALDEKSTRAJ	Liveras la unuan signon aŭ unuajn signojn de teksto.	Teksto	La teksto kie la komencaj partaj vortoj estas determinendaj.	Numero	La nombro de signoj por la komenca teksto.
+LEN	LONGO	Kalkulas longon de teksta ĉeno.	Teksto	La teksto en kiu la longo estas determinenda.
+LET	ATRIBUI	La funkcio LET atribuas nomojn al kalkulaj rezultoj. Tio ebligas konservi interajn kalkulojn, valorojn, aŭ difinantajn nomojn en formulo. Tiuj nomoj aplikas nur en la amplekso de la funkcio LET.	Nomo 1	La unua nomo agordota. Devas komenci per litero. Ne povas esti la eligaĵo de formulo aŭ malakordi kun ampleksa sintakso.	Noma valoro	Noma valoro 1, noma valoro 2,... La valoro aŭ kalkulo atribuota al Nomo.	Kalkulo aŭ nomo	Kalkulo kiu uzas ĉiujn nomojn en la LET-funkcio. Tio devas esti la lasta argumento en la LET-funkcio. Aŭ dua nomo atribuota al dua valoro Nomo. Se dua Nomo agordiĝas, Noma valoro 2 kaj Kalkulo aŭ Nomo 3 iĝas nepraj.
+LINEST	LINSTIM	Kalkulas parametrojn de la linia regresio kiel tabelo.	Datumoj Y	La Y-datuma tabelo.	Datumoj X	La X-datuma tabelo.	Lineara tipo	Se tipo = 0 la linioj kalkuliĝos tra la nulpunkto, aŭ alie kiel movitaj linioj.	Statistiko	If parameter = 0 then only the regression coefficient will be calculated, otherwise other values as well.Se parametro = 0 tiam nur la regresia koeficiento estos kalkulata, alimaniere ankaŭ aliaj valoroj.
+LN		Kalkulas la naturan logaritmon de nombro.	Numero	Valoro pli granda ol 0 por kiu la natura logaritmo estas kalkulenda.
+LOG		Kalkulas la logaritmon laŭ iu ajn specifita bazo.	Numero	Valoro pli granda ol 0 por kiu la logaritmo estas kalkulenda.	BAZO	La bazo de la logaritmo. Se elasita, la bazo estas 10.
+LOG10		Kalkulas la 10-baza logaritmon de nombro.	Numero	Valoro pli granda ol 0 por kiu la logaritmo estas kalkulenda.
+LOGINV		Valoroj de la inverso de la logaritma normala distribuo.	Numero	La probableca valoro por kiu la inversa logaritma normala distribuo estas kalkulenda.	Averaĝo	Meza valoro. La meznombro de la logaritma normala distribuo.	VAR.RAD	Norma devio. La norma devio de la logaritma normala distribuo.
+LOGNORMDIST		Valoroj de la logaritma normala distribuo.	Numero	La valoro por kiu la logaritma normala distribuo estas kalkulenda.	Averaĝo	La meznombro de la logaritma normala distribuo. Liveru 0 se la argumento mankas.	VAR.RAD	La meznombro de la logaritma normala distribuo. Liveru 1 se la argumento mankas.
+LOOKUP	SERĈI	Determinas valoron en vektoro per komparado al valoroj en alia vektoro.	Serĉa kriterio	La valoro uzenda por komparado.	Serĉa vektoro	La vektoro (vico aŭ kolumno) en kiu serĉi.	Rezultvektoro	La vektoro (vico aŭ amplekso) el kiu la valoro estas determinenda.
+LOWER	MINUSKLIGI	Konvertas tekston minusklen.	Teksto	La teksto en kiuj majuskloj estas konvertendaj al minuskloj.
+MATCH	KONGRUI	Difinas pozicion en tabelo post komparinta valorojn.	Serĉa kriterio	La valoro uzenda por komparado.	Serĉi tabelon	La tabelo (amplekso) en kiu la serĉado estas farata.	Tipo	Tipo povas esti 1 (unu kolumna tabelo kreska), 0 (ekzakta kongruo aŭ ĵokero aŭ regulesprima kongrueco), aŭ -1 (unu kolumna tabelo malkreska), kaj determinas la kriteriojn uzotajn por komparaj celoj.
+MAX	MAKS	Liveras la maksimuman valoron en listo de argumentoj.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj por kiuj la plej granda nombro estas kalkulota.
+MAXA	MAKSA	Liveras la maksimuma valoro en listo de argumentoj. Teksto estas evaluata kiel Nulo.	Valoro	Valoro 1, valoro 2, ... estas argumentoj kies plej granda valoro estas kalkulota.
+MAXIFS	MAKSSEOJ	Liveras la maksimuman valoron, en ĉelaro, kiu plenumas plurajn kriteriojn en pluraj ĉelaroj.	Maks. amplekso	La amplekso de kiu kalkuli la maksimumon.	Amplekso	Ĉelaro 1, ĉelaro 2,... estas ĉelaroj kalkulotaj laŭ la kriterioj donitaj.	Kriterioj	Kriterio 1, kriterio 2,... estas la kriterioj aplikotaj al la donitaj ampleksoj.
+MDETERM		Liveras la tabelan determinanton.	Tabelo	La tabelo por kiu la determintanto estas kalkulenda.
+MEDIAN	MEDIANO	Liveras la medianon de donita muestro.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj pri muestro.
+MID	MEZO	Liveras partan tekstan ĉenon de iu teksto.	Teksto	La teksto en kiu partaj vortoj estas determinendaj.	Komenco	La pozicio ekde kiu la parta vorto estas determinenda.	Numero	La nombro de signoj por la teksto.
+MIN		Liveras la minimuman valoron en listo de argumentoj.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj por kiuj la plej malgranda nombro estas kalkulota.
+MINA		Liveras la plej malgrandan valoron en listo de argumentoj. Teksto estas komputata kiel nulo.	Valoro	Valoro 1; valoro 2;... estas argumentoj kies plej malgranda nombro estas kalkulota.
+MINIFS	MINSEOJ	Sumigas la valorojn de ĉeloj kiuj plenumas plurajn kriteriojn en pluraj ĉelaroj.	Min. amplekso	La amplekso de kiu kalkuli la minimumon.	Amplekso	Ĉelaro 1, ĉelaro 2,... estas ĉelaroj kalkulotaj laŭ la kriterioj donitaj.	Kriterioj	Kriterio 1, kriterio 2,... estas la kriterioj aplikotaj al la donitaj ampleksoj.
+MINUTE	MINUTO	Determinas la sinsekvan numeron de la minuto de la horo (0-59) por la tempa valoro.	Numero	Interna hora valoro.
+MINVERSE	MINVERSIGI	Liveras la inverson de tabelo.	Tabelo	La tabelo inversigendan.
+MIRR	MIPR	Liveras la modifitan internan procenton de returno por serio de investoj.	Valoroj	Tabelo aŭ referenco al ĉeloj kies enhavo korespondas al la pagoj.	Investo	Intereza procento por investoj (la negativaj valoroj en la tabelo).	Reinvesta procento	Intereza procento por reinvestoj (la pozitivaj valoroj en la tabelo).
+MMULT		Tabela multiplikado. Liveras la produton de du tabeloj.	Tabelo 1	La unua tabelo por la tabela produto.	Tabelo 2	La dua tabelo havanta tiom da vicoj kiom la unua tabelo posedas kolumnojn.
+MOD		Kalkulas la reston de divido.	Dividendo	La numero dividota.	Divizoro	La nombro per kiu la dividato estas ... dividata.
+MODE	MODO	Liveras la plej komunan valoron en muestro.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj pri muestro.
+MONTH	MONATO	Determinas la sinsekvan numeron de la monato de la jaro (1-12) por la data valoro.	Numero	La interna nombro de la dato.
+MROUND	MRONDIGI	Liveras nombron rondigita al specifa multoblo	Numero	La nombro rondigenda	Pluraj	La multoblo al kiu vi volas rondigi nombron
+MULTINOMIAL	MULTNOMIAL	Liveras la multnomialan koeficiento de aro de nombroj	Numero	Nombro aŭ listo de nombroj por kiu vi deziras la multnomialan koeficienton
+MUNIT		Liveras la unueca kvadrata tabel de certa grando.	Dimensioj	La grando de la unueca tabelo.
+NEGBINOMDIST		Valoroj de la negativa binomia distribuo.		La nombro de malsukcesoj en la prova amplekso.		La nombro de sukcesoj en la prova sinsekvo.		La probablo de sukcesa provo.
+NETWORKDAYS	NETLABORTAGOJ	Liveras la nombron da labortagoj inter du datoj uzante argumentojn por indiki semajnfinojn kaj feriojn.	Komencdato	Komenca dato por kalkulo.	Findato	Fina dato por kalkulo.	Listo de datoj	Malnepra aro da unu aŭ pliaj datoj konsiderotaj kiel ferioj.
+NOMINAL		Kalkulas la ĉiu-jaran nominalan profitinterezon kiel efektivan profitinterezon.	Efektiva procento	La efektiva interezoprocento		Periodoj. La nombro de profitpago laŭ jaro.
+NORMDIST		Valoroj de la normala distribuo.	Numero	La valoro por kiu la normala distribuo estas kalkulenda.	Mezumo	La meza valoro. La meznombro de la normala distribuo.	VAR.RAD	La norma devio. La norma devio de la normala distribuo.		0 aŭ FALSA kalkulas la probablan densan funkcion. Iu alia valoro aŭ VERA aŭ neniu valoro kalkulas la akumulan distribuan funkcion.
+NORMINV		Valoroj de la inversa normala distribuo.	Numero	La probablecovaloro por kiu la inversa normala distribuo estas kalkulenda.	Averaĝo	La meza valoro. La meznombro de la normala distribuo.	VAR.RAD	La norma devio. La norma devio de la normala distribuo.
+NORMSDIST	NORMNDIST	La valoroj de la norma normala akumula distribuo.	Numero	La valoro por kiu la normala norma distribuo estas kalkulenda.
+NORMSINV		Valoroj de la inversa norma normala distribuo.	Numero	La probableca valoro por kiu la inversa norma normala distribuo estas kalkulenda.
+NOT	NE	Inversigas la valoron de la argumento.	Logika valoro	Esprimo kiu povas esti ĉu VERA ĉu FALSA.
+NOW	NUN	Determinas la aktualan tempon de la komputilon.
+NPER		Paga periodo. Kalkulas la nombron de pagaj periodoj por investo bazita sur regulaj pagoj kaj konstanta interezoprocento.	Procento	La interezoprocento ĉiu-periode.	PAGO	Regulaj pagoj. La konstanta pagenda rento dum ĉiu periodo.	VA	Nuna valoro. La aktuala valoro de serio de pagoj	VF	Estonta valoro. La valoro (fina valoro) atingenda post la fina pago.	Tipo	Tipo = 1 indikas pagendon je la komenco de la periodo, = 0 je la fino.
+NPV	NNV	Neta nuna valoro. Kalkulas la netan nunan valoron de investo bazitan sur serio de periodaj pagoj kaj rabata procento.	Rapido	La procento de rabato por unu periodo.	Valoro	Valoro 1, valoro 2,... estas argumentoj por pagoj kaj enspezo.
+NUMTOBASE	BAZO	Konvertas pozitivan entjeron al teksto de nombra sistemo laŭ la bazo difinita.	Numero	La numero konvertota.	Bazo	La baza nombro por konverto estu en la amplekso 2 - 36.	Minimuma longo	Se la teksto estas pli mallongo ol la specifita longo, nuloj estas aldonataj je la maldekstro de la ĉeno.
+OCT2BIN	BAZ8AL2	Konvertas okuman nombron al duuma nombro	Numero	La okuma nombro konvertota (al teksto)	Pozicioj	Nombro da uzataj pozicioj
+OCT2DEC	BAZ8AL10	Konvertas okuman nombron al dekuma nombro	Numero	La okuma nombro konvertota (al teksto)
+OCT2HEX	BAZ8AL16	Konvertas okuman nombron al deksesuma nombro	Numero	La okuma nombro konvertota (al teksto)	Pozicioj	Nombro da uzataj pozicioj
+ODD	NEPARIGI	Rondigas nombron supren al la plej proksima nepara entjero.	Numero	La nombro rondigenda supren.
+OFFSET	DEŜOVO	Liveras referencon kiu estas movita rilate al la komenca punkto.	Referenco	La referenco (ĉelo) surbaze de kiu movi.	Vicoj	La nombro de vicoj movendaj ĉu supren ĉu malsupren.	Kolumnoj	La nombro de kolumnoj kiuj estas movendaj ĉu maldekstren ĉu dekstren.	Alto	La nombro de vicoj de la movita referenco.	Larĝo	la nombro de kolumnoj en la movita referenco.
+OR	AŬ	Liveras VERAN se iu argumento estas VERA.	Logika valoro	Logika valoro 1, logika valoro 2,... estas kondiĉoj testendaj, kiuj liveras ĉu VERA ĉu FALSA.
+PEARSON		Liveras la Pearson-produtmomantan korelacian koeficienton.	Datumo 1	La unua rikorda tabelo.	Datumo 2	La dua rikorda tabelo.
+PERCENTILE	CENTILO	Liveras la alfa-centilon de muestro.	Datumoj	La vico de datumoj en la muestro.	Alfa	La centila valoro inter 0 kaj 1, inkluzive.
+PERCENTRANK	CENTILRANGO	Liveras la elcenta rango de valoro en muestro.	Datumoj	La vico de datumoj en la muestro.	Valoro	La valoro por kiu la elcenta rango estas determinenda.	Precizeco	La nombro da signifaj ciferoj por la liverota elcento: se ellasita, la valoro 3 estas uzota.
+PERMUT		Liveras la nombron de permutoj pro donita nombro de senripetaj elementoj.	Nombro 1	La totala nombro da elementoj.	Nombro 2	La elektonumero prenita de la elementoj.
+PERMUTATIONA	PERMUTAĴO.A	Liveras la nombron de permutoj por donita nombro da objektoj (kun ripeto permesata).	Nombro 1	La totala nombro da elementoj.	Nombro 2	La elektonumero prenita de la elementoj.
+PHI	FI	Valoroj de la distribua funkcio por norma normala distribuo.	Numero	La valoro por kiu la normala norma distribuo estas kalkulenda.
+PI		Liveras la valoron de la nombro Pi.
+PMT	PAGO	Regulaj pagoj. Liveras la periodan pagon de rento, bazitan sur regulaj pagoj kaj fiksita perioda interezoprocento.	Procento	La interezoprocento ĉiu-periode.		Paga periodo. La totala nombro de periodoj dum kiuj la rento (pensio) estas pagata.	VA	Nuna valoro. La aktuala valoro de serio de pagoj	VF	Estonta valoro. La valoro (fina valoro) atingenda post la fina pago.	Tipo	Tipo = 1 indikas pagendon je la komenco de la periodo, = 0 je la fino.
+POISSON		Liveras la Poisson-distribuon.	Numero	La valoro por kiu la Poisson-distribuo estas kalkulenda.	Averaĝo	Mezumo. La mezuma valoro de la Poisson-distribuo.	Akumula	0 aŭ FALSA kalkulas la probablan densan funkcion. Iu alia valoro aŭ VERA aŭ neniu valoro kalkulas la akumulan distribuan funkcion.
+POWER	POTENCIGI	Liveras je a^b, bazo a alt b.	BAZO	La bazo a de la potenco a^b.	Eksponento	La eksponento b de la potenco a^b.
+PPMT	KAPITALA.REPAGO	Repago. Kalkulas la repagan sumon por periodo por investo ĉe kiu la pagoj okazas je regulaj intervaloj kaj la interezoprocento estas konstanta.	Procento	La interezoprocento laŭ periodo.	Periodo	Periodo. La periodo por kiu la repagoj estas kalkulendaj. Per = 1 indikas por la unua periodo, P = NPER por la lasta.		La paga periodo. La totala nombro de periodoj dum kiuj la rento (pensio) estas pagata.	VA	La nuna valoro. La nuna valoro aŭ la sumo kiun la rento aktuale valoras.	VF	Estonta valoro. La valoro (fina valoro) atingata post la lasta pago estas farita.	Tipo	Tipo = 1 indikas pagendon je la komenco de la periodo, = 0 je la fino.
+PRICE	PREZO	Liveras la prezon por ĉiuj 100 valutaj unuoj da nominala valoro de valorpapero kiu pagas periodan interezon	Finpago	La finpago	Maturiĝo	La maturiĝo	Procento	La interezo	Rendimento	La rendimento	Amortizo	La amortiza valoro	Frekvenco	La frekvenco	Bazo	La bazo
+PRICEDISC	PREZRABAT	Liveras la prezon por ĉiuj 100 valutaj unuoj da nominala valoro de rabatita valorpapero	Finpago	La finpago	Maturiĝo	La maturiĝo	Diskonto	La diskonto	Amortizo	La amortiza valoro	Bazo	La bazo
+PRICEMAT	PREZMAT	Liveras la prezon por ĉiuj 100 valutaj unuoj da nominala valoro de valorpapero kiu pagas interezon je matureco	Finpago	La finpago	Maturiĝo	La maturiĝo	Eldono	La eldona dato	Procento	La interezo	Rendimento	La rendimento	Bazo	La bazo
+PROB		Liveras la diskretan probablecon de intervalo.	Datumoj	La sampla datuma tabelo.	Probablo	La tabelo de la asociitaj probablecoj.	Komenco	La komenco de la valora intervalo kies probablecoj estas sumendaj.	Fino	La fino de la valora intervalo kies probablecoj estas sumendaj.
+PRODUCT	PRODUTO	Multiplikas la argumentojn.	Numero	Nombro 1, nombro 2, ... estas argumentoj multiplikendaj kaj la rezulto estas liverenda.
+PROPER	MAJUSKLIGI.INICIALOJN	Majuskligas la unuan literon en ĉiuj vortoj.	Teksto	La teksto en kiu la komencoj de vortoj estas anstataŭigendaj per majusklaj literoj.
+PV	VA	Nuna valoro. Kalkulas la nunan valoron de investo.	Procento	La interezoprocento por donita periodo.		La paga periodo. La totala nombro de periodoj dum kiam la jarrento estas pagata.	PAGO	Regulaj pagoj. La konstanta kvanto de rento, pagata dum ĉiu periodo.	VF	Estonta valoro. La valoro (fina valoro) atingenda post la lasta pago.	Tipo	Tipo = 1 indikas pagendon je la komenco de la periodo, = 0 je la fino.
+QUARTILE	KVARILO	Liveras la kvarilon de muestro.	Datumoj	La vico de datumoj en la muestro.	Tipo	La tipo de kvarilo (0 = MIN, 1 = 25%, 2 = 50 %, 3 = 75 %, 4 =MAKS).
+QUOTIENT	KVOCIENT	Liveras la entjeran parton de divido	Numeratoro	La dividendo	Denominatoro	La dividanto
+RADIANS	RADIANOJ	Konvertas gradojn al radianoj	Numero	La angulo laŭ gradoj.
+RAND	HAZARD	Liveras hazardan nombron inter 0 kaj 1.
+RANDARRAY	HAZTABELO	Generas tabelon de hazardaj numeroj inter du limaj valoroj.	Vicoj	La nombro da vicoj liverotaj.	Kolumnoj	La nombro da kolumnoj liverotaj.		La pli malsupra limo de la generotaj numeroj.	Maks	La supra limo de la generotaj numeroj.	Entjeroj	Liveri entjerajn (VERA) aŭ decimalajn (FALSA) valorojn.
+RANDBETWEEN	HAZARDINTER	Liveras hazardan entjeron inter la indikitaj Malsupro kaj Supro (valoroj inkluzivaj)	Malsupro	La plej malgranda entjero liverebla	Supre	La plej granda entjero liverebla
+RANK	RANGO	Liveras la rango de valoro en muestro.	Valoro	La valoro por kiu la rango estas determinenda.	Datumoj	La vico de datumoj en la muestro.	Tipo	Sinsekva ordo: 0 aŭ ellasita signifas malkreskan, alia valoro ol 0 signifas kreskan.
+RATE	PROCENTO	Kalkulas la konstantan interezoprocenton de investo kun regulaj pagoj.		Paga periodo. La totala nombro de periodoj dum kiuj la rento (pensio) estas pagata.	PAGO	Regulaj pagoj. La konstanta pagenda rento dum ĉiu periodo.	VA	Nuna valoro. La aktuala valoro de serio de pagoj	VF	Estonta valoro. La valoro (fina valoro) atingenda post la fina pago.	Tipo	Tipo = 1 indikas pagendon je la komenco de la periodo, = 0 je la fino.	Konjekto	Konjekto. La takso de la interezoprocento por la iteracia kalkula metodo.
+RECEIVED	RICEVITA	Liveras la sumon elpagatan je matureco por tute investita valorpapero	Finpago	La finpago	Maturiĝo	La maturiĝo	Investo	La investo	Diskonto	La diskonto	Bazo	La bazo
+REPLACE	ANSTATAŬIGI	Anstataŭigas signojn interne de teksta ĉeno per alia teksta ĉeno.	Teksto	La teksto en kiu kelkaj signoj estas anstataŭigendaj.	Pozicio	La signa pozicio de kiu teksto estas anstataŭigenda.	Longo	La nombro de anstataŭigendaj signoj.	Nova teksto	La teksto enmetota.
+REPT	RIPETI	Ripetas tekston foje donitan nombron.	Teksto	La teksto ripetota.	Numero	La nombro de fojoj la teksto estas ripetenda.
+RIGHT	DEKSTRAJ	Liveras la lastan signon aŭ lastajn signojn de teksta ĉeno.	Teksto	La teksto en kiu la finaj partaj vortoj estas determinendaj.	Numero	La nombro de signoj por la fina teksto.
+ROMAN	ROMA	Konvertas nombron al Roma numeralo.	Numero	La nombro konvertenda al Roma numeralo estu en la 0 - 3999-a amplekso.	Reĝimo	Ju pli multe ĉi tiu valoro kreskas, des pli multe la Roma numeralo estas simpligita. La valoro estu en la 0 - 4-a amplekso.
+ROUND	RONDIGI	Rondigas nombron al antaŭdifinita precizeco.	Numero	La nombro rondigenda.	Nombri	La nombro de pozicioj ĝis kiom nombro estas rondigenda.
+ROUNDDOWN	RONDIGI.MALSUPREN	Rondigas nombron malsupren al antaŭdifinita precizeco.	Numero	La nombro rondigenda malsupren.	Nombri	La nombro de pozicioj ĝis kiom nombro estas malsupren rondigenda.
+ROUNDUP	RONDIGI.SUPREN	Rondigas nombron supren al antaŭdifinita precizeco.	Numero	La nombro rondigenda supren.	Nombri	La nombro de pozicioj ĝis kiom nombro estas rondigenda.
+ROW	VICO	Difinas la internan vican numeron de referenco.	Referenco	La referenco de ĉelo aŭ amplekso.
+ROWS	VICOJ	Liveras la nombron de vicoj en referenco aŭ tabelo.	Tabelo	La tabelo (referenco) por kiu la nombro de vicoj estas determinenda.
+RSQ	PEARSON.KVADRATA	Liveras la kvadraton de la Pearson-a produtmomanta korelacia koeficiento.	Datumo Y	La Y-datuma tabelo.	Datumo X	La X-datuma tabelo.
+SEARCH	SERĈO	Serĉas unu tekstan valoron interne de alia (ne usklecodistinge).	Serĉi tekston	La trovenda teksto.	Teksto	La teksto en kiu serĉo estas farenda.	Pozicio	La pozicio en la teksto kie la serĉo komenciĝas.
+SEC	SEK	Liveri la sekanton de angulo. SEC(x)=1/COS(x)	Angulo	La angulo en radianoj por kiu kalkuli la sekanton.
+SECH	SEKH	Liveri la hiperbolan sekanton de hiperbola angulo. SECH(x)=1/COSH(x)	Angulo	La hiperbola angulo en radianoj por kiu kalkuli la hiperbolan sekanton.
+SECOND	SEKUNDO	Determinas la sekvencan numeron de la sekundo el minuto (0-59) por la tempa valoro.	Numero	La interna hora valoro.
+SEQUENCE	SINSEKVO	Generas liston de sinsekvaj nombroj en tabelo, kiel 1, 2, 3, 4.	Vicoj	La nombro da vicoj liverotaj.	Kolumnoj	La nombro da kolumnoj liverotaj.	Startigi	La unua numero en la sinsekvo.	Paŝo	La kvanto por alkrementi ĉiun sekvan valoron en la tabelo.
+SERIESSUM	SERISUM	Liveras la sumon de potenca serio		La sendependa variablo de potenca serio		La komenca potenco per kiu x estas potencigenda		La alkremento per kiu alkrementi n por ĉiu termo en la serio	Koeficientoj	Aro de koeficientoj per kiu ĉie sinsekva potenco de la variablo x estas multiplikata
+SIGN	SIGNUMO	La algebra signo de nombro.	Numero	La nombro por kiu la algebra signo estas determinenda.
+SIN		Liveras la sinuson de nombro.	Numero	La angulo laŭ radianoj por kiu la sinuso estas liverenda.
+SINH		Liveras la hiperbolan sinuson de nombro.	Numero	La valoro por kiu la hiperbola sinuso estas liverenda.
+SLN	DEPRECO.LINEARA	Kalkulas la linian senvaloriĝon por unu periodo.	Kosto	Akira kosto. La komenca kosto de valoraĵo.	Postsavi	Retrovo: la restanta valoro de la valoraĵo fine de sia vivdaŭro.	Vivo utila	Utila vivdaŭro. La nombro de periodoj dum la utila vivdaŭro de la valoraĵo.
+SLOPE	INKLINO	Liveras la inklinon de la linia regresia linio.	Datumo Y	La Y-datuma tabelo.	Datumo X	La X-datuma tabelo.
+SMALL	MALGRANDA	Liveras la k-a plej malgranda valoro de muestro.	Datumoj	La vico de datumoj en la muestro.	Rango c	La rango de la valoro.
+SORT	ORDIGI	Ordigas la enhavon de amplekso aŭ tabelo.	Amplekso	La amplekso aŭ tabelo ordigota.	Ordiga indekso	Numero indikanta la vicon aŭ kolumnon laŭ kiu ordigi.	Ordiga vicigo	Numero indikanta la deziratan ordigan vicigon; 1 por kreskanta vicordo (defaŭlta), -1 por malkreskanta vicordo.	Laŭ kolumno	Logika valoro indikanta la deziratan vicordon; FALSA por ordigi laŭ vico (defaŭlta), VERA por ordigi laŭ kolumno.
+SORTBY	ORDIGILAŬ	Ordigas la enhavon de amplekso aŭ tabelo bazite sur la valoroj en rilata amplekso aŭ tabelo.	Ordigota ĉelaro	La tabelo aŭ amplekso ordigota.	Ordigi laŭ amplekso	Amplekso 1, amplekso 2,... estas la tabeloj aŭ ampleksoj laŭ kiuj ordigi.	Ordiga vicigo	Ordo 1, ordo 2,... estas la ordoj uzotaj por ordigi. 1 por kreskanta, -1 por malkreskanta
+SQRT	KVRAD	Liveras la kvadratan radikon de nombro.	Numero	Pozitiva valor por kiu la kvadrata radiko estas kalkulenda.
+SQRTPI	KVRADPI	Liveras la kvadratan radikon de nombro kiu estas multiplikita per pi	Numero	La nombro per kiu pi estas multiplikata
+STANDARDIZE	NORMIGI	Konvertas hazardan variablon al normigita valoro.	Numero	La valoro normigenda.	Averaĝo	La mezuma valoro uzata por movado.	VAR.RAD	La norma devio uzata por skalado.
+STDEV	VAR.RAD	Kalkulas la norman devion bazitan sur muestro.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj por muestron de specimenaro.
+STDEVA	VAR.RAD.A	Liveras la variancon bazitan sur muestro. Teksto estas komputata kiel nulo.	Valoro	Valoro 1; valoro 2;... estas argumentoj prezentantaj muestron prenitan el la populacio.
+STDEVP	VARRADP	Kalkulas la norman devion bazitan sur la tuta populacio.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj pri specimenaro.
+STDEVPA	VAR.RAD.PA	Kalkulas la norman devion bazitan sur la tuta populacio. Teksto estas kalkulota kiel nulo.	Valoro	Valoro 1; valoro 2;... estas argumentoj pri specimenaro.
+SUBSTITUTE	SUBSTITUI	Anstataŭigas novan tekston por malnova teksto en ĉeno.	Teksto	La teksto en kiu partaj vortoj estas anstataŭigendaj.	Serĉi tekston	La parta ĉeno (ripetite) anstataŭigenda.	Nova teksto	La teksto kiu anstataŭigu la tekstan ĉenon.	Apero	Kiu apero de la malnova teksto estas anstataŭigenda.
+SUBTOTAL	SUBTOTALO	Kalkulas subtotalojn en kalkultabelo.	Funkcio	Funkcia indekso. Estas indekso de la eblaj funkcioj Total, Maks, ...	Amplekso	La ĉeloj de la amplekso kiuj estas konsiderendaj.
+SUM	SUMO	Liveras la sumon de ĉiuj argumentoj.	Numero	Nombro 1, nombro 2, ... estas argumentoj kies sumo estas kalkulenda.
+SUMIF	SUMO.SE	Sumigas la argumentojn kiuj plenumas la kondiĉon.	Amplekso	La amplekso evaluenda per la donitaj kriterioj.	Kriterioj	La kriterioj aplikotaj al la amplekso.	Sumamplekso	La amplekso el kiu la valoroj estas sumigendaj.
+SUMIFS	SUMO.SEOJ	Sumigas la valorojn de ĉeloj, en ĉelaro, kiuj plenumas plurajn kriteriojn en pluraj ĉelaroj.	Sumamplekso	La amplekso el kiu la valoroj estas sumigendaj.	Amplekso	Ĉelaro 1, ĉelaro 2,... estas ĉelaroj taksotaj laŭ la kriterioj donitaj.	Kriterioj	Kriterio 1, kriterio 2,... estas la kriterioj aplikotaj al la donitaj ampleksoj.
+SUMPRODUCT	SUMOPRODUTO	(Internaj produtoj) Liveras la sumon de la produtoj de tabelargumentoj.	Tabelo	Tabelo 1, tabelo2, ... estas tabeloj kies argumentoj estas multiplikendaj.
+SUMSQ	SUMOKV	Liveras la sumon de la kvadratoj de la argumentoj.	Numero	Nombro 1, nombro 2, ... estas argumentoj por kiuj la sumo de ties kvadratoj estas kalkulenda.
+SUMX2MY2	SUMO.X2MY2	Liveras la sumon de la diferenco de kvadratoj de du tabeloj.	Tabelo X	Unua tabelo kie oni sumas la kvadratojn de la argumentoj.	Tabelo Y	Dua tabelo kie la kvadratoj de la argumentoj estas subtrahendaj.
+SUMX2PY2	SUMO.X2PY2	Liveras la totalon de la kvadrata sumo de du tabeloj.	Tabelo X	Unua tabelo kie oni sumas la kvadratojn de la argumentoj.	Tabelo Y	Dua vico kie la kvadratoj de la argumentoj estas sumendaj.
+SUMXMY2	SUMO.XMY2	Liveras la sumon de kvadratoj de diferencoj de du tabeloj.	Tabelo X	Unua tabelo por formi argumentajn diferencojn.	Tabelo Y	Dua tabelo por formi la argumentajn diferencojn.
+SWITCH	ŜALTI	Komparas esprimon al listo de paroj valoro/rezulto, kaj liveras rezulton por la unua valoro kiu kongruas al la esprimo. Se la esprimo ne kongruas al ajna valoro, liveras aprioran valoron, se ĝi situas kiel la fino elemento en parametra listo sen valoro.	Esprimo	Valoro komparota al valoro1…valueN (N ≤ 127)	Valoro	Valoro komparota al esprimo. Se neniu rezulto liveriĝas, tiam liveru la aprioran valoron kiel rezulton.	Rezulto	Valoro liverota kiam la rilata argumento kongruas al esprimo.
+SYD	DEPRECO.JARA	Kalkulas la aritmetike malpliiĝantan valoron de valoraĵo (senvaloriĝo) por specifa periodo.	Kosto	Akira kosto. La komenca kosto de la valoraĵo.	Postsavi	Retrovo: la restanta valoro de la valoraĵo fine de sia vivdaŭro.	Vivo utila	Utila vivdaŭro. La nombro de periodoj dum la utila vivdaŭro de la valoraĵo.	Periodo	Periodo. La senvaloriĝa periodo kiu devas hava la saman tempan unuon kiel mezuma utila vivdaŭro.
+T		Konvertas valoron al teksto.	Valoro	La konvertenda valoro.
+TAKE	PRENI	Liveras agorditan nombron da koneksaj vicoj aŭ kolumnoj ek de la komenco aŭ fino de tabelo.	Tabelo	La tabelo el kiu preni vicojn aŭ kolumnojn.	Vicoj	La nombro da vicoj prenotaj. Negativa valoro prenas de la fino de la tabelo.	Kolumnoj	La nombro da kolumnoj prenotaj. Negativa valoro prenas de la fino de la tabelo.
+TAN		Liveras la tangenton de nombro.	Numero	La angulo laŭ radianoj por kiu la tangento estas kalkulenda.
+TANH	TANGH	Liveras la hiperbolan tangenton de nombro.	Numero	La valoro por kiu la hiperbola tangento estas liverenda.
+TDIST		Liveras la t-distribuon.	Numero	La valoro por kiu la T-distribuo estas kalkulenda.	Gradoj de libereco	La gradoj de libereco de la T-distribuo.	Reĝimo	Reĝimo = 1 kalkulas la unu-finaĵa testo, 2 = du-finaĵa distribuo.
+TEXTJOIN	TEKSTKUNMETO	Unuigas kelkajn teksterojn, akceptas ĉelarojn kiel argumentojn. Uzas disigilon inter eroj.	Disigilo	Teksto uzota kiel disigilo.	Ignori malplenajn ĉelojn	Se VERA, malplenaj ĉeloj estas malatentotaj.	Teksto	Teksto kaj/aŭ ĉelaroj por la kunmeto.
+TIME	TEMPO	Determinas tempan valoron de la detaloj por horo, minuto kaj sekundo.	Horo	La entjero por la horo.	Minuto	La entjero por la minuto.	Sekundo	La entjero por la sekundo.
+TIMEVALUE	TEMPOVALORO	Liveras sekvencan numeron por teksto montrata en ebla tempa elementa formato.	Teksto	Teksto inter kvotoj kiu liveras tempon en %PRODUCTNAME tempa formato.
+TINV		Valoro de la inversa t-distribuo.	Numero	La probableca valoro por kiu la inversa T-distribuo estas kalkulenda.	Gradoj de libereco	La gradoj de libereco de la T-distribuo.
+TOCOL	ALKOL	Transformas tabelon en unu kolumnon.	Tabelo	La tabelo aŭ amplekso liverota kiel unuopa kolumno.	Malatenti	Ĉu malatenti certajn tipojn da valoroj. 0 aŭ ellasita - konservi ĉiujn valorojn (defaŭlto). 1 - malatenti vakajn ĉelojn. 2 - malatenti ĉelojn kun eraro. 3 - malatenti vakajn ĉelojn kaj ĉelojn kun eraro.	Skani laŭ kolumno	Skani la tabelon laŭ kolumno. FALSA aŭ ellasita (defaŭlto) - skani la tabelon laŭ vico. VERA - skani la tabelon laŭ kolumno.
+TODAY	HODIAŬ	Determinas la aktualan daton de la komputilo.
+TOROW	ALVICO	transformas tabelon en unuopan vicon.	Tabelo	La amplekso aŭ tabelo liverota kiel unuopa vico.	Malatenti	Ĉu malatenti certajn tipojn da valoroj. 0 aŭ ellasita - konservi ĉiujn ĉelojn (defaŭlta). 1 - malatenti vakajn ĉelojn. 2 - malatenti ĉelojn kun eraro. 3 - malatenti vakajn ĉelojn kaj ĉelojn kun eraro.	Skani laŭ kolumno	Skani la tabelon laŭ kolumno. FALSA aŭ ellasita (defaŭlto) - skani la tabelon laŭ vico. VERA - skani la tabelon laŭ kolumno.
+TRANSPOSE	TRANSPONI	Tabela traspono. Interŝanĝas la vicojn kaj kolumnojn de tabelo.	Tabelo	La tabelo en kiu la vicoj kaj kolumnoj estas transponitaj.
+TRIM	STUCI	Forigas ekstrajn spacetojn el teksto.	Teksto	La teksto en kiu ekstraj spacetoj inter vortoj estas forigendaj.
+TRUE	VERA	Liveras la logikan valoron VERA.
+TRUNC	TRUNKI	Detranĉas la dekumajn poziciojn de nombro.	Numero	La nombro detranĉenda.	Nombri	La nombro de dekumaj pozicioj post la dekuma markilo kiuj estas ne detranĉendaj.
+TTEST	TESTO.STUDENT	Kalkulas la t-teston.	Datumo 1	La unua rikorda tabelo.	Datumo 2	La dua rikorda tabelo.	Reĝimo	Reĝimo specifas la nombron de distribuaj finaĵoj liverendaj. 1 = unu-finaĵa, 2 = du-finaĵa.	Tipo	La tipo de la T-testo.
+UNIQUE	UNIKA	Liveras liston de unikaj valoroj el amplekso aŭ tabelo.	Tabelo	La amplekso aŭ tabelo el kiu liveri unikajn valorojn.	Laŭ kolumno	Logika valoro indikanta kiel kompari datumojn: VERA - kompari datumojn trans kolumnoj. FALSA aŭ ellasita (defaŭlto) - kompari datumojn trans vicoj.	Unikeco	Logika valoro kiu difinas kiujn valorojn konsideri unikaj: VERA - liveras valorojn kiuj aperas nur unufoje. FALSA aŭ ellasita (defaŭlto) - liveras ĉiujn malsamajn valorojn en la amplekso aŭ tabelo.
+UPPER	MAJUSKLIGI	Konvertas tekston majusklen.	Teksto	La teksto en kiuj minuskloj estas konvertendaj al majuskloj.
+VALUE	VALORO	Konvertas tekston al numero.	Teksto	La teksto konvertota al numero.
+VAR		Kalkulas la variancon bazitan sur muestro.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj kiuj montras muestron de la specimenaro.
+VARA		Liveras la variancon bazitan sur muestro. Teksto estas komputata kiel nulo.	Valoro	Valoro 1; valoro 2;... estas argumentoj prezentantaj muestron prenitan el la populacio.
+VARP		Kalkulas variancon bazitan sur la tuta populacio.	Numero	Nombro 1, nombro 2, ... estas numeraj argumentoj pri specimenaro.
+VARPA		Liveras la variancon bazitan sur la tuta populacio. Teksto estas komputata kiel nulo.	Valoro	Valoro 1; valoro 2;... estas argumentoj pri specimenaro.
+VDB	DEPRECO.VAR	Varia malpliiĝanta bilanco. Liveras la malpliiĝanta bilanca senvaloriĝon por specifa periodo.	Kosto	Kosto. La komenca kosto de la valoraĵo.	Postsavi	Retrovo. La retrova valoro de valoraĵo je la fino de ties utila vivdaŭro.	Vivo utila	Utila vivdaŭro. La nombro de periodoj dum la utila vivdaŭro de la valoraĵo.	Komenco	Komenco. La unua periodo por senvaloriĝo laŭ la sama tempa unuo kiel la utila vivdaŭro.	Fino	Fino. La lasta periodo de la senvaloriĝo dum uzado de la sama tempa unuo kiel por la utila vivdaŭro.	Faktoro	Faktoro. La faktoro por la redukto de la senvaloriĝo. F = 2 indikas duobla procenta senvaloriĝo.	NeBaskuligi	NeBaskuligi = 0 indikas baskuligi al lineara senvalorigo, NeBaskuligi = 1 indikas ne baskuligi.
+VLOOKUP	VSERĈO	Vertikala serĉo kaj referenco al indikataj ĉeloj.	Serĉa kriterio	La valoro trovenda en la unua kolumno.	Tabelo	La vico de amplekso por referado.	indekso	Kolumna indica numero en la tabelo.	Serĉi ordigitan amplekson	Se la valoro estas VERA aŭ ne donita, la serĉa kolumno de la tabelo prezentas serion de ampleksoj, kaj devas esti ordigita en kreska ordo.
+VSTACK	VSTAKI	Postgluas tabelojn vertikale por krei pli grandan tabelon.	Tabelo	La unua tabelo postgluota.
+WEEKDAY	SEMAJNTAGO	Liveras la tagon de la semajno por la data valoro kiel entjero (1-7).	Numero	La interna numero por la dato.	Tipo	Fiksas la komencon de la semajno kaj la specon de uzota kalkulado.
+WEEKNUM	NRO.SEMAJNO	Kalkulas la kalendaran semajnon korespondantan al la donita dato.	Numero	La interna nombro de la dato.	Reĝimo	Indikas la unuan tagon de la semajno kaj kiam komenciĝas la semajno..
+WEIBULL		Liveras la valorojn de la Weibull-distribuo.	Numero	La valoro por kiu la Weibull-distribuo estas kalkulenda.	Alfa	La Alfa-parametro de la Weibull-distribuo.	Beto	La Beta-parametro de la Weibull-distribuo.		Akumulita. C=0 kalkulas la densecan funkcion, C=1 la distribuon.
+WORKDAY	LABORTAGO	Liveras la serian numeron de la dato antaŭ aŭ post specifita nombro de labortagoj	Komenca dato	La komenca dato	Tagoj	La nombro de labortagoj antaŭ aŭ post la komenca dato	Ferioj	Listo de dataj valoroj de liberaj tagoj (ferioj, festotagoj, k.t.p.)
+WRAPCOLS	ĈIRKAŬFLUKOL	Ĉirkaŭfluigas la donitan vicon aŭ kolumnon laŭ kolumnoj post indikita nombro da elementoj por formi novan tabelon.	Amplekso	la amplekso ĉirkaŭfluigota.	Ĉirkaŭflua nombro	La maksimuma nombro da valoroj por ĉiu kolumno.	Ŝtopi per	La valoro per kiu ŝtopi. La defaŭlto estas #N/A.
+WRAPROWS	ĈIRKAŬFLUVIC	Ĉirkaŭfluigos la donitan vicon aŭ kolumnon de valoroj laŭ vicoj post indikita nombro da elementoj por formi novan tabelon.	Amplekso	la amplekso ĉirkaŭfluigota.	Ĉirkaŭflua nombro	La maksimuma nombro da valoroj por ĉiu vico.	Ŝtopi per	La valoro per kiu ŝtopi. La defaŭlto estas #N/A.
+XIRR	XIPR	Liveras la internan procenton de returno por neperioda plano de pagoj	Valoroj	La valoroj	Datoj	La datoj	Konjekto	La konjekto
+XLOOKUP	XSERĈO	Etendita vertikala serĉo kaj referenco al indikitaj ĉeloj.	Serĉa kriterio	La valoro trovenda en la unua kolumno.	Serĉata tabelo	La tabelo aŭ amplekso serĉota.	Rezulta tabelo	La tabelo aŭ amplekso liverota.	Rezulto se ne trovita	Se agordita, liveru la indikitan tekston, alie liveru je #N/A.	Kongruigi reĝimon		Serĉa reĝimo
+XMATCH	XKONGRUA	Agordas la relativan pozicion en tabelo aŭ ĉelaro post komparo la valorojn.	Serĉa kriterio	La valoro uzenda por komparado.	Serĉata tabelo	La tabelo aŭ amplekso serĉota.	Kongruigi reĝimon		Serĉa reĝimo
+XNPV	XNNV	Liveras la netan nunan valoron por neperioda plano de pagoj	Procento	La interezo	Valoroj	La valoroj	Datoj	La datoj
+XOR	XAŬ	Liveras VERAN se malpara nombro da argumentoj taksiĝas VERA.	Logika valoro	Logika valoro 1, logika valoro 2,... estas kondiĉoj testendaj, kiuj liveras ĉu VERA ĉu FALSA.
+YEAR	JARO	Liveras la jaron de data valoro kiel entjeron.	Numero	Interna numero de la dato.
+YEARFRAC	JARFRAKCI	Liveras la nombron da jaroj (inkluzive la frakcian parton) inter du datoj	Komenca dato	La komenca dato	Fina dato	La fina dato	Bazo	La bazo estas la tago-nombrada konvencio uzenda en la kalkulo
+YIELD	RENDIMENTO	Liveras la rendimenton pri valorpapero kiu pagas periodan interezon	Finpago	La finpago	Maturiĝo	La maturiĝo	Procento	La interezo	Prezo	La prezo	Amortizo	La amortiza valoro	Frekvenco	La frekvenco	Bazo	La bazo
+YIELDDISC	RENDRABAT	Liveras la jaran rendimenton por rabatita valorpapero	Finpago	La finpago	Maturiĝo	La maturiĝo	Prezo	La prezo	Amortizo	La amortiza valoro	Bazo	La bazo
+YIELDMAT	RENDMAT	Liveras la jaran rendimenton de valorpapero kiu pagas interezon je matureco	Finpago	La finpago	Maturiĝo	La maturiĝo	Eldono	La eldona dato	Procento	La interezo	Prezo	La prezo	Bazo	La bazo
+ZTEST		Kalkulas la probablon observi z-statistikon plian ol tiu kalkulita baze de muestro.	Datumo	La donita muestro, prenita el norme distribuita populacio.		La konata meznombro de la populacio.		La konata meznombro de la populacio. Se ellasita, uzu la norman devion de la donita muestro.

@@ -1,0 +1,294 @@
+ABS		Vraća apsolutnu vrijednost broja.	Broj	Broja čija se apsolutna vrijednost računa.
+ACCRINT		Vraća obračunate kamate za vrijednosni papir koji plaća periodičke kamate	Izdavanje	Datum izdavanja vrijednosnog papira	Prva kamata	Početni datum kamata vrijednosnog papira	Isplata	Datum kupnje vrijednosnog papira	Stopa	Godišnja kuponska stopa vrijednosnog papira	Nominala	Nominalna vrijednost	Učestalost	Broj isplata kamata u godini	Osnovica	Osnovica za određivanje broja dana u godini
+ACCRINTM		Vraća obračunate kamate za vrijednosni papir koji plaća kamatu prilikom dospijeća	Izdavanje	Datum izdavanja vrijednosnog papira	Isplata	Datum dospjeća vrijednosnog papira	Stopa	Godišnja kuponska stopa vrijednosnog papira	Nominala	Nominalna vrijednost	Osnovica	Osnovica za određivanje broja dana u godini
+ACOS		Vraća arkus kosinus broja.	Broj	Vrijednost između -1 i 1 za koju će biti izračunat arkus kosinus.
+ACOSH		Vraća inverzni hiperbolni kosinus broja.	Broj	Vrijednost veća ili jednaka 1 za koju se vraća inverzni hiperbolni kosinus.
+ACOT		Vraća inverzni kotangens broja.	Broj	Vrijednost za koju se vraća inverzni kotangens.
+ACOTH		Vraća inverzni hiperbolni kotangens broja.	Broj	Vrijednost manja od -1 ili veća od 1 za koju se vraća inverzni hiperbolni kotangens.
+ADDRESS		Vraća referencu na ćeliju kao tekst.	Redak	Broj reda ćelije.	Stupac	Broj stupca ćelije.		Određuje hoće li biti korišteno apsolutno ili relativno referenciranje.		Stil reference: 0 ili NETOČNO označava R1C1 stil, bilo koja druga vrijednost ili izostavljeno označava A1 stil.	Radni list	Ime proračunske tablice reference ćelije.
+AND		Vraća TOČNO ako su svi argumenti TOČNO.	Logička vrijednost	Logička vrijednost 1, logička vrijednost 2;... su uvjeti koji će biti testirani i svaka vrijednost vraća TOČNO ili NETOČNO.
+AREAS		Vraća broj individualnih raspona koja pripadaju (višestrukom) rasponu.	Referenca	Referenca na (višestruki) raspon.
+ASIN		Vraća arkus sinus broja.	Broj	Vrijednost između -1 i 1 za koju će biti izračunat arkus sinus.
+ASINH		Vraća inverzni hiperbolni sinus broja.	Broj	Vrijednost za koju će biti vraćen inverzni hiperbolni sinus.
+ATAN		Vraća arkus tangens broja.	Broj	Vrijednost za koju se vraća arkus tangens.
+ATAN2		Vraća arkus tangens za određene koordinate.	Broj X	Vrijednost koordinate X	Broj Y	Vrijednost koordinate Y.
+ATANH		Vraća inverzni hiperbolni tangens broja.	Broj	Vrijednost između -1 i 1 za koju se treba vratiti inverzni hiperbolni tangens.
+AVEDEV		Vraća prosječnu vrijednost apsolutnih devijacija uzorka od srednje vrijednosti.	Broj	Broj 1; broj 2; ... brojčani su argumenti koji predstavljaju uzorak.
+AVERAGE		Vraća prosječnu vrijednost uzorka.	Broj	Broj 1; broj 2; ... brojčane su vrijednosti koje predstavljaju uzorak populacije.
+AVERAGEA		Vraća prosječnu vrijednost za uzorak. Tekst se smatra kao nula.	Vrijednost
+AVERAGEIF		Vraća prosjek svih argumenata koji zadovoljavaju uvjete.	Raspon	Raspon koji će biti vrednovan danim kriterijem.	Kriterij	Kriterij koji će se primjeniti na raspon.	Raspon prosjeka	Raspon iz kojeg će se računati prosjek vrijednosti.
+AVERAGEIFS		Vraća prosjek svih ćelija koje zadovoljavaju više kriterija u više raspona.	Raspon prosjeka	Raspon iz kojeg će se računati prosjek vrijednosti.	Raspon	Raspon 1, raspon 2,... su rasponi koji će se vrednovati prema danim kriterijima.	Kriterij	Kriterij 1, kriterij 2,... su kriteriji koji će se primjeniti na dane raspone.
+BASETONUM		Pretvara tekst koji predstavlja broj u danoj bazi u decimalni broj.	Tekst	Tekst koji se pretvara.	Radiks	Bazni broj konverzije mora biti u rasponu 2 - 36.
+BESSELJ		Vraća Bessel funkciju Jn(x)		Vrijednost na kojoj se funkcija treba vrednovati		Redoslijed Bessel funkcije
+BESSELY		Vraća Bessel funkciju Yn(x)		Vrijednost na kojoj se funkcija treba vrednovati		Redoslijed Bessel funkcije
+BETADIST		Vrijednosti beta podjele.	Broj	Vrijednost za koju se računa beta podjela.	Alfa	Alfa parametar beta razdiobe.		Beta parametar beta podjele.	Pokreni	Početna vrijednost za vrijednost interval podjele.	Kraj	Krajnja vrijednost za vrijednost intervala podjele.
+BETAINV		Vrijednosti inverzne beta razdiobe.	Broj	Vrijednost vjerojatnosti za koju se računa obrnuta podjela.	Alfa	Alfa parametar beta razdiobe.		Beta parametar beta podjele.	Pokreni	Početna vrijednost za vrijednost interval podjele.	Kraj	Krajnja vrijednost za vrijednost intervala podjele.
+BIN2DEC		Pretvara binarni broj u decimalni	Broj	Binarni broj koji se pretvara (kao tekst)
+BIN2HEX		Pretvara binarni broj u heksadecimalni	Broj	Binarni broj koji se pretvara (kao tekst)	Mjesta	Broj korištenih mjesta.
+BIN2OCT		Pretvara binarni broj u oktalni	Broj	Binarni broj koji se pretvara (kao tekst)	Mjesta	Broj korištenih mjesta
+BINOMDIST		Vrijednosti binomne razdiobe.		Broj uspjeha u seriji pokušaja.	Pokušaji	Ukupni broj suđenja.		Vjerojatnost uspjeha suđenja.		Kumulirano. C=0 izračunava individualnu vjerojatnost, C=1 kumuliranu vrijednost.
+BITAND			Broj1	Pozitivni cijeli broj manji od 2^48.	Broj2	Pozitivni cijeli broj manji od 2^48.
+BITLSHIFT		Bitwise lijevi pomak od cjelobrojne vrijednosti.	Broj	Vrijednost koja će biti pomaknuta. Pozitivni cijeli broj manji od 2^48.	Pomak	Cijeli broj bitova za koji će vrijednost biti pomaknuta.
+BITOR			Broj1	Pozitivni cijeli broj manji od 2^48.	Broj2	Pozitivni cijeli broj manji od 2^48.
+BITRSHIFT		Bitwise desni pomak od cjelobrojne vrijednosti.	Broj	Vrijednost koja će biti pomaknuta. Pozitivni cijeli broj manji od 2^48.	Pomak	Cijeli broj bitova za koji će vrijednost biti pomaknuta.
+BITXOR			Broj1	Pozitivni cijeli broj manji od 2^48.	Broj2	Pozitivni cijeli broj manji od 2^48.
+BONDDURATION		Vraća godišnje Macaulay trajanje vrijednosnog papira s periodičnim otplatama kamata	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Kupon	Godišnja kuponska stopa	Prinos	Godišnji prinos vrijednosnog papira	Učestalost	Broj isplata kamata u godini	Osnovica	Osnovica za određivanje broja dana u godini
+BONDMDURATION		Vraća promijenjeno Macaulay trajanje za vrijednosni papir s pretpostavljenom nominalnom vrijednosti 100 valutnih jedinica	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Kupon	Kuponska stopa	Prinos	Godišnji prinos	Učestalost	Broj isplata kamata u godini	Osnovica	Osnovica za određivanje broja dana u godini
+CEILING		Zaokruživanje broja na najbliži veći višekratnik značajnosti.	Broj	Broj za zaokružiti na više.	Značajnost	Ukoliko je dan, broj na čiji se višekratnik zaokružuje vrijednost, inače je -1 ili 1, ovisno o predznaku broja.
+CHAR		Pretvara kodni broj u znak ili slovo.	Broj	Brojčana vrijednost znaka.
+CHIDIST		Vraća desnostranu vjerovatnost chi-kvadratne razdiobe.	Broj	Vrijednost za koju se računa chi podjela.	Stupnjevi slobode	Slobodni stupnjevi chi kvadratne podjele.
+CHIINV		Vrijednost inverzne CHIDIST(x; DegreesOfFreedom).	Broj	Vrijednost vjerojatnosti za koju se računa inverzna chi kvadratna razdioba.	Stupnjevi slobode	Slobodni stupnjevi chi kvadratne podjele.
+CHITEST		Vraća chi kvadrat testa neovisnosti.	Podatak B	Promatrano polje podataka.	Podatak E	Očekivano polje podataka.
+CHOOSE		Odabire vrijednost s popisa od najviše 30 argumenata.	Indeks	Odabran indeks vrijednosti (1..30).	Vrijednost	Vrijednost 1, vrijednost 2,... popis argumenata od kojih je vrijednost odabrana.
+CLEAN		Uklanja sve neispisive znakove iz teksta.	Tekst	Tekst iz kojega se uklanjaju neispisivi znakovi.
+CODE		Vraća brojčani kȏd za prvi znak u znakovnom nizu.	Tekst	Ovo je tekst za koji se traži kȏd prvog znaka.
+COLUMN		Vraća interni broj stupaca iz reference.	Referenca	Referenca na ćeliju ili raspon.
+COLUMNS		Vraća broj stupaca u polje ili referencu.	Polje	Polje (referenca) za koje se treba odrediti broj stupaca.
+COMBIN		Izračunava broj kombinacija za elemente bez ponavljanja.	Broj 1	Ukupan broj elemenata.	Broj 2	Broj odabranih elemenata.
+COMBINA		Izračunava broj kombinacija elemenata uključujući ponavljanja.	Broj 1	Ukupan broj elemenata.	Broj 2	Broj odabranih elemenata.
+CONCAT		Spaja više tekstualnih stavki u jednu. Prihvaća raspone ćelija kao argument.	Tekst	Tekst i/ili raspon ćelija za spajanje.
+CONCATENATE		Združuje nekoliko tekstualnih stavki u jednu.	Tekst	Tekst za spajanje.
+CONFIDENCE		Vraća (1-alpha) interval povjerenja za normalnu razdiobu.	Alfa	Razina intervala povjerenja.		Standardna devijacija populacije.	Veličina	Veličina populacije.
+CONVERT		Pretvara broj iz jednog mjernog sustava u drugi	Broj	Vrijednost koja označava količinu mjerne jedinice iz koje se pretvara.	Iz jedinice	Mjerna jedinica za broj	U jedinicu	Mjerna jedinica za rezultat
+CORREL		Vraća koeficijent korelacije.	Podatak 1	Prvo polje zapisa.	Podatak 2	Drugo polje zapisa.
+COS		Vraća kosinus broja.	Broj	Kut u radijanima za koji se treba izračunati kosinus.
+COSH		Vraća hiperbolni kosinus broja.	Broj	Vrijednost za koju se vraća hiperbolni kosinus.
+COT		Vraća kotangens broja.	Broj	Kut u radijanima čiji se kotangens vraća.
+COTH		Vraća hiperbolni kotangens broja.	Broj	Vrijednost različita od 0 za koju se vraća hiperbolni kotangens.
+COUNT		Broji koliko brojeva je u listi argumenata.	Vrijednost	Vrijednost 1, vrijednost 2, ... su argumenti koji sadrže različite tipove podataka, ali samo će brojevi biti izbrojeni.
+COUNTA		Broji koliko je vrijednosti u listi argumenata.	Vrijednost	Vrijednost 1, vrijednost 2, ... su argumenti koji predstavljaju vrijednosti koje će biti izbrojene.
+COUNTBLANK		Broji prazne ćelije u određenom rasponu.	Raspon	Raspon u kojem se broje prazne ćelije.
+COUNTIF		Broji argumente koji zadovoljavaju zadane uvjete.	Raspon	Raspon ćelija koji će biti vrednovan danim kriterijem.	Kriterij	Kriterij koji će se primjeniti na raspon.
+COUNTIFS		Broji ćelije koje zadovoljavaju više kriterija u više raspona.	Raspon	Raspon 1, raspon 2,... su rasponi koji će se vrednovati prema danim kriterijima.	Kriterij	Kriterij 1, kriterij 2,... su kriteriji koji će se primjeniti na dane raspone.
+COUPDAYBS		Vraća broj dana od početka kuponskog razdoblja do dana isplate	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Učestalost	Broj isplata kamata u godini	Osnovica	Osnovica za određivanje broja dana u godini
+COUPDAYS		Vraća broj dana u kuponskom razdoblju koji sadrži datum isplate	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Učestalost	Broj isplata kamata u godini	Osnovica	Osnovica za određivanje broja dana u godini
+COUPDAYSNC		Vraća broj dana od datuma isplate do sljedećeg kuponskog datuma	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Učestalost	Broj isplata kamata u godini	Osnovica	Osnovica za određivanje broja dana u godini
+COUPNUM		Vraća broj kupona plativih između datuma isplate i dospijeća	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Učestalost	Broj isplata kamata u godini	Osnovica	Osnovica za određivanje broja dana u godini
+COVAR		Izračunavanje kovarijancije populacije.	Podatak 1	Prvi zapis polja.	Podatak 2	Drugi zapis polja.
+CRITBINOM		Vraća najmanju vrijednost za koju je kumulativna binomna razdioba veća ili jednaka vrijednosti kriterija.	Pokušaji	Ukupni broj pokušaja.		Vjerojatnost uspjeha pokušaja.	Alfa	Granična vjerojatnost koja je dosegnuta ili prekoračena.
+CSC		Vraća kosekans kuta. CSC(x)=1/SIN(x)	Kut	Kut u radijanima za koji se treba izračunati kosekans.
+CSCH		Vraća hiperbolni kosekans hiperbolnog kuta. CSCH(x)=1/SINH(x)	Kut	Hiperbolni kut u radijanima za koji se računa hiperbolni kosekans.
+CUMIPMT		Kumulativna složena kamata. Izračunava ukupni iznos udjela kamata u razdoblju za investiciju s stalnom kamatnom stopom.	Stopa	Kamatna stopa za razdoblje.	BRRAZDOBLJA	Razdoblje plaćanja. Ukupni broj razdoblja u kojima se plaća anuitet.		Sadašnja vrijednost. Sadašnja vrijednost ili iznos koliko anuitet trenutačno vrijedi.		Početno razdoblje. Prvo razdoblje koje se treba uzeti u obzir. S = 1 označava prvo razdoblje.		Završno razdoblje. Zadnje razdoblje koje se treba uzeti u obzir.	Vrsta	Vrsta = 1 određuje dospjeće na početku razdoblja, = 0 na kraju razdoblja.
+CUMPRINC		Akumulacija kapitala. Izračunava ukupan iznos udjela otplate u periodu ulaganja sa nepromjenjivom kamatnom stopom.	Stopa	Kamatna stopa za razdoblje.	BRRAZDOBLJA	Razdoblje plaćanja. Ukupni broj razdoblja u kojima se plaća anuitet.	SV	Sadašnja vrijednost. Sadašnja vrijednost ili iznos koliko anuitet trenutačno vrijedi.		Početno razdoblje. Prvo razdoblje koje se treba uzeti u obzir. S = 1 označava prvo razdoblje.		Završno razdoblje. Zadnje razdoblje koje se treba uzeti u obzir.	Vrsta	Vrsta = 1 određuje dospjeće na početku razdoblja, = 0 na kraju razdoblja.
+DATE		Vraća interni broj za dani datum.	Godina	Cijeli broj između 1583 i 9956 ili 0 i 99 (19xx ili 20xx ovisno o definiranim mogućnostima).	Mjesec	Cijeli broj između 1 i 12 koji predstavlja mjesec.	Dan	Cijeli broj između 1 i 31 koji predstavlja dan u mjesecu.
+DATEDIF		Vraća broj cijelih dana, mjeseci ili godina između 'početnog datuma' i 'završnog datuma'.	Početni datum	Početni datum.	Završni datum	Završni datum.
+DATEVALUE		Vraća interni broj za tekst koji sadrži mogući oblik datuma.	Tekst	Tekst u navodnicima koji vraća datum u %PRODUCTNAME obliku.
+DAY		Vraća dan u mjesecu kao cijeli broj (1-31) za vrijednost datuma.	Broj	Interni broj za datum.
+DAYS		Izračunava broj dana između dva datuma.	Datum 2	Krajnji datum za računanje razlike u danima.	Datum 1	Početni datum za računanje razlike u danima.
+DAYS360		Izračunava broj dana između dva datuma bazirano na godini od 360 dana.	Datum 1	Početni datum za računanje razlike u danima.	Datum 2	Završni datum za računanje razlike u danima.	Vrsta	Metoda korištena za formiranje razlika: tip = 0 označava američku metodu (NASD), tip = 1 označava europsku metodu.
+DB		Vraća stvarnu amortizaciju imovine za određeno razdoblje korištenjem fiksne degresivne metode.	Cijena	Trošak kupnje. Početni trošak imovine.	Ostatak	Ostatak vrijednosti imovine na kraju vijeka trajanja.	Vijek trajanja	Korisni vijek trajanja. Broj razdoblja u korisnom vijeku trajanja imovine.	Razdoblje	Razdoblja: razdoblje za koje se izračunava amortizacija. Vremenska jedinica za period mora biti jednaka onoj vijeku trajanja.	Mjesec	Mjeseci: broj mjeseci u prvoj godini amortizacije.
+DDB		Izračunava amortizaciju imovine za određeno razdoblje korištenjem dvostruke degresivne metode ili degresivnoga faktora.	Cijena	Trošak kupnje. Početni trošak imovine.	Ostatak	Ostatak vrijednosti imovine na kraju vijeka trajanja.	Vijek trajanja	Korisni vijek trajanja. Broj razdoblja u korisnom vijeku trajanja imovine.	Razdoblje	Razdoblje. Razdoblje amortizacije u istoj vremenskoj jedinici kao prosječni vijek trajanja.	Faktor	Faktor. Faktor za opadanje bilance. F = 2 znači dvostruki degresivni faktor bilance
+DEC2BIN		Pretvara decimalni broj u binarni	Broj	Decimalni cijeli broj koji treba pretvoriti	Mjesta	Broj korištenih mjesta
+DEC2HEX		Pretvara decimalni broj u heksadecimalni	Broj	Decimalni cijeli broj koji treba pretvoriti	Mjesta	Broj korištenih mjesta
+DEC2OCT		Pretvara decimalni broj u oktalni	Broj	Decimalni broj	Mjesta	Broj korištenih mjesta
+DEGREES		Pretvara radijane u stupnjeve	Broj	Kut u radijanima
+DELTA		Provjerava jesu li dvije vrijednosti jednake	Broj 1	Prvi broj	Broj 2	Drugi broj
+DEVSQ		Vraća zbroj kvadrata devijacija od srednje vrijednosti uzorka	Broj	Broj 1; broj 2; ... brojčani su argumenti koji predstavljaju uzorak.
+DISC		Vraća diskontnu stopu za vrijednosni papir	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Cijena	Cijena	Otkup	Otkupna vrijednost	Osnovica	Osnovica za određivanje broja dana u godini
+DOLLAR		Pretvara broj u tekst u obliku valute.	Vrijednost	Vrijednost je broj, referenca na ćeliju koja sadrži broj ili formulu koja rezultira brojem.	Decimale	Decimalna mjesta. Određuje broj znamenki desno od decimalnog zareza.
+EDATE		Vraća serijski broj datuma koji je određeni broj mjeseci prije ili poslije početnog datuma	Početni datum	Početni datum	Mjeseci	Broj mjeseci prije ili poslije početnog datuma
+EFFECT		Računa godišnju neto kamatnu stopu za nominalnu kamatnu stopu.		Nominalna kamata		Periodi. Broj otplata kamata po godini.
+EOMONTH		Vraća serijski broj zadnjeg dana u mjesecu koji dolazi određeni broj mjeseci prije ili poslije početnog datuma	Početni datum	Početni datum	Mjeseci	Broj mjeseci prije ili poslije početnog datuma
+ERF		Vraća funkciju greške	Donja granica	Donja granica za integraciju	Gornja granica	Gornja granica za integraciju
+ERFC		Vraća komplementarnu funkciju greške	Donja granica	Donja granica za integraciju
+EVEN		Zaokružuje pozitivne brojeve na više i negativne brojeve na manje prema najbližem parnom cijelom broju.	Broj	Broj za zaokružiti.
+EXACT		Određuje jesu li dva teksta jednaka.	Tekst 1	Prvi tekst koji se koristi u usporedbi tekstova.
+EXP		Vraća e potenciran na dani broj.	Broj	Eksponent primjenjen na bazu e.
+EXPONDIST		Vrijednosti eksponencijalne podjele.	Broj	Vrijednost za računanje eksponencijalne podjele.		Parametri eksponencijalne podjele.		Kumulirano. C=0 izračunava funkciju gustoće, C=1 razdiobu.
+FACT		Računa faktorijel broja.	Broj	Broj za koji se računa faktorijel.
+FACTDOUBLE		Vraća dvostruki faktorijel broja	Broj	Broj
+FALSE		Određuje logičku vrijednost kao NETOČNO.
+FDIST		Vrijednost vjerojatnosti F podjele.	Broj	Vrijednost za koju se računa F podjela.	Stupnjevi slobode 1	Stupanj slobode u brojniku F razdiobe.	Stupnjevi slobode 2	Stupanj slobode u nazivniku F razdiobe.
+FIND		Traži znakovni niz unutar drugoga znakovnoga niza (osjetljivo na razliku između velikih i malih slova)	Nađi tekst	Tekst koji se traži.	Tekst	Tekst u kojem se radi pretraga.	Položaj	Pozicija u tekstu na kojoj počinje pretraga.
+FINV		Vrijednosti obrnute F podjele.	Broj	Vrijednost vjerojatnosti za koju se računa obrnuta F podjela.	Stupnjevi slobode 1	Stupanj slobode u brojniku F razdiobe.	Stupnjevi slobode 2	Stupanj slobode u nazivniku F razdiobe.
+FISHER		Vraća Fisherovu pretvorbu.	Broj	Vrijednost koja se pretvara (-1 < VALUE < 1).
+FISHERINV		Vraća obrnutu vrijednost Fisherove pretvorbe.	Broj	Vrijednost koja se opet pretvara natrag.
+FIXED		Oblikuje broj kao tekst sa stalnim brojem mjesta nakon decimalnog zareza i razdjeljivačem tisućica.	Broj	Broj koji se oblikuje.	Decimale		Bez razdjeljivača tisućica	Razdjeljivač tisućica. Ako je 0 ili izostavljeno, razdjeljivač se koristi, inače se ne upotrebljava.
+FLOOR		Zaokruživanje broja prema dolje na najbliži višekratnik značajnosti.	Broj	Broj koji treba zaokružiti prema dolje.	Značajnost	Broj na čiji se višekratnik zaokružuje vrijednost prema dolje.
+FORECAST		Vraća vrijednost linearnom regresijom	Vrijednost	X vrijednost za koju će Y vrijednost biti izračunata linearnom regresijom.	Podatak Y	Podatkovno polje Y.	Podatak X	Podatkovno polje X.
+FORMULATEXT		Vraća formulu ćelije.	Referenca	Ćelija koja sadržava formulu.
+FREQUENCY		Vraća razdiobu po frekvenciji kao okomito polje.	Podaci	Polje podataka.	Klase	Polje za formiranje razreda.
+FV		Buduća vrijednost. Vraća buduću vrijednost investicije bazirano na redovitim plaćanjima i stalnoj kamatnoj stopi.	Stopa	Kamatna stopa za razdoblje.	BRRAZDOBLJA	Razdoblje plaćanja. Ukupni broj razdoblja u kojima se plaća anuitet.		Redovita plaćanja. Stalni iznos anuiteta koji se plaća u svakom razdoblju.	SV	Sadašnja vrijednost. Trenutačna vrijednost niza uplata	Vrsta	Vrsta = 1 određuje dospjeće na početku razdoblja, = 0 na kraju razdoblja.
+GAMMA		Vraća vrijednost gama funkcije.	Broj	Vrijednost za koju se računa gama funkcija.
+GAMMADIST		Vraća vrijednost funkcije vjerovatnosti gustoće ili funkcije kumulativne razdiobe za gama razdiobu.	Broj	Vrijednost za koju se računa gama razdioba.	Alfa	Alpha parametar gama razdiobe.		Beta parametar gama razdiobe.	Zbrojno	0 ili NETOČNO izračunava funkciju vjerojatnosti gustoće. Bilo koja druga vrijednost, ili TOČNO, ili izostavljeno, izračunava funkciju kumulativne razdiobe.
+GAMMAINV		Vrijednosti inverzne gama razdiobe.	Broj	Vrijednost vjerovatnosti za koju se računa inverzna gama razdioba.	Alfa	Alfa (oblik) parametar gama razdiobe.		Beta (skala) parametar gama razdiobe.
+GAMMALN		Vraća prirodni logaritam gama funkcije.	Broj	Vrijednost za koju se računa prirodni logaritam gama funkcije.
+GCD		Najveći zajednički djelitelj	Cijeli broj	Cijeli broj 1; cijeli broj 2,... su cijeli brojevi za koje se izračunava najveći zajednički djelitelj.
+GEOMEAN		Vraća geometrijsku sredinu uzorka.	Broj	Broj 1; broj 2; ... brojčani su argumenti koji predstavljaju uzorak.
+GESTEP		Provjerava je li broj veći od granične vrijednosti	Broj	Vrijednost koja će se provjeravati u odnosu na korak	Korak	Granična vrijednost
+HARMEAN		Vraća harmonijsku sredinu uzorka.	Broj	Broj 1; broj 2; ... brojčani su argumenti koji predstavljaju uzorak.
+HEX2BIN		Pretvara heksadecimalni broj u binarni	Broj	Heksadecimalni broj koji se pretvara (kao tekst)	Mjesta	Broj korištenih mjesta
+HEX2DEC		Pretvara heksadecimalni broj u decimalni	Broj	Heksadecimalni broj koji se pretvara (kao tekst)
+HEX2OCT		Pretvara heksadecimalni broj u oktalni	Broj	Heksadecimalni broj koji se pretvara (kao tekst)	Mjesta	Broj korištenih mjesta
+HLOOKUP		Traži odgovarajuću vrijednost u prvom retku tablice i vraća vrijednost naznačenog retka.	Kriterij pretraživanja	Vrijednost koju treba naći u prvom retku.	Polje	Polje ili raspon za referencu.	Indeks	Indeks retka u polju.	Traženje raspoređenog raspona	Ako je vrijednost TRUE ili ako nije zadana, red pretraživanja matrice predstavlja niz raspona i mora biti raspoređen uzlazno.
+HOUR		Vraća sat kao cijeli broj (0-23) iz vrijednost vremena.	Broj	Interna vrijednost vremena
+HYPERLINK		Izrađivanje poveznice.		URL koji se može kliknuti.	Tekst ćelije	Tekst ćelije koji će biti prikazan.
+IF		Određuje logički test koji treba izvesti.		Svaka vrijednost ili izraz koja može biti ili TOČNO ili NETOČNO.	Vrijednost onda	Rezultat funkcije ako logički test vrati vrijednost TOČNO.	Vrijednost u suprotnome	Rezultat funkcije ako logički test vrati vrijednost NETOČNO.
+IFERROR		Vraća vrijednost ukoliko vrijednost nije greška, inače vraća alternativnu vrijednost.	Vrijednost	Vrijednost koja se izračunava.	Alternativna vrijednost	Alternativna vrijednost koja se vraća ako je vrijednost greška.
+IFS		Provjerava jedan ili više uvjeta i vraća vrijednost koja odgovara prvom točnom uvjetu.		Svaka vrijednost ili izraz koja može biti ili TOČNO ili NETOČNO.	Rezultat	Rezultat funkcije ako je test TOČAN.
+INDEX		Vraća referencu na ćeliju iz danoga raspona.	Referenca	Referenca na (višestruki) raspon.	Redak	Redak u rasponu.	Stupac	Stupac u rasponu.	Raspon	Indeks podraspona ako se odnosi na višestruki raspon.
+INDIRECT		Vraća sadržaj ćelije na koju se referira u tekstualnom obliku.	Referenca			Stil reference: 0 ili NETOČNO označava R1C1 stil, bilo koja druga vrijednost ili izostavljeno označava A1 stil.
+INT		Zaokružuje broj prema dolje na najbliži cijeli broj.	Broj	Broj koji treba zaokružiti nadolje.
+INTERCEPT		Vraća odsječak između linije linearne regresije i Y osi.	Podatak Y	Podatkovno polje Y.	Podatak X	Podatkovno polje X.
+INTRATE		Vraća kamatnu stopu za u potpunosti plaćen vrijednosni papir	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum prodaje vrijednosnog papira	Ulaganje	Kupovna cijena	Otkup	Prodajna cijena	Osnovica	Osnovica za određivanje broja dana u godini
+IPMT		Složena kamata. Izračunava otplatu kamata na glavnicu za investiciju s redovitim uplatama i stalnoj kamatnoj stopi za dano razdoblje.	Stopa	Kamatna stopa za razdoblje.	Razdoblje	Razdoblja. Razdoblja za koja će se računati složena kamata. P = 1 označuje prvo razdoblje, P = BRRAZDOBLJA zadnje razdoblje.	BRRAZDOBLJA	Razdoblje plaćanja. Ukupni broj razdoblja u kojima se plaća anuitet.		Sadašnja vrijednost. Trenutačna vrijednost niza uplata	BV	Buduća vrijednost. Vrijednost (krajnja vrijednost) koja se dobije nakon zadnje uplate.	Vrsta	Vrsta = 1 određuje dospjeće na početku razdoblja, = 0 na kraju razdoblja.
+IRR		Vraća internu stopu povrata za niz novčanih tokova.	Vrijednosti	Polje ili referenca na ćelije čiji sadržaj odgovara uplatama.	Pretpostavka	Pretpostavka. Predviđena kamatna stopa za iterativnu metodu izračunavanja. Ako nije drugačije navedeno, pretpostavlja se 0,1 (10%).
+ISBLANK		Vraća TOČNO ako se vrijednost odnosi na praznu ćeliju.	Vrijednost	Vrijednost koju treba testirati.
+ISERROR		Vraća TOČNO ako je vrijednost greška.	Vrijednost	Vrijednost koju treba testirati.
+ISEVEN			Vrijednost	Vrijednost koju treba testirati.
+ISNUMBER		Vraća TOČNO ako je vrijednost broj.	Vrijednost	Vrijednost koju treba testirati.
+ISODD			Vrijednost	Vrijednost koju treba testirati.
+ISOWEEKNUM		Izračunava ISO 8601 kalendarski tjedan za dani datum.	Broj	Interni broj datuma.
+ISPMT		Vraća iznos kamata za stalne stope amortizacije.	Stopa	Kamatna stopa za razdoblje.	Razdoblje	Broj amortizacijskih razdoblja za izračun kamata.	Ukupno razdoblje	Ukupni zbroj amortizacijskih razdoblja.	Ulaganje	Iznos ulaganja.
+ISTEXT		Vraća TOČNO ako je vrijednost tekst.	Vrijednost	Vrijednost koju treba testirati.
+LARGE		Vraća k-tu najveću vrijednost uzorka.	Podaci	Polje podataka u uzorku.	Rang c	Redoslijed vrijednosti.
+LCM		Najmanji zajednički višekratnik	Cijeli broj	Cijeli broj 1; cijeli broj 2,... su cijeli brojevi za koje se izračunava najmanji zajednički višekratnik.
+LEFT		Vraća prvi znak ili znakove teksta.	Tekst	Tekst u kojem se određuju početne parcijalne riječi.	Broj	Broj znakova za početni tekst.
+LEN		Izračunava duljinu znakovnog niza.	Tekst	Tekst u kojem se izračunava duljina.
+LINEST		Izračunava parametre linearne regresije kao polje.	Podatak Y	Podatkovno polje Y.	Podatak X	Podatkovno polje X.	Linearna vrsta	Ako je tip = 0, tada će linearni dijelovi biti izračunati kroz nultu točku ili će biti pomaknuti.	Statistika	Ako parametar = 0, tada će biti izračunat samo koeficijent regresije, inače i ostale vrijednosti.
+LN		Računa prirodni logaritam broja.	Broj	Vrijednost veća od 0 za koju treba izračunati prirodni logaritam.
+LOG		Računa logaritam broja za bilo koju određenu bazu.	Broj	Vrijednost veća od 0 za koju treba izračunati logaritam.	Baza	Baza logaritma. Ukoliko se izostavi, baza je 10.
+LOG10		Računa logaritam broja s bazom 10.	Broj	Vrijednost veća od 0 za koju treba izračunati logaritam.
+LOGINV		Vrijednosti inverzne normalne logaritamske razdiobe.	Broj	Vrijednost vjerojatnosti za računanje obrnute logaritamske podjele.	Srednja vrijednost	Srednja vrijednost. Srednja vrijednost obične logaritamske raspodjele.		Standardna devijacija. Standardna devijacija normalne logaritamske razdiobe.
+LOGNORMDIST		Vrijednosti obične logaritamske raspodjele.	Broj	Vrijednost za koju se računa normalna logaritamska razdioba.	Srednja vrijednost	Srednja vrijednost normalne logaritamske razdiobe. Ukoliko je izostavljena, smatra se 0.		Standardna devijacija normalne logaritamske razdiobe. Ukoliko je izostavljena, smatra se 1.
+LOOKUP		Određuje vrijednost u vektoru usporedbom s vrijednostima u drugom vektoru.	Kriterij pretrage	Vrijednost koja se koristi za usporedbu.	Vektor traženja	Vektor (redak ili stupac) u kojem treba tražiti.	Dobiveni vektor	Vektor (redak ili raspon) iz kojeg se određuje vrijednost.
+LOWER		Pretvara tekst u mala slova.	Tekst	Tekst u kojem se velika slova pretvaraju u mala slova.
+MATCH		Određuje poziciju u polju nakon uspoređivanja vrijednosti.	Kriterij pretrage	Vrijednost koja se koristi za usporedbu.	Polje referentnih vrijednosti	Polje (raspon) u kojem se traži.	Vrsta	Vrsta može imati vrijednost 1 (matrica prvog stupca uzlazno), 0 (točno podudaranje ili zamjenski znak ili regularni izraz podudaranja) ili −1 (matrica prvog stupca silazno) i određuje kriterije koji će se koristiti za uspoređivanja.
+MAX		Vraća maksimalnu vrijednost u listi argumenata.	Broj	Broj 1, broj 2, ... su brojčane vrijednosti iz kojih će se utvrđivati najveća vrijednost.
+MAXA		Vraća maksimalnu vrijednost iz liste argumenata. Tekst se evaluira kao nula.	Vrijednost	Vrijednost 1, vrijednost 2, ... su argumenti iz kojih će se utvrđivati najveća vrijednost.
+MAXIFS		Vraća maksimalnu vrijednost u rasponu koja zadovoljava više kriterija u više raspona.	Maksimalan raspon	Raspon iz kojeg će se odrediti maksimum.	Raspon	Raspon 1, raspon 2,... su rasponi koji će se vrednovati prema danim kriterijima.	Kriterij	Kriterij 1, kriterij 2,... su kriteriji koji će se primjeniti na dane raspone.
+MDETERM		Vraća polje determinante.	Polje	Polje za koju se određuje determinanta.
+MEDIAN		Vraća medijan datog uzorka.	Broj	Broj 1; broj 2; ... brojčani su argumenti koji predstavljaju uzorak.
+MID		Vraća parcijalni znakovni niz teksta.	Tekst	Tekst u kojem se traže parcijalne riječi.	Pokreni	Pozicija od koje se određuje dio riječi.	Broj	Broj znakova teksta.
+MIN		Vraća minimalnu vrijednost iz liste argumenata.	Broj	Broj 1, broj 2, ... su brojčani argumenti iz kojih će se utvrđivati najmanji broj.
+MINA		Vraća najmanju vrijednost u listi argumenata. Tekst se evaluira kao nula.	Vrijednost	Vrijednost 1; vrijednost 2;... argumenti iz kojih se utvrđuje najmanji broj.
+MINIFS		Vraća minimalnu vrijednost u rasponu koja zadovoljava više kriterija u više raspona.	Minimalni raspon	Raspon iz kojeg će se odrediti minimum.	Raspon	Raspon 1, raspon 2,... su rasponi koji će se vrednovati prema danim kriterijima.	Kriterij	Kriterij 1, kriterij 2,... su kriteriji koji će se primjeniti na dane raspone.
+MINUTE		Vraća minute kao cijeli broj (0-59) za vrijednost vremena.	Broj	Interna vrijednost vremena.
+MINVERSE		Vraća invertirano polje.	Polje	Polje za invertiranje.
+MIRR		Vraća promijenjenu internu stopu povrata za niz investicija.	Vrijednosti	Polje ili referenca na ćelije čiji sadržaj odgovara uplatama.	Ulaganje	Kamatna stopa za investiranje (negativne vrijednosti u polju).	Stopa ponovljene investicije	Kamatna stopa za reinvestiranja (pozitivne vrijednosti u polju).
+MMULT		Množenje polja. Vraća umnožak dvaju polja.	Polje 1	Prvo polje za umnožak polja.	Polje 2	Drugo polje koje ima broj redaka jednak broju stupaca prvog polja.
+MOD		Računa ostatak dijeljenja.	Djeljenik	Broj koji će se dijeliti.	Djelitelj	Broj s kojim se dijeli djeljenik.
+MODE		Vraća najčešću vrijednost u uzorku.	Broj	Broj 1; broj 2; ... brojčani su argumenti koji predstavljaju uzorak.
+MONTH		Vraća broj mjeseca u godini (1-12) za vrijednost datuma.	Broj	Interni broj datuma.
+MROUND		Vraća broj zaokružen na određeni višekratnik	Broj	Broj za zaokruživanje	Višekratnik	Višekratnik na koji želite zaokružiti broj
+MULTINOMIAL		Vraća multinom skupa brojeva	Broj	Broj ili popis brojeva za koje želite multinom koeficijent
+MUNIT		Vraća jednostruki korijen polja određene veličine.	Dimenzije	Veličina polja.
+NEGBINOMDIST		Vrijednosti negativne binomne razdiobe.		Broj neuspješnih pokušaja u rasponu suđenja.		Broj uspjeha u slijedu pokušaja.		Vjerojatnost uspjeha suđenja.
+NETWORKDAYS		Vraća broj radnih dana između dva datuma koristeći argumente za označavanje vikenda i praznika.	Početni datum	Početni datum za izračun.	Završni datum	Završni datum za izračun.	Popis datuma	Mogući skup jednog ili više datuma koji se smatraju praznicima.
+NOMINAL		Računa godišnju nominalnu kamatnu stopu kao efektivnu kamatnu stopu.	Efektivna stopa	Efektivna kamatna stopa		Periodi. Broj otplata kamata po godini.
+NORMDIST		Vrijednosti dijeljenja.	Broj	Vrijednost za koju se izračunava normalna razdioba.	Srednja vrijednost	Srednja vrijednost. Srednja vrijednost normalne razdiobe.		Standardna devijacija. Standardna devijacija običnog dijeljenja.		0 ili NETOČNO izračunava funkciju vjerojatnosti gustoće. Bilo koja druga vrijednost, ili TOČNO, ili izostavljeno, izračunava funkciju kumulativne razdiobe.
+NORMINV		Vrijednosti obrnutog dijeljenja.	Broj	Vrijednost vjerojatnosti za koju se računa inverzna normalna razdioba.	Srednja vrijednost	Srednja vrijednost. Srednja vrijednost normalne razdiobe.		Standardna devijacija. Standardna devijacija običnog dijeljenja.
+NORMSDIST		Vrijednosti standardne normalne kumulativne razdiobe.	Broj	Vrijednost za koju se računa standardna normalna podjela.
+NORMSINV		Vrijednosti inverzne normalne razdiobe.	Broj	Vrijednost vjerojatnosti za koju se računa inverzna standardna normalna razdioba.
+NOT		Okreće vrijednost argumenta.	Logička vrijednost	Izraz koji može biti ili TOČNO ili NETOČNO.
+NOW		Određuje trenutačno vrijeme na računalu.
+NPER		Razdoblje plaćanja. Izračunava broj razdoblja plaćanja za investiciju bazirano na redovitim plaćanjima i stalnoj kamatnoj stopi.	Stopa	Kamatna stopa za razdoblje.		Redovita plaćanja. Stalni iznos anuiteta koji se plaća u svakom razdoblju.	SV	Sadašnja vrijednost. Trenutačna vrijednost niza uplata	BV	Buduća vrijednost. Vrijednost (krajnja vrijednost) koja se dobija nakon zadnjeg plaćanja.	Vrsta	Vrsta = 1 određuje dospjeće na početku razdoblja, = 0 na kraju razdoblja.
+NPV		Sadašnja neto vrijednost. Računa sadašnju neto vrijednost ulaganja baziranog na nizu periodičnih uplata i diskontnoj stopi.	Stopa	Diskontna stopa za jedno razdoblje.	Vrijednost	Vrijednost 1, vrijednost 2, ... su argumenti koji predstavljaju uplate i dohodak.
+NUMTOBASE		Pretvara pozitivni cijeli broj u tekst sa danom bazom.	Broj	Broj koji se pretvara.	Radiks	Bazni broj konverzije mora biti u rasponu 2 - 36.	Minimalna duljina	Ako je tekst kraći od zadane duljine, nule mu se dodaju slijeva.
+OCT2BIN		Pretvara oktalni broj u binarni	Broj	Oktalni broj koji se pretvara (kao tekst)	Mjesta	Broj korištenih mjesta
+OCT2DEC		Pretvara oktalni broj u decimalni	Broj	Oktalni broj koji se pretvara (kao tekst)
+OCT2HEX		Pretvara oktalni broj u heksadecimalni	Broj	Oktalni broj koji se pretvara (kao tekst)	Mjesta	Broj korištenih mjesta
+ODD		Zaokružuje pozitivne brojeve na više i negativne brojeve na manje prema najbližem negativnom cijelom broju.	Broj	Broj za zaokružiti.
+OFFSET		Vraća referencu koja je pomaknuta u odnosu na početnu točku.	Referenca	Referenca (ćelija) iz koje se počinje pomicanje.	Redci	Broj redaka koje treba pomaknuti gore ili dolje.	Stupci	Broj stupaca koji će biti pomaknuti nalijevo ili nadesno.	Visina	Broj redaka u pomaknutoj referenci.	Širina	Broj stupaca u pomaknutoj referenci.
+OR		Vraća TOČNO ako je bilo koji argument TOČNO.	Logička vrijednost	Logička vrijednost 1, logička vrijednost 2,... su uvjeti koji će biti testirani te će biti vraćeno TOČNO ili NETOČNO.
+PEARSON		Vraća Pearson korelacijski koeficijent dva niza podataka.	Podatak 1	Prvo polje zapisa.	Podatak 2	Drugo polje zapisa.
+PERCENTILE			Podaci	Polje podataka u uzorku.	Alfa
+PERCENTRANK		Vraća postotni rang vrijednosti u uzorku.	Podaci	Polje podataka u uzorku.	Vrijednost	Vrijednost za koju se određuje postotni rang.	Značajnost	Broj značajnih znamenki za vraćeni postotak. Ukoliko je izostavljeno, koristi se 3 znamenke.
+PERMUT		Vraća broj permutacija za dani broj elemenata bez ponavljanja.	Izbroj 1	Ukupan broj elemenata.	Izbroj 2	Broj odabira od elemenata.
+PERMUTATIONA		Vraća broj permutacija za dani broj objekata (ponavljanje dopušteno).	Izbroj 1	Ukupan broj elemenata.	Izbroj 2	Broj odabira od elemenata.
+PHI		Vrijednosti podjele funkcija za standardnu normalnu podjelu.	Broj	Vrijednost za koju se računa standardna normalna podjela.
+PI		Vraća vrijednost broja Pi.
+PMT		Redovita plaćanja. Vraća periodično plaćanje anuiteta, bazirano na redovitim plaćanjima i fiksnoj periodičnoj kamatnoj stopi.	Stopa	Kamatna stopa za razdoblje.	BRRAZDOBLJA	Razdoblje plaćanja. Ukupni broj razdoblja u kojima se plaća anuitet.	SV	Sadašnja vrijednost. Trenutačna vrijednost niza uplata	BV	Buduća vrijednost. Vrijednost (krajnja vrijednost) koja se dobija nakon zadnjeg plaćanja.	Vrsta	Vrsta = 1 određuje dospjeće na početku razdoblja, = 0 na kraju razdoblja.
+POISSON		Vraća Poissonovu razdiobu.	Broj	Vrijednost za koju se izračunava Poissonova razdioba.	Srednja vrijednost	Srednja vrijednost. Srednja vrijednost Poissonove razdiobe.	Zbrojno	0 ili NETOČNO izračunava funkciju vjerojatnosti gustoće. Bilo koja druga vrijednost, ili TOČNO, ili izostavljeno, izračunava funkciju kumulativne razdiobe.
+POWER		Vraća a^b, baza a je potencirana eksponentom b.	Baza	Baza a eksponenta a^b.	Eksponent	Eksponent b potencije a^b.
+PPMT		Otplata. Izračunava iznos otplate za razdoblje investicije u kojima se plaćanja odvijaju u redovitim intervalima i kamatna stopa je stalna.	Stopa	Kamatna stopa za razdoblje.	Razdoblje	Razdoblje. Razdoblje za koje će se računati otplate. Per = 1 označuje prvo razdoblje, P = BRRAZDOBLJA zadnje razdoblje.	BRRAZDOBLJA	Razdoblje plaćanja. Ukupni broj razdoblja u kojima se plaća anuitet.	SV	Sadašnja vrijednost. Sadašnja vrijednost ili iznos koliko anuitet trenutačno vrijedi.	BV	Buduća vrijednost. Vrijednost (krajnja vrijednost) koja se dobije nakon zadnje uplate.	Vrsta	Vrsta = 1 određuje dospjeće na početku razdoblja, = 0 na kraju razdoblja.
+PRICE		Vraća cijenu na 100 novčanih jedinica nominalne vrijednosti vrijednosnog papira koji periodično plaća kamate	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Stopa	Kamatna stopa	Prinos	Godišnji prinos	Otkup	Otkupna vrijednost na 100 novčanih jedinica nominalne vrijednosti	Učestalost	Broj isplata kamata u godini	Osnovica	Osnovica za određivanje broja dana u godini
+PRICEDISC		Vraća cijenu na 100 novčanih jedinica nominalne vrijednosti diskontiranog vrijednosnog papira	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Popust	Diskontna stopa vrijednosnog papira	Otkup	Otkupna vrijednost na 100 novčanih jedinica nominalne vrijednosti	Osnovica	Osnovica za određivanje broja dana u godini
+PRICEMAT		Vraća cijenu na 100 novčanih jedinica nominalne vrijednosti vrijednosnog papira koji otplaćuje kamatu po dospijeću	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Izdavanje	Datum izdavanja vrijednosnog papira	Stopa	Kamatna stopa	Prinos	Godišnji prinos	Osnovica	Osnovica za određivanje broja dana u godini
+PROB		Vraća diskretnu vjerojatnost za interval.	Podaci	Podatkovno polje uzorka.	Vjerojatnost	Polje pridruženih vjerojatnosti.	Pokreni	Početna vrijednost za interval čije vjerojatnosti se zbrajaju.	Kraj	Krajnja vrijednost za interval za koji se vjerojatnosti zbrajaju.
+PRODUCT		Umnaža argumente.	Broj	Broj 1, broj 2, ... su argumenti koji će biti pomnoženi, a vrijednost vraćena.
+PROPER		Pretvara prvo slovo svih riječi u veliko slovo.	Tekst	Tekst u kojem se počeci riječi zamijenjuju velikim slovima.
+PV		Sadašnja vrijednost. Izračunava trenutačnu vrijednost investicije.	Stopa	Kamatna stopa za dano razdoblje.	BRRAZDOBLJA	Razdoblje plaćanja. Ukupni broj razdoblja u kojima se plaća anuitet.		Redovita plaćanja. Stalni iznos anuiteta koji se plaća u svakom razdoblju.	BV	Buduća vrijednost. Vrijednost (konačna vrijednost) koja se dobija nakon zadnje uplate.	Vrsta	Vrsta = 1 određuje dospjeće na početku razdoblja, = 0 na kraju razdoblja.
+QUARTILE		Vraća kvartil uzorka.	Podaci	Polje podataka u uzorku.	Vrsta	Vrsta kvartila (0 = MIN, 1 = 25%, 2 = 50%, 3 = 75%, 4 = MAKS).
+QUOTIENT		Vraća cjelobrojni dio rezultata dijeljenja	Brojnik	Djeljenik	Nazivnik	Djelitelj
+RADIANS		Pretvara stupnjeve u radijane	Broj	Kut u stupnjevima.
+RAND		Vraća slučajni broj između 0 i 1.
+RANDBETWEEN		Vraća nasumični cijeli broj između najniže i najviše vrijednosti (ukuljučujući njih)	Dno	Najmanji cijeli broj koji se može vratiti	Vrh	Najveći cijeli broj koji se može vratiti
+RANK		Vraća rangiranu vrijednost uzorka.	Vrijednost	Vrijednost za koju se određuje rang.	Podaci	Polje podataka u uzorku.	Vrsta	Redoslijed: 0 ili izostavljeno znači silazno, bilo koja druga vrijednost znači uzlazno.
+RATE		Izračunava stalnu kamatnu stopu za investiciju s redovitim uplatama.	BRRAZDOBLJA	Razdoblje plaćanja. Ukupni broj razdoblja u kojima se plaća anuitet.		Redovita plaćanja. Stalni iznos anuiteta koji se plaća u svakom razdoblju.	SV	Sadašnja vrijednost. Trenutačna vrijednost niza uplata	BV	Buduća vrijednost. Vrijednost (krajnja vrijednost) koja se dobija nakon zadnjeg plaćanja.	Vrsta	Vrsta = 1 određuje dospjeće na početku razdoblja, = 0 na kraju razdoblja.	Pretpostavka	Pretpostavka. Predviđena kamatna stopa za iterativnu metodu izračunavanja. Ako nije drugačije navedeno, pretpostavlja se 0,1 (10%).
+RECEIVED		Vraća iznos isplaćen po dospijeću za u potpunosti plaćen vrijednosni papir	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Ulaganje	Iznos ulaganja u vrijednosni papir	Popust	Diskontna stopa vrijednosnog papira	Osnovica	Osnovica za određivanje broja dana u godini
+REPLACE		Zamjenjuje znakove unutar znakovnog niza drugim nizom znakova.	Tekst	Tekst u kojem se neki znakovi trebaju zamijeniti.	Položaj	Pozicija znaka od kojeg se zamijenjuje tekst.	Duljina	Broj znakova koji se zamijenjuju.	Novi tekst	Tekst za umetnuti.
+REPT		Ponavlja tekst zadani broj puta.	Tekst	Tekst koji će se ponoviti.	Broj	Broj koliko puta će se tekst ponoviti.
+RIGHT		Vraća zadnji znak ili znakove teksta.	Tekst	Tekst u kojem se određuju krajnje parcijalne riječi.	Broj	Broj znakova za kraj teksta.
+ROMAN		Pretvara broj u rimski broj.	Broj	Broj koji se pretvara u rimski broj mora biti u rasponu 0 - 3999.	Način	Što se više povećava ova vrijednost, to se pojednostavljuje rimski broj. Vrijednost mora biti u rasponu 0 - 4.
+ROUND		Zaokružuje broj na predodređenu točnost.	Broj	Broj koji se zaokružuje.	Brojenja	Broj mjesta na koje se zaokružuje broj.
+ROUNDDOWN		Zaokružuje broj na predodređenu točnost.	Broj	Broj koji treba zaokružiti nadolje.	Brojenja	Broj znamenki na koji se broj zaokružuje.
+ROUNDUP		Zaokružuje broj na predodređenu točnost.	Broj	Broj za zaokružiti na više.	Brojenja	Broj mjesta na koje se zaokružuje broj.
+ROW		Definira interni broj redaka iz reference.	Referenca	Referenca na ćeliju ili raspon.
+ROWS		Vraća broj redova u referenci ili polju.	Polje	Niz (referenca) za koji se utvrđuje broj redova.
+RSQ		Vraća vrijednost kvadrata Parsonovog umnoška momenta korelacije koeficijenata.	Podatak Y	Podatkovno polje Y.	Podatak X	Podatkovno polje X.
+SEARCH		Traži jednu tekstualnu vrijednosti u drugoj (ne razlikuju se mala i velika slova).	Nađi tekst	Tekst koji se traži.	Tekst	Tekst u kojem se radi pretraga.	Položaj	Pozicija u tekstu na kojoj počinje traženje.
+SEC		Vraća sekans kuta. SEC(x)=1/COS(x)	Kut	Kut u radijanima za koji se treba izračunati sekans.
+SECH		Vraća hiperbolni sekans hiperbolnog kuta. SECH(x)=1/COSH(x)	Kut	Hiperbolni kut u radijanima za koji se računa hiperbolni sekans.
+SECOND		Vraća broj sekundi (0-59) za vrijednost vremena.	Broj	Interna vrijednost vremena.
+SERIESSUM		Vraća zbroj serije eksponenata		Neovisna varijabla serije eksponenata		Početni eksponent na x		Broj za koji se povećava n za svaki član u seriji	Koeficijenti	Skup koeficijenata s kojim je svaki sljedeći eksponent varijable x pomnožen
+SIGN		Vraća algebarski predznak broja.	Broj	Broj za koji se utvrđuje algebarski predznak.
+SIN		Vraća sinus broja.	Broj	Kut u radijanima za koji se treba izračunati sinus.
+SINH		Vraća hiperbolni sinus broja.	Broj	Vrijednost za koju se računa hiperbolni sinus.
+SLN		Izračunava iznos amortizacije za određeno razdoblje koristeći metodu linearne amortizacije.	Cijena	Trošak kupnje. Početni trošak imovine.	Ostatak	Ostatak vrijednosti imovine na kraju vijeka trajanja.	Vijek trajanja	Korisni vijek trajanja. Broj razdoblja u korisnom vijeku trajanja imovine.
+SLOPE		Vraća nagib linearne regresije linije.	Podatak Y	Podatkovno polje Y.	Podatak X	Podatkovno polje X.
+SMALL		Vraća k-tu najmanju vrijednost uzorka.	Podaci	Polje podataka u uzorku.	Rang c	Redoslijed vrijednosti.
+SQRT		Vraća kvadratni korijen broja.	Broj	Pozitivna vrijednost za koju će se računati kvadratni korijen.
+SQRTPI		Vraća drugi korijen broja koji je bio pomnožen s pi	Broj	Broj s kojim se pi množi
+STANDARDIZE		Pretvara slučajno odabranu varijablu u normaliziranu vrijednost.	Broj	Vrijednost koja mora biti standardizirana.	Srednja vrijednost	Srednja vrijednost korištena za premještanje.		Standardna devijacija korištena za skaliranje.
+STDEV		Izračunavanje standardne devijacije bazirano na uzorku.	Broj	Broj 1, broj 2, ... brojčani su argumenti koji predstavljaju uzorka populacije.
+STDEVA		Vraća standardnu devijaciju baziranu na uzorku. Tekst se evaluira kao nula.	Vrijednost
+STDEVP		Izračunava standardnu devijaciju baziranu na cijeloj populaciji.	Broj	Broj 1; broj 2; ... brojčane su vrijednosti koji predstavljaju populaciju.
+STDEVPA		Vraća standardnu devijaciju baziranu na cijeloj populaciji. Tekst se evaluira kao nula.	Vrijednost	Vrijednost 1; vrijednost 2; ... argumenti su koji odgovaraju populaciji.
+SUBSTITUTE		Zamjenjuje stari tekst novim u znakovnom nizu.	Tekst	Tekst u kojem se zamjenjuju dijelovi riječi.	Pretraži tekst	Dio niza znakova koji će biti zamjenjen.	Novi tekst	Tekst koji zamjenjuje znakovni niz.	Pojavljivanje	Koje će pojavljivanje staroga teksta biti zamijenjeno.
+SUBTOTAL		Računa podzbrojeve u proračunskoj tablici.	Funkcija	Indeks funkcija. Indeks mogućih funkcija poput Total, Max, ...	Raspon	Ćelije raspona koje se uzimaju u obzir.
+SUM		Vraća zbroj svih argumenata.	Broj	Broj 1, broj 2, ... su argumenti iz kojih se dobiva ukupna vrijednost.
+SUMIF		Zbraja argumente koji zadovoljavaju uvjete.	Raspon	Raspon koji će biti vrednovan danim kriterijem.	Kriterij	Kriterij koji će se primjeniti na raspon.	Raspon zbroja	Raspon iz kojeg će se zbrajati vrijednosti.
+SUMIFS		Vraća zbroj vrijednosti ćelija u rasponu koje zadovoljavaju više kriterija u više raspona.	Raspon zbroja	Raspon iz kojeg će vrijednosti biti zbrojene.	Raspon	Raspon 1, raspon 2,... su rasponi koji će se vrednovati prema danim kriterijima.	Kriterij	Kriterij 1, kriterij 2,... su kriteriji koji će se primjeniti na dane raspone.
+SUMPRODUCT		(Unutrašnji rezultati) Vraća sumu umnožaka argumenata polja.	Polje	Polje 1, polje 2, ... su polja čiji će argumenti biti pomnoženi.
+SUMSQ		Vraća zbroj kvadrata argumenata.	Broj	Broj 1, broj 2 ... su argumenti za koje se vraća zbroj kvadrata.
+SUMX2MY2		Vraća sumu razlike korijena dvaju polja.	Polje X	Prvo polje u kojem se zbrajaju korijeni argumenata.	Polje Y	Drugo polje u kojem se oduzimaju korijeni argumenata.
+SUMX2PY2		Vraća rezultat zbroja kvadratne sume dva polja.	Polje X	Prvo polje u kojem se zbrajaju korijeni argumenata.	Polje Y	Drugo polje u kojem se zbrajaju kvadratni zbrojevi argumenata.
+SUMXMY2		Vraća sumu korijena razlika dvaju polja.	Polje X	Prvo polje za formiranje razlika argumenata.	Polje Y	Drugo polje za formiranje razlika argumenata.
+SWITCH			Izraz		Vrijednost		Rezultat	Vrijednost koja će biti vraćena kada vrijednost odgovarajućeg argumenta odgovara izrazu.
+SYD		Izračunava iznos amortizacije za određeno razdoblje koristeći metodu zbroja-broja-godina.	Cijena	Trošak kupnje. Početni trošak imovine.	Ostatak	Ostatak vrijednosti imovine na kraju vijeka trajanja.	Vijek trajanja	Korisni vijek trajanja. Broj razdoblja u korisnom vijeku trajanja imovine.	Razdoblje	Razdoblje. Razdoblje amortizacije koje mora imati istu vremensku jedinicu kao prosječni vijek trajanja.
+T		Vrača vrijednost ako je tekst, u suprotnom prazan niz znakova.	Vrijednost	Vrijenost se provjerava i vraća ukoliko je tekst.
+TAN		Vraća tangens broja.	Broj	Kut u radijanima za koji se računa tangens.
+TANH		Vraća hiperbolni tangens broja.	Broj	Vrijednost za koju se računa hiperbolni tangens.
+TDIST		Vraća t-podjelu.	Broj	Vrijednost za koju se računa T podjela.	Stupnjevi slobode	Slobodni stupnjevi T podjele.	Način	Način = 1 izračunava jednosmjerni test, 2 = dvosmjerna razdioba.
+TEXTJOIN		Spaja više tekstualnih stavki u jednu. Prihvaća raspone ćelija kao argument. Koristi razdjelnik između stavki.	Razdjelnik	Tekstualni znakovni niz koji će se koristiti kao razdjelnik.	Preskoči prazne ćelije	Ukoliko je TOČNO, prazne ćelije će se zanemariti.	Tekst	Tekst i/ili raspon ćelija za spajanje.
+TIME		Određuje vrijednost vremena iz sata, minute i sekunde.	Sat	Cijeli broj za sat.	Minuta	Cijeli broj za minute.	Sekunda	Cijeli broj za sekunde.
+TIMEVALUE		Vraća serijski broj vremena iz danog teksta.	Tekst	Tekst u navodnicima koji vraća vrijeme u %PRODUCTNAME obliku.
+TINV		Vrijednosti inverzne t-razdiobe.	Broj	Vjerojatnost za koju se računa obrnuta t podjela.	Stupnjevi slobode	Slobodni stupnjevi T podjele.
+TODAY		Određuje trenutačni datum na računalu.
+TRANSPOSE		Transponiranje matrice. Zamjenjuje retke i stupce matrice.	Polje	Polje u kojemu su vrijednosti redaka i stupaca zamijenjene.
+TRIM		Uklanjanje viška praznih znakova iz teksta.	Tekst	Tekst u kojem se uklanja višak praznih znakova.
+TRUE		Vraća logičku vrijednost TOČNO.
+TRUNC		Skraćuje decimalna mjesta broja.	Broj	Broj za skraćivanje.	Brojanje	Broj mjesta iza decimalne točke koja ne smiju biti skraćena.
+TTEST			Podatak 1	Prvi zapis polja.	Podatak 2	Drugi zapis polja.	Način rada	Modifikator određuje broj repova raspodjele za vratiti. 1 = jednostrana, 2 = dvostrana distribucija.	Vrsta
+UPPER		Pretvara tekst u velika slova.	Tekst	Tekst u kojem se mala slova pretvaraju u velika slova.
+VALUE		Pretvara tekst u broj.	Tekst	Tekst koji se pretvara u broj.
+VAR		Računanje varijancije temeljem uzorka.	Broj	Broj 1, broj 2, ... brojčani su argumenti koji predstavljaju uzorka populacije.
+VARA		Vraća varijancu temeljem uzorka. Tekst će biti evaluiran kao nula.	Vrijednost
+VARP		Izračunavanje varijance temeljem cijele populacije.	Broj	Broje 1; broj 2; .... brojčani su argumenti koji predstavljaju populaciju.
+VARPA		Vraća varijancu temeljem cijele populacije. Tekst će biti evaluiran kao nula.	Vrijednost	Vrijednost 1; vrijednost 2; ... argumenti su koji predstavljaju populaciju.
+VDB		Varijabilna degresivna. Vraća degresivnu amortizaciju za određeno razdoblje.	Cijena	Trošak kupnje. Početni trošak imovine.	Ostatak	Ostatak vrijednosti imovine na kraju vijeka trajanja.	Vijek trajanja	Korisni vijek trajanja. Broj razdoblja u korisnom vijeku trajanja imovine.	Započni	Početak. Prvo razdoblje amortizacije u istoj vremenskoj jedinici kao vijek trajanja.	Završi	Kraj. Zadnje razdoblje amortizacije koristeći istu vremensku jedinicu kao vijek trajanja.	Faktor	Faktor. Faktor redukcije deprecijacije. Faktor = 2 označava dvostruku stopu deprecijacije.	Bez prekidača	Bez prekidača = 0 postavlja prekidač na linearnu deprecijaciju, bez prekidača = 1 ne postavlja prekidač.
+VLOOKUP		Traži odgovarajuću vrijednost u prvom stupcu tablice i vraća vrijednost naznačenog stupca.	Kriterij pretraživanja	Vrijednost koju treba naći u prvom stupcu.	Polje	Polje ili raspon za referencu.	Indeks	Indeks stupca u polju.	Traženje raspoređenog raspona	Ako je vrijednost TRUE ili nije dana, red pretraživanja matrice predstavlja niz raspona i mora biti sortiran uzlaznim redoslijedom.
+WEEKDAY		Vraća dan u tjednu kao cijeli broj za vrijednost datuma.	Broj	Interni broj za datum.	Vrsta	Popravlja početak tjedna i vrstu izračuna koja se koristi (1 za nedjelja = 1; 2 za ponedjeljak = 1; 3 za ponedjeljak = 0).
+WEEKNUM		Izračunava kalendarski tjedan koji odgovara datom datumu.	Broj	Interni broj datuma.	Način	Određuje prvi dan u tjednu i kada prvi tjedan počinje.
+WEIBULL		Vraća vrijednost Weibull-ove podjele.	Broj	Vrijednost za koju se računa Weibull-ova podjela.	Alfa	Alpha parametar Weibullove podjele.		Beta parametar Weibullove podjele.		Kumulirano. C=0 izračunava funkciju gustoće, C=1 razdiobu.
+WORKDAY		Vraća serijski broj datuma prije ili nakon određenog broja radnih dana	Početni datum	Početni datum	Dani	Broj radnih dana prije ili nakon početnog datuma	Blagdani	Popis datuma slobodnih dana (odmor, praznici, itd.)
+XIRR		Vraća internu stopu povrata za neperiodične planove otplate	Vrijednosti	Niz vrijednosti	Datumi	Niz datuma koji odgovaraju nizu vrijednosti	Procjena	Procjena kamatne stope
+XNPV		Vraća trenutačnu neto vrijednost za neperiodične planove otplate	Stopa	Diskontna stopa	Vrijednosti	Niz vrijednosti	Datumi	Niz datuma koji odgovaraju nizu vrijednosti
+XOR		Vraća TOČNO ako je neparan broj argumenta TOČNO.	Logička vrijednost	Logička vrijednost 1, logička vrijednost 2, ... su uvjeti koji će biti testirani i bit će vraćeno TOČNO ili NETOČNO.
+YEAR		Vraća godinu iz vrijednost datuma kao cijeli broj.	Broj	Interni broj datuma.
+YEARFRAC		Vraća broj godina (uključujući i djelomični dio) između dva datuma	Početni datum	Početni datum	Završni datum	Završni datum	Osnovica	Temelj određuje način brojanja dana u izračunu
+YIELD		Vraća prinos vrijednosnog papira koji periodično otplaćuje kamatu	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Stopa	Kamatna stopa	Cijena	Cijena na 100 novčanih jedinica nominalne vrijednosti	Otkup	Otkupna vrijednost na 100 novčanih jedinica nominalne vrijednosti	Učestalost	Broj isplata kamata u godini	Osnovica	Osnovica za određivanje broja dana u godini
+YIELDDISC		Vraća godišnji prinos za diskontirani vrijednosni papir	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospijeća vrijednosnog papira	Cijena	Cijena na 100 novčanih jedinica nominalne vrijednosti	Otkup	Otkupna vrijednost na 100 novčanih jedinica nominalne vrijednosti	Osnovica	Osnovica za određivanje broja dana u godini
+YIELDMAT		Vraća godišnji prinos vrijednosnog papira koji otplaćuje kamate po dospijeću	Isplata	Datum kupnje vrijednosnog papira	Dospijeće	Datum dospieća vrijednosnog papira	Izdavanje	Datum izdavanja vrijednosnog papira	Stopa	Kamatna stopa	Cijena	Cijena na 100 novčanih jedinica nominalne vrijednosti	Osnovica	Osnovica za određivanje broja dana u godini
+ZTEST		Izračunava vjerojatnost promatranog z-statistike veće od izračunate n aosnovu uzorka.	Podaci	Prikazani uzorak, iscrtan prema uobičajeno distribuiranoj populaciji.		Poznata negativnost populacije.		Poznata standardna devijacija populacije. Ukoliko je izostavljena, koristi se standardna devijacija danog uzorka.

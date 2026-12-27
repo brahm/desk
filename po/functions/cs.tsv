@@ -1,0 +1,317 @@
+ABS		Absolutní hodnota čísla.	Číslo	Číslo, pro které se má zjistit absolutní hodnota.
+ACCRINT		Vrátí nahromaděný úrok z cenného papíru, ze kterého se úrok platí v pravidelných termínech	Emise	Datum emise cenného papíru	První úrok	Datum výplaty prvního úroku z cenného papíru	Vypořádání	Datum zúčtování cenného papíru	Sazba	Úroková sazba	Nominál	Nominální hodnota	Frekvence	Počet plateb v roce	Základ	Základ
+ACCRINTM		Vrátí nahromaděný úrok z cenného papíru, u kterého se úrok splácí k datu splatnosti	Emise	Datum vydání cenného papíru	Vypořádání	Datum zúčtování cenného papíru	Sazba	Úroková sazba	Nominál	Nominální hodnota	Základ	Základ
+ACOS		Vrátí arkuskosinus čísla.	Číslo	Hodnota ležící mezi -1 a 1, pro kterou má být zjištěn arkuskosinus.
+ACOSH		Vrátí inverzní hyperbolický kosinus čísla.	Číslo	Hodnota větší nebo rovna 1, pro kterou má být zjištěn inverzní hyperbolický kosinus.
+ACOT		Vrátí inverzní kotangens čísla.	Číslo	Hodnota, pro kterou má být zjištěn inverzní kotangens.
+ACOTH		Vrátí inverzní hyperbolický kotangens čísla.	Číslo	Hodnota menší než -1 nebo větší 1, pro kterou má být zjištěn hyperbolický kotangens.
+ADDRESS		Vrátí odkaz na buňku jako text.	Řádek	Číslo řádku buňky.	Sloupec	Číslo sloupce buňky.		Určuje, má-li se použít absolutní, nebo relativní odkaz.		Styl odkazu: 0 nebo NEPRAVDA znamená styl R1C1, jiná nebo žádná hodnota znamená styl A1.	List	Název listu odkazované buňky.
+AND		Vrátí PRAVDA, pokud jsou všechny argumenty PRAVDA.	Logická hodnota	Logická hodnota 1, logická hodnota 2,... jsou podmínky, které se testují a každá z nich vrací buď hodnotu PRAVDA, nebo NEPRAVDA.
+AREAS		Vrátí počet souvislých oblastí buněk, které jsou součástí oblasti.	Odkaz	Odkaz na oblast.
+ASIN		Vrátí arkussinus čísla.	Číslo	Hodnota ležící mezi -1 a 1, pro kterou má být zjištěn arkussinus.
+ASINH		Vrátí inverzní hyperbolický sinus čísla.	Číslo	Hodnota, pro kterou má být zjištěn inverzní hyperbolický sinus.
+ATAN		Vrátí arkustangens čísla.	Číslo	Hodnota, pro kterou má být zjištěn arkustangens.
+ATAN2		Vrátí arkustangens pro dané souřadnice.	Číslo X	Hodnota souřadnice X.	Číslo Y	Hodnota souřadnice Y.
+ATANH		Vrátí inverzní hyperbolický tangens čísla.	Číslo	Hodnota ležící mezi -1 a 1, pro kterou má být zjištěn inverzní hyperbolický tangens.
+AVEDEV		Vrátí průměrnou hodnotu absolutních odchylek od střední hodnoty výběru.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty představující výběr.
+AVERAGE		Vrátí aritmetický průměr výběru.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty představující výběr ze základního souboru.
+AVERAGEA		Vrátí aritmetický průměr výběru. Text je vyhodnocen jako nula.	Hodnota	Hodnota 1, hodnota 2, ... jsou argumenty představující výběr z celého základního souboru.
+AVERAGEIF		Vypočte aritmetický průměr z argumentů, které vyhovují podmínkám.	Oblast	Oblast, která se má vyhodnotit podle zadaných kritérií.	Kritéria	Kritéria, která se mají použít pro oblast.	Oblast pro průměr	Oblast, z jejíchž hodnot se má vypočítat aritmetický průměr.
+AVERAGEIFS		Vypočte aritmetický průměr z hodnot buněk, pro které je splněno více kritérií ve více oblastech.	Oblast pro průměr	Oblast, z jejíchž hodnot se má vypočítat aritmetický průměr.	Oblast	Oblast 1, oblast 2,... jsou oblasti, pro něž budou vyhodnocena daná kritéria.	Kritéria	Kritéria 1, kritéria 2,... jsou kritéria, která se mají použít pro dané oblasti.
+BASETONUM		Převádí text obsahující číslo zadané v definované číselné soustavě na celé kladné číslo.		Text, který má být převeden.	Soustava	Základ číselné soustavy pro převod - musí být v rozsahu 2 - 36.
+BESSELJ		Vrátí Besselovu funkci Jn(x)		Hodnota, pro kterou je funkce vyhodnocena		Řád Besselovy funkce
+BESSELY		Vrátí Besselovu funkci Yn(x)		Hodnota, pro kterou je funkce vyhodnocena		Řád Besselovy funkce
+BETADIST		Hodnoty beta rozdělení.	Číslo	Hodnota, pro kterou se má vypočítat hodnota beta rozdělení.	Alfa	Alfa parametr rozdělení.		Beta parametr rozdělení.	Začátek	Počáteční hodnota intervalu hodnot.	Konec	Koncová hodnota intervalu hodnot.
+BETAINV		Hodnoty inverzní distribuční funkce beta rozdělení.	Číslo	Hodnota pravděpodobnosti, pro niž se má vypočítat inverzní distribuční funkce beta rozdělení.	Alfa	Alfa parametr rozdělení.		Beta parametr rozdělení.	Začátek	Počáteční hodnota intervalu hodnot.	Konec	Koncová hodnota intervalu hodnot.
+BIN2DEC		Převádí číslo vyjádřené ve dvojkové soustavě do soustavy desítkové	Číslo	Převáděné číslo ve dvojkové soustavě (zadané jako text)
+BIN2HEX		Převádí číslo vyjádřené ve dvojkové soustavě do soustavy šestnáctkové	Číslo	Převáděné číslo ve dvojkové soustavě (zadané jako text)	Míst	Počet použitých míst.
+BIN2OCT		Převede číslo vyjádřené ve dvojkové soustavě do soustavy osmičkové	Číslo	Převáděné číslo ve dvojkové soustavě (zadané jako text)	Míst	Počet použitých míst
+BINOMDIST		Hodnoty binomického rozdělení.		Počet úspěšných pokusů v sérii.	Pokusy	Celkový počet pokusů.		Pravděpodobnost úspěšného pokusu.		Kumulace. C=0 vypočítá individuální pravděpodobnost, C=1 kumulovanou pravděpodobnost.
+BITAND			Číslo1	Kladné celé číslo menší než 2^48.	Číslo2	Kladné celé číslo menší než 2^48.
+BITLSHIFT		Bitový posun celého čísla doleva.	Číslo	Posouvaná hodnota. Kladné celé číslo menší než 2^48.	Posun	Počet bitových pozic, o který má být hodnota posunuta.
+BITOR			Číslo1	Kladné celé číslo menší než 2^48.	Číslo2	Kladné celé číslo menší než 2^48.
+BITRSHIFT		Bitový posun celého čísla doprava.	Číslo	Posouvaná hodnota. Kladné celé číslo menší než 2^48.	Posun	Počet bitových pozic, o který má být hodnota posunuta.
+BITXOR			Číslo1	Kladné celé číslo menší než 2^48.	Číslo2	Kladné celé číslo menší než 2^48.
+BONDDURATION		Vrátí Macaulayovu duraci cenného papíru, u kterého se úrok platí v pravidelných termínech	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Kupón	Roční kupónová sazba cenného papíru	Výnos	Roční výnos cenného papíru	Frekvence	Počet plateb v roce	Základ	Základ
+BONDMDURATION		Vrátí modifikovanou Macaulayovu duraci cenného papíru s předpokládanou nominální hodnotou 100 měnových jednotek	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Kupón	Roční kupónová sazba cenného papíru	Výnos	Roční výnos cenného papíru	Frekvence	Počet plateb v roce	Základ	Základ
+CEILING		Zaokrouhlí číslo na nejbližší vyšší násobek argumentu.	Číslo	Číslo, které se má zaokrouhlit nahoru.	Násobek	Je-li zadáno, číslo, k jehož násobku má být hodnota zaokrouhlena, jinak bude podle znaménka Čísla 1 nebo -1.
+CHAR		Převádí kód ANSI na odpovídající znak.	Číslo	Toto je kód znaku.
+CHIDIST		Vrátí pravostrannou pravděpodobnost rozdělení chí kvadrát.	Číslo	Hodnota, pro niž se má vypočítat rozdělení chí kvadrát.	Stupně volnosti	Počet stupňů volnosti rozdělení chí kvadrát.
+CHIINV		Hodnoty inverzní k CHIDIST(x; stupně_volnosti).	Číslo	Hodnota pravděpodobnosti, pro niž se má vypočítat inverzní distribuční funkce rozdělení chí kvadrát.	Stupně volnosti	Počet stupňů volnosti rozdělení chí kvadrát.
+CHITEST		Vrátí test nezávislosti s použitím rozdělení chí kvadrát.		Matice pozorovaných dat.		Matice očekávaných dat.
+CHOOSE		Vrátí jednu z hodnot ze seznamu až 30 hodnot.		Index vybrané hodnoty (1 až 30).	Hodnota	Hodnota 1, hodnota 2, ... Seznam argumentů, ze kterých je vybrána hodnota.
+CHOOSECOLS		Vrátí určené sloupce matice.	Matice	Matice obsahující sloupce, které se mají vrátit jako nová matice.	Sloupec	Sloupec 1, Sloupec 2,... Seznam čísel sloupců, které se mají vrátit.
+CHOOSEROWS		Vrátí určené řádky matice.	Matice	Matice obsahující řádky, které se mají vrátit jako nová matice.	Řádek	Řádek 1, Řádek 2,... Seznam čísel řádků, které se mají vrátit.
+CLEAN		Odstraní z textu všechny netisknutelné znaky.		Text, ze kterého mají být odstraněny netisknutelné znaky.
+CODE		Vrátí kód prvního znaku v textovém řetězci.		Toto je text, pro který chcete zjistit kód prvního znaku.
+COLUMN		Vrátí číslo sloupce zadané adresy.	Odkaz	Odkaz na buňku nebo oblast.
+COLUMNS		Vrátí počet sloupců v odkazované oblasti nebo matici.	Matice	Matice (odkaz na oblast), pro kterou se má určit počet sloupců.
+COMBIN		Vypočítá počet možných kombinací bez opakování.	Počet 1	Celkový počet prvků.	Počet 2	Počet vybraných prvků.
+COMBINA		Vypočítá počet možných kombinací prvků, včetně opakování.	Počet 1	Celkový počet prvků.	Počet 2	Počet vybraných prvků.
+CONCAT		Spojí několik textových řetězců do jednoho, jako argumenty lze zadávat oblasti buněk.		Slučovaný text nebo oblasti buněk.
+CONCATENATE		Spojí několik textových řetězců do jednoho.		Slučovaný text.
+CONFIDENCE		Vrátí (1 - alfa) interval spolehlivosti pro normální rozdělení.	Alfa	Hladina významnosti pro interval spolehlivosti.		Směrodatná odchylka základního souboru.	Velikost	Velikost základního souboru.
+CONVERT		Převede číslo z jednoho měrného systému do jiného	Číslo	Číslo	Z jednotky	Měrná jednotka čísla	Na jednotku	Měrná jednotka výsledku
+CORREL		Vrátí korelační koeficient.		První matice.		Druhá matice.
+COS		Vrátí kosinus čísla.	Číslo	Velikost úhlu, pro který má být zjištěn kosinus, v radiánech.
+COSH		Vrátí hyperbolický kosinus čísla.	Číslo	Hodnota, pro kterou má být zjištěn hyperbolický kosinus.
+COT		Vrátí kotangens čísla.	Číslo	Velikost úhlu, pro který má být zjištěn kotangens, v radiánech.
+COTH		Vrátí hyperbolický kotangens čísla.	Číslo	Hodnota různá od 0, pro kterou má být zjištěn hyperbolický kotangens.
+COUNT		Zjistí, kolik čísel je v seznamu argumentů.	Hodnota	Hodnota 1, hodnota 2, ... jsou argumenty, které obsahují různé datové typy, ale počítají se pouze čísla.
+COUNTA		Zjistí, kolik hodnot je v seznamu argumentů.	Hodnota	Hodnota 1, hodnota 2, ... jsou argumenty reprezentující hodnoty, které se mají spočítat.
+COUNTBLANK		Vrátí počet prázdných buněk v zadané oblasti.	Oblast	Oblast, v níž se má zjistit počet prázdných buněk.
+COUNTIF		Zjistí počet buněk, které splňují zadané podmínky.	Oblast	Oblast buněk, která má být vyhodnocena danými kritérii.	Kritéria	Kritéria, která se mají použít pro oblast.
+COUNTIFS		Zjistí počet buněk, pro které je splněno více kritérií ve více oblastech.	Oblast	Oblast 1, oblast 2,... jsou oblasti, pro něž budou vyhodnocena daná kritéria.	Kritéria	Kritéria 1, kritéria 2,... jsou kritéria, která se mají použít pro dané oblasti.
+COUPDAYBS		Vrátí počet dnů od začátku období placení kupónu do data splatnosti	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Frekvence	Počet plateb v roce	Základ	Základ
+COUPDAYS		Vrátí počet dnů v období placení kupónu, které obsahuje den zúčtování	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Frekvence	Počet plateb v roce	Základ	Základ
+COUPDAYSNC		Vrátí počet dnů od data zúčtování do následujícího data placení kupónu	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Frekvence	Počet plateb v roce	Základ	Základ
+COUPNUM		Vrátí počet kupónů splatných mezi datem zúčtování a datem splatnosti	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Frekvence	Počet plateb v roce	Základ	Základ
+COVAR		Vypočítá kovarianci základního souboru.		První matice.		Druhá matice.
+CRITBINOM		Vrátí nejmenší hodnotu, pro kterou je kumulativní binomické rozdělení větší nebo rovno zadanému kritériu.	Pokusy	Celkový počet pokusů.		Pravděpodobnost úspěšného pokusu.	Alfa	Mezní pravděpodobnost, kterou je třeba alespoň dosáhnout.
+CSC		Vrátí kosekans úhlu. CSC(x)=1/SIN(x)	Úhel	Velikost úhlu, pro který má být vypočítán kosekans, v radiánech.
+CSCH		Vrátí hyperbolický kosekans hyperbolického úhlu. CSCH(x)=1/SINH(x)	Úhel	Hyperbolický úhel (v radiánech), pro který má být vypočítán hyperbolický kosekans.
+CUMIPMT		Vypočte kumulovaný úrok zaplacený za půjčku za určité období, za předpokladu konstantní úrokové míry.	Sazba	Úroková sazba za období.		Splátkové období. Počet splátkových období.		Současná hodnota, nebo hodnota vyjadřující současnou hodnotu anuity.		První splátka, která se má brát v potaz. S = 1 znamená úplně první období.		Poslední splátka, která se má brát v potaz.	Typ	Typ = 1 znamená splátku na začátku období, 0 = splátka na konci období.
+CUMPRINC		Podíl jistiny v anuitě za období. Vypočte kumulovaný úrok, který se má zaplatit mezi dvěma obdobími při konstantní úrokové míře.	Sazba	Úroková sazba za období.		Splátkové období. Počet splátkových období.		Současná hodnota, nebo hodnota vyjadřující současnou hodnotu anuity.		První splátka, která se má brát v potaz. S = 1 znamená úplně první období.		Poslední splátka, která se má brát v potaz.	Typ	Typ = 1 znamená splátku na začátku období, 0 = splátka na konci období.
+DATE		Vrátí pořadové číslo zadaného data.	Rok	Celé číslo mezi 1583 a 9956 nebo 0 a 99 (19xx nebo 20xx podle nastavení).	Měsíc	Celé číslo mezi 1 a 12, které určuje měsíc.	Den	Celé číslo mezi 1 a 31, které určuje den v měsíci.
+DATEDIF		Vrací počet celých dní, měsíců a roků mezi 'počátečním' a 'koncovým' datem.	Počáteční datum	Počáteční datum.	Koncové datum	Koncové datum.
+DATEVALUE		Vrátí pořadové číslo data zadaného jako text v některém z možných formátů data.		Text v uvozovkách, který vrátí datum v některém z formátů data používaných v %PRODUCTNAME.
+DAY		Pro zadané datum vrátí pořadové číslo dne v měsíci jako celé číslo v rozsahu 1-31.	Číslo	Vnitřní číselná reprezentace data.
+DAYS		Vrátí počet dní mezi dvěma daty.	Datum 2	Koncové datum pro výpočet rozdílu mezi daty.	Datum 1	Počáteční datum pro výpočet rozdílu mezi daty.
+DAYS360		Spočítá počet dní mezi dvěma daty, přičemž se předpokládá, že rok má 360 dní.	Datum 1	Počáteční datum pro výpočet rozdílu mezi daty.	Datum 2	Koncové datum pro výpočet rozdílu mezi daty.	Typ	Metoda použitá pro výpočet rozdílu: Typ = 0 znamená americkou metodu (NASD), Typ = 1 znamená evropskou metodu.
+DB		Počítá hodnotu odpisu degresivně odpisovaného aktiva za určité období.	Cena	Pořizovací náklady. Počáteční cena aktiva.	Zůstatek	Zůstatková hodnota aktiva na konci doby životnosti.	Životnost	Doba životnosti. Počet období, po které je aktivum používáno (odepisováno).	Období	Období, pro které se odpisy počítají. Musí být použity stejné časové jednotky jako pro hodnotu Životnost.	Měsíc	Počet měsíců v prvním roce odepisování.
+DDB		Počítá hodnotu odpisu dvojitě degresivně odpisovaného aktiva.	Cena	Pořizovací náklady. Počáteční cena aktiva.	Zůstatek	Zůstatková hodnota aktiva na konci doby životnosti.	Životnost	Doba životnosti. Počet období, po které je aktivum používáno (odepisováno).	Období	Počet období, pro něž se počítá výše odpisů. Musí se jednat o stejnou časovou jednotku jako u položky Životnost.	Faktor	Sazba. Sazba, jíž je aktivum odepisováno. F = 2 znamená dvojitě degresivní odpis aktiva
+DEC2BIN		Převádí číslo vyjádřené v desítkové soustavě do soustavy dvojkové	Číslo	Převáděné celé číslo	Míst	Počet použitých míst
+DEC2HEX		Převádí číslo vyjádřené v desítkové soustavě do soustavy šestnáctkové	Číslo	Převáděné celé číslo	Míst	Počet použitých míst
+DEC2OCT		Převádí číslo vyjádřené v desítkové soustavě do soustavy osmičkové	Číslo	Desetinné číslo	Míst	Počet použitých míst
+DEGREES		Převede radiány na stupně	Číslo	Úhel v radiánech
+DELTA		Testuje, zda jsou dvě hodnoty stejné	Číslo 1	První číslo	Číslo 2	Druhé číslo
+DEVSQ		Vrátí součet čtverců odchylek od střední hodnoty výběru	Číslo	Číslo 1, číslo 2, ... je 1 až 30 číselných argumentů, které představují výběr.
+DISC		Vrátí diskontní sazbu cenného papíru	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Cena	Cena	Výkupní_cena	Výkupní hodnota cenného papíru o nominální hodnotě 100 měnových jednotek	Základ	Základ
+DOLLAR		Převádí číslo na text vyjadřující finanční částku.	Hodnota	Hodnota je číslo, adresa buňky obsahující číslo, nebo vzorec, jehož výsledkem je číslo.	Desetinná místa	Desetinná místa. Označuje počet desetinných míst zobrazení.
+DROP		Vynechá určený počet řádků nebo sloupců, které jdou po sobě od začátku nebo konce matice.	Matice	Matice, z níž se mají řádky nebo sloupce vynechat.	Řádky	Počet řádků, které se mají vynechat. Záporná hodnota znamená, že se vynechají řádky od konce matice.	Sloupce	Počet sloupců, které se mají vynechat. Záporná hodnota znamená, že se vynechají sloupce od konce matice.
+EDATE		Vrátí pořadové číslo data, které je o zadaný počet měsíců vpřed nebo vzad proti výchozímu datu	Počáteční datum	Počáteční datum	Měsíce	Počet měsíců před nebo po výchozím datu
+EFFECT		Vypočítá efektivní roční úrokovou sazbu pro nominální úrokovou míru.		Nominální úroková míra		Období. Počet úročených období za rok.
+EOMONTH		Vrátí pořadové číslo posledního dne v měsíci, který bude o zadaný počet měsíců před nebo po výchozím datu	Počáteční datum	Počáteční datum	Měsíce	Počet měsíců před nebo po výchozím datu
+ERF		Vrátí chybovou funkci	Dolní mez	Dolní mez pro výpočet integrálu	Horní mez	Horní mez pro výpočet integrálu
+ERFC		Vrátí doplňkovou chybovou funkci	Dolní mez	Dolní mez pro výpočet integrálu
+EVEN		Zaokrouhlí kladné číslo nahoru a záporné číslo dolů na nejbližší sudé číslo.	Číslo	Číslo, které se má zaokrouhlit nahoru.
+EXACT		Určí, zda jsou dva texty shodné.		První text použitý při porovnání.
+EXP		Vypočte mocninu při základu e.	Číslo	Číslo, jímž se umocní základ e.
+EXPAND		Rozšíří matici na určený počet řádků a sloupců, případně doplní hodnoty.	Matice	Matice, která se má rozšířit.	Řádky	Počet řádků rozšířené matice. Není-li zadán, počet řádků se nezvětší.	Sloupce	Počet sloupců rozšířené matice. Není-li zadán, počet sloupců se nezvětší.	Vyplnit hodnotou	Hodnota, která se má doplnit. Výchozí je #N/A.
+EXPONDIST		Hodnoty exponenciálního rozdělení.	Číslo	Hodnota, pro kterou se má vypočítat exponenciální rozdělení.		Parametr exponenciálního rozdělení.		Kumulace. C=0 vypočítá hustotu pravděpodobnosti, C=1 distribuční funkci.
+FACT		Vypočte faktoriál čísla.	Číslo	Číslo, pro které se má zjistit faktoriál.
+FACTDOUBLE		Vrací dvojitý faktoriál čísla	Číslo	Číslo
+FALSE		Definuje logickou hodnotu jako NEPRAVDA.
+FDIST		Hodnoty F rozdělení pravděpodobnosti.	Číslo	Hodnota, pro kterou se má vypočítat F rozdělení.	Stupně volnosti 1	Počet stupňů volnosti v čitateli funkce.	Stupně volnosti 2	Počet stupňů volnosti ve jmenovateli funkce.
+FILTER		Filtruje matici podle booleovské matice (hodnoty pravda/nepravda).	Oblast	Matice nebo oblast, která se má filtrovat.	Zahrnout	Booleovská matice, jejíž výška nebo šířka je stejná jako u matice.	Prázdný výsledek	Hodnota, která se má vrátit, pokud jsou všechny hodnoty v matici pro zahrnutí prázdné (filtr nic nevrátí).
+FIND		Hledá výskyt jednoho textu uvnitř druhého (s rozlišením velikosti písmen)	Hledaný text	Hledaný text.		Text, ve kterém probíhá hledání.	Pozice	Pozice v textu, od které hledání probíhá.
+FINV		Hodnoty inverzní distribuční funkce F rozdělení.	Číslo	Hodnota pravděpodobnosti, pro kterou se má vypočítat inverzní distribuční funkce F rozdělení.	Stupně volnosti 1	Počet stupňů volnosti v čitateli funkce.	Stupně volnosti 2	Počet stupňů volnosti ve jmenovateli funkce.
+FISHER		Vrátí Fisherovu transformaci.	Číslo	Hodnota, která má být transformována (platí, že -1 < HODNOTA < 1).
+FISHERINV		Vrátí inverzní hodnotu k Fisherově transformaci.	Číslo	Hodnota, která má být transformována zpět.
+FIXED		Naformátuje číslo s použitím pevného počtu desetinných míst a oddělovače tisíců.	Číslo	Číslo, kterému se má nastavit formát.	Desetinná místa	Desetinná místa. Počet zobrazovaných desetinných míst. Výchozí hodnota je 2.	Nerozdělovat tisíce	Oddělovač tisíců. Je-li hodnota 0 nebo je vynechána, použije se oddělovač podle národního prostředí, jinak se nepoužije žádný.
+FLOOR		Zaokrouhlí číslo dolů k nejbližšímu násobku argumentu.	Číslo	Číslo, které se má zaokrouhlit dolů.	Násobek	Číslo, k jehož násobku má být hodnota zaokrouhlena dolů.
+FORECAST		Vrátí hodnotu bodu na lineární regresní přímce	Hodnota	Hodnota X, pro kterou se má vypočítat hodnota Y na regresní přímce.		Matice dat Y.		Matice dat X.
+FORMULATEXT		Vrátí vzorec obsažený v buňce se vzorcem.	Odkaz	Buňka obsahující vzorec.
+FREQUENCY		Vrátí rozdělení četností jako sloupcovou matici.		Matice dat.	Třídy	Matice tříd.
+FV		Budoucí hodnota. Vrátí budoucí hodnotu investice vypočtenou na základě pravidelných a neměnných plateb a neměnné úrokové míry.	Sazba	Úroková sazba za období.		Splátkové období. Počet splátkových období.		Pravidelné platby. Konstantní splátka, která se splácí v období.		Aktuální hodnota. Aktuální hodnota série plateb	Typ	Typ = 1 znamená splátku na začátku období, 0 = splátka na konci období.
+GAMMA		Vrátí hodnotu gama funkce.	Číslo	Hodnota, pro kterou se má vypočítat gama funkce.
+GAMMADIST		Vrátí hodnotu hustoty pravděpodobnosti nebo distribuční funkce pro gama rozdělení.	Číslo	Hodnota, pro kterou se má vypočítat gama rozdělení.	Alfa	Alfa parametr gama rozdělení.		Beta parametr gama rozdělení.	Kumulativní	0 nebo NEPRAVDA vypočítá hustotu pravděpodobnosti, jiná či vynechaná hodnota nebo PRAVDA vypočítá distribuční funkci.
+GAMMAINV		Hodnoty inverzní distribuční funkce gama rozdělení.	Číslo	Pravděpodobnost, pro kterou se má vypočítat inverzní distribuční funkce gama rozdělení.	Alfa	Alfa parametr (tvar) gama rozdělení.		Beta parametr (měřítko) gama rozdělení.
+GAMMALN		Vrátí přirozený logaritmus gama funkce.	Číslo	Hodnota, pro niž se má vypočítat přirozený logaritmus gama funkce.
+GCD		Největší společný dělitel	Celé číslo	Celé číslo 1, celé číslo 2,... jsou celá čísla, pro která se má zjistit největší společný dělitel.
+GEOMEAN		Vrátí geometrický průměr výběru.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty, které představují výběr.
+GESTEP		Testuje, zda je číslo větší než prahová hodnota	Číslo	Testované číslo	Krok	Prahová hodnota
+HARMEAN		Vrátí harmonický průměr výběru.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty, které představují výběr.
+HEX2BIN		Převádí číslo vyjádřené v šestnáctkové soustavě do soustavy dvojkové	Číslo	Převáděné číslo v šestnáctkové soustavě (zadané jako text)	Míst	Počet použitých míst
+HEX2DEC		Převádí číslo vyjádřené v šestnáctkové soustavě do soustavy desítkové	Číslo	Převáděné číslo v šestnáctkové soustavě (zadané jako text)
+HEX2OCT		Převádí číslo vyjádřené v šestnáctkové soustavě do soustavy osmičkové	Číslo	Převáděné číslo v šestnáctkové soustavě (zadané jako text)	Míst	Počet použitých míst
+HLOOKUP		Vyhledá zadanou hodnotu v prvním řádku oblasti a vrátí hodnotu ležící ve stejném sloupci, ale vzdálenou o určený počet řádků.	Kritérium vyhledávání	Hodnota, která se má najít v prvním řádku.	Matice	Matice nebo odkaz na oblast.		Číslo řádku v matici nebo oblasti.	Vyhledávání v seřazené oblasti	Je-li hodnota PRAVDA nebo není zadaná, prohledávaný řádek matice představuje řadu oblastí a musí být vzestupně seřazen.
+HOUR		Vrátí pořadové číslo hodiny v průběhu dne jako celé číslo v rozmezí 0–23.	Číslo	Číslo vnitřně reprezentující čas
+HSTACK		Spojí matice vodorovně do jedné větší.	Matice	První spojovaná matice.
+HYPERLINK		Vytvoří hypertextový odkaz.		Adresa URL, na kterou lze kliknout.	Text buňky	Text, který se v buňce zobrazí.
+IF		Určuje logický test, který se má provést.		Jakákoli hodnota nebo výraz, který může být buď PRAVDA, nebo NEPRAVDA.	Potom	Výsledek funkce, pokud logický test vrátí hodnotu PRAVDA.	Jinak	Výsledek funkce, pokud logický test vrátí hodnotu NEPRAVDA.
+IFERROR		Vrátí hodnotu buňky, pokud nejde o chybu, jinak vrátí zadanou alternativu.	Hodnota	Hodnota, která má být spočítána.	Alternativní hodnota	Alternativa, která má být vrácena, pokud buňka obsahuje chybovou hodnotu.
+IFS		Zkontroluje jednu nebo více podmínek a vrátí hodnotu odpovídající první pravdivé podmínce.		Jakákoli hodnota nebo výraz, který může být buď PRAVDA, nebo NEPRAVDA.	Výsledek	Výsledek funkce, pokud je test PRAVDA.
+INDEX		Vrátí odkaz na buňku ležící v definované oblasti.	Odkaz	Odkaz na oblast.	Řádek	Řádek v oblasti.	Sloupec	Sloupec v oblasti.	Oblast	Číslo oblasti, v níž má ležet průsečík sloupce a řádku, je-li zadáno více oblastí.
+INDIRECT		Vrátí obsah buňky, která je odkazovaná textovým řetězcem.	Odkaz			Styl odkazu: 0 nebo NEPRAVDA znamená styl R1C1, jiná nebo žádná hodnota znamená styl A1.
+INT		Zaokrouhlí číslo směrem dolů na nejbližší celé číslo.	Číslo	Číslo, které se má zaokrouhlit dolů.
+INTERCEPT		Vrátí bod, ve kterém protíná lineární regresní přímka osu Y.		Matice dat Y.		Matice dat X.
+INTRATE		Vrátí úrokovou sazbu plně investovaného cenného papíru	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Investice	Částka investovaná do cenného papíru	Výkupní_cena	Výkupní hodnota cenného papíru o nominální hodnotě 100 měnových jednotek	Základ	Základ
+IPMT		Složená úroková míra. Pro dané období vypočítá výšku úroku z jistiny pro investici s pravidelnými platbami a konstantní úrokovou mírou.	Sazba	Úroková sazba za období.	Období	Počet období. Období, pro které se má zjistit složená úroková míra. P = 1 označuje první období, P = NPER označuje poslední.		Splátkové období. Počet splátkových období.		Aktuální hodnota. Aktuální hodnota série plateb		Budoucí hodnota. Hodnota, které bude dosaženo po poslední platbě.	Typ	Typ = 1 znamená splátku na začátku období, 0 = splátka na konci období.
+IRR		Vrátí vnitřní výnosové procento, tj. výnosnost určitého peněžního toku.	Hodnoty	Pole odkazů na buňky, jejichž obsah odpovídá platbám.	Odhad	Odhad. Předpokládaná hodnota výnosu, která se použije jako výchozí hodnota při iteračním výpočtu.
+ISBLANK		Vrátí PRAVDA, pokud hodnota odkazuje na prázdnou buňku.	Hodnota	Testovaná hodnota.
+ISERROR		Vrátí PRAVDA, je-li hodnota chybovou hodnotou.	Hodnota	Testovaná hodnota.
+ISEVEN		Vrátí PRAVDA, je-li celá část číselné hodnoty sudá.	Hodnota	Testovaná hodnota.
+ISNUMBER		Vrátí PRAVDA, pokud hodnota je číslo.	Hodnota	Testovaná hodnota.
+ISODD		Vrátí PRAVDA, je-li celá část číselné hodnoty lichá.	Hodnota	Testovaná hodnota.
+ISOWEEKNUM		Vypočítá pro zadané datum číslo kalendářního týdne podle normy ISO 8601.	Číslo	Vnitřní číselná reprezentace data.
+ISPMT		Vrátí velikost úroku při konstantní míře amortizace.	Úrok	Úroková sazba pro danou amortizační sazbu.	Období	Počet amortizačních období pro účely výpočtu úroku.	Celkem období	Celkový součet amortizačních období.	Investice	Výše investice.
+ISTEXT		Vrátí PRAVDA, pokud hodnota je text.	Hodnota	Testovaná hodnota.
+LARGE		Vrátí k-tou největší hodnotu výběru.		Matice nebo pole dat výběru.	Pořadí	Pořadí hodnoty.
+LCM		Nejmenší společný násobek	Celé číslo	Celé číslo 1, celé číslo 2,... jsou celá čísla, pro která se má zjistit nejmenší společný násobek.
+LEFT		Vrátí první znak nebo znaky řetězce.		Textový řetězec, ze kterého se má vybrat podřetězec.	Počet	Počet znaků, které se mají vybrat.
+LEN		Vrátí délku textového řetězce.		Text, jehož délka má být určena.
+LET		Funkce LET přiřadí názvy výsledkům výpočtu. To umožňuje ve vzorci ukládat průběžné výpočty a hodnoty nebo definovat názvy. Tyto názvy lze používat pouze v oblasti platnosti funkce LET.	Název 1	První název, který se má přiřadit. Je nutné, aby začínal písmenem. Nelze použít výstup vzorce nebo název, který koliduje se syntaxí oblasti.	Hodnota názvu	Hodnota názvu 1, Hodnota názvu 2, … Hodnota nebo výpočet, které se mají názvu přiřadit.	Výpočet nebo název	Výpočet, který používá všechny názvy funkce LET. Musí se jednat o poslední argument funkce LET. Případně druhý název, jestliže mu chcete přiřadit hodnoty. Pokud je druhý název uveden, stane se povinnými Hodnota názvu 2 a Výpočet nebo název 3.
+LINEST		Vypočte parametry lineární regrese a uloží je do matice.		Matice dat Y.		Matice dat X.	Lineární typ	Je-li typ = 0, vypočítá se popis přímky procházející počátkem souřadnicového systému, jinak se vypočítá popis přímky posunuté v ose y.	Parametr	Pokud se parametr = 0, potom se zjišťuje pouze regresní koeficient, jinak se budou počítat i další hodnoty.
+LN		Vypočte přirozený logaritmus z čísla.	Číslo	Hodnota větší než 0, pro kterou se má zjistit přirozený logaritmus.
+LOG		Vypočítá logaritmus pro daný základ.	Číslo	Hodnota větší než 0, pro kterou se má zjistit logaritmus.	Základ	Základ logaritmu. Pokud není zadán, bere se základ 10.
+LOG10		Vypočte dekadický logaritmus čísla.	Číslo	Hodnota větší než 0, pro kterou se má zjistit logaritmus.
+LOGINV		Hodnoty inverzní distribuční funkce logaritmicko-normálního rozdělení.	Číslo	Hodnota pravděpodobnosti, pro niž má být vypočítána inverzní distribuční funkce logaritmicko-normálního rozdělení.	Střední hodnota	Střední hodnota logaritmicko-normálního rozdělení.		Směrodatná odchylka logaritmicko-normálního rozdělení.
+LOGNORMDIST		Hodnoty logaritmicko-normálního rozdělení.	Číslo	Hodnota, pro niž se má vypočítat logaritmicko-normální rozdělení.	Střední hodnota	Střední hodnota logaritmicko-normálního rozdělení. Pokud je vynechána, použije se 0.		Směrodatná odchylka logaritmicko-normálního rozdělení. Pokud je vynechána, použije se 1.
+LOOKUP		Hledá hodnotu v jednom vektoru porovnáním s hodnotami v druhém vektoru.	Kritérium vyhledávání	Porovnávaná hodnota.	Prohledávaný vektor	Prohledávaný vektor (řádek nebo sloupec).	Výsledný vektor	Vektor (řádek nebo oblast), který obsahuje hledané hodnoty výsledků.
+LOWER		Převede text na malá písmena.		Text, kde se mají všechna velká písmena převést na malá.
+MATCH		Vrátí polohu hledaného prvku v poli.	Kritérium vyhledávání	Porovnávaná hodnota.	Vyhledávací pole	Pole (oblast), ve kterém probíhá hledání.	Typ	Typ může mít hodnotu 1 (první sloupec pole vzestupně), 0 (přesná shoda nebo shoda zástupného výrazu nebo regulárního výrazu) nebo -1 (první sloupec pole sestupně) a určuje kritéria, která budou použita pro účely porovnání.
+MAX		Vrátí maximální hodnotu ze seznamu argumentů.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty, z nichž má být určeno největší číslo.
+MAXA		Vrátí maximální hodnotu ze seznamu argumentů. Text je vyhodnocen jako nula.	Hodnota	Hodnota 1, hodnota2, ... jsou argumenty, z nichž je vybrána největší hodnota.
+MAXIFS		Vrátí maximální hodnotu z oblasti, pro kterou je splněno více kritérií ve více oblastech.	Oblast pro maximum	Oblast, z níž se určí maximum.	Oblast	Oblast 1, oblast 2,... jsou oblasti, pro něž budou vyhodnocena daná kritéria.	Kritéria	Kritéria 1, kritéria 2,... jsou kritéria, která se mají použít pro dané oblasti.
+MDETERM		Vrací determinant matice.	Matice	Matice, pro kterou se zjišťuje determinant.
+MEDIAN		Vrátí medián pro daný výběr.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty, které představují výběr.
+MID		Vrátí podřetězec z textového řetězce.		Textový řetězec, ze kterého se má vybrat podřetězec.	Začátek	Pozice, od které se má začít s výběrem podřetězce.	Počet	Počet znaků, které bude podřetězec obsahovat.
+MIN		Vrátí minimální hodnotu ze seznamu argumentů.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty, z nichž má být určeno nejmenší číslo.
+MINA		Vrátí minimální hodnotu ze seznamu argumentů. Text je vyhodnocen jako nula.	Hodnota	Hodnota 1, hodnota2, ... jsou argumenty, z nichž je vybrána nejmenší hodnota.
+MINIFS		Vrátí minimální hodnotu z oblasti, pro kterou je splněno více kritérií ve více oblastech.	Oblast pro minimum	Oblast, z níž se určí minimum.	Oblast	Oblast 1, oblast 2,... jsou oblasti, pro něž budou vyhodnocena daná kritéria.	Kritéria	Kritéria 1, kritéria 2,... jsou kritéria, která se mají použít pro dané oblasti.
+MINUTE		Pro hodnotu času vrátí pořadové číslo minuty jako celé číslo v rozsahu 0–59.	Číslo	Číslo vnitřně reprezentující čas.
+MINVERSE		Vrátí inverzní matici k zadané.	Matice	Matice, která má být invertována.
+MIRR		Modifikovaná funkce IRR pro sérii periodických datových toků.	Hodnoty	Pole odkazů na buňky jejichž obsah odpovídá platbám.	Úrok investice	Úroková sazba pro investice (záporné hodnoty v poli).	Reinvestice	Úroková sazba pro reinvestice (kladné hodnoty v poli).
+MMULT		Součin matic. Vrátí součin dvou matic.	Matice 1	První matice pro součin matic.	Matice 2	Druhá matice, která má stejný počet řádků jako je počet sloupců v první matici.
+MOD		Vypočte zbytek po dělení čísla.	Dělenec	Číslo, které se bude dělit.	Dělitel	Číslo, jímž se bude dělenec dělen.
+MODE		Vrátí nejčastěji se vyskytující hodnotu ve výběru.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty, které představují výběr.
+MONTH		Pro zadané datum vrátí pořadové číslo měsíce v roce jako celé číslo v rozmezí 1–12.	Číslo	Vnitřní číselná reprezentace data.
+MROUND		Vrátí číslo zaokrouhlené na zadaný násobek	Číslo	Číslo k zaokrouhlení	Násobek	Násobek, na který chcete číslo zaokrouhlit
+MULTINOMIAL		Vrátí koeficienty polynomu zadaných čísel	Číslo	Číslo nebo seznam čísel, pro které chcete zjistit koeficienty polynomu
+MUNIT		Vrátí jednotkovou matici určené velikosti.	Rozměry	Velikost jednotkové matice.
+NEGBINOMDIST		Hodnoty negativního binomického rozdělení.		Počet neúspěšných pokusů v sérii.		Počet úspěšných pokusů v sérii.		Pravděpodobnost úspěšného pokusu.
+NETWORKDAYS		Vrátí počet pracovních dní mezi dvěma daty s použitím argumentů, které určují dny víkendu a data svátků.	Počáteční datum	Počáteční datum pro výpočet.	Koncové datum	Koncové datum pro výpočet.	Seznam dat	Volitelná množina jednoho nebo více dat, která budou považována za svátky.
+NOMINAL		Počítá nominální roční úrokovou sazbu.	Skutečná úroková míra	Skutečná úroková míra	Počet období	Období. Počet úročených období za rok.
+NORMDIST		Hodnoty normálního rozdělení.	Číslo	Hodnota, pro kterou se má vypočítat normální rozdělení.	Střední hodnota	Střední hodnota normálního rozdělení.		Směrodatná odchylka normálního rozdělení.		0 nebo NEPRAVDA vypočítá hustotu pravděpodobnosti, jiná či vynechaná hodnota nebo PRAVDA vypočítá distribuční funkci.
+NORMINV		Hodnoty inverzní distribuční funkce normálního rozdělení.	Číslo	Hodnota pravděpodobnosti, pro niž se má vypočítat inverzní distribuční funkce normálního rozdělení.	Střední hodnota	Střední hodnota normálního rozdělení.		Směrodatná odchylka normálního rozdělení.
+NORMSDIST		Hodnoty distribuční funkce normovaného normálního rozdělení.	Číslo	Hodnota, pro niž se má vypočítat distribuční funkce normovaného normálního rozdělení.
+NORMSINV		Hodnoty inverzní distribuční funkce normovaného normálního rozdělení.	Číslo	Hodnota pravděpodobnosti, pro niž se má vypočítat inverzní distribuční funkce normovaného normálního rozdělení.
+NOT		Vrátí logickou negaci argumentu.	Logická hodnota	Výraz, který může být buď PRAVDA, nebo NEPRAVDA.
+NOW		Vrátí aktuální čas počítače.
+NPER		Počet období. Zjišťuje počet úročených období pro investici založenou na pravidelných neměnných platbách a konstantní úrokové míře.	Sazba	Úroková sazba za období.		Pravidelné platby. Konstantní splátka, která se splácí v období.		Aktuální hodnota. Aktuální hodnota série plateb		Budoucí hodnota. Hodnota, které bude dosaženo po poslední platbě.	Typ	Typ = 1 znamená splátku na začátku období, 0 = splátka na konci období.
+NPV		Vrátí čistou hodnotu investice na základě řady pravidelných peněžních toků a při stanovené diskontní sazbou.	Sazba	Diskontní sazba vztažená k úročenému období.	Hodnota	Hodnota 1, hodnota 2,... jsou argumenty, které reprezentují splátky a příjmy.
+NUMTOBASE		Převádí kladné celé číslo na text vyjadřující číslo v číselné soustavě podle zadání.	Číslo	Číslo, které má být převedeno.	Soustava	Základ číselné soustavy pro převod - musí být v rozsahu 2 - 36.	Minimální délka	Je-li text kratší než zadaná délka, doplní se zleva nulami.
+OCT2BIN		Převádí číslo vyjádřené v osmičkové soustavě do dvojkové soustavy	Číslo	Převáděné číslo v osmičkové soustavě (zadané jako text)	Míst	Počet použitých míst
+OCT2DEC		Převádí číslo vyjádřené v osmičkové soustavě do soustavy desítkové	Číslo	Převáděné číslo v osmičkové soustavě (zadané jako text)
+OCT2HEX		Převádí číslo vyjádřené v osmičkové soustavě do soustavy šestnáctkové	Číslo	Převáděné číslo v osmičkové soustavě (zadané jako text)	Míst	Počet použitých míst
+ODD		Zaokrouhlí kladné číslo nahoru a záporné číslo dolů na nejbližší liché číslo.	Číslo	Číslo, které se má zaokrouhlit nahoru.
+OFFSET		Vrací adresu buňky, která je posunuta o určitý počet řádků a sloupců od výchozího bodu.	Odkaz	Výchozí bod.	Řádky	Počet řádků posunu nahoru nebo dolů.	Sloupce	Počet sloupců posunu vlevo nebo vpravo.	Výška	Výška posunutého odkazu.	Šířka	Šířka posunutého odkazu.
+OR		Vrátí PRAVDA, pokud je argument PRAVDA.	Logická hodnota	Logická hodnota 1, logická hodnota 2,... jsou podmínky, které se testují a které vrací buď hodnotu PRAVDA, nebo NEPRAVDA.
+PEARSON		Vrátí Pearsonův korelační koeficient.		První matice.		Druhá matice.
+PERCENTILE		Vrátí hodnotu k-tého percentilu výběru.		Matice nebo pole dat výběru.	Alfa	Hodnota percentilu z uzavřeného intervalu od 0 do 1.
+PERCENTRANK		Vrátí pořadí hodnoty výběru vyjádřené procentuální částí.		Matice nebo pole dat výběru.	Hodnota	Hodnota, jejíž pořadí se má určit.	Číslice	Počet číslic vrácené procentuální hodnoty: pokud není zadán, použije se hodnota 3.
+PERMUT		Vrátí počet variací bez opakování pro zadaný počet prvků.	Počet 1	Celkový počet prvků.	Počet 2	Počet prvků vybraných pro variaci.
+PERMUTATIONA		Vrátí počet variací s opakováním pro zadaný počet prvků.	Počet 1	Celkový počet prvků.	Počet 2	Počet prvků vybraných pro variaci.
+PHI		Hodnoty hustoty pravděpodobnosti normovaného normálního rozdělení.	Číslo	Hodnota, pro niž se má vypočítat normované normální rozdělení.
+PI		Vrátí hodnotu čísla Pi.
+PMT		Pravidelné platby. Počítá výši periodické konstantní platby při konstantní úrokové míře.	Sazba	Úroková sazba za období.		Splátkové období. Počet splátkových období.		Aktuální hodnota. Aktuální hodnota série plateb		Budoucí hodnota. Hodnota, které bude dosaženo po poslední platbě.	Typ	Typ = 1 znamená splátku na začátku období, 0 = splátka na konci období.
+POISSON		Vrátí Poissonovo rozdělení.	Číslo	Hodnota, pro niž se má vypočítat Poissonovo rozdělení.	Střední hodnota	Střední hodnota Poissonova rozdělení.	Kumulativní	0 nebo NEPRAVDA vypočítá hustotu pravděpodobnosti, jiná či vynechaná hodnota nebo PRAVDA vypočítá distribuční funkci.
+POWER		Vrátí a^b, základ a umocněný na exponent b.	Základ	Základ a výrazu a^b.		Exponent b výrazu a^b.
+PPMT		Vrátí podíl základní jistiny v anuitní splátce za dané období při pravidelných platbách a konstantní úrokové sazbě.	Sazba	Úroková míra za období.	Období	Období. Období, pro které má být vypočten podíl. Per = 1 odpovídá prvnímu období, P = NPER poslednímu.		Platební období. Celkový počet období, po které probíhá splácení.		Současná hodnota, nebo hodnota vyjadřující současnou hodnotu anuity.		Budoucí hodnota. Hodnota, jíž bude dosaženo po poslední platbě.	Typ	Typ = 1 znamená splátku na začátku období, 0 = splátka na konci období.
+PRICE		Vrátí cenu cenného papíru o nominální hodnotě 100 měnových jednotek, ze kterého je úrok placen v pravidelných termínech	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Sazba	Úroková sazba	Výnos	Roční výnos cenného papíru	Výkupní_cena	Výkupní hodnota cenného papíru o nominální hodnotě 100 měnových jednotek	Frekvence	Počet plateb v roce	Základ	Základ
+PRICEDISC		Vrátí cenu diskontního cenného papíru o nominální hodnotě 100 měnových jednotek	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Diskontní_sazba	Diskontní sazba cenného papíru	Výkupní_cena	Výkupní hodnota cenného papíru o nominální hodnotě 100 měnových jednotek	Základ	Základ
+PRICEMAT		Vrátí cenu cenného papíru o nominální hodnotě 100 měnových jednotek, ze kterého je úrok placen k datu splatnosti	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Emise	Datum vydání cenného papíru	Sazba	Úroková sazba	Výnos	Roční výnos cenného papíru	Základ	Základ
+PROB		Vrátí diskrétní pravděpodobnost toho, zda hodnoty leží uvnitř intervalu.		Matice dat výběru.	Pravděpodobnost	Pole s hodnotami pravděpodobností, které odpovídají datům.	Začátek	Dolní mez intervalu hodnot, pro který se má zjistit pravděpodobnost.	Konec	Horní mez intervalu hodnot, pro který se má zjistit pravděpodobnost.
+PRODUCT		Vynásobí parametry.	Číslo	Číslo 1, číslo 2,... jsou argumenty, které se mají vynásobit.
+PROPER		Převede první písmena všech slov na velká.		Text, kde se mají všechna první písmena slov převést na velká.
+PV		Současná hodnota. Určuje současnou hodnotu investice.	Sazba	Úroková sazba za období.		Splátkové období. Počet splátek při ročním splácení.		Pravidelná splátka. Výše jednotlivé splátky.		Budoucí hodnota. Hodnota, které bude dosaženo po poslední splátce.	Typ	Typ = 1 znamená splátku na začátku období, 0 = splátka na konci období.
+QUARTILE		Vrátí hodnotu kvartilu výběru.		Matice nebo pole dat výběru.	Typ	Typ kvartilu (0 = MIN, 1 = 25%, 2 = 50%, 3 = 75%, 4 = MAX).
+QUOTIENT		Vrací celočíselnou část po vydělení	Čitatel	Dělenec	Jmenovatel	Dělitel
+RADIANS		Převede stupně na radiány	Číslo	Úhel ve stupních.
+RAND		Vrátí náhodné číslo mezi 0 a 1.
+RANDARRAY		Vygeneruje matici náhodných čísel mezi dvěma hodnotami mezí.	Řádky	Počet řádků, které se mají vrátit.	Sloupce	Počet sloupců, které se mají vrátit.		Dolní mez generovaných čísel.		Horní mez generovaných čísel.	Celá čísla	Vrátí celočíselné (PRAVDA) nebo desetinné (NEPRAVDA) hodnoty.
+RANDBETWEEN		Vrátí náhodné celé číslo mezi hodnotami Dolní mez a Horní mez (včetně hodnot mezí)	Dolní mez	Nejmenší celé číslo, které lze vrátit	Horní mez	Největší celé číslo, které lze vrátit
+RANK		Vrátí pořadí hodnoty výběru.	Hodnota	Hodnota, jejíž pořadí se má určit.		Matice nebo pole dat výběru.	Typ	Pořadí: 0 nebo prázdné znamená sestupně, jiná hodnota než 0 znamená vzestupně.
+RATE		Počítá úrokovou sazbu investice s pravidelnými platbami.		Splátkové období. Počet splátkových období.		Pravidelné platby. Konstantní splátka, která se splácí v období.		Aktuální hodnota. Aktuální hodnota série plateb		Budoucí hodnota. Hodnota, které bude dosaženo po poslední platbě.	Typ	Typ = 1 znamená splátku na začátku období, 0 = splátka na konci období.	Odhad	Odhad úrokové sazby použitý pro další iterace výpočtu.
+RECEIVED		Vrátí částku vyplacenou k datu splatnosti plně investovaného cenného papíru	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Investice	Částka investovaná do cenného papíru	Diskontní_sazba	Diskontní sazba cenného papíru	Základ	Základ
+REPLACE		Nahradí část textu jiným řetězcem.		Text, ve kterém je třeba nahradit některé znaky.	Pozice	Pozice, od které má dojít k nahrazení.	Délka	Počet znaků, které se mají nahradit.	Nový text	Text, který se má vložit.
+REPT		Opakuje řetězec tolikrát, kolikrát je zadáno v argumentu funkce.		Text, který se má opakovat.	Počet	Počet opakování řetězce.
+RIGHT		Vrátí poslední znak nebo znaky řetězce.		Textový řetězec, ze kterého se má vybrat podřetězec.	Počet	Počet znaků, které se mají vybrat.
+ROMAN		Převede číslo do vyjádření římskými číslicemi.	Číslo	Číslo, které se má vyjádřit římskými číslicemi, musí být v rozsahu 0 - 3999.	Režim	Čím vyšší je tato hodnota, tím jednodušší bude zápis výsledného římského čísla. Hodnota musí být v rozsahu 0 - 4.
+ROUND		Zaokrouhlí číslo na definovaný počet míst.	Číslo	Číslo, které má být zaokrouhleno.	Počet	Počet míst, na které má být číslo zaokrouhleno.
+ROUNDDOWN		Zaokrouhlí číslo směrem dolů na definovaný počet míst.	Číslo	Číslo, které se má zaokrouhlit dolů.	Počet	Počet míst, na které se má číslo zaokrouhlit.
+ROUNDUP		Zaokrouhlí číslo směrem nahoru na definovaný počet míst.	Číslo	Číslo, které se má zaokrouhlit nahoru.	Počet	Počet míst, na které má být číslo zaokrouhleno.
+ROW		Vrátí číslo řádku zadané adresy.	Odkaz	Odkaz na buňku nebo oblast.
+ROWS		Vrátí počet řádků v odkazované oblasti nebo matici.	Matice	Matice (odkaz na oblast), pro kterou se má určit počet řádků.
+RSQ		Vrátí druhou mocninu Pearsonova korelačního koeficientu.		Matice dat Y.		Matice dat X.
+SEARCH		Hledá výskyt jednoho textu uvnitř druhého (bez rozlišení velikosti písmen).	Hledaný text	Hledaný text.		Text, ve kterém probíhá hledání.	Pozice	Pozice v textu, od které hledání probíhá.
+SEC		Vrátí sekans úhlu. SEC(x)=1/COS(x)	Úhel	Úhel (v radiánech), pro který má být vypočítán sekans.
+SECH		Vrátí hyperbolický sekans hyperbolického úhlu. SECH(x)=1/COSH(x)	Úhel	Hyperbolický úhel (v radiánech), pro který má být vypočítán hyperbolický sekans.
+SECOND		Pro zadaný čas vrátí pořadové číslo sekundy v minutě jako celé číslo v rozmezí 0–59.	Číslo	Hodnota interního času.
+SEQUENCE		Vygeneruje matici s posloupností čísel, například 1, 2, 3, 4.	Řádky	Počet řádků, které se mají vrátit.	Sloupce	Počet sloupců, které se mají vrátit.	Začátek	První číslo posloupnosti.	Krok	Číslo, které se má připočítat ke každé následující hodnotě v matici.
+SERIESSUM		Vrátí součet mocninné řady		Nezávislá proměnná mocninné řady		Počáteční mocnina hodnoty X		Hodnota, o kterou se bude zvyšovat argument N pro každý člen řady	Koeficienty	Množina koeficientů, kterými budou mocniny proměnné X vynásobeny
+SIGN		Vrátí znaménko čísla.	Číslo	Číslo, u kterého má být určeno znaménko.
+SIN		Vrátí sinus čísla.	Číslo	Velikost úhlu, pro který má být zjištěn sinus, v radiánech.
+SINH		Vrátí hyperbolický sinus čísla.	Číslo	Hodnota, pro kterou má být zjištěn hyperbolický sinus.
+SLN		Vypočítá lineární odpisy aktiva za dané období.	Cena	Pořizovací náklady. Počáteční cena aktiva.	Zůstatek	Zůstatková hodnota aktiva na konci doby životnosti.	Životnost	Doba životnosti. Počet období, po které je aktivum používáno (odepisováno).
+SLOPE		Vrátí směrnici lineární regresní přímky.		Matice dat Y.		Matice dat X.
+SMALL		Vrátí k-tou nejmenší hodnotu výběru.		Matice nebo pole dat výběru.	Pořadí	Pořadí hodnoty.
+SORT		Seřadí obsah oblasti nebo matice.	Oblast	Oblast nebo matice, která se má seřadit.	Index řazení	Číslo označující řádek nebo sloupec, podle kterého se má řadit.	Pořadí řazení	Číslo udávající požadované pořadí řazení; 1 značí vzestupné pořadí (výchozí), -1 sestupné pořadí.	Podle sloupce	Logická hodnota udávající požadovaný směr řazení; NEPRAVDA značí řazení podle řádku (výchozí), PRAVDA podle sloupce.
+SORTBY		Seřadí obsah oblasti nebo matice podle hodnot v jiné oblasti nebo matici.	Seřadit oblast	Matice nebo oblast, která se má seřadit.	Seřadit podle oblasti	Oblast 1, oblast 2,... jsou matice nebo oblasti, podle kterých se má řadit.	Pořadí řazení	Pořadí 1, pořadí 2,... jsou pořadí, která se mají pro řazení použít. 1 značí vzestupné, -1 sestupné. Výchozím je vzestupné.
+SQRT		Vrátí druhou odmocninu čísla.	Číslo	Kladná hodnota, pro kterou bude vypočítaná druhá odmocnina.
+SQRTPI		Vrátí druhou odmocninu čísla vynásobeného číslem pí	Číslo	Číslo, kterým je PI vynásobeno
+STANDARDIZE		Převede náhodnou veličinu na normalizovanou hodnotu.	Číslo	Hodnota, která se má normalizovat.	Střední hodnota	Střední hodnota pro normalizaci.		Směrodatná odchylka pro normalizaci.
+STDEV		Vrátí odhad směrodatné odchylky výběru.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty, které představují výběr ze základního souboru.
+STDEVA		Vrátí odhad směrodatné odchylky výběru. Text je vyhodnocen jako nula.	Hodnota	Hodnota 1, hodnota 2, ... jsou argumenty představující výběr z celého základního souboru.
+STDEVP		Vypočítá směrodatnou odchylku základního souboru.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty, které představují základní soubor.
+STDEVPA		Vypočítá směrodatnou odchylku základního souboru. Text je vyhodnocen jako nula.	Hodnota	Hodnota 1, hodnota 2, ... jsou argumenty popisující základní soubor.
+SUBSTITUTE		Nahradí výskyt textu v řetězci novým textem.		Text, ve kterém dojde k náhradě podřetězce.	Hledaný text	Podřetězec, který bude (i opakovaně) nahrazen.	Nový text	Nový text, kterým se provede náhrada.	Výskyt	Kolikátý výskyt původního textu se má nahradit.
+SUBTOTAL		Vypočítá v sešitu mezisoučty.	Funkce	Číslo funkce. Číslo ze seznamu dostupných funkcí Total, Max, ...	Oblast	Oblast buněk, která se má vyhodnotit.
+SUM		Vrátí součet všech argumentů.	Číslo	Číslo 1, číslo 2,... jsou argumenty, jejichž součet se má zjistit.
+SUMIF		Sečte argumenty, které vyhovují podmínce.	Oblast	Oblast, která se má vyhodnotit podle zadaných kritérií.	Kritérium	Kritérium, která se má pro oblast použít.	Oblast pro součet	Oblast, z níž se mají sečíst hodnoty.
+SUMIFS		Sečte hodnoty buněk v oblasti, pro kterou je splněno více kritérií ve více oblastech.	Oblast pro součet	Oblast, z níž se mají sečíst hodnoty.	Oblast	Oblast 1, oblast 2,... jsou oblasti, pro něž budou vyhodnocena daná kritéria.	Kritéria	Kritéria 1, kritéria 2,... jsou kritéria, která se mají použít pro dané oblasti.
+SUMPRODUCT		(Skalární součin) Vrátí součet součinů prvků jednotlivých matic.	Matice	Matice1, matice 2,... jsou matice, jejichž prvky se násobí.
+SUMSQ		Vrátí součet druhých mocnin argumentů.	Číslo	Číslo 1, číslo 2,... jsou argumenty, pro něž se má zjistit součet druhých mocnin.
+SUMX2MY2		Vrátí součet rozdílu čtverců dvou matic.	Matice X	První matice.	Matice Y	Druhá matice.
+SUMX2PY2		Vrátí součet součtu čtverců dvou matic.	Matice X	První matice.	Matice Y	Druhá matice.
+SUMXMY2		Vrátí součet kvadratických rozdílů čtverců dvou matic.	Matice X	První matice.	Matice Y	Druhá matice.
+SWITCH		Porovná výraz se seznamem dvojic hodnot a výsledků a vrátí výsledek odpovídající první hodnotě, která je rovna zadanému výrazu. Jestliže výraz žádné hodnotě neodpovídá, vrátí se výchozí výsledek, pokud je umístěn v seznamu parametrů jako poslední položka bez hodnoty.	Výraz	Hodnota, která se porovná s parametry hodnota1...hodnotaN (N ≤ 127)	Hodnota	Hodnota, která se porovná s výrazem. Není-li zadán výsledek, jako výchozí výsledek se vrátí hodnota.	Výsledek	Hodnota, která se má vrátit, pokud odpovídá argumentu hodnota shodujícím se s výrazem.
+SYD		Vrátí hodnotu degresivního odpisu aktiva pro určené období.	Cena	Pořizovací náklady. Počáteční cena aktiva.	Zůstatek	Zůstatková hodnota aktiva na konci doby životnosti.	Životnost	Doba životnosti. Počet období, po které je aktivum používáno (odepisováno).	Období	Počet období, pro něž se počítá výše odpisů. Musí se jednat o stejnou časovou jednotku jako u položky Životnost.
+T		Vrátí hodnotu, pokud je to text, jinak prázdný řetězec.	Hodnota	Hodnota, která má být ověřena a vrácena, pokud je textová.
+TAKE		Vrátí určený počet řádků nebo sloupců, které jdou po sobě od začátku nebo konce matice.	Matice	Matice, z níž se mají řádky nebo sloupce převzít.	Řádky	Počet řádků, které se mají převzít. Záporná hodnota znamená, že se převezmou řádky od konce matice.	Sloupce	Počet sloupců, které se mají převzít. Záporná hodnota znamená, že se převezmou sloupce od konce matice.
+TAN		Vrátí tangens čísla.	Číslo	Velikost úhlu, pro který má být zjištěn tangens, v radiánech.
+TANH		Vrátí hyperbolický tangens čísla.	Číslo	Hodnota, pro kterou má být zjištěn hyperbolický tangens.
+TDIST		Vrátí t rozdělení.	Číslo	Hodnota, pro niž se má vypočítat t rozdělení.	Stupně volnosti	Počet stupňů volnosti t rozdělení.	Režim	Režim = 1 určuje jednostranné rozdělení, Režim = 2 dvoustranné rozdělení.
+TEXTAFTER		Vrátí text, který se vyskytuje za daným podřetězcem nebo oddělovačem.		Původní text.	Oddělovač	Oddělovač. Lze zadat více oddělovačů.	Číslo instance	Instance oddělovače, po které se má text extrahovat. Výchozí je 1. Záporné číslo znamená počítání od konce.
+TEXTBEFORE		Vrátí text, který se vyskytuje před daným podřetězcem nebo oddělovačem.		Původní text.	Oddělovač	Oddělovač. Lze zadat více oddělovačů.	Číslo instance	Instance oddělovače, před kterou se má text extrahovat. Výchozí je 1. Záporné číslo znamená počítání od konce.
+TEXTJOIN		Spojí několik textových řetězců do jednoho, jako argumenty lze zadávat oblasti buněk. Mezi řetězce se vloží oddělovač.	Oddělovač	Textový řetězec použitý jako oddělovač.	Přeskočit prázdné buňky	Pokud je PRAVDA, prázdné buňky budou ignorovány.		Slučovaný text nebo oblasti buněk.
+TEXTSPLIT		Rozdělí text podle zadaného oddělovače na matici více buněk.		Text, který se má rozdělit.	Oddělovač sloupců	Text, který odděluje sloupce. Oddělovačů lze zadat více.	Oddělovač řádků	Text, který odděluje řádky. Oddělovačů lze zadat více.	Ignorovat prázdné	Nastavte na PRAVDA, nechcete-li, aby po sobě následující oddělovače vytvářely prázdné buňky. Výchozí je NEPRAVDA.	Režim porovnávání	Nastavte na 1, chcete-li při porovnávání ignorovat velikost písmen. Výchozí je 0.	Vyplnit hodnotou	Hodnota, která se má doplnit. Výchozí je #N/A.
+TIME		Vrátí číselné vyjádření času na základě zadaných hodnot hodina, minuta, sekunda.	Hodina	Celé číslo v rozsahu 0 až 23 reprezentující hodinu.	Minuta	Celé číslo v rozsahu 0 až 59 reprezentující minutu.	Sekunda	Celé číslo pro sekundy.
+TIMEVALUE		Vrátí vnitřní číselnou reprezentaci času pro text v některém z možných formátů času.		Text v uvozovkách, který obsahuje časový údaj v některém z formátů času používaných v %PRODUCTNAME.
+TINV		Hodnoty inverzní distribuční funkce t rozdělení.	Číslo	Hodnota pravděpodobnosti, pro niž se má vypočítat inverzní distribuční funkce t rozdělení.	Stupně volnosti	Počet stupňů volnosti t rozdělení.
+TOCOL		Transformuje matici na jediný sloupec.	Matice	Oblast nebo matice, která se má vrátit jako jediný sloupec.	Ignorovat	Zda se mají ignorovat určité typy hodnot. 0 nebo vynecháno - ponechat všechny hodnoty (výchozí), 1 - ignorovat prázdné buňky, 2 - ignorovat buňky s chybou, 3 - ignorovat prázdné buňky a buňky s chybou.	Procházet po sloupcích	Způsob procházení matice. NEPRAVDA nebo vynecháno (výchozí) - matice se bude procházet po řádcích. PRAVDA - matice se bude procházet po sloupcích.
+TODAY		Vrátí aktuální datum počítače.
+TOROW		Transformuje matici na jediný řádek.	Matice	Oblast nebo matice, která se má vrátit jako jediný řádek.	Ignorovat	Zda se mají ignorovat určité typy hodnot. 0 nebo vynecháno - ponechat všechny hodnoty (výchozí), 1 - ignorovat prázdné buňky, 2 - ignorovat buňky s chybou, 3 - ignorovat prázdné buňky a buňky s chybou.	Procházet po sloupcích	Způsob procházení matice. NEPRAVDA nebo vynecháno (výchozí) - matice se bude procházet po řádcích. PRAVDA - matice se bude procházet po sloupcích.
+TRANSPOSE		Transpozice matice. Zamění řádky a sloupce matice.	Matice	Matice, ve které se mají prohodit řádky se sloupci.
+TRIM		Odstraní nadbytečné mezery z textu.		Text, ve kterém se mají smazat nadbytečné mezery mezi slovy.
+TRUE		Vrátí logickou hodnotu PRAVDA.
+TRUNC		Odřízne desetinná místa.	Číslo	Číslo, kterému má být odstraněna část za desetinnou čárkou.	Počet	Počet míst za desetinnou čárkou, která se mají odříznout.
+TTEST		Vypočítá t-test.		První matice.		Druhá matice.	Režim	Režim = 1 určuje jednostranné rozdělení, Režim = 2 dvoustranné rozdělení	Typ	Typ t-testu.
+UNIQUE		Vrátí z oblasti nebo matice seznam jedinečných hodnot.	Matice	Oblast nebo matice, ze které se mají jedinečné hodnoty vrátit.	Podle sloupce	Logická hodnota určující, jak se mají data porovnávat: PRAVDA – porovnají se data mezi sloupci. NEPRAVDA nebo vynecháno (výchozí) – porovnají se data mezi řádky.	Jedinečnost	Logická hodnota určující, jaké hodnoty jsou považovány za jedinečné: PRAVDA – vrátí hodnoty, které se vyskytují pouze jednou. NEPRAVDA nebo vynecháno (výchozí) – vrátí všechny navzájem odlišné hodnoty v oblasti nebo matici.
+UPPER		Převede text na velká písmena.		Text, kde se mají všechna malá písmena převést na velká.
+VALUE		Převede text na číslo.		Text, který se má převést na číslo.
+VAR		Vypočítá odhad rozptylu výběru.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty, které představují výběr ze základního souboru.
+VARA		Vrátí odhad rozptylu výběru. Text je vyhodnocen jako nula.	Hodnota	Hodnota 1, hodnota 2, ... jsou argumenty představující výběr ze základního souboru.
+VARP		Vypočítá rozptyl základního souboru.	Číslo	Číslo 1, číslo 2, ... jsou číselné argumenty, které představují základní soubor.
+VARPA		Vrátí rozptyl základního souboru. Text je vyhodnocen jako nula.	Hodnota	Hodnota 1, hodnota 2, ... jsou argumenty, které představují základní soubor.
+VDB		Vrátí hodnotu odpisu za určité období.	Cena	Výchozí cena aktiva.	Zůstatek	Zůstatková hodnota aktiva na konci doby životnosti.	Životnost	Doba životnosti. Počet období, po které je aktivum používáno (odepisováno).	Začátek	Začátek. První období odpisu ve stejné časové jednotce, jakou má hodnota Životnost.	Konec	Konec. Poslední období odpisu ve stejné časové jednotce, jakou má hodnota Životnost.	Faktor	Míra snižování odpisů. Je-li Faktor = 2, je použit dvojnásobně degresivní odpis aktiva.	BezPřechodu	BezPřechodu = 0 označuje přechod z degresivního na lineární odepisování, BezPřechodu = 0 znamená, že přechod nenastane.
+VLOOKUP		Vyhledá zadanou hodnotu v levém sloupci oblasti a vrátí hodnotu ležící ve stejném řádku, ale vzdálenou o určený počet sloupců.	Kritérium vyhledávání	Hodnota hledaná v prvním sloupci.	Matice	Matice nebo odkaz na oblast.		Číslo sloupce v oblasti.	Vyhledávání v seřazené oblasti	Je-li hodnota PRAVDA nebo není zadaná, prohledávaný sloupec matice představuje řadu oblastí a musí být vzestupně seřazen.
+VSTACK		Spojí matice svisle do jedné větší.	Matice	První spojovaná matice.
+WEEKDAY		Vrátí pro zadané datum den v týdnu jako celé číslo.	Číslo	Vnitřní číselná reprezentace data.	Typ	Určuje počátek týdne a použitý typ výpočtu.
+WEEKNUM		Vrátí číslo kalendářního týdne pro zadané datum.	Číslo	Vnitřní číselná reprezentace data.	Režim	Určuje první den v týdnu a začátek týdne 1.
+WEIBULL		Vrátí hodnoty Weibullova rozdělení.	Číslo	Hodnota, pro niž se má vypočítat Weibullovo rozdělení.	Alfa	Alfa parametr Weibullova rozdělení.		Beta parametr Weibullova rozdělení.		Kumulace. C=0 vypočítá hustotu pravděpodobnosti, C=1 distribuční funkci.
+WORKDAY		Vrátí pořadové číslo data o zadaný počet pracovních dní vpřed nebo vzad proti výchozímu datu	Počáteční datum	Počáteční datum	Dny	Počet pracovních dnů před nebo po počátečním datu	Svátky	Seznam dat volných dní (významné dny, svátky apod.)
+WRAPCOLS		Zalomí zadaný řádek nebo sloupec hodnot do sloupců, a to podle určeného počtu prvků, a vytvoří z nich novou matici.	Oblast	Oblast, která se má zalomit.	Počet pro zalomení	Maximální počet hodnot každého sloupce.	Vyplnit hodnotou	Hodnota, která se má doplnit. Výchozí je #N/A.
+WRAPROWS		Zalomí zadaný řádek nebo sloupec hodnot do řádků, a to podle určeného počtu prvků, a vytvoří z nich novou matici.	Oblast	Oblast, která se má zalomit.	Počet pro zalomení	Maximální počet hodnot každého řádku.	Vyplnit hodnotou	Hodnota, která se má doplnit. Výchozí je #N/A.
+XIRR		Vrátí vnitřní výnosnost pro neperiodický harmonogram plateb	Hodnoty	Hodnoty	Data	Harmonogram dat plateb	Odhad	Odhad
+XLOOKUP		Rozšířené vyhledávání podle řádku a odkazování na určené buňky.	Kritérium vyhledávání	Hodnota hledaná v prvním sloupci.	Prohledávaná matice	Matice nebo oblast, která se má prohledat.	Výsledná matice	Matice nebo oblast, která se má vrátit.	Výsledek při nenalezení	Je-li zadáno, vrátí zadaný text, v opačném případě vrátí #N/A.	Režim porovnávání		Režim vyhledávání
+XMATCH		Určuje relativní pozici v matici nebo oblasti buněk po porovnání hodnot.	Kritérium vyhledávání	Porovnávaná hodnota.	Prohledávaná matice	Matice nebo oblast, která se má prohledat.	Režim porovnávání		Režim vyhledávání
+XNPV		Vrátí čistou současnou hodnotu pro harmonogram plateb	Sazba	Úroková sazba	Hodnoty	Hodnoty	Data	Harmonogram dat plateb
+XOR		Vrátí PRAVDA, pokud je výsledkem vyhodnocení lichého počtu parametrů PRAVDA.	Logická hodnota	Logická hodnota 1, logická hodnota 2,... jsou podmínky, které se testují a které vrací buď hodnotu PRAVDA, nebo NEPRAVDA.
+YEAR		Pro zadanou hodnotu data vrací celé číslo reprezentující rok.	Číslo	Číslo vnitřně reprezentující datum.
+YEARFRAC		Vrátí počet roků (včetně zlomkové části) mezi dvěma daty	Počáteční datum	Počáteční datum	Koncové datum	Koncové datum	Základ	Základ určuje, podle jaké metody bude při výpočtu stanoven počet dnů
+YIELD		Vrátí výnos z cenného papíru, ze kterého je úrok vyplácen v pravidelných termínech	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Sazba	Úroková sazba	Cena	Cena	Výkupní_cena	Výkupní hodnota cenného papíru o nominální hodnotě 100 měnových jednotek	Frekvence	Počet plateb v roce	Základ	Základ
+YIELDDISC		Vrátí roční výnos diskontního cenného papíru	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Cena	Cena	Výkupní_cena	Výkupní hodnota cenného papíru o nominální hodnotě 100 měnových jednotek	Základ	Základ
+YIELDMAT		Vrátí roční výnos cenného papíru, ze kterého je úrok placen k datu splatnosti	Vypořádání	Datum zúčtování cenného papíru	Splatnost	Datum splatnosti cenného papíru	Emise	Datum vydání cenného papíru	Sazba	Úroková sazba	Cena	Cena	Základ	Základ
+ZTEST		Vypočítá pravděpodobnost, se kterou se vyskytne z-statistika větší než ta, která byla vypočtena z výběru.		Daný výběr, získaný ze základního souboru s normálním rozdělením.		Známá střední hodnota základního souboru.		Známá směrodatná odchylka základního souboru. Pokud je vynechána, použije se směrodatná odchylka zadaného výběru.

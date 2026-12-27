@@ -1466,7 +1466,12 @@ impl TextEditor {
             return false;
         };
         let locale = self.locale();
-        let text = text.to_owned();
+        // The formulas among the cells are as a person writes them (T106).
+        let read = |cell: &str| match cell.trim_start().starts_with('=') {
+            true => self.writing().read(cell),
+            false => cell.to_owned(),
+        };
+        let text: String = text.split_inclusive(['\t', '\n']).map(read).collect();
         let grow = text.clone();
         self.edit_table(
             "Paste",

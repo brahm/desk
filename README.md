@@ -359,7 +359,9 @@ its code to `po/LINGUAS`, run `ci/update-translations.sh` to create its
 catalog from `po/desk.pot`, and translate it with a PO editor such as
 Gtranslator or Poedit. Run the script again when the strings of the code
 change. [po/LANGUAGES.md](po/LANGUAGES.md) lists the languages that Desk
-will support, and when.
+will support, and when. The names and the help of the functions of a
+formula come from LibreOffice: `ci/libreoffice-functions.py` writes them
+to `po/functions` from its language packs.
 
 ## Website
 

@@ -63,5 +63,5 @@ D-236 has what no guide says.
 
 ## Not here
 
-- The names of the functions and their help in other languages (NS-0623, NS-0735)
-  are the next piece, B-349.
+- The names of the functions and their help in other languages are in
+  [T106-functions-in-the-language](T106-functions-in-the-language.md).

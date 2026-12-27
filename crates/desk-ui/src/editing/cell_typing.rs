@@ -87,10 +87,11 @@ impl CellVisit {
         *depth = main.recorded();
         let (id, cell) = (self.shown.table, self.shown.cell);
         let was = &self.was;
+        let writing = crate::function_words::writing(&main.document().locale());
         let text = main.edit(TYPING, |edit| {
-            edit.type_cell(id, cell, was, copy, |text| {
-                Some((typed_link(text)?, crate::preferences::get().link_style))
-            })
+            let address =
+                |text: &str| Some((typed_link(text)?, crate::preferences::get().link_style));
+            edit.type_cell(id, cell, was, copy, address, |text| writing.read(text))
         })?;
         self.shown = Arc::new(EditedCell {
             text,

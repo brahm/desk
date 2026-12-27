@@ -1,0 +1,294 @@
+ABS		Skaitļa absolūtā vērtība (modulis).	Skaitlis	Skaitlis, kuram rēķina absolūto vērtību.
+ACCRINT		Atgriež uzkrātos procentus vērtspapīriem, kas maksā periodiskus procentus	Izdošana	Vērtspapīru izdošanas datums	Pirmie procenti	Vērtspapīru pirmo procentu datums	Iegāde	Iegādes datums	Koeficients	Likme	Nomināls	Nominālvērtība	Biežums	Biežums	Bāze	Bāze
+ACCRINTM		Atgriež uzkrātos procentus vērtspapīriem, kas maksā procentus termiņa iestāšanās brīdī	Izdošana	Izdošanas datums	Iegāde	Iegādes datums	Koeficients	Likme	Nomināls	Nominālvērtība	Bāze	Bāze
+ACOS		Atgriež skaitļa arkkosinusu.	Skaitlis	Skaitlis starp -1 un 1, kuram rēķina arkkosinusu.
+ACOSH		Atgriež skaitļa apgriezto hiperbolisko kosinusu.	Skaitlis	Vērtība, lielāka kā vai vienāda ar 1, kurai jārēķina inversais hiperboliskais kosinuss.
+ACOT		Atgriež skaitļa arkkotangensu.	Skaitlis	Vērtība, kurai jārēķina inversais kotangenss.
+ACOTH		Atgriež skaitļa hiperbolisko arkkotangensu.	Skaitlis	Vērtība, mazāka par -1 vai lielāka par 1, kurai jārēķina inversais hiperboliskais kotangenss.
+ADDRESS		Atgriež atsauci uz šūnu kā tekstu.	Rinda	Šūnas rindas numurs.	Kolonna	Šūnas kolonnas numurs.		Norāda, vai veidot absolūto vai relatīvo norādi.		Norādes veids: 0 vai APLAMS nozīmē R1C1 veidu, jebkura cita vērtība vai tukšums nozīmē A1 veidu.	Loksne	Šūnas atsauces izklājlapas nosaukums.
+AND		Atgriež PATIESS, ja katrs parametrs ir PATIESS.	Loģiskā vērtība	Loģiskā vērtība 1, loģiskā vērtība 2,... ir nosacījumi, kas tiek pārbaudīti; katram no tiem ir jāatgriež PATIESS vai APLAMS.
+AREAS		Atgriež individuālo diapazonu skaitu, kuri pieder (saliktam) diapazonam.	Norāde	Norāde uz (saliktu) diapazonu.
+ASIN		Rēķina skaitļa arksinusu.	Skaitlis	Skaitlis starp -1 un 1, kuram rēķina arksinusu.
+ASINH		Atgriež skaitļa hiperbolisko arksinusu.	Skaitlis	Vērtība, kurai jārēķina inversais hiperboliskais sinuss.
+ATAN		Atgriež skaitļa arktangensu.	Skaitlis	Skaitlis, kuram rēķina arktangensu.
+ATAN2		Atgriež arktangensu dotajām koordinātēm.	Skaitlis X	Vērtība X koordinātei.	Skaitlis Y	Vērtība Y koordinātei.
+ATANH		Atgriež skaitļa hiperbolisko arktangensu.	Skaitlis	Vērtība robežās no -1 līdz 1, kurai rēķina inverso hiperbolisko tangensu.
+AVEDEV		Atgriež vidējo aritmētisko absolūtajām novirzēm no izlases vidējā.	Skaitlis	Skaitlis 1, skaitlis 2; ... ir skaitliski argumenti, kas veido izlasi.
+AVERAGE		Atgriež izlases vidējo aritmētisko.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, kas raksturo ģenerālkopas izlasi.
+AVERAGEA		Rēķina izlases vidējo aritmētisko. Teksts tiek interpretēts kā nulle.	Vērtība
+AVERAGEIF		Izrēķina vidējo nosacījumam atbilstošajiem parametriem.	Diapazons	Diapazons, kas tiek pārbaudīts pēc dotajiem kritērijiem.	Kritēriji	Kritēriji, ko attiecināt uz diapazonu.	Vidējā diapazons	Diapazons, no kura tiek rēķināta vidējā vērtība.
+AVERAGEIFS		Rēķina vidējo vērtību šūnām, kas atbilst vairākiem kritērijiem vairākos apgabalos.	Vidējā diapazons	Diapazons, no kura tiek rēķināta vidējā vērtība.	Diapazons	Diapazons 1, diapazons 2,... ir diapazoni, kas tiek pārbaudīti pēc dotajiem kritērijiem.	Kritēriji	Kritērijs 1, kritērijs 2,... ir kritēriji, ko attiecināt uz dotajiem diapazoniem.
+BASETONUM		Pārveido tekstu, kas izsaka skaitli sistēmā ar noteiktu bāzi, par veselu pozitīvu skaitli.	Teksts	Pārveidojamais teksts.	Bāze	Skaitļa bāze pārvēršanai, kurai jābūt diapazonā no 2 līdz 36.
+BESSELJ		Atgriež Bessela funkciju Jn(x)		Vērtība, pie kuras funkcija tiks novērtēta		Bessela funkcijas kārtība
+BESSELY		Atgriež Bessela funkciju Yn(x)		Vērtība, pie kuras funkcija tiks novērtēta		Bessela funkcijas kārtība
+BETADIST		Beta sadalījuma vērtības.	Skaitlis	Vērtība, kurai tiks aprēķināts beta sadalījums.	Alfa	Alfa parametrs beta sadalījumam.	Bēta	Beta parametrs beta sadalījumam.	Sākums	Sākuma vērtība sadalījuma intervālam.	Beigas	Beigu vērtība sadalījuma intervālam.
+BETAINV		Apgrieztā beta sadalījuma vērtības.	Skaitlis	Varbūtības vērtība, kurai tiks aprēķināts apgrieztais beta sadalījums.	Alfa	Alfa parametrs beta sadalījumam.	Bēta	Beta parametrs beta sadalījumam.	Sākums	Sākuma vērtība sadalījuma vērtību intervālam.	Beigas	Beigu vērtība sadalījuma vērtību intervālam.
+BIN2DEC		Pārveido bināro skaitli uz decimālās sistēmas skaitli	Skaitlis	Pārveidojamais binārais skaitlis (kā teksts)
+BIN2HEX		Pārveido bināro skaitli uz heksadecimālo skaitli	Skaitlis	Pārveidojamais binārais skaitlis (kā teksts)	Kārtas	Izmantojamo kārtu skaits
+BIN2OCT		Pārveido bināro skaitli astotnieku skaitīšanas sistēmā	Skaitlis	Pārveidojamais binārais skaitlis (kā teksts)	Kārtas	Izmantojamo kārtu skaits
+BINOMDIST		Binomiālā sadalījuma vērtības.		Veiksmju skaits izmēģinājumu sērijā.	Mēģinājumi	Kopējais izmēģinājumu skaits.		Izmēģinājuma veiksmes varbūtība.	K	Kumulatīvs. K=0 aprēķina atsevišķu varbūtību, K=1 aprēķina kumulatīvo varbūtību.
+BITAND			Skaitlis1	Pozitīvs vesels skaitlis, kas mazāks kā 2^48.	Skaitlis2	Pozitīvs vesels skaitlis, kas mazāks kā 2^48.
+BITLSHIFT		Vesela skaitļa bitu nobīde pa kreisi.	Skaitlis	Vērtība, kurai jāveic nobīde. Pozitīvs vesels skaitlis, kas mazāks kā 2^48.	Nobīde	Vesels skaitlis, kas apzīmē bitu skaitu, par kādu jāpabīda vērtība.
+BITOR			Skaitlis1	Pozitīvs vesels skaitlis, kas mazāks kā 2^48.	Skaitlis2	Pozitīvs vesels skaitlis, kas mazāks kā 2^48.
+BITRSHIFT		Vesela skaitļa bitu nobīde pa labi.	Skaitlis	Vērtība, kurai jāveic nobīde. Pozitīvs vesels skaitlis, kas mazāks kā 2^48.	Nobīde	Vesels skaitlis, kas apzīmē bitu skaitu, par kādu jāpabīda vērtība.
+BITXOR			Skaitlis1	Pozitīvs vesels skaitlis, kas mazāks kā 2^48.	Skaitlis2	Pozitīvs vesels skaitlis, kas mazāks kā 2^48.
+BONDDURATION		Atgriež gadskārtējo Makolija darbības laiku vērtspapīriem ar periodiskiem procentu maksājumiem	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Kupons	Kupona koeficients	Guvums	Guvums	Biežums	Biežums	Bāze	Bāze
+BONDMDURATION		Atgriež Makolija modificēto ilgumu vērtspapīriem ar pieņemtu vērtību uz 100 valūtas vienībām.	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Kupons	Kupona koeficients	Guvums	Guvums	Biežums	Biežums	Bāze	Bāze
+CEILING		Apaļo skaitli uz augšu līdz tuvākajam skaitlim, kurš bez atlikuma dalās ar parametru.	Skaitlis	Skaitlis, kas jāapaļo uz augšu.	Parametrs	Skaitlis, uz kura daudzkārtni vērtība tiek noapaļota, pēc noklusējuma -1 vai 1, atkarībā no apaļojamā skaitļa zīmes.
+CHAR		Pārveido skaitlisko kodu par rakstzīmi.	Skaitlis	Skaitlis, kurš jāpārveido par rakstzīmi.
+CHIDIST		Atgriež labo varbūtību asti Hī kvadrāta sadalījumā.	Skaitlis	Vērtība, kurai tiks aprēķināts Hī kvadrāta sadalījums.	Brīvības pakāpes	Brīvības pakāpes Hī kvadrāta sadalījumā.
+CHIINV		Vērtības CHIDIST(x; BrīvībasPakāpes) inversajai funkcijai.	Skaitlis	Varbūtības vērtība, kurai tiks aprēķināts apgrieztais Hī kvadrāta sadalījums.	Brīvības pakāpes	Brīvības pakāpes Hī kvadrāta sadalījumā.
+CHITEST		Atgriež hī kvadrāta neatkarības testu.	Dati B	Novēroto datu masīvs.	Dati E	Sagaidīto datu masīvs.
+CHOOSE		Izvēlas vērtību no līdz pat 30 vērtību saraksta.	Indekss	Izvēlētās vērtības indekss (1...30).	Vērtība	Vērtība 1, vērtība 2, ... Vērtību saraksts, no kurām kāda tiks atgriezta.
+CLEAN		Izņem visas nedrukājamās rakstzīmes no teksta.	Teksts	Teksts, no kura jāizņem visas nedrukājamās rakstzīmes.
+CODE		Atgriež teksta pirmās rakstzīmes skaitlisko kodu.	Teksts	Teksts, kuram tiks atgriezts pirmās rakstzīmes skaitliskais kods.
+COLUMN		Atgriež norādes iekšējo kolonnas numuru.	Norāde	Atsauce uz šūnu vai diapazonu.
+COLUMNS		Atgriež kolonnu skaitu masīvā vai norādē.	Masīvs	Masīvs vai norāde, kam nosaka kolonnu skaitu.
+COMBIN		Rēķina kombināciju skaitu bez elementu atkārtošanās.	Skaitlis 1	Visu elementu skaits.	Skaitlis 2	Izvēlēto elementu skaits.
+COMBINA		Rēķina kombināciju skaitu ar elementu atkārtošanos.	Skaitlis 1	Visu elementu skaits.	Skaitlis 2	Izvēlēto elementu skaits.
+CONCAT		Apvieno vairākus teksta vienumus vienā, pieņem šūnu diapazonus kā argumentus.	Teksts	Teksts un/vai šūnu diapazoni apvienošanai.
+CONCATENATE		Apvieno vairākas teksta virknes vienā.	Teksts	Teksts apvienošanai.
+CONFIDENCE		Atgriež (1-alfa) ticamības intervālu normālajam sadalījumam.	Alfa	Intervāla ticamības līmenis.		Ģenerālkopas standartnovirze.	Izmērs	Ģenerālkopas apjoms.
+CONVERT		Pārveido skaitli no vienas mērvienību sistēmas uz citu	Skaitlis	Skaitlis	No mērvienības	Skaitļa mērvienība	Uz mērvienību	Rezultāta mērvienība
+CORREL		Atgriež korelācijas koeficientu.	Dati 1	Pirmais ierakstu masīvs.	Dati 2	Otrais ierakstu masīvs.
+COS		Atgriež skaitļa kosinusu.	Skaitlis	Leņķis radiānos, kuram rēķināt kosinusu.
+COSH		Atgriež skaitļa hiperbolisko kosinusu.	Skaitlis	Vērtība, kurai rēķina hiperbolisko kosinusu.
+COT		Atgriež skaitļa kotangensu.	Skaitlis	Leņķis radiānos, kuram rēķina kotangensu.
+COTH		Atgriež skaitļa hiperbolisko kotangensu.	Skaitlis	Nenulles vērtība, kurai rēķina hiperbolisko kotangensu.
+COUNT		Skaita skaitliskās vērtības parametru sarakstā.	Vērtība	Vērtība 1, vērtība 2, ... ir parametri, kas var saturēt dažādus datu veidus, bet skaitīti tiks tikai skaitļi.
+COUNTA		Skaita, cik vērtību ir parametru sarakstā.	Vērtība	Vērtība 1, vērtība 2, ... ir parametri ar vērtībām, kuras jāsaskaita.
+COUNTBLANK		Skaita tukšās šūnas norādītajā diapazonā.	Diapazons	Diapazons, kurā tiek skaitītas tukšās šūnas.
+COUNTIF		Skaita nosacījumam atbilstošos parametrus.	Diapazons	Šūnu diapazons, kas tiek pārbaudīts pēc dotajiem kritērijiem.	Kritēriji	Kritēriji, ko attiecināt uz diapazonu.
+COUNTIFS		Skaita šūnas, kas atbilst vairākiem kritērijiem vairākos diapazonos.	Diapazons	Diapazons 1, diapazons 2,... ir diapazoni, kas tiek pārbaudīti pēc dotajiem kritērijiem.	Kritēriji	Kritērijs 1, kritērijs 2,... ir kritēriji, ko attiecināt uz dotajiem diapazoniem.
+COUPDAYBS		Atgriež dienu skaitu no "kupona" perioda sākuma līdz iegādes datumam	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Biežums	Biežums	Bāze	Bāze
+COUPDAYS		Atgriež dienu skaitu "kupona" periodā, kas ietver arī iegādes datumu	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Biežums	Biežums	Bāze	Bāze
+COUPDAYSNC		Atgriež dienu skaitu no iegādes datuma līdz nākamajam "kupona" datumam	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Biežums	Biežums	Bāze	Bāze
+COUPNUM		Atgriež apmaksājamo kuponu skaitu laikā starp iegādes un termiņa iestāšanās brīža datumiem	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Biežums	Biežums	Bāze	Bāze
+COVAR		Aprēķina ģenerālkopu kovariāciju.	Dati 1	Pirmais ierakstu masīvs.	Dati 2	Otrais ierakstu masīvs.
+CRITBINOM		Atgriež mazāko vērtību, kurai kumulatīvais binomiālais sadalījums ir lielāks kā vai vienāds ar kritērija vērtību.	Mēģinājumi	Kopējais izmēģinājumu skaits.		Izmēģinājuma veiksmes varbūtība.	Alfa	Varbūtības robeža, kas tiek sasniegta vai pārsniegta.
+CSC		Atgriež leņķa kosekansu. CSC(x)=1/SIN(x)	Leņķis	Leņķis radiānos, kuram rēķina kosekansu.
+CSCH		Atgriež hiperboliska leņķa hiperbolisko kosekansu. CSCH(x)=1/SINH(x)	Leņķis	Hiperboliskais leņķis radiānos, kuram rēķina hiperbolisko kosekansu.
+CUMIPMT		Kumulatīvā procentu summa. Rēķina kopējo procentu summu dotajā laika posmā uzkrājumam ar pastāvīgu procentu likmi.	Likme	Procentu likme periodā.		Maksājumu periodi. Kopējais periodu skaits, kurā tiek veikti maksājumi.		Pašreizējā vērtība. Uzkrājuma vērtība aprēķina brīdī.		Sākuma periods. Pirmais aprēķina periods. S = 1 nozīmē pašu pirmo periodu.		Beigu periods. Pēdējais aprēķina periods.	Tips	Tips = 1 nozīmē maksājumu perioda sākumā, = 0 — beigās.
+CUMPRINC		Kumulatīvais kapitāls. Rēķina kopējo pamatsummas maksājumu dotajā laika posmā uzkrājumam ar pastāvīgu procentu likmi.	Likme	Procentu likme periodā.		Maksājumu periodi. Kopējais periodu skaits, kurā tiek veikti maksājumi.		Pašreizējā vērtība. Uzkrājuma vērtība aprēķina brīdī.		Sākuma periods. Pirmais aprēķina periods. S = 1 nozīmē pašu pirmo periodu.		Beigu periods. Pēdējais aprēķina periods.	Tips	Tips = 1 nozīmē maksājumu perioda sākumā, = 0 — beigās.
+DATE		Rēķina iekšējo skaitli dotajam datumam.	Gads	Skaitlis no 1583 līdz 9956 vai no 0 līdz 99 (19xx vai 20xx atkarībā no norādītās iespējas).	Mēnesis	Vesels skaitlis no 1 līdz 12, kas apzīmē mēnesi.	Diena	Vesels skaitlis no 1 līdz 31, kas apzīmē mēneša dienu.
+DATEDIF		Atgriež veselo dienu, mēnešu vai gadu skaitu starp sākuma un beigu datumiem.	Sākuma datums	Sākuma datums.	Beigu datums	Beigu datums.	Intervāls
+DATEVALUE		Atgriež iekšējo skaitli tekstam, kurš atbilst datuma formātam.	Teksts	Teksts pēdiņās, kurš izsaka datumu %PRODUCTNAME datuma formātā.
+DAY		Atgriež mēneša dienu kā veselu skaitli (1-31), kad dota datuma vērtība.	Skaitlis	Datuma iekšējais skaitlis.
+DAYS		Aprēķina dienu skaitu starp diviem datumiem.	Datums 2	Beigu datums dienu starpības aprēķinam.	Datums 1	Sākuma datums dienu starpības aprēķinam.
+DAYS360		Aprēķina dienu skaitu starp diviem datumiem uz 360 dienu gada pamata.	Datums 1	Sākuma datums dienu starpības aprēķinam.	Datums 2	Beigu datums dienu starpības aprēķinam.	Tips	Starpības veidošanai pielietojamā metode: Tips = 0 norāda ASV metodi (NASD), tips = 1 norāda Eiropas metodi.
+DB		Atgriež līdzekļa nolietojumu noteiktā periodā pēc aritmētiski degresīvās metodes.	Izmaksas	Iegādes izmaksas. Līdzekļa sākotnējā vērtība.	Likvidācijas vērtība	Likvidācijas vērtība: Līdzekļa vērtība lietošanas laika beigās.	Mūžs	Ekspluatācijas laiks. Periodu skaits, kas atbilst līdzekļa pilnam lietderīgās izmantošanas ilgumam.	Periods	Periods. Nolietojuma periods tādās pat laika mērvienībās, kādas izmanto ekspluatācijas laikam.	Mēnesis	Mēneši: mēnešu skaits nolietojuma pirmajā gadā.
+DDB		Aprēķina līdzekļa nolietojumu norādītajā periodā, izmantojot ģeometriski degresīvo vai līdzīgu metodi.	Izmaksas	Iegādes izmaksas. Līdzekļa sākotnējā vērtība.	Likvidācijas vērtība	Likvidācijas vērtība: Līdzekļa vērtība lietošanas laika beigās.	Mūžs	Ekspluatācijas laiks. Periodu skaits, kas atbilst līdzekļa pilnam lietderīgās izmantošanas ilgumam.	Periods	Periods. Nolietojuma periods tādās pat laika mērvienībās, kādas izmanto ekspluatācijas laikam.	Koeficients	Koeficients. Nolietojuma aprēķināšanas koeficients. F = 2 atbilst ģeometriski degresīvajai metodei.
+DEC2BIN		Pārveido decimālo skaitli par bināro skaitli	Skaitlis	Pārveidojamais decimālskaitlis	Kārtas	Izmantojamo kārtu skaits
+DEC2HEX		Pārveido decimālskaitli uz heksadecimālu skaitli	Skaitlis	Pārveidojamais decimālskaitlis	Kārtas	Izmantojamo kārtu skaits
+DEC2OCT		Pārveido decimālskaitli uz astotnieku skaitīšanas sistēmas skaitli	Skaitlis	Decimālskaitlis	Kārtas	Izmantojamo kārtu skaits
+DEGREES		Pārrēķina radiānus grādos	Skaitlis	Leņķis radiānos
+DELTA		Pārbauda, vai divas vērtības ir vienādas	Skaitlis 1	Pirmais skaitlis	Skaitlis 2	Otrais skaitlis
+DEVSQ		Atgriež noviržu no izlases vidējās vērtības kvadrātu summu.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, kas veido izlasi no ģenerālkopas.
+DISC		Atgriež atlaižu līmeni vērtspapīriem	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Cena	Cena	Izpirkšana	Izpirkšanas vērtība	Bāze	Bāze
+DOLLAR		Pārveido skaitli par tekstu valūtas formātā.	Vērtība	Vērtība ir skaitlis, atsauce uz skaitli saturošu šūnu vai formula, kuras rezultāts ir skaitlis.	aiz_komata	Cipari aiz komata. Norāda, cik cipariem aiz komata jābūt rezultāta tekstā.
+EDATE		Atgriež datuma sērijas numuru, kas ir mēnešu skaits pirms vai pēc sākuma datuma	Sākuma datums	Sākuma datums	Mēneši	Mēnešu skaits pirms vai pēc sākuma datuma
+EFFECT		Rēķina efektīvo procentu likmi no nominālās procentu likmes.		Nominālā procentu likme		Periodi. Procentu maksājumu periodu skaits gadā.
+EOMONTH		Atgriež mēneša pēdējās dienas sērijas numuru mēnesim, kas nāk pēc vai pirms noteikta mēnešu skaita attiecībā pret sākuma datumu	Sākuma datums	Sākuma datums	Mēneši	Mēnešu skaits pirms vai pēc sākuma datuma
+ERF		Atgriež kļūdas funkciju	Apakšējā robeža	Integrāļa apakšējā robeža	Augšējā robeža	Integrāļa augšējā robeža
+ERFC		Atgriež komplementāro kļūdas funkciju	Apakšējā robeža	Integrāļa apakšējā robeža
+EVEN		Noapaļo pozitīvu skaitli uz augšu un negatīvu skaitli uz leju līdz tuvākajam pāra skaitlim.	Skaitlis	Skaitlis, kas jānoapaļo.
+EXACT		Norāda, vai divi teksti ir vienādi.	Teksts 1	Pirmais teksts salīdzināšanai.
+EXP		Rēķina e dotajā pakāpē.	Skaitlis	Pakāpe bāzei e.
+EXPONDIST		Vērtības eksponenciālajam sadalījumam.	Skaitlis	Vērtība, kurai tiks aprēķināts eksponenciālais sadalījums.		Parametri eksponenciālajam sadalījumam.	K	Kumulatīvs. K=0 aprēķina blīvuma funkciju, K=1 aprēķina kumulatīvo sadalījuma funkciju.
+FACT		Rēķina skaitļa faktoriālu.	Skaitlis	Skaitlis, kuram rēķina faktoriālu.
+FACTDOUBLE		Atgriež skaitļa dubulto faktoriālu	Skaitlis	Skaitlis
+FALSE		Atgriež loģisko vērtību APLAMS.
+FDIST		F varbūtības sadalījuma vērtības.	Skaitlis	Vērtība, kurai tiks aprēķināts F sadalījums.	Brīvības pakāpes 1	Brīvības pakāpes F sadalījuma skaitītājā.	Brīvības pakāpes 2	Brīvības pakāpes F sadalījuma saucējā.
+FIND		Meklē teksta virkni citā tekstā (reģistrjutīgs)	Atrast tekstu	Teksts, kurš jāatrod.	Teksts	Teksts, kurā tiek veikta meklēšana.	Novietojums	Vieta tekstā, no kuras ir jāsāk meklēšana.
+FINV		Apgrieztā F sadalījuma vērtības.	Skaitlis	Varbūtības vērtība, kurai tiks aprēķināts apgrieztais F sadalījums.	Brīvības pakāpes 1	Brīvības pakāpes F sadalījuma skaitītājā.	Brīvības pakāpes 2	Brīvības pakāpes F sadalījuma saucējā.
+FISHER		Atgriež Fišera transformāciju.	Skaitlis	Vērtība, kas tiks pārveidota (-1 < VĒRTĪBA < 1).
+FISHERINV		Atgriež apgriezto Fišera transformāciju.	Skaitlis	Vērtība, kura tiks pārveidota atpakaļ.
+FIXED		Formatē skaitli ar fiksētu ciparu skaitu aiz komata un tūkstošu atdalītāju.	Skaitlis	Formatējamais skaitlis.	aiz_komata		bez_atdalītāja	Tūkstošu atdalītājs. Ja 0 vai nav norādīts, tiek izmantots lokālē norādītais atdalītājs, citāti atdalītājs netiek izmantots.
+FLOOR		Apaļo doto skaitli uz leju līdz tuvākajam skaitlim, kurš bez atlikuma dalās ar parametru.	Skaitlis	Skaitlis, kurš jāapaļo uz leju.	Parametrs	Skaitlis, līdz kura reizinājumam ir jāapaļo uz leju.
+FORECAST		Atgriež vērtību uz lineārās regresijas taisnes.	Vērtība	X vērtība, kurai tiks aprēķināta Y vērtība uz regresijas taisnes.	Dati Y	Y datu masīvs.	Dati X	X datu masīvs.
+FORMULATEXT		Atgriež formulas šūnas formulu.	Norāde	Formulas šūna.
+FREQUENCY		Atgriež frekfenču sadalījumu jeb absolūto biežumu kā vertikālu masīvu.	Dati	Datu masīvs.	Klases	Masīvs ar intervālu robežām.
+FV		Nākotnes vērtība. Rēķina uzkrājuma nākotnes vērtību, balstoties uz regulāriem maksājumiem un pastāvīgu procentu likmi.	Likme	Procentu likme periodā.		Maksājumu periodi. Kopējais periodu skaits, kurā veikti maksājumi.		Regulārie maksājumi. Konstants maksājuma lielums katrā periodā.		Pašreizējā vērtība. Maksājumu virknes vērtība šobrīd.	Tips	Tips = 1 nozīmē maksājumu perioda sākumā, = 0 — beigās.
+GAMMA		Atgriež gamma funkcijas vērtību.	Skaitlis	Vērtība, kurai tiks aprēķināta gamma funkcija.
+GAMMADIST		Atgriež varbūtības blīvuma funkcijas vērtību vai kumulatīvā sadalījuma funkciju gamma sadalījumam.	Skaitlis	Vērtība, kurai tiks aprēķināts gamma sadalījums.	Alfa	Alfa parametrs gamma sadalījumā.	Bēta	Beta parametrs gamma sadalījumā.	Kumulatīvs	0 vai APLAMS, lai aprēķinātu varbūtību blīvuma funkciju. Jebkura cita vērtība vai šī parametra izlaišana nozīmē aprēķināt kumulatīvo sadalījuma funkciju.
+GAMMAINV		Vērtības apgrieztajam gamma sadalījumam.	Skaitlis	Varbūtība, kurai tiks aprēķināts apgrieztais gamma sadalījums.	Alfa	Alfa (formas) parametrs gamma sadalījumā.	Bēta	Beta (mēroga) parametrs gamma sadalījumā.
+GAMMALN		Atgriež gamma funkcijas naturālo logaritmu.	Skaitlis	Vērtība, kurai tiks aprēķināts gamma funkcijas naturālais logaritms.
+GCD		Lielākais kopīgais dalītājs	Vesels skaitlis	Skaitlis 1, skaitlis 2, ... ir veseli skaitļi, kuriem tiek aprēķināts lielākais kopīgais dalītājs.
+GEOMEAN		Atgriež izlases ģeometrisko vidējo.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, kas veido izlasi no ģenerālkopas.
+GESTEP		Pārbauda, vai skaitlis ir lielāks kā robežvērtība	Skaitlis	Vērtība, kuru testēt solī	Solis	Sliekšņa vērtība
+HARMEAN		Atgriež izlases harmonisko vidējo.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, kas veido izlasi no ģenerālkopas.
+HEX2BIN		Pārveido heksadecimālu skaitli par bināro skaitli	Skaitlis	Pārveidojamais heksadecimālais skaitlis (kā teksts)	Kārtas	Izmantojamo kārtu skaits
+HEX2DEC		Pārveido heksadecimālo skaitli uz decimālskaitli	Skaitlis	Pārveidojamais heksadecimālais skaitlis (kā teksts)
+HEX2OCT		Pārveido heksadecimālo skaitli uz astotnieku sistēmas skaitli	Skaitlis	Pārveidojamais heksadecimālais skaitlis (kā teksts)	Kārtas	Izmantojamo kārtu skaits
+HLOOKUP		Horizontālā meklēšana un atsauce uz šūnām, kas atrodas zemāk.	Meklēšanas kritērijs	Vērtība, kas jāatrod pirmajā rindā.	Masīvs	Masīvs vai diapazons norādei.	Indekss	Rindas indekss masīvā.	Kārtotā diapazona uzmeklēšana	Ja vērtība ir PATIESS vai nav dota, masīva meklēšanas rinda pārstāv diapazonu sērijas un tai jātiek kārtotai augošā secībā.
+HOUR		Nosaka diennakts stundu (0-23) dotajai laika vērtībai.	Skaitlis	Iekšējā laika vērtība
+HYPERLINK		Izveidot hipersaiti.		Klikšķināms URL.	Šūnas teksts	Šūnas teksts, kuru attēlot.
+IF		Pārbauda, vai ir izpildījies nosacījums.	Tests	Vērtība vai izteiksme, kuras rezultāts var būt PATIESS vai APLAMS.	Tad vērtība	Funkcijas rezultāts, ja testa rezultāts ir PATIESS.	Citādi vērtība	Funkcijas rezultāts, ja testa rezultāts ir APLAMS.
+IFERROR		Atgriež vērtību, ja tā nav kļūdas vērtība, citādi atgriež alternatīvu.	Vērtība	Vērtība, ko aprēķināt.	Alternatīvā vērtība	Alternatīva, ko atgriezt, ja vērtība ir kļūdas vērtība.
+IFS		Pārbauda 1 vai vairākus nosacījumus un atgriež pirmajam patiesajam nosacījumam atbilstošo vērtību.	Tests	Jebkura vērtība vai izteiksme, kura var būt vai nu PATIESA vai APLAMA.	Rezultāts	Funkcijas rezultāts, ja tests ir PATIESS.
+INDEX		Atgriež atsauci uz šūnu no definēta diapazona.	Norāde	Norāde uz (saliktu) diapazonu.	Rinda	Rinda diapazonā.	Kolonna	Kolonna diapazonā.	Diapazons	Apakšdiapazona indekss, ja atsaucas uz saliktu diapazonu.
+INDIRECT		Atgriež šūnas saturu, uz kuru ir atsauce teksta formā.	Norāde			Norādes veids: 0 vai APLAMS nozīmē R1C1 veidu, jebkura cita vērtība vai tukšums nozīmē A1 veidu.
+INT		Apaļo uz leju līdz veselam skaitlim.	Skaitlis	Skaitlis, kurš jānoapaļo uz leju.
+INTERCEPT		Atgriež lineārās regresijas taisnes krustpunktu ar Y asi.	Dati Y	Y datu masīvs.	Dati X	X datu masīvs.
+INTRATE		Atgriež procentu likmi pilnībā investētiem vērtspapīriem	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Investīcijas	Investīcijas	Izpirkšana	Izpirkšanas vērtība	Bāze	Bāze
+IPMT		Saliktie procenti. Rēķina procentu maksājumus par pamatsummu, balstoties uz regulāriem maksājumiem un pastāvīgu procentu likmi dotajā periodā.	Likme	Procentu likme periodā.	Periods	Periodi. Periodi, par kuriem tiek rēķināti saliktie procenti. P = 1 nozīmē pirmo periodu, P = Periodu_skaits — pēdējo.		Maksājumu periodi. Kopējais periodu skaits, kurā veikti maksājumi.		Pašreizējā vērtība. Maksājumu virknes vērtība šobrīd.		Nākotnes vērtība. Uzkrājuma vērtība, kas tiks sasniegta pēc pēdējā maksājuma.	Tips	Tips = 1 nozīmē maksājumu perioda sākumā, = 0 — beigās.
+IRR		Atgriež ieguldījuma iekšējo procentuālo atdevi, neņemot vērā izmaksas vai peļņu.	Vērtības	Masīvs vai atsauce uz šūnām, kuru saturs atbilst maksājumiem.	Minējums	Minējums. Paredzamā likme, ar ko iesākt iteratīvo aprēķinu.
+ISBLANK		Atgriež PATIESS, ja vērtība norāda uz tukšu šūnu.	Vērtība	Pārbaudāmā vērtība.
+ISERROR		Atgriež PATIESS, ja vērtība ir kļūdas vērtība.	Vērtība	Pārbaudāmā vērtība.
+ISEVEN			Vērtība	Pārbaudāmā vērtība.
+ISNUMBER		Atgriež PATIESS, ja vērtība ir skaitlis.	Vērtība	Pārbaudāmā vērtība.
+ISODD			Vērtība	Pārbaudāmā vērtība.
+ISOWEEKNUM		Aprēķina ISO 8601 kalendāro nedēļu dotajam datumam.	Skaitlis	Datums, izteikts kā iekšējais skaitlis.
+ISPMT		Atgriež procentu summu konstantai amortizācijas likmei.	Likme	Procentu likme vienam amortizācijas periodam.	Periods	Amortizācijas periodu skaits procentu aprēķinam.	Periodu kopskaits	Visu amortizācijas periodu skaits.	Investīcijas	Investīciju apjoms.
+ISTEXT		Atgriež PATIESS, ja vērtība ir teksts.	Vērtība	Pārbaudāmā vērtība.
+LARGE		Atgriež k-to lielāko izlases vērtību.	Dati	Datu masīvs izlasē.	Rangs c	Vērtības rangs.
+LCM		Mazākais kopīgais dalāmais.	Vesels skaitlis	Skaitlis 1, skaitlis 2, ... ir veseli skaitļi, kuriem tiek aprēķināts mazākais kopīgais dalāmais.
+LEFT		Atgriež pirmo vai pirmās teksta rakstzīmes.	Teksts	Teksts, no kura sākuma tiek atgrieztas rakstzīmes.	Skaitlis	Rakstzīmju skaits no teksta sākuma.
+LEN		Rēķina teksta virknes garumu.	Teksts	Teksts, kuram tiek aprēķināts garums.
+LINEST		Aprēķina lineāras regresijas parametrus kā masīvu.	Dati Y	Y datu masīvs.	Dati X	X datu masīvs.	Taisnes tips	Ja tips = 0, tad aprēķinā regresijas taisne iet caur 0, cita vērtība — tai var būt nobīde.	Statistikas	Ja statistikas = 0, tiek rēķināti tikai regresijas koeficienti, citādi - arī dažādi statistiskie rādītāji.
+LN		Rēķina skaitļa naturālo logaritmu.	Skaitlis	Vērtība, lielāka par 0, kurai rēķina naturālo logaritmu.
+LOG		Rēķina logaritmu norādītajai bāzei.	Skaitlis	Vērtība, lielāka par 0, kurai rēķina logaritmu.	Bāze	Logaritma bāze. Ja nav norādīts, par bāzi pieņem 10.
+LOG10		Rēķina skaitļa decimālo logaritmu.	Skaitlis	Vērtība, lielāka par 0, kurai rēķina logaritmu.
+LOGINV		Vērtības apgrieztajam lognormālajam sadalījumam.	Skaitlis	Varbūtība, kurai tiks aprēķināts apgrieztais lognormālais sadalījums.	Vidējais	Vidējā vērtība lognormālajam sadalījumam.		Standartnovirze lognormālajam sadalījumam.
+LOGNORMDIST		Vērtības lognormālajam sadalījumam.	Skaitlis	Vērtība, kurai tiks aprēķināts lognormālais sadalījums.	Vidējais	Lognormālā sadalījuma vidējā vērtība. Ja netiek norādīta, tiek pieņemta par 0.		Lognormālā sadalījuma standartnovirze. Ja netiek norādīta, tiek pieņemta par 1.
+LOOKUP		Nosaka vērtību vektorā, salīdzinot kritēriju ar vērtībām citā vektorā.	Meklēšanas kritērijs	Vērtība, kas tiks lietota salīdzināšanai.	Meklēšanas vektors	Vektors (rinda vai kolonna), kurā meklēt.	Rezultātu vektors	Vektors (rinda vai diapazons), kurā nolasīt atbilstošo vērtību.
+LOWER		Pārveido tekstu uz mazajiem burtiem.	Teksts	Teksts, kurā lielie burti tiks pārveidoti par mazajiem burtiem.
+MATCH		Definē pozīciju masīvā pēc vērtību salīdzināšanas.	Meklēšanas kritērijs	Vērtība, kas tiks lietota salīdzināšanai.	Uzmeklēšanas masīvs	Masīvs (diapazons), kurā tiek veikta meklēšana.	Tips
+MAX		Atgriež lielāko vērtību parametru sarakstā.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir parametri, starp kuriem jāatrod lielākais skaitlis.
+MAXA		Atgriež lielāko vērtību parametru sarakstā. Teksts tiek uzskatīts par nulli.	Vērtība	Vērtība 1, vērtība 2, ... ir parametri, starp kuriem tiek atrasts lielākais skaitlis.
+MAXIFS		Atgriež maksimuma vērtību apgabalā, kas atbilst vairākiem kritērijiem vairākos apgabalos.	Maks. diapazons	Diapazons, no kura tiks noteikts maksimums.	Diapazons	Diapazons 1, diapazons 2,... ir diapazoni, kas tiek pārbaudīti pēc dotajiem kritērijiem.	Kritēriji	Kritērijs 1, kritērijs 2,... ir kritēriji, ko attiecināt uz dotajiem diapazoniem.
+MDETERM		Atgriež masīva determinantu.	Masīvs	Masīvs, kuram aprēķina determinantu.
+MEDIAN		Atgriež dotās izlases mediānu.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, kas veido izlasi no ģenerālkopas.
+MID		Atgriež daļu no teksta.	Teksts	Teksts, kura daļa ir jāatgriež.	Sākums	Pozīcija tekstā, no kuras sākas izvade.	Skaitlis	Rakstzīmju skaits izvadāmajam tekstam.
+MIN		Atgriež mazāko vērtību parametru sarakstā.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, starp kuriem jāatrod mazākais skaitlis.
+MINA		Atgriež mazāko vērtību argumentu sarakstā. Teksts tiek uzskatīts par nulli.	Vērtība	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, starp kuriem jāatrod mazākais skaitlis.
+MINIFS		Atgriež minimuma vērtību apgabalā, kas atbilst vairākiem kritērijiem vairākos apgabalos.	Min. diapazons	Diapazons, no kura tiks noteikts minimums.	Diapazons	Diapazons 1, diapazons 2,... ir diapazoni, kas tiek pārbaudīti pēc dotajiem kritērijiem.	Kritēriji	Kritērijs 1, kritērijs 2,... ir kritēriji, ko attiecināt uz dotajiem diapazoniem.
+MINUTE		Nosaka minūti (0-59) laika vērtībai.	Skaitlis	Iekšējā laika vērtība.
+MINVERSE		Atgriež inverso matricu.	Masīvs	Invertējamā matrica.
+MIRR		Atgriež modificēto iekšējo procentuālo atdevi periodiskai naudas plūsmu virknei.	Vērtības	Masīvs vai atsauce uz šūnām, kuru saturs atbilst maksājumiem.	Investīcijas	Kredītprocenti investīcijām (negatīvās vērtības masīvā).	Pārinvestīciju likme	Kredītprocenti atkārtotām investīcijām (pozitīvās vērtības masīvā).
+MMULT		Matricu reizinājums. Atgriež divu masīvu reizinājumu.	Masīvs 1	Pirmais masīvs matricu reizinājumam.	Masīvs 2	Otrais masīvs matricu reizinājumam, ar tādu pat rindu skaitu, kāds ir pirmās matricas kolonnām.
+MOD		Rēķina dalījuma atlikumu.	Dalāmais	Dalāmais skaitlis.	Dalītājs	Skaitlis, ar kuru dala dalāmo.
+MODE		Atgriež visbiežāk sastopamo vērtību izlasē.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, kas veido izlasi no ģenerālkopas.
+MONTH		Nosaka mēneša kārtas numuru (1-12) datuma vērtībai.	Skaitlis	Datums, izteikts kā iekšējais skaitlis.
+MROUND		Atgriež skaitli, kurš noapaļots līdz norādītajam reizinājumam	Skaitlis	Skaitlis, kuru noapaļot	Reizinātājs	Reizinājums, līdz kuram vēlaties noapaļot skaitli
+MULTINOMIAL		Atgriež skaitļu kopas multinomināla koeficientu	Skaitlis	Skaitlis vai skaitļu saraksts, kuram nepieciešams multinomināla koeficients
+MUNIT		Atgriež dotā izmēra vienības matricu.	Izmēri	Vienības matricas izmērs.
+NEGBINOMDIST		Negatīvā binomiālā sadalījuma vērtības.		Neveiksmju skaits izmēģinājumos.		Veiksmju skaits izmēģinājumos.		Izmēģinājuma veiksmes varbūtība.
+NETWORKDAYS		Atgriež darba dienu skaitu starp diviem datumiem, izmantojot argumentus, lai norādītu nedēļas nogales un brīvdienas.	Sākuma datums	Sākuma datums aprēķinam.	Beigu datums	Beigu datums aprēķinam.	Datumu saraksts	Neobligāta kopa no viena vai vairākiem datumiem, kurus uzskatīt par brīvdienām.
+NOMINAL		Rēķina nominālo gada procentu likmi no efektīvās procentu likmes.	Efektivitātes koeficients	Efektīvā procentu likme		Periodi. Procentu maksājumu periodu skaits gadā.
+NORMDIST		Normālā sadalījuma vērtības.	Skaitlis	Vērtība, kurai tiks izrēķināts normālais sadalījums.	Vidējais	Vidējā vērtība normālajam sadalījumam.		Standartnovirze normālajam sadalījumam.		0 vai APLAMS, lai aprēķinātu varbūtību blīvuma funkciju. Jebkura cita vērtība vai šī parametra izlaišana nozīmē aprēķināt kumulatīvo sadalījuma funkciju.
+NORMINV		Vērtības apgrieztajam normālajam sadalījumam.	Skaitlis	Varbūtības vērtība, kurai tiks aprēķināts apgrieztais normālais sadalījums.	Vidējais	Vidējā vērtība normālajam sadalījumam.		Standartnovirze normālajam sadalījumam.
+NORMSDIST		Vērtības standarta normālajam kumulatīvajam sadalījumam.	Skaitlis	Vērtība, kurai tiks izrēķināts standarta normālais sadalījums.
+NORMSINV		Vērtības apgrieztajam standarta normālajam sadalījumam.	Skaitlis	Varbūtība, kurai tiks aprēķināts apgrieztais standarta normālais sadalījums.
+NOT		Atgriež parametra pretējo vērtību.	Loģiskā vērtība	Izteiksme, kuras rezultāts var būt PATIESS vai APLAMS.
+NOW		Atgriež datora pašreizējo laiku.
+NPER		Maksājumu periodi. Rēķina maksājumu periodu skaitu uzkrājumam, balstoties uz regulāriem maksājumiem un pastāvīgu procentu likmi.	Likme	Procentu likme periodā.		Regulārie maksājumi. Konstants maksājuma lielums katrā periodā.		Pašreizējā vērtība. Maksājumu virknes vērtība šobrīd.		Nākotnes vērtība. Uzkrājuma vērtība, kas tiks sasniegta pēc pēdējā maksājuma.	Tips	Tips = 1 nozīmē maksājumu perioda sākumā, = 0 — beigās.
+NPV		Uzkrājuma pašreizējā neto vērtība. Rēķina ieguldījuma pašreizējo neto vērtību, balstoties uz regulāriem maksājumiem un diskonta likmi.	Likme	Diskonta likme vienam periodam.	Vērtība	Vērtība 1, vērtība 2, ... argumenti ir maksājumu un ienākumu vērtības.
+NUMTOBASE		Pārveido veselu pozitīvu skaitli par tekstu, kas izsaka šo skaitli skaitīšanas sistēmā ar norādīto bāzi.	Skaitlis	Pārveidojamais skaitlis.	Bāze	Skaitļa bāze pārvēršanai, kurai jābūt diapazonā no 2 līdz 36.	Minimālais garums	Ja teksts ir īsāks kā norādītais garums, tam sākumā tiek pievienotas nulles.
+OCT2BIN		Pārveido astotnieku sistēmas skaitli par bināro skaitli	Skaitlis	Pārveidojamais astotnieku skaitīšanas sistēmas skaitlis (kā teksts)	Kārtas	Izmantojamo kārtu skaits
+OCT2DEC		Pārveido astotnieku sistēmas skaitli par decimālskaitli	Skaitlis	Pārveidojamais astotnieku skaitīšanas sistēmas skaitlis (kā teksts)
+OCT2HEX		Pārveido astotnieku sistēmas skaitli par heksadecimālo skaitli	Skaitlis	Pārveidojamais astotnieku skaitīšanas sistēmas skaitlis (kā teksts)	Kārtas	Izmantojamo kārtu skaits
+ODD		Noapaļo pozitīvu skaitli uz augšu un negatīvo uz leju līdz tuvākajam nepāra skaitlim.	Skaitlis	Skaitlis, kas jānoapaļo.
+OFFSET		Atgriež norādi, kas ir pārvietota attiecībā pret sākuma punktu.	Norāde	Atsauce (šūna), no kuras sākt pārvietošanos.	Rindas	Rindu skaits, cik jāpārvieto augšup vai lejup.	Kolonnas	Kolonnu skaits, cik jāpārvieto pa labi vai pa kreisi.	Augstums	Pārvietotās norādes rindu skaits.	Platums	Kolonnu skaits pārvietotajā norādē.
+OR		Atgriež PATIESS, ja kāds no parametriem ir PATIESS.	Loģiskā vērtība	Loģiskā vērtība 1, loģiskā vērtība 2,... ir vērtības, kas tiek pārbaudītas; tām jāatgriež PATIESS vai APLAMS.
+PEARSON		Atgriež Pīrsona korelācijas koeficientu.	Dati 1	Pirmais ierakstu masīvs.	Dati 2	Otrais ierakstu masīvs.
+PERCENTILE			Dati	Datu masīvs izlasē.	Alfa
+PERCENTRANK		Atgriež procentuālo rangu vērtībai izlasē.	Dati	Datu masīvs izlasē.	Vērtība	Vērtība, kurai tiks noteikts procentuālais rangs.	Parametrs	Nosaka ciparu skaitu aiz komata: ja nav norādīts, tiks izmantota vērtība 3.
+PERMUT		Atgriež permutāciju skaitu dotajam elementu skaitam, bez atkārtojumiem.	Skaits 1	Visu elementu skaits.	Skaits 2	Izvēlēto elementu skaits.
+PERMUTATIONA		Atgriež permutāciju skaitu dotajam objektu skaitam (atļauta atkārtošanās).	Skaits 1	Visu elementu skaits.	Skaits 2	Izvēlēto elementu skaits.
+PHI		Sadalījuma funkcijas vērtības standarta normālajam sadalījumam.	Skaitlis	Skaitlis, kuram tiks atrasta atbilstošā standarta normālā sadalījuma blīvuma funkcijas vērtība.
+PI		Atgriež konstantes pī vērtību.
+PMT		Regulārais maksājums. Rēķina maksājuma lielumu katrā periodā, balstoties uz regulāriem maksājumiem un pastāvīgu procentu likmi.	Likme	Procentu likme periodā.		Maksājumu periodi. Kopējais periodu skaits, kurā tiek veikti maksājumi.		Pašreizējā vērtība. Maksājumu virknes vērtība šobrīd.		Nākotnes vērtība. Uzkrājuma vērtība, kas tiks sasniegta pēc pēdējā maksājuma.	Tips	Tips = 1 nozīmē maksājumu perioda sākumā, = 0 — beigās.
+POISSON		Atgriež varbūtību pēc Puasona sadalījuma.	Skaitlis	Vērtība, kurai tiks aprēķināta varbūtība pēc Puasona sadalījuma.	Vidējais	Vidējais - vidējā vērtība Puasona sadalījumam.	Kumulatīvs	0 vai APLAMS, lai aprēķinātu varbūtību blīvuma funkciju. Jebkuru citu vērtību vai PATIESS, vai atstāt tukšu, lai aprēķinātu kumulatīvo sadalījuma funkciju.
+POWER		Atgriež a^b — skaitlis a celts pakāpē b.	Bāze	Bāze jeb kāpināmais a izteiksmē a^b.	Kāpinātājs	Kāpinātājs b izteiksmē a^b.
+PPMT		Atmaksāšana. Rēķina atmaksājamās summas lielumu katrā periodā, kad maksājumi ir regulāri un ir pastāvīga procentu likme.	Likme	Procentu likme par periodu.	Periods	Periods. Periods, par kuru tiek rēķināta atmaksa. Per = 1 nozīmē pirmo periodu, P = Periodu_skaits — pēdējo.		Maksājuma periodi. Kopējais periodu skaits, kuros tiek veikti maksājumi.		Pašreizējā vērtība. Uzkrājuma vērtība šobrīd.		Nākotnes vērtība. Beigu vērtība pēc pēdējās iemaksas veikšanas.	Tips	Tips = 1 nozīmē maksājumu perioda sākumā, = 0 — beigās.
+PRICE		Atgriež vērtspapīru, kas periodiski maksā procentus, nominālvērtību uz 100 valūtas vienībām	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Koeficients	Likme	Guvums	Guvums	Izpirkšana	Izpirkšanas vērtība	Biežums	Biežums	Bāze	Bāze
+PRICEDISC		Atgriež vērtspapīru ar atlaidi nominālvērtību uz 100 valūtas vienībām	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Atlaide	Atlaide	Izpirkšana	Izpirkšanas vērtība	Bāze	Bāze
+PRICEMAT		Atgriež vērtspapīru, kas periodiski maksā procentus termiņa iestāšanās brīdī, nominālvērtību uz 100 valūtas vienībām	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Izdošana	Izdošanas datums	Koeficients	Likme	Guvums	Guvums	Bāze	Bāze
+PROB		Atgriež intervāla diskrēto varbūtību.	Dati	Izlases datu masīvs.	Varbūtība	Masīvs ar datiem atbilstošajām varbūtībām.	Sākums	Sākums vērtību intervālam, kura varbūtības tiks saskaitītas.	Beigas	Beigas vērtību intervālam, kura varbūtības tiks saskaitītas.
+PRODUCT		Reizina parametrus.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir parametri, kurus reizina savā starpā.
+PROPER		Visu vārdu pirmos burtus pārveido par lielajiem burtiem.	Teksts	Teksts, kurā vārdiem pirmos burtus aizstās ar lielajiem burtiem.
+PV		Pašreizējā vērtība. Rēķina ieguldījuma pašreizējo vērtību.	Likme	Procentu likme dotajam periodam.		Maksājumu skaits. Kopējais periodu skaits, kurā tiek veikti maksājumi.		Regulārais maksājums. Konstanta summa, kas tiek maksāta katrā periodā.		Nākotnes vērtība. Beigu vērtība, kas tiek sasniegta pēc pēdējā maksājuma.	Tips	Tips = 1 nozīmē maksājumu perioda sākumā, bet = 0 — perioda beigās.
+QUARTILE		Atgriež izlases kvartili.	Dati	Datu masīvs izlasē.	Tips	Kvartiles tips (0 = MIN, 1 = 25%, 2 = 50%, 3 = 75%, 4 = MAX).
+QUOTIENT		Atgriež dalīšanas veselo daļu	Skaitītājs	Dalāmais	Saucējs	Dalītājs
+RADIANS		Pārrēķina grādus radiānos	Skaitlis	Leņķis grādos.
+RAND		Atgriež gadījumskaitli no 0 līdz 1.
+RANDBETWEEN			Apakšā		Augšā
+RANK		Atgriež vērtības rangu izlasē.	Vērtība	Vērtība, kurai tiks noteikts rangs.	Dati	Datu masīvs izlasē.	Tips	Secība: 0 vai tukšs - dilstoša, cita vērtība - augoša.
+RATE		Rēķina konstanto procentu likmi uzkrājumam ar regulāriem maksājumiem.		Maksājumu periodi. Kopējais periodu skaits, kurā tiek veikti maksājumi.		Regulārie maksājumi. Konstants maksājuma lielums katrā periodā.		Pašreizējā vērtība. Maksājumu virknes vērtība šobrīd.		Nākotnes vērtība. Uzkrājuma vērtība, kas tiks sasniegta pēc pēdējā maksājuma.	Tips	Tips = 1 nozīmē maksājumu perioda sākumā, = 0 — beigās.	Minējums	Minējums. Paredzamā procentu likme, ar ko sākt iteratīvo aprēķina metodi.
+RECEIVED		Atgriež termiņa iestāšanās brīdī izmaksāto daudzumu pilnībā investētiem vērtspapīriem	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Investīcijas	Investīcijas	Atlaide	Atlaide	Bāze	Bāze
+REPLACE		Aizstāj teksta virknē esošās rakstzīmes ar citu teksta virkni.	Teksts	Teksts, kurā ir jāaizstāj rakstzīmes.	Novietojums	Rakstzīmes vieta, no kuras ir jāaizstāj teksts.	Garums	Aizstājamo rakstzīmju skaits.	Jaunais teksts	Ievietojamais teksts.
+REPT		Vairākkārt atkārto tekstu.	Teksts	Teksts, kurš jāatkārto.	Skaitlis	Reizes, cik teksts ir jāatkārto.
+RIGHT		Izvada pēdējo vai pēdējās teksta rakstzīmes.	Teksts	Teksts, no kura tiek izvadītas beigu rakstzīmes.	Skaitlis	Rakstzīmju skaits teksta beigām.
+ROMAN		Izsaka skaitli romiešu ciparos.	Skaitlis	Skaitlis, kas jāizsaka romiešu ciparos, intervālā no 0 līdz 3999.	Veids	Jo vērtība ir lielāka, jo vairāk romiešu cipars tiek vienkāršots. Vērtībai jābūt no 0 līdz 4.
+ROUND		Apaļo skaitli līdz norādītajai precizitātei.	Skaitlis	Apaļojamais skaitlis.	Skaits	Zīmju skaits, līdz kuram skaitlis jāapaļo.
+ROUNDDOWN		Apaļo skaitli uz leju (uz nulli) līdz dotajam zīmju skaitam.	Skaitlis	Skaitlis, kurš jānoapaļo.	Skaits	Zīmju skaits, līdz kuram jāapaļo skaitlis.
+ROUNDUP		Apaļo skaitli uz augšu (prom no nulles) līdz dotajam zīmju skaitam.	Skaitlis	Skaitlis, kas jāapaļo uz augšu.	Skaits	Zīmju skaits, līdz kuram skaitlis jāapaļo.
+ROW		Atgriež norādes iekšējo rindas numuru.	Norāde	Atsauce uz šūnu vai diapazonu.
+ROWS		Atgriež rindu skaitu masīvā vai norādē.	Masīvs	Masīvs vai norāde, kam nosaka rindu skaitu.
+RSQ		Atgriež Pīrsona korelācijas koeficienta kvadrātu.	Dati Y	Y datu masīvs.	Dati X	X datu masīvs.
+SEARCH		Meklē teksta virkni citā tekstā (nav reģistrjutīgs).	Atrast tekstu	Teksts, kurš jāatrod.	Teksts	Teksts, kurā tiek veikta meklēšana.	Novietojums	Vieta tekstā, no kurienes jāsāk meklēšana.
+SEC		Atgriež leņķa sekansu. SEC(x)=1/COS(x)	Leņķis	Leņķis radiānos, kuram rēķina sekansu.
+SECH		Atgriež hiperboliska leņķa hiperbolisko sekansu. SECH(x)=1/COSH(x)	Leņķis	Hiperboliskais leņķis radiānos, kuram rēķina hiperbolisko sekansu.
+SECOND		Nosaka sekundi (0-59) laika vērtībai.	Skaitlis	Iekšējā laika vērtība.
+SERIESSUM		Atgriež summu no pakāpju virknes (pakāpju rinda)		Pakāpju rindas neatkarīgais mainīgais		Sākotnējā pakāpe, kurā tiks kāpināts x		Solis, par kuru tiks palielināts n katram virknes loceklim	Koeficienti	Koeficientu komplekts, ar ko tiks reizināts katrs nākamais manīgā x kāpinājums
+SIGN		Atgriež skaitļa zīmi.	Skaitlis	Skaitlis, kuram atgriež skaitļa zīmi.
+SIN		Atgriež skaitļa sinusu.	Skaitlis	Leņķis radiānos, kuram rēķina sinusu.
+SINH		Atgriež skaitļa hiperbolisko sinusu.	Skaitlis	Vērtība, kurai rēķina hiperbolisko sinusu.
+SLN		Aprēķina lineāro nolietojumu periodā.	Izmaksas	Iegādes izmaksas. Līdzekļa sākotnējā vērtība.	Likvidācijas vērtība	Likvidācijas vērtība: Līdzekļa vērtība lietošanas laika beigās.	Mūžs	Ekspluatācijas laiks. Periodu skaits, kas atbilst līdzekļa pilnam lietderīgās izmantošanas ilgumam.
+SLOPE		Atgriež lineārās regresijas taisnes slīpuma koeficientu.	Dati Y	Y datu masīvs.	Dati X	X datu masīvs.
+SMALL		Atgriež k-to mazāko izlases vērtību.	Dati	Datu masīvs izlasē.	Rangs c	Vērtības rangs.
+SQRT		Atgriež skaitļa kvadrātsakni.	Skaitlis	Pozitīva vērtība, kurai jārēķina kvadrātsakne.
+SQRTPI		Atgriež skaitļa, kas reizināts ar pi, kvadrātsakni	Skaitlis	Skaitlis, ar kuru pi ir reizināts
+STANDARDIZE		Pārveido gadījuma mainīgo uz normalizētu vērtību.	Skaitlis	Standartizējamā vērtība.	Vidējais	Vidējā vērtība pārvietošanai.		Standartnovirze mērogošanai.
+STDEV		Rēķina standartnovirzi izlasei.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, kas veido izlasi no ģenerālkopas.
+STDEVA		Rēķina standartnovirzi izlasei. Teksts tiek interpretēts kā nulle.	Vērtība
+STDEVP		Rēķina standartnovirzi visai ģenerālkopai.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, kas veido izlasi no ģenerālkopas.
+STDEVPA		Rēķina standartnovirzi visai ģenerālkopai. Teksts tiek interpretēts kā nulle.	Vērtība	Vērtība 1; vērtība 2;... ir argumenti, kuri atbilst ģenerālkopai.
+SUBSTITUTE		Aizvieto teksta virknes fragmentus ar jaunu tekstu.	Teksts	Teksts, kurā fragmenti tiks aizstāti ar jaunu tekstu.	Meklējamais teksts	Teksta fragments, kurš (atkārtoti) jāaizstāj.	Jaunais teksts	Teksts, kurš aizstās vecos fragmentus.	Atgadīšanās	Ja jāaizstāj tikai viens no vairākiem fragmentiem, šis skaitlis norāda, kurš.
+SUBTOTAL		Rēķina starpsummas izklājlapā.	Funkcija	Funkcijas indekss. Indekss, kurš norāda izmantojamo funkciju, piemēram, SUM, MAX u.tml.	Diapazons	Šūnu diapazons, kuram rēķina starpsummas.
+SUM		Aprēķina visu parametru summu.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir argumenti, kuriem tiek aprēķināta summa.
+SUMIF		Summē nosacījumam atbilstošos parametrus.	Diapazons	Diapazons, kas tiek pārbaudīts pēc dotajiem kritērijiem.	Kritēriji	Kritēriji, ko attiecināt uz diapazonu.	Summas diapazons	Diapazons, no kura tiek summētas vērtības.
+SUMIFS		Summē šūnu vērtības apgabalā, kas atbilst vairākiem kritērijiem vairākos apgabalos.	Summas diapazons	Diapazons, no kura tiek summētas vērtības.	Diapazons	Diapazons 1, diapazons 2,... ir diapazoni, kas tiek pārbaudīti pēc dotajiem kritērijiem.	Kritēriji	Kritērijs 1, kritērijs 2,... ir kritēriji, ko attiecināt uz dotajiem diapazoniem.
+SUMPRODUCT		Atgriež masīvu elementu reizinājumu summu (skalāro rezinājumu).	Masīvs	Masīvs 1, masīvs 2, ... ir masīvi, kuru elementi ir jāreizina.
+SUMSQ		Atgriež parametru kvadrātu summu.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir parametri, kuriem tiek aprēķināta to kvadrātu summa.
+SUMX2MY2		Atgriež divu masīvu kvadrātu starpību summu.	Masīvs X	Pirmais masīvs, kuram aprēķina elmentu kvadrātus.	Masīvs Y	Otrais masīvs, kura elementu kvadrātus atņems no pirmā masīva elementu kvadrātiem.
+SUMX2PY2		Rēķina divu masīvu kvadrātu summu kopsummu.	Masīvs X	Pirmais masīvs, kuram aprēķina kvadrātu summu.	Masīvs Y	Otrais masīvs, kuram aprēķina kvadrātu summu.
+SUMXMY2		Atgriež divu masīvu elementu starpību kvadrātu summu.	Masīvs X	Pirmais masīvs.	Masīvs Y	Otrais masīvs.
+SWITCH			Izteiksme		Vērtība		Rezultāts	Vērtība, kuru atgriezt, kad atbilstošais vērtības arguments sakrīt ar izteiksmi.
+SYD		Aprēķina nolietojumu noteiktā laika periodā.	Izmaksas	Iegādes izmaksas. Līdzekļa sākotnējā vērtība.	Likvidācijas vērtība	Likvidācijas vērtība: Līdzekļa vērtība lietošanas laika beigās.	Mūžs	Ekspluatācijas laiks. Periodu skaits, kas atbilst līdzekļa pilnam lietderīgās izmantošanas ilgumam.	Periods	Periods. Nolietojuma periods tādās pat laika mērvienībās, kādas izmanto ekspluatācijas laikam.
+T		Atgriež doto vērtību, ja tā ir teksts, citādi – tukšu virkni.	Vērtība	Vērtība, kuru pārbaudīt un atgriezt, ja tā ir teksts.
+TAN		Atgriež skaitļa tangensu.	Skaitlis	Leņķis radiānos, kuram rēķina tangensu.
+TANH		Atgriež skaitļa hiperbolisko tangensu.	Skaitlis	Vērtība, kurai rēķina hiperbolisko tangensu.
+TDIST		Atgriež t sadalījumu.	Skaitlis	Vērtība, kurai tiek aprēķināts t sadalījums.	Brīvības pakāpes	Brīvības pakāpes t sadalījumam.	Veids	Veids = 1 lietojams vienpusējam, 2 = divpusējam testam.
+TEXTJOIN		Apvieno vairākus teksta vienumus vienā, pieņem šūnu diapazonus kā argumentus. Lieto atdalītāju starp vienumiem.	Atdalītājs	Teksta virkne, kuru lietot kā atdalītāju.	Izlaist tukšās šūnas	Ja PATIESS, tukšās sūnas tiks ignorētas.	Teksts	Teksts un/vai šūnu diapazoni apvienošanai.
+TIME		Nosaka laika vērtību no stundas, minūtes un sekundes.	Stunda	Stunda kā vesels skaitlis.	Minūte	Minūte kā vesels skaitlis.	Sekunde	Sekunde kā vesels skaitlis.
+TIMEVALUE		Atgriež laika skaitli tekstam, kas atbilst laika formātam.	Teksts	Teksts pēdiņās, kurš uzrāda laiku %PRODUCTNAME laika formātā.
+TINV		Apgrieztā t sadalījuma vērtības.	Skaitlis	Varbūtības vērtība, kurai tiks aprēķināts apgrieztais t sadalījums.	Brīvības pakāpes	Brīvības pakāpes t sadalījumam.
+TODAY		Nosaka datora šodienas datumu.
+TRANSPOSE		Masīva transponēšana. Apmaina vietām rindas un kolonnas masīvā.	Masīvs	Masīvs, kura rindas un kolonnas tiks pārkārtotas.
+TRIM		Dzēš liekās atstarpes tekstā.	Teksts	Teksts, kurā tiks dzēstas liekās atstarpes starp vārdiem.
+TRUE		Atgriež loģisko vērtību PATIESS.
+TRUNC		Atmet skaitļa decimālās daļas.	Skaitlis	Skaitlis, kuram jāatmet decimālās daļas.	Skaits	Zīmju skaits, kas jāsaglabā aiz komata.
+TTEST			Dati 1	Pirmais ierakstu masīvs.	Dati 2	Otrais ierakstu masīvs.	Veids	Režīms norāda atgriežamo sadalījuma astu skaitu. 1 = sadalījums ar vienu asti, 2 = sadalījums ar divām astēm	Tips
+UPPER		Pārveido tekstu uz lielajiem burtiem.	Teksts	Teksts, kurā mazie burti jāpārveido par lielajiem burtiem.
+VALUE		Pārveido tekstu par skaitli.	Teksts	Teksts, kurš jāpārveido par skaitli.
+VAR		Rēķina dotās izlases dispersiju.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, kas veido izlasi no ģenerālkopas.
+VARA		Rēķina dotās izlases dispersiju. Teksts tiek interpretēts kā nulle.	Vērtība
+VARP		Rēķina dispersiju, izmantojot datus par visu populāciju jeb ģenerālkopu.	Skaitlis	Skaitlis 1, skaitlis 2, ... ir skaitliski parametri, kas veido izlasi no ģenerālkopas.
+VARPA		Rēķina dispersiju visai ģenerālkopai. Teksts tiek interpretēts kā nulle.	Vērtība	Vērtība 1, vērtība 2, ... ir parametri, kuri veido ģenerālkopu.
+VDB		Pielāgotais nolietojums. Aprēķina nolietojumu noteiktiem periodiem ar kombinēto metodi.	Izmaksas	Iegādes izmaksas. Līdzekļa sākotnējā vērtība.	Likvidācijas vērtība	Likvidācijas vērtība. Līdzekļa vērtība lietošanas laika beigās.	Mūžs	Ekspluatācijas laiks. Periodu skaits, kas atbilst līdzekļa pilnam lietderīgās izmantošanas ilgumam.	Sākums	Sākums. Nolietojuma pirmais periods tādās pat laika mērvienībās, kādas izmanto ekspluatācijas laikam.	Beigas	Beigas. Nolietojuma pēdējais periods tādās pat laika mērvienībās, kādas izmanto ekspluatācijas laikam.	Koeficients	Koeficients. Nolietojuma likmes samazinājuma koeficients. F = 2 atbilst ģeometriski degresīvajai metodei.	Nepāriet	Nepāriet = 0 nozīmē pāriet uz lineāru amortizāciju. Nepāriet = 1 nozīmē nepāriet.
+VLOOKUP		Vertikālā meklēšana un atsauce uz norādītajām šūnām.	Meklēšanas kritērijs	Vērtība, kas jāatrod pirmajā kolonnā.	Masīvs	Masīvs vai diapazons atsaucēm.	Indekss	Kolonnas indekss masīvā.	Kārtotā diapazona uzmeklēšana	Ja vērtība ir PATIESS vai nav dota, masīva meklēšanas kolonna pārstāv diapazonu sērijas un tai jātiek kārtotai augošā secībā.
+WEEKDAY		Atgriež nedēļas dienu kā veselu skaitli datuma vērtībai.	Skaitlis	Datuma iekšējais skaitlis.	Tips	Norāda nedēļas sākuma dienu un izmantojamo aprēķina tipu.
+WEEKNUM		Aprēķina kalendāro nedēļu dotajam datumam.	Skaitlis	Datums, izteikts kā iekšējais skaitlis.	Moda	Norāda pirmo nedēļas dienu, kad sākas nedēļa 1.
+WEIBULL		Atgriež Veibula (Weibull) sadalījuma vērtības.	Skaitlis	Vērtība, kurai tiks aprēķināts Veibula sadalījums.	Alfa	Alfa parametrs Veibula sadalījumam.	Bēta	Beta parametrs Veibula sadalījumam.	K	Kumulatīvs. K=0 aprēķina blīvuma funkciju, K=1 aprēķina kumulatīvo sadalījuma funkciju.
+WORKDAY		Atgriež datuma kārtas numuru pirms vai pēc norādīto darba dienu skaita	Sākuma datums	Sākuma datums	Dienas	Darba dienu skaits pirms un pēc sākuma datuma	Brīvdienas	Brīvdienu datumu saraksts, kuras ir brīvdienas (atvaļinājumi, svētki, utt.)
+XIRR		Atgriež iekšējo līmeni no atgriežamās vērtības neperiodiskam maksājumu plānam	Vērtības	Vērtības	Datumi	Datumi	Minējums	Minējums
+XNPV		Atgriež tīro pašreizējo vērtību neperiodiskam maksājumu plānam	Koeficients	Likme	Vērtības	Vērtības	Datumi	Datumi
+XOR		Atgriež PATIESS, ja nepāra skaits parametru tiek novērtēti kā PATIESS.	Loģiskā vērtība	Loģiskā vērtība 1, loģiskā vērtība 2,... ir vērtības, kas tiek pārbaudītas; tām jāatgriež PATIESS vai APLAMS.
+YEAR		Atgriež gadu kā veselu skaitli datuma vērtībai.	Skaitlis	Datums, izteikts kā iekšējais skaitlis.
+YEARFRAC		Atgriež gadu skaitu (tai skaitā dalījuma daļu) starp diviem datumiem	Sākuma datums	Sākuma datums	Beigu datums	Beigu datums	Bāze	Bāze norāda dienu skaitu konvenciju, ko izmantot aprēķināšanai
+YIELD		Atgriež guvumu no vērtspapīriem, kas periodiski maksā procentus	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Koeficients	Likme	Cena	Cena	Izpirkšana	Izpirkšanas vērtība	Biežums	Biežums	Bāze	Bāze
+YIELDDISC		Atgriež gadskārtējo guvumu vērtspapīriem ar atlaidi	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Cena	Cena	Izpirkšana	Izpirkšanas vērtība	Bāze	Bāze
+YIELDMAT		Atgriež gadskārtējo guvumu no vērtspapīriem, kas maksā procentus termiņa iestāšanās brīdī	Iegāde	Iegādes datums	Izpirkums	Izpirkuma datums	Izdošana	Izdošanas datums	Koeficients	Likme	Cena	Cena	Bāze	Bāze
+ZTEST		Aprēķina varbūtību novērot z statistiku lielāku par to, kas izrēķināta no izlases.	Dati	Dotā izlase, ņemta no ģenerālkopas ar normālo sadalījumu.	mī	Ģenerālkopas zināmais vidējais.		Zināmā ģenerālkopas standartnovirze. Ja tukšs, tiks izmantota dotās izlases standartnovirze.

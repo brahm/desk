@@ -199,7 +199,11 @@ impl Results {
         }
         for (name, text) in results {
             let label = label(&name);
-            let chip = chip(&label, &name, &small(&text, "numeric"));
+            let chip = chip(
+                &label,
+                editor.writing().name(&name),
+                &small(&text, "numeric"),
+            );
             chip.set_tooltip_text(Some(&label));
             if let Some(cells) = &cells {
                 let dragged = DraggedCalculation {

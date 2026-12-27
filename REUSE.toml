@@ -93,6 +93,13 @@ path = ["data/shapes/names/*.txt", "LICENSES/Unicode-3.0.txt"]
 SPDX-FileCopyrightText = "2001-2026 Unicode, Inc."
 SPDX-License-Identifier = "Unicode-3.0"
 
+# The names and the help of the functions, which ci/libreoffice-functions.py
+# takes from the language packs of LibreOffice.
+[[annotations]]
+path = "po/functions/*.tsv"
+SPDX-FileCopyrightText = ["The LibreOffice contributors", "2026 Desk contributors"]
+SPDX-License-Identifier = "MPL-2.0"
+
 # The readings of Chinese characters, which crates/desk-lang/data/make.py
 # makes from UniDic and from the Unicode CLDR.
 [[annotations]]

@@ -7,7 +7,9 @@
 
 use adw::prelude::*;
 use desk_model::NodeId;
-use desk_model::table::{Area, CellRef, ErrorKind, Expr, Fault, Reason, TableName, blanks, filled};
+use desk_model::table::{
+    Area, CellRef, ErrorKind, Expr, Fault, Reason, TableName, Writing, blanks, filled,
+};
 use gtk::{gdk, glib};
 
 use super::objects::find;
@@ -41,9 +43,9 @@ fn cells_named(area: &Area) -> String {
 
 /// What a reason says, with a link on the name of the cell that brings the
 /// error.
-fn linked(reason: &Reason) -> String {
+fn linked(writing: &Writing, reason: &Reason) -> String {
     let Reason::Cell(cell, table) = reason else {
-        return glib::markup_escape_text(&message(reason)).into();
+        return glib::markup_escape_text(&message(writing, reason)).into();
     };
     let name = glib::markup_escape_text(&cell_named(*cell, table.as_ref()));
     glib::markup_escape_text(&tr(
@@ -53,8 +55,8 @@ fn linked(reason: &Reason) -> String {
 }
 
 /// What a reason says.
-fn message(reason: &Reason) -> String {
-    let with = |text: String, name: &str| text.replace("{name}", name);
+fn message(writing: &Writing, reason: &Reason) -> String {
+    let with = |text: String, name: &str| text.replace("{name}", writing.name(name));
     match reason {
         Reason::Cell(cell, table) => tr("The cell {cell}, which the formula reads, has an error.")
             .replace("{cell}", &cell_named(*cell, table.as_ref())),
@@ -77,7 +79,9 @@ fn message(reason: &Reason) -> String {
             tr("The formula reads its own cell, directly or through other cells.")
         }
         Reason::Part(_, Fault::Unknown(name)) => with(tr("There is no function {name}."), name),
-        Reason::Part(_, Fault::Name(name)) => with(tr("Nothing has the name “{name}”."), name),
+        Reason::Part(_, Fault::Name(name)) => {
+            tr("Nothing has the name “{name}”.").replace("{name}", name)
+        }
         Reason::Part(ErrorKind::DivisionByZero, Fault::Function(name)) => {
             with(tr("The function {name} divides by zero."), name)
         }
@@ -120,7 +124,8 @@ impl TextEditor {
 
     /// What a cell says of the error or of the warning that it shows.
     pub(super) fn message_of(&self, id: NodeId, cell: (u32, u32)) -> Option<String> {
-        self.reason_of(id, cell).map(|reason| message(&reason))
+        self.reason_of(id, cell)
+            .map(|reason| message(self.writing(), &reason))
     }
 
     /// Why a cell shows an error or a warning.
@@ -167,7 +172,7 @@ impl TextEditor {
             return;
         };
         let label = gtk::Label::builder()
-            .label(linked(&reason))
+            .label(linked(self.writing(), &reason))
             .use_markup(true)
             .wrap(true)
             .max_width_chars(36)
@@ -237,13 +242,14 @@ impl TextEditor {
         if waits || whole.trim().is_empty() {
             return Some(Ok(String::new()));
         }
-        let whole = format!("={whole}");
+        let writing = self.writing();
+        let whole = format!("={}", writing.read(&whole));
         let selected = editor.field.selected_reference();
         let part = selected.and_then(|token| Some(format!("={}", text.get(token.range)?)));
         let document = self.document();
         let result =
             document.formula_result(id, (row, col), &whole, part.as_deref(), &document.locale());
-        result.map(|result| result.map_err(|reason| message(&reason)))
+        result.map(|result| result.map_err(|reason| message(writing, &reason)))
     }
 
     /// The cell whose formula fills the cell in focus with its values, when it

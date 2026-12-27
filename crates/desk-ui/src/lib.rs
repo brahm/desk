@@ -60,6 +60,7 @@ mod format_pane;
 mod formatting;
 mod formula_field;
 mod frozen;
+mod function_words;
 mod functions_pane;
 mod gallery_pane;
 pub mod geometry;

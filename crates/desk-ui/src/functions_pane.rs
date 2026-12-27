@@ -9,9 +9,10 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::table::{Content, FUNCTIONS, FunctionInfo, Locale, function};
+use desk_model::table::{Content, FUNCTIONS, FunctionInfo, Locale, Writing, function};
 use gtk::pango;
 
+use crate::function_words::{about, argument, order, summary, writing};
 use crate::i18n::{n_, tr};
 
 /// The categories, by their keys, in the order of iWork.
@@ -37,15 +38,15 @@ const RECENT: &str = "recent";
 const EXAMPLE_CELLS: u32 = 8;
 
 /// The functions of a category whose name or summary has a text, those whose
-/// name starts with it first.
-fn found(category: &str, search: &str) -> Vec<&'static FunctionInfo> {
+/// name starts with it first. The English name is one of its names.
+fn found(writing: &Writing, category: &str, search: &str) -> Vec<&'static FunctionInfo> {
     let search = search.trim().to_lowercase();
     let place = |info: &FunctionInfo| {
-        let name = info.name.to_lowercase();
-        let about = || tr(info.summary).to_lowercase();
+        let names = [writing.name(info.name), info.name].map(str::to_lowercase);
+        let about = || summary(info).to_lowercase();
         match () {
-            () if name.starts_with(&search) => Some(0),
-            () if name.contains(&search) => Some(1),
+            () if names.iter().any(|name| name.starts_with(&search)) => Some(0),
+            () if names.iter().any(|name| name.contains(&search)) => Some(1),
             () if about().contains(&search) => Some(2),
             () => None,
         }
@@ -61,7 +62,9 @@ fn found(category: &str, search: &str) -> Vec<&'static FunctionInfo> {
     let mut found: Vec<(i32, &FunctionInfo)> = found
         .filter_map(|info| Some((place(info)?, info)))
         .collect();
-    found.sort_by_key(|(place, _)| *place);
+    // The last ones used stay in their order.
+    let name = |info: &FunctionInfo| (category != RECENT).then(|| order(writing.name(info.name)));
+    found.sort_by_key(|(place, info)| (*place, name(info)));
     found.into_iter().map(|(_, info)| info).collect()
 }
 
@@ -292,9 +295,10 @@ impl FunctionsPane {
         self.functions.remove_all();
         let shown = self.shown.get().map(|info| info.name);
         let search = self.search.text();
-        let found = found(category, &search);
+        let writing = writing(&self.locale.borrow());
+        let found = found(writing, category, &search);
         for info in &found {
-            let row = row(info.name);
+            let row = row(writing.name(info.name));
             row.set_widget_name(info.name);
             self.functions.append(&row);
         }
@@ -418,6 +422,25 @@ fn example_result(info: &FunctionInfo, locale: &Locale) -> Option<String> {
     Some(shown).filter(|shown| !shown.is_empty())
 }
 
+/// How a function is written, with its arguments.
+fn syntax(writing: &Writing, info: &FunctionInfo) -> String {
+    let in_name = |c: char| c.is_ascii_alphanumeric() || matches!(c, '-' | '.');
+    let text = info.syntax.replace(", ...", "…");
+    let mut out = String::new();
+    let mut rest = text.as_str();
+    while !rest.is_empty() {
+        let (name, after) = rest.split_at(rest.find(|c| !in_name(c)).unwrap_or(rest.len()));
+        out.push_str(match name.starts_with(|c: char| c.is_ascii_lowercase()) {
+            true => argument(info, name),
+            false => writing.name(name),
+        });
+        let (signs, after) = after.split_at(after.find(in_name).unwrap_or(after.len()));
+        out.push_str(&signs.replace(',', &writing.separator().to_string()));
+        rest = after;
+    }
+    out
+}
+
 /// The help of a function: what it gives, how it is written, its arguments,
 /// what is good to know and an example (T115).
 fn help(info: &FunctionInfo, locale: &Locale) -> gtk::Box {
@@ -437,18 +460,23 @@ fn help(info: &FunctionInfo, locale: &Locale) -> gtk::Box {
         content.append(&label);
     };
     let escaped = |text: &str| gtk::glib::markup_escape_text(text).to_string();
-    add(&escaped(info.name), &["title-2"]);
-    add(&escaped(&tr(info.summary)), &[]);
-    add(&escaped(&info.syntax.replace(", ...", "…")), &["monospace"]);
+    let writing = writing(locale);
+    add(&escaped(writing.name(info.name)), &["title-2"]);
+    add(&escaped(&summary(info)), &[]);
+    add(&escaped(&syntax(writing, info)), &["monospace"]);
     for (name, optional) in info.names() {
-        let about = escaped(&tr(info.about(name)));
+        let about = escaped(&about(info, name));
         let optional = match optional {
             true => format!(" <i>{}</i>", escaped(&tr("Optional."))),
             false => String::new(),
         };
-        let mut text = format!("<b>{}</b>:{optional} {about}", escaped(name));
+        let mut text = format!(
+            "<b>{}</b>:{optional} {about}",
+            escaped(argument(info, name))
+        );
         for (value, about) in info.choices(name) {
-            text += &format!("\n{}: {}", escaped(value), escaped(&tr(about)));
+            let value = escaped(&writing.show(value));
+            text += &format!("\n{value}: {}", escaped(&tr(about)));
         }
         add(&text, &[]);
     }
@@ -457,7 +485,7 @@ fn help(info: &FunctionInfo, locale: &Locale) -> gtk::Box {
         add(&escaped(&tr(note)), &[]);
     }
     add(&escaped(&tr("Example")), &["heading"]);
-    add(&escaped(info.example()), &["monospace"]);
+    add(&escaped(&writing.show(info.example())), &["monospace"]);
     if let Some(result) = example_result(info, locale) {
         add(&escaped(&result), &["dimmed"]);
     }
@@ -580,6 +608,36 @@ mod tests {
                     assert_ne!(texts(&pane)[0], "SUM");
                 },
             );
+        });
+    }
+
+    // T106 AC-7, T106 AC-9.
+    #[test]
+    fn t106_the_help_is_in_the_language() {
+        crate::with_gtk(|| {
+            crate::function_words::speaking("pt_BR", || {
+                let pane = FunctionsPane::new(|_| {}, || {});
+                pane.open(Locale::pt_br());
+                for search in ["arred", "round", "exatidão predefinida"] {
+                    pane.search.set_text(search);
+                    pane.search.emit_by_name::<()>("search-changed", &[]);
+                    let found = listed(&pane);
+                    assert!(found.contains(&"ROUND".to_owned()), "{search} {found:?}");
+                }
+                pane.follow(function("ROUND"));
+                let help = texts(&pane);
+                assert_eq!(help[0], "ARRED");
+                assert_eq!(help[2], "ARRED(Número; Contagem)");
+                assert!(
+                    help[4].starts_with("Contagem: O número de casas"),
+                    "{help:?}"
+                );
+                assert_eq!(help[help.len() - 2..], ["ARRED(2,345; 2)", "2,35"]);
+                // LibreOffice has no such function.
+                pane.follow(function("TEXTBETWEEN"));
+                assert_eq!(texts(&pane)[0], "TEXTBETWEEN");
+                assert_eq!(texts(&pane)[1], function("TEXTBETWEEN").unwrap().summary);
+            });
         });
     }
 
