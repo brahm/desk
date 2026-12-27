@@ -343,7 +343,7 @@ impl TextEditor {
             _ if !again => None,
             ObjectKind::Media(_) => Some(Click::Media(id)),
             ObjectKind::Chart(_) if !object.locked => {
-                Some(Click::Chart(self.series_at(id, px, py)))
+                Some(Click::Chart(self.element_at(id, px, py)))
             }
             _ => None,
         };
@@ -362,7 +362,10 @@ impl TextEditor {
             selected = vec![id];
         }
         self.select_objects(selected.clone());
-        if matches!(click, Some(Click::Chart(_))) && self.start_slice_drag(id, page, (px, py)) {
+        if matches!(click, Some(Click::Chart(_)))
+            && (self.start_slice_drag(id, page, (px, py))
+                || self.start_legend_drag(id, page, (px, py)))
+        {
             return true;
         }
         let movable = !screen

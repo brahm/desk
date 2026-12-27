@@ -13,11 +13,11 @@ use super::chart_series::drawn_series;
 use super::objects::find;
 use super::surfaces_test::{last, on_every_surface};
 
-const NONE: ModifierType = ModifierType::empty();
+pub(super) const NONE: ModifierType = ModifierType::empty();
 const CONTROL: ModifierType = ModifierType::CONTROL_MASK;
 
 /// Puts a chart that is large enough to click on.
-fn put(editor: &TextEditor, kind: ChartKind) -> NodeId {
+pub(super) fn put(editor: &TextEditor, kind: ChartKind) -> NodeId {
     editor.insert_chart(kind);
     editor.set_object("Resize", |chart| {
         (chart.frame.width, chart.frame.height) = (Length::from_pt(360.0), Length::from_pt(240.0));
@@ -37,16 +37,17 @@ fn place(editor: &TextEditor, id: NodeId, s: usize) -> (usize, (f32, f32)) {
     (page, placed.to_page(x + w / 2.0, y + h / 2.0))
 }
 
-fn in_window(editor: &TextEditor, page: usize, (x, y): (f32, f32)) -> (f64, f64) {
+pub(super) fn in_window(editor: &TextEditor, page: usize, (x, y): (f32, f32)) -> (f64, f64) {
     let at = editor.view.to_area(page, f64::from(x), f64::from(y));
     at.unwrap()
 }
 
 /// A press and a release with no move between them.
-fn click(editor: &TextEditor, at: (f64, f64), presses: i32, with: ModifierType) {
+pub(super) fn click(editor: &TextEditor, at: (f64, f64), presses: i32, with: ModifierType) {
     assert!(editor.press_object(presses, at.0, at.1, with));
     editor.end_object_drag();
     editor.end_slice_drag();
+    editor.end_legend_drag();
     editor.end_click();
 }
 
@@ -55,12 +56,12 @@ fn click_series(editor: &TextEditor, id: NodeId, s: usize, with: ModifierType) {
     click(editor, in_window(editor, page, at), 1, with);
 }
 
-fn chart(editor: &TextEditor) -> Chart {
+pub(super) fn chart(editor: &TextEditor) -> Chart {
     (*editor.selected_chart().unwrap()).clone()
 }
 
 /// The marks of the series, without the one of the whole chart.
-fn marks(editor: &TextEditor) -> usize {
+pub(super) fn marks(editor: &TextEditor) -> usize {
     editor.view.object_marks().len() - 1
 }
 

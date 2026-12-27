@@ -130,6 +130,7 @@ pub(super) fn connection_marks(
                 ],
                 closed: false,
                 handles: Vec::new(),
+                round: false,
                 locked: false,
                 holder: false,
                 in_line: false,

@@ -5,12 +5,11 @@
 //! slices pulled out with a drag (GRF-15, C5-chart-panes AC-49 to AC-52).
 
 use desk_layout::PlacedObject;
-use desk_model::chart::{Chart, ChartKind, SeriesKind};
+use desk_model::chart::{Chart, ChartKind, Element, SeriesKind};
 use desk_model::{NodeId, ObjectKind};
 
-use super::objects::{REACH, find};
-use super::{State, TextEditor};
-use crate::i18n::tr;
+use super::TextEditor;
+use super::objects::find;
 use crate::view::ObjectMark;
 
 /// How many bars get handles: more of them would hide the chart.
@@ -60,7 +59,7 @@ fn way_out(placed: &PlacedObject, slice: usize) -> Option<(f32, f32)> {
 pub(super) fn series_marks(
     page: usize,
     placed: &PlacedObject,
-    chosen: &[usize],
+    chosen: &[Element],
 ) -> Vec<ObjectMark> {
     let (Some(laid), ObjectKind::Chart(chart)) = (&placed.chart, &placed.object.kind) else {
         return Vec::new();
@@ -79,7 +78,11 @@ pub(super) fn series_marks(
         !points && !chart.kind.is_round() && chart.drawn_as(s) == SeriesKind::Column
     };
     let mut marks = Vec::new();
-    for s in chosen.iter().copied() {
+    let series = chosen.iter().filter_map(|part| match part {
+        Element::Series(s) => Some(*s),
+        _ => None,
+    });
+    for s in series {
         if !bars(s) {
             let outlines = laid.outlines(s).into_iter();
             marks.extend(outlines.map(|(points, closed)| mark(points, closed)));
@@ -102,102 +105,56 @@ pub(super) fn series_marks(
     marks
 }
 
-impl State {
-    /// The series chosen of the chart that alone is selected.
-    pub(super) fn chosen_series(&self) -> Option<&[usize]> {
-        let (chart, series) = self.chosen_series.as_ref()?;
-        (self.objects == [*chart]).then_some(&series[..])
-    }
-}
-
 impl TextEditor {
-    /// The series chosen of the selected chart, of those that it draws now;
-    /// none when it is chosen whole.
-    pub fn chosen_series(&self) -> Vec<usize> {
-        let Some(chart) = self.selected_chart() else {
-            return Vec::new();
-        };
-        let mut series = drawn_series(&chart);
-        let state = self.state.borrow();
-        series.retain(|s| state.chosen_series().is_some_and(|own| own.contains(s)));
-        series
-    }
-
-    /// Chooses series of the selected chart, or the whole chart.
-    pub fn choose_series(&self, mut series: Vec<usize>) {
-        let Some(chart) = self.selected_chart().filter(|_| !self.selection_locked()) else {
-            return;
-        };
-        let drawn = drawn_series(&chart);
-        series.retain(|s| drawn.contains(s));
-        series.sort_unstable();
-        series.dedup();
-        if self.chosen_series() == series {
-            return;
-        }
-        let names: Vec<&str> = series.iter().map(|s| chart.series_name(*s)).collect();
-        let said = match names.is_empty() {
-            true => tr("Chart"),
-            false => names.join(", "),
-        };
-        let id = self.selected_objects()[0];
-        self.state.borrow_mut().chosen_series = Some((id, series));
-        self.show_objects();
-        self.selection_changed();
-        super::say(self.view.area(), &said);
-    }
-
-    /// Select All with a series chosen chooses them all, and Escape none.
-    /// Whether one is.
-    pub(super) fn choose_every_series(&self, all: bool) -> bool {
+    /// Select All with a series chosen chooses them all. Whether one is.
+    pub(super) fn choose_every_series(&self) -> bool {
         let one = !self.chosen_series().is_empty();
         if one && let Some(chart) = self.selected_chart() {
-            self.choose_series(match all {
-                true => drawn_series(&chart),
-                false => Vec::new(),
-            });
+            self.choose_series(drawn_series(&chart));
         }
         one
     }
 
     /// The series of a chart at a point of its page.
     pub(super) fn series_at(&self, id: NodeId, x: f32, y: f32) -> Option<usize> {
-        let reach = (REACH / self.view.scale()) as f32;
-        let state = self.state.borrow();
-        let (_, placed) = find(&state.layout, id)?;
-        let (x, y) = placed.to_frame(x, y);
-        placed.chart.as_ref()?.series_at(x, y, reach)
+        match self.element_at(id, x, y)? {
+            Element::Series(s) => Some(s),
+            _ => None,
+        }
     }
 
     /// A press on a chart that chooses what is there at once: with Ctrl a
     /// series joins the ones chosen, or leaves them, and a double click
-    /// chooses a slice. Whether it did.
-    pub(super) fn press_series(
+    /// chooses a slice, the title or the legend. Whether it did.
+    pub(super) fn press_chart_part(
         &self,
         id: NodeId,
         (x, y): (f32, f32),
         presses: i32,
         control: bool,
     ) -> bool {
-        let Some((series, chart)) = self.series_at(id, x, y).zip(self.chart_of(id)) else {
+        let Some((part, chart)) = self.element_at(id, x, y).zip(self.chart_of(id)) else {
             return false;
         };
-        if presses > 1 && chart.kind.is_round() && !control {
+        let series = matches!(part, Element::Series(_));
+        if presses > 1 && !control && (!series || chart.kind.is_round()) {
             self.select_objects(vec![id]);
-            self.choose_series(vec![series]);
+            self.choose_elements(&[part]);
             return true;
         }
-        if presses != 1 || !control || self.selected_objects() != [id] {
+        if presses != 1 || !control || !series || self.selected_objects() != [id] {
             return false;
         }
-        let mut chosen = self.chosen_series();
-        match chosen.iter().position(|s| *s == series) {
+        // The title and the legend are chosen alone.
+        let mut chosen = self.chosen_elements();
+        chosen.retain(|own| matches!(own, Element::Series(_)));
+        match chosen.iter().position(|own| *own == part) {
             Some(at) => {
                 chosen.remove(at);
             }
-            None => chosen.push(series),
+            None => chosen.push(part),
         }
-        self.choose_series(chosen);
+        self.choose_elements(&chosen);
         true
     }
 
@@ -232,15 +189,7 @@ impl TextEditor {
         let Some(mut drag) = self.state.borrow().slice_drag else {
             return false;
         };
-        let at = self.view.from_area(drag.page, x, y);
-        let Some(((x, y), id)) = at.zip(self.selected_objects().first().copied()) else {
-            return true;
-        };
-        let at = {
-            let state = self.state.borrow();
-            find(&state.layout, id).map(|(_, placed)| placed.to_frame(x as f32, y as f32))
-        };
-        if let Some(at) = at {
+        if let Some(at) = self.in_selected_chart(drag.page, x, y) {
             let moved = (at.0 - drag.from.0, at.1 - drag.from.1);
             let long = drag.way.0.powi(2) + drag.way.1.powi(2);
             drag.out = (moved.0 * drag.way.0 + moved.1 * drag.way.1) / long.max(1.0) * 100.0;

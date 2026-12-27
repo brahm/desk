@@ -967,7 +967,7 @@ pub(crate) fn export_chart(
             });
         }
     }
-    let (looks, series) = super::chart_looks::export(chart, locale, &written);
+    let (looks, series) = super::chart_looks::export(chart, (width, height), locale, &written);
     out.looks = Some(looks);
     for (one, look) in out.series.iter_mut().zip(series) {
         one.look = Some(look);

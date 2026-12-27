@@ -6,7 +6,7 @@
 
 use std::f32::consts::PI;
 
-use desk_table::{Border, CellFill, Format, LineEnd, Locale, Num, Rgba, Shadow};
+use desk_table::{Border, CellFill, Format, HAlign, LineEnd, Locale, Num, Rgba, Shadow};
 
 use crate::model::{
     AxisId, AxisSide, BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW,
@@ -79,8 +79,8 @@ pub enum Mark {
         shadow: Option<Shadow>,
         /// What the start and the end of a line end in.
         ends: (LineEnd, LineEnd),
-        /// The series that a click on it chooses, if it shows one.
-        series: Option<usize>,
+        /// What a click on it chooses, if it is of a part of the chart.
+        element: Option<Element>,
     },
     /// The one shadow that several shapes cast together, without the shapes
     /// themselves.
@@ -120,7 +120,20 @@ pub enum Mark {
         align: Align,
         /// The angle, counterclockwise in degrees.
         angle: f32,
+        /// What a click on it chooses, if it is of a part of the chart.
+        element: Option<Element>,
     },
+}
+
+/// A part of a chart that a click chooses, with tabs of its own (B-123).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Element {
+    /// A series, or a slice.
+    Series(usize),
+    /// The title of the chart.
+    Title,
+    /// The legend.
+    Legend,
 }
 
 /// What a click on part of a chart selects: a series, and a category of
@@ -142,6 +155,8 @@ pub struct Drawing {
     pub marks: Vec<Mark>,
     /// The parts that a click selects.
     pub hits: Vec<Hit>,
+    /// The frame of the legend, if it shows.
+    pub legend: Option<(f32, f32, f32, f32)>,
     /// The slider and the buttons of an interactive chart (W141).
     pub controls: Option<Controls>,
 }
@@ -578,8 +593,8 @@ struct Ctx<'a> {
     /// The frames of the error bars drawn so far, and whether each goes
     /// along x.
     error_bars: Vec<(bool, (f32, f32, f32, f32))>,
-    /// The series whose marks are drawn now.
-    series: Option<usize>,
+    /// The part whose shapes are drawn now.
+    element: Option<Element>,
     out: Drawing,
 }
 
@@ -651,6 +666,7 @@ impl Ctx<'_> {
             shadow: t.shadow,
             align,
             angle,
+            element: (part == ChartPart::Title).then_some(Element::Title),
         });
     }
 
@@ -671,7 +687,7 @@ impl Ctx<'_> {
             opacity,
             shadow,
             ends: NO_ENDS,
-            series: self.series,
+            element: self.element,
         });
     }
 
@@ -686,7 +702,7 @@ impl Ctx<'_> {
                 opacity: 1.0,
                 shadow: look.shadow,
                 ends,
-                series: None,
+                element: None,
             });
         }
     }
@@ -944,7 +960,7 @@ pub fn draw(
         size,
         locale,
         error_bars: Vec::new(),
-        series: None,
+        element: None,
         out: Drawing::default(),
     };
     let pad = 6.0;
@@ -963,19 +979,25 @@ pub fn draw(
         let s = size * 1.4;
         let tall = cx.scaled(ChartPart::Title, s);
         top += tall;
+        let (x, align) = match chart.title_align {
+            HAlign::Auto | HAlign::Center => (width / 2.0, Align::Middle),
+            // Its one line is the last one too, which is not spread out.
+            HAlign::Left | HAlign::Justify => (left, Align::Start),
+            HAlign::Right => (right, Align::End),
+        };
         cx.text_in(
             ChartPart::Title,
-            width / 2.0,
+            x,
             top,
             title.clone(),
             s,
-            Align::Middle,
+            align,
             0.0,
             chart.title_face() >= 700,
         );
         top += tall * 0.6;
     }
-    if chart.legend && chart.series_count() > 0 && chart.legend_look.frame.is_none() {
+    if chart.legend && chart.series_count() > 0 && chart.legend_look.place.is_none() {
         top = legend(&mut cx, left, right, top + 2.0);
     }
     let area = (left, top + 4.0, right - left, bottom - top - 4.0);
@@ -988,12 +1010,13 @@ pub fn draw(
         ChartKind::Radar => radar(&mut cx, area),
         _ => cartesian(&mut cx, area),
     }
-    cx.series = None;
-    if let Some([x, y, w, _]) = chart.legend_look.frame
+    cx.element = None;
+    let place = (chart.legend_look).placed(f64::from(width), f64::from(height));
+    if let Some([x, y, w]) = place
         && chart.legend
         && chart.series_count() > 0
     {
-        let [x, y, w] = [x, y, w].map(|v| v.to_pt() as f32);
+        let [x, y, w] = [x, y, w].map(|v| v as f32);
         legend(&mut cx, x, x + w, y);
     }
     // The category of a part is that of the whole chart.
@@ -1234,8 +1257,7 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
             l.push(e);
         }
     }
-    // Its own frame is as high as it says, or as its lines need.
-    let (first, count) = (cx.out.marks.len(), lines.len() as f32);
+    let first = cx.out.marks.len();
     let mut edges = (f32::MAX, f32::MIN);
     let mut y = top;
     for line in lines {
@@ -1292,18 +1314,13 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
     }
     let end = y + tall * 0.4;
     let look = &chart.legend_look;
-    let (x, y, w, h) = match look.frame {
-        Some([_, _, _, h]) => {
-            let own = count * tall * 1.2 + tall * 0.4;
-            (left, top, right - left, own.max(h.to_pt() as f32))
-        }
-        None => (
-            edges.0 - LEGEND_PAD,
-            top,
-            edges.1 - edges.0 + 2.0 * LEGEND_PAD,
-            end - top,
-        ),
+    // Its frame is as high as its lines need.
+    let (x, w) = match look.place {
+        Some(_) => (left, right - left),
+        None => (edges.0 - LEGEND_PAD, edges.1 - edges.0 + 2.0 * LEGEND_PAD),
     };
+    let (y, h) = (top, end - top);
+    cx.out.legend = Some((x, y, w, h));
     let stroke = look.stroke.map(|line| {
         let width = line.width as f32 / 1000.0;
         (width, line.color, line.style.dashes(width))
@@ -1316,9 +1333,17 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
             opacity: 1.0,
             shadow: look.shadow,
             ends: NO_ENDS,
-            series: None,
+            element: None,
         };
         cx.out.marks.insert(first, behind);
+    }
+    // With nothing that fills it, each of its names and samples casts it.
+    if let Some(cast) = look.shadow.filter(|_| look.fill.is_none()) {
+        for mark in &mut cx.out.marks[first..] {
+            if let Mark::Shape { shadow, .. } | Mark::Text { shadow, .. } = mark {
+                *shadow = shadow.or(Some(cast));
+            }
+        }
     }
     end
 }
@@ -2405,7 +2430,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             if kind_of(s) != pass {
                 continue;
             }
-            cx.series = Some(s);
+            cx.element = Some(Element::Series(s));
             let style = chart.style(s);
             let r = if on_y2(s) {
                 r2.as_ref().unwrap_or(&r1)
@@ -3259,7 +3284,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let radii = bubble_radii(chart, &points, &every, largest);
     let mut labels = Vec::new();
     for (p, pts) in points.iter().enumerate() {
-        cx.series = Some(plotted[p].y);
+        cx.element = Some(Element::Series(plotted[p].y));
         // A plotted series takes the look of its series of y values, as
         // the inspector and ODT do.
         let style = chart.style(plotted[p].y);
@@ -3550,7 +3575,7 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
     }
     for s in 0..ns {
-        cx.series = Some(s);
+        cx.element = Some(Element::Series(s));
         let style = chart.style(s);
         let opacity = f32::from(style.opacity) / 100.0;
         let pts: Vec<(f32, f32)> = (0..nc)
@@ -3703,7 +3728,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     if three_d {
         // The sides of the slices that face the viewer, from back to front.
         for &(s, a0, a1) in &slices {
-            cx.series = Some(s);
+            cx.element = Some(Element::Series(s));
             let style = chart.style(s);
             let (sx, sy) = center(s, a0, a1);
             let front: Vec<(f32, f32)> = arc_points(sx, sy, r, r * tilt, a0, a1)
@@ -3724,7 +3749,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
     }
     for &(s, a0, a1) in &slices {
-        cx.series = Some(s);
+        cx.element = Some(Element::Series(s));
         let style = chart.style(s);
         let (sx, sy) = center(s, a0, a1);
         let mut pts = if hole > 0.0 {
@@ -3766,7 +3791,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             labels.push((s, (a0 + a1) / 2.0, (sx, sy)));
         }
     }
-    cx.series = None;
+    cx.element = None;
     cx.one_shadow(first);
     if three_d && chart.scene.lighting == Lighting::Glossy {
         let (at, round) = (
@@ -6507,6 +6532,23 @@ mod tests {
     }
 
     #[test]
+    fn t121_the_title_stands_at_a_side_or_in_the_middle() {
+        // C5-chart-panes AC-57. T121.
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.title = Some("Sales".into());
+        let mut place = |align| {
+            chart.title_align = align;
+            let (x, _, align, _) = find(&chart, "Sales");
+            (x, align)
+        };
+        assert_eq!(place(HAlign::Auto), (200.0, Align::Middle));
+        assert_eq!(place(HAlign::Center), (200.0, Align::Middle));
+        assert_eq!(place(HAlign::Left), (6.0, Align::Start));
+        assert_eq!(place(HAlign::Justify), (6.0, Align::Start));
+        assert_eq!(place(HAlign::Right), (394.0, Align::End));
+    }
+
+    #[test]
     fn t121_the_legend_has_a_place_and_a_look() {
         // B-123 AC-23. T121.
         let mut chart = Chart::new(ChartKind::Column);
@@ -6514,7 +6556,7 @@ mod tests {
         let over = find(&chart, &name);
         let plot = |chart: &Chart| hit(&draw(chart, 400.0, 300.0, &rough_width, &comma()), 0, 3).1;
         let under = plot(&chart);
-        chart.legend_look.frame = Some([20, 240, 200, 50].map(desk_table::Length::from_points));
+        chart.legend_look.place = Some([0.05, 0.8, 0.5].map(Num));
         chart.legend_look.fill = Some(CellFill::Color(TEAL));
         chart.legend_look.stroke = Some(look(RED).line);
         chart.legend_look.shadow = Some(DEFAULT_SHADOW);
@@ -6534,10 +6576,29 @@ mod tests {
             _ => None,
         });
         let corners = behind.unwrap();
-        assert_eq!(corners[0], (20.0, 240.0));
-        assert_eq!(corners[2], (220.0, 290.0));
+        assert_eq!(corners[0], (15.0, 160.0));
+        assert_eq!(corners[2].0, 165.0);
+        let tall = corners[2].1 - corners[0].1;
+        let drawn_legend = |chart: &Chart| {
+            let drawing = draw(chart, 300.0, 200.0, &rough_width, &comma());
+            drawing.legend.unwrap()
+        };
+        assert_eq!(drawn_legend(&chart), (15.0, 160.0, 150.0, tall));
+        // With no fill, its names and its samples cast its shadow.
+        chart.legend_look.fill = None;
+        let cast = |chart: &Chart| {
+            let own = |mark: &&Mark| matches!(mark, Mark::Text { text, shadow: Some(_), .. } if *text == name);
+            drawn(chart).iter().filter(own).count()
+        };
+        assert_eq!(cast(&chart), 1);
+        chart.legend_look.fill = Some(CellFill::Color(TEAL));
+        assert_eq!(cast(&chart), 0);
+        // A place of a file that is out of the chart comes into it.
+        chart.legend_look.place = Some([3.0, 1e300, 0.4].map(Num));
+        let (x, y, w, _) = drawn_legend(&chart);
+        assert_eq!((x, y, w), (180.0, 190.0, 120.0));
         // Over the plot, its look goes around its names.
-        chart.legend_look.frame = None;
+        chart.legend_look.place = None;
         assert!(find(&chart, &name) == over);
         assert_eq!(
             filled(&chart).iter().filter(|(_, s)| s.is_some()).count(),

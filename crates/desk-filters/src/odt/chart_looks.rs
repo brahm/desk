@@ -30,6 +30,8 @@ fn flag(on: bool) -> String {
 /// The looks of a chart while they are made.
 struct Looks<'a> {
     chart: &'a Chart,
+    /// Its width and its height in points.
+    size: (f64, f64),
     locale: &'a Locale,
     out: odf::ChartLooks,
 }
@@ -39,11 +41,13 @@ struct Looks<'a> {
 /// chart, and of their values along x.
 pub(super) fn export(
     chart: &Chart,
+    size: (f64, f64),
     locale: &Locale,
     series: &[(usize, Option<usize>)],
 ) -> (odf::ChartLooks, Vec<odf::SeriesLook>) {
     let mut looks = Looks {
         chart,
+        size,
         locale,
         out: odf::ChartLooks::default(),
     };
@@ -203,9 +207,9 @@ impl Looks<'_> {
         self.line(&mut legend, look.stroke);
         self.out.legend.properties.graphic = legend;
         self.out.legend.properties.text = self.text(ChartPart::Legend, 1.0);
-        self.out.legend_at = look
-            .frame
-            .map(|[x, y, ..]| (odf::Length(x.to_pt()), odf::Length(y.to_pt())));
+        let (width, height) = self.size;
+        self.out.legend_at =
+            (look.placed(width, height)).map(|[x, y, _]| (odf::Length(x), odf::Length(y)));
         let mut wall = nothing;
         if !chart.three_d {
             if let Some(fill) = &chart.background {

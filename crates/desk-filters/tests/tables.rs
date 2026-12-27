@@ -454,7 +454,13 @@ fn b_352_other_programs_draw_the_axes_of_a_chart() {
         text.background = Some(CellFill::Color(Rgba::rgb(255, 250, 220)));
         text.set_face(300);
     });
+    // The frame of the chart is 300 by 200 points (C5-chart-panes AC-58).
+    worded.legend_look.place = Some([0.5, 0.25, 0.4].map(desk_model::table::Num));
     let words = chart_object("words", worded);
+    has(
+        attributes(&words, "<chart:legend"),
+        &["svg:x=\"150pt\"", "svg:y=\"50pt\""],
+    );
     has(
         style_named(&words, "title"),
         &[

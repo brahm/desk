@@ -5,6 +5,7 @@
 //! a drag of the object once it moves away.
 
 use desk_model::NodeId;
+use desk_model::chart::Element;
 use gtk::prelude::WidgetExt;
 
 use super::TextEditor;
@@ -14,8 +15,8 @@ use super::TextEditor;
 pub(super) enum Click {
     /// A movie or a sound (B-124-media).
     Media(NodeId),
-    /// A chart, and the series there.
-    Chart(Option<usize>),
+    /// A chart, and its part there.
+    Chart(Option<Element>),
 }
 
 impl TextEditor {
@@ -37,7 +38,7 @@ impl TextEditor {
         let click = self.state.borrow_mut().click.take();
         match click {
             Some(Click::Media(id)) => self.click_media(id),
-            Some(Click::Chart(series)) => self.choose_series(series.into_iter().collect()),
+            Some(Click::Chart(part)) => self.choose_elements(part.as_slice()),
             None => {}
         }
     }
