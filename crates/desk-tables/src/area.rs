@@ -24,7 +24,7 @@ use desk_ui::i18n::{n_, tr};
 use desk_ui::{DocumentView, TableStylesPage, TextEditor};
 
 use crate::PROFILE;
-use crate::bars::{BottomBar, FormulaBar};
+use crate::bars::{BottomBar, FormulaBar, ReferencesBar};
 use crate::inspector::Inspector;
 use crate::menus;
 use crate::view::{self, ItemKind, Sheet};
@@ -96,6 +96,8 @@ pub(crate) struct SheetsArea {
     formula: Rc<FormulaBar>,
     formula_revealer: gtk::Revealer,
     bottom: BottomBar,
+    /// The cells of a chart being chosen (C5-chart-references).
+    references: ReferencesBar,
     inspector: Rc<Inspector>,
 }
 
@@ -179,6 +181,8 @@ impl SheetsArea {
             .orientation(gtk::Orientation::Vertical)
             .build();
         root.append(&sheet_overlay);
+        let references = ReferencesBar::new();
+        root.append(&references.widget);
 
         let this = Rc::new(Self {
             root,
@@ -195,6 +199,7 @@ impl SheetsArea {
             formula,
             formula_revealer,
             bottom,
+            references,
             inspector,
         });
         *slot.borrow_mut() = Some(Rc::downgrade(&this));
@@ -259,6 +264,7 @@ impl SheetsArea {
         let table = item.is_some_and(crate::view::SheetItem::is_table);
         self.inspector.show(view::counts(&document), &sheet, table);
         self.bottom.results.show(&editor);
+        self.references.show(&editor);
         // The cells, or the table, in the formula bar.
         let reference = match (&cells, item) {
             (Some((cells, (table, _))), _) => cells.name(table),
@@ -283,7 +289,13 @@ impl SheetsArea {
             .sheets()
             .map(|sheets| sheets.iter().map(|s| s.name.clone()).collect())
             .unwrap_or_default();
-        self.bottom.show_sheets(&names, current);
+        let dots: Vec<usize> = (self.editor())
+            .map(|editor| editor.sheets_of_references())
+            .unwrap_or_default()
+            .iter()
+            .filter_map(|id| document.sheets()?.iter().position(|sheet| sheet.id == *id))
+            .collect();
+        self.bottom.show_sheets(&names, current, &dots);
         self.items_section.remove_all();
         self.items_section
             .set_title(Some(&tr("In “{sheet}”").replace("{sheet}", &sheet.name)));

@@ -191,6 +191,7 @@ impl TextEditor {
             let copying = cell_drag::copying(state);
             let outward = state.contains(gdk::ModifierType::ALT_MASK);
             if this.drag_for_formula(x + dx, y + dy)
+                || this.drag_for_references(x + dx, y + dy)
                 || this.drag_bar(x + dx, y + dy, copying)
                 || this.drag_cells(dx, dy, copying)
                 || this.drag_slider(x + dx, y + dy)
@@ -247,6 +248,7 @@ impl TextEditor {
                 this.end_cell_drag(x + dx, y + dy, copying);
             }
             this.end_formula_drag();
+            this.end_references_drag();
             this.end_bar_drag();
             this.end_object_drag();
             this.end_slice_drag();

@@ -260,6 +260,7 @@ impl TextEditor {
             // Esc takes the cursor from a header, footer or note back to
             // the body.
             if this.bar_key(key)
+                || (key == gdk::Key::Escape && this.finish_chart_references())
                 || this.drawing_key(key)
                 || this.pen_key(key)
                 || this.frame_drawing_key(key)

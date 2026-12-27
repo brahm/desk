@@ -560,6 +560,7 @@ impl TextEditor {
             Some(ReferenceMark {
                 at,
                 color: COLORS[color % COLORS.len()],
+                tint: true,
                 handles: edited && has_corners(&part),
             })
         });
@@ -572,6 +573,7 @@ impl TextEditor {
         self.marked_rect().map(|at| ReferenceMark {
             at,
             color: COLORS[0],
+            tint: true,
             handles: false,
         })
     }
@@ -579,7 +581,7 @@ impl TextEditor {
     /// Marks the cells that the formula of the selected cell reads, as iWork
     /// does before it is edited (PS-2599).
     pub(super) fn show_read_cells(&self) {
-        if self.formula_open() {
+        if self.formula_open() || self.show_chart_references() {
             return;
         }
         let cell = self.selected_cells().zip(self.table_areas(false));
@@ -1039,6 +1041,18 @@ impl TextEditor {
         true
     }
 
+    /// The cell of a table under a point of the area, or the nearest one past
+    /// its edge.
+    pub(super) fn cell_of_table_under(&self, id: NodeId, x: f64, y: f64) -> Option<(u32, u32)> {
+        let state = self.state.borrow();
+        let (page, placed) = find(&state.layout, id)?;
+        let (x, y) = self.view.point_under(page, x, y)?;
+        let (x, y) = placed.to_frame(x as f32, y as f32);
+        let table = placed.table.as_ref()?;
+        let inside = |at: f32, size: f32| at.clamp(0.0, (size - 0.5).max(0.0));
+        table.cell_at(inside(x, table.width()), inside(y, table.height()))
+    }
+
     /// Follows the pointer while it chooses cells for the formula. Whether it
     /// does.
     pub(super) fn drag_for_formula(&self, x: f64, y: f64) -> bool {
@@ -1050,18 +1064,7 @@ impl TextEditor {
             return false;
         };
         let id = picked.cells.id;
-        let at = {
-            let state = self.state.borrow();
-            find(&state.layout, id).and_then(|(page, placed)| {
-                let (x, y) = self.view.point_under(page, x, y)?;
-                let (x, y) = placed.to_frame(x as f32, y as f32);
-                let table = placed.table.as_ref()?;
-                // Past the edge, the nearest cell.
-                let inside = |at: f32, size: f32| at.clamp(0.0, (size - 0.5).max(0.0));
-                table.cell_at(inside(x, table.width()), inside(y, table.height()))
-            })
-        };
-        if let (Some(at), Some(table)) = (at, self.table_of(id)) {
+        if let (Some(at), Some(table)) = (self.cell_of_table_under(id, x, y), self.table_of(id)) {
             let start = picked.cells.anchor;
             let cells = stretched(&table, id, start, at, picked.whole);
             if cells != picked.cells {

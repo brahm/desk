@@ -622,6 +622,24 @@ def main():
         wait_for("the table deleted", lambda: showing_named(app, "Table 2") is None)
         check("Escape selects the table, and Delete takes it away (NTAB-05)", True)
 
+        # The cells of a chart are chosen on the sheet, with a bar over the
+        # tabs (T117, C5-chart-references AC-1 to AC-4).
+        activate("insert-table")
+        wait_for("a table for a chart", lambda: showing_named(app, "Table 2"))
+        press("Escape")
+        activate("insert-chart")
+        wait_for("its chart", lambda: (selected(app, "Receitas (copy)") or "").startswith("Chart"))
+        for leave in (lambda: click(showing_named(app, "Done")), lambda: press("Escape")):
+            activate("edit-chart-data")
+            wait_for("the bar of the cells", lambda: showing_named(app, "Cells of the Chart"))
+            wait_for("the dot of the sheet", lambda: showing_named(app, "Receitas (copy) •"))
+            leave()
+            wait_for("the bar gone", lambda: showing_named(app, "Cells of the Chart") is None)
+            check("the chart stays selected", (selected(app, "Receitas (copy)") or "").startswith("Chart"))
+        press("ctrl+z", "ctrl+z")
+        wait_for("the sheet as it was", lambda: showing_named(app, "Table 2") is None)
+        check("Edit Data marks the cells of a chart, and Done and Escape leave them (NS-0511)", True)
+
         # The other objects are those of the other two apps, with their
         # panes and their commands (B-170 AC-24, AC-26, AC-28).
         sheet = "Receitas (copy)"

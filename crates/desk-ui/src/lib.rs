@@ -697,6 +697,7 @@ pub fn substitution(choice: &FontChoice) -> String {
         .replace("{used}", &choice.used)
 }
 
+pub use editing::chart_references::plot_names;
 #[cfg(feature = "testing")]
 pub use editing::random::act_at_random;
 pub use editing::{BarMenu, CellSelection, DraggedCalculation, TextEditor};

@@ -225,7 +225,7 @@ NS-0192	Format	Sheet > Reverse Sheet Direction	-	In	NGNM-08 NXVI-10 T044	added	T
 NS-0193	Format	Sheet > Hide the sheet	-	In	NXVI-08 T041	added	T1	-	planned	rule	-	Inactive with one sheet
 NS-0194	Format	Sheet > Unhide (submenu with the hidden sheets)	-	In	NXVI-08 T041	added	T1	-	planned	rule	-	-
 NS-0195	Format	Chart > Chart Type (the 26 kinds)	-	In	NGRF-10 T116	mapped	C5	Chart tab > Chart Type	moved	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
-NS-0196	Format	Chart > Edit Chart Data…	Shift-Cmd-D	In	NGRF-04 NGRF-05 T117	mapped	C5	-	planned	rule	-	Opens the mode Edit Data References, the same as the button on the chart; Numbers has no separate editor of chart data
+NS-0196	Format	Chart > Edit Chart Data…	Shift-Cmd-D	In	NGRF-04 NGRF-05 T117	mapped	C5	Edit Chart Data, in the context menu of a chart and in Search Commands	by decision	test	-	Shift+Ctrl+D duplicates the document in Desk (D-022, D-268)
 NS-0197	Format	Chart > Show Title, Show Legend, Show Border	-	In	NGRF-11 T121 T131	mapped	C5	-	planned	rule	-	-
 NS-0198	Format	Chart > Show Y Axis Name, Show Y Axis Labels, Show Y2 Axis Name, Show Y2 Axis Labels	-	In	NGRF-13 NGRF-18 T121	mapped	C5	-	planned	rule	-	-
 NS-0199	Format	Chart > Show X Axis Name, Show X Axis Labels	-	In	NGRF-13 T121	mapped	C5	-	planned	rule	-	-
@@ -491,7 +491,7 @@ NS-0455	Format: Chart	Shadow menu of a column, bar, area or pie chart: No Shadow
 NS-0456	Format: Chart	Shadow of a line, scatter, bubble or radar chart: On or Off	-	In	NGRF-14 NGRF-17 T126	mapped	C5	Chart tab > Shadow: a switch	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-0457	Format: Chart	Shadow: Blur, Offset, Opacity, Angle (wheel and field) and colour	-	In	NGRF-14 T126	mapped	C5	Chart tab > Shadow: Shadow Color, Shadow Angle, Shadow Offset, Shadow Blur, Shadow Opacity	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-0458	Format: Chart	Chart Type menu with the 26 kinds	-	In	NGRF-01 NGRF-10 NXVI-46 T116	added	C5	Chart tab > Chart Type	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
-NS-0459	Format: Chart	A chart made with no table selected starts with sample data and Add Chart Data	-	In	NGRF-03 T117	mapped	C5	-	planned	rule	-	NGRF-03 makes a new table of sample data on the sheet; 16.0 keeps the sample in the chart until cells are chosen
+NS-0459	Format: Chart	A chart made with no table selected starts with sample data and Add Chart Data	-	In	NGRF-03 T117	mapped	C5	Add Chart Data below a chart of a sheet that has data of its own	same	test	-	chart_references_test.rs
 NS-0460	Format: Axis	Value (Y) and Category (X) segments	-	In	NGRF-13 T121	mapped	C5	Axis tab > the buttons at the top	same	test	-	chart_pane/axis_tab_test.rs runs it on a page, a sheet and a slide
 NS-0461	Format: Axis	Value: Axis Options (Axis Name, Axis Line)	-	In	NGRF-13 T121	mapped	C5	Axis tab > Axis Options	same	test	-	chart_pane/axis_tab_test.rs runs it on a page, a sheet and a slide
 NS-0462	Format: Axis	Value: Axis Scale (Linear or Logarithmic; Max and Min in Auto; Major and Minor steps)	-	In	NGRF-13 T121	mapped	C5	Axis tab > Axis Scale	same	test	-	chart_pane/axis_tab_test.rs runs it on a page, a sheet and a slide
@@ -543,8 +543,8 @@ NS-0507	Format: other charts	Donut: the Title has a position menu (Top, Center)	
 NS-0508	Format: other charts	Donut: Background alone (the fill menu), with no border	-	In	NXVI-49 T131	added	C5	Chart tab > Background and Border: Background	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-0509	Format: other charts	Donut: Segments has Data, Labels, Value Data Format, Label Options (Distance from Center), Leader Lines, Segment Position (Rotation Angle)	-	In	NXVI-46 NXVI-54 T122 T128 T116	added	C5	Segments tab > Labels, Label Options, Leader Lines and Segment Position	differs	test	B-123	chart_pane/wedges_tab_test.rs runs it on a page, a sheet and a slide. The group Data comes with Edit Data References, in part 7 of C5
 NS-0510	Format: other charts	Donut: Inner Radius, a slider and a field in percent	-	In	NXVI-51 T130	added	C5	Segments tab > Inner Radius	same	test	-	chart_pane/wedges_tab_test.rs runs it on a page, a sheet and a slide. Desk has a slider with its value in percent
-NS-0511	Format: other charts	The mode Edit Data References: the bar at the foot with Plot Rows as Series or Plot Columns as Series, the hint and Done	-	In	NGRF-04 NGRF-05 T117	mapped	C5	-	planned	rule	-	NGRF-04 has a dark frame over the cells with a button that swaps rows and columns; 16.0 has a mode with a bar at the foot of the window
-NS-0512	Format: other charts	The mode Edit Data References: the column tabs take the colour of the series and an arrow with the menu of the series	-	In	NGRF-04 T117	mapped	C5	-	planned	rule	-	-
+NS-0511	Format: other charts	The mode Edit Data References: the bar at the foot with Plot Rows as Series or Plot Columns as Series, the hint and Done	-	In	NGRF-04 NGRF-05 T117	mapped	C5	The bar over the tabs of the sheets: Plot Rows as Series, Plot Columns as Series, the hint and Done	by decision	test	-	chart_references_test.rs. The tabs of the sheets stay under the bar, as picture 564 draws it (D-268)
+NS-0512	Format: other charts	The mode Edit Data References: the column tabs take the colour of the series and an arrow with the menu of the series	-	In	NGRF-04 T117	mapped	C5	The letter or the number of a series, in its color, with an arrow that opens Delete Series	same	test	-	chart_references_test.rs
 NS-0513	Format: shape	Eight handles to resize; a new shape is 100 by 100 points	-	In	NOBJ-10 NOBJ-12 T160	mapped	C2	Eight square handles; a new shape is 100 by 100 points	same	test	-	B-170 and editing/objects.rs
 NS-0514	Format: shape	Style: Shape Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Basic, Blue, Green, Orange, Red Outline, Gray; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 NS-0515	Format: shape	Style: Fill, Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T166 T167	mapped	C2	Fill, Stroke, Shadow, Reflection and Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
@@ -1213,7 +1213,7 @@ NS-1158	Context menu: sheet	The tab of the sheet: Hide the sheet; Unhide	-	In	NX
 NS-1159	Context menu: sheet	The tab of the sheet: Cut Sheet, Copy Sheet, Paste Sheet	-	In	NTAB-02 T039	mapped	done	-	absent	screen	B-136	No clipboard of sheets in Desk Tables
 NS-1160	Context menu: sheet	The tab of the sheet: Delete	-	In	NTAB-02 T039	mapped	done	Context menu of the tab > Delete	same	test	-	-
 NS-1161	Context menu: sheet	The menu of Desk Tables for a tab: Move Left, Move Right	-	In	NTAB-03 T039	mapped	done	Context menu of the tab > Move Left, Move Right	by decision	rule	-	Items of Desk with no match in Numbers, where the tab is dragged: they give the keyboard a way (NGNM-04)
-NS-1162	Context menu: chart	Edit Chart Data…	-	In	NGRF-04 NGRF-05 T117	mapped	C5	-	planned	rule	-	-
+NS-1162	Context menu: chart	Edit Chart Data…	-	In	NGRF-04 NGRF-05 T117	mapped	C5	Context menu of a chart > Edit Chart Data	same	test	-	chart_references_test.rs
 NS-1163	Context menu: chart	Bring to Front, Send to Back; Align Objects; Distribute Objects	-	In	NOBJ-12 T171 T172	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
 NS-1164	Context menu: chart	Cut, Copy, Paste, Duplicate, Lock	-	In	NGRF-08 NOBJ-12 T172	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
 NS-1165	Context menu: chart	Copy as PDF, which pastes as an image	-	In	NXVI-57 T117	added	C5	-	planned	rule	-	-
@@ -1378,7 +1378,7 @@ NS-1305	Guide: charts	Add scatter and bubble charts	-	In	NGRF-17 NXVI-46 T116	ad
 NS-1306	Guide: charts	Interactive charts	-	In	NXVI-47 T116	added	C5	The Chart button: 2D, 3D and Interactive, on six pages of colors; Chart tab > Interactive Chart	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
 NS-1307	Guide: charts	Delete a chart; Move and resize charts	-	In	NGRF-08 NGRF-12 T117	mapped	C5	Edit > Delete, a drag, and the handles of the selection	same	test	-	T117-charts-of-cells AC-8 and AC-10; a chart whose data are deleted stays with none
 NS-1308	Guide: charts	Change a chart's type	-	In	NGRF-10 T116	mapped	C5	Chart tab > Chart Type	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
-NS-1309	Guide: charts	Modify chart data	-	In	NGRF-05 NGRF-06 NXVI-56 T117 T118 T119	added	C5	-	planned	rule	-	The guide adds the notice of a large data set, when a chart shows a sample of its points (T119); not seen on the screen, which had no table that large
+NS-1309	Guide: charts	Modify chart data	-	In	NGRF-05 NGRF-06 NXVI-56 T117 T118 T119	added	C5	Edit Data opens the mode Edit Data References	same	test	-	chart_references_test.rs. The order and the names of the series are fields of the Series tab, the next step of part 7
 NS-1310	Guide: charts	Change the look of data series	-	In	NGRF-14 NGRF-16 NGRF-17 NXVI-50 T126 T128 T130	added	C5	-	planned	rule	-	-
 NS-1311	Guide: charts	Add a legend, gridlines, and other markings	-	In	NGRF-11 NGRF-13 NGRF-15 NXVI-53 T121 T124 T125	added	C5	-	planned	rule	-	-
 NS-1312	Guide: charts	Change the look of chart text and labels	-	In	NGRF-11 NGRF-14 NXVI-55 T122 T123	added	C5	-	planned	rule	-	-
@@ -1729,7 +1729,7 @@ NS-1656	Keys: Tables	Add or remove the left border	Ctrl-Option-Cmd-Left Arrow	In
 NS-1657	Keys: Tables	Turn on autofill mode	Cmd-\	In	NCEL-04 T078	mapped	C4	On the page, around the table; Autofill Cells > Autofill With the Arrows, Ctrl+\	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 NS-1658	Keys: Tables	Autofill from the column before	Ctrl-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Ctrl+Alt+\ (D-214)
 NS-1659	Keys: Tables	Autofill from the row above	Option-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Alt+\ (D-214)
-NS-1660	Keys: Charts	Edit chart data references	Shift-Cmd-D	In	NGRF-04 NGRF-05 T117	mapped	C5	-	planned	rule	-	-
+NS-1660	Keys: Charts	Edit chart data references	Shift-Cmd-D	In	NGRF-04 NGRF-05 T117	mapped	C5	Edit Chart Data, in the context menu of a chart and in Search Commands	by decision	test	-	Shift+Ctrl+D duplicates the document in Desk (D-022, D-268)
 NS-1661	Keys: Charts	Move the chart legend one point	Select the legend, then press an arrow key	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	-
 NS-1662	Keys: Charts	Move the chart legend ten points	Select the legend, press and hold Shift, then press an arrow key	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	-
 NS-1663	Keys: Cell references in formulas	Navigate to and select a single cell	Press Option and an arrow key	In	NFOR-11 NFOR-12 T108	mapped	C4	Alt and an arrow key	same	test	-	T103-formula-editor AC-14

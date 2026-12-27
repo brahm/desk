@@ -5858,6 +5858,12 @@ impl DocumentWindow {
             };
             gesture.set_state(gtk::EventSequenceState::Claimed);
             let editor = this.editor();
+            if editor
+                .as_ref()
+                .is_some_and(|e| e.context_of_references(x, y))
+            {
+                return;
+            }
             let bar = editor.as_ref().and_then(|e| e.bar_menu_at(x, y));
             // What the click lands on is selected first, as in Pages.
             if let Some(editor) = &editor

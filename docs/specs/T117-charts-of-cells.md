@@ -57,7 +57,8 @@ its picture (B-272).
   millions. Past that a chart keeps its last values, so that a file cannot hold the
   app.
 
-### Until the mode of the references is drawn
+### Its data
 
-- AC-14. Edit Data is off for a chart of cells, whose values are typed in the
-  table.
+- AC-14. The values of a chart of cells are typed in the table. Edit Data chooses its
+  cells there ([C5-chart-references](C5-chart-references.md)), and the panel of the
+  data stays closed.

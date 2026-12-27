@@ -21,6 +21,9 @@ use crate::{Anchor, Document, NodeId, Object, ObjectKind, Table};
 /// cannot hold the app.
 const MAX_READ: u64 = 1 << 20;
 
+/// How many series the cells chosen for a chart make at most.
+const MOST_SERIES: usize = 1000;
+
 /// What finding the cells of a reference counts as, in cells read.
 const REFERENCE: u64 = 32;
 
@@ -119,15 +122,24 @@ pub(crate) fn follow(
         series.name = name.pop();
     }
     for at in gone.into_iter().rev() {
+        remove_series(chart, at);
+    }
+}
+
+/// Takes a series away from a chart of cells, with its look and what it showed.
+pub(crate) fn remove_series(chart: &mut Chart, at: usize) {
+    if let Some(cells) = &mut chart.cells
+        && at < cells.series.len()
+    {
         cells.series.remove(at);
-        if at < chart.series.len() {
-            chart.series.remove(at);
-        }
-        if !chart.series_in_rows {
-            chart.data.delete_col(at);
-            if at < chart.data.formats.len() {
-                chart.data.formats.remove(at);
-            }
+    }
+    if at < chart.series.len() {
+        chart.series.remove(at);
+    }
+    if !chart.series_in_rows {
+        chart.data.delete_col(at);
+        if at < chart.data.formats.len() {
+            chart.data.formats.remove(at);
         }
     }
 }
@@ -392,6 +404,9 @@ impl Document {
                         ..area
                     },
                 };
+                if lines.len() == MOST_SERIES && !places.contains_key(&(id, line)) {
+                    continue;
+                }
                 let at = *places.entry((id, line)).or_insert_with(|| {
                     lines.push((id, line, Vec::new()));
                     lines.len() - 1

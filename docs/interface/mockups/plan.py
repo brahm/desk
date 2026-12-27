@@ -742,13 +742,15 @@ def tables_formula_bar(editing=False, text='=SUM(B2:E2)', cell='F2', source=None
     return tag(bar, 'formula.bar')
 
 
-def sheets_bar(narrow=False, result=None):
+def sheets_bar(narrow=False, result=None, dotted=False):
     """The sheets, and the functions of the selected cells or, while a formula
-    is typed, its `result`."""
-    switch = toggle_group([(n, n, None, None) for n in tables.SHEETS], 1, 'bottom.sheets', 'round',
+    is typed, its `result`. The sheet in view has a dot when it is `dotted`,
+    and no cell is selected then."""
+    names = [n + ' •' if dotted and at == 1 else n for at, n in enumerate(tables.SHEETS)]
+    switch = toggle_group([(n, n, None, None) for n in names], 1, 'bottom.sheets', 'round',
                           'sheet-switch')
     kids = [icon_button('list-add', 'Add sheet', 'bottom.add'), switch, expand()]
-    if not narrow:
+    if not narrow and not dotted:
         # In a narrow window the results scroll, so that the window can shrink.
         kids.append(Gtk.ScrolledWindow(child=tables.calc_chips(values=result),
                                        hscrollbar_policy=Gtk.PolicyType.EXTERNAL,
@@ -879,9 +881,11 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     for b in ([banner] if isinstance(banner, str) else (banner or [])):
         title, button, cid = BANNERS[b]
         tops.append(tag(Adw.Banner(title=title, button_label=button, revealed=True), cid))
-    bottom = [sheets_bar(bool(narrow), cells.RESULT.get(mode_bar))] if app == 'tables' else []
-    if shows == 'chart-references':
-        bottom = [charts.references_bar()]
+    choosing = shows == 'chart-references'
+    bottom = [sheets_bar(bool(narrow), cells.RESULT.get(mode_bar), choosing)] if app == 'tables' else []
+    if choosing:
+        # The tabs of the sheets stay: cells of any of them can be chosen.
+        bottom.insert(0, charts.references_bar())
     content = shell.toolbar_view(view_, top=tops, bottom=bottom)
     win.set_content(shell.split(sidebar(app, mode), content, shell.SIDEBAR_W, collapsed=bool(narrow),
                                 show=side_shown))
