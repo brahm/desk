@@ -26,6 +26,8 @@ TAB-08, TAB-17, NTAB-14, NCEL-01, NCEL-02 and KTAB-05 of the matrices of iWork
   Table tab changes this for a table.
 - AC-4. Return in the last row adds a row and goes to the cell of it in the same
   column. With a footer, the new row stands over it.
+- AC-12. On a sheet, a key that would add a row or a column after a cell was
+  typed in keeps what was typed and stays there. The next one adds it.
 - AC-5. Return after Tab goes to the row below, in the column where Tab started.
   An arrow or a click starts again.
 - AC-6. The switch Return Moves to Next Cell of the Table tab decides for a cell
@@ -51,7 +53,8 @@ TAB-08, TAB-17, NTAB-14, NCEL-01, NCEL-02 and KTAB-05 of the matrices of iWork
 
 ## Decided on the record
 
-D-238 says what was chosen where the guides say nothing.
+D-238 says what was chosen where the guides say nothing, and D-285 what Numbers
+16.0 showed on 27 December.
 
 ## Not here
 

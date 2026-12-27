@@ -591,8 +591,8 @@ impl<T: CellText> Table<T> {
         Ok(())
     }
 
-    /// Clears what an area holds: only the content, or with "Clear All"
-    /// also the fill, format, rules and comments (TAB-16).
+    /// Clears what an area holds: the content and the comment, or with
+    /// "Clear All" also the fill, the format and the rules (TAB-16).
     pub fn clear(&mut self, area: Area, all: bool) {
         for (r, c) in area.cells().collect::<Vec<_>>() {
             if r >= self.rows() || c >= self.cols() {
@@ -609,6 +609,7 @@ impl<T: CellText> Table<T> {
             } else {
                 let cell = self.cell_mut(r, c);
                 cell.content = Content::Empty;
+                cell.comment = None;
                 if cell.format.is_automatic() || cell.format.is_control() {
                     cell.format = Format::Automatic;
                 }
@@ -630,6 +631,17 @@ impl<T: CellText> Table<T> {
         let each = (total / valid.len() as u64) as u32;
         for r in valid {
             self.set_height(r, each);
+        }
+    }
+
+    /// Gives the rows the heights of `heights`, in the proportion that makes
+    /// them `total` together.
+    pub fn share_height(&mut self, heights: &[u32], total: u64) {
+        let sum: u128 = heights.iter().map(|height| u128::from(*height)).sum();
+        for (row, height) in (0..self.rows()).zip(heights) {
+            // The heights of a file can be of any size.
+            let share = u128::from(*height) * u128::from(total) / sum.max(1);
+            self.set_height(row, u32::try_from(share).unwrap_or(u32::MAX));
         }
     }
 
@@ -1027,11 +1039,15 @@ mod tests {
         t.set_height(1, 30_000);
         t.distribute_rows(&[0, 1]);
         assert_eq!((t.height(0), t.height(1)), (20_000, 20_000));
-        t.cell_mut(0, 0).comment = std::num::NonZeroU64::new(7);
-        t.clear(Area::cell(0, 0), false);
-        assert!(t.cell(0, 0).comment.is_some());
-        t.clear(Area::cell(0, 0), true);
-        assert!(t.cell(0, 0).comment.is_none());
+        t.share_height(&[10_000, 30_000], 80_000);
+        assert_eq!((t.height(0), t.height(1)), (20_000, 60_000));
+        t.share_height(&[u32::MAX; 2], u64::from(u32::MAX) * 40_000);
+        assert_eq!((t.height(0), t.height(1)), (u32::MAX, u32::MAX));
+        for all in [false, true] {
+            t.cell_mut(0, 0).comment = std::num::NonZeroU64::new(7);
+            t.clear(Area::cell(0, 0), all);
+            assert!(t.cell(0, 0).comment.is_none());
+        }
         t.scale_width(288_000);
         assert_eq!(t.total_width(), 288_000);
         // Widths from a file past the largest sum stop at it.

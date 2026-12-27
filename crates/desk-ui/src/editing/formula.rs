@@ -1162,10 +1162,7 @@ impl TextEditor {
                 if !control && !alt =>
             {
                 self.accept_formula();
-                if let (Some(step), Some(cells)) = (step_of(key, shift, rtl), self.selected_cells())
-                {
-                    self.move_cells(cells, step, false);
-                }
+                self.go_on_from_cell(step_of(key, shift, rtl));
             }
             gdk::Key::Page_Up | gdk::Key::KP_Page_Up if control && alt => {
                 self.pick_in_other_table(&editor, true);

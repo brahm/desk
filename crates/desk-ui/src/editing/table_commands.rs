@@ -28,28 +28,64 @@ fn runs(lines: &BTreeSet<u32>) -> Vec<(u32, u32)> {
 }
 
 impl TextEditor {
-    /// Deletes the selected rows (TAB-11).
+    /// The rows, or the columns, that a command deletes: those selected, or
+    /// the last one of a table selected whole (PS-2238, PS-2239).
+    fn lines_to_delete(&self, rows: bool) -> BTreeSet<u32> {
+        let mut found = lines(&self.areas_to_change(), rows);
+        if self.selected_cells().is_none()
+            && let Some(last) = found.pop_last()
+        {
+            found = BTreeSet::from([last]);
+        }
+        found
+    }
+
+    /// Deletes the selected rows (TAB-11). A table of a slide keeps its
+    /// height.
     pub fn delete_rows(&self) {
-        let rows = lines(&self.areas_to_change(), true);
+        let rows = self.lines_to_delete(true);
+        let heights = self.heights_to_keep();
         self.rearrange_table("Delete Row", |table, _| {
             if rows.len() < table.rows() as usize {
                 for (row, count) in runs(&rows).into_iter().rev() {
                     let _ = table.delete_rows(row, count);
                 }
+                if let Some(heights) = heights {
+                    let left = heights
+                        .iter()
+                        .zip(0..)
+                        .filter(|(_, row)| !rows.contains(row));
+                    let left: Vec<u32> = left.map(|(height, _)| *height).collect();
+                    table.share_height(&left, heights.iter().map(|h| u64::from(*h)).sum());
+                }
             }
         });
     }
 
-    /// Deletes the selected columns (TAB-11).
+    /// Deletes the selected columns (TAB-11). A table of a page or of a slide
+    /// keeps its width.
     pub fn delete_cols(&self) {
-        let columns = lines(&self.areas_to_change(), false);
+        let columns = self.lines_to_delete(false);
+        let on_sheet = self.is_spreadsheet();
         self.rearrange_table("Delete Column", |table, _| {
             if columns.len() < table.cols() as usize {
+                let width = table.total_width();
                 for (column, count) in runs(&columns).into_iter().rev() {
                     let _ = table.delete_cols(column, count);
                 }
+                if !on_sheet {
+                    table.scale_width(width);
+                }
             }
         });
+    }
+
+    /// The heights of the rows of a table on a slide, which keeps its height
+    /// when rows are added or deleted, as in Keynote.
+    pub(super) fn heights_to_keep(&self) -> Option<Vec<u32>> {
+        let heights = self.is_presentation().then(|| self.row_heights());
+        // None are known of a table that is not laid out.
+        heights.filter(|heights| !heights.is_empty())
     }
 
     /// Merges the selected cells, or unmerges a merged cell (TAB-23, TAB-24).
@@ -646,6 +682,74 @@ mod tests {
             editor.select_objects(vec![id]);
             changes(editor, "a column", || editor.add_cols(false));
             assert!(size() == (rows + 1, cols + 1) && found(2, 2));
+            // The only row stays, and so does the only column.
+            let offered = || {
+                use crate::commands::When;
+                let mut state = crate::commands::State {
+                    objects: 1,
+                    tables: 1,
+                    ..Default::default()
+                };
+                editor.selected_cell_state(&mut state);
+                [
+                    When::Rows,
+                    When::Columns,
+                    When::RowsAbove,
+                    When::MoreColumns,
+                ]
+                .map(|when| when.holds(&state))
+            };
+            assert_eq!(offered(), [true; 4]);
+            editor.change_table("One", |table, _| {
+                let _ = table.set_header_rows(0);
+                let _ = table.set_header_cols(0);
+                table.delete_rows(1, rows).unwrap();
+                table.delete_cols(1, cols).unwrap();
+            });
+            assert_eq!((size(), offered()), ((1, 1), [false, false, true, true]));
+        });
+    }
+
+    /// AC-5, PS-2238, PS-2239, W128, S123: a table selected whole takes a row
+    /// after its headers and one at the end, and loses the last row and the
+    /// last column. On a page and on a slide it keeps its width, and on a slide
+    /// its height.
+    #[test]
+    fn b161_ac5_a_whole_table_loses_its_last_row_and_its_last_column() {
+        with_table(|editor, id| {
+            let table = || editor.table_of(id).unwrap();
+            let (rows, cols) = (table().rows(), table().cols());
+            assert_eq!((table().header_rows(), table().footer_rows()), (1, 0));
+            let last = (rows - 1, cols - 1);
+            hold(editor, &[(1, 1, "first"), (last.0, last.1, "last")]);
+            // Rows higher than their texts, which can be made lower.
+            editor.change_table("Rows", |table, _| {
+                (0..rows).for_each(|row| table.set_height(row, 60_000));
+            });
+            let holds = |row: u32, col: u32| !table().cell(row, col).content.is_empty();
+            let tall = || editor.row_heights().iter().sum::<u32>();
+            let whole = || editor.select_objects(vec![id]);
+            let on_slide = editor.is_presentation();
+            let keeps = |before: u32| tall().abs_diff(before) < 200;
+
+            whole();
+            let height = tall();
+            changes(editor, "a row over the body", || editor.add_rows(false));
+            assert!(holds(2, 1) && !holds(1, 1) && table().header_rows() == 1);
+            assert_eq!(keeps(height), on_slide);
+            assert_eq!(editor.selected_objects(), [id]);
+            changes(editor, "a row at the end", || editor.add_rows(true));
+            assert!(holds(rows, cols - 1) && table().rows() == rows + 2);
+
+            let height = tall();
+            changes(editor, "the last row", || editor.delete_rows());
+            assert!(holds(rows, cols - 1) && table().rows() == rows + 1);
+            assert_eq!(keeps(height), on_slide);
+            let width = table().total_width();
+            changes(editor, "the last column", || editor.delete_cols());
+            assert!(holds(2, 1) && !holds(rows, cols - 2) && table().cols() == cols - 1);
+            let same = table().total_width().abs_diff(width) < 100;
+            assert_eq!(same, !editor.is_spreadsheet());
         });
     }
 
@@ -688,12 +792,19 @@ mod tests {
             let shown = |row: usize| editor.row_heights()[row];
             let (tall, one) = (shown(1), shown(2));
             assert!(tall > one);
-            let empty = editor.table_of(id).unwrap().width(3);
+            let table = editor.table_of(id).unwrap();
+            let (wide, empty) = (table.width(1), table.width(3));
             select_cells(editor, id, (1, 1), (1, 3));
             changes(editor, "the width", || editor.fit_cells(false));
             let table = editor.table_of(id).unwrap();
-            assert!(table.width(1) > 150_000 && table.width(2) < 40_000);
+            assert!(table.width(1) <= wide && table.width(1) > wide / 2);
+            assert!(table.width(2) < 40_000);
             assert_eq!(table.width(3), empty);
+            assert_eq!(shown(1), tall);
+            // With no wrap, the whole text is one line.
+            editor.toggle_cells_wrap();
+            changes(editor, "the width of one line", || editor.fit_cells(false));
+            assert!(editor.table_of(id).unwrap().width(1) > 150_000);
             assert!(shown(1) < tall, "{} {tall}", shown(1));
             // A row set higher than its text goes back to it.
             select_cells(editor, id, (1, 1), (4, 1));

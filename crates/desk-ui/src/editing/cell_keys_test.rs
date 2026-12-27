@@ -73,6 +73,21 @@ fn t074_s123_tab_at_the_end_of_a_row_goes_as_in_each_app() {
             );
             editor.undo();
             assert_eq!(size(editor, id), (rows, cols));
+            // T074 AC-12: after typing, the first Tab only keeps the text.
+            editor.select_cell(id, (1, cols - 1));
+            write(editor, "Typed");
+            press(editor, Key::Tab, NONE);
+            assert_eq!(
+                (size(editor, id), at(editor)),
+                ((rows, cols), (1, cols - 1))
+            );
+            assert_eq!(text(editor, id, 1, cols - 1), "Typed");
+            write(editor, "=1+1");
+            press(editor, Key::Tab, NONE);
+            assert_eq!(size(editor, id), (rows, cols));
+            press(editor, Key::Tab, NONE);
+            assert_eq!(size(editor, id), (rows, cols + 1));
+            editor.undo();
         } else {
             assert_eq!((size(editor, id), at(editor)), ((rows, cols), (2, 0)));
             editor.select_cell(id, (rows - 1, cols - 1));
@@ -113,6 +128,14 @@ fn t074_t075_ntab_14_return_in_the_last_row_adds_one() {
         assert_eq!(at(editor), (rows - 1, 1));
         write(editor, "Total");
         press(editor, Key::Return, NONE);
+        if editor.is_spreadsheet() {
+            // T074 AC-12.
+            assert_eq!(
+                (size(editor, id), at(editor)),
+                ((rows, cols), (rows - 1, 1))
+            );
+            press(editor, Key::Return, NONE);
+        }
         // The new row stands over the footer.
         assert_eq!(
             (size(editor, id), at(editor)),

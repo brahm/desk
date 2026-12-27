@@ -13,7 +13,7 @@
 use std::sync::Arc;
 
 use desk_layout::{DocumentLayout, EditedCell};
-use desk_model::table::{Area, Cell, Content, Step};
+use desk_model::table::{Area, Cell, Content, Landing, Step};
 use desk_model::{Document, Editor, Length, NodeId, ObjectKind, RichText, Story, Table};
 use gtk::gdk;
 
@@ -441,7 +441,19 @@ impl TextEditor {
     /// it as a key says.
     fn leave_cell(&self, step: Option<Step>) {
         self.close_cell_editor(true);
+        self.go_on_from_cell(step);
+    }
+
+    /// Goes on from a cell that was typed in. At the end of a table of a sheet
+    /// it stays there: the next key adds the row or the column, as in Numbers.
+    pub(super) fn go_on_from_cell(&self, step: Option<Step>) {
         if let (Some(step), Some(cells)) = (step, self.selected_cells()) {
+            let ends = |(table, _): (Arc<Table>, Area)| {
+                !matches!(table.step(cells.focus, step, true), Landing::Cell(..))
+            };
+            if self.is_spreadsheet() && self.table_selection().is_some_and(ends) {
+                return;
+            }
             self.move_cells(cells, step, false);
         }
     }

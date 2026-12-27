@@ -80,7 +80,6 @@ phase starts.
 | Row | What is unread | Where and how | Phase |
 | --- | --- | --- | --- |
 | B-116 | Whether Pages refuses to delete a style of its Blank template | The Mac | C3 |
-| B-161 | Keynote 16.0: the formula editor and the Functions browser on a slide, the chart data editor, the controls of a pie, a 3D and an interactive chart, a table pasted from Pages or Numbers | The Mac | C4 |
 | B-159 | Keynote 16.0: the directions of each transition and build, the build ins that share a name with a build out, the builds of a chart, an effect set on a slide layout, and 28 names of effects in English | The Mac, with the language of the system set to English for the names | S3 |
 | B-160 | Keynote 16.0: Customize Presenter Display, and two links of the Add Link popover. The slideshow on two displays and the remote control need hardware | The Mac for the first two. The guide of Keynote for the others, by D-062, until the maker connects a second display | S4 |
 | B-163 | Keynote '09: the notice of an effect the graphics card cannot play. The Lion virtual machine shows a VRAM alert instead, and plays no effect | A Mac with Keynote '09; until then the guide of Keynote '09, by D-062 | S3 |

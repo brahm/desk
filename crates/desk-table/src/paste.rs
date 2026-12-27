@@ -118,9 +118,12 @@ impl<T: CellText> Table<T> {
         own: bool,
     ) -> CopiedCells<T> {
         let mut copied = copied.clone();
-        let Some(first) = to.first().filter(|_| !copied.is_one()) else {
+        let Some(first) = to.first() else {
             return copied;
         };
+        if copied.is_one() || self.fills(to) {
+            return copied;
+        }
         let reach = first.row.saturating_add(copied.cells.rows());
         let (row_at, add) = self.rows_to_reach(first.row, reach);
         if add > 0 && self.insert_rows(row_at, add).is_ok() && own {
@@ -135,8 +138,9 @@ impl<T: CellText> Table<T> {
 
     /// Pastes copied cells over those of some areas: one cell goes in each of
     /// them, and more than one from the first cell of the first area on, as
-    /// far as the table reaches (see [`Table::grow_for_cells`]). The cells
-    /// where they landed.
+    /// far as the table reaches (see [`Table::grow_for_cells`]). One area of
+    /// several cells is filled and no more: they repeat in it, and what is
+    /// left over is cut (NS-0044). The cells where they landed.
     pub fn paste_cells(
         &mut self,
         to: &[Area],
@@ -148,36 +152,53 @@ impl<T: CellText> Table<T> {
             for area in to {
                 for at in self.clamped(*area).cells() {
                     if !self.is_covered(at.0, at.1) {
-                        self.paste_at(at, copied, how, locale);
+                        self.paste_at(Area::cell(at.0, at.1), copied, how, locale);
                     }
                 }
             }
             return to.to_vec();
         }
-        let first = to.first().map(|area| (area.row, area.col));
-        let landed = first.map(|at| self.paste_at(at, copied, how, locale));
-        landed.into_iter().collect()
+        let Some(first) = to.first().map(|area| self.clamped(*area)) else {
+            return Vec::new();
+        };
+        let (rows, cols) = (copied.cells.rows(), copied.cells.cols());
+        if !self.fills(to) {
+            let last_row = self.last_row_for(first.row).max(first.row + 1);
+            let there = Area {
+                rows: rows.min(last_row - first.row),
+                cols: cols.min(self.cols() - first.col),
+                ..first
+            };
+            self.paste_at(there, copied, how, locale);
+            return vec![there];
+        }
+        for row in (first.row..first.row_end()).step_by(rows as usize) {
+            for col in (first.col..first.col_end()).step_by(cols as usize) {
+                let part = Area {
+                    row,
+                    col,
+                    rows: rows.min(first.row_end() - row),
+                    cols: cols.min(first.col_end() - col),
+                };
+                self.paste_at(part, copied, how, locale);
+            }
+        }
+        vec![first]
     }
 
-    /// Pastes copied cells from a cell on.
-    fn paste_at(
-        &mut self,
-        (row, col): (u32, u32),
-        copied: &CopiedCells<T>,
-        how: Paste,
-        locale: &Locale,
-    ) -> Area {
+    /// Whether what is pasted fills the areas selected, in place of going from
+    /// their first cell on: one area of more than a cell.
+    fn fills(&self, to: &[Area]) -> bool {
+        matches!(to, [area] if *area != self.span(area.row, area.col))
+    }
+
+    /// Pastes copied cells in an area no larger than they are.
+    fn paste_at(&mut self, landed: Area, copied: &CopiedCells<T>, how: Paste, locale: &Locale) {
         let from = match how {
             Paste::Results => &copied.results,
             _ => &copied.cells,
         };
-        let last_row = self.last_row_for(row).max(row + 1);
-        let landed = Area {
-            row,
-            col,
-            rows: from.rows().min(last_row - row),
-            cols: from.cols().min(self.cols() - col),
-        };
+        let (row, col) = (landed.row, landed.col);
         // The cells pasted take the place of the merged ones they fall on.
         if !copied.is_one() {
             let merges = self.merges_mut();
@@ -213,7 +234,8 @@ impl<T: CellText> Table<T> {
                 self.put_own_lines((row + area.row, col + area.col), from, lines);
             }
         }
-        for merge in from.merges() {
+        let inside = |m: &&Area| m.row_end() <= landed.rows && m.col_end() <= landed.cols;
+        for merge in from.merges().iter().filter(inside) {
             // One that would join a header to the body stays apart.
             let _ = self.merge(
                 Area {
@@ -224,7 +246,6 @@ impl<T: CellText> Table<T> {
                 locale,
             );
         }
-        landed
     }
 }
 

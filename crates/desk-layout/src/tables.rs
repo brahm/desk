@@ -1046,8 +1046,8 @@ pub fn row_needs(document: &Document, table: &Table, system: &mut TextSystem) ->
     })
 }
 
-/// The width that a column needs for the text of each of its cells to stay
-/// in one line, in points. None when nothing in them shows. The cells merged
+/// The width that a column needs for the lines of text of its cells as they
+/// break now, in points. None when nothing in them shows. The cells merged
 /// with those of other columns do not count.
 pub fn column_need(
     document: &Document,
@@ -1056,22 +1056,20 @@ pub fn column_need(
     system: &mut TextSystem,
 ) -> Option<f32> {
     crate::with_vertical(document, system, |system| {
-        let mut open = table.clone();
         let alone = |row: &u32| {
             let span = table.span(*row, col);
             (span.row, span.col, span.cols) == (*row, col, 1)
         };
         let rows: Vec<u32> = (0..table.rows()).filter(alone).collect();
-        for row in &rows {
-            if open.cell(*row, col).style.wrap {
-                open.cell_mut(*row, col).style.wrap = false;
-            }
-        }
         let locale = document.locale();
         let values = document.table_values(table, desk_model::table::now(), &locale);
         let numbers = FieldValues::default();
-        let cols: Vec<f32> = (0..=table.cols()).map(|col| col as f32).collect();
-        let look = Cells::new((document, &open), &locale, &values, &numbers, None, &cols);
+        let edges = (0..table.cols()).scan(0.0, |edge, col| {
+            *edge += table.width(col) as f32 / 1000.0;
+            Some(*edge)
+        });
+        let cols: Vec<f32> = std::iter::once(0.0).chain(edges).collect();
+        let look = Cells::new((document, table), &locale, &values, &numbers, None, &cols);
         let needs = rows.iter().map(|row| {
             let cell = look.prepare(*row, col, system);
             let own = cell_objects(document, table.cell(*row, col), f32::MAX);

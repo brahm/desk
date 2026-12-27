@@ -604,13 +604,17 @@ impl When {
             When::Cells => state.rows > 0,
             When::Sorts => state.sorts,
             When::Autofill => state.autofills,
-            When::RowsAbove => !state.every_row && When::RowsBelow.holds(state),
+            When::RowsAbove => {
+                (state.whole_table() || !state.every_row) && When::RowsBelow.holds(state)
+            }
             When::RowsBelow => When::Table.holds(state) && !state.rows_full,
             When::MoreColumns => When::Table.holds(state) && !state.columns_full,
             When::HeaderRows => state.header_rows,
             When::HeaderColumns => state.header_columns,
-            When::Rows => state.rows > 0 && !state.every_row,
-            When::Columns => state.columns > 0 && !state.every_column,
+            // Of a table selected whole, the last one (PS-2238, PS-2239), but
+            // never its only one.
+            When::Rows => (state.whole_table() || state.rows > 0) && !state.every_row,
+            When::Columns => (state.whole_table() || state.columns > 0) && !state.every_column,
             When::CellsLook => state.cells_look,
             When::One => state.objects == 1,
             When::Objects => !state.entire && state.objects > 1 && state.sounds == 0,

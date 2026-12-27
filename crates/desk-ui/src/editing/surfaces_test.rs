@@ -2245,9 +2245,18 @@ fn t072_a_table_that_grows_pushes_what_is_beside_it() {
                     editor.add_rows(true);
                     editor.add_cols(true);
                     let grown = frame(id);
-                    let by = |now: Length, was: Length| if on { now - was } else { Length::ZERO };
+                    // It moves what it would cover, 10 points away.
+                    let by = |now: Length, was: Length| {
+                        let covers = on && (now - was).to_pt() > 10.0;
+                        if covers { now - was } else { Length::ZERO }
+                    };
                     let (dx, dy) = (by(grown.width, table.width), by(grown.height, table.height));
-                    assert!(grown.width > table.width && grown.height > table.height);
+                    assert!(grown.width > table.width);
+                    // Its rows share the height that it had on a slide.
+                    assert!(
+                        grown.height > table.height || surface == "slide",
+                        "{surface}"
+                    );
                     let near = |a: Length, b: f64| (a.to_pt() - b).abs() < 0.01;
                     let (moved, kept) = (frame(beside), frame(under));
                     assert!(

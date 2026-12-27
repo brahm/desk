@@ -295,16 +295,10 @@ impl TextEditor {
         }
         if self.selected_cells().is_some() {
             self.copy();
-            // The comment goes with the content (NCEL-10).
             let areas = self.areas_to_change();
             self.change_table("Cut", |table, _| {
                 for area in areas {
                     table.clear(area, false);
-                    for (row, col) in area.cells() {
-                        if table.cell(row, col).comment.is_some() {
-                            table.cell_mut(row, col).comment = None;
-                        }
-                    }
                 }
             });
             return;
