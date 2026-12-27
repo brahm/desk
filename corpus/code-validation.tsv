@@ -265,7 +265,7 @@ T115	numbers	Done	C4	SF-54	Table	3	0	0	0	reusable	Every row of the survey that c
 T116	numbers	Done	C5	SF-55	Chart	25	1	0	1	adjust	Differ or are absent: NS-0509 Donut: Segments has Data, Labels, Value Data Format, Label Options (Di.	B-123	Types
 T117	numbers	Started	C5	SF-57	Chart	4	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent (B-123). The source of the data is of each app.	B-123	Insert and choose data
 T119	numbers	Done	C5	SF-57	Chart	0	0	0	1	review	No row of the survey cites it as seen to work.	-	Many points (downsampling)
-T121	numbers	Started	C5	SF-56	Chart	17	1	0	11	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Title, legend, axes, gridlines, tick marks
+T121	numbers	Started	C5	SF-56	Chart	18	1	0	10	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Title, legend, axes, gridlines, tick marks
 T122	numbers	Started	C5	SF-56	Chart	5	1	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Value labels
 T123	numbers	Done	C5	SF-56	Chart	1	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Summary labels on stacked charts
 T124	numbers	Started	C5	SF-56	Chart	4	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Error bars and trendlines
@@ -417,7 +417,7 @@ S128	keynote	Done	C4	SF-46	Table	6	0	0	0	review	The inventory asks for a second 
 S129	keynote	Done	C5	SF-55	Chart	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Types
 S130	keynote	Done	C5	SF-55	Chart	3	0	1	0	review	Not run on screen: KS-0432 The chart data editor, and the controls of a pie, a 3D and an interact.	B-161	Interactive chart
 S131	keynote	Started	C5	SF-57	Chart	0	0	1	13	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent (B-123). The source of the data is of each app.	B-123 B-161	Data
-S132	keynote	Started	C5	SF-56	Chart	19	2	0	13	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-302	Axes, labels, legends, error bars, trendline
+S132	keynote	Started	C5	SF-56	Chart	20	2	0	12	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-302	Axes, labels, legends, error bars, trendline
 S134	keynote	Started	C5	SF-56	Chart	0	0	1	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-161	3D scene (light, angle)
 S135	keynote	Partial	S3	SF-65	Slides	0	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Where it is set up
 S202	keynote	Done	C3	SF-43	Text	14	0	2	1	review	Not run on screen: KS-1378 Hyperlink inspector > Link To: Slide, with Last slide viewed; KS-1399 A link that exits the slideshow.	B-160	Links on text and objects (in both)

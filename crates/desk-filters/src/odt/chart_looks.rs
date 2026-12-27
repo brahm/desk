@@ -62,9 +62,12 @@ impl Looks<'_> {
         odf::TextProperties {
             font_family: (!text.font.is_empty()).then(|| text.font.clone()),
             font_size: Some(odf::Length(f64::from(text.size) / 1000.0 * times)),
-            font_weight: Some(if text.bold { 700 } else { 400 }),
+            font_weight: Some(text.face()),
             italic: Some(text.italic),
             color: Some(odf_color(text.color)),
+            underline: text.underline.then_some(odf::Line::Single),
+            line_through: text.strikethrough.then_some(odf::Line::Single),
+            shadow: text.shadow.map(|own| super::odf_shadow(Some(own))),
             ..odf::TextProperties::default()
         }
     }
@@ -166,6 +169,13 @@ impl Looks<'_> {
         Some(add(last))
     }
 
+    /// The fill behind a part of the chart.
+    fn behind(&mut self, out: &mut odf::GraphicProperties, fill: &CellFill) {
+        let fill = SeriesFill::Fill(fill.clone());
+        let one = one_color(&fill);
+        self.fill(out, &fill, one, 100.0);
+    }
+
     /// What is around the series.
     fn whole(&mut self) {
         let chart = self.chart;
@@ -177,15 +187,18 @@ impl Looks<'_> {
         self.out.chart.properties.graphic = nothing.clone();
         self.out.chart.properties.text = self.text(ChartPart::Chart, 1.0);
         self.out.title.properties.text = odf::TextProperties {
-            font_weight: Some(if chart.title_bold() { 700 } else { 400 }),
+            font_weight: Some(chart.title_face()),
             ..self.text(ChartPart::Title, 1.4)
         };
+        let mut title = self.out.title.properties.graphic.clone();
+        if let Some(fill) = &chart.text_of(ChartPart::Title).background {
+            self.behind(&mut title, fill);
+        }
+        self.out.title.properties.graphic = title;
         let look = &chart.legend_look;
         let mut legend = nothing.clone();
         if let Some(fill) = &look.fill {
-            let fill = SeriesFill::Fill(fill.clone());
-            let one = one_color(&fill);
-            self.fill(&mut legend, &fill, one, 100.0);
+            self.behind(&mut legend, fill);
         }
         self.line(&mut legend, look.stroke);
         self.out.legend.properties.graphic = legend;
@@ -196,9 +209,7 @@ impl Looks<'_> {
         let mut wall = nothing;
         if !chart.three_d {
             if let Some(fill) = &chart.background {
-                let fill = SeriesFill::Fill(fill.clone());
-                let one = one_color(&fill);
-                self.fill(&mut wall, &fill, one, 100.0);
+                self.behind(&mut wall, fill);
             }
             self.line(&mut wall, chart.border);
         }

@@ -1076,6 +1076,24 @@ pub struct ChartLabel {
     pub at: (f32, f32),
     /// The angle, counterclockwise in degrees.
     pub angle: f32,
+    /// The left, the top, the width and the height of the lines, from the
+    /// point of the label.
+    pub frame: (f32, f32, f32, f32),
+}
+
+impl ChartLabel {
+    pub(crate) fn new(lines: Vec<PlacedLine>, at: (f32, f32), angle: f32) -> Self {
+        let top = |l: &PlacedLine| l.origin.1 + l.line.top;
+        let left = lines.first().map_or(0.0, |l| l.origin.0);
+        let first = lines.first().map_or(0.0, top);
+        let foot = lines.last().map_or(0.0, |l| top(l) + l.line.height);
+        Self {
+            frame: (left, first, lines_width(&lines), foot - first),
+            lines,
+            at,
+            angle,
+        }
+    }
 }
 
 /// A chart laid out: its shapes, and its text as lines.
@@ -1097,16 +1115,11 @@ pub fn lay_out_chart(
     system: &mut TextSystem,
     locale: &Locale,
 ) -> ChartLayout {
-    let attrs = |size: f32, bold: bool, italic: bool, color: Rgba| CharAttrs {
-        font_family: Some(chart.text.font.as_str().into()),
+    let attrs = |font: &str, size: f32, weight: u16, italic: bool| CharAttrs {
+        font_family: Some(font.into()),
         font_size: Some(desk_model::Length::from_pt(f64::from(size))),
-        weight: Some(if bold {
-            FontWeight::BOLD
-        } else {
-            FontWeight::NORMAL
-        }),
+        weight: Some(FontWeight::new(weight)),
         italic: Some(italic),
-        color: Some(color),
         ..CharAttrs::default()
     };
     let cell = RefCell::new(&mut *system);
@@ -1114,7 +1127,7 @@ pub fn lay_out_chart(
         let lines = text_lines(
             document,
             text,
-            &attrs(size, chart.text.bold, chart.text.italic, Rgba::BLACK),
+            &attrs(&chart.text.font, size, chart.text.face(), chart.text.italic),
             Alignment::Left,
             100_000.0,
             &mut cell.borrow_mut(),
@@ -1129,21 +1142,35 @@ pub fn lay_out_chart(
             x,
             y,
             text,
+            font,
             size,
             color,
-            bold,
+            weight,
             italic,
+            underline,
+            strikethrough,
+            background: _,
+            shadow,
             align,
             angle,
-            ..
         } = mark
         else {
             continue;
         };
+        let line = |on: bool| match on {
+            true => desk_model::LineStyle::Single,
+            false => desk_model::LineStyle::None,
+        };
         let mut lines = text_lines(
             document,
             text,
-            &attrs(*size, *bold, *italic, *color),
+            &CharAttrs {
+                color: Some(*color),
+                underline: Some(line(*underline)),
+                strikethrough: Some(line(*strikethrough)),
+                shadow: Some(*shadow),
+                ..attrs(font, *size, *weight, *italic)
+            },
             Alignment::Left,
             100_000.0,
             system,
@@ -1156,11 +1183,7 @@ pub fn lay_out_chart(
             desk_model::chart::Align::End => -w,
         };
         shift(&mut lines, dx, -baseline);
-        labels.push(ChartLabel {
-            lines,
-            at: (*x, *y),
-            angle: *angle,
-        });
+        labels.push(ChartLabel::new(lines, (*x, *y), *angle));
     }
     ChartLayout { drawing, labels }
 }

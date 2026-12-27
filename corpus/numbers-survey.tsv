@@ -481,7 +481,7 @@ NS-0445	Format: Chart	Chart Styles: 6 thumbnails a page, 2 pages	-	In	NXVI-48 T1
 NS-0446	Format: Chart	Chart Options: Title, Legend, Border	-	In	NGRF-11 T121 T131	mapped	C5	Chart tab > Chart: Title, Legend, Border	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-0447	Format: Chart	Chart Options: Caption	-	In	NXVI-76 T168	added	C2	Chart tab > Chart: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0448	Format: Chart	Chart Options: Hidden Data	-	In	NGRF-06 T118	mapped	T2	-	planned	rule	B-356	-
-NS-0449	Format: Chart	Chart Font: family, typeface, smaller and larger buttons	-	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	-
+NS-0449	Format: Chart	Chart Font: family, typeface, smaller and larger buttons	-	In	NGRF-11 T121	mapped	C5	Chart tab > Chart Font: Text Of, Family, Type, Size, Style, Text Color	same	test	-	chart_pane/text_rows_test.rs runs it on a page, a sheet and a slide
 NS-0450	Format: Chart	Chart Colors: the button with the palette	-	In	NGRF-14 T126	mapped	C5	Chart tab > Chart Colors > Colors	same	test	-	chart_pane/colors_test.rs runs it on a page, a sheet and a slide
 NS-0451	Format: Chart	Rounded Corners: slider, field and Outer Corners Only	-	In	NXVI-50 T130	added	C5	Chart tab > Rounded Corners: Rounded Corners, Outer Corners Only	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-0452	Format: Chart	Gaps: Between Columns, and Between Sets with more than one series	-	In	NGRF-17 T121	mapped	C5	Chart tab > Gaps: Between Columns or Between Bars, Between Sets	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide

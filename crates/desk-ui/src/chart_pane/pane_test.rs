@@ -26,6 +26,9 @@ pub(super) fn pages(of: &gtk::Widget) -> Vec<gtk::FlowBox> {
     all.filter_map(|widget| widget.downcast().ok()).collect()
 }
 
+/// The place of the group Chart Font alone.
+pub(super) const FONT: usize = 9;
+
 /// A tab of a new chart.
 pub(super) struct Pane {
     groups: Rc<ChartGroups>,
@@ -102,6 +105,7 @@ impl Pane {
                 own.chain([&self.groups.chart, &self.groups.interactive])
                     .collect()
             }
+            FONT => vec![&self.groups.font_group],
             tab => self.groups.tabs()[tab].clone(),
         };
         groups

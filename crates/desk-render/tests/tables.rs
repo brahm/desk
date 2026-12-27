@@ -335,7 +335,7 @@ fn texts_of(document: &Document, chart: &Chart) -> Vec<(String, bool)> {
         .marks
         .into_iter()
         .filter_map(|mark| match mark {
-            desk_model::chart::Mark::Text { text, bold, .. } => Some((text, bold)),
+            desk_model::chart::Mark::Text { text, weight, .. } => Some((text, weight >= 700)),
             _ => None,
         })
         .collect()
@@ -385,6 +385,47 @@ fn b123_the_labels_of_a_chart_are_drawn_on_every_surface() {
             assert!(texts_of(document, &stacks).contains(&sum), "{name}");
         },
     );
+}
+
+/// C5-chart-panes AC-54 (T121): the text of a part has a font, a face, lines,
+/// a background and a shadow of its own, on a page, a sheet and a slide.
+#[test]
+fn t121_the_text_of_a_part_is_drawn_with_its_own_look_on_every_surface() {
+    use desk_model::chart::{ChartKind, ChartPart, DEFAULT_SHADOW};
+    let mut plain = Chart::new(ChartKind::Column);
+    plain.title = Some("Sales".into());
+    type Look = fn(&mut desk_model::chart::ChartText);
+    let looks: [Look; 6] = [
+        |text| text.font = "DejaVu Serif".into(),
+        |text| text.set_face(400),
+        |text| text.underline = true,
+        |text| text.strikethrough = true,
+        |text| text.background = Some(desk_model::Fill::Color(Rgba::rgb(255, 255, 0))),
+        |text| text.shadow = Some(DEFAULT_SHADOW),
+    ];
+    let mut charts = vec![plain.clone(), plain];
+    charts.extend(looks.map(|look| {
+        let mut chart = charts[0].clone();
+        chart.change_text(ChartPart::Title, look);
+        chart
+    }));
+    // What each surface draws of each chart.
+    let drawn = std::cell::RefCell::new(Vec::new());
+    for (i, chart) in charts.iter().enumerate() {
+        charts_on_every_surface(&format!("text-{i}"), &[chart], |on, document| {
+            let layout = desk_layout::paginate(document, &mut TextSystem::new());
+            let page = &DisplayList::pages(&layout)[0];
+            let png = Painter::new().unwrap().thumbnail_png(page, 800).unwrap();
+            drawn.borrow_mut().push((on.to_owned(), i, png));
+        });
+    }
+    let drawn = drawn.into_inner();
+    for (on, i, png) in &drawn {
+        for (_, j, other) in drawn.iter().filter(|(other, j, _)| other == on && j < i) {
+            // The first two charts are the same one.
+            assert_eq!(png == other, (*j, *i) == (0, 1), "{on}: looks {j} and {i}");
+        }
+    }
 }
 
 /// B-123 AC-21 to AC-23 (T116, T121, T129, T130, S134): a 2-axis chart, ribbons in
