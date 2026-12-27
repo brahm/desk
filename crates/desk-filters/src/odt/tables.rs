@@ -416,7 +416,7 @@ pub(crate) fn export_table(
             let properties = odf::Properties {
                 table: odf::TableProperties {
                     background: table.background(r, c).map(odf_color),
-                    padding: Some(pt(table.style.padding)),
+                    padding: Some(pt(table.inset(r, c))),
                     border_top: odf_border(table.h_border(r, c)),
                     border_bottom: odf_border(table.h_border(span.row_end(), c)),
                     border_left: odf_border(table.v_border(r, c)),
@@ -494,6 +494,7 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
         desk_table::BorderSet::All,
         None,
     );
+    let of_table = table.style.padding;
     for (c, column) in odf_table.columns.iter().enumerate() {
         if let Some(width) = style_of(source, odf::Family::TableColumn, column.style.as_deref())
             .and_then(|s| s.properties.table.column_width)
@@ -645,6 +646,9 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
                 _ => VAlign::Top,
             };
             look.wrap = p.table.wrap_option.as_deref() != Some("no-wrap");
+            look.inset = (p.table.padding)
+                .map(|padding| thousandths(padding).min(desk_table::MAX_INSET))
+                .filter(|inset| *inset != of_table);
             look.h_align = match p.paragraph.align {
                 Some(odf::TextAlign::Start | odf::TextAlign::Left) => HAlign::Left,
                 Some(odf::TextAlign::Center) => HAlign::Center,
@@ -942,7 +946,7 @@ pub(super) fn import_table_styles(
                 s.font_size = thousandths(size).clamp(1_000, 1_638_000);
             }
             if let Some(padding) = p.table.padding {
-                s.padding = thousandths(padding).min(100_000);
+                s.padding = thousandths(padding).min(desk_table::MAX_INSET);
             }
             look.border = model_border(p.table.border_top);
         }

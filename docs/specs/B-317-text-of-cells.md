@@ -65,7 +65,8 @@ Text tab in `docs/mockups/panes` (D-205).
   own for the same thing. A cell with part of its text in bold shows Bold
   as a mix, as a text box does. A paragraph style sets the whole look of the
   cell, its alignment too. The tab is that of the mockup, with the effects
-  of letters in Advanced Options (D-210).
+  of letters in Advanced Options (D-210). Inside Margin is the room around
+  the text of each cell; a cell that sets none has that of its table.
 - AC-14. With the whole table selected, the Text tab changes every cell
   (B-324).
 - AC-15. The keys of bold, italic and the others, the commands Fonts… and

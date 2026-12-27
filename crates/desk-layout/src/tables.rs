@@ -296,7 +296,6 @@ pub fn lay_out_table(
     numbers: &FieldValues,
 ) -> TableLayout {
     let values = table.values(now, locale);
-    let pad = table.style.padding as f32 / 1000.0;
     let mut cols = vec![0.0f32];
     for c in 0..table.cols() {
         let last = *cols.last().unwrap_or(&0.0);
@@ -346,6 +345,8 @@ pub fn lay_out_table(
         fill: Option<Rgba>,
         symbol: Vec<PlacedLine>,
         objects: Vec<(desk_model::NodeId, f32, f32)>,
+        /// The room between the borders and the text.
+        pad: f32,
     }
     let mut prepared = Vec::new();
     // What the table sets for its cells, and the styles that they resolve by.
@@ -403,6 +404,7 @@ pub fn lay_out_table(
                 (Alignment::Auto, true) => Alignment::Right,
                 (alignment, _) => alignment,
             };
+            let pad = table.inset(r, c) as f32 / 1000.0;
             let inner = (width - 2.0 * pad).max(1.0);
             let wrap = cell.style.wrap;
             // Text that does not wrap has all the room it needs.
@@ -461,6 +463,7 @@ pub fn lay_out_table(
                 wrap,
                 fill,
                 symbol,
+                pad,
             });
         }
     }
@@ -472,12 +475,12 @@ pub fn lay_out_table(
         .collect();
     let content_height = |p: &Prepared| p.depth + objects_height(&p.objects, !p.lines.is_empty());
     for p in prepared.iter().filter(|p| p.rows == 1) {
-        let need = content_height(p) + 2.0 * pad;
+        let need = content_height(p) + 2.0 * p.pad;
         let h = &mut heights[p.row as usize];
         *h = h.max(need);
     }
     for p in prepared.iter().filter(|p| p.rows > 1) {
-        let need = content_height(p) + 2.0 * pad;
+        let need = content_height(p) + 2.0 * p.pad;
         let span: f32 = heights[p.row as usize..(p.row + p.rows) as usize]
             .iter()
             .sum();
@@ -506,6 +509,7 @@ pub fn lay_out_table(
         let x = cols[span.col as usize];
         let y = rows[span.row as usize];
         let h = rows[span.row_end() as usize] - y;
+        let pad = p.pad;
         let inner_w = (p.width - 2.0 * pad).max(1.0);
         let text_h = p.depth + objects_height(&p.objects, !p.lines.is_empty());
         let dy = match p.valign {

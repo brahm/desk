@@ -416,6 +416,38 @@ fn w139_a_table_from_right_to_left_survives_odt_and_word() {
     assert!(table_of(&after).options.right_to_left);
 }
 
+/// B-317, T140, NS-0427: the room between the borders of a cell and its text
+/// in the files of Desk, of other programs and of Word, and in a book.
+#[test]
+fn b317_t140_the_inside_margin_of_a_cell_comes_back() {
+    let document = document_with(|t| t.cell_mut(1, 0).style.inset = Some(9_000));
+    let insets = |document: &Document| {
+        let table = table_of(document);
+        [(1, 0), (0, 0)].map(|(row, col)| table.cell(row, col).style.inset)
+    };
+    let bytes = write_odt(&document).unwrap();
+    assert_eq!(insets(&read_odt(&bytes).unwrap()), [Some(9_000), None]);
+    let mut plain = odf::read_odt(&bytes).unwrap();
+    for o in objects(&mut plain) {
+        if let odf::DrawKind::Table(t) = &mut o.kind {
+            t.desk = None;
+        }
+    }
+    let after = read_odt(&odf::write_odt(&plain).unwrap()).unwrap();
+    assert_eq!(insets(&after), [Some(9_000), None]);
+    let word = desk_filters::write_docx(&document, &desk_filters::DocxExtras::default()).unwrap();
+    let after = desk_filters::read_docx(&word).unwrap();
+    assert_eq!(insets(&after), [Some(9_000), None]);
+    let options = desk_filters::EpubOptions::default();
+    let extras = desk_filters::EpubExtras::default();
+    let book = desk_filters::write_epub(&document, &options, &extras).unwrap();
+    let mut chapter = String::new();
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(&book)).unwrap();
+    let mut part = zip.by_name("OEBPS/text/chapter1.xhtml").unwrap();
+    std::io::Read::read_to_string(&mut part, &mut chapter).unwrap();
+    assert_eq!(chapter.matches("padding:9").count(), 1, "{chapter}");
+}
+
 /// T093 (B-169 AC-18): the link of a cell in the files of Desk, of other
 /// programs and of Word, and in a book.
 #[test]

@@ -1618,6 +1618,7 @@ impl Reader<'_> {
                         "bottom" => CellAlign::Bottom,
                         _ => CellAlign::Top,
                     }),
+                    margin: tcp.and_then(|p| p.child("w:tcMar")).and_then(cell_margin),
                     content: self.blocks(cell),
                 });
             }
@@ -1664,6 +1665,18 @@ fn table_rows(e: &Element) -> Vec<&Element> {
         }
     }
     out
+}
+
+/// The room between the lines of a cell and its text, that of the sides that
+/// `w:tcMar` names on average.
+fn cell_margin(e: &Element) -> Option<u32> {
+    let sides = ["w:top", "w:left", "w:start", "w:bottom", "w:right", "w:end"];
+    let sides = sides.iter().filter_map(|side| e.child(side));
+    let sides = sides.filter_map(|side| twips(side.attr("w:w")));
+    let (sum, count) = sides.fold((0u32, 0u32), |(sum, count), side| {
+        (sum.saturating_add(side.max(0) as u32), count + 1)
+    });
+    sum.checked_div(count)
 }
 
 fn table_cells(e: &Element) -> Vec<&Element> {

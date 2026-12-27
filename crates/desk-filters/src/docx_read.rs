@@ -2237,6 +2237,9 @@ impl<'a> Converter<'a> {
         });
         let mut properties = odf::Properties::default();
         properties.table.background = cell.shading.map(color);
+        properties.table.padding = cell
+            .margin
+            .map(|margin| odf::Length(f64::from(margin) / 20.0));
         properties.table.border_top = border(cell.borders.top);
         properties.table.border_bottom = border(cell.borders.bottom);
         properties.table.border_left = border(cell.borders.left);

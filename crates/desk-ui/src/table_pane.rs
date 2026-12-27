@@ -11,16 +11,18 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
+use desk_model::Length;
 use desk_model::table::{
-    Border, BorderSet, CellFill, Condition, DateStyle, Format, LastCellTab, LineStyle, Negative,
-    Num, Operand, Rgba, Rule, RuleStyle, TimeStyle, VAlign,
+    Border, BorderSet, CellFill, Condition, DateStyle, Format, LastCellTab, LineStyle, MAX_INSET,
+    Negative, Num, Operand, Rgba, Rule, RuleStyle, TimeStyle, VAlign,
 };
 
 use std::sync::Arc;
 
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::{n_, tr, trc};
-use crate::rows;
+use crate::preferences::Units;
+use crate::{rows, tab_stops};
 
 /// The data formats of the menu, in the order of iWork (TAB-28).
 pub(crate) const FORMATS: [&str; 9] = [
@@ -205,6 +207,10 @@ pub struct TableGroups {
     highlight_color: gtk::ColorDialogButton,
     /// The buttons of [`V_ALIGNMENTS`].
     v_align: [gtk::ToggleButton; 3],
+    /// Layout, of the Text tab.
+    layout: rows::Group,
+    inset: rows::SpinRow,
+    units: Cell<Units>,
     updating: Cell<bool>,
 }
 
@@ -366,6 +372,9 @@ impl TableGroups {
         text.add(&down);
         text.add(&crate::object_text_pane::indent_row());
         text.add(&wrap);
+        let layout = rows::Group::builder().title(tr("Layout")).build();
+        let inset = spin(n_("Inside Margin"), 0.0, 1.0);
+        layout.add(&inset);
 
         let style_holder = gtk::Box::new(gtk::Orientation::Vertical, 0);
         // One under the other, as the mockup of the pane draws them: side
@@ -453,16 +462,20 @@ impl TableGroups {
             operand,
             highlight_color,
             v_align,
+            layout,
+            inset,
+            units: Cell::new(Units::Points),
             updating: Cell::new(false),
         });
+        this.set_units(Units::Points);
         this.connect(&editor, &borders);
         this
     }
 
     /// The groups: Table Styles, Table and Rows and Columns for the Table
     /// tab, Cell and Conditional Highlighting for the Cell tab, and
-    /// Alignment for the Text tab.
-    pub fn groups(&self) -> [&rows::Group; 6] {
+    /// Alignment and Layout for the Text tab.
+    pub fn groups(&self) -> [&rows::Group; 7] {
         [
             &self.styles,
             &self.table,
@@ -470,6 +483,7 @@ impl TableGroups {
             &self.cell,
             &self.highlight,
             &self.text,
+            &self.layout,
         ]
     }
 
@@ -759,6 +773,28 @@ impl TableGroups {
                 }
             });
         }
+        let f = run(
+            self,
+            Box::new(|this, editor| {
+                let inset = tab_stops::from_units(this.inset.value(), this.units.get());
+                editor.set_cell_inset(inset.millipoints().unsigned_abs());
+            }),
+        );
+        self.inset.connect_value_notify(move |_| f());
+    }
+
+    /// The row Inside Margin.
+    #[cfg(test)]
+    pub(crate) fn inset(&self) -> &rows::SpinRow {
+        &self.inset
+    }
+
+    /// Measures the rows in other units.
+    pub fn set_units(&self, units: Units) {
+        self.updating.set(true);
+        self.units.set(units);
+        tab_stops::set_units(&self.inset, units, 0.0, f64::from(MAX_INSET) / 1000.0);
+        self.updating.set(false);
     }
 
     /// The pictures of the table styles, with the one the table looks
@@ -929,6 +965,11 @@ impl TableGroups {
         for (button, (_, align, _)) in self.v_align.iter().zip(V_ALIGNMENTS) {
             button.set_active(v_align == Some(align));
         }
+        let inset = Length::from_pt(f64::from(table.inset(area.row, area.col)) / 1000.0);
+        set_spin(&self.inset, tab_stops::in_units(inset, self.units.get()));
+        let of_table = table.style.padding;
+        let inset = editor.shared_by_cells(|s| s.inset.unwrap_or(of_table));
+        self.inset.set_different(inset.is_none());
         // The cells' tabs say nothing while the whole table is selected.
         let cells = editor.selected_cells().is_some();
         self.cell.set_sensitive(cells);

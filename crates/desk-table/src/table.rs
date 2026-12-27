@@ -167,6 +167,9 @@ pub struct TableStyle {
     pub padding: u32,
 }
 
+/// The most room between the borders of a cell and its text.
+pub const MAX_INSET: u32 = 100_000;
+
 impl Default for TableStyle {
     fn default() -> Self {
         Self {
@@ -510,6 +513,13 @@ impl<T: CellText> Table<T> {
                 Region::Footer => style.footer_fill,
                 Region::Body => style.body_fill,
             })
+    }
+
+    /// The room between the borders of a cell and its text, in thousandths of
+    /// a point: its own, or that of the table.
+    pub fn inset(&self, row: u32, col: u32) -> u32 {
+        let own = self.cell(row, col).style.inset;
+        own.unwrap_or(self.style.padding).min(MAX_INSET)
     }
 
     /// Sets how many header rows the table has, up to 5, and no more than

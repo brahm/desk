@@ -1186,6 +1186,7 @@ fn table_look(source: &iwork::Table, table: &mut desk_model::Table) {
     if let Some(Value::Padding { left, .. }) = body_look.and_then(|l| l.layout.get("padding")) {
         table.style.padding = (left.max(0.0) * 1000.0).round() as u32;
     }
+    let of_table = table.style.padding;
     let (rows, cols) = (source.rows(), source.cols());
     for r in 0..rows {
         for c in 0..cols {
@@ -1254,6 +1255,10 @@ fn table_look(source: &iwork::Table, table: &mut desk_model::Table) {
                 Some(2) => VAlign::Bottom,
                 _ => VAlign::Top,
             };
+            if let Some(Value::Padding { left, .. }) = look.layout.get("padding") {
+                let inset = (left.max(0.0) * 1000.0).round() as u32;
+                style.inset = Some(inset).filter(|inset| *inset != of_table);
+            }
             if let Some(wrap) = look.cell.number("SFTCellTextWrapProperty") {
                 style.wrap = wrap != 0.0;
             }

@@ -216,6 +216,10 @@ pub struct CellStyle<L> {
     /// Whether text longer than the cell wraps to new lines; otherwise it
     /// runs into empty cells beside it (TAB-20).
     pub wrap: bool,
+    /// The room between its borders and its text, in thousandths of a point;
+    /// none for that of the table.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub inset: Option<u32>,
 }
 
 /// A cell.

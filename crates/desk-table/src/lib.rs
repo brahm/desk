@@ -40,7 +40,7 @@ pub use nav::{Landing, Step};
 pub use ops::{FillDirection, Split};
 pub use table::{
     Area, Border, BorderSet, DEFAULT_BORDER, LastCellTab, LineStyle, MAX_CELLS, MAX_HEADERS,
-    Region, Table, TableError, TableOptions, TableStyle,
+    MAX_INSET, Region, Table, TableError, TableOptions, TableStyle,
 };
 pub use words::{WORDS, Words, of_tag, words_of};
 

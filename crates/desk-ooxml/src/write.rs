@@ -1025,6 +1025,14 @@ fn table(x: &mut Xml, t: &Table, part: &mut Part) {
                     ],
                 );
             }
+            if let Some(margin) = cell.margin {
+                let margin = margin.to_string();
+                x.open("w:tcMar", &[]);
+                for side in ["w:top", "w:left", "w:bottom", "w:right"] {
+                    x.empty(side, &[("w:w", &margin), ("w:type", "dxa")]);
+                }
+                x.close("w:tcMar");
+            }
             if let Some(align) = cell.vertical_align {
                 x.val(
                     "w:vAlign",

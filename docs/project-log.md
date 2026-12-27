@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Format the text of whole cells in the Text tab (B-317) (#650)
+
+##### What this changes
+
+- The Text tab of a table follows its approved mockup. It has the paragraph and character styles, the font with its effects and fills, the alignments, the vertical place, the indents, Wrap Text in Cell, the spacing, the tab stops, and the background and border of the text.
+- All of it changes the cells selected, or every cell when the whole table is selected. A paragraph style gives a cell its whole look.
+- The keys and commands of the character spacing, the baseline, the fonts, the colors, the case and the quotes, and Copy Style and Paste Style of text, now act on cells.
+- A cell can run from right to left in a table that does not.
+- ODF, Word and books keep the look of a cell. LibreOffice shows it from the paragraphs of the cell.
+- Merged cells keep the look of each part.
+
+##### Inventory rows and decisions
+
+- B-317, step 2 of 4: AC-2, AC-6, AC-7, AC-13, AC-14 and AC-15 of its specification. The rows T139, T140 and S125 stay started until the text selected inside a cell takes the same looks.
+- Fourteen rows of the surveys of Numbers and Keynote now have a result.
+
+##### Decisions assumed
+
+- D-210: a cell with no paragraph style of its own shows None. The effects of letters are in Advanced Options, and Right to Left is in the menu and in Search Commands, as the mockup has no row for them. Hidden cells under merged ones take the look and do not count as a different value.
+
+##### How it was tested
+
+- New tests on a page, a sheet and a slide cover the styles, the effects, the spacing, the case, the direction, the whole table and the copy of a style.
+- New tests of the files write and read the three formats of ODF, Word and a book.
+- New tests of the layout and of the model cover the direction, the spacing and the merged cells.
+- The tab was captured in Desk Tables and Desk Slides and compared with its mockup.
+
+##### Risk of merging
+
+- Medium. The look of every cell is kept in a new form. Files already saved open as before.
+- An older Desk reads the font, the size, the color and the marks of a cell of a new file, and not the rest of its look.
+
+##### Left undone
+
+- The inset of a cell, which the mockup draws as Inside Margin, comes in the next part of C4 (B-324).
+- The text selected inside a cell, its lists and its spelling come in the steps 3 and 4 of B-317, in C4.
+
+##### Records updated
+
+- The specifications, the decisions, the backlog, the inventory, the surveys, the extensions of ODF and the manuals of the Writer.
+
 #### Show objects with a title or a caption in LibreOffice (W122) (#649)
 
 ##### What this changes

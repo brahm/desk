@@ -4,12 +4,16 @@
 //! The tests of the look of the text of whole cells, on a page, on a sheet
 //! and on a slide (B-317-text-of-cells AC-13 to AC-17).
 
+use std::rc::Rc;
+
 use desk_model::table::{Content, HAlign, Locale};
 use desk_model::{
     Alignment, BorderSides, CELL_STYLE, CaseChange, CharAttrs, Direction, Fill, FontWeight, Length,
     LineSpacing, NodeId, ParaAttrs, ParaBorder, Paragraph, Rgba, RichText, Run, Shadow, StyleId,
     TabStop, TabStops, Table,
 };
+
+use gtk::prelude::*;
 
 use super::surfaces_test::{changes, last, on_every_surface, pick, select_cells};
 use super::{LetterMark, LetterStep, NewShape, TextEditor};
@@ -206,6 +210,34 @@ fn t140_t148_the_look_of_paragraphs_goes_to_whole_cells() {
                 editor.set_paragraph_direction(Direction::RightToLeft);
             });
             assert_eq!(editor.format().paragraph.direction, Direction::RightToLeft);
+        });
+    });
+}
+
+/// T140, S125 (AC-13, NS-0427): the row Inside Margin sets the room around
+/// the text of the cells, or of all of them, and the rows grow with it.
+#[test]
+fn t140_s125_a_cell_has_an_inside_margin_of_its_own() {
+    crate::with_gtk(|| {
+        with_table(|editor, surface, id| {
+            let of = editor.clone();
+            let pane = crate::table_pane::TableGroups::new(Rc::new(move || Some(of.clone())));
+            let inset = |row, col| table(editor, id).cell(row, col).style.inset;
+            select_cells(editor, id, (1, 1), (1, 1));
+            pane.show(editor);
+            assert_eq!(pane.inset().value(), 4.0, "on a {surface}");
+            changes(editor, &format!("a margin on a {surface}"), || {
+                pane.inset().set_value(15.0);
+            });
+            assert_eq!((inset(1, 1), inset(1, 2)), (Some(15_000), None));
+            select_cells(editor, id, (1, 1), (1, 2));
+            pane.show(editor);
+            assert!(!pane.inset().get_visible(), "they differ on a {surface}");
+            // That of the table is no margin of the cell.
+            editor.select_objects(vec![id]);
+            pane.show(editor);
+            editor.set_cell_inset(4_000);
+            assert_eq!((inset(1, 1), inset(3, 3)), (None, None), "on a {surface}");
         });
     });
 }

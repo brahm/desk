@@ -459,7 +459,7 @@ NS-0423	Format: Text (cell)	Indent: two buttons	-	In	NOBJ-04 T140	mapped	C4	Form
 NS-0424	Format: Text (cell)	Vertical alignment: top, middle, bottom	-	In	NCEL-02 T140	mapped	C3	Format pane > Text > Cell Text > Vertical Alignment	same	test	-	B-125 AC-27
 NS-0425	Format: Text (cell)	Wrap text in cell checkbox	-	In	NCEL-05 T083	mapped	C4	Format pane > Cell > Cells > Wrap Text in Cell, which does nothing yet	planned	rule	-	Numbers has it in the Text tab; Desk in the Cell tab
 NS-0426	Format: Text (cell)	Spacing: the menu (1.0 Single, 1.2, 1.5, 2.0 Double) and Lines, Before Paragraph, After Paragraph	-	In	NOBJ-03 T140	mapped	C4	Format pane > Text, with a table or cells selected > Spacing	same	test	-	B-317-text-of-cells AC-13 (D-210)
-NS-0427	Format: Text (cell)	Layout: Text Inset	-	In	NOBJ-03 T140	mapped	C4	-	planned	rule	B-324	-
+NS-0427	Format: Text (cell)	Layout: Text Inset	-	In	NOBJ-03 T140	mapped	C4	Format pane > Text, with a table or cells selected > Layout > Inside Margin	same	test	-	B-317-text-of-cells AC-13
 NS-0428	Format: Text (cell)	Layout: Indents; Tabs	-	In	NOBJ-03 T140	mapped	C4	Format pane > Text, with a table or cells selected > Indents, and Tab Stops	same	test	-	B-317-text-of-cells AC-13 (D-210)
 NS-0429	Format: Text (cell)	Layout: Paragraph Borders (line, colour, width, four positions and the whole box), Border Offset, Rounded Corners	-	In	NXVI-60 T140	added	C4	Format pane > Text, with a table or cells selected > Background and Borders	same	test	-	B-317-text-of-cells AC-13 (D-210)
 NS-0430	Format: Text (cell)	Layout: Paragraph Background	-	In	NOBJ-03 T140	mapped	C4	Format pane > Text, with a table or cells selected > Background and Borders > Background	same	test	-	B-317-text-of-cells AC-13 (D-210)
