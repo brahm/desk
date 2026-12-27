@@ -316,3 +316,84 @@ fn t124_t125_a_click_chooses_a_line_over_the_series() {
         });
     });
 }
+
+/// The parts of a chart that a click can choose, by points all over it.
+fn under_the_pointer(editor: &TextEditor, id: NodeId) -> Vec<Element> {
+    let state = editor.state.borrow();
+    let (_, placed) = find(&state.layout, id).unwrap();
+    let laid = placed.chart.as_ref().unwrap();
+    let (columns, rows) = (placed.width as usize, placed.height as usize);
+    let mut found = Vec::new();
+    for at in 0..columns * rows {
+        let (x, y) = ((at % columns) as f32, (at / columns) as f32);
+        if let Some(part) = laid.element_at(x, y, 1.0)
+            && !found.contains(&part)
+        {
+            found.push(part);
+        }
+    }
+    found
+}
+
+/// C5-chart-panes AC-70 to AC-72. B-358, T121, T122, T124, T125.
+#[test]
+fn b358_the_keys_choose_every_part_that_a_click_does() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            for kind in ChartKind::ALL {
+                let said = format!("{surface}: {kind:?}");
+                let id = put(editor, kind);
+                editor.change_chart("Lines", |chart| {
+                    if kind.has_trendlines() {
+                        rule(chart);
+                    }
+                    label_all(chart);
+                    chart.title = Some("Sales".into());
+                    chart.legend = true;
+                });
+                editor.select_objects(vec![id]);
+                let own = || editor.chosen_elements();
+
+                // Return goes in, and Tab goes through the parts and around.
+                assert!(editor.object_key(Key::Return, NONE), "{said}");
+                let first = own();
+                assert_eq!(first, [Element::Text(ChartPart::Title)], "{said}");
+                let mut walked = first.clone();
+                while walked.len() < 100 {
+                    assert!(editor.object_key(Key::Tab, NONE), "{said}");
+                    if own() == first {
+                        break;
+                    }
+                    walked.extend(own());
+                }
+                for part in under_the_pointer(editor, id) {
+                    assert!(walked.contains(&part), "{said}: {part:?}");
+                }
+                assert!(walked.contains(&Element::Legend), "{said}");
+                assert_eq!(editor.selected_objects(), [id], "{said}");
+
+                // Shift goes back through them.
+                for part in walked.iter().rev() {
+                    editor.object_key(Key::ISO_Left_Tab, SHIFT);
+                    assert_eq!(own(), [*part], "{said}");
+                }
+
+                // Escape goes back to the chart, and Tab to the next object.
+                editor.object_key(Key::Escape, NONE);
+                assert!(own().is_empty(), "{said}");
+                editor.object_key(Key::Tab, NONE);
+                assert!(own().is_empty(), "{said}");
+
+                // A locked chart keeps its parts.
+                editor.select_objects(vec![id]);
+                editor.lock_objects(true);
+                if editor.selection_locked() {
+                    assert!(editor.object_key(Key::Return, NONE), "{said}");
+                    assert!(own().is_empty(), "{said}");
+                    editor.lock_objects(false);
+                }
+                editor.delete_objects();
+            }
+        });
+    });
+}

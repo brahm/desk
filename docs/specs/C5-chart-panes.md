@@ -279,3 +279,13 @@ history and shows at once, on a page, a sheet and a slide.
   it as it was. The part stays chosen. A title or a name of an axis with no text goes away.
 - AC-69. The field is level, also over a name that is turned, and stays inside what is in sight. A
   locked chart opens none.
+
+## The parts chosen with the keyboard
+
+- AC-70. Return with a chart selected chooses its first part, as it goes into a group and into
+  the cells of a table. Tab goes on to the next part, and Shift+Tab to the one before, going
+  around at the ends. Escape goes back to the chart, where Tab goes to the next object again.
+- AC-71. The order is the title, the legend, each axis with its labels, its name and its
+  reference lines, and each series with its labels, its error bars and its trendline. The sums
+  of a stack are last. Only what the chart draws is there, and all that a click can choose.
+- AC-72. The screen reader says the name of each part. The keys do nothing to a locked chart.

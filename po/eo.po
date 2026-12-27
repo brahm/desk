@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-27 10:14+0000\n"
+"POT-Creation-Date: 2026-12-27 10:22+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Esperanto\n"
@@ -704,7 +704,7 @@ msgid "Choose the Functions"
 msgstr "Elekti la funkciojn"
 
 #: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:146
-#: crates/desk-ui/src/editing/chart_parts.rs:302
+#: crates/desk-ui/src/editing/chart_parts.rs:324
 #: crates/desk-ui/src/formatting.rs:979 crates/desk-ui/src/formatting.rs:1014
 #: crates/desk-ui/src/formatting.rs:1041 crates/desk-ui/src/formatting.rs:1062
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/window.rs:4686
