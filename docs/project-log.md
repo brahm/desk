@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Split cells, show the cross of a cell and make kinds of tables (B-122) (#662)
+
+##### What this changes
+
+Three things of iWork that the tables of Desk did not have, the same in the three apps.
+
+- Split into Rows and Split into Columns cut a cell in two halves, as iWork '09 did. The other cells of its row or column go across both.
+- With Alt held, the row and the column of the cell under the pointer are tinted.
+- Search Commands makes a table with headers, a basic one, a plain one and one with sums, whose footer row adds each column.
+
+The engine could split cells already, and three faults of it are fixed. A half of a header row fell out of the headers. A cell merged across lost its merge in the second half. The formula that a column repeats went into cells that nobody could see.
+
+##### Inventory rows and decisions
+
+- T063 and T081 of Desk Tables are done. T051 has four of its six kinds.
+- Nine rows of the surveys have a new result.
+- `docs/specs/B-122-rows-columns-bars.md` has the acceptance criteria AC-20 to AC-22.
+
+##### Decisions assumed
+
+- D-218: where the commands are, how much room a cell needs to be split, and what the sums add.
+
+##### How it was tested
+
+- A test of the engine splits headers, footers, merged cells and columns with formulas. It failed before the fix.
+- Others run each command on a page, a sheet and a slide, with Undo and Redo.
+- Desk Tables was opened with the pointer over a cell and Alt held. The automatic review found that the tint stayed after Alt was let go. That is fixed, and a widget test presses and releases the key.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. The commands are new, and nothing else calls the function that splits.
+
+##### Left undone
+
+- Checklist and Sums Checklist, the kinds with checkboxes, wait for the cells with controls (T088), in the same phase C4.
+- The kinds in the popover of the Table button wait for the maker, who has the picture.
+
+##### Records updated
+
+- The specification, the three surveys, the inventory and D-218.
+
 #### Keep the headers of a table in sight in Desk Tables (B-122) (#661)
 
 ##### What this changes
