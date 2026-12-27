@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The commands on the chart styles (T127): on that of the selected chart, and
-//! on the one whose sample has the menu, which the target names (NS-1729).
+//! The commands on the parts of a chart (NS-0197), and those on the chart styles
+//! (T127): on that of the selected chart, and on the one whose sample has the
+//! menu, which the target names (NS-1729).
 
 use std::rc::Rc;
 
@@ -10,6 +11,7 @@ use adw::prelude::*;
 use gtk::{gio, glib};
 
 use super::DocumentWindow;
+use crate::chart_commands::PARTS;
 use crate::editing::{LooksOf, TextEditor};
 use crate::i18n::{n_, tr};
 use crate::rows;
@@ -94,6 +96,33 @@ impl DocumentWindow {
         }
     }
 
+    /// The commands that show and hide the parts of the selected chart, and the
+    /// one that copies it as a picture.
+    pub(super) fn add_chart_part_actions(self: &Rc<Self>) {
+        for part in &PARTS {
+            let action = gio::SimpleAction::new(part.action, None);
+            let weak = Rc::downgrade(self);
+            action.connect_activate(move |_, _| {
+                if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                    editor.change_chart(part.step, |chart| {
+                        if let Some(shown) = (part.shown)(chart) {
+                            (part.show)(chart, !shown);
+                        }
+                    });
+                }
+            });
+            self.actions.add_action(&action);
+        }
+        let action = gio::SimpleAction::new("copy-as-pdf", None);
+        let weak = Rc::downgrade(self);
+        action.connect_activate(move |_, _| {
+            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                editor.copy_chart_as_pdf();
+            }
+        });
+        self.actions.add_action(&action);
+    }
+
     /// Asks which series of the selected chart a style takes its looks from.
     fn ask_looks(
         self: &Rc<Self>,
@@ -147,6 +176,15 @@ impl DocumentWindow {
         dialog.present(Some(&self.window()));
     }
 
+    /// Turns the commands on the parts of a chart on and off: a pie has no axes.
+    pub(super) fn show_chart_part_states(&self, editor: &TextEditor) {
+        let chart = editor.selected_chart();
+        for part in &PARTS {
+            let has = chart.as_deref().and_then(part.shown).is_some();
+            self.enable_for_selection(part.action, has);
+        }
+    }
+
     /// Turns the commands on the chart styles on and off, and shows the style
     /// of the selected chart.
     pub(super) fn show_chart_style_states(&self, editor: &TextEditor) {
@@ -182,22 +220,130 @@ mod tests {
     use desk_model::chart::ChartKind;
     use desk_model::{Chart, Document};
 
-    /// C5-chart-styles AC-13 to AC-16, in the window of each app.
+    /// The labels of a menu, by their actions.
+    fn labels(menu: &gio::MenuModel) -> std::collections::HashMap<String, String> {
+        let text = |at, name: &str| {
+            let value = menu.item_attribute_value(at, name, Some(glib::VariantTy::STRING));
+            value.and_then(|value| value.get::<String>())
+        };
+        let mut found = std::collections::HashMap::new();
+        for at in 0..menu.n_items() {
+            found.extend(text(at, "action").zip(text(at, "label")));
+            if let Some(section) = menu.item_link(at, "section") {
+                found.extend(labels(&section));
+            }
+        }
+        found
+    }
+
+    /// C5-chart-commands AC-1 to AC-6, in the window of each app. T121, S132,
+    /// GRF-07 and GRF-10.
     #[test]
-    fn t127_s133_w080_a_new_style_asks_whose_looks_it_takes() {
+    fn t121_s132_the_commands_show_and_hide_the_parts_of_a_chart() {
+        const ALL_OF_THEM: [&str; 11] = [
+            "chart-title",
+            "chart-legend",
+            "chart-border",
+            "chart-y-name",
+            "chart-y-labels",
+            "chart-y2-name",
+            "chart-y2-labels",
+            "chart-x-name",
+            "chart-x-labels",
+            "chart-series-names",
+            "chart-value-labels",
+        ];
+        on_every_window(
+            "br.com.brahm.Desk.ChartPartsTest",
+            |window, editor, name| {
+                let on = || {
+                    window.apply_rules();
+                    let mut on = ALL_OF_THEM.to_vec();
+                    on.retain(|action| window.actions.is_action_enabled(action));
+                    on
+                };
+                let has = |kind: ChartKind| {
+                    editor.change_chart("Chart Type", |chart| chart.kind = kind);
+                    assert_eq!(editor.selected_chart().unwrap().kind, kind);
+                    on()
+                };
+                editor.select_objects(Vec::new());
+                assert!(on().is_empty(), "with no chart in {name}");
+                editor.insert_chart(ChartKind::TwoAxis);
+                assert_eq!(on(), ALL_OF_THEM, "{name}");
+
+                // Each is one step, that the menus name by what it does.
+                let menu_of = |action: &str| {
+                    let chart = editor.selected_chart();
+                    let menu = crate::chart_commands::search_menu(chart.as_deref());
+                    labels(menu.upcast_ref())[&format!("win.{action}")].replace('_', "")
+                };
+                for (action, part) in ALL_OF_THEM.iter().zip(&PARTS) {
+                    assert_eq!(*action, part.action);
+                    let shown = || (part.shown)(&editor.selected_chart().unwrap()).unwrap();
+                    for _ in 0..2 {
+                        let before = shown();
+                        let word = if before { "Hide " } else { "Show " };
+                        assert!(menu_of(action).starts_with(word), "{action} in {name}");
+                        window.actions.activate_action(action, None);
+                        assert_eq!(shown(), !before, "{action} in {name}");
+                        assert_eq!(editor.undo_name().as_deref(), Some(part.step));
+                        editor.undo();
+                        assert_eq!(shown(), before, "{action} in {name}");
+                        editor.redo();
+                    }
+                }
+
+                // Those of what a kind has.
+                let axes = ["chart-title", "chart-legend", "chart-value-labels"];
+                assert_eq!(has(ChartKind::Pie), axes, "{name}");
+                for kind in [ChartKind::Scatter, ChartKind::Line, ChartKind::StackedBar] {
+                    let mut wanted = ALL_OF_THEM.to_vec();
+                    wanted.retain(|a| !a.contains("y2") && *a != "chart-series-names");
+                    assert_eq!(has(kind), wanted, "{kind:?} in {name}");
+                }
+                // In bars that lie, the categories stand.
+                has(ChartKind::Bar);
+                window.actions.activate_action("chart-y-labels", None);
+                let chart = editor.selected_chart().unwrap();
+                assert!(!chart.category_axis.labels && chart.value_axis.labels);
+
+                // The menu of a chart has the first three, and Copy as PDF, that a
+                // locked one keeps.
+                let state = window.command_state.get().unwrap();
+                let menu = super::super::objects_menu(window.profile, &state, Some(&chart));
+                let found = labels(menu.upcast_ref());
+                for action in &ALL_OF_THEM[..3] {
+                    assert!(found.contains_key(&format!("win.{action}")), "{action}");
+                }
+                assert!(!found.contains_key("win.chart-y-name"));
+                assert!(found.contains_key("win.copy-as-pdf"));
+                editor.lock_objects(true);
+                if editor.selection_locked() {
+                    assert!(on().is_empty(), "locked, in {name}");
+                    assert!(window.actions.is_action_enabled("copy-as-pdf"));
+                }
+            },
+        );
+    }
+
+    /// Runs `test` in the window of each app, with an empty document.
+    fn on_every_window(
+        id: &'static str,
+        test: impl Fn(&Rc<DocumentWindow>, &TextEditor, &str) + Send + std::panic::UnwindSafe + 'static,
+    ) {
         const APPS: [Profile; 3] = [
             profile("Pages", crate::ContainerKind::Pages),
             profile("Tables", crate::ContainerKind::Sheets),
             profile("Slides", crate::ContainerKind::Slides),
         ];
-        crate::with_gtk(|| {
+        crate::with_gtk(move || {
             let _ = adw::init();
             let app = adw::Application::builder()
-                .application_id("br.com.brahm.Desk.ChartStylesTest")
+                .application_id(id)
                 .flags(gio::ApplicationFlags::NON_UNIQUE)
                 .build();
             for own in &APPS {
-                let name = own.info.name;
                 let window = DocumentWindow::new_window(&app, own);
                 let new = match own.container {
                     crate::ContainerKind::Pages => Document::new_page_layout(),
@@ -207,6 +353,18 @@ mod tests {
                 window.load_untitled(new, window.untitled());
                 window.window().present();
                 let editor = window.editor().expect("a document");
+                test(&window, &editor, own.info.name);
+                window.window().destroy();
+            }
+        });
+    }
+
+    /// C5-chart-styles AC-13 to AC-16, in the window of each app.
+    #[test]
+    fn t127_s133_w080_a_new_style_asks_whose_looks_it_takes() {
+        on_every_window(
+            "br.com.brahm.Desk.ChartStylesTest",
+            |window, editor, name| {
                 let is_on = |action: &str| {
                     window.apply_rules();
                     window.actions.is_action_enabled(action)
@@ -269,8 +427,7 @@ mod tests {
                 assert!(!editor.current_chart_style().unwrap().1, "{name}");
                 assert!(run("delete-chart-style").is_none());
                 assert_eq!(editor.chart_styles().len(), 12, "{name}");
-                window.window().destroy();
-            }
-        });
+            },
+        );
     }
 }

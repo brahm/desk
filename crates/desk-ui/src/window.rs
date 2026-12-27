@@ -23,6 +23,7 @@ use desk_model::{CaseChange, Document, Field};
 use gtk::{gdk, gio, glib};
 
 use crate::app_area::{AppArea, SidebarPage};
+use crate::chart_commands;
 use crate::chart_data::ChartDataPanel;
 use crate::editing::{BarMenu, BreakKind, FieldKind, LetterMark, LetterStep, Match, TextEditor};
 use crate::find::{self, FindWindow, Search, SearchSidebar};
@@ -1979,6 +1980,7 @@ impl DocumentWindow {
         );
         self.show_table_style_states(&editor);
         self.show_chart_style_states(&editor);
+        self.show_chart_part_states(&editor);
         for (action, rows) in tables::FREEZE_ACTIONS {
             formatting::set_state(
                 &self.actions,
@@ -4679,6 +4681,9 @@ impl DocumentWindow {
             );
             menus.extend(this.inspector.text().search_menus());
             menus.push((tr("Objects"), crate::format_pane::object_menu().upcast()));
+            let chart = this.editor().and_then(|editor| editor.selected_chart());
+            let charts = chart_commands::search_menu(chart.as_deref());
+            menus.push((tr("Chart"), charts.upcast()));
             command_search::present(
                 &this.window(),
                 this.actions.upcast_ref(),
@@ -5996,7 +6001,10 @@ impl DocumentWindow {
                 }
                 ContextKind::Cells => cells_menu(self.profile),
                 ContextKind::Points => points_menu(),
-                ContextKind::Objects => objects_menu(self.profile, &state),
+                ContextKind::Objects => {
+                    let chart = editor.as_ref().and_then(TextEditor::selected_chart);
+                    objects_menu(self.profile, &state, chart.as_deref())
+                }
                 ContextKind::Page => {
                     let own = self.area.as_ref();
                     header::with_section(
@@ -6593,7 +6601,11 @@ pub fn cells_menu(profile: &Profile) -> gio::Menu {
 /// Slides draws it, with the sections of the kinds selected: shapes,
 /// lines and text boxes, and images (PS-1016 to PS-1037, PS-1588 to
 /// PS-1650, PS-2067 to PS-2077, PS-2580).
-fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
+fn objects_menu(
+    profile: &Profile,
+    state: &commands::State,
+    chart: Option<&desk_model::Chart>,
+) -> gio::Menu {
     let media = state.media > 0 && state.media == state.objects;
     // An object in the text goes with it: it has no order, no place and no
     // link of its own (PS-3282). A movie or a sound that moves with the text
@@ -6606,6 +6618,9 @@ fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
     let edit = gio::Menu::new();
     edit.append_item(&commands::item("win.cut"));
     edit.append_item(&commands::item("win.copy"));
+    if state.charts > 0 {
+        edit.append_item(&commands::item("win.copy-as-pdf"));
+    }
     edit.append_item(&commands::item("win.paste"));
     if !in_text {
         edit.append_item(&commands::item("win.duplicate-objects"));
@@ -6687,9 +6702,11 @@ fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
         menu.append_section(None, &equation);
     }
     if state.charts > 0 {
-        let chart = gio::Menu::new();
-        chart.append_item(&commands::item("win.edit-chart-data"));
-        menu.append_section(None, &chart);
+        let data = gio::Menu::new();
+        data.append_item(&commands::item("win.edit-chart-data"));
+        menu.append_section(None, &data);
+        let parts = chart_commands::menu(chart, &chart_commands::PARTS[..3]);
+        menu.append_section(None, &parts);
     }
     menu
 }
@@ -7858,7 +7875,7 @@ mod tests {
             shapes: 1,
             ..Default::default()
         };
-        let objects = objects_menu(&PAGES, &shapes);
+        let objects = objects_menu(&PAGES, &shapes, None);
         assert!(has(&objects, "win.duplicate-objects") && has(&objects, "win.bring-to-front"));
         assert!(has(&objects, "win.make-editable") && !has(&objects, "win.unmask"));
         // An image in the text has no order, no link and no copy beside it
@@ -7869,7 +7886,7 @@ mod tests {
             inline: 1,
             ..Default::default()
         };
-        let menu = objects_menu(&PAGES, &image);
+        let menu = objects_menu(&PAGES, &image, None);
         assert!(has(&menu, "win.edit-mask") && has(&menu, "win.replace-image"));
         for action in [
             "duplicate-objects",
@@ -7888,7 +7905,10 @@ mod tests {
             connections: 1,
             ..Default::default()
         };
-        assert!(has(&objects_menu(&PAGES, &line), "win.save-to-my-shapes"));
+        assert!(has(
+            &objects_menu(&PAGES, &line, None),
+            "win.save-to-my-shapes"
+        ));
         for action in ["make-editable", "break-apart", "save-to-my-shapes"] {
             assert!(!PAGES.rules()[action].holds(&line), "{action}");
         }
@@ -7898,7 +7918,10 @@ mod tests {
         // object (S158). Bookmarks are of Desk Writer.
         let slide = context_menu(&SLIDES, &gio::Menu::new(), false).menu;
         assert!(has(&slide, "win.insert-comment") && !has(&slide, "win.insert-bookmark"));
-        assert!(has(&objects_menu(&SLIDES, &shapes), "win.insert-comment"));
+        assert!(has(
+            &objects_menu(&SLIDES, &shapes, None),
+            "win.insert-comment"
+        ));
         assert!(!has(&objects, "win.insert-comment"));
     }
 
@@ -7959,9 +7982,18 @@ mod tests {
             images: 1,
             ..Default::default()
         };
-        assert!(has(&objects_menu(&PAGES, &shape), "win.delete-objects"));
-        assert!(!has(&objects_menu(&PAGES, &shape), "win.replace-image"));
-        assert!(has(&objects_menu(&PAGES, &image), "win.replace-image"));
+        assert!(has(
+            &objects_menu(&PAGES, &shape, None),
+            "win.delete-objects"
+        ));
+        assert!(!has(
+            &objects_menu(&PAGES, &shape, None),
+            "win.replace-image"
+        ));
+        assert!(has(
+            &objects_menu(&PAGES, &image, None),
+            "win.replace-image"
+        ));
         // Their rules: Delete with an object, Replace Image… with one image.
         let rules = PAGES.rules();
         let on = |action: &str, state: &commands::State| rules[action].holds(state);
@@ -7976,9 +8008,12 @@ mod tests {
             ..Default::default()
         };
         for (state, replaces) in [(equation(0), true), (equation(1), false)] {
-            assert!(has(&objects_menu(&PAGES, &state), "win.edit-equation"));
+            assert!(has(
+                &objects_menu(&PAGES, &state, None),
+                "win.edit-equation"
+            ));
             assert_eq!(
-                has(&objects_menu(&PAGES, &state), "win.replace-image"),
+                has(&objects_menu(&PAGES, &state, None), "win.replace-image"),
                 replaces
             );
             assert_eq!(on("replace-image", &state), replaces);
@@ -7999,7 +8034,7 @@ mod tests {
             ..Default::default()
         };
         let has = |profile: &Profile, state: &commands::State, action: &str| {
-            let menu = objects_menu(profile, state);
+            let menu = objects_menu(profile, state, None);
             (actions_of(menu.upcast_ref()).iter()).any(|a| a.strip_prefix("win.") == Some(action))
         };
         let (movie, sound) = (state(0, 0), state(1, 0));
@@ -8915,7 +8950,7 @@ mod tests {
             shapes: 2,
             ..Default::default()
         };
-        let menu = actions_of(objects_menu(&PAGES, &shapes).upcast_ref());
+        let menu = actions_of(objects_menu(&PAGES, &shapes, None).upcast_ref());
         let rules = PAGES.rules();
         for (action, on) in [
             ("make-editable", true),

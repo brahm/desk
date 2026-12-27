@@ -340,6 +340,8 @@ pub enum When {
     EditEquation,
     /// One chart that may change: Edit Chart Data.
     ChartData,
+    /// One chart and nothing else is selected: Copy as PDF.
+    Chart,
     /// One image, or an image and a shape that can become its mask, are
     /// selected: Edit Mask.
     Mask,
@@ -555,6 +557,7 @@ impl When {
             When::Movie => state.objects == 1 && state.media == 1 && state.sounds == 0,
             When::EditEquation => state.objects == 1 && state.equations == 1,
             When::ChartData => state.objects == 1 && state.chart_data == 1,
+            When::Chart => state.objects == 1 && state.charts == 1,
             // An image takes the place of an equation too, but for one in
             // the line of a text.
             When::Image => {
@@ -2281,6 +2284,23 @@ pub const SHARED: &[Command] = &[
     )
     .when(When::ChartData),
     Command::menu("win.delete-chart-style", n_("De_lete Style")).when(When::ChartData),
+    Command::menu("win.copy-as-pdf", n_("Copy as PD_F")).when(When::Chart),
+    // Hide Title and so on, for a chart that shows it.
+    Command::menu("win.chart-title", n_("Show _Title")).when(When::ChartData),
+    Command::menu("win.chart-legend", n_("Show Le_gend")).when(When::ChartData),
+    Command::menu("win.chart-border", n_("Show _Border")).when(When::ChartData),
+    Command::menu("win.chart-y-name", n_("Show Y Axis Name")).when(When::ChartData),
+    Command::menu("win.chart-y-labels", n_("Show Y Axis Labels")).when(When::ChartData),
+    Command::menu("win.chart-y2-name", n_("Show Y2 Axis Name")).when(When::ChartData),
+    Command::menu("win.chart-y2-labels", n_("Show Y2 Axis Labels"))
+        .iwork(n_("Show Y2 Axis Title"))
+        .when(When::ChartData),
+    Command::menu("win.chart-x-name", n_("Show X Axis Name"))
+        .iwork(n_("Show X Axis Title"))
+        .when(When::ChartData),
+    Command::menu("win.chart-x-labels", n_("Show X Axis Labels")).when(When::ChartData),
+    Command::menu("win.chart-series-names", n_("Show Series Names")).when(When::ChartData),
+    Command::menu("win.chart-value-labels", n_("Show Series Value Labels")).when(When::ChartData),
     Command::menu(
         "styles.new-paragraph",
         n_("New _Paragraph Style from Selection…"),
@@ -3149,6 +3169,21 @@ mod tests {
             "Define as Media Placeholder" => "define-media-placeholder",
             "Lock" => "lock",
             "Show Chart Data Editor" => "edit-chart-data",
+            "Copy as PDF" => "copy-as-pdf",
+            // The items of the Y2 axis go by the type of the chart, which the
+            // window reads (C5-chart-commands AC-4).
+            _ if menu.ends_with("Format > Chart") => match item.split_once(' ')?.1 {
+                "Title" => "chart-title",
+                "Legend" => "chart-legend",
+                "Border" => "chart-border",
+                "Y Axis Name" => "chart-y-name",
+                "Y Axis Labels" => "chart-y-labels",
+                "X Axis Name" | "X Axis Title" => "chart-x-name",
+                "X Axis Labels" => "chart-x-labels",
+                "Series Names" => "chart-series-names",
+                "Series Value Labels" => "chart-value-labels",
+                _ => return None,
+            },
             "Unlock" => "unlock",
             "Group" => "group",
             "Ungroup" => "ungroup",

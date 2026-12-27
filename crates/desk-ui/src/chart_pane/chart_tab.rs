@@ -147,13 +147,17 @@ fn has_border(chart: &Chart) -> bool {
     !chart.three_d && !chart.kind.is_round()
 }
 
+/// Whether the border shows; none for a chart that has none.
+pub(crate) fn border_shown(chart: &Chart) -> Option<bool> {
+    has_border(chart).then_some(chart.border.is_some())
+}
+
+pub(crate) fn show_border(chart: &mut Chart, on: bool) {
+    chart.border = on.then(|| chart.border.unwrap_or(BORDER));
+}
+
 pub(super) fn border(controls: &Rc<Controls>) -> rows::SwitchRow {
-    controls.switch(
-        n_("Border"),
-        n_("Borders"),
-        |chart| has_border(chart).then_some(chart.border.is_some()),
-        |chart, on| chart.border = on.then(|| chart.border.unwrap_or(BORDER)),
-    )
+    controls.switch(n_("Border"), n_("Borders"), border_shown, show_border)
 }
 
 /// The groups that follow Chart, Chart Font and Interactive Chart.

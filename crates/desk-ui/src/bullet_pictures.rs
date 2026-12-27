@@ -243,7 +243,7 @@ fn picture_of_bytes(bytes: Arc<[u8]>, file: &gtk::gio::File) -> Option<Picture> 
     Some(picture)
 }
 
-fn read_picture(shared: Arc<[u8]>) -> Option<Picture> {
+pub(crate) fn read_picture(shared: Arc<[u8]>) -> Option<Picture> {
     let bytes: &[u8] = &shared;
     if bytes.starts_with(b"%PDF-") {
         let (width, height) = desk_render::pdf_size(bytes)?;

@@ -9,13 +9,13 @@
 //! the Segments tab. While one series or slice is chosen, the Style tab has
 //! its look.
 
-mod axis_tab;
+pub(crate) mod axis_tab;
 #[cfg(test)]
 mod axis_tab_test;
 mod cells_groups;
 #[cfg(test)]
 mod cells_groups_test;
-mod chart_tab;
+pub(crate) mod chart_tab;
 #[cfg(test)]
 mod chart_tab_test;
 mod colors;

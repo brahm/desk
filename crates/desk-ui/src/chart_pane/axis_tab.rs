@@ -331,6 +331,48 @@ fn choice(axis: &Axis) -> rows::Group {
     group
 }
 
+/// Whether an axis has a name; none for those of a radar chart, which have
+/// none.
+pub(crate) fn name_shown(chart: &Chart, axis: AxisId) -> Option<bool> {
+    let named = Common::of(chart, axis).title.is_some();
+    (chart.kind != ChartKind::Radar).then_some(named)
+}
+
+pub(crate) fn show_name(chart: &mut Chart, at: AxisId, on: bool) {
+    let mut axis = Common::of(chart, at);
+    let first = match at {
+        AxisId::Category => n_("Category Axis"),
+        _ => n_("Value Axis"),
+    };
+    axis.title = on.then(|| axis.title.take().unwrap_or_else(|| tr(first)));
+    axis.put(chart, at);
+}
+
+/// Whether an axis has labels.
+pub(crate) fn labels_shown(chart: &Chart, axis: AxisId) -> bool {
+    match chart.values_on(axis) {
+        Some(values) => values.labels,
+        None => chart.category_axis.labels,
+    }
+}
+
+pub(crate) fn show_labels(chart: &mut Chart, axis: AxisId, on: bool) {
+    match chart.values_on_mut(axis) {
+        Some(values) => values.labels = on,
+        None => chart.category_axis.labels = on,
+    }
+}
+
+/// Whether the names of the series stand at the foot of their bars; none for a
+/// chart without bars side by side.
+pub(crate) fn series_names_shown(chart: &Chart) -> Option<bool> {
+    let bars = matches!(
+        chart.kind,
+        ChartKind::Column | ChartKind::Bar | ChartKind::Mixed | ChartKind::TwoAxis
+    );
+    bars.then_some(chart.category_axis.series_names)
+}
+
 fn options(axis: &Axis) -> rows::Group {
     const NAME: &str = n_("Axis Name");
     let controls = &axis.controls;
@@ -344,16 +386,8 @@ fn options(axis: &Axis) -> rows::Group {
     group.add(&controls.switch(
         NAME,
         NAME,
-        axis.any(move |chart, _, axis| (!radar(chart)).then_some(axis.title.is_some())),
-        move |chart, on| {
-            let mut axis = Common::of(chart, at.get());
-            let first = match at.get() {
-                AxisId::Category => n_("Category Axis"),
-                _ => n_("Value Axis"),
-            };
-            axis.title = on.then(|| axis.title.take().unwrap_or_else(|| tr(first)));
-            axis.put(chart, at.get());
-        },
+        axis.any(|chart, at, _| name_shown(chart, at)),
+        move |chart, on| show_name(chart, at.get(), on),
     ));
     group.add(&controls.entry(
         n_("Name"),
@@ -370,13 +404,7 @@ fn options(axis: &Axis) -> rows::Group {
     group.add(&controls.switch(
         n_("Series Names"),
         n_("Series Names"),
-        axis.categories(|chart, axis| {
-            let bars = matches!(
-                chart.kind,
-                ChartKind::Column | ChartKind::Bar | ChartKind::Mixed | ChartKind::TwoAxis
-            );
-            bars.then_some(axis.series_names)
-        }),
+        axis.categories(|chart, _| series_names_shown(chart)),
         |chart, on| chart.category_axis.series_names = on,
     ));
     group

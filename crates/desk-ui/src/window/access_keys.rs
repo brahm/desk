@@ -152,9 +152,21 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
             thread: true,
             ..Default::default()
         };
-        let kinds: [(&str, &dyn Fn() -> gio::Menu); 3] = [
+        // A chart alone, and one that shows what its menu can hide.
+        let alone = crate::commands::State {
+            charts: 1,
+            ..Default::default()
+        };
+        let mut chart = desk_model::Chart::new(desk_model::chart::ChartKind::Column);
+        (chart.title, chart.legend) = (Some(String::new()), true);
+        crate::chart_pane::chart_tab::show_border(&mut chart, true);
+        let kinds: [(&str, &dyn Fn() -> gio::Menu); 5] = [
             ("cells", &|| cells_menu(profile)),
-            ("objects", &|| objects_menu(profile, &every)),
+            ("objects", &|| objects_menu(profile, &every, None)),
+            ("a chart", &|| objects_menu(profile, &alone, None)),
+            ("a full chart", &|| {
+                objects_menu(profile, &alone, Some(&chart))
+            }),
             ("page", &|| page_menu(profile)),
         ];
         for (kind, menu) in kinds {
