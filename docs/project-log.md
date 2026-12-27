@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Type in the text of a cell itself (B-317) (#652)
+
+##### What this changes
+
+- A double click or a letter puts the cursor in the text of the cell itself, in its look and in its place. Before, a field of plain text opened over the cell. The row grows while the text wraps, and the cell has a frame.
+- The Text tab, the menus and the keys of a text box act on the text selected in the cell: letters, paragraphs, styles, links, page numbers and special characters.
+- Return goes to the cell below on a sheet, as in Numbers. On a page and on a slide it starts a new paragraph in the cell, as in Pages and Keynote. The switch Return Moves to Next Cell, which did nothing, now changes that for a table.
+- Formatted text pasted over a cell goes whole into it. Plain text and tables go in rows and columns.
+- Text typed over a formatted cell takes the look of its first letter. It used to turn plain.
+- A formula still has its field. It takes the new editor in part 8 of the phase.
+- A document saved while the text of a box or of a cell is edited no longer shows as changed when the cursor leaves that text.
+
+##### Inventory rows and decisions
+
+- T093, T083 and T140 are done. T075 has a part of it.
+- B-317 and B-323 are closed. B-324 keeps the lists.
+- D-211 takes the place of D-174: whole cells take no new link, and a part of the text of a cell does.
+
+##### Decisions assumed
+
+- D-211. A change by the Table, Cell or Arrange tab ends the edit of the cell; what Numbers does then was not read. Alt+Return makes a new line in a cell, so Document Info has no key there and stays in the menu. Ctrl+Tab makes a tab, as GNOME takes Alt+Tab.
+
+##### How it was tested
+
+- Fourteen new tests type, undo, paste, link and leave the cell on a page, a sheet and a slide. One gives each look of letters and of paragraphs to a part of the text of a cell.
+- A new test of the layout checks that a letter lays out its cell alone.
+- The bug of the saved document has a test that failed first.
+- The random actions found that a table of a spreadsheet file opened with the height of its rows without their text, until the first edit. It now opens as tall as its text makes it, with a test.
+- The three apps were used on the screen: typing, bold inside a cell, the menu of the text and the keys.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Medium. The way that every cell is typed in changes.
+- Files do not change: the text of a cell was already saved with its looks.
+
+##### Left undone
+
+- The lists, the spelling and the phonetic guide of the text of a cell come next in this phase (B-324, B-325, B-326).
+- A bookmark in the text of a box or of a cell marks it, but the Bookmarks tab does not list it. This was so for boxes before, and goes to phase W7 (B-342).
+- The file does not keep the switch of Return. It is part of T075, in part 9 of this phase.
+
+##### Records updated
+
+- The specification, the decisions, the backlog, the inventory, the surveys of the three apps and the manuals of the Writer.
+
 #### Give each cell of a table its inside margin (NS-0427) (#651)
 
 ##### What this changes
