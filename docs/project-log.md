@@ -4350,6 +4350,56 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Fill the cells beside a formula with its array (T107) (#642)
+
+##### What this changes
+
+A formula can give several values, which fill the empty cells beside it, as in Numbers 16.0. Desk now computes 348 of the 349 functions of Numbers 16.0 that need no internet.
+
+- The 46 new functions sort, filter, look up, split, stack and reshape arrays, invert and multiply matrices, and fit lines. LET names a part of a formula, and LAMBDA makes a function in it.
+- An array needs empty cells. When one has something, or the table ends, the formula shows `#SPILL!` and nothing is written over.
+- A function that takes one value and is given a range is computed for each value, and the operators go cell by cell: `=SUM(A2:A9*B2:B9)` works without SUMPRODUCT.
+- A formula can hold an array, `{1,2;3,4}`, name what another cell fills, `B2#`, and take one value of a range, `@A2:A9`.
+- A cell with HYPERLINK opens its address with a click, also in the PDF, EPUB, Word and ODF files.
+- ODS files keep the arrays as LibreOffice does. A formula of LibreOffice that is no array takes one cell of a range, as it does there.
+- Find also finds what an array puts in a cell. Replace leaves it, as it leaves the result of a formula.
+
+##### Inventory rows and decisions
+
+- T106 and T107 are done, and B-042 is closed. The survey of Numbers has a test for each of the functions.
+
+##### Decisions assumed
+
+- D-203: how an array fills cells, what it does with no room, and what the guide of Apple does not tell.
+
+##### How it was tested
+
+- 12 tests with the examples of the guide, by group of functions, and with arrays that depend on each other, on themselves, or ask for one cell.
+- A cell with HYPERLINK and an array were tested on a page, on a sheet and on a slide.
+- A file with arrays was written, checked against the schema of ODF, read again, and opened in LibreOffice, which shows the same values.
+- The test of arguments by chance runs over the new functions, with arrays and functions of LAMBDA among them. A table of 20,000 cells that read each other by OFFSET is computed.
+- 25 formulas made to ask for too much work were measured, one and 400 in a table. The slowest took 3.3 s, and most end in an error in less than one.
+- The unit, widget and file tests of all the crates pass, and random actions on 40 documents.
+- The automatic review found two low points, a comment on the wrong test and the order of two decisions, both fixed.
+- The fuzz test of the CI found a formula with 106 signs @ that was written with more nesting than it had, and did not read back. A chain of @ is now written as it is typed. A formula whose written form would nest too deep is refused when it is typed.
+- A test with about 40 million random formulas, run once and not kept, found four rarer forms that read back as another formula, as `=A1:(B1:C1)`. They are fixed, with a test.
+- A file had `A1:INDEX(…)` with its first cell out of brackets, which another program could not read. The cells beside a colon now have theirs.
+
+##### Risk of merging
+
+- Medium. The evaluation of formulas changes for every table. A table with arrays is computed again until the cells that they fill settle, at most some times. One without arrays is computed once, as before.
+
+##### Left undone
+
+- GETPIVOTDATA moves from C4 to T3, with the pivot tables (B-337).
+- REFERENCE.NAME does not say the name of the sheet yet. It comes in C4 with the references to other tables (B-336).
+- What Numbers itself shows for an array with no room, and other points of D-203, are on the list of the reading on the Mac.
+- The newest functions, such as SORT and XLOOKUP, are written with the names that newer versions of LibreOffice use. The version here has none of them, so no file with them was opened there.
+
+##### Records updated
+
+- The survey of Numbers, the inventory, the plan of the phase, the backlog, the decisions, the shared functions and the two manuals.
+
 #### Give the formulas 302 of the functions of Numbers (T106) (#641)
 
 ##### What this changes
