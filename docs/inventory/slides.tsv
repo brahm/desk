@@ -135,7 +135,7 @@ S130	3.11 Charts	Interactive chart	Only 15	15.4	D-001	In	Done	-	C5	Column, Bar, 
 S131	3.11 Charts	Data	Different	15.4	D-001	In	Done	the window changes (D-008)	C5	The panel Chart Data under the slide and its notes (GRF-03, GRF-05, C5-chart-data)
 S132	3.11 Charts	Axes, labels, legends, error bars, trendline	Different	15.4	D-001	In	Started	the window changes (D-008)	C5	The three apps draw them, and the tabs Chart, Axis, Series and Style have them; the place and the look of the legend are part 5 of C5
 S133	3.11 Charts	Chart styles	Only 15	15.4	D-001	In	Done	-	C5	Twelve styles that keep the whole look of a chart, and those that a person makes from a chart or an image, redefines, moves and deletes (C5-chart-styles, D-271)
-S134	3.11 Charts	3D scene (light, angle)	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed; the window changes (D-008)	C5	3D scene of Writer
+S134	3.11 Charts	3D scene (light, angle)	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	C5	As in Desk Tables: the Chart tab, and the handle in the middle of the chart (D-274)
 S135	3.12 Animation: transitions, builds and actions	Where it is set up	Different	15.4	D-001	In	Partial	the window changes (D-008)	S3	The Animation level of the Inspector exists (phase 2); the animations belong to phases 4 and 5
 S136	3.12 Animation: transitions, builds and actions	Transitions	Different	15.4	D-001	In	Missing	the window changes (D-008)	S3	Transitions (phase 4); list of the 15.4 checked on the Mac: 43 effects, plus Anagram, Blur, Burn, Falling Tiles, Flash, Motion Dissolve and Shutter of the '09
 S137	3.12 Animation: transitions, builds and actions	Magic Move	Different	15.4	D-001	In	Missing	the window changes (D-008)	S3	Magic Move (phase 4)

@@ -15,6 +15,7 @@ use super::controls::{Controls, NO_FILL, Numbers};
 use super::shadow::{self, Cast, Shown};
 use crate::chart_types::{ChartType, all_types};
 use crate::document_controls::grouped;
+use crate::editing::chart_turn::{PITCH, YAW};
 use crate::i18n::{n_, tr};
 use crate::rows;
 
@@ -234,14 +235,14 @@ fn scene(controls: &Rc<Controls>) -> rows::Group {
     // The angles that the chart is seen from, within those that Desk draws.
     group.add(&controls.spin(
         n_("Rotation X"),
-        &degrees((0.0, 45.0), n_("Degrees, seen from above")),
+        &degrees(PITCH, n_("Degrees, seen from above")),
         n_("Rotate"),
         |chart| Some(f64::from(chart.scene.pitch)),
         |chart, angle| chart.scene.pitch = angle.round() as i8,
     ));
     group.add(&controls.spin(
         n_("Rotation Y"),
-        &degrees((-45.0, 45.0), n_("Degrees, seen from the side")),
+        &degrees(YAW, n_("Degrees, seen from the side")),
         n_("Rotate"),
         |chart| Some(f64::from(chart.scene.yaw)),
         |chart, angle| chart.scene.yaw = angle.round() as i8,

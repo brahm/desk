@@ -11,7 +11,7 @@ use desk_table::{Border, CellFill, Format, HAlign, LineEnd, Locale, Num, Rgba, S
 use crate::model::{
     AxisId, AxisSide, BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW,
     DataSetName, ErrorBars, ErrorDirection, LabelPosition, LeaderLines, Lighting, NumberStyle,
-    PointPlace, PointValue, RadarStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol,
+    PointPlace, PointValue, RadarStyle, Scale, Scene, SeriesFill, SeriesKind, SeriesStyle, Symbol,
     TickPlace, TrendKind, Trendline, ValueAxis, ValueLabels, darker, lighter,
 };
 use crate::stats;
@@ -1463,18 +1463,30 @@ fn axis_extent(
     }
 }
 
-/// The 3D offset of the depth of the bars: right and up.
+/// The 3D offset of the depth of the bars: up, and to the right, or to the
+/// left when the chart is seen from its left (T129).
 fn depth_offset(chart: &Chart, bar: f32) -> (f32, f32) {
     if !chart.three_d {
         return (0.0, 0.0);
     }
     let d = bar * f32::from(chart.scene.depth) / 100.0;
     let yaw = f32::from(chart.scene.yaw).to_radians();
-    let pitch = f32::from(chart.scene.pitch.max(5)).to_radians();
-    (
-        d * yaw.sin().abs().max(0.35) * yaw.signum().max(0.0).max(0.6),
-        -d * pitch.sin().max(0.25),
-    )
+    // A file can have any angle: from below, a box would be inside out.
+    let pitch = f32::from(chart.scene.pitch.max(0)).to_radians();
+    (d * yaw.sin(), -d * pitch.sin())
+}
+
+/// Puts the boxes of a chart in 3D one over the other as they are seen: each
+/// covers the side of the one before it. A box has the index of its first mark
+/// and its place in that order.
+fn back_to_front(marks: &mut Vec<Mark>, boxes: &[(usize, (f32, f32))]) {
+    let mut own: Vec<((f32, f32), Vec<Mark>)> = Vec::new();
+    for &(start, place) in boxes.iter().rev() {
+        own.push((place, marks.split_off(start)));
+    }
+    own.reverse();
+    own.sort_by(|(a, _), (b, _)| a.0.total_cmp(&b.0).then(a.1.total_cmp(&b.1)));
+    marks.extend(own.into_iter().flat_map(|(_, marks)| marks));
 }
 
 /// How the top and the side of what a chart in 3D draws change its color.
@@ -1540,6 +1552,7 @@ fn prism(
     let fill = &style.fill;
     let opacity = f32::from(style.opacity) / 100.0;
     let (top_shade, side_shade) = faces(cx.chart);
+    let side = if d.0 < 0.0 { x } else { x + w };
     cx.shape(
         polygon(&[
             (x, y),
@@ -1554,10 +1567,10 @@ fn prism(
     );
     cx.shape(
         polygon(&[
-            (x + w, y),
-            (x + w + d.0, y + d.1),
-            (x + w + d.0, y + h + d.1),
-            (x + w, y + h),
+            (side, y),
+            (side + d.0, y + d.1),
+            (side + d.0, y + h + d.1),
+            (side, y + h),
         ]),
         Some(shade(fill, side_shade)),
         None,
@@ -1609,7 +1622,7 @@ fn prism(
     cx.out.hits.push(Hit {
         series: s,
         category: Some(c),
-        rect: (x, y + d.1, w + d.0, h - d.1),
+        rect: (x + d.0.min(0.0), y + d.1, w + d.0.abs(), h - d.1),
     });
 }
 
@@ -1683,7 +1696,7 @@ fn cylinder(
     // The ends are ellipses across the length, as wide as the bar and
     // its depth together.
     let (body, shaded, end) = if horizontal {
-        let r = ((d.0 / 2.0).max(1.0), (h - d.1) / 2.0);
+        let r = ((d.0.abs() / 2.0).max(1.0), (h - d.1) / 2.0);
         let cy = y + h / 2.0 + d.1 / 2.0;
         let (a, b) = ((x + d.0 / 2.0, cy), (x + w + d.0 / 2.0, cy));
         let mut body = vec![PathOp::Move(a.0, cy - r.1), PathOp::Line(b.0, cy - r.1)];
@@ -1697,9 +1710,9 @@ fn cylinder(
         shaded.push(PathOp::Line(a.0, cy + r.1));
         shaded.push(quarter(a, r, 1, false));
         shaded.push(PathOp::Close);
-        (body, shaded, ellipse(b, r))
+        (body, shaded, ellipse(if d.0 < 0.0 { a } else { b }, r))
     } else {
-        let r = ((w + d.0) / 2.0, (-d.1 / 2.0).max(1.0));
+        let r = ((w + d.0.abs()) / 2.0, (-d.1 / 2.0).max(1.0));
         let cxm = x + w / 2.0 + d.0 / 2.0;
         let (top, bottom) = ((cxm, y + d.1 / 2.0), (cxm, y + h + d.1 / 2.0));
         let mut body = vec![
@@ -1747,7 +1760,7 @@ fn cylinder(
     cx.out.hits.push(Hit {
         series: s,
         category: Some(c),
-        rect: (x, y + d.1, w + d.0, h - d.1),
+        rect: (x + d.0.min(0.0), y + d.1, w + d.0.abs(), h - d.1),
     });
 }
 
@@ -2195,7 +2208,10 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     // Room for the depth of 3D bars.
     let probe_bar = if horizontal { h } else { w } / nc as f32 / 2.0;
     let d = depth_offset(chart, probe_bar.min(40.0));
-    w -= d.0;
+    w -= d.0.abs();
+    // The depth goes past the left of the front, or past its right.
+    let (left, right) = (d.0.min(0.0), d.0.max(0.0));
+    x0 -= left;
     y0 -= d.1;
     h += d.1;
     if w <= 4.0 || h <= 4.0 {
@@ -2246,7 +2262,9 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     ((x0, p), (x0 + w, p))
                 };
                 if chart.three_d {
-                    cx.grid_line(a, (a.0 + d.0, a.1 + d.1), &axis.grid);
+                    // Along the side in sight.
+                    let near = if d.0 < 0.0 && !horizontal { b } else { a };
+                    cx.grid_line(near, (near.0 + d.0, near.1 + d.1), &axis.grid);
                 }
                 let (a, b) = ((a.0 + d.0, a.1 + d.1), (b.0 + d.0, b.1 + d.1));
                 cx.grid_line(a, b, &axis.grid);
@@ -2256,9 +2274,9 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 let (at, side) = if horizontal {
                     ((p, y0 + h), Side::Below)
                 } else if !at_right {
-                    ((x0, p), Side::Left)
+                    ((x0 + left, p), Side::Left)
                 } else {
-                    ((x0 + w + d.0, p), Side::Right)
+                    ((x0 + w + right, p), Side::Right)
                 };
                 let (part, angle) = (ChartPart::Axis(id), value_angle(cx, axis));
                 axis_label(cx, part, at, side, text, angle);
@@ -2282,7 +2300,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             } else if !at_right {
                 cx.line((x0, y0), (x0, y0 + h), 0.75, AXIS_COLOR);
             } else {
-                cx.line((x0 + w + d.0, y0), (x0 + w + d.0, y0 + h), 0.75, AXIS_COLOR);
+                cx.line((x0 + w, y0), (x0 + w, y0 + h), 0.75, AXIS_COLOR);
             }
         }
     }
@@ -2354,7 +2372,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         if ca.labels && shown {
             let p = cat_center(c);
             let at = if horizontal {
-                (x0 - foot_room, p)
+                (x0 + left - foot_room, p)
             } else {
                 (p, y0 + h + foot_room)
             };
@@ -2375,7 +2393,11 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         for (k, name) in foot.iter().enumerate() {
             let start = cat_center(c) - cat_w / 2.0 + bar * set_gap / 2.0;
             let p = start + k as f32 * bar * (1.0 + gap) + bar / 2.0;
-            let at = if horizontal { (x0, p) } else { (p, y0 + h) };
+            let at = if horizontal {
+                (x0 + left, p)
+            } else {
+                (p, y0 + h)
+            };
             let part = ChartPart::Axis(AxisId::Category);
             axis_label(cx, part, at, cat_side, name.clone(), foot_angle);
         }
@@ -2449,6 +2471,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     // Areas first, then columns, then lines, so lines stay visible.
     for pass in [SeriesKind::Area, SeriesKind::Column, SeriesKind::Line] {
         let mut area_base: Vec<f64> = vec![0.0; nc];
+        let mut boxes: Vec<(usize, (f32, f32))> = Vec::new();
         for &s in &draw_order {
             if kind_of(s) != pass {
                 continue;
@@ -2504,6 +2527,9 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         } else {
                             (along, a.min(b), bar, (b - a).abs())
                         };
+                        let along = if d.0 < 0.0 { -x } else { x };
+                        let place = if horizontal { (-y, along) } else { (along, -y) };
+                        boxes.push((cx.out.marks.len(), place));
                         if chart.three_d && chart.scene.bar_shape == BarShape::Cylinder {
                             cylinder(cx, x, y, bw, bh, d, horizontal, &style, s, c);
                         } else if chart.three_d {
@@ -2693,7 +2719,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                 // Where it goes down it faces the right, as
                                 // the side of a bar.
                                 let (top, side) = faces(chart);
-                                let face = if win[1].1 > win[0].1 { side } else { top };
+                                let down = win[1].1 - win[0].1;
+                                let face = if down * d.0 > 0.0 { side } else { top };
                                 cx.shape(
                                     polygon(&quad),
                                     Some(shade(&style.fill, face)),
@@ -2752,10 +2779,13 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 category_trend(cx, s, trend, &style, r);
             }
         }
+        if chart.three_d {
+            back_to_front(&mut cx.out.marks, &boxes);
+        }
     }
     cx.one_shadow(first);
     // The reference lines of the value axes, over the series (W144).
-    let right = x0 + w + d.0;
+    let right = x0 + w + right;
     for (r, axis, on) in [
         (Some(&r1), AxisId::Value, false),
         (r2.as_ref(), AxisId::Second, true),
@@ -2785,7 +2815,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 .sum();
             let (end, across) = (pos(&r1, end), cat_center(c));
             let (at, align) = if horizontal {
-                let at = (end + d.0 + offset, across + d.1 / 2.0 + tall * 0.35);
+                let past = d.0.max(0.0) + offset;
+                let at = (end + past, across + d.1 / 2.0 + tall * 0.35);
                 (at, Align::Start)
             } else {
                 ((across + d.0 / 2.0, end + d.1 - offset), Align::Middle)
@@ -3687,10 +3718,9 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     }
     let max_explode = (0..ns).map(|s| chart.style(s).explode).max().unwrap_or(0);
     let tilt = if three_d {
-        f32::from(chart.scene.pitch.clamp(5, 45))
-            .to_radians()
-            .sin()
-            .max(0.3)
+        // From the front of a new chart, 0.3 as high as it is wide.
+        let own = |pitch: i8| f32::from(pitch).to_radians().sin().max(0.005);
+        0.3 * own(chart.scene.pitch) / own(Scene::default().pitch)
     } else {
         1.0
     };
@@ -3730,7 +3760,12 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     }
     let r = r.max(4.0);
     let (ccx, ccy) = (x0 + w / 2.0, y0 + (h - thickness) / 2.0);
-    let rotation = f32::from(chart.pie.rotation).to_radians();
+    // A pie in 3D lies, and turns as it is seen from another side (T129).
+    let turned = match three_d {
+        true => f32::from(chart.scene.yaw) - f32::from(Scene::default().yaw),
+        false => 0.0,
+    };
+    let rotation = (f32::from(chart.pie.rotation) + turned).to_radians();
     let mut start = -PI / 2.0 + rotation;
     let mut slices = Vec::new();
     for (s, v) in values.iter().enumerate() {
@@ -6523,6 +6558,102 @@ mod tests {
             let read: Lighting = serde_json::from_str(&format!("\"{old}\"")).unwrap();
             assert_eq!(read, light);
         }
+    }
+
+    #[test]
+    fn t129_s134_each_degree_turns_a_chart_in_3d() {
+        // C5-chart-panes AC-76. T129, S134.
+        for kind in ChartKind::ALL.into_iter().filter(|kind| kind.has_3d()) {
+            let seen = |yaw: i8, pitch: i8| {
+                let mut chart = Chart::new(kind);
+                chart.three_d = true;
+                (chart.scene.yaw, chart.scene.pitch) = (yaw, pitch);
+                drawn(&chart)
+            };
+            for yaw in -45..45 {
+                assert_ne!(seen(yaw, 15), seen(yaw + 1, 15), "{kind:?} {yaw}");
+            }
+            for pitch in 0..45 {
+                assert_ne!(seen(20, pitch), seen(20, pitch + 1), "{kind:?} {pitch}");
+            }
+            // A file with an angle from below shows the chart from its front.
+            assert_eq!(seen(20, -90), seen(20, 0), "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn t129_s134_the_boxes_of_a_chart_in_3d_cover_those_behind_them() {
+        // C5-chart-panes AC-76. T129, S134.
+        for kind in [
+            ChartKind::Column,
+            ChartKind::StackedColumn,
+            ChartKind::Bar,
+            ChartKind::StackedBar,
+        ] {
+            for yaw in [-45, -20, 20, 45] {
+                let said = format!("{kind:?} {yaw}");
+                let mut chart = Chart::new(kind);
+                (chart.three_d, chart.legend) = (true, false);
+                (chart.bar_gap, chart.scene.yaw) = (0, yaw);
+                let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
+                // The faces, from back to front: the shapes with four corners.
+                let faces: Vec<Vec<(f32, f32)>> = d
+                    .marks
+                    .iter()
+                    .filter_map(|mark| match mark {
+                        Mark::Shape { path, fill, .. } if fill.is_some() => Some(corners(path)),
+                        _ => None,
+                    })
+                    .filter(|corners| corners.len() == 4)
+                    .collect();
+                let fronts: Vec<(usize, (f32, f32, f32, f32))> = faces
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(at, face)| Some((at, upright(face)?)))
+                    .collect();
+                assert_eq!(fronts.len(), 8, "{said}");
+                // No side or top drawn later is over a front.
+                for &(at, (x, y, w, h)) in &fronts {
+                    for later in faces[at + 1..].iter().filter(|f| upright(f).is_none()) {
+                        let middle = |f: fn(&(f32, f32)) -> f32| {
+                            later.iter().map(f).sum::<f32>() / later.len() as f32
+                        };
+                        let (mx, my) = (middle(|p| p.0), middle(|p| p.1));
+                        let inside = mx > x && mx < x + w && my > y && my < y + h;
+                        assert!(!inside, "{said}");
+                    }
+                }
+                // What a click finds is all inside the chart.
+                for hit in &d.hits {
+                    let (x, _, w, _) = hit.rect;
+                    assert!(x >= 0.0 && x + w <= 300.0, "{said}");
+                }
+            }
+        }
+    }
+
+    /// The corners of a shape made of lines.
+    fn corners(path: &[PathOp]) -> Vec<(f32, f32)> {
+        let points = path.iter().filter_map(|op| match op {
+            PathOp::Move(x, y) | PathOp::Line(x, y) => Some((*x, *y)),
+            _ => None,
+        });
+        points.collect()
+    }
+
+    /// The box of four corners whose sides are level and upright.
+    fn upright(corners: &[(f32, f32)]) -> Option<(f32, f32, f32, f32)> {
+        let side = |f: fn(&(f32, f32)) -> f32| {
+            let all = || corners.iter().map(f);
+            (
+                all().fold(f32::MAX, f32::min),
+                all().fold(f32::MIN, f32::max),
+            )
+        };
+        let ((left, right), (top, bottom)) = (side(|p| p.0), side(|p| p.1));
+        let on = |p: &(f32, f32)| (p.0 == left || p.0 == right) && (p.1 == top || p.1 == bottom);
+        let real = right > left && bottom > top;
+        (real && corners.iter().all(on)).then_some((left, top, right - left, bottom - top))
     }
 
     #[test]

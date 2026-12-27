@@ -197,6 +197,7 @@ impl TextEditor {
                 || this.sweep_cells((x, y), (dx, dy))
                 || this.drag_slider(x + dx, y + dy)
                 || this.drag_model(x + dx, y + dy)
+                || this.drag_scene(x + dx, y + dy)
                 || this.drag_shape_control(x + dx, y + dy)
                 || this.drag_alpha(dx, dy)
                 || this.drag_drawing(dx, dy)
@@ -258,6 +259,7 @@ impl TextEditor {
             this.end_click();
             this.end_slider_drag();
             this.end_model_drag();
+            this.end_scene_drag();
             this.end_control_drag();
             this.end_marquee();
             this.end_guide_drag();

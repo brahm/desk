@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-27 10:22+0000\n"
+"POT-Creation-Date: 2026-12-27 10:33+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Russian\n"
@@ -823,7 +823,7 @@ msgid "Different Values"
 msgstr "Разные значения"
 
 #: crates/desk-ui/src/arrange_pane.rs:116
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:258
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:259
 #: crates/desk-ui/src/chart_pane/series_tab.rs:790
 #: crates/desk-ui/src/chart_pane/series_tab.rs:803
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:114
@@ -831,7 +831,7 @@ msgid "Straight"
 msgstr "Прямая"
 
 #: crates/desk-ui/src/arrange_pane.rs:117
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:259
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:260
 #: crates/desk-ui/src/chart_pane/series_tab.rs:790
 #: crates/desk-ui/src/chart_pane/series_tab.rs:803
 msgid "Curved"
@@ -950,9 +950,9 @@ msgid "The size it was made at"
 msgstr "Размер, в котором это было создано"
 
 #: crates/desk-ui/src/arrange_pane.rs:342
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:238
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:245
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:283
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:239
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:246
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:284
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:196
 #: crates/desk-ui/src/undo_names.rs:356
 msgid "Rotate"
@@ -1085,14 +1085,14 @@ msgid "Bottom"
 msgstr "Снизу"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:134
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:136
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:135
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:137
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:358
 msgid "Title Position"
 msgstr "Положение заголовка"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:135
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:136
 #: crates/desk-ui/src/chart_pane/series_tab.rs:33
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
 #: crates/desk-ui/src/table_pane.rs:55
@@ -1156,8 +1156,8 @@ msgid "Left"
 msgstr "Слева"
 
 #: crates/desk-ui/src/auto_numbers.rs:58
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:25
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:135
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:26
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:136
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:34
 #: crates/desk-ui/src/commands.rs:1290 crates/desk-ui/src/format_pane.rs:63
 #: crates/desk-ui/src/object_text_pane.rs:65 crates/desk-ui/src/tab_stops.rs:42
@@ -1668,7 +1668,7 @@ msgid "Smallest Unit"
 msgstr "Наименьшая единица"
 
 #: crates/desk-ui/src/cell_format_pane.rs:517
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:266
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:267
 #: crates/desk-ui/src/chart_pane/text_rows.rs:298
 #: crates/desk-ui/src/editing/object_looks.rs:156
 #: crates/desk-ui/src/editing/object_looks.rs:186
@@ -1695,7 +1695,7 @@ msgstr "Образец"
 #: crates/desk-ui/src/chart_pane.rs:164
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:581
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:899
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:387
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:388
 #: crates/desk-ui/src/chart_pane/controls.rs:486
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:191
 #: crates/desk-ui/src/chart_pane/series_tab.rs:51
@@ -2110,7 +2110,7 @@ msgid "Show Last Category"
 msgstr "Показывать последнюю категорию"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:630
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:37
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:38
 #: crates/desk-ui/src/chart_pane/series_tab.rs:657
 #: crates/desk-ui/src/chart_pane/series_tab.rs:988
 #: crates/desk-ui/src/chart_pane/shadow.rs:88
@@ -2282,15 +2282,15 @@ msgstr "Выбрать ячейки"
 msgid "Multiple"
 msgstr "Несколько"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:23
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:24
 msgid "Soft Light"
 msgstr "Мягкий свет"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:24
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:25
 msgid "Soft Fill"
 msgstr "Мягкий заполняющий свет"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:26
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:27
 #: crates/desk-ui/src/chart_pane/colors.rs:220
 #: crates/desk-ui/src/editing/object_looks.rs:212
 #: crates/desk-ui/src/editing/object_looks.rs:250
@@ -2298,113 +2298,113 @@ msgstr "Мягкий заполняющий свет"
 msgid "Default"
 msgstr "По умолчанию"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:27
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:28
 msgid "Center-Right"
 msgstr "По центру справа"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:28
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:29
 msgid "Center-Left"
 msgstr "По центру слева"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:29
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:30
 msgid "Glossy"
 msgstr "Глянцевый"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:57
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:58
 #: crates/desk-ui/src/undo_names.rs:47
 msgid "Chart Type"
 msgstr "Тип диаграммы"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:118
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:119
 msgid "Large Data Set"
 msgstr "Большой набор данных"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:125
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:126
 msgid "The chart shows a sample of its {count} points"
 msgstr "Диаграмма показывает выборку из своих точек: {count}"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:160
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:161
 #: crates/desk-ui/src/drop_cap_pane.rs:85
 #: crates/desk-ui/src/paragraph_borders.rs:124
 #: crates/desk-ui/src/table_lines.rs:487
 msgid "Border"
 msgstr "Граница"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:160
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:388
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:161
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:389
 #: crates/desk-ui/src/undo_names.rs:241
 msgid "Borders"
 msgstr "Границы"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:177
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:178
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:179
 #: crates/desk-ui/src/undo_names.rs:36
 msgid "3D Scene"
 msgstr "3D-сцена"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:185
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:186
 msgid "Depth"
 msgstr "Глубина"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:192
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:193
 msgid "Lighting Style"
 msgstr "Стиль освещения"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:203
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:204
 msgid "Bar Shape"
 msgstr "Форма полосы"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:204
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:205
 #: crates/desk-ui/src/shape_library.rs:477
 msgid "Cylinder"
 msgstr "Цилиндр"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:204
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:205
 #: crates/desk-ui/src/picture_pane.rs:84
 msgid "Rectangle"
 msgstr "Прямоугольник"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:219
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:220
 msgid "Show Bevels"
 msgstr "Показывать фаски"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:236
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:237
 msgid "Rotation X"
 msgstr "Поворот X"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:237
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:238
 msgid "Degrees, seen from above"
 msgstr "Градусы, вид сверху"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:243
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:244
 msgid "Rotation Y"
 msgstr "Поворот Y"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:244
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:245
 msgid "Degrees, seen from the side"
 msgstr "Градусы, вид сбоку"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:253
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:254
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:255
 #: crates/desk-ui/src/undo_names.rs:45
 msgid "Radar Chart"
 msgstr "Лепестковая диаграмма"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:256
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:257
 msgid "Grid Shape"
 msgstr "Форма сетки"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:268
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:269
 #: crates/desk-ui/src/chart_pane/series_tab.rs:462
 #: crates/desk-ui/src/chart_types.rs:34
 msgid "Area"
 msgstr "С областями"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:268
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:269
 msgid "Filled Area"
 msgstr "Залитая область"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:269
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:270
 #: crates/desk-ui/src/chart_pane/line_tabs.rs:38
 #: crates/desk-ui/src/chart_pane/style_tab.rs:192
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:129
@@ -2413,84 +2413,84 @@ msgstr "Залитая область"
 msgid "Line"
 msgstr "График"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:270
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:271
 msgid "Area with Its Line"
 msgstr "Область со своей линией"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:270
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:271
 msgid "Both"
 msgstr "Оба"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:281
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:282
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:194
 msgid "Rotation Angle"
 msgstr "Угол поворота"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:282
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:283
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:191
 msgid "Degrees, clockwise"
 msgstr "Градусы, по часовой стрелке"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:296
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:297
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:299
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:298
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:300
 #: crates/desk-ui/src/paragraph_borders.rs:149
 #: crates/desk-ui/src/undo_names.rs:62
 msgid "Rounded Corners"
 msgstr "Скруглённые углы"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:307
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:308
 msgid "Outer Corners Only"
 msgstr "Только внешние углы"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:342
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:343
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:344
 #: crates/desk-ui/src/undo_names.rs:43
 msgid "Gaps"
 msgstr "Промежутки"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:346
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:347
 msgid "Between Bars"
 msgstr "Между полосами"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:346
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:347
 msgid "Between Columns"
 msgstr "Между столбцами"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:356
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:357
 msgid "Between Sets"
 msgstr "Между наборами"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:366
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:367
 msgid "Between Series"
 msgstr "Между рядами"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:376
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:377
 msgid "Background and Border"
 msgstr "Фон и граница"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:379
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:380
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:381
 #: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:771
 #: crates/desk-ui/src/window.rs:773 crates/desk-ui/src/window.rs:777
 msgid "Background"
 msgstr "Фон"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:386
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:387
 #: crates/desk-ui/src/table_lines.rs:482
 msgid "Border Color"
 msgstr "Цвет границы"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:386
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:387
 msgid "Border Line"
 msgstr "Линия границы"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:386
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:387
 #: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_lines.rs:482
 msgid "Border Width"
 msgstr "Толщина границы"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:396
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:397
 #: crates/desk-ui/src/chart_pane/line_tabs.rs:45
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:158
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:202

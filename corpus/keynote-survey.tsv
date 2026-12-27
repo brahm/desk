@@ -1006,7 +1006,7 @@ KS-0969	Guide: tables	Calculate values using data in table cells; Use the Formul
 KS-0970	Guide: charts	Add or delete a chart	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	The Chart button: 2D, 3D and Interactive, on six pages of colors; Delete	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
 KS-0971	Guide: charts	Change a chart from one type to another	-	In	KGRF-01 S129	mapped	C5	Chart tab > Chart Type	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
 KS-0972	Guide: charts	Modify chart data	-	In	KGRF-01 S131	mapped	C5	The panel Chart Data, under the document	same	test	-	chart_data_test.rs runs it on a page, a sheet and a slide
-KS-0973	Guide: charts	Move, resize, and rotate a chart	-	In	KGRF-03 S134	mapped	C5	-	planned	rule	-	-
+KS-0973	Guide: charts	Move, resize, and rotate a chart	-	In	KGRF-03 S134	mapped	C5	On the page: the drag, the handles, and the handle in the middle of a chart in 3D; Arrange tab > Position and Size; Chart tab > 3D Scene	same	test	-	editing/chart_turn.rs runs it on a page, a sheet and a slide (C5-chart-panes AC-73 to AC-75)
 KS-0974	Guide: charts	Change the look of data series	-	In	KGRF-03 KXVI-55 S132	added	C5	-	planned	rule	-	-
 KS-0975	Guide: charts	Add a legend, gridlines, and other markings	-	In	KGRF-03 KXVI-56 S132	added	C5	-	planned	rule	-	-
 KS-0976	Guide: charts	Change the look of chart text and labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-

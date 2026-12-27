@@ -129,7 +129,7 @@ T125	3.8 Charts	Reference lines (average, median, min, max, value)	Only 15	15.4	
 T126	3.8 Charts	Colors, textures and images per series	Equal	Equal in both	-	In	Started	-	C5	Chart Colors has the sets of colors, gradients and textures, and the Style tab the look of one series; the click on a series, and a fill dragged onto one, are part 5 of C5
 T127	3.8 Charts	Chart styles	Only 15	15.4	D-001	In	Done	-	C5	Twelve styles that keep the whole look of a chart, and those that a person makes from a chart or an image, redefines, moves and deletes (C5-chart-styles, D-271)
 T128	3.8 Charts	Pie: explode wedges, shadows, rotate	Equal	Equal in both	-	In	Started	-	C5	The pane pulls the wedges out and turns them, and shadows are in the Chart tab; a wedge dragged out on the page is part 5 of C5
-T129	3.8 Charts	3D scene (depth, light, rotate)	Equal	Equal in both	-	In	Started	-	C5	3D scene in the engine
+T129	3.8 Charts	3D scene (depth, light, rotate)	Equal	Equal in both	-	In	Done	-	C5	The Chart tab has the depth, the lights and the angles, and a drag of the handle in the middle of the chart turns it; each degree changes the drawing (D-274)
 T130	3.8 Charts	Rounded corners, donut hole, radar grid	Only 15	15.4	D-001	In	Done	-	C5	-
 T131	3.8 Charts	Chart border and background	Equal	Equal in both	-	In	Started	-	C5	Chart border and background in Writer
 T132	3.9 Text and styles	Text boxes and text in shapes	Equal	Equal in both	-	In	Done	-	C3	Text boxes and text in shapes on a sheet, with a box as tall as its text (B-169)

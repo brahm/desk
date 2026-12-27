@@ -60,6 +60,7 @@ pub(crate) mod chart_references;
 pub(crate) mod chart_series;
 #[cfg(test)]
 mod chart_series_test;
+pub(crate) mod chart_turn;
 mod clicks;
 mod clipboard;
 mod comments;
@@ -325,6 +326,8 @@ struct State {
     chosen_elements: Option<(desk_model::NodeId, Vec<desk_model::chart::Element>)>,
     /// Slices of a pie being pulled out.
     slice_drag: Option<chart_series::SliceDrag>,
+    /// A chart in 3D being turned.
+    scene_turn: Option<chart_turn::SceneTurn>,
     /// The legend of a chart being moved or made wider.
     legend_drag: Option<chart_parts::LegendDrag>,
     /// A drag of an end or the middle of a connection line (OBJ-31).
@@ -680,6 +683,7 @@ impl TextEditor {
                 click: None,
                 chosen_elements: None,
                 slice_drag: None,
+                scene_turn: None,
                 legend_drag: None,
                 spoken: speech::Spoken::default(),
                 connection_drag: None,

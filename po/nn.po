@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-27 10:22+0000\n"
+"POT-Creation-Date: 2026-12-27 10:33+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Norwegian Nynorsk\n"
@@ -820,7 +820,7 @@ msgid "Different Values"
 msgstr "Ulike verdiar"
 
 #: crates/desk-ui/src/arrange_pane.rs:116
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:258
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:259
 #: crates/desk-ui/src/chart_pane/series_tab.rs:790
 #: crates/desk-ui/src/chart_pane/series_tab.rs:803
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:114
@@ -828,7 +828,7 @@ msgid "Straight"
 msgstr "Rett"
 
 #: crates/desk-ui/src/arrange_pane.rs:117
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:259
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:260
 #: crates/desk-ui/src/chart_pane/series_tab.rs:790
 #: crates/desk-ui/src/chart_pane/series_tab.rs:803
 msgid "Curved"
@@ -947,9 +947,9 @@ msgid "The size it was made at"
 msgstr "Storleiken den vart laga i"
 
 #: crates/desk-ui/src/arrange_pane.rs:342
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:238
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:245
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:283
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:239
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:246
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:284
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:196
 #: crates/desk-ui/src/undo_names.rs:356
 msgid "Rotate"
@@ -1083,14 +1083,14 @@ msgid "Bottom"
 msgstr "Nedst"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:134
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:136
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:135
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:137
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:358
 msgid "Title Position"
 msgstr "Titelplassering"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:135
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:136
 #: crates/desk-ui/src/chart_pane/series_tab.rs:33
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
 #: crates/desk-ui/src/table_pane.rs:55
@@ -1154,8 +1154,8 @@ msgid "Left"
 msgstr "Venstre"
 
 #: crates/desk-ui/src/auto_numbers.rs:58
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:25
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:135
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:26
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:136
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:34
 #: crates/desk-ui/src/commands.rs:1290 crates/desk-ui/src/format_pane.rs:63
 #: crates/desk-ui/src/object_text_pane.rs:65 crates/desk-ui/src/tab_stops.rs:42
@@ -1666,7 +1666,7 @@ msgid "Smallest Unit"
 msgstr "Minste eining"
 
 #: crates/desk-ui/src/cell_format_pane.rs:517
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:266
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:267
 #: crates/desk-ui/src/chart_pane/text_rows.rs:298
 #: crates/desk-ui/src/editing/object_looks.rs:156
 #: crates/desk-ui/src/editing/object_looks.rs:186
@@ -1693,7 +1693,7 @@ msgstr "Døme"
 #: crates/desk-ui/src/chart_pane.rs:164
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:581
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:899
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:387
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:388
 #: crates/desk-ui/src/chart_pane/controls.rs:486
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:191
 #: crates/desk-ui/src/chart_pane/series_tab.rs:51
@@ -2106,7 +2106,7 @@ msgid "Show Last Category"
 msgstr "Vis siste kategori"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:630
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:37
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:38
 #: crates/desk-ui/src/chart_pane/series_tab.rs:657
 #: crates/desk-ui/src/chart_pane/series_tab.rs:988
 #: crates/desk-ui/src/chart_pane/shadow.rs:88
@@ -2278,15 +2278,15 @@ msgstr "Vel cellene"
 msgid "Multiple"
 msgstr "Fleire"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:23
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:24
 msgid "Soft Light"
 msgstr "Mjukt lys"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:24
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:25
 msgid "Soft Fill"
 msgstr "Mjukt utfyllingslys"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:26
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:27
 #: crates/desk-ui/src/chart_pane/colors.rs:220
 #: crates/desk-ui/src/editing/object_looks.rs:212
 #: crates/desk-ui/src/editing/object_looks.rs:250
@@ -2294,113 +2294,113 @@ msgstr "Mjukt utfyllingslys"
 msgid "Default"
 msgstr "Standard"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:27
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:28
 msgid "Center-Right"
 msgstr "Midten til høgre"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:28
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:29
 msgid "Center-Left"
 msgstr "Midten til venstre"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:29
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:30
 msgid "Glossy"
 msgstr "Blankt"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:57
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:58
 #: crates/desk-ui/src/undo_names.rs:47
 msgid "Chart Type"
 msgstr "Diagramtype"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:118
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:119
 msgid "Large Data Set"
 msgstr "Stort datasett"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:125
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:126
 msgid "The chart shows a sample of its {count} points"
 msgstr "Diagrammet viser eit utval av dei {count} punkta sine"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:160
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:161
 #: crates/desk-ui/src/drop_cap_pane.rs:85
 #: crates/desk-ui/src/paragraph_borders.rs:124
 #: crates/desk-ui/src/table_lines.rs:487
 msgid "Border"
 msgstr "Kantlinje"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:160
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:388
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:161
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:389
 #: crates/desk-ui/src/undo_names.rs:241
 msgid "Borders"
 msgstr "Kantlinjer"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:177
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:178
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:179
 #: crates/desk-ui/src/undo_names.rs:36
 msgid "3D Scene"
 msgstr "3D-scene"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:185
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:186
 msgid "Depth"
 msgstr "Djupn"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:192
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:193
 msgid "Lighting Style"
 msgstr "Lysstil"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:203
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:204
 msgid "Bar Shape"
 msgstr "Stolpeform"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:204
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:205
 #: crates/desk-ui/src/shape_library.rs:477
 msgid "Cylinder"
 msgstr "Sylinder"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:204
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:205
 #: crates/desk-ui/src/picture_pane.rs:84
 msgid "Rectangle"
 msgstr "Rektangel"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:219
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:220
 msgid "Show Bevels"
 msgstr "Vis skråkantar"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:236
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:237
 msgid "Rotation X"
 msgstr "Rotasjon X"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:237
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:238
 msgid "Degrees, seen from above"
 msgstr "Grader, sett ovanfrå"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:243
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:244
 msgid "Rotation Y"
 msgstr "Rotasjon Y"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:244
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:245
 msgid "Degrees, seen from the side"
 msgstr "Grader, sett frå sida"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:253
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:254
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:255
 #: crates/desk-ui/src/undo_names.rs:45
 msgid "Radar Chart"
 msgstr "Radardiagram"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:256
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:257
 msgid "Grid Shape"
 msgstr "Forma på rutenettet"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:268
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:269
 #: crates/desk-ui/src/chart_pane/series_tab.rs:462
 #: crates/desk-ui/src/chart_types.rs:34
 msgid "Area"
 msgstr "Område"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:268
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:269
 msgid "Filled Area"
 msgstr "Fylt område"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:269
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:270
 #: crates/desk-ui/src/chart_pane/line_tabs.rs:38
 #: crates/desk-ui/src/chart_pane/style_tab.rs:192
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:129
@@ -2409,84 +2409,84 @@ msgstr "Fylt område"
 msgid "Line"
 msgstr "Linje"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:270
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:271
 msgid "Area with Its Line"
 msgstr "Område med linja si"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:270
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:271
 msgid "Both"
 msgstr "Begge"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:281
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:282
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:194
 msgid "Rotation Angle"
 msgstr "Rotasjonsvinkel"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:282
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:283
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:191
 msgid "Degrees, clockwise"
 msgstr "Grader, med klokka"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:296
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:297
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:299
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:298
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:300
 #: crates/desk-ui/src/paragraph_borders.rs:149
 #: crates/desk-ui/src/undo_names.rs:62
 msgid "Rounded Corners"
 msgstr "Avrunda hjørne"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:307
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:308
 msgid "Outer Corners Only"
 msgstr "Berre ytre hjørne"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:342
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:343
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:344
 #: crates/desk-ui/src/undo_names.rs:43
 msgid "Gaps"
 msgstr "Mellomrom"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:346
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:347
 msgid "Between Bars"
 msgstr "Mellom stolpar"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:346
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:347
 msgid "Between Columns"
 msgstr "Mellom kolonnar"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:356
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:357
 msgid "Between Sets"
 msgstr "Mellom sett"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:366
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:367
 msgid "Between Series"
 msgstr "Mellom seriar"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:376
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:377
 msgid "Background and Border"
 msgstr "Bakgrunn og kantlinje"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:379
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:380
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:381
 #: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:771
 #: crates/desk-ui/src/window.rs:773 crates/desk-ui/src/window.rs:777
 msgid "Background"
 msgstr "Bakgrunn"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:386
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:387
 #: crates/desk-ui/src/table_lines.rs:482
 msgid "Border Color"
 msgstr "Kantlinjefarge"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:386
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:387
 msgid "Border Line"
 msgstr "Streken til kantlinja"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:386
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:387
 #: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_lines.rs:482
 msgid "Border Width"
 msgstr "Kantlinjebreidd"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:396
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:397
 #: crates/desk-ui/src/chart_pane/line_tabs.rs:45
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:158
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:202

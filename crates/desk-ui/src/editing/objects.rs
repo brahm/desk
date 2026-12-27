@@ -26,6 +26,7 @@ use desk_model::{Anchor, Frame, Length, NodeId, Object, ObjectKind, Wrap};
 
 use super::chart_parts::part_marks;
 use super::chart_series::series_marks;
+use super::chart_turn::scene_handle;
 use super::handles::{
     Handle, Placement, connection_spots, handles, is_equation_in_text, line, line_ends,
     set_line_shape,
@@ -492,7 +493,10 @@ impl TextEditor {
                                     })
                                     .collect();
                                 // The handle that turns a 3D object (W116).
+                                let whole = state.chosen_elements().is_empty();
+                                let scene = || scene_handle(&placed).filter(|_| whole);
                                 marked.turn = super::model3d::model_handle(&placed)
+                                    .or_else(scene)
                                     .map(|(x, y)| (f64::from(x), f64::from(y)));
                                 // The controls of a shape (OBJ-11).
                                 if state.story.is_none() {
