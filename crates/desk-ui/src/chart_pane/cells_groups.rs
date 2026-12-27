@@ -103,7 +103,6 @@ fn cells(
         .icon_name("desk-table-symbolic")
         .tooltip_text(tr("Choose the Cells"))
         .valign(gtk::Align::Center)
-        .css_classes(["flat"])
         .build();
     let choose = controls.does(|editor, ()| editor.edit_chart_references());
     button.connect_clicked(move |_| choose(()));

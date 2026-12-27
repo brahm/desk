@@ -704,7 +704,6 @@ fn reference(axis: &Axis, i: usize) -> rows::ExpanderRow {
         .icon_name("user-trash-symbolic")
         .tooltip_text(tr("Delete Reference Line"))
         .valign(gtk::Align::Center)
-        .css_classes(["flat"])
         .build();
     crate::formatting::labelled(&delete, &tr("Delete Reference Line"));
     expander.add_suffix(&delete);

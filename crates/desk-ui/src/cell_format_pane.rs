@@ -456,6 +456,8 @@ impl FormatRows {
         };
         let numbers: Rc<RefCell<Locale>> = Rc::default();
         let format = combo(title, &[]);
+        // As long as Same as Source Data, and its name in other languages.
+        format.set_name_chars(24);
         format.set_header_factory(Some(&dividers()));
         let currency = combo(&tr("Currency"), &[]);
         currency.set_expression(Some(gtk::PropertyExpression::new(
@@ -475,7 +477,6 @@ impl FormatRows {
             .icon_name("list-add-symbolic")
             .tooltip_text(tr("Create Custom Format…"))
             .valign(gtk::Align::Center)
-            .css_classes(["flat"])
             .build();
         crate::formatting::labelled(&create, &tr("Create Custom Format…"));
         let formats = rows::ActionRow::builder()

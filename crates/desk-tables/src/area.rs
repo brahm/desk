@@ -31,8 +31,6 @@ use crate::view::{self, ItemKind, Sheet};
 
 /// The width of the sidebar while it shows the search results.
 const SEARCH_WIDTH: f64 = 260.0;
-/// The width of the sidebar while it shows the table styles.
-const STYLES_WIDTH: f64 = 220.0;
 
 /// The pages of the navigation sidebar, the actions that show them, and
 /// their titles and widths (B-165 AC-6).
@@ -47,7 +45,7 @@ const NAV_PAGES: [(&str, &str, &str, f64); 5] = [
         "table-styles",
         "table-styles",
         n_("Table Styles"),
-        STYLES_WIDTH,
+        desk_ui::SIDEBAR_WIDTH,
     ),
     (
         "comments",

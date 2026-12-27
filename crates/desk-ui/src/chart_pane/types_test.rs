@@ -9,7 +9,7 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::chart::{Chart, ChartKind, DataSetName};
-use gtk::gio;
+use gtk::{cairo, gio};
 
 use super::pane_test::{Pane, chart, choose, control, descendants, pages, until};
 use crate::chart_types::{ChartType, Form, menu, new_charts};
@@ -48,6 +48,31 @@ fn t116_s129_s130_the_menu_has_the_26_types() {
     for none in ["donut-3d", "scatter-3d", "pie-interactive", "pivot", ""] {
         assert_eq!(ChartType::from_action(none), None, "{none}");
     }
+}
+
+/// C5-chart-panes AC-47: the small picture of the row Chart Type is that of the
+/// list, made smaller, and a round chart is not a dot in it. T116, S129, S130.
+#[test]
+fn t116_s129_s130_the_picture_of_the_row_shows_each_type() {
+    crate::with_gtk(|| {
+        let look = &desk_model::ChartStyle::library()[0].look;
+        let (width, height) = (38, 26);
+        for of in [Form::Flat, Form::Deep, Form::Interactive]
+            .into_iter()
+            .flat_map(ChartType::all)
+        {
+            let mut painted =
+                cairo::ImageSurface::create(cairo::Format::ARgb32, width, height).unwrap();
+            let cr = cairo::Context::new(&painted).unwrap();
+            of.drawing(look)(&gtk::DrawingArea::new(), &cr, width, height);
+            drop(cr);
+            let line = painted.stride() as usize;
+            let data = painted.data().unwrap();
+            let rows = data.chunks(line).filter(|row| row.iter().any(|b| *b > 64));
+            let rows = rows.count() as i32;
+            assert!(rows * 3 > height, "{of:?}: {rows} of {height}");
+        }
+    });
 }
 
 /// C5-chart-panes AC-47. T116, S129, S130.

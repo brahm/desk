@@ -44,7 +44,6 @@ pub(crate) fn toggle(icon: &str, tip: &str) -> gtk::ToggleButton {
         .icon_name(icon)
         .tooltip_text(tr(tip))
         .valign(gtk::Align::Center)
-        .css_classes(["flat"])
         .build();
     b.update_property(&[gtk::accessible::Property::Label(&tr(tip))]);
     b

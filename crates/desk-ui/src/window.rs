@@ -8742,7 +8742,7 @@ mod tests {
         }
     }
 
-    // T104 AC-1, T104 AC-8.
+    // T010, T104 AC-1, T104 AC-8.
     #[test]
     fn t010_t104_the_functions_take_the_place_of_the_inspector() {
         const TABLES: Profile =
