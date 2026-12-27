@@ -186,7 +186,7 @@ pub(super) fn kind(
             file_name,
             ..
         } => {
-            let file = |href: &str| source.file(href).map(|(_, bytes)| bytes);
+            let file = |href: &str| source.file(href).map(|(_, bytes)| Arc::clone(bytes));
             // A 3D model is kept as a movie is, of its own media type
             // (W116).
             if let Some(mut model) = file(href).and_then(Model3d::from_bytes) {
@@ -212,7 +212,7 @@ pub(super) fn kind(
                 return Ok(None);
             };
             media.poster = poster.as_deref().and_then(|path| {
-                file(path).and_then(|bytes| crate::picture::picture_of(path, bytes, MAX_SIDE))
+                file(path).and_then(|bytes| crate::picture::picture_of(path, &bytes, MAX_SIDE))
             });
             let param = |name: &str| {
                 params

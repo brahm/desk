@@ -716,7 +716,7 @@ impl Builder<'_, '_> {
                 let Some(mut media) = self
                     .source
                     .file(path)
-                    .and_then(|bytes| desk_model::Media::from_bytes(bytes.to_vec()))
+                    .and_then(|bytes| desk_model::Media::from_bytes(Arc::clone(bytes)))
                 else {
                     return Ok(None);
                 };
@@ -745,7 +745,7 @@ impl Builder<'_, '_> {
                 let Some(model) = self
                     .source
                     .file(path)
-                    .and_then(|bytes| desk_model::Model3d::from_bytes(bytes.to_vec()))
+                    .and_then(|bytes| desk_model::Model3d::from_bytes(Arc::clone(bytes)))
                 else {
                     return Ok(None);
                 };

@@ -169,7 +169,7 @@ pub struct PagesDocument {
     /// The files of the package that the document uses, by path, with
     /// their bytes: the pictures of image bullets. Only reading a package
     /// fills them, not parsing an index.
-    pub files: Vec<(String, Vec<u8>)>,
+    pub files: Vec<(String, std::sync::Arc<[u8]>)>,
 }
 
 impl PagesDocument {
@@ -225,11 +225,11 @@ impl PagesDocument {
 
     /// The bytes of a file of the package, as [`PagesDocument::files`]
     /// holds them.
-    pub fn file(&self, path: &str) -> Option<&[u8]> {
+    pub fn file(&self, path: &str) -> Option<&std::sync::Arc<[u8]>> {
         self.files
             .iter()
             .find(|(p, _)| p == path)
-            .map(|(_, b)| b.as_slice())
+            .map(|(_, bytes)| bytes)
     }
 }
 

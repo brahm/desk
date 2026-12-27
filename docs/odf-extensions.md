@@ -1486,7 +1486,9 @@ of the document, an empty first section and the sections captured after
 it, which keep the objects in their text, and their headers and footers
 as sections of their own, and its `dc:title` is the name they go by. Its
 pictures are its own: one may have the path of another picture in the
-document. A package keeps at most 64. Desk reads them in the order of
+document. Its text has no tracked change and no comment; Desk takes them
+out of the files of its older versions, the changes as accepted (D-275).
+A package keeps at most 64. Desk reads them in the order of
 their numbers, with the styles of the document of the same names; other
 programs leave them out, and a package whose captured pages are lost
 still opens.

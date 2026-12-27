@@ -3,6 +3,8 @@
 
 //! The looks of letters, paragraphs and pages, from ODF to the model and back.
 
+use std::sync::Arc;
+
 use desk_model::{
     Alignment, Baseline, BorderSides, BorderStyle, Capitalization, CharAttrs, CharFormat,
     Direction, DropCap, DropCapShape, DropCapStyle, Fill, FontFeature, FontFeatures, FontWeight,
@@ -369,7 +371,7 @@ pub(super) fn page_fill(source: &Source<'_>, fill: &odf::PageFill) -> Option<Fil
 pub(super) struct TextFills {
     gradients: Gradients,
     images: Vec<odf::FillImage>,
-    pictures: Vec<(String, Vec<u8>)>,
+    pictures: Vec<(String, Arc<[u8]>)>,
 }
 
 impl TextFills {
@@ -384,18 +386,12 @@ impl TextFills {
     /// The name of the fill image of a picture, added to the package when
     /// it is not there yet.
     pub(super) fn image(&mut self, picture: &desk_model::Picture) -> String {
-        let href = match self.pictures.iter().find(|(_, b)| b == picture.data()) {
-            Some((href, _)) => href.clone(),
-            None => {
-                let href = format!(
-                    "Pictures/text-fill{}.{}",
-                    self.pictures.len() + 1,
-                    picture.format().extension()
-                );
-                self.pictures.push((href.clone(), picture.data().to_vec()));
-                href
-            }
-        };
+        let href = crate::picture::put(
+            &mut self.pictures,
+            "Pictures/text-fill",
+            picture.format().extension(),
+            picture.shared_data(),
+        );
         if let Some(existing) = self.images.iter().find(|i| i.href == href) {
             return existing.name.clone();
         }
@@ -408,7 +404,11 @@ impl TextFills {
     }
 
     /// Adds the gradients and pictures to a document and its pictures.
-    pub(super) fn finish(self, out: &mut odf::TextDocument, pictures: &mut Vec<(String, Vec<u8>)>) {
+    pub(super) fn finish(
+        self,
+        out: &mut odf::TextDocument,
+        pictures: &mut Vec<(String, Arc<[u8]>)>,
+    ) {
         out.gradients.extend(self.gradients.into_gradients());
         out.fill_images.extend(self.images);
         pictures.extend(self.pictures);

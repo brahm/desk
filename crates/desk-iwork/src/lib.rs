@@ -69,7 +69,7 @@ fn read_zip<R: std::io::Read + std::io::Seek>(
     };
     for name in document.file_paths() {
         if let Some(file) = package::zip_file(archive, &entries, &name, &mut left) {
-            document.files.push((name, file));
+            document.files.push((name, file.into()));
         }
     }
     Ok(document)
@@ -112,7 +112,7 @@ fn package_files(path: &Path, mut document: PagesDocument) -> Result<PagesDocume
     let mut left = package::MOST_IN_FOLDER;
     for name in document.file_paths() {
         if let Some(file) = package::read_file_within(path, &name, &mut left) {
-            document.files.push((name, file));
+            document.files.push((name, file.into()));
         }
     }
     Ok(document)

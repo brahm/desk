@@ -64,8 +64,9 @@ pub struct TextDocument {
     /// of `settings.xml`.
     pub view: ViewSettings,
     /// The pictures of the package that the document links to, by path,
-    /// as `Pictures/bullet1.png`, with their bytes.
-    pub pictures: Vec<(String, Vec<u8>)>,
+    /// as `Pictures/bullet1.png`, with their bytes, which
+    /// the document made of it shares.
+    pub pictures: Vec<(String, std::sync::Arc<[u8]>)>,
     /// The charts of the package that the document's objects link to, by
     /// the path of their folder, as `./Object 1`.
     pub charts: Vec<(String, crate::chart::ChartDocument)>,

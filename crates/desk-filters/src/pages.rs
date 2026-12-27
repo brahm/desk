@@ -11,6 +11,7 @@
 //! left out and recorded in an [`ImportLog`].
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use desk_iwork::drawables;
 use desk_iwork::pages::{NoteProperties, PagesDocument};
@@ -246,7 +247,9 @@ pub fn import_logged(source: &PagesDocument) -> Result<(Document, ImportLog), Fi
     let pictures: Vec<(String, desk_model::Picture)> = source
         .files
         .iter()
-        .filter_map(|(path, bytes)| Some((path.clone(), crate::picture::picture(bytes)?)))
+        .filter_map(|(path, bytes)| {
+            Some((path.clone(), crate::picture::picture(Arc::clone(bytes))?))
+        })
         .collect();
     // Pictures placed as objects keep their detail, up to the size the
     // ODT import allows; they were scaled down to the size of a bullet.
@@ -261,7 +264,7 @@ pub fn import_logged(source: &PagesDocument) -> Result<(Document, ImportLog), Fi
             // Only a converted picture comes out otherwise than for a
             // bullet; the others are not read twice.
             let picture = if crate::picture::scaled_when_read(bytes) {
-                crate::picture::picture_within(bytes, crate::picture::OBJECT_MAX_SIDE)?
+                crate::picture::picture_within(Arc::clone(bytes), crate::picture::OBJECT_MAX_SIDE)?
             } else {
                 (*by_path.get(path.as_str())?).clone()
             };

@@ -436,7 +436,7 @@ pub struct Media {
     /// Its media type, as `image/png`.
     pub content_type: &'static str,
     /// The file.
-    pub data: Vec<u8>,
+    pub data: std::sync::Arc<[u8]>,
 }
 
 /// The formatting of text. `None` leaves an attribute to the style.

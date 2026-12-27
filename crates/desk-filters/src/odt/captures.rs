@@ -6,7 +6,7 @@
 
 use std::collections::HashMap;
 
-use desk_model::{Document, NodeId, Op, StyleId};
+use desk_model::{Document, Op, StyleId};
 use desk_odf as odf;
 
 use super::export::export;
@@ -36,8 +36,11 @@ pub(super) fn import_captures(
         let apart = crate::picture::ReadOnce::apart();
         let captured = import(&nested);
         drop(apart);
-        if let Ok(captured) = captured {
-            read.push(captured);
+        // Older files keep tracked changes and comments in them.
+        if let Ok(captured) = captured
+            && let Ok(captured) = captured.to_capture()
+        {
+            read.push(captured.into_owned());
         }
     }
     let mut editor = desk_model::Editor::new(document);
@@ -99,45 +102,12 @@ fn one_page_each(document: &Document) -> Vec<usize> {
 }
 
 /// The pages captured in a document (EST-20), each as the bytes of a text
-/// document of its own: the document with only those pages, titled with
-/// their name. Those that cannot be written are left out.
+/// document of its own. Those that cannot be written are left out.
 pub(super) fn export_captures(document: &Document) -> Vec<Vec<u8>> {
-    let mut out = Vec::new();
-    for captured in document.captured_pages() {
-        let mut editor = desk_model::Editor::new(document.clone());
-        let made = editor.edit("Capture Pages", |edit| {
-            edit.know_pages(one_page_each);
-            edit.apply(Op::SetCapturedPages {
-                captures: Default::default(),
-            })?;
-            // The pages captured bring their objects (B-256).
-            let objects: Vec<NodeId> = edit.document().objects().iter().map(|o| o.id).collect();
-            for object in objects {
-                edit.apply(Op::RemoveObject { object })?;
-            }
-            // An empty first section, then the pages captured, which keep
-            // their headers and footers as sections after the first.
-            let count = edit.document().section_ranges().len();
-            edit.paste_sections(count, &captured.pages)?;
-            edit.delete_sections(&(1..count).collect::<Vec<_>>())?;
-            let first = edit.document().section_ranges()[0].clone();
-            let body = edit.document().body();
-            if let (Some(start), Some(end)) = (body.get(first.start), body.get(first.end - 1)) {
-                let (start, end) = (
-                    desk_model::Position::new(start.id(), 0),
-                    desk_model::Position::new(end.id(), end.len()),
-                );
-                edit.delete(start, end)?;
-            }
-            let mut metadata = edit.document().metadata().clone();
-            metadata.title = captured.name.to_string();
-            edit.set_metadata(metadata)
-        });
-        if made.is_ok()
-            && let Ok(bytes) = odf::write_odt(&export(editor.document()))
-        {
-            out.push(bytes);
-        }
-    }
-    out
+    (document.captured_pages().iter())
+        .filter_map(|captured| {
+            let alone = captured.document(document, one_page_each).ok()?;
+            odf::write_odt(&export(&alone)).ok()
+        })
+        .collect()
 }

@@ -370,7 +370,7 @@ mod tests {
 
     #[test]
     fn w110_the_sharpness_and_the_levels_are_read_within_their_bounds() {
-        let picture = crate::picture::picture_within(&png(8, 8), MAX_SIDE).unwrap();
+        let picture = crate::picture::picture_within(png(8, 8), MAX_SIDE).unwrap();
         let frame = Frame::from_pt(0.0, 0.0, 6.0, 6.0);
         let read = |sharpness: &str, levels: &str| {
             let g = odf::GraphicProperties {
@@ -412,7 +412,7 @@ mod tests {
 
     #[test]
     fn obj_07_the_middle_and_the_tone_are_read_within_their_bounds() {
-        let picture = crate::picture::picture_within(&png(8, 8), MAX_SIDE).unwrap();
+        let picture = crate::picture::picture_within(png(8, 8), MAX_SIDE).unwrap();
         let frame = Frame::from_pt(0.0, 0.0, 6.0, 6.0);
         let read = |gamma: f64, tone: &str| {
             let g = odf::GraphicProperties {
@@ -456,7 +456,7 @@ mod tests {
     #[test]
     fn obj_04_obj_07_masks_and_adjustments_of_other_programs_are_read() {
         // Eight pixels square: six points at 96 pixels an inch.
-        let picture = crate::picture::picture_within(&png(8, 8), MAX_SIDE).unwrap();
+        let picture = crate::picture::picture_within(png(8, 8), MAX_SIDE).unwrap();
         let g = odf::GraphicProperties {
             clip: Some("rect(1.5pt, 0pt, 1.5pt, 3pt)".into()),
             luminance: Some(20.0),

@@ -4,6 +4,7 @@
 //! The pictures in the files of Office.
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use desk_model::{Object, ObjectKind, PictureFormat};
 use desk_ooxml as w;
@@ -20,14 +21,14 @@ impl Taken {
         &mut self,
         media: &[w::Media],
         index: usize,
-        pictures: &mut Vec<(String, Vec<u8>)>,
+        pictures: &mut Vec<(String, Arc<[u8]>)>,
     ) -> Option<String> {
         if let Some(path) = self.0.get(&index) {
             return Some(path.clone());
         }
         let media = media.get(index)?;
         let path = format!("Pictures/word{}.{}", index + 1, media.extension);
-        pictures.push((path.clone(), media.data.clone()));
+        pictures.push((path.clone(), Arc::clone(&media.data)));
         self.0.insert(index, path.clone());
         Some(path)
     }
@@ -40,7 +41,7 @@ pub(crate) fn is_drawn(media: &w::Media) -> bool {
 
 /// The place in the `media` of a file of a PNG or JPEG picture, put there
 /// once.
-pub(crate) fn put(media: &mut Vec<w::Media>, data: Vec<u8>, jpeg: bool) -> usize {
+pub(crate) fn put(media: &mut Vec<w::Media>, data: Arc<[u8]>, jpeg: bool) -> usize {
     let (extension, content_type) = if jpeg {
         ("jpeg", "image/jpeg")
     } else {
@@ -65,7 +66,7 @@ pub(crate) fn put(media: &mut Vec<w::Media>, data: Vec<u8>, jpeg: bool) -> usize
 pub(crate) fn of_object(
     object: &Object,
     drawn: impl FnOnce() -> Option<Vec<u8>>,
-) -> Option<(Vec<u8>, bool)> {
+) -> Option<(Arc<[u8]>, bool)> {
     let plain = object.picture.is_plain()
         && object.style.stroke.is_none()
         && object.style.shadow.is_none()
@@ -76,8 +77,8 @@ pub(crate) fn of_object(
         && !object.flip_vertical;
     let own = match &object.kind {
         ObjectKind::Image(picture) => match picture.format() {
-            PictureFormat::Png => Some((picture.data().to_vec(), false)),
-            PictureFormat::Jpeg => Some((picture.data().to_vec(), true)),
+            PictureFormat::Png => Some((picture.shared_data(), false)),
+            PictureFormat::Jpeg => Some((picture.shared_data(), true)),
             _ => None,
         },
         _ => None,
@@ -85,5 +86,5 @@ pub(crate) fn of_object(
     if plain && own.is_some() {
         return own;
     }
-    drawn().map(|png| (png, false)).or(own)
+    drawn().map(|png| (png.into(), false)).or(own)
 }

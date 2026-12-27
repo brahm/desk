@@ -1577,7 +1577,7 @@ impl Reader<'_> {
         self.doc.media.push(Media {
             extension,
             content_type,
-            data,
+            data: data.into(),
         });
         let index = self.doc.media.len() - 1;
         self.media.insert(target.to_owned(), index);

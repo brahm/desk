@@ -20,12 +20,12 @@
 use std::collections::{HashMap, HashSet};
 use std::fmt::Write as _;
 use std::io::{Cursor, Write as _};
+use std::sync::Arc;
 
 use desk_model::table::Content;
 use desk_model::{
     Alignment, Baseline, CELL_STYLE, Capitalization, ChangeKind, CharAttrs, CharFormat, Document,
-    Field, LineSpacing, LineStyle, NodeId, ObjectKind, Paragraph, PictureFormat, Start, StyleId,
-    Styles, spread,
+    Field, LineSpacing, LineStyle, NodeId, ObjectKind, Paragraph, Start, StyleId, Styles, spread,
 };
 
 use crate::FilterError;
@@ -343,7 +343,7 @@ struct Item {
     path: String,
     media_type: &'static str,
     properties: &'static str,
-    data: Vec<u8>,
+    data: Arc<[u8]>,
     /// Whether it is read in order, in the spine.
     spine: bool,
 }
@@ -370,7 +370,7 @@ struct Book<'a> {
     nav: Vec<NavEntry>,
     language: String,
     /// The pictures written, by their bytes, and the path of each.
-    pictures: HashMap<Vec<u8>, String>,
+    pictures: HashMap<Arc<[u8]>, String>,
     /// The fonts used, by family, weight and italic.
     fonts: HashSet<(String, u16, bool)>,
     /// The CSS class of each paragraph style.
@@ -447,7 +447,7 @@ impl<'a> Book<'a> {
     }
 
     /// The path of a picture in the book, written once.
-    fn picture(&mut self, data: Vec<u8>) -> Option<String> {
+    fn picture(&mut self, data: Arc<[u8]>) -> Option<String> {
         if let Some(path) = self.pictures.get(&data) {
             return Some(path.clone());
         }
@@ -465,7 +465,7 @@ impl<'a> Book<'a> {
             path: path.clone(),
             media_type,
             properties: "",
-            data: data.clone(),
+            data: Arc::clone(&data),
             spine: false,
         });
         self.pictures.insert(data, path.clone());
@@ -476,26 +476,7 @@ impl<'a> Book<'a> {
     /// or as the caller draws it.
     fn object_picture(&mut self, id: NodeId) -> Option<String> {
         let object = self.document.objects().get(id)?;
-        let plain = object.picture.is_plain()
-            && object.style.stroke.is_none()
-            && object.style.shadow.is_none()
-            && object.style.frame.is_none()
-            && object.style.opacity == 100
-            && object.rotation == 0
-            && !object.flip_horizontal
-            && !object.flip_vertical;
-        let own = match &object.kind {
-            ObjectKind::Image(picture)
-                if matches!(picture.format(), PictureFormat::Png | PictureFormat::Jpeg) =>
-            {
-                Some(picture.data().to_vec())
-            }
-            _ => None,
-        };
-        let data = match own {
-            Some(own) if plain => own,
-            own => (self.extras.picture)(id).or(own)?,
-        };
+        let (data, _) = crate::office::pictures::of_object(object, || (self.extras.picture)(id))?;
         self.picture(data)
     }
 
@@ -748,7 +729,7 @@ impl<'a> Book<'a> {
                             path: path.clone(),
                             media_type,
                             properties: "",
-                            data,
+                            data: data.into(),
                             spine: false,
                         });
                         path
@@ -961,7 +942,7 @@ impl<'a> Book<'a> {
             path: "css/style.css".to_owned(),
             media_type: "text/css",
             properties: "",
-            data: css.into_bytes(),
+            data: css.into_bytes().into(),
             spine: false,
         });
         let head = "<link rel=\"stylesheet\" type=\"text/css\" href=\"../css/style.css\"/>\n";
@@ -991,7 +972,7 @@ impl<'a> Book<'a> {
                 path: format!("text/chapter{}.xhtml", n + 1),
                 media_type: "application/xhtml+xml",
                 properties: "",
-                data,
+                data: data.into(),
                 spine: true,
             });
         }
@@ -1267,7 +1248,7 @@ impl<'a> Book<'a> {
                 path: path.clone(),
                 media_type: "image/svg+xml",
                 properties: "",
-                data: svg.clone(),
+                data: svg.clone().into(),
                 spine: false,
             });
             let body =
@@ -1277,7 +1258,7 @@ impl<'a> Book<'a> {
                 path: format!("text/page{}.xhtml", n + 1),
                 media_type: "application/xhtml+xml",
                 properties: "",
-                data,
+                data: data.into(),
                 spine: true,
             });
         }
@@ -1340,7 +1321,7 @@ impl<'a> Book<'a> {
             path: path.clone(),
             media_type,
             properties: "cover-image",
-            data,
+            data: data.into(),
             spine: false,
         });
         self.cover = Some(path.clone());
@@ -1360,7 +1341,7 @@ impl<'a> Book<'a> {
             path: "text/cover.xhtml".to_owned(),
             media_type: "application/xhtml+xml",
             properties: "",
-            data: self.xhtml(&title, &head, &body),
+            data: self.xhtml(&title, &head, &body).into(),
             spine: true,
         })
     }
@@ -1439,7 +1420,7 @@ impl<'a> Book<'a> {
             path: "nav.xhtml".to_owned(),
             media_type: "application/xhtml+xml",
             properties: "nav",
-            data: nav,
+            data: nav.into(),
             spine: false,
         });
         items.append(&mut self.items);

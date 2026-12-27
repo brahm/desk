@@ -1074,9 +1074,23 @@ impl Edit {
 
     /// Captures sections by index under a name, to insert them again
     /// (EST-20): pages of that name already captured give way to them,
-    /// where they were.
+    /// where they were. They leave out the tracked changes, as accepted,
+    /// and the comments.
     pub fn capture_pages(&mut self, name: &str, sections: &[usize]) -> Result<(), ModelError> {
-        let pages = (self.doc).copy_sections_with_pages(sections, &self.section_pages());
+        let source = self.doc.to_capture()?;
+        // The sections by what starts them: a deletion may have joined some.
+        let first = |document: &crate::Document, range: &std::ops::Range<usize>| {
+            document.body().get(range.start).map(crate::Paragraph::id)
+        };
+        let ranges = self.doc.section_ranges();
+        let wanted: Vec<_> = (sections.iter())
+            .filter_map(|&section| first(&self.doc, ranges.get(section)?))
+            .collect();
+        let sections: Vec<usize> = (source.section_ranges().iter().enumerate())
+            .filter(|(_, range)| first(&source, range).is_some_and(|id| wanted.contains(&id)))
+            .map(|(section, _)| section)
+            .collect();
+        let pages = source.copy_sections_with_pages(&sections, &self.section_pages_of(&source));
         if pages.is_empty() {
             return Ok(());
         }

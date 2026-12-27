@@ -263,7 +263,7 @@ fn sample() -> WordDocument {
         media: vec![Media {
             extension: "png",
             content_type: "image/png",
-            data: b"\x89PNG".to_vec(),
+            data: (*b"\x89PNG").into(),
         }],
         properties: CoreProperties {
             title: "A test".into(),
@@ -480,7 +480,7 @@ fn doc_23_a_picture_aligned_by_word_is_where_word_puts_it() {
         media: vec![Media {
             extension: "png",
             content_type: "image/png",
-            data: b"\x89PNG".to_vec(),
+            data: (*b"\x89PNG").into(),
         }],
         ..WordDocument::default()
     };
