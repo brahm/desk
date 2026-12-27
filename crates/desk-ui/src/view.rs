@@ -16,6 +16,7 @@ use gtk::prelude::*;
 use gtk::{gdk, glib};
 
 use crate::area::DocumentArea;
+use crate::frozen::{FrozenTable, Strip, shift_of, shift_under};
 use crate::geometry::{self, PIXELS_PER_POINT, PageRect};
 use crate::i18n::tr;
 use crate::reference_tabs::{self, Part, ReferenceTabs};
@@ -79,6 +80,11 @@ struct State {
     objects: Vec<ObjectMark>,
     /// The reference tabs of the table whose cells are selected (T058).
     tabs: Option<ReferenceTabs>,
+    /// The tables of the pages with headers that stay in sight (T055).
+    frozen: Vec<FrozenTable>,
+    /// How far from its place the header that was pressed is drawn, which a
+    /// drag counts from.
+    held: (f64, f64),
     /// The alignment guides that a drag of objects snaps to (OBJ-27).
     guides: Vec<Guide>,
     /// Their color (OBJ-27).
@@ -535,6 +541,8 @@ impl DocumentView {
             backdrop: None,
             objects: Vec::new(),
             tabs: None,
+            frozen: Vec::new(),
+            held: (0.0, 0.0),
             guides: Vec::new(),
             guide_color: crate::preferences::GUIDE_COLOR,
             drag_label: None,
@@ -646,9 +654,8 @@ impl DocumentView {
     /// bottom.
     pub fn in_sight_of(&self, page: usize) -> Option<(f64, f64, f64, f64)> {
         let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());
-        let (x0, y0) = self.from_area(page, h.value(), v.value())?;
-        let (x1, y1) =
-            self.from_area(page, h.value() + h.page_size(), v.value() + v.page_size())?;
+        let (x0, y0) = self.on_page(page, h.value(), v.value())?;
+        let (x1, y1) = self.on_page(page, h.value() + h.page_size(), v.value() + v.page_size())?;
         Some((x0, y0, x1, y1))
     }
 
@@ -773,6 +780,38 @@ impl DocumentView {
         state.tabs = tabs;
         drop(state);
         self.area.queue_draw();
+    }
+
+    /// Sets the tables with headers that stay in sight (T055).
+    pub(crate) fn set_frozen(&self, tables: Vec<FrozenTable>) {
+        let mut state = self.state.borrow_mut();
+        if state.frozen != tables {
+            state.frozen = tables;
+            drop(state);
+            self.area.queue_draw();
+        }
+    }
+
+    /// The headers that stay on a page now, away from their places.
+    fn strips(&self, page: usize) -> Vec<Strip> {
+        if self.state.borrow().frozen.is_empty() {
+            return Vec::new();
+        }
+        let sight = self.in_sight_of(page);
+        let scale = self.scale();
+        sight.map_or_else(Vec::new, |sight| {
+            strips(&self.state.borrow(), page, sight, scale)
+        })
+    }
+
+    /// Starts or ends a press at a point of the area: until it ends, the
+    /// points of the page are counted from the header that is drawn there.
+    pub(crate) fn hold(&self, at: Option<(f64, f64)>) {
+        let held = at.and_then(|(x, y)| {
+            let (page, ..) = self.page_at(x, y)?;
+            Some(shift_under(&self.strips(page), self.on_page(page, x, y)?))
+        });
+        self.state.borrow_mut().held = held.unwrap_or_default();
     }
 
     /// The part of the reference tabs under a point of a page (B-122).
@@ -1286,7 +1325,10 @@ impl DocumentView {
         // page it was laid out on (W071).
         Some(match self.turned_width(index) {
             Some(paper) => (index, py, paper - px),
-            None => (index, px, py),
+            None => {
+                let (dx, dy) = shift_under(&self.strips(index), (px, py));
+                (index, px - dx, py - dy)
+            }
         })
     }
 
@@ -1328,6 +1370,13 @@ impl DocumentView {
 
     /// Where a point of a page falls in the area.
     pub fn to_area(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
+        self.to_area_with(page, (x, y), (x, y))
+    }
+
+    /// The same, with the header that stays, if one does, at the point `of`.
+    fn to_area_with(&self, page: usize, (x, y): (f64, f64), of: (f64, f64)) -> Option<(f64, f64)> {
+        let (dx, dy) = shift_of(&self.strips(page), of);
+        let (x, y) = (x + dx, y + dy);
         let rect = self.page_rect(page)?;
         let scale = self.zoom() * PIXELS_PER_POINT;
         let (x, y) = match self.turned_width(page) {
@@ -1347,8 +1396,9 @@ impl DocumentView {
         (x0, y0): (f64, f64),
         (x1, y1): (f64, f64),
     ) -> Option<(f64, f64, f64, f64)> {
-        let (ax, ay) = self.to_area(page, x0, y0)?;
-        let (bx, by) = self.to_area(page, x1, y1)?;
+        let middle = ((x0 + x1) / 2.0, (y0 + y1) / 2.0);
+        let (ax, ay) = self.to_area_with(page, (x0, y0), middle)?;
+        let (bx, by) = self.to_area_with(page, (x1, y1), middle)?;
         let (left, top) = (ax.min(bx), ay.min(by));
         Some((
             left,
@@ -1360,8 +1410,29 @@ impl DocumentView {
 
     /// The point of a page under a point of the area, in points, wherever
     /// the point is, on the page or off it: the inverse of
-    /// [`Self::to_area`] (W071).
+    /// [`Self::to_area`] (W071). While a header that stays in sight is
+    /// pressed, it is counted from there.
     pub fn from_area(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
+        let (dx, dy) = self.state.borrow().held;
+        let (x, y) = self.on_page(page, x, y)?;
+        Some((x - dx, y - dy))
+    }
+
+    /// The same, or with the headers that stay, the point of what shows there:
+    /// for the pointer out of the window, of what shows at its edge.
+    pub(crate) fn point_under(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
+        let (px, py) = self.on_page(page, x, y)?;
+        let (x0, y0, x1, y1) = self.in_sight_of(page)?;
+        let edge = (
+            px.min(x1 - 1.0).max(x0 + 1.0),
+            py.min(y1 - 1.0).max(y0 + 1.0),
+        );
+        let (dx, dy) = shift_under(&self.strips(page), edge);
+        Some((px - dx, py - dy))
+    }
+
+    /// The point of a page at its place under a point of the area.
+    fn on_page(&self, page: usize, x: f64, y: f64) -> Option<(f64, f64)> {
         let rect = self.page_rect(page)?;
         let scale = self.zoom() * PIXELS_PER_POINT;
         let (px, py) = ((x - rect.x) / scale, (y - rect.y) / scale);
@@ -1418,15 +1489,23 @@ impl DocumentView {
     pub fn scroll_to_box(&self, page: usize, (x0, y0, x1, y1): (f64, f64, f64, f64)) {
         const MARGIN: f64 = 24.0;
         self.turn_to(page);
-        let (Some((left, top)), Some((right, bottom))) =
-            (self.to_area(page, x0, y0), self.to_area(page, x1, y1))
+        let middle = ((x0 + x1) / 2.0, (y0 + y1) / 2.0);
+        let corner = |at| self.to_area_with(page, at, middle);
+        let (Some((left, top)), Some((right, bottom))) = (corner((x0, y0)), corner((x1, y1)))
         else {
             return;
         };
+        // Beside the headers that stay, and not under them.
+        let (before, over, after) = self.covered(page, middle);
         let (_, width, height) = self.layout();
         for (adjustment, size, start, end) in [
-            (self.scrolled.hadjustment(), width, left, right),
-            (self.scrolled.vadjustment(), height, top, bottom),
+            (
+                self.scrolled.hadjustment(),
+                width,
+                left - before,
+                right + after,
+            ),
+            (self.scrolled.vadjustment(), height, top - over, bottom),
         ] {
             // The adjustments learn the new size of the area only when GTK
             // lays it out again, so they are told now.
@@ -1435,6 +1514,20 @@ impl DocumentView {
             let seen = adjustment.page_size();
             adjustment.set_value(adjustment.value().max(end - seen).min(start));
         }
+    }
+
+    /// How much of the view the headers that stay take from what is around a
+    /// point of a page, in pixels: at the left, over it and at the right.
+    fn covered(&self, page: usize, at: (f64, f64)) -> (f64, f64, f64) {
+        let state = self.state.borrow();
+        let tables = state.frozen.iter().filter(|table| table.page == page);
+        let most = tables
+            .map(|table| table.covers(at))
+            .fold((0.0, 0.0, 0.0), |a: (f64, f64, f64), b| {
+                (a.0.max(b.0), a.1.max(b.1), a.2.max(b.2))
+            });
+        let scale = state.zoom * PIXELS_PER_POINT;
+        (most.0 * scale, most.1 * scale, most.2 * scale)
     }
 
     /// Scrolls so that a cursor is in sight, on the page it is on.
@@ -1448,6 +1541,7 @@ impl DocumentView {
         };
         let vadj = self.scrolled.vadjustment();
         let margin = 24.0;
+        let top = top - self.covered(caret.page, (caret.x, caret.top)).1;
         if top - margin < vadj.value() {
             vadj.set_value(top - margin);
         } else if bottom + margin > vadj.value() + vadj.page_size() {
@@ -1785,20 +1879,18 @@ impl DocumentView {
                 .iter()
                 .map(|p| (f64::from(p.width), f64::from(p.height)))
                 .collect();
-            let vadj = scrolled.vadjustment();
+            let (hadj, vadj) = (scrolled.hadjustment(), scrolled.vadjustment());
             let room = (f64::from(width), f64::from(height));
             let (rects, _, _) = place(&sizes, &state, room);
             let (top, bottom) = (vadj.value(), vadj.value() + vadj.page_size());
+            let (left, right) = (hadj.value(), hadj.value() + hadj.page_size());
+            cr.rectangle(left, top, right - left, bottom - top);
+            cr.clip();
             let scale = state.zoom * PIXELS_PER_POINT;
             let screen = crate::thumbnails::screen_scale(area);
             let dark = adw_is_dark(area);
             if let Some(color) = state.backdrop {
-                cr.set_source_rgba(
-                    f64::from(color.r) / 255.0,
-                    f64::from(color.g) / 255.0,
-                    f64::from(color.b) / 255.0,
-                    f64::from(color.a) / 255.0,
-                );
+                set_backdrop(cr, color);
                 cr.paint().ok();
             }
             // Screen View shows the text on white, without the edges of a
@@ -1816,41 +1908,45 @@ impl DocumentView {
                 if edges {
                     draw_page_frame(cr, rect, dark);
                 }
-                let State {
-                    pages,
-                    painter,
-                    edgeless,
-                    ..
-                } = &mut *state;
-                if let Some(painter) = painter.as_mut() {
-                    painter.set_screen(Some(screen));
+                draw_page(cr, &mut state, area, (index, rect), (scale, screen));
+                // The headers that stay, over the cells that go under them.
+                let on_page = |x: f64, y: f64| ((x - rect.x) / scale, (y - rect.y) / scale);
+                let ((x0, y0), (x1, y1)) = (on_page(left, top), on_page(right, bottom));
+                for strip in strips(&state, index, (x0, y0, x1, y1), scale) {
+                    let (dx, dy) = ((strip.by.0 * scale).round(), (strip.by.1 * scale).round());
+                    let (x0, y0, x1, y1) = strip.part;
                     cr.save().ok();
-                    cr.translate(rect.x, rect.y);
-                    cr.scale(scale, scale);
-                    if !*edgeless {
-                        cr.rectangle(
-                            0.0,
-                            0.0,
-                            f64::from(pages[index].width),
-                            f64::from(pages[index].height),
-                        );
-                        cr.clip();
+                    cr.translate(dx, dy);
+                    cr.rectangle(
+                        rect.x + x0 * scale,
+                        rect.y + y0 * scale,
+                        (x1 - x0) * scale,
+                        (y1 - y0) * scale,
+                    );
+                    cr.clip();
+                    cr.set_source_rgb(1.0, 1.0, 1.0);
+                    cr.paint().ok();
+                    if let Some(color) = state.backdrop {
+                        set_backdrop(cr, color);
+                        cr.paint().ok();
                     }
-                    if let Err(error) = painter.paint(cr, &pages[index]) {
-                        glib::g_warning!("desk", "cannot draw page {}: {error}", index + 1);
-                    }
+                    draw_page(cr, &mut state, area, (index, rect), (scale, screen));
                     cr.restore().ok();
                 }
-                draw_page_marks(cr, &mut state, area, index, rect, scale);
             }
         });
-        // Only the pages in sight are drawn, so scrolling draws again.
-        let area = self.area.downgrade();
-        self.scrolled.vadjustment().connect_value_changed(move |_| {
-            if let Some(area) = area.upgrade() {
-                area.queue_draw();
-            }
-        });
+        // Only what is in sight is drawn, so scrolling draws again.
+        for along in [self.scrolled.hadjustment(), self.scrolled.vadjustment()] {
+            let area = self.area.downgrade();
+            let again = move || {
+                if let Some(area) = area.upgrade() {
+                    area.queue_draw();
+                }
+            };
+            let more = again.clone();
+            along.connect_value_changed(move |_| again());
+            along.connect_page_size_notify(move |_| more());
+        }
     }
 
     fn connect_zoom_gestures(&self) {
@@ -2058,6 +2154,61 @@ impl State {
         let spans = self.selection.iter();
         spans.filter(move |span| shown && span.page == page)
     }
+}
+
+/// Draws from here in the color around the pages.
+fn set_backdrop(cr: &gtk::cairo::Context, color: desk_model::Rgba) {
+    let [r, g, b, a] = [color.r, color.g, color.b, color.a].map(|part| f64::from(part) / 255.0);
+    cr.set_source_rgba(r, g, b, a);
+}
+
+/// The headers that stay on a page, of which `sight` is in sight, at `scale`
+/// pixels per point.
+fn strips(state: &State, page: usize, sight: reference_tabs::Box, scale: f64) -> Vec<Strip> {
+    let tables = state.frozen.iter().filter(|table| table.page == page);
+    tables
+        .flat_map(|table| {
+            let tabs = state.tabs.as_ref().filter(|tabs| tabs.page == page);
+            let tabs = tabs.filter(|tabs| tabs.grid() == Some(table.grid));
+            table.strips(
+                sight,
+                tabs.map_or((0.0, 0.0, 0.0), |tabs| tabs.around_grid(scale)),
+            )
+        })
+        .collect()
+}
+
+/// A page with its marks, at its place in the area and `scale` pixels per
+/// point, on a screen with `screen` pixels for each.
+fn draw_page(
+    cr: &gtk::cairo::Context,
+    state: &mut State,
+    area: &gtk::DrawingArea,
+    (index, rect): (usize, &PageRect),
+    (scale, screen): (f64, f64),
+) {
+    let State {
+        pages,
+        painter,
+        edgeless,
+        ..
+    } = &mut *state;
+    if let Some(painter) = painter.as_mut() {
+        painter.set_screen(Some(screen));
+        cr.save().ok();
+        cr.translate(rect.x, rect.y);
+        cr.scale(scale, scale);
+        if !*edgeless {
+            let (width, height) = (pages[index].width, pages[index].height);
+            cr.rectangle(0.0, 0.0, f64::from(width), f64::from(height));
+            cr.clip();
+        }
+        if let Err(error) = painter.paint(cr, &pages[index]) {
+            glib::g_warning!("desk", "cannot draw page {}: {error}", index + 1);
+        }
+        cr.restore().ok();
+    }
+    draw_page_marks(cr, state, area, index, rect, scale);
 }
 
 /// The selection and the cursor on a page.

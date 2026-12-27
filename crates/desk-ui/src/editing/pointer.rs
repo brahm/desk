@@ -66,6 +66,7 @@ impl TextEditor {
                 return Default::default();
             };
             this.view.area().grab_focus();
+            this.view.hold(Some((x, y)));
             // While Instant Alpha is on, a click on the picture takes out
             // the color under it (OBJ-06).
             if this.press_alpha(x, y)
@@ -254,6 +255,7 @@ impl TextEditor {
             this.end_mask_drag();
             this.end_placing_drag();
             this.end_connection_drag();
+            this.view.hold(None);
             this.end_item_drag();
             {
                 let mut state = this.state.borrow_mut();

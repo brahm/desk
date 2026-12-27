@@ -5236,6 +5236,8 @@ fn pxv_15_pxv_16_a_table_keeps_its_title_and_its_lock() {
             table.options.show_name = true;
             table.options.name_centered = true;
             table.options.name_outline = true;
+            table.options.freeze_rows = true;
+            table.options.freeze_columns = true;
             let id = edit.new_id();
             let mut object = desk_model::Object::new(
                 id,
@@ -5264,6 +5266,8 @@ fn pxv_15_pxv_16_a_table_keeps_its_title_and_its_lock() {
     assert!(locked);
     assert_eq!(table.name, "Vendas");
     assert!(table.options.show_name && table.options.name_centered && table.options.name_outline);
+    // T055 (AC-17): so do the headers that stay in sight on a sheet.
+    assert!(table.options.freeze_rows && table.options.freeze_columns);
 }
 
 /// An ODT file with one of its streams changed by `edit`.

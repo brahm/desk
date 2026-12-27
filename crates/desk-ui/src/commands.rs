@@ -173,6 +173,10 @@ pub struct State {
     pub rows_full: bool,
     /// See `rows_full`.
     pub columns_full: bool,
+    /// The table selected, or whose cells are, has header rows.
+    pub header_rows: bool,
+    /// It has header columns.
+    pub header_columns: bool,
     /// A cell of the first row of the cells selected holds something,
     /// which Autofill Down copies.
     pub fill_down: bool,
@@ -354,6 +358,11 @@ pub enum When {
     RowsBelow,
     /// The same for the columns: Add Column Before and After.
     MoreColumns,
+    /// The table selected, or whose cells are, has header rows: Freeze
+    /// Header Rows.
+    HeaderRows,
+    /// It has header columns: Freeze Header Columns.
+    HeaderColumns,
     /// Cells are selected, and not of every row: Delete Row.
     Rows,
     /// Cells are selected, and not of every column: Delete Column.
@@ -521,6 +530,8 @@ impl When {
             When::RowsAbove => !state.every_row && When::RowsBelow.holds(state),
             When::RowsBelow => When::Table.holds(state) && !state.rows_full,
             When::MoreColumns => When::Table.holds(state) && !state.columns_full,
+            When::HeaderRows => state.header_rows,
+            When::HeaderColumns => state.header_columns,
             When::Rows => state.rows > 0 && !state.every_row,
             When::Columns => state.columns > 0 && !state.every_column,
             When::CellsLook => state.cells_look,

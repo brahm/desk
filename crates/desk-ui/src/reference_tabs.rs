@@ -136,6 +136,12 @@ pub(crate) struct ReferenceTabs {
 }
 
 impl ReferenceTabs {
+    /// The room of the bars at the left, over and after the table, in points.
+    pub fn around_grid(&self, scale: f64) -> (f64, f64, f64) {
+        let sizes = (self.row_tab(), COLUMN_TAB, BUTTON_AWAY + BUTTON);
+        (sizes.0 / scale, sizes.1 / scale, sizes.2 / scale)
+    }
+
     /// How wide the bar of numbers is, with its gap, in pixels: enough for
     /// the number of the last row.
     fn row_tab(&self) -> f64 {

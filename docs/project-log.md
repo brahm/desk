@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Give the Table tab the sizes of rows and columns (B-122) (#660)
+
+##### What this changes
+
+The Table tab of the Inspector sizes rows and columns, as the approved mockup draws it, on a page, a sheet and a slide.
+
+- Row Height and Column Width show the size of the selected rows and columns, and set it. The button Fit beside each one fits them to what the cells hold.
+- Resize Rows to Fit Cell Contents can be turned off. The rows then keep their height, and text that does not fit is cut. ODF and Word files keep this.
+- A row or a column added next to a selected header is a header too, and the menus of the bars say so.
+- The numbers of headers and footers stop where the table still has a row and a column of the body.
+- The groups of the tab follow the mockup: Headers and Footer, Appearance and Typing have their own.
+
+##### Inventory rows and decisions
+
+- T054 and T061 of Desk Tables are done. S123 has the fields too.
+- 19 rows of the surveys of iWork have a new result.
+- `docs/specs/B-122-rows-columns-bars.md` has the acceptance criteria AC-14 to AC-16.
+
+##### Decisions assumed
+
+- D-216: four points of these controls that nobody read in iWork, such as what turning Resize Rows to Fit Cell Contents off does to the rows.
+
+##### How it was tested
+
+- New tests run the fields on a page, a sheet and a slide, with undo and redo. Others check the layout of rows of a fixed height and the ODF and Word files.
+- The tab was captured and compared with the approved mockup.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low to medium. The layout of a table changes only when its rows keep their height.
+- A Word or ODF text whose table has every row at an exact height now opens with those heights, and its text can be cut as it is there.
+
+##### Left undone
+
+- Headers that stay in sight are the next step of this part of phase C4. The size of a new table follows them.
+- The Table tab has no button Fill any more, as in the mockup. Its commands stay in the menus.
+
+##### Records updated
+
+- The specification, the surveys, the inventory, the shared functions, both manuals and D-216.
+
 #### Give tables their bars of letters and numbers with menus (B-122) (#659)
 
 ##### What this changes

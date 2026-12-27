@@ -149,9 +149,9 @@ NS-0115	Table	Add Column After	Option-Right	In	NTAB-16 T057	mapped	C4	Insert > C
 NS-0116	Table	Delete Row	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
 NS-0117	Table	Delete Column	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
 NS-0118	Table	Header Rows > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Table tab > Headers and Footer > Header Rows	moved	test	-	B-122-rows-columns-bars AC-16
-NS-0119	Table	Freeze Header Rows	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	-
+NS-0119	Table	Freeze Header Rows	-	In	NTAB-20 T055	mapped	C4	Table tab > Headers and Footer > Freeze Header Rows; menus of the bars	moved	test	-	B-122-rows-columns-bars AC-17
 NS-0120	Table	Header Columns > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Table tab > Headers and Footer > Header Columns	moved	test	-	B-122-rows-columns-bars AC-16
-NS-0121	Table	Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	-
+NS-0121	Table	Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	Table tab > Headers and Footer > Freeze Header Columns; menus of the bars	moved	test	-	B-122-rows-columns-bars AC-17
 NS-0122	Table	Footer Rows > 0 to 5	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer > Footer Rows (− and +)	moved	screen	B-136	-
 NS-0123	Table	Resize Row to Fit Content	-	In	NTAB-21 T061	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
 NS-0124	Table	Resize Column to Fit Content	-	In	NTAB-21 T061	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
@@ -375,7 +375,7 @@ NS-0341	Menus: a table with categories	Organize: with a summary in the group row
 NS-0342	Format: Table	Table Styles: 6 thumbnails a page, 2 pages	-	In	NINT-12 NEST-01 NEST-02 T007 T068	mapped	C4	Format pane > Table > Table Styles: thumbnails of the six styles	differs	screen	B-136	Numbers has twelve styles in two pages
 NS-0343	Format: Table	Table Options: Title checkbox	-	In	NTAB-09 T064	mapped	done	Format pane > Table > Title, off in a new table	differs	screen	B-136	The table of the Blank template of Numbers shows its title; that of Desk hides it
 NS-0344	Format: Table	Table Options: Caption checkbox	-	In	NXVI-14 T168	added	C2	Table tab > Table: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
-NS-0345	Format: Table	Headers & Footer: three menus (header columns, header rows, footer rows)	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer: Header Rows, Header Columns, Footer Rows, each with − and +	same	screen	-	A new table has 1, 1 and 0 in both; each menu of Numbers also holds Freeze, which Desk lacks (T055)
+NS-0345	Format: Table	Headers & Footer: three menus (header columns, header rows, footer rows)	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer: Header Rows, Header Columns, Footer Rows, each with − and +	same	screen	-	A new table has 1, 1 and 0 in both; each menu of Numbers also holds Freeze, which is a switch in Desk (T055)
 NS-0346	Format: Table	Rows and Columns: two fields with arrows	-	In	NTAB-16 NTAB-18 T057	mapped	C4	Format pane > Table > Rows and Columns: Rows 45, Columns 13	differs	screen	B-136	The table of the Blank template of Numbers has 22 rows and 7 columns; that of Desk has 45 and 13
 NS-0347	Format: Table	Table Font Size: smaller and larger buttons	-	In	NXVI-15 T067	added	C4	-	planned	rule	-	-
 NS-0348	Format: Table	Table Outline: line style, colour and width	-	In	NCEL-09 NEST-01 T065	mapped	C4	-	planned	rule	-	-
@@ -1164,7 +1164,7 @@ NS-1108	Table: handles	The handle at the bottom right corner adds rows and colum
 NS-1109	Table: handles	With the table selected as an object: resize handles on its edges	-	In	NTAB-08 T061	mapped	C4	On the page, the handles of the table	same	test	-	A test cites TAB-03: the columns and the rows take the size in proportion. Shift keeps the proportion of any object
 NS-1110	Table: handles	In the cell selected: the yellow autofill handle in the middle of each edge, under the pointer	-	In	NCEL-04 T078	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 NS-1111	Table: handles	In the cell selected: the dots at the corners of the selection extend it	-	In	NTAB-13 T074	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
-NS-1112	Context menu: cell	Freeze Header Rows, Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
+NS-1112	Context menu: cell	Freeze Header Rows, Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	Table tab > Headers and Footer > two switches; menus of the bars	moved	test	-	B-122-rows-columns-bars AC-17. The menu of cells is that of mockup tables/66 (D-094)
 NS-1113	Context menu: cell	Add Row Above, Add Row Below, Add Column Before, Add Column After	-	In	NTAB-16 T057	mapped	C4	Context menu > Add Row Above, Add Row Below, Add Column Before, Add Column After	same	test	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1114	Context menu: cell	Delete Row, Delete Column	-	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Row, Delete Column	same	test	-	The menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1115	Context menu: cell	Show Sort Options	-	In	NTAB-24 T096	mapped	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
@@ -1178,7 +1178,7 @@ NS-1122	Context menu: cell	Wrap Text	-	In	NCEL-05 T083	mapped	C4	-	planned	rule	
 NS-1123	Context menu: cell	Add to Playground…	-	Out	T159	-	-	-	out	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1124	Context menu: cell	Take Photo, Scan Documents, Add Sketch from an iPhone; Services	-	NA	-	-	-	-	n/a	rule	-	Continuity Camera and the Services of macOS (D-005)
 NS-1125	Context menu: cell	A cell with a comment has no comment item in its context menu	-	In	NCEL-11 T092	mapped	C3	Add Comment, in the menu of cells	by decision	test	-	The menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
-NS-1126	Context menu: column	Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
+NS-1126	Context menu: column	Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-17
 NS-1127	Context menu: column	Sort Ascending, Sort Descending, Show Sort Options	-	In	NTAB-24 T095	mapped	C4	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-13 (D-215). Show Sort Options is off until T3 (NS-1115)
 NS-1128	Context menu: column	Quick Filter…, Show Filter Options	-	In	NXVI-30 T098	added	T3	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1129	Context menu: column	Add Category for the column, Remove Category for the column, Show Category Options	-	In	NTAB-26 NTAB-29 T100	mapped	T3	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
@@ -1188,7 +1188,7 @@ NS-1132	Context menu: column	Hide Column	-	In	NTAB-23 T060	mapped	T2	-	planned	r
 NS-1133	Context menu: column	Fit Width to Content	-	In	NTAB-21 T061	mapped	C4	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 NS-1134	Context menu: column	Magic Fill Column	-	Out	T077	-	-	-	out	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1135	Context menu: column	Cut, Copy, Copy Snapshot, Paste, Paste and Match Style, Clear All; Wrap Text	-	In	NCEL-10 T079	mapped	C4	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-13 (D-215). Copy Snapshot is NS-1121 (T3)
-NS-1136	Context menu: row	Freeze Header Rows	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
+NS-1136	Context menu: row	Freeze Header Rows	-	In	NTAB-20 T055	mapped	C4	Menu of the number of the row	same	test	-	B-122-rows-columns-bars AC-17
 NS-1137	Context menu: row	Add Row Above, Add Row Below	-	In	NTAB-16 T057	mapped	C4	Menu of the number of the row	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 NS-1138	Context menu: row	Delete Row	-	In	NTAB-18 T057	mapped	C4	Menu of the number of the row	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 NS-1139	Context menu: row	Show Sort Options, Show Filter Options	-	In	NTAB-24 NTAB-25 T096 T097	mapped	T3	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
@@ -1196,7 +1196,7 @@ NS-1140	Context menu: row	Create Group for Row, Show Category Options	-	In	NTAB-
 NS-1141	Context menu: row	Hide Row	-	In	NTAB-23 T060	mapped	T2	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1142	Context menu: row	Fit Height to Content	-	In	NTAB-21 T061	mapped	C4	Menu of the number of the row	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 NS-1143	Context menu: row	Cut, Copy, Copy Snapshot, Paste, Paste and Match Style, Clear All; Wrap Text	-	In	NCEL-10 T079	mapped	C4	Menu of the number of the row	same	test	-	B-122-rows-columns-bars AC-13 (D-215). Copy Snapshot is NS-1121 (T3)
-NS-1144	Context menu: table as an object	Freeze Header Rows, Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	-
+NS-1144	Context menu: table as an object	Freeze Header Rows, Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	Menu of the button at the top left of the table; Table tab > Headers and Footer > two switches	moved	test	-	B-122-rows-columns-bars AC-17. The menu of a table selected as an object is that of every object (D-094)
 NS-1145	Context menu: table as an object	Distribute Rows Evenly, Distribute Columns Evenly	-	In	NTAB-21 T061	mapped	C4	Menu of the round button of the table	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 NS-1146	Context menu: table as an object	Unhide All Rows, Unhide All Columns	-	In	NTAB-23 T060	mapped	T2	-	planned	rule	-	-
 NS-1147	Context menu: table as an object	Show Sort Options, Show Filter Options, Show Category Options	-	In	NTAB-24 NTAB-25 NTAB-26 T009	mapped	T3	-	planned	rule	-	-

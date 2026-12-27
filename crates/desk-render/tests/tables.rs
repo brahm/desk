@@ -240,3 +240,46 @@ fn b317_ac7_a_cell_has_the_links_of_its_text() {
     assert!(word > start + 10.0, "{word} {start}");
     assert!((right - end).abs() < 0.01);
 }
+
+/// T055 (AC-19): what a screen shows of a table is the same with the items
+/// that are out of it left out.
+#[test]
+fn t055_ac19_a_part_of_a_table_on_a_screen_is_drawn_the_same() {
+    let mut editor = document();
+    let long = |edit: &mut desk_model::Edit| {
+        let mut table = Table::new(400, 8);
+        for (row, col) in (0..400).flat_map(|row| (0..8).map(move |col| (row, col))) {
+            table.type_text(row, col, &format!("R{row}C{col}"), &Locale::en_us());
+        }
+        table.style.alternating = Some(Rgba::rgb(0xee, 0xee, 0xee));
+        let frame = Frame::from_pt(72.0, 450.0, 400.0, 80.0);
+        let id = edit.new_id();
+        edit.add_object(Object::new(id, ObjectKind::Table(Arc::new(table)), frame))
+    };
+    editor.edit("Table", long).unwrap();
+    let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
+    let pages = DisplayList::pages(&layout);
+    // A window of 300 by 200 points, at several places.
+    let mut painter = Painter::new().unwrap();
+    let mut drawn = |screen: Option<f64>, (x, y): (f64, f64)| {
+        let mut shown = cairo::ImageSurface::create(cairo::Format::ARgb32, 300, 200).unwrap();
+        let cr = cairo::Context::new(&shown).unwrap();
+        cr.translate(-x, -y);
+        painter.set_screen(screen);
+        painter.paint(&cr, &pages[0]).unwrap();
+        drop(cr);
+        shown.data().unwrap().to_vec()
+    };
+    let places = [
+        (60.0, 60.0),
+        (100.5, 150.0),
+        (300.0, 440.0),
+        (60.0, 455.3),
+        (250.0, 640.0),
+    ];
+    for at in places {
+        let whole = drawn(None, at);
+        assert!(whole.iter().any(|byte| *byte != 0), "{at:?}");
+        assert!(whole == drawn(Some(1.0), at), "{at:?}");
+    }
+}

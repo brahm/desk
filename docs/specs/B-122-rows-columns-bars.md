@@ -89,3 +89,17 @@ draw them (D-205).
   row and a column of the body (NS-0579, PS-1092 to PS-1095). A row or a column
   added next to a selected header is a header too, and the menus of the bars
   say so (PS-1050, PS-1053). The commands are off when the table has five.
+
+### Headers that stay in sight
+
+- AC-17. Freeze Header Rows and Freeze Header Columns of a table of Desk Tables
+  keep its headers at the edge of the window while the sheet scrolls, with the
+  bars of letters and numbers (T055, NTAB-20, NS-0119, NS-0121). They are
+  switches of the Table tab and items of the menus of the bars, on when the
+  table has such headers. The end of the table takes its headers along. Undo
+  brings the setting back, and the file keeps it (D-217).
+- AC-18. The headers at the edge are the headers themselves. A press there
+  selects them, a drag from there goes on among them, and typing there needs no
+  scrolling. A cell that comes in sight is not left under them.
+- AC-19. Only the part of the page in sight is drawn, also when the headers are
+  drawn again over it, and what shows is the same as before.

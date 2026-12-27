@@ -325,6 +325,35 @@ impl TextEditor {
         self.set_cell_style("Wrap Text", |style| style.wrap = wrap);
     }
 
+    /// Whether the header rows, or the header columns, of the table stay in
+    /// sight while its sheet scrolls.
+    pub fn headers_stay(&self, rows: bool) -> bool {
+        self.table_shown(true).is_some_and(|(table, _)| {
+            if rows {
+                table.options.freeze_rows
+            } else {
+                table.options.freeze_columns
+            }
+        })
+    }
+
+    /// Makes them stay, or go with the rest (T055).
+    pub fn toggle_headers_stay(&self, rows: bool) {
+        let name = if rows {
+            "Freeze Header Rows"
+        } else {
+            "Freeze Header Columns"
+        };
+        self.change_table(name, |table, _| {
+            let stay = if rows {
+                &mut table.options.freeze_rows
+            } else {
+                &mut table.options.freeze_columns
+            };
+            *stay = !*stay;
+        });
+    }
+
     /// Turns the columns of the table to run the other way (NS-0147).
     pub fn reverse_table(&self) {
         self.change_table("Table Direction", |table, _| {

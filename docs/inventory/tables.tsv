@@ -55,7 +55,7 @@ T051	3.4 Tables: structure	Insert table	Different	15.4, plus what the '09 did	D-
 T052	3.4 Tables: structure	Reusable tables (Capture Table)	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T2	Reusable tables (phase 5)
 T053	3.4 Tables: structure	Create a table from cells	Only 15	15.4	D-001	In	Missing	-	C4	Create a table by dragging cells
 T054	3.4 Tables: structure	Header and footer rows and columns	Equal	Equal in both	-	In	Done	-	C4	Up to 5 header rows, header columns and footer rows on a page, a sheet and a slide, and one added next to a header is a header (B-122)
-T055	3.4 Tables: structure	Freeze headers	Equal	Equal in both	-	In	Missing	-	C4	Freeze headers (NTAB-20)
+T055	3.4 Tables: structure	Freeze headers	Equal	Equal in both	-	In	Done	-	C4	Header rows and header columns stay at the edge of the window while the sheet scrolls, each by its own switch (NTAB-20, B-122)
 T056	3.4 Tables: structure	Repeat headers when printing	Equal	Equal in both	-	In	Missing	-	C4	Repeat headers when printing
 T057	3.4 Tables: structure	Add and delete rows and columns	Equal	Equal in both	-	In	Done	-	C4	Alt and the arrows add as many rows or columns as are selected, and Alt+Delete and Shift+Alt+Delete delete them, in the three apps (B-122)
 T058	3.4 Tables: structure	Move rows and columns by dragging	Equal	Equal in both	-	In	Done	-	C4	Selected rows and columns are dragged by their numbers and letters on a page, a sheet and a slide, with Move Row and Move Column for Undo (B-122)

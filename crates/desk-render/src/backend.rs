@@ -437,8 +437,10 @@ impl Painter {
     }
 
     fn paint_items(&mut self, cr: &Context, items: &[Item]) -> Result<(), RenderError> {
+        // A screen shows a part of a large sheet, and is not drawn the rest.
+        let sight = self.screen.map(|_| cr.clip_extents()).transpose()?;
         for item in items {
-            if self.paint_tagged(cr, item)? {
+            if self.paint_tagged(cr, item)? || sight.is_some_and(|s| out_of(s, item)) {
                 continue;
             }
             match item {
@@ -1450,6 +1452,54 @@ fn dash_pattern(dashes: &[f32], long: f64) -> Vec<f64> {
     } else {
         Vec::new()
     }
+}
+
+/// Whether an item of the kinds that a table has by the thousands draws
+/// nothing inside `sight`: its left, top, right and bottom.
+fn out_of(sight: (f64, f64, f64, f64), item: &Item) -> bool {
+    let around = |points: &mut dyn Iterator<Item = (f32, f32)>, room: f32| {
+        points.fold(None, |box_: Option<[f32; 4]>, (x, y)| {
+            let [x0, y0, x1, y1] = box_.unwrap_or([f32::MAX, f32::MAX, f32::MIN, f32::MIN]);
+            Some([
+                x0.min(x - room),
+                y0.min(y - room),
+                x1.max(x + room),
+                y1.max(y + room),
+            ])
+        })
+    };
+    let drawn = match item {
+        Item::Rect {
+            x,
+            y,
+            width,
+            height,
+            ..
+        }
+        | Item::Clipped {
+            rect: (x, y, width, height),
+            ..
+        } => around(&mut [(*x, *y), (x + width, y + height)].into_iter(), 0.0),
+        // Miters reach ten times the width from the points at most.
+        Item::Stroke { points, width, .. } => around(&mut points.iter().copied(), width * 10.0),
+        // No glyph of a font reaches so far from its origin.
+        Item::Glyphs {
+            size,
+            glyphs,
+            outline,
+            ..
+        } => {
+            let line = outline.map_or(0.0, |outline| outline.width * 10.0);
+            around(&mut glyphs.iter().map(|g| (g.x, g.y)), size * 20.0 + line)
+        }
+        _ => None,
+    };
+    drawn.is_some_and(|[x0, y0, x1, y1]| {
+        f64::from(x1) < sight.0
+            || f64::from(y1) < sight.1
+            || f64::from(x0) > sight.2
+            || f64::from(y0) > sight.3
+    })
 }
 
 fn distance(a: (f32, f32), b: (f32, f32)) -> f64 {
