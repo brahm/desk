@@ -41,6 +41,23 @@ impl Values {
             .unwrap_or(&EMPTY)
     }
 
+    /// Whether the cells of a row have the values, and link to the places,
+    /// of those of a row of other values.
+    pub fn same_row(&self, row: u32, other: &Self, other_row: u32) -> bool {
+        fn of(values: &Values, row: u32) -> Option<&[Value]> {
+            let cols = values.cols as usize;
+            let start = row as usize * cols;
+            values.values.get(start..start + cols)
+        }
+        let links = |values: &Self, row: u32| {
+            let links = values.links.range((row, 0)..=(row, u32::MAX));
+            links
+                .map(|((_, col), link)| (*col, link.clone()))
+                .collect::<Vec<_>>()
+        };
+        of(self, row) == of(other, other_row) && links(self, row) == links(other, other_row)
+    }
+
     /// The rows and columns of the cells that the formula of a cell fills;
     /// none for a formula that computes no array.
     pub fn array(&self, row: u32, col: u32) -> Option<(u32, u32)> {

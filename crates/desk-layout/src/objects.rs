@@ -1616,7 +1616,7 @@ fn lay_out_text_within(
             let values = placed.numbers.values();
             let laid = match crate::tables::edited_cell(placed.object.id) {
                 Some(edited) => {
-                    let known = (&locale, &*edited.values);
+                    let known = (&locale, &edited.values);
                     let edited = Some(&*edited);
                     crate::tables::lay_out_typed(document, table, system, known, &values, edited)
                 }
@@ -1645,7 +1645,9 @@ fn lay_out_text_within(
                     }
                 }
             }
-            placed.table = Some(Arc::new(laid));
+            let laid = Arc::new(laid);
+            crate::table_reuse::keep(&laid);
+            placed.table = Some(laid);
             return;
         }
         ObjectKind::Chart(chart) => {

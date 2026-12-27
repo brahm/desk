@@ -16,6 +16,7 @@ use desk_model::{
 use desk_text::{Column, FieldValues, ParagraphText, TextSystem};
 
 use crate::pages::{PlacedLine, column_block};
+use crate::table_reuse::{Made, keep};
 
 /// A cell of a table, laid out.
 #[derive(Clone, Debug)]
@@ -36,6 +37,8 @@ pub struct CellLayout {
     pub link: Option<Arc<str>>,
     /// How tall its text and its objects are, which its rows make room for.
     content: f32,
+    /// What its rules change in it.
+    rule: desk_model::table::RuleStyle,
     /// Whether its text does not fit and is cut, with the + mark shown
     /// in the corner (TAB-20).
     pub overflow: bool,
@@ -110,13 +113,15 @@ pub struct TableLayout {
     /// top of the frame, below the name.
     pub rows: Vec<f32>,
     /// The visible cells: those not hidden under merged cells.
-    pub cells: Vec<CellLayout>,
+    pub cells: Vec<Arc<CellLayout>>,
     /// The name above the table, when it shows.
     pub name: Vec<PlacedLine>,
     /// The line around the name, when Outline Table Title is on: its
     /// left, top, width and height from the top left of the frame
     /// (PXV-15).
     pub name_outline: Option<(f32, f32, f32, f32)>,
+    /// What it was laid out by, when the next layout may take its rows.
+    pub(crate) made: Option<Arc<Made>>,
 }
 
 impl TableLayout {
@@ -361,6 +366,7 @@ struct Prepared {
     objects: Vec<(NodeId, f32, f32)>,
     /// The room between the borders and the text.
     pad: f32,
+    rule: desk_model::table::RuleStyle,
 }
 
 impl Prepared {
@@ -368,6 +374,13 @@ impl Prepared {
     fn height(&self) -> f32 {
         self.depth + objects_height(&self.objects, !self.lines.is_empty())
     }
+}
+
+/// A cell that waits for the height of its rows.
+enum Waiting {
+    New(Prepared),
+    /// One of the layout made before, now at a row and with a fill.
+    Kept(Arc<CellLayout>, u32, Option<Rgba>),
 }
 
 impl<'a> Cells<'a> {
@@ -516,7 +529,59 @@ impl<'a> Cells<'a> {
             fill,
             symbol,
             pad,
+            rule,
         }
+    }
+
+    /// The cells of a row as they were laid out before, when nothing that they
+    /// show changed.
+    fn keep(&self, row: u32, cells: &[Arc<CellLayout>]) -> Option<Vec<Waiting>> {
+        let kept = cells.iter().map(|cell| {
+            let rule = self.table.rule_style(self.values, row, cell.col);
+            let own = self.table.cell(row, cell.col);
+            // The objects in the lines are of the document.
+            if rule != cell.rule || !own.objects.is_empty() {
+                return None;
+            }
+            let fill = rule.fill.or(self.table.background(row, cell.col));
+            Some(Waiting::Kept(cell.clone(), row, fill))
+        });
+        kept.collect()
+    }
+
+    /// The row and the column of a cell, how many rows it takes, and the height
+    /// that it needs.
+    fn needs(&self, cell: &Waiting) -> (u32, u32, f32) {
+        match cell {
+            Waiting::New(p) => (p.row, p.rows, p.height() + 2.0 * p.pad),
+            Waiting::Kept(cell, row, _) => {
+                let pad = self.table.inset(*row, cell.col) as f32 / 1000.0;
+                let rows = self.table.span(*row, cell.col).rows;
+                (*row, rows, cell.content + 2.0 * pad)
+            }
+        }
+    }
+
+    /// Puts a cell in its place, whose top and height are given.
+    fn settle(&self, cell: Waiting, y: f32, h: f32, system: &mut TextSystem) -> Arc<CellLayout> {
+        let (cell, row, fill) = match cell {
+            Waiting::New(prepared) => return Arc::new(self.place(prepared, y, h)),
+            Waiting::Kept(cell, row, fill) => (cell, row, fill),
+        };
+        if (cell.rect.3 - h).abs() > 0.001 {
+            let prepared = self.prepare(row, cell.col, system);
+            return Arc::new(self.place(prepared, y, h));
+        }
+        let down = y - cell.rect.1;
+        if (cell.row, cell.fill) == (row, fill) && down == 0.0 {
+            return cell;
+        }
+        let mut cell = CellLayout::clone(&cell);
+        shift(&mut cell.lines, 0.0, down);
+        cell.rect.1 = y;
+        cell.row = row;
+        cell.fill = fill;
+        Arc::new(cell)
     }
 
     /// Whether a cell holds something.
@@ -606,6 +671,7 @@ impl<'a> Cells<'a> {
             col: p.col,
             rect: (x, y, width, h),
             content: text_h,
+            rule: p.rule,
             fill: p.fill,
             lines,
             link: table.link(self.values, p.row, p.col).map(Into::into),
@@ -626,7 +692,7 @@ pub fn lay_out_table(
     now: f64,
     numbers: &FieldValues,
 ) -> TableLayout {
-    let values = table.values(now, locale);
+    let values = Arc::new(table.values(now, locale));
     lay_out_typed(document, table, system, (locale, &values), numbers, None)
 }
 
@@ -636,7 +702,7 @@ pub(crate) fn lay_out_typed(
     document: &Document,
     table: &Table,
     system: &mut TextSystem,
-    (locale, values): (&Locale, &Values),
+    (locale, values): (&Locale, &Arc<Values>),
     numbers: &FieldValues,
     edited: Option<&EditedCell>,
 ) -> TableLayout {
@@ -674,11 +740,26 @@ pub(crate) fn lay_out_typed(
         }
     }
     let look = Cells::new((document, table), locale, values, numbers, edited, &cols);
-    let mut prepared = Vec::new();
+    let made = Made::new(
+        document,
+        (table, &look.styles),
+        locale,
+        values,
+        numbers,
+        system,
+        edited.map(|edited| edited.cell.0),
+    );
+    let reused = made.as_ref().and_then(Made::reused);
+    let mut waiting = Vec::new();
     for r in 0..table.rows() {
+        let row = reused.as_ref().and_then(|reused| reused.row(r));
+        if let Some(kept) = row.and_then(|cells| look.keep(r, cells)) {
+            waiting.extend(kept);
+            continue;
+        }
         for c in 0..table.cols() {
             if !table.is_covered(r, c) {
-                prepared.push(look.prepare(r, c, system));
+                waiting.push(Waiting::New(look.prepare(r, c, system)));
             }
         }
     }
@@ -688,18 +769,15 @@ pub(crate) fn lay_out_typed(
     let mut heights: Vec<f32> = (0..table.rows())
         .map(|r| table.height(r) as f32 / 1000.0)
         .collect();
-    for p in prepared.iter().filter(|p| p.rows == 1) {
-        let need = p.height() + 2.0 * p.pad;
-        let h = &mut heights[p.row as usize];
-        *h = h.max(need);
+    let needs: Vec<(u32, u32, f32)> = waiting.iter().map(|cell| look.needs(cell)).collect();
+    for (row, _, need) in needs.iter().filter(|(_, rows, _)| *rows == 1) {
+        let h = &mut heights[*row as usize];
+        *h = h.max(*need);
     }
-    for p in prepared.iter().filter(|p| p.rows > 1) {
-        let need = p.height() + 2.0 * p.pad;
-        let span: f32 = heights[p.row as usize..(p.row + p.rows) as usize]
-            .iter()
-            .sum();
-        if need > span {
-            heights[(p.row + p.rows - 1) as usize] += need - span;
+    for (row, count, need) in needs.iter().filter(|(_, rows, _)| *rows > 1) {
+        let span: f32 = heights[*row as usize..(row + count) as usize].iter().sum();
+        if *need > span {
+            heights[(row + count - 1) as usize] += need - span;
         }
     }
     let mut rows = vec![top];
@@ -707,13 +785,11 @@ pub(crate) fn lay_out_typed(
         let last = *rows.last().unwrap_or(&top);
         rows.push(last + h);
     }
-    let cells = prepared
-        .into_iter()
-        .map(|p| {
-            let span = table.span(p.row, p.col);
-            let y = rows[span.row as usize];
-            let h = rows[span.row_end() as usize] - y;
-            look.place(p, y, h)
+    let cells = (waiting.into_iter().zip(needs))
+        .map(|(cell, (row, count, _))| {
+            let y = rows[row as usize];
+            let h = rows[(row + count) as usize] - y;
+            look.settle(cell, y, h, system)
         })
         .collect();
     TableLayout {
@@ -723,6 +799,7 @@ pub(crate) fn lay_out_typed(
         cells,
         name,
         name_outline,
+        made: made.map(Arc::new),
     }
 }
 
@@ -731,7 +808,7 @@ impl TableLayout {
     /// different for it: a letter then costs the same in any table.
     /// Whether it could.
     pub fn retype(
-        &mut self,
+        self: &mut Arc<Self>,
         document: &Document,
         table: &Table,
         edited: &EditedCell,
@@ -763,7 +840,16 @@ impl TableLayout {
         {
             return false;
         }
-        self.cells[at] = look.place(prepared, was.rect.1, was.rect.3);
+        let cell = look.place(prepared, was.rect.1, was.rect.3);
+        let laid = Arc::make_mut(self);
+        laid.cells[at] = Arc::new(cell);
+        if let Some(made) = &mut laid.made {
+            let typed = &mut Arc::make_mut(made).typed;
+            if !typed.contains(&row) {
+                typed.push(row);
+            }
+        }
+        keep(self);
         true
     }
 }

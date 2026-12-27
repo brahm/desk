@@ -6,7 +6,9 @@
 
 use std::sync::Arc;
 
-use desk_layout::{EditedCell, TableLayout, lay_out_table, table_size, with_edited_cell};
+use desk_layout::{
+    CellLayout, EditedCell, TableLayout, lay_out_table, table_size, with_edited_cell,
+};
 use desk_model::table::{Locale, Rgba};
 use desk_model::{Document, Table};
 use desk_text::TextSystem;
@@ -455,11 +457,11 @@ fn b317_a_letter_typed_lays_out_its_cell_alone() {
     let desk_model::ObjectKind::Table(table) = &object.kind else {
         panic!("a table")
     };
-    let retype = |layout: &mut TableLayout, edited: &EditedCell| {
+    let retype = |layout: &mut Arc<TableLayout>, edited: &EditedCell| {
         let numbers = desk_text::FieldValues::default();
         layout.retype(document, table, edited, &numbers, &mut TextSystem::new())
     };
-    let (_, mut layout) = typed(document, (1, 1), "57");
+    let mut layout = Arc::new(typed(document, (1, 1), "57").1);
     // What reads the cell shows its value from before.
     assert_eq!(shown(&layout, (1, 1)).0, 2);
     assert_eq!(shown(&layout, (2, 1)).0, "10".len());
@@ -473,9 +475,126 @@ fn b317_a_letter_typed_lays_out_its_cell_alone() {
     assert!(!retype(&mut layout, &edited));
     assert!(whole.height() > layout.height());
     // One in an empty cell cuts the text that ran into it.
-    let (_, mut layout) = typed(document, (3, 1), "");
+    let mut layout = Arc::new(typed(document, (3, 1), "").1);
     assert!(!cell(&layout, 3, 0).overflow);
     let (edited, whole) = typed(document, (3, 1), "x");
     assert!(!retype(&mut layout, &edited));
     assert!(cell(&whole, 3, 0).overflow);
+}
+
+/// B-343: an edit of a large table lays out the rows that it changed, and the
+/// table is as one laid out whole.
+#[test]
+fn b343_an_edit_lays_out_the_rows_that_it_changed() {
+    use desk_model::table::{Area, Content};
+    use desk_model::{Anchor, Editor, Frame, Object, ObjectKind};
+    type Change = (&'static str, fn(&mut Table));
+
+    let us = Locale::en_us();
+    let mut table = Table::new(200, 4);
+    for row in 1..200 {
+        for col in 0..3 {
+            let text = format!(
+                "Word {row} of {col} {}",
+                "and more ".repeat(row as usize % 4)
+            );
+            table.set_content(row, col, Content::Text(text.as_str().into()));
+        }
+        table.type_text(row, 3, &format!("=LEN(A{})", row + 1), &us);
+    }
+    table.style.alternating = Some(desk_model::Rgba::rgb(9, 9, 9));
+    let mut editor = Editor::new(Document::new_page_layout());
+    let id = editor
+        .edit("Table", |edit| {
+            let id = edit.new_id();
+            let frame = Frame::from_pt(50.0, 50.0, 300.0, 100.0);
+            let mut object = Object::new(id, ObjectKind::Table(Arc::new(table)), frame);
+            object.anchor = Anchor::Page(0);
+            edit.insert_object(0, object)?;
+            Ok(id)
+        })
+        .unwrap();
+    let laid = |document: &Document, system: &mut TextSystem| {
+        let layout = desk_layout::paginate(document, system);
+        let placed = layout.pages[0].objects.iter().find(|o| o.object.id == id);
+        placed.unwrap().table.clone().unwrap()
+    };
+    // Another text system has other fonts, and takes nothing from the first.
+    let (mut one, mut other) = (TextSystem::new(), TextSystem::new());
+    let mut before = laid(editor.document(), &mut one);
+    let kept = |now: &TableLayout, before: &TableLayout| {
+        let same = |cell: &Arc<CellLayout>| before.cells.iter().any(|was| Arc::ptr_eq(cell, was));
+        now.cells.iter().filter(|cell| same(cell)).count()
+    };
+    assert_eq!(kept(&laid(editor.document(), &mut one), &before), 800);
+    let changes: [Change; 12] = [
+        ("a text", |t| {
+            t.set_content(50, 1, Content::Text("Other".into()))
+        }),
+        ("a text of a formula", |t| {
+            t.set_content(60, 0, Content::Text("x".into()))
+        }),
+        ("a taller row", |t| {
+            let text = "tall ".repeat(60);
+            t.set_content(70, 2, Content::Text(text.as_str().into()));
+        }),
+        ("rows added", |t| t.insert_rows(80, 3).unwrap()),
+        ("rows deleted", |t| t.delete_rows(20, 2).unwrap()),
+        ("the height of a row", |t| t.set_height(90, 60_000)),
+        ("a look", |t| t.cell_mut(100, 1).style.wrap = false),
+        ("the text beside it", |t| {
+            t.set_content(100, 2, Content::Empty)
+        }),
+        ("a header", |t| t.set_header_rows(3).unwrap()),
+        ("the look of the table", |t| t.style.font_size = 14_000),
+        ("a width", |t| t.set_width(1, 40_000)),
+        ("merged cells", |t| {
+            let area = Area {
+                row: 110,
+                col: 1,
+                rows: 3,
+                cols: 2,
+            };
+            t.merge(area, &Locale::en_us()).unwrap();
+        }),
+    ];
+    for (what, change) in changes {
+        editor
+            .edit("Change", |edit| {
+                let mut object = edit.document().objects().get(id).unwrap().clone();
+                let ObjectKind::Table(table) = &mut object.kind else {
+                    unreachable!()
+                };
+                change(Arc::make_mut(table));
+                edit.replace_object(object)
+            })
+            .unwrap();
+        let now = laid(editor.document(), &mut one);
+        let whole = laid(editor.document(), &mut other);
+        assert_eq!(now.cells.len(), whole.cells.len(), "{what}");
+        for (cell, right) in now.cells.iter().zip(&whole.cells) {
+            let at = (cell.row, cell.col);
+            assert_eq!(at, (right.row, right.col), "{what}");
+            assert_eq!(
+                (cell.fill, cell.overflow),
+                (right.fill, right.overflow),
+                "{what} {at:?}"
+            );
+            let near = |a: f32, b: f32| (a - b).abs() < 0.01;
+            assert!(near(cell.rect.1, right.rect.1) && near(cell.rect.3, right.rect.3));
+            let (lines, rights) = (shown(&now, at), shown(&whole, at));
+            assert_eq!(lines.0, rights.0, "{what} {at:?}");
+            let places = lines.1.iter().zip(&rights.1);
+            for (line, right) in places {
+                assert!(
+                    near(line.0, right.0) && near(line.1, right.1),
+                    "{what} {at:?}"
+                );
+            }
+        }
+        if what == "a text" {
+            assert_eq!(kept(&now, &before), 796);
+        }
+        before = now;
+    }
 }
