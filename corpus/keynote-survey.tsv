@@ -444,7 +444,7 @@ KS-0407	Format: chart	The tabs Chart, Axis, Series and Arrange	-	In	KGRF-03 S132
 KS-0408	Format: chart	Chart: Chart Styles, six a page on two pages	-	In	KXVI-58 S133	added	C5	The Chart button opens Chart Style 1 to Chart Style 6	planned	rule	-	-
 KS-0409	Format: chart	Chart: Chart Options, with Title, Caption, Border and Legend	-	In	KGRF-03 KXVI-43 KXVI-57 S132 S108	added	C5	Chart tab > Chart: Title, Title Text, Caption and Legend	differs	test	B-123	A chart has no Border until C5
 KS-0410	Format: chart	Chart: Chart Font, with family, typeface, smaller and larger	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
-KS-0411	Format: chart	Chart: Chart Colors	-	In	KGRF-03 S133	mapped	C5	-	planned	rule	-	-
+KS-0411	Format: chart	Chart: Chart Colors	-	In	KGRF-03 S133	mapped	C5	Chart tab > Chart Colors > Colors	same	test	-	chart_pane/colors_test.rs runs it on a page, a sheet and a slide
 KS-0412	Format: chart	Chart: Rounded Corners, a control at 0% and Outer Corners Only	-	In	KXVI-55 S132	added	C5	Chart tab > Rounded Corners	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 KS-0413	Format: chart	Chart: Gaps, Between Columns 10% and Between Sets 40%	-	In	KGRF-03 S132	mapped	C5	Chart tab > Gaps: Between Columns, Between Sets	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 KS-0414	Format: chart	Chart: Background & Border Style, with No Background Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill, and the stroke, colour and width of the border	-	In	KXVI-57 S132	added	C5	-	planned	rule	-	-

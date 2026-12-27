@@ -65,7 +65,7 @@ pub(crate) fn pick(editor: &TextEditor, from: (usize, usize), to: (usize, usize)
 }
 
 /// The surface in sight, as it is drawn.
-fn drawn(editor: &TextEditor) -> Vec<u8> {
+pub(crate) fn drawn(editor: &TextEditor) -> Vec<u8> {
     let page = editor.view.current_page().unwrap_or(0);
     let pages = editor.view.drawn_pages();
     let png = |painter: &mut desk_render::Painter| painter.thumbnail_png(&pages[page], 600);

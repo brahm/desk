@@ -16,8 +16,8 @@ history and shows at once, on a page, a sheet and a slide.
 ## The Chart tab
 
 - AC-1. Its groups come in this order: Chart Styles, Chart, Chart Font,
-  Interactive Chart, 3D Scene, Radar Chart, Rounded Corners, Gaps, Background and
-  Border, and Shadow.
+  Interactive Chart, Chart Colors, 3D Scene, Radar Chart, Rounded Corners, Gaps,
+  Background and Border, and Shadow.
 - AC-2. A chart that draws a sample of its points has the row Large Data Set, with
   how many points it has (T119).
 - AC-3. A donut with a title has Title Position, with Top and Center. A chart in 2D
@@ -140,6 +140,7 @@ history and shows at once, on a page, a sheet and a slide.
   selection of another object.
 - AC-38. Fill is there for bars, areas, slices, bubbles and what is drawn in 3D. It has No
   Fill, Color, Gradient, Advanced Gradient, Image and Tinted Image, as an object has.
+  Opacity, which iWork '09 has for a series, is that of its fill and of its outline.
 - AC-39. Stroke has a kind, a color and a width. It is None at first, except for slices and
   bubbles, whose white line shows as it is drawn. A radar has its line in place of it. A
   chart in 3D has the group only to take away an outline that it has.
@@ -150,3 +151,13 @@ history and shows at once, on a page, a sheet and a slide.
   back looks as it did. The line of a radar has a color apart from its area.
 - AC-42. Shadow is of the series alone, with the rows of an object. A change of it ends the
   shadow that the series cast together. A pie in 3D has none.
+
+## Chart Colors
+
+- AC-43. Chart Colors has the row Colors, with a picture of the fills of the first six
+  series and a button. It is not there for lines in 2D, as in iWork.
+- AC-44. The button opens the sets of Desk: two pages of colors, six gradients and six
+  textures. Each has a name, and the set that the chart has is marked.
+- AC-45. The chart shows a set while the pointer is over it, and the document stays as it
+  is. A click gives the set to all the series in one step, from the first fill again after
+  the last.

@@ -9,6 +9,7 @@ use adw::prelude::*;
 use desk_model::chart::{BarShape, Chart, ChartKind, Lighting, RadarStyle};
 use desk_model::table::{Border, Rgba};
 
+use super::colors;
 use super::controls::{Controls, NO_FILL, Numbers};
 use super::shadow::{self, Cast, Shown};
 use crate::document_controls::grouped;
@@ -94,8 +95,9 @@ pub(super) fn border(controls: &Rc<Controls>) -> rows::SwitchRow {
 }
 
 /// The groups that follow Chart, Chart Font and Interactive Chart.
-pub(super) fn groups(controls: &Rc<Controls>) -> [rows::Group; 6] {
+pub(super) fn groups(controls: &Rc<Controls>) -> [rows::Group; 7] {
     [
+        colors::group(controls),
         scene(controls),
         radar(controls),
         corners(controls),

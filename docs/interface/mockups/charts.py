@@ -596,7 +596,8 @@ def series_style(how='column'):
                                      *line_rows('Symbol Stroke', 'None')]),
                 ('Connection Line', '', [combo('Connection Lines', 'Curved'), *line_rows('Line', width=3, shaded=False)]),
                 ('Shadow', '', shadow('On'))]
-    return [('Fill', '', objects.FILL), ('Stroke', '', line_rows('Stroke', 'None')), ('Shadow', '', shadow('On'))]
+    return [('Fill', '', [*objects.FILL, objects.slider('Opacity', 100, '100 %')]),
+            ('Stroke', '', line_rows('Stroke', 'None')), ('Shadow', '', shadow('On'))]
 
 
 def wedges_pane(donut=False):

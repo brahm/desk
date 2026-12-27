@@ -153,6 +153,36 @@ impl Controls {
         }
     }
 
+    /// What a control calls to show the chart as a change would leave it, and
+    /// with none to show it again as it is.
+    pub(super) fn previews<T: 'static>(
+        self: &Rc<Self>,
+        set: impl Fn(&mut Chart, T) + 'static,
+    ) -> impl Fn(Option<T>) + 'static {
+        let weak = Rc::downgrade(self);
+        move |value| {
+            if let Some(editor) = weak.upgrade().and_then(|this| (this.editor)()) {
+                editor.preview_chart(|chart| {
+                    if let Some(value) = value {
+                        set(chart, value);
+                    }
+                });
+            }
+        }
+    }
+
+    /// What asks something of the chart that is selected.
+    pub(super) fn asks<T>(
+        self: &Rc<Self>,
+        ask: impl Fn(&Chart) -> T + 'static,
+    ) -> impl Fn() -> Option<T> + 'static {
+        let weak = Rc::downgrade(self);
+        move || {
+            let editor = (weak.upgrade()?.editor)()?;
+            Some(ask(editor.selected_chart()?.as_ref()))
+        }
+    }
+
     /// What a control calls that chooses what the rows show of the chart, and
     /// does not change it.
     pub(super) fn looks<T: 'static>(

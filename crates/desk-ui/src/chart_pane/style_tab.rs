@@ -102,6 +102,21 @@ fn fill(series: &Series) -> rows::Group {
             style_of(chart, s).fill = SeriesFill::from(fill);
         }),
     );
+    // Of iWork '09, where that of iWork 16.0 is only in a color.
+    const OPACITY: &str = n_("Opacity");
+    let own = get(series, |chart, s| {
+        is_filled(chart, s).then(|| f64::from(chart.style(s).opacity))
+    });
+    let opacity = series.controls.slider(
+        OPACITY,
+        (0.0, 100.0),
+        OPACITY,
+        move |chart| own(chart)?,
+        set(series, |chart, s, share: f64| {
+            style_of(chart, s).opacity = share.round() as u8;
+        }),
+    );
+    group.add(opacity.row());
     group
 }
 

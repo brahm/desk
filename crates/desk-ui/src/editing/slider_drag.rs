@@ -126,6 +126,19 @@ impl TextEditor {
         self.show_pages();
     }
 
+    /// Shows the selected chart on the page as `change` leaves it, without
+    /// changing the document. A change that does nothing shows it as it is.
+    pub(crate) fn preview_chart(&self, change: impl FnOnce(&mut Chart)) {
+        let Some(mut chart) = self.selected_chart() else {
+            return;
+        };
+        if let Some(id) = self.selected_objects().first().copied() {
+            change(Arc::make_mut(&mut chart));
+            self.relayout_chart(id, &chart);
+            self.show_pages();
+        }
+    }
+
     /// Lays out a chart again where it is placed, as `chart`.
     fn relayout_chart(&self, id: NodeId, chart: &Arc<Chart>) {
         let mut state = self.state.borrow_mut();

@@ -2494,15 +2494,19 @@ impl Chart {
         }
     }
 
-    /// Sets the fills of every series from a collection (GRF-11).
-    pub fn apply_collection(&mut self, collection: Collection) {
-        let n = self.series_count().max(self.series.len());
-        for i in 0..n {
-            if i >= self.series.len() {
-                self.series.push(SeriesStyle::nth(i));
-            }
-            self.series[i].fill = collection.fill(i);
+    /// Gives every series one of some fills, in order and from the first
+    /// again after the last (GRF-11).
+    pub fn set_fills(&mut self, fills: &[SeriesFill]) {
+        self.styles_mut();
+        for (style, fill) in self.series.iter_mut().zip(fills.iter().cycle()) {
+            style.fill = fill.clone();
         }
+    }
+
+    /// Whether the series have these fills, as [`Self::set_fills`] gives them.
+    pub fn has_fills(&self, fills: &[SeriesFill]) -> bool {
+        !fills.is_empty()
+            && (0..self.series_count()).all(|s| self.style(s).fill == fills[s % fills.len()])
     }
 }
 
@@ -2946,7 +2950,7 @@ mod tests {
         }
         // Only a new color takes the place of a gradient.
         let mut chart = Chart::new(ChartKind::Line);
-        chart.apply_collection(Collection::Gradients);
+        chart.set_fills(&[Collection::Gradients.fill(0)]);
         let (fill, line) = (chart.style(0).fill, looks(&chart).1.unwrap());
         chart.set_line(
             0,

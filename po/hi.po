@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-27 02:36+0000\n"
+"POT-Creation-Date: 2026-12-27 02:51+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Hindi\n"
@@ -677,7 +677,7 @@ msgstr "त्वरित गणनाएँ"
 msgid "Choose the Functions"
 msgstr "फ़ंक्शन चुनें"
 
-#: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:178
+#: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:171
 #: crates/desk-ui/src/formatting.rs:979 crates/desk-ui/src/inspector.rs:154
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
@@ -759,7 +759,7 @@ msgid "Adjustments"
 msgstr "समायोजन"
 
 #: crates/desk-ui/src/adjust_dialog.rs:210
-#: crates/desk-ui/src/picture_pane.rs:110 crates/desk-ui/src/undo_names.rs:309
+#: crates/desk-ui/src/picture_pane.rs:110 crates/desk-ui/src/undo_names.rs:310
 msgid "Reset Image"
 msgstr "चित्र रीसेट करें"
 
@@ -781,7 +781,7 @@ msgid "Stay on Page"
 msgstr "पृष्ठ पर रहे"
 
 #: crates/desk-ui/src/arrange_pane.rs:45 crates/desk-ui/src/arrange_pane.rs:335
-#: crates/desk-ui/src/chart_pane/controls.rs:341
+#: crates/desk-ui/src/chart_pane/controls.rs:371
 #: crates/desk-ui/src/fill_rows.rs:94 crates/desk-ui/src/lists_pane.rs:883
 #: crates/desk-ui/src/object_styles_pane.rs:618
 #: crates/desk-ui/src/object_text_pane.rs:455 crates/desk-ui/src/ready.rs:625
@@ -791,7 +791,7 @@ msgid "Different Values"
 msgstr "अलग-अलग मान"
 
 #: crates/desk-ui/src/arrange_pane.rs:116
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:190
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:192
 #: crates/desk-ui/src/chart_pane/series_tab.rs:782
 #: crates/desk-ui/src/chart_pane/series_tab.rs:795
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:113
@@ -799,7 +799,7 @@ msgid "Straight"
 msgstr "सीधी"
 
 #: crates/desk-ui/src/arrange_pane.rs:117
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:191
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:193
 #: crates/desk-ui/src/chart_pane/series_tab.rs:782
 #: crates/desk-ui/src/chart_pane/series_tab.rs:795
 msgid "Curved"
@@ -903,7 +903,7 @@ msgid "On"
 msgstr "चालू"
 
 #: crates/desk-ui/src/arrange_pane.rs:338 crates/desk-ui/src/fill_rows.rs:38
-#: crates/desk-ui/src/undo_names.rs:351
+#: crates/desk-ui/src/undo_names.rs:352
 msgid "Original Size"
 msgstr "मूल आकार"
 
@@ -912,11 +912,11 @@ msgid "The size it was made at"
 msgstr "वह आकार जिस पर इसे बनाया गया था"
 
 #: crates/desk-ui/src/arrange_pane.rs:342
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:170
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:177
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:215
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:172
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:179
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:217
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:194
-#: crates/desk-ui/src/undo_names.rs:356
+#: crates/desk-ui/src/undo_names.rs:357
 msgid "Rotate"
 msgstr "घुमाएँ"
 
@@ -1025,8 +1025,8 @@ msgstr "वस्तु पर क्लिक करने से कहाँ 
 msgid "Title and Caption"
 msgstr "शीर्षक और अनुशीर्षक"
 
-#: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:70
-#: crates/desk-ui/src/chart_pane.rs:160 crates/desk-ui/src/chart_pane.rs:649
+#: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:73
+#: crates/desk-ui/src/chart_pane.rs:154 crates/desk-ui/src/chart_pane.rs:635
 #: crates/desk-ui/src/gallery_pane.rs:62 crates/desk-ui/src/graphic_pane.rs:240
 #: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/style_looks.rs:29
 #: crates/desk-ui/src/table_pane.rs:131 crates/desk-ui/src/undo_names.rs:51
@@ -1041,21 +1041,21 @@ msgid "Bottom"
 msgstr "नीचे"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:71
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:73
-#: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:358
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:72
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:74
+#: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:359
 msgid "Title Position"
 msgstr "शीर्षक की स्थिति"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:72
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:73
 #: crates/desk-ui/src/chart_pane/series_tab.rs:32
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
 #: crates/desk-ui/src/table_pane.rs:55
 msgid "Top"
 msgstr "ऊपर"
 
-#: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:163
+#: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:157
 #: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/graphic_pane.rs:242
 #: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:133
 msgid "Caption"
@@ -1111,8 +1111,8 @@ msgid "Left"
 msgstr "बाएँ"
 
 #: crates/desk-ui/src/auto_numbers.rs:58
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:22
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:72
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:23
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:73
 #: crates/desk-ui/src/commands.rs:1282 crates/desk-ui/src/format_pane.rs:63
 #: crates/desk-ui/src/object_text_pane.rs:65 crates/desk-ui/src/tab_stops.rs:42
 msgid "Center"
@@ -1219,6 +1219,7 @@ msgid "Dot"
 msgstr "बिंदु"
 
 #: crates/desk-ui/src/bullet_pictures.rs:108
+#: crates/desk-ui/src/chart_pane/colors.rs:204
 #: crates/desk-ui/src/color_popover.rs:43
 #: crates/desk-ui/src/object_styles_pane.rs:34
 #: crates/desk-ui/src/window/header.rs:654
@@ -1226,6 +1227,7 @@ msgid "Blue"
 msgstr "नीला"
 
 #: crates/desk-ui/src/bullet_pictures.rs:109
+#: crates/desk-ui/src/chart_pane/colors.rs:205
 #: crates/desk-ui/src/color_popover.rs:47
 #: crates/desk-ui/src/object_styles_pane.rs:35
 #: crates/desk-ui/src/window/header.rs:653
@@ -1233,6 +1235,7 @@ msgid "Green"
 msgstr "हरा"
 
 #: crates/desk-ui/src/bullet_pictures.rs:110
+#: crates/desk-ui/src/chart_pane/colors.rs:206
 #: crates/desk-ui/src/color_popover.rs:55
 #: crates/desk-ui/src/object_styles_pane.rs:36
 #: crates/desk-ui/src/window/header.rs:658
@@ -1240,12 +1243,14 @@ msgid "Orange"
 msgstr "नारंगी"
 
 #: crates/desk-ui/src/bullet_pictures.rs:111
+#: crates/desk-ui/src/chart_pane/colors.rs:208
 #: crates/desk-ui/src/color_popover.rs:63
 #: crates/desk-ui/src/window/header.rs:656
 msgid "Purple"
 msgstr "बैंगनी"
 
 #: crates/desk-ui/src/bullet_pictures.rs:112
+#: crates/desk-ui/src/chart_pane/colors.rs:207
 #: crates/desk-ui/src/color_popover.rs:59
 #: crates/desk-ui/src/object_styles_pane.rs:42
 #: crates/desk-ui/src/window/header.rs:659
@@ -1253,7 +1258,7 @@ msgid "Red"
 msgstr "लाल"
 
 #: crates/desk-ui/src/bullet_pictures.rs:113
-#: crates/desk-ui/src/chart_pane.rs:79
+#: crates/desk-ui/src/chart_pane/colors.rs:197
 #: crates/desk-ui/src/object_styles_pane.rs:38
 msgid "Gray"
 msgstr "धूसर"
@@ -1540,7 +1545,7 @@ msgid "Increment"
 msgstr "वृद्धि"
 
 #: crates/desk-ui/src/cell_format_pane.rs:491
-#: crates/desk-ui/src/chart_pane.rs:234
+#: crates/desk-ui/src/chart_pane.rs:226
 #: crates/desk-ui/src/paragraph_borders.rs:44
 msgid "Below"
 msgstr "नीचे"
@@ -1612,7 +1617,7 @@ msgid "Smallest Unit"
 msgstr "सबसे छोटी इकाई"
 
 #: crates/desk-ui/src/cell_format_pane.rs:517
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:198
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:200
 #: crates/desk-ui/src/editing/object_looks.rs:156
 #: crates/desk-ui/src/editing/object_looks.rs:186
 #: crates/desk-ui/src/formatting.rs:371 crates/desk-ui/src/formatting.rs:378
@@ -1635,11 +1640,11 @@ msgstr "नमूना"
 
 #: crates/desk-ui/src/cell_format_pane.rs:969
 #: crates/desk-ui/src/cell_format_pane.rs:981
-#: crates/desk-ui/src/chart_pane.rs:234
+#: crates/desk-ui/src/chart_pane.rs:226
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:536
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:853
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:322
-#: crates/desk-ui/src/chart_pane/controls.rs:433
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:324
+#: crates/desk-ui/src/chart_pane/controls.rs:463
 #: crates/desk-ui/src/chart_pane/series_tab.rs:50
 #: crates/desk-ui/src/chart_pane/series_tab.rs:60
 #: crates/desk-ui/src/chart_pane/series_tab.rs:922
@@ -1769,7 +1774,7 @@ msgstr "पंक्तियों में शृंखला"
 msgid "Series in Columns"
 msgstr "स्तंभों में शृंखला"
 
-#: crates/desk-ui/src/chart_data.rs:217 crates/desk-ui/src/chart_pane.rs:167
+#: crates/desk-ui/src/chart_data.rs:217 crates/desk-ui/src/chart_pane.rs:160
 #: crates/desk-ui/src/undo_names.rs:50
 msgid "Share X Values"
 msgstr "X मान साझा करें"
@@ -1778,7 +1783,7 @@ msgstr "X मान साझा करें"
 msgid "Row"
 msgstr "पंक्ति"
 
-#: crates/desk-ui/src/chart_data.rs:238 crates/desk-ui/src/chart_pane.rs:50
+#: crates/desk-ui/src/chart_data.rs:238 crates/desk-ui/src/chart_pane.rs:53
 #: crates/desk-ui/src/window/tables.rs:441
 #: crates/desk-ui/src/window/tables.rs:470
 msgid "Column"
@@ -1788,158 +1793,134 @@ msgstr "स्तंभ"
 msgid "Done"
 msgstr "हो गया"
 
-#: crates/desk-ui/src/chart_data.rs:260 crates/desk-ui/src/chart_pane.rs:174
+#: crates/desk-ui/src/chart_data.rs:260 crates/desk-ui/src/chart_pane.rs:167
 msgid "Chart Data"
 msgstr "चार्ट डेटा"
 
-#: crates/desk-ui/src/chart_pane.rs:51 crates/desk-ui/src/window/tables.rs:442
+#: crates/desk-ui/src/chart_pane.rs:54 crates/desk-ui/src/window/tables.rs:442
 msgid "Stacked Column"
 msgstr "स्टैक्ड स्तंभ"
 
-#: crates/desk-ui/src/chart_pane.rs:52 crates/desk-ui/src/ready.rs:699
+#: crates/desk-ui/src/chart_pane.rs:55 crates/desk-ui/src/ready.rs:699
 #: crates/desk-ui/src/window/tables.rs:443
 #: crates/desk-ui/src/window/tables.rs:471
 msgid "Bar"
 msgstr "बार"
 
-#: crates/desk-ui/src/chart_pane.rs:53 crates/desk-ui/src/window/tables.rs:444
+#: crates/desk-ui/src/chart_pane.rs:56 crates/desk-ui/src/window/tables.rs:444
 msgid "Stacked Bar"
 msgstr "स्टैक्ड बार"
 
-#: crates/desk-ui/src/chart_pane.rs:54
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:201
-#: crates/desk-ui/src/chart_pane/style_tab.rs:175
+#: crates/desk-ui/src/chart_pane.rs:57
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:203
+#: crates/desk-ui/src/chart_pane/style_tab.rs:190
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
 #: crates/desk-ui/src/inspector.rs:145 crates/desk-ui/src/tab_stops.rs:53
 #: crates/desk-ui/src/window/tables.rs:445
 msgid "Line"
 msgstr "रेखा"
 
-#: crates/desk-ui/src/chart_pane.rs:55
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:200
+#: crates/desk-ui/src/chart_pane.rs:58
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:202
 #: crates/desk-ui/src/chart_pane/series_tab.rs:472
 #: crates/desk-ui/src/window/tables.rs:446
 msgid "Area"
 msgstr "क्षेत्र"
 
-#: crates/desk-ui/src/chart_pane.rs:56 crates/desk-ui/src/window/tables.rs:447
+#: crates/desk-ui/src/chart_pane.rs:59 crates/desk-ui/src/window/tables.rs:447
 msgid "Stacked Area"
 msgstr "स्टैक्ड क्षेत्र"
 
-#: crates/desk-ui/src/chart_pane.rs:57 crates/desk-ui/src/window/tables.rs:448
+#: crates/desk-ui/src/chart_pane.rs:60 crates/desk-ui/src/window/tables.rs:448
 msgid "Pie"
 msgstr "पाई"
 
-#: crates/desk-ui/src/chart_pane.rs:58 crates/desk-ui/src/window/tables.rs:449
+#: crates/desk-ui/src/chart_pane.rs:61 crates/desk-ui/src/window/tables.rs:449
 msgid "Donut"
 msgstr "डोनट"
 
-#: crates/desk-ui/src/chart_pane.rs:59 crates/desk-ui/src/window/tables.rs:450
+#: crates/desk-ui/src/chart_pane.rs:62 crates/desk-ui/src/window/tables.rs:450
 #: crates/desk-ui/src/window/tables.rs:472
 msgid "Scatter"
 msgstr "स्कैटर"
 
-#: crates/desk-ui/src/chart_pane.rs:60 crates/desk-ui/src/window/tables.rs:451
+#: crates/desk-ui/src/chart_pane.rs:63 crates/desk-ui/src/window/tables.rs:451
 #: crates/desk-ui/src/window/tables.rs:473
 msgid "Bubble"
 msgstr "बबल"
 
-#: crates/desk-ui/src/chart_pane.rs:61 crates/desk-ui/src/window/tables.rs:452
+#: crates/desk-ui/src/chart_pane.rs:64 crates/desk-ui/src/window/tables.rs:452
 msgid "Radar"
 msgstr "रडार"
 
-#: crates/desk-ui/src/chart_pane.rs:62 crates/desk-ui/src/window/tables.rs:453
+#: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/window/tables.rs:453
 msgid "Mixed"
 msgstr "मिश्रित"
 
-#: crates/desk-ui/src/chart_pane.rs:63 crates/desk-ui/src/window/tables.rs:454
+#: crates/desk-ui/src/chart_pane.rs:66 crates/desk-ui/src/window/tables.rs:454
 msgid "2-Axis"
 msgstr "2-अक्ष"
 
-#: crates/desk-ui/src/chart_pane.rs:69
+#: crates/desk-ui/src/chart_pane.rs:72
 msgid "Whole Chart"
 msgstr "पूरा चार्ट"
 
-#: crates/desk-ui/src/chart_pane.rs:71 crates/desk-ui/src/chart_pane.rs:164
+#: crates/desk-ui/src/chart_pane.rs:74 crates/desk-ui/src/chart_pane.rs:158
 #: crates/desk-ui/src/undo_names.rs:49
 msgid "Legend"
 msgstr "लेजेंड"
 
-#: crates/desk-ui/src/chart_pane.rs:72
+#: crates/desk-ui/src/chart_pane.rs:75
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:334
 msgid "Value Axis"
 msgstr "मान अक्ष"
 
-#: crates/desk-ui/src/chart_pane.rs:73
+#: crates/desk-ui/src/chart_pane.rs:76
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:333
 msgid "Category Axis"
 msgstr "श्रेणी अक्ष"
 
-#: crates/desk-ui/src/chart_pane.rs:77
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:23
-#: crates/desk-ui/src/editing/object_looks.rs:212
-#: crates/desk-ui/src/editing/object_looks.rs:250
-#: crates/desk-ui/src/effects.rs:101 crates/desk-ui/src/export.rs:81
-msgid "Default"
-msgstr "डिफ़ॉल्ट"
-
-#: crates/desk-ui/src/chart_pane.rs:78
-msgid "Pastel"
-msgstr "पेस्टल"
-
-#: crates/desk-ui/src/chart_pane.rs:80 crates/desk-ui/src/ready_fills.rs:166
-msgid "Gradients"
-msgstr "ग्रेडिएंट"
-
-#: crates/desk-ui/src/chart_pane.rs:81
-msgid "Textures"
-msgstr "बनावट"
-
-#: crates/desk-ui/src/chart_pane.rs:158 crates/desk-ui/src/undo_names.rs:47
+#: crates/desk-ui/src/chart_pane.rs:152 crates/desk-ui/src/undo_names.rs:47
 msgid "Chart Type"
 msgstr "चार्ट प्रकार"
 
-#: crates/desk-ui/src/chart_pane.rs:159 crates/desk-ui/src/undo_names.rs:327
+#: crates/desk-ui/src/chart_pane.rs:153 crates/desk-ui/src/undo_names.rs:328
 #: crates/desk-ui/src/window/tables.rs:482
 msgid "3D"
 msgstr "3D"
 
-#: crates/desk-ui/src/chart_pane.rs:161
+#: crates/desk-ui/src/chart_pane.rs:155
 msgid "Title Text"
 msgstr "शीर्षक टेक्स्ट"
 
-#: crates/desk-ui/src/chart_pane.rs:165 crates/desk-ui/src/undo_names.rs:46
-msgid "Chart Colors"
-msgstr "चार्ट रंग"
-
-#: crates/desk-ui/src/chart_pane.rs:169
+#: crates/desk-ui/src/chart_pane.rs:162
 msgid "Edit Data"
 msgstr "डेटा संपादित करें"
 
-#: crates/desk-ui/src/chart_pane.rs:195
+#: crates/desk-ui/src/chart_pane.rs:187
 msgid "Text Of"
 msgstr "टेक्स्ट"
 
-#: crates/desk-ui/src/chart_pane.rs:203 crates/desk-ui/src/commands.rs:1182
+#: crates/desk-ui/src/chart_pane.rs:195 crates/desk-ui/src/commands.rs:1182
 #: crates/desk-ui/src/fonts.rs:209 crates/desk-ui/src/object_text_pane.rs:44
 #: crates/desk-ui/src/rules_pane.rs:125 crates/desk-ui/src/rules_pane.rs:439
 msgid "Bold"
 msgstr "बोल्ड"
 
-#: crates/desk-ui/src/chart_pane.rs:204 crates/desk-ui/src/commands.rs:1185
+#: crates/desk-ui/src/chart_pane.rs:196 crates/desk-ui/src/commands.rs:1185
 #: crates/desk-ui/src/fonts.rs:204 crates/desk-ui/src/object_text_pane.rs:45
 #: crates/desk-ui/src/rules_pane.rs:124 crates/desk-ui/src/rules_pane.rs:440
 #: crates/desk-ui/src/style_looks.rs:48
 msgid "Italic"
 msgstr "इटैलिक"
 
-#: crates/desk-ui/src/chart_pane.rs:209
+#: crates/desk-ui/src/chart_pane.rs:201
 #: crates/desk-ui/src/object_text_pane.rs:136
 #: crates/desk-ui/src/preferences.rs:1668
 msgid "Font"
 msgstr "फ़ॉन्ट"
 
-#: crates/desk-ui/src/chart_pane.rs:214 crates/desk-ui/src/chart_pane.rs:620
+#: crates/desk-ui/src/chart_pane.rs:206 crates/desk-ui/src/chart_pane.rs:611
 #: crates/desk-ui/src/chart_pane/series_tab.rs:46
 #: crates/desk-ui/src/equation_pane.rs:37 crates/desk-ui/src/fonts.rs:457
 #: crates/desk-ui/src/fonts.rs:516 crates/desk-ui/src/lists_pane.rs:503
@@ -1948,7 +1929,7 @@ msgstr "फ़ॉन्ट"
 msgid "Size"
 msgstr "आकार"
 
-#: crates/desk-ui/src/chart_pane.rs:215
+#: crates/desk-ui/src/chart_pane.rs:207
 #: crates/desk-ui/src/chart_pane/series_tab.rs:689
 #: crates/desk-ui/src/chart_pane/series_tab.rs:746
 #: crates/desk-ui/src/chart_pane/shadow.rs:84
@@ -1970,69 +1951,69 @@ msgstr "आकार"
 msgid "Points"
 msgstr "पॉइंट"
 
-#: crates/desk-ui/src/chart_pane.rs:217
+#: crates/desk-ui/src/chart_pane.rs:209
 msgid "Use Chart Font"
 msgstr "चार्ट फ़ॉन्ट उपयोग करें"
 
-#: crates/desk-ui/src/chart_pane.rs:220 crates/desk-ui/src/undo_names.rs:37
+#: crates/desk-ui/src/chart_pane.rs:212 crates/desk-ui/src/undo_names.rs:37
 msgid "Chart Font"
 msgstr "चार्ट फ़ॉन्ट"
 
-#: crates/desk-ui/src/chart_pane.rs:229 crates/desk-ui/src/chart_pane.rs:240
+#: crates/desk-ui/src/chart_pane.rs:221 crates/desk-ui/src/chart_pane.rs:232
 #: crates/desk-ui/src/undo_names.rs:44
 msgid "Interactive Chart"
 msgstr "इंटरैक्टिव चार्ट"
 
-#: crates/desk-ui/src/chart_pane.rs:231 crates/desk-ui/src/media_pane.rs:121
+#: crates/desk-ui/src/chart_pane.rs:223 crates/desk-ui/src/media_pane.rs:121
 msgid "Controls"
 msgstr "नियंत्रण"
 
-#: crates/desk-ui/src/chart_pane.rs:232
+#: crates/desk-ui/src/chart_pane.rs:224
 msgid "Buttons Only"
 msgstr "केवल बटन"
 
-#: crates/desk-ui/src/chart_pane.rs:232
+#: crates/desk-ui/src/chart_pane.rs:224
 msgid "Slider and Buttons"
 msgstr "स्लाइडर और बटन"
 
-#: crates/desk-ui/src/chart_pane.rs:234
+#: crates/desk-ui/src/chart_pane.rs:226
 #: crates/desk-ui/src/paragraph_borders.rs:43
 msgid "Above"
 msgstr "ऊपर"
 
-#: crates/desk-ui/src/chart_pane.rs:234
+#: crates/desk-ui/src/chart_pane.rs:226
 msgid "Data Set Name"
 msgstr "डेटा सेट का नाम"
 
-#: crates/desk-ui/src/chart_pane.rs:236 crates/desk-ui/src/undo_names.rs:42
+#: crates/desk-ui/src/chart_pane.rs:228 crates/desk-ui/src/undo_names.rs:42
 msgid "Data Set"
 msgstr "डेटा सेट"
 
-#: crates/desk-ui/src/chart_pane.rs:261
+#: crates/desk-ui/src/chart_pane.rs:253
 msgid "Copy Style"
 msgstr "शैली कॉपी करें"
 
-#: crates/desk-ui/src/chart_pane.rs:262 crates/desk-ui/src/undo_names.rs:186
+#: crates/desk-ui/src/chart_pane.rs:254 crates/desk-ui/src/undo_names.rs:186
 msgid "Paste Style"
 msgstr "शैली चिपकाएँ"
 
-#: crates/desk-ui/src/chart_pane.rs:263 crates/desk-ui/src/table_styles.rs:222
+#: crates/desk-ui/src/chart_pane.rs:255 crates/desk-ui/src/table_styles.rs:222
 msgid "Create Style"
 msgstr "शैली बनाएँ"
 
-#: crates/desk-ui/src/chart_pane.rs:264
+#: crates/desk-ui/src/chart_pane.rs:256
 msgid "Copy Chart Style"
 msgstr "चार्ट शैली कॉपी करें"
 
-#: crates/desk-ui/src/chart_pane.rs:265 crates/desk-ui/src/undo_names.rs:84
+#: crates/desk-ui/src/chart_pane.rs:257 crates/desk-ui/src/undo_names.rs:84
 msgid "Paste Chart Style"
 msgstr "चार्ट शैली चिपकाएँ"
 
-#: crates/desk-ui/src/chart_pane.rs:266 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/chart_pane.rs:258 crates/desk-ui/src/undo_names.rs:39
 msgid "Create Chart Style"
 msgstr "चार्ट शैली बनाएँ"
 
-#: crates/desk-ui/src/chart_pane.rs:270 crates/desk-ui/src/chart_styles.rs:106
+#: crates/desk-ui/src/chart_pane.rs:262 crates/desk-ui/src/chart_styles.rs:106
 msgid "Chart Styles"
 msgstr "चार्ट शैलियाँ"
 
@@ -2187,7 +2168,7 @@ msgstr "न्यूनतम मान दिखाएँ"
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:496
 #: crates/desk-ui/src/chart_pane/series_tab.rs:582
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:93
-#: crates/desk-ui/src/undo_names.rs:345
+#: crates/desk-ui/src/undo_names.rs:346
 msgid "Label Position"
 msgstr "लेबल स्थिति"
 
@@ -2218,7 +2199,7 @@ msgid "Show Last Category"
 msgstr "अंतिम श्रेणी दिखाएँ"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:585
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:34
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:35
 #: crates/desk-ui/src/chart_pane/series_tab.rs:651
 #: crates/desk-ui/src/chart_pane/series_tab.rs:980
 #: crates/desk-ui/src/chart_pane/shadow.rs:88
@@ -2348,217 +2329,268 @@ msgstr "केंद्र में"
 msgid "Minor Tick Marks"
 msgstr "गौण टिक चिह्न"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:20
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:21
 msgid "Soft Light"
 msgstr "कोमल प्रकाश"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:21
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:22
 msgid "Soft Fill"
 msgstr "कोमल भरण प्रकाश"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:24
+#: crates/desk-ui/src/chart_pane/colors.rs:183
+#: crates/desk-ui/src/editing/object_looks.rs:212
+#: crates/desk-ui/src/editing/object_looks.rs:250
+#: crates/desk-ui/src/effects.rs:101 crates/desk-ui/src/export.rs:81
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:25
 msgid "Center-Right"
 msgstr "मध्य दाएँ"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:25
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:26
 msgid "Center-Left"
 msgstr "मध्य बाएँ"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:26
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:27
 msgid "Glossy"
 msgstr "चमकदार"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:55
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:56
 msgid "Large Data Set"
 msgstr "बड़ा डेटा सेट"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:62
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:63
 msgid "The chart shows a sample of its {count} points"
 msgstr "चार्ट अपने {count} बिंदुओं का एक नमूना दिखाता है"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:89
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:90
 #: crates/desk-ui/src/drop_cap_pane.rs:85
 #: crates/desk-ui/src/paragraph_borders.rs:124
 #: crates/desk-ui/src/table_lines.rs:486
 msgid "Border"
 msgstr "किनारा"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:90
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:324
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:91
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:326
 #: crates/desk-ui/src/undo_names.rs:241
 msgid "Borders"
 msgstr "किनारे"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:109
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:110
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:111
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:112
 #: crates/desk-ui/src/undo_names.rs:36
 msgid "3D Scene"
 msgstr "3D दृश्य"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:117
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:119
 msgid "Depth"
 msgstr "गहराई"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:124
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:126
 msgid "Lighting Style"
 msgstr "प्रकाश शैली"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:135
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:137
 msgid "Bar Shape"
 msgstr "बार का आकार"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:136
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:138
 #: crates/desk-ui/src/shape_library.rs:477
 msgid "Cylinder"
 msgstr "बेलन"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:136
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:138
 #: crates/desk-ui/src/picture_pane.rs:84
 msgid "Rectangle"
 msgstr "आयत"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:151
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:153
 msgid "Show Bevels"
 msgstr "बेवल दिखाएँ"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:168
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:170
 msgid "Rotation X"
 msgstr "घूर्णन X"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:169
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:171
 msgid "Degrees, seen from above"
 msgstr "डिग्री, ऊपर से देखने पर"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:175
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:177
 msgid "Rotation Y"
 msgstr "घूर्णन Y"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:176
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:178
 msgid "Degrees, seen from the side"
 msgstr "डिग्री, बगल से देखने पर"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:185
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:186
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:187
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:188
 #: crates/desk-ui/src/undo_names.rs:45
 msgid "Radar Chart"
 msgstr "रडार चार्ट"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:188
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:190
 msgid "Grid Shape"
 msgstr "ग्रिड का आकार"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:200
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:202
 msgid "Filled Area"
 msgstr "भरा हुआ क्षेत्र"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:202
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:204
 msgid "Area with Its Line"
 msgstr "अपनी रेखा के साथ क्षेत्र"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:202
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:204
 msgid "Both"
 msgstr "दोनों"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:213
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:215
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:192
 msgid "Rotation Angle"
 msgstr "घूर्णन कोण"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:214
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:216
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:189
 msgid "Degrees, clockwise"
 msgstr "डिग्री, दक्षिणावर्त"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:228
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:229
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:230
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:231
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:233
 #: crates/desk-ui/src/paragraph_borders.rs:149
 #: crates/desk-ui/src/undo_names.rs:62
 msgid "Rounded Corners"
 msgstr "गोल कोने"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:239
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:241
 msgid "Outer Corners Only"
 msgstr "केवल बाहरी कोने"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:274
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:275
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:276
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:277
 #: crates/desk-ui/src/undo_names.rs:43
 msgid "Gaps"
 msgstr "अंतराल"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:278
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:280
 msgid "Between Bars"
 msgstr "बार के बीच"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:278
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:280
 msgid "Between Columns"
 msgstr "स्तंभों के बीच"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:288
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:290
 msgid "Between Sets"
 msgstr "सेट के बीच"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:298
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:300
 msgid "Between Series"
 msgstr "शृंखलाओं के बीच"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:308
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:310
 msgid "Background and Border"
 msgstr "पृष्ठभूमि और बॉर्डर"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:311
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:312
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:313
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:314
 #: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:759
 #: crates/desk-ui/src/window.rs:761 crates/desk-ui/src/window.rs:765
 msgid "Background"
 msgstr "पृष्ठभूमि"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:319
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:321
 msgid "Border Line"
 msgstr "बॉर्डर रेखा"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:320
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:322
 #: crates/desk-ui/src/table_lines.rs:481
 msgid "Border Color"
 msgstr "किनारे का रंग"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:321
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:323
 #: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_lines.rs:481
 msgid "Border Width"
 msgstr "किनारे की चौड़ाई"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:332
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:334
 #: crates/desk-ui/src/chart_pane/shadow.rs:77
 #: crates/desk-ui/src/chart_pane/shadow.rs:79
-#: crates/desk-ui/src/chart_pane/style_tab.rs:191
+#: crates/desk-ui/src/chart_pane/style_tab.rs:206
 #: crates/desk-ui/src/fonts.rs:561 crates/desk-ui/src/graphic_pane.rs:215
 #: crates/desk-ui/src/object_styles_pane.rs:49
-#: crates/desk-ui/src/undo_names.rs:313
+#: crates/desk-ui/src/undo_names.rs:314
 msgid "Shadow"
 msgstr "छाया"
 
-#: crates/desk-ui/src/chart_pane/controls.rs:357
-#: crates/desk-ui/src/lists_pane.rs:489 crates/desk-ui/src/undo_names.rs:349
+#: crates/desk-ui/src/chart_pane/colors.rs:36
+#: crates/desk-ui/src/undo_names.rs:46
+msgid "Chart Colors"
+msgstr "चार्ट रंग"
+
+#: crates/desk-ui/src/chart_pane/colors.rs:42
+#: crates/desk-ui/src/chart_pane/colors.rs:78
+#: crates/desk-ui/src/ready_fills.rs:165
+msgid "Colors"
+msgstr "रंग"
+
+#: crates/desk-ui/src/chart_pane/colors.rs:79
+#: crates/desk-ui/src/chart_pane/colors.rs:222
+#: crates/desk-ui/src/ready_fills.rs:166
+msgid "Gradients"
+msgstr "ग्रेडिएंट"
+
+#: crates/desk-ui/src/chart_pane/colors.rs:80
+msgid "Textures"
+msgstr "बनावट"
+
+#: crates/desk-ui/src/chart_pane/colors.rs:184
+msgid "Pastel"
+msgstr "पेस्टल"
+
+#: crates/desk-ui/src/chart_pane/colors.rs:187
+msgid "Deep"
+msgstr "गहरे"
+
+#: crates/desk-ui/src/chart_pane/colors.rs:191
+msgid "Warm"
+msgstr "गर्म"
+
+#: crates/desk-ui/src/chart_pane/colors.rs:195
+msgid "Cool"
+msgstr "ठंडे"
+
+#: crates/desk-ui/src/chart_pane/colors.rs:209
+#: crates/desk-ui/src/color_popover.rs:67
+#: crates/desk-ui/src/window/header.rs:660
+msgid "Brown"
+msgstr "भूरा"
+
+#: crates/desk-ui/src/chart_pane/controls.rs:387
+#: crates/desk-ui/src/lists_pane.rs:489 crates/desk-ui/src/undo_names.rs:350
 msgid "Number Format"
 msgstr "संख्या प्रारूप"
 
-#: crates/desk-ui/src/chart_pane/controls.rs:391
+#: crates/desk-ui/src/chart_pane/controls.rs:421
 msgid "Same as Source Data"
 msgstr "स्रोत डेटा के समान"
 
-#: crates/desk-ui/src/chart_pane/controls.rs:395
+#: crates/desk-ui/src/chart_pane/controls.rs:425
 #: crates/desk-ui/src/custom_format.rs:250
 #: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:200
 #: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4675
 msgid "Format"
 msgstr "प्रारूप"
 
-#: crates/desk-ui/src/chart_pane/controls.rs:403
+#: crates/desk-ui/src/chart_pane/controls.rs:433
 msgid "Prefix"
 msgstr "उपसर्ग"
 
-#: crates/desk-ui/src/chart_pane/controls.rs:404
+#: crates/desk-ui/src/chart_pane/controls.rs:434
 msgid "Suffix"
 msgstr "प्रत्यय"
 
@@ -2767,7 +2799,7 @@ msgid "Data Symbols"
 msgstr "डेटा प्रतीक"
 
 #: crates/desk-ui/src/chart_pane/series_tab.rs:722
-#: crates/desk-ui/src/chart_pane/style_tab.rs:125
+#: crates/desk-ui/src/chart_pane/style_tab.rs:140
 #: crates/desk-ui/src/undo_names.rs:58
 msgid "Data Symbol"
 msgstr "डेटा प्रतीक"
@@ -2777,7 +2809,7 @@ msgid "Symbol Size"
 msgstr "प्रतीक का आकार"
 
 #: crates/desk-ui/src/chart_pane/series_tab.rs:775
-#: crates/desk-ui/src/chart_pane/style_tab.rs:165
+#: crates/desk-ui/src/chart_pane/style_tab.rs:180
 #: crates/desk-ui/src/undo_names.rs:59
 msgid "Connection Lines"
 msgstr "कनेक्शन रेखाएँ"
@@ -2830,7 +2862,7 @@ msgid "Range"
 msgstr "सीमा"
 
 #: crates/desk-ui/src/chart_pane/shadow.rs:78
-#: crates/desk-ui/src/commands.rs:1471 crates/desk-ui/src/undo_names.rs:340
+#: crates/desk-ui/src/commands.rs:1471 crates/desk-ui/src/undo_names.rs:341
 msgid "Group"
 msgstr "समूह बनाएँ"
 
@@ -2867,53 +2899,58 @@ msgstr "छाया धुंधलापन"
 msgid "Shadow Opacity"
 msgstr "छाया अपारदर्शिता"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:109
-#: crates/desk-ui/src/graphic_pane.rs:196 crates/desk-ui/src/undo_names.rs:314
+#: crates/desk-ui/src/chart_pane/style_tab.rs:106
+#: crates/desk-ui/src/graphic_pane.rs:238 crates/desk-ui/src/undo_names.rs:300
+msgid "Opacity"
+msgstr "अपारदर्शिता"
+
+#: crates/desk-ui/src/chart_pane/style_tab.rs:124
+#: crates/desk-ui/src/graphic_pane.rs:196 crates/desk-ui/src/undo_names.rs:315
 msgid "Stroke"
 msgstr "स्ट्रोक"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:113
+#: crates/desk-ui/src/chart_pane/style_tab.rs:128
 #: crates/desk-ui/src/graphic_pane.rs:205
 msgid "Stroke Color"
 msgstr "स्ट्रोक रंग"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:113
+#: crates/desk-ui/src/chart_pane/style_tab.rs:128
 #: crates/desk-ui/src/graphic_pane.rs:206
 msgid "Stroke Width"
 msgstr "स्ट्रोक चौड़ाई"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:136
+#: crates/desk-ui/src/chart_pane/style_tab.rs:151
 msgid "Color of the Series"
 msgstr "शृंखला का रंग"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:136
+#: crates/desk-ui/src/chart_pane/style_tab.rs:151
 msgid "Symbol Fill"
 msgstr "प्रतीक का भराव"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:149
+#: crates/desk-ui/src/chart_pane/style_tab.rs:164
 msgid "Symbol Stroke"
 msgstr "प्रतीक का स्ट्रोक"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:150
+#: crates/desk-ui/src/chart_pane/style_tab.rs:165
 msgid "Symbol Stroke Color"
 msgstr "प्रतीक के स्ट्रोक का रंग"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:151
+#: crates/desk-ui/src/chart_pane/style_tab.rs:166
 msgid "Symbol Stroke Width"
 msgstr "प्रतीक के स्ट्रोक की चौड़ाई"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:166
+#: crates/desk-ui/src/chart_pane/style_tab.rs:181
 #: crates/desk-ui/src/inspector.rs:146
 msgid "Connection Line"
 msgstr "कनेक्शन रेखा"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:175
+#: crates/desk-ui/src/chart_pane/style_tab.rs:190
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
 #: crates/desk-ui/src/paragraph_borders.rs:139
 msgid "Line Color"
 msgstr "रेखा रंग"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:175
+#: crates/desk-ui/src/chart_pane/style_tab.rs:190
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
 #: crates/desk-ui/src/paragraph_borders.rs:141
 msgid "Line Width"
@@ -2980,11 +3017,6 @@ msgstr "चार्ट शैली {number}"
 #: crates/desk-ui/src/window/header.rs:652
 msgid "Yellow"
 msgstr "पीला"
-
-#: crates/desk-ui/src/color_popover.rs:67
-#: crates/desk-ui/src/window/header.rs:660
-msgid "Brown"
-msgstr "भूरा"
 
 #: crates/desk-ui/src/color_popover.rs:71
 #: crates/desk-ui/src/object_styles_pane.rs:54
@@ -3681,7 +3713,7 @@ msgstr "सबसे पीछे भेजें (_K)"
 msgid "_Group"
 msgstr "समूह बनाएँ (_G)"
 
-#: crates/desk-ui/src/commands.rs:1480 crates/desk-ui/src/undo_names.rs:359
+#: crates/desk-ui/src/commands.rs:1480 crates/desk-ui/src/undo_names.rs:360
 msgid "Ungroup"
 msgstr "समूह तोड़ें"
 
@@ -5234,7 +5266,7 @@ msgid "Highlight"
 msgstr "हाइलाइट"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:758
-#: crates/desk-ui/src/undo_names.rs:315 crates/desk-ui/src/window.rs:6115
+#: crates/desk-ui/src/undo_names.rs:316 crates/desk-ui/src/window.rs:6115
 msgid "Table of Contents"
 msgstr "विषय-सूची"
 
@@ -5421,7 +5453,7 @@ msgstr "पृष्ठ"
 
 #: crates/desk-ui/src/document_controls.rs:152
 #: crates/desk-ui/src/formatting.rs:566 crates/desk-ui/src/layout_pane.rs:602
-#: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:312
+#: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:313
 msgid "Section"
 msgstr "खंड"
 
@@ -6202,7 +6234,7 @@ msgstr "बड़े अक्षर"
 
 #: crates/desk-ui/src/effects.rs:352
 #: crates/desk-ui/src/object_styles_pane.rs:44
-#: crates/desk-ui/src/table_lines.rs:285 crates/desk-ui/src/undo_names.rs:300
+#: crates/desk-ui/src/table_lines.rs:285 crates/desk-ui/src/undo_names.rs:301
 msgid "Outline"
 msgstr "बाह्यरेखा"
 
@@ -6232,7 +6264,7 @@ msgid "Emphasis Marks"
 msgstr "ज़ोर चिह्न"
 
 #: crates/desk-ui/src/effects.rs:387 crates/desk-ui/src/effects.rs:408
-#: crates/desk-ui/src/undo_names.rs:317
+#: crates/desk-ui/src/undo_names.rs:318
 msgid "Text Shadow"
 msgstr "टेक्स्ट छाया"
 
@@ -6270,7 +6302,7 @@ msgid "Insert Equation"
 msgstr "समीकरण सम्मिलित करें"
 
 #: crates/desk-ui/src/equation_editor.rs:67
-#: crates/desk-ui/src/equation_pane.rs:35 crates/desk-ui/src/undo_names.rs:338
+#: crates/desk-ui/src/equation_pane.rs:35 crates/desk-ui/src/undo_names.rs:339
 msgid "Edit Equation"
 msgstr "समीकरण संपादित करें"
 
@@ -6631,15 +6663,15 @@ msgstr "टाइल"
 
 #: crates/desk-ui/src/fill_rows.rs:183
 #: crates/desk-ui/src/object_text_pane.rs:196
-#: crates/desk-ui/src/ready_fills.rs:407
+#: crates/desk-ui/src/ready_fills.rs:408
 msgid "Color Fill"
 msgstr "रंग भराव"
 
-#: crates/desk-ui/src/fill_rows.rs:184 crates/desk-ui/src/ready_fills.rs:408
+#: crates/desk-ui/src/fill_rows.rs:184 crates/desk-ui/src/ready_fills.rs:409
 msgid "Gradient Fill"
 msgstr "ग्रेडिएंट भराव"
 
-#: crates/desk-ui/src/fill_rows.rs:185 crates/desk-ui/src/ready_fills.rs:410
+#: crates/desk-ui/src/fill_rows.rs:185 crates/desk-ui/src/ready_fills.rs:411
 msgid "Image Fill"
 msgstr "चित्र भराव"
 
@@ -6647,7 +6679,7 @@ msgstr "चित्र भराव"
 msgid "Tinted Image Fill"
 msgstr "रंगीन चित्र भराव"
 
-#: crates/desk-ui/src/fill_rows.rs:187 crates/desk-ui/src/ready_fills.rs:409
+#: crates/desk-ui/src/fill_rows.rs:187 crates/desk-ui/src/ready_fills.rs:410
 msgid "Advanced Gradient Fill"
 msgstr "उन्नत ग्रेडिएंट भराव"
 
@@ -6992,7 +7024,7 @@ msgid "Collection"
 msgstr "संग्रह"
 
 #: crates/desk-ui/src/fonts.rs:450 crates/desk-ui/src/fonts.rs:515
-#: crates/desk-ui/src/undo_names.rs:319
+#: crates/desk-ui/src/undo_names.rs:320
 msgid "Typeface"
 msgstr "टाइपफ़ेस"
 
@@ -7028,7 +7060,7 @@ msgstr "काट-रेखा"
 #: crates/desk-ui/src/object_text_pane.rs:180
 #: crates/desk-ui/src/object_text_pane.rs:181
 #: crates/desk-ui/src/object_text_pane.rs:183
-#: crates/desk-ui/src/rules_pane.rs:872 crates/desk-ui/src/undo_names.rs:316
+#: crates/desk-ui/src/rules_pane.rs:872 crates/desk-ui/src/undo_names.rs:317
 msgid "Text Color"
 msgstr "टेक्स्ट रंग"
 
@@ -7045,7 +7077,7 @@ msgid "Strikethrough Color"
 msgstr "काट-रेखा रंग"
 
 #: crates/desk-ui/src/fonts.rs:560 crates/desk-ui/src/paragraph_borders.rs:120
-#: crates/desk-ui/src/undo_names.rs:302
+#: crates/desk-ui/src/undo_names.rs:303
 msgid "Paragraph Background"
 msgstr "अनुच्छेद पृष्ठभूमि"
 
@@ -7057,7 +7089,7 @@ msgstr "डिग्री"
 msgid "Effects"
 msgstr "प्रभाव"
 
-#: crates/desk-ui/src/fonts.rs:617 crates/desk-ui/src/undo_names.rs:320
+#: crates/desk-ui/src/fonts.rs:617 crates/desk-ui/src/undo_names.rs:321
 msgid "Typography"
 msgstr "टाइपोग्राफ़ी"
 
@@ -7230,7 +7262,7 @@ msgstr "आमने-सामने के पृष्ठ"
 msgid "Left and right pages swap their margins, as in a book"
 msgstr "बाएँ और दाएँ पृष्ठ अपने हाशिये बदल लेते हैं, जैसे किसी पुस्तक में"
 
-#: crates/desk-ui/src/formatting.rs:334 crates/desk-ui/src/undo_names.rs:337
+#: crates/desk-ui/src/formatting.rs:334 crates/desk-ui/src/undo_names.rs:338
 msgid "Document Body"
 msgstr "दस्तावेज़ मुख्य भाग"
 
@@ -7469,17 +7501,13 @@ msgstr "छाया का घुमाव"
 
 #: crates/desk-ui/src/graphic_pane.rs:236
 #: crates/desk-ui/src/object_styles_pane.rs:50
-#: crates/desk-ui/src/undo_names.rs:308
+#: crates/desk-ui/src/undo_names.rs:309
 msgid "Reflection"
 msgstr "प्रतिबिंब"
 
 #: crates/desk-ui/src/graphic_pane.rs:237
 msgid "Reflection Opacity"
 msgstr "प्रतिबिंब अपारदर्शिता"
-
-#: crates/desk-ui/src/graphic_pane.rs:238
-msgid "Opacity"
-msgstr "अपारदर्शिता"
 
 #: crates/desk-ui/src/graphic_pane.rs:243
 msgid "Graphic"
@@ -8116,7 +8144,7 @@ msgid "Landscape"
 msgstr "क्षैतिज"
 
 #: crates/desk-ui/src/layout_pane.rs:239 crates/desk-ui/src/objects_pane.rs:69
-#: crates/desk-ui/src/undo_names.rs:324
+#: crates/desk-ui/src/undo_names.rs:325
 msgid "Vertical Text"
 msgstr "ऊर्ध्वाधर टेक्स्ट"
 
@@ -8609,7 +8637,7 @@ msgid "List Style"
 msgstr "सूची शैली"
 
 #: crates/desk-ui/src/lists_pane.rs:440 crates/desk-ui/src/lists_pane.rs:456
-#: crates/desk-ui/src/style_looks.rs:38 crates/desk-ui/src/undo_names.rs:329
+#: crates/desk-ui/src/style_looks.rs:38 crates/desk-ui/src/undo_names.rs:330
 msgid "Bullet"
 msgstr "बुलेट"
 
@@ -8637,7 +8665,7 @@ msgstr "पिछले से जारी रखें"
 msgid "Start At"
 msgstr "यहाँ से शुरू करें"
 
-#: crates/desk-ui/src/lists_pane.rs:501 crates/desk-ui/src/undo_names.rs:344
+#: crates/desk-ui/src/lists_pane.rs:501 crates/desk-ui/src/undo_names.rs:345
 msgid "Label Color"
 msgstr "लेबल रंग"
 
@@ -8645,7 +8673,7 @@ msgstr "लेबल रंग"
 msgid "Scale with Text"
 msgstr "टेक्स्ट के साथ स्केल करें"
 
-#: crates/desk-ui/src/lists_pane.rs:509 crates/desk-ui/src/undo_names.rs:328
+#: crates/desk-ui/src/lists_pane.rs:509 crates/desk-ui/src/undo_names.rs:329
 msgid "Align"
 msgstr "संरेखित करें"
 
@@ -8847,7 +8875,7 @@ msgstr "तेज़ी से आगे बढ़ाएँ"
 msgid "Trim"
 msgstr "काटें"
 
-#: crates/desk-ui/src/media_pane.rs:132 crates/desk-ui/src/undo_names.rs:303
+#: crates/desk-ui/src/media_pane.rs:132 crates/desk-ui/src/undo_names.rs:304
 msgid "Poster Frame"
 msgstr "पोस्टर फ़्रेम"
 
@@ -8870,12 +8898,12 @@ msgstr "विवरण"
 msgid "Says what it shows or plays, for those who cannot see or hear it"
 msgstr "जो देख या सुन नहीं सकते, उनके लिए बताता है कि यह क्या दिखाता या बजाता है"
 
-#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:304
+#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:305
 msgid "Volume"
 msgstr "आवाज़"
 
 #: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/record_dialog.rs:120
-#: crates/desk-ui/src/undo_names.rs:307
+#: crates/desk-ui/src/undo_names.rs:308
 msgid "Edit Recording"
 msgstr "रिकॉर्डिंग संपादित करें"
 
@@ -8883,7 +8911,7 @@ msgstr "रिकॉर्डिंग संपादित करें"
 msgid "Reduce"
 msgstr "घटाएँ"
 
-#: crates/desk-ui/src/media_pane.rs:150 crates/desk-ui/src/undo_names.rs:306
+#: crates/desk-ui/src/media_pane.rs:150 crates/desk-ui/src/undo_names.rs:307
 msgid "Reduce Media"
 msgstr "मीडिया घटाएँ"
 
@@ -9209,7 +9237,7 @@ msgstr "डिफ़ॉल्ट"
 
 #: crates/desk-ui/src/object_text_pane.rs:93 crates/desk-ui/src/ruler.rs:600
 #: crates/desk-ui/src/ruler.rs:615 crates/desk-ui/src/ruler.rs:643
-#: crates/desk-ui/src/undo_names.rs:342
+#: crates/desk-ui/src/undo_names.rs:343
 msgid "Indent"
 msgstr "इंडेंट"
 
@@ -9237,7 +9265,7 @@ msgstr "दाएँ से बाएँ"
 msgid "Type in the shape to format its text"
 msgstr "आकृति का टेक्स्ट प्रारूपित करने के लिए उसमें टाइप करें"
 
-#: crates/desk-ui/src/objects_pane.rs:59 crates/desk-ui/src/undo_names.rs:323
+#: crates/desk-ui/src/objects_pane.rs:59 crates/desk-ui/src/undo_names.rs:324
 msgid "Vertical Alignment"
 msgstr "ऊर्ध्वाधर संरेखण"
 
@@ -9725,7 +9753,7 @@ msgid "Says what the picture shows, for those who cannot see it"
 msgstr "जो देख नहीं सकते, उनके लिए बताता है कि चित्र क्या दिखाता है"
 
 #: crates/desk-ui/src/picture_pane.rs:118 crates/desk-ui/src/reduce.rs:554
-#: crates/desk-ui/src/undo_names.rs:305 crates/desk-ui/src/window.rs:2639
+#: crates/desk-ui/src/undo_names.rs:306 crates/desk-ui/src/window.rs:2639
 msgid "Reduce File Size"
 msgstr "फ़ाइल का आकार घटाएँ"
 
@@ -10308,10 +10336,6 @@ msgstr "मौजूदा भराव"
 msgid "Save Fill"
 msgstr "भराव सहेजें"
 
-#: crates/desk-ui/src/ready_fills.rs:165
-msgid "Colors"
-msgstr "रंग"
-
 #: crates/desk-ui/src/ready_fills.rs:228
 msgid "A picture is not saved here."
 msgstr "चित्र यहाँ सहेजा नहीं जाता।"
@@ -10799,7 +10823,7 @@ msgstr "सभी नियम साफ़ करें"
 msgid "Rule Commands"
 msgstr "नियम कमांड"
 
-#: crates/desk-ui/src/rules_pane.rs:507 crates/desk-ui/src/undo_names.rs:330
+#: crates/desk-ui/src/rules_pane.rs:507 crates/desk-ui/src/undo_names.rs:331
 msgid "Conditional Highlighting"
 msgstr "सशर्त हाइलाइटिंग"
 
@@ -12695,127 +12719,127 @@ msgstr "नोट चिह्न"
 msgid "Note Text"
 msgstr "नोट टेक्स्ट"
 
-#: crates/desk-ui/src/undo_names.rs:301
+#: crates/desk-ui/src/undo_names.rs:302
 msgid "Page Setup"
 msgstr "पृष्ठ सेटअप"
 
-#: crates/desk-ui/src/undo_names.rs:310
+#: crates/desk-ui/src/undo_names.rs:311
 msgid "Reset Mask"
 msgstr "मास्क रीसेट करें"
 
-#: crates/desk-ui/src/undo_names.rs:311
+#: crates/desk-ui/src/undo_names.rs:312
 msgid "Restore Colors"
 msgstr "रंग पुनर्स्थापित करें"
 
-#: crates/desk-ui/src/undo_names.rs:318
+#: crates/desk-ui/src/undo_names.rs:319
 msgid "Text Wrap"
 msgstr "टेक्स्ट लपेटन"
 
-#: crates/desk-ui/src/undo_names.rs:321
+#: crates/desk-ui/src/undo_names.rs:322
 msgid "Update Fields"
 msgstr "फ़ील्ड अपडेट करें"
 
-#: crates/desk-ui/src/undo_names.rs:322
+#: crates/desk-ui/src/undo_names.rs:323
 msgid "Update Table of Contents"
 msgstr "विषय-सूची अपडेट करें"
 
-#: crates/desk-ui/src/undo_names.rs:325
+#: crates/desk-ui/src/undo_names.rs:326
 msgid "Wrap Text"
 msgstr "टेक्स्ट लपेटें"
 
-#: crates/desk-ui/src/undo_names.rs:331
+#: crates/desk-ui/src/undo_names.rs:332
 msgid "Convert Formula to Text"
 msgstr "सूत्र को पाठ में बदलें"
 
-#: crates/desk-ui/src/undo_names.rs:332
+#: crates/desk-ui/src/undo_names.rs:333
 msgid "Convert to Page Layout"
 msgstr "पृष्ठ लेआउट में बदलें"
 
-#: crates/desk-ui/src/undo_names.rs:333
+#: crates/desk-ui/src/undo_names.rs:334
 msgid "Copy Pages"
 msgstr "पृष्ठ कॉपी करें"
 
-#: crates/desk-ui/src/undo_names.rs:334
+#: crates/desk-ui/src/undo_names.rs:335
 msgid "Copy Sections"
 msgstr "खंड कॉपी करें"
 
-#: crates/desk-ui/src/undo_names.rs:335
+#: crates/desk-ui/src/undo_names.rs:336
 msgid "Define Default Style"
 msgstr "डिफ़ॉल्ट शैली परिभाषित करें"
 
-#: crates/desk-ui/src/undo_names.rs:336
+#: crates/desk-ui/src/undo_names.rs:337
 msgid "Delete Page"
 msgstr "पृष्ठ हटाएँ"
 
-#: crates/desk-ui/src/undo_names.rs:339
+#: crates/desk-ui/src/undo_names.rs:340
 msgid "Edit Points"
 msgstr "बिंदु संपादित करें"
 
-#: crates/desk-ui/src/undo_names.rs:341
+#: crates/desk-ui/src/undo_names.rs:342
 msgid "Image Bullet"
 msgstr "चित्र बुलेट"
 
-#: crates/desk-ui/src/undo_names.rs:343
+#: crates/desk-ui/src/undo_names.rs:344
 msgid "Insert Page"
 msgstr "पृष्ठ सम्मिलित करें"
 
-#: crates/desk-ui/src/undo_names.rs:346
+#: crates/desk-ui/src/undo_names.rs:347
 msgid "Label Size"
 msgstr "लेबल आकार"
 
-#: crates/desk-ui/src/undo_names.rs:347
+#: crates/desk-ui/src/undo_names.rs:348
 msgid "Move Pages"
 msgstr "पृष्ठ ले जाएँ"
 
-#: crates/desk-ui/src/undo_names.rs:348
+#: crates/desk-ui/src/undo_names.rs:349
 msgid "Move Sections"
 msgstr "खंड ले जाएँ"
 
-#: crates/desk-ui/src/undo_names.rs:350
+#: crates/desk-ui/src/undo_names.rs:351
 msgid "Object Style"
 msgstr "वस्तु शैली"
 
-#: crates/desk-ui/src/undo_names.rs:352
+#: crates/desk-ui/src/undo_names.rs:353
 msgid "Paste Pages"
 msgstr "पृष्ठ चिपकाएँ"
 
-#: crates/desk-ui/src/undo_names.rs:353
+#: crates/desk-ui/src/undo_names.rs:354
 msgid "Paste Sections"
 msgstr "खंड चिपकाएँ"
 
-#: crates/desk-ui/src/undo_names.rs:354
+#: crates/desk-ui/src/undo_names.rs:355
 msgid "Reapply Defaults"
 msgstr "डिफ़ॉल्ट फिर से लागू करें"
 
-#: crates/desk-ui/src/undo_names.rs:355
+#: crates/desk-ui/src/undo_names.rs:356
 msgid "Reset Text and Object Handles"
 msgstr "टेक्स्ट और वस्तु हैंडल रीसेट करें"
 
-#: crates/desk-ui/src/undo_names.rs:357
+#: crates/desk-ui/src/undo_names.rs:358
 msgid "Text Direction"
 msgstr "टेक्स्ट की दिशा"
 
-#: crates/desk-ui/src/undo_names.rs:360
+#: crates/desk-ui/src/undo_names.rs:361
 msgid "Update Style"
 msgstr "शैली अपडेट करें"
 
 #. Translators: {action} is the name of the change, with its first
 #. letter made small; write {Action} instead to keep its capital,
 #. as German nouns do.
-#: crates/desk-ui/src/undo_names.rs:414
+#: crates/desk-ui/src/undo_names.rs:415
 msgid "_Undo {action}"
 msgstr "{action} पूर्ववत करें (_U)"
 
-#: crates/desk-ui/src/undo_names.rs:415
+#: crates/desk-ui/src/undo_names.rs:416
 msgid "_Undo"
 msgstr "पूर्ववत करें (_U)"
 
 #. Translators: as for "_Undo {action}".
-#: crates/desk-ui/src/undo_names.rs:423
+#: crates/desk-ui/src/undo_names.rs:424
 msgid "_Redo {action}"
 msgstr "{action} फिर से करें (_R)"
 
-#: crates/desk-ui/src/undo_names.rs:424
+#: crates/desk-ui/src/undo_names.rs:425
 msgid "_Redo"
 msgstr "फिर से करें (_R)"
 

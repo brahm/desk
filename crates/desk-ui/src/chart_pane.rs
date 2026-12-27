@@ -15,6 +15,9 @@ mod axis_tab_test;
 mod chart_tab;
 #[cfg(test)]
 mod chart_tab_test;
+mod colors;
+#[cfg(test)]
+mod colors_test;
 mod controls;
 #[cfg(test)]
 mod lists_test;
@@ -35,7 +38,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::chart::{Chart, ChartKind, ChartPart, ChartText, Collection, DataSetName};
+use desk_model::chart::{Chart, ChartKind, ChartPart, ChartText, DataSetName};
 
 use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
@@ -75,14 +78,6 @@ const TEXT_PARTS: [&str; 5] = [
     n_("Category Axis"),
 ];
 
-const COLLECTIONS: [&str; 5] = [
-    n_("Default"),
-    n_("Pastel"),
-    n_("Gray"),
-    n_("Gradients"),
-    n_("Textures"),
-];
-
 /// The groups of the tabs of a selected chart.
 pub struct ChartGroups {
     /// The chart styles in view, with Copy, Paste and Create (W080).
@@ -95,7 +90,7 @@ pub struct ChartGroups {
     editor: EditorOf,
     chart: rows::Group,
     /// What the kind of chart has, from the 3D scene down.
-    kind_groups: [rows::Group; 6],
+    kind_groups: [rows::Group; 7],
     /// The rows of one axis at a time.
     axis_groups: [rows::Group; 9],
     /// The list of the series, or of the slices of a pie, first in the tab of
@@ -133,7 +128,6 @@ pub struct ChartGroups {
     title: rows::EntryRow,
     pub(crate) caption: rows::SwitchRow,
     legend: rows::SwitchRow,
-    colors: rows::ComboRow,
     share_x: rows::SwitchRow,
     /// The button that opens the data, off for a chart of cells.
     data: rows::ActionRow,
@@ -164,7 +158,6 @@ impl ChartGroups {
         // A line of text below the chart (PXV-24).
         let caption = switch(n_("Caption"));
         let legend = switch(n_("Legend"));
-        let colors = combo(n_("Chart Colors"), &COLLECTIONS);
         // The shapes of Pages 15.4 (W141, W142).
         let share_x = switch(n_("Share X Values"));
         let edit = gtk::Button::builder()
@@ -187,7 +180,6 @@ impl ChartGroups {
         chart.add(&legend);
         chart.add(&caption);
         chart.add(&chart_tab::border(&controls_of));
-        chart.add(&colors);
         chart.add(&share_x);
         chart.add(&three_d);
         // Chart Font (GRF-08): the font, style, color and size of the
@@ -323,7 +315,6 @@ impl ChartGroups {
             title,
             caption,
             legend,
-            colors,
             share_x,
             data,
             updating: Cell::new(false),
@@ -593,7 +584,7 @@ impl ChartGroups {
                 }
             }
         };
-        let combos: [(&rows::ComboRow, &'static str, Change); 5] = [
+        let combos: [(&rows::ComboRow, &'static str, Change); 4] = [
             (&self.controls, "Interactive Chart", |this, c| {
                 if let Some(i) = c.interactive.as_mut() {
                     i.buttons_only = this.controls.selected() == 1;
@@ -619,11 +610,6 @@ impl ChartGroups {
             (&self.kind, "Chart Type", |this, c| {
                 if let Some(kind) = ChartKind::ALL.get(this.kind.selected() as usize) {
                     c.set_kind(*kind, &tr("Size"));
-                }
-            }),
-            (&self.colors, "Chart Colors", |this, c| {
-                if let Some(collection) = Collection::ALL.get(this.colors.selected() as usize) {
-                    c.apply_collection(*collection);
                 }
             }),
         ];

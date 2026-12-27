@@ -334,7 +334,7 @@ impl Drop for ReadyFills {
 }
 
 /// The title of a part of the popover.
-fn small(title: &str) -> gtk::Label {
+pub(crate) fn small(title: &str) -> gtk::Label {
     gtk::Label::builder()
         .label(title)
         .xalign(0.0)
@@ -389,7 +389,8 @@ fn gradients() -> Vec<(Fill, String)> {
     GRADIENTS.into_iter().filter_map(gradient).collect()
 }
 
-fn textures() -> Vec<(Fill, String)> {
+/// The textures of Desk with their names.
+pub(crate) fn textures() -> Vec<(Fill, String)> {
     let fill = |(name, color, lines): (&str, Rgba, Lines)| {
         let fill = Fill::Image {
             picture: texture(color, lines)?,

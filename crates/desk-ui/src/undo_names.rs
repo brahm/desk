@@ -297,6 +297,7 @@ const NAMES: &[&str] = &[
     n_("Move to Section Master"),
     n_("Note Mark"),
     n_("Note Text"),
+    n_("Opacity"),
     n_("Outline"),
     n_("Page Setup"),
     n_("Paragraph Background"),
