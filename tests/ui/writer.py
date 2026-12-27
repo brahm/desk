@@ -4422,21 +4422,10 @@ def tables_and_charts(work):
         # table of their own, and leave theirs, as Pages 15.4 moves them
         # (TAB-26, PXV-17).
         type_text("7")
-        field = wait_for(
-            "the field over the cell",
-            lambda: next(
-                (
-                    n
-                    for n in walk(app)
-                    if n.get_role() in (Atspi.Role.TEXT, Atspi.Role.ENTRY)
-                    and showing(n)
-                    and text_of(n) == "7"
-                ),
-                None,
-            ),
-        )
-        box = extents(field)
-        press("Return", "Up")
+        # The text of a cell is typed in the document itself.
+        wait_for("the text of the cell", lambda: text_of(document).strip() == "7")
+        box = Atspi.Text.get_character_extents(document, 0, Atspi.CoordType.WINDOW)
+        press("Tab", "shift+Tab")
         geometry = subprocess.run(
             ["xdotool", "search", "--name", name, "getwindowgeometry", "--shell"],
             capture_output=True,
@@ -4444,11 +4433,12 @@ def tables_and_charts(work):
             check=True,
         ).stdout
         window = dict(line.split("=", 1) for line in geometry.split() if "=" in line)
-        x = int(window["X"]) + box.x + box.width // 2
-        y = int(window["Y"]) + box.y + box.height // 2
+        # The cell goes on to the right of its text, and below it.
+        x = int(window["X"]) + box.x + 3 * box.height
+        y = int(window["Y"]) + box.y + box.height
         subprocess.run(["xdotool", "mousemove", "--sync", str(x), str(y), "mousedown", "1"], check=True)
         for step in range(1, 11):
-            subprocess.run(["xdotool", "mousemove", "--sync", str(x), str(y - step * 16)], check=True)
+            subprocess.run(["xdotool", "mousemove", "--sync", str(x), str(y - step * 13)], check=True)
             time.sleep(0.05)
         subprocess.run(["xdotool", "mouseup", "1"], check=True)
         time.sleep(0.5)

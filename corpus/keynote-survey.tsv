@@ -1266,12 +1266,12 @@ KS-1229	Keys: Tables	Copy cell style	Option-Cmd-C	In	KOBJ-05 KTAB-06 S085	mapped
 KS-1230	Keys: Tables	Paste cell style	Option-Cmd-V	In	KOBJ-05 KTAB-06 S085	mapped	C3	Ctrl+Alt+V	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 KS-1231	Keys: Tables	Paste and preserve the style of the destination cell	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	-	by decision	rule	-	Desk has one command for the two (D-055)
 KS-1232	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1233	Keys: Tables	Edit a cell	Select a cell, then press Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1233	Keys: Tables	Edit a cell	Select a cell, then press Return	In	KTAB-05 S123	mapped	C4	Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 KS-1234	Keys: Tables	Highlight the row and column for a cell	Press Option as you move over a cell	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
 KS-1235	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1236	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1237	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
-KS-1238	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1238	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	KTAB-05 S123	mapped	C4	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 KS-1239	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1240	Keys: Tables	Move the selected table one point	Press an arrow key	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1241	Keys: Tables	Move the selected table ten points	Press Shift and an arrow key	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
@@ -1283,9 +1283,9 @@ KS-1246	Keys: Tables	Select the cell above	Shift-Return	In	KTAB-05 S123	mapped	C
 KS-1247	Keys: Tables	Select the cell to the left, right, up, or down	Press an arrow key (from a selected cell)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1248	Keys: Tables	Extend the cell selection by one cell	Press Shift and an arrow key (from a selected cell)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1249	Keys: Tables	Select the parent of the current selection	Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1250	Keys: Tables	Insert a tab when editing text or a formula	Option-Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1251	Keys: Tables	Insert a line break (soft return) when editing text in a cell	Shift-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1252	Keys: Tables	Insert a paragraph break (hard return) when editing text in a cell	Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1250	Keys: Tables	Insert a tab when editing text or a formula	Option-Tab	In	KTAB-05 S123	mapped	C4	Ctrl+Tab in a cell; Tab in the field of a formula goes to the next cell	moved	test	-	B-317-text-of-cells AC-10 (D-211). GNOME takes Alt+Tab
+KS-1251	Keys: Tables	Insert a line break (soft return) when editing text in a cell	Shift-Return	In	KTAB-05 S123	mapped	C4	Shift+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
+KS-1252	Keys: Tables	Insert a paragraph break (hard return) when editing text in a cell	Return	In	KTAB-05 S123	mapped	C4	Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 KS-1253	Keys: Tables	Open the Formula Editor for the selected nonformula cell	Equal Sign (=)	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
 KS-1254	Keys: Tables	Open the Formula Editor for the cell containing a formula or formatted number	Double-click or Option-Return	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
 KS-1255	Keys: Tables	In the Formula Editor, save changes	Return or Tab	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-

@@ -248,7 +248,7 @@ NS-0214	Format	Remove Watermarks	-	Out	T199	-	-	-	out	rule	-	New in 16.0: the wa
 NS-0215	Format	Copy Style	Option-Cmd-C	In	NTAB-10 NEST-04 T069	mapped	C4	Copy Style (Ctrl+Alt+C), in the context menu and in Search Commands	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 NS-0216	Format	Paste Style	Option-Cmd-V	In	NTAB-10 NEST-04 T069	mapped	C4	Paste Style (Ctrl+Alt+V), in the context menu and in Search Commands	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 NS-0217	Format	Conditional Highlighting…	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, with Ctrl+K, and the kinds in Link To of the popover (B-169 AC-13). A cell links all of its text (AC-15, D-174)
+NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, with Ctrl+K, and the kinds in Link To of the popover (B-169 AC-13). In a cell it links the text selected while the cell is edited (B-317-text-of-cells AC-16, D-211)
 NS-0219	Format	Edit Link	Cmd-K	In	NOBJ-06 T154	mapped	C3	Context menu > Edit Link…	same	test	-	B-169 AC-13
 NS-0220	Format	Remove Link	-	In	NOBJ-06 T154	mapped	C3	Context menu > Remove Link	same	test	-	B-169 AC-13
 NS-0221	Format	Phonetic Guide Text…	-	In	NXVI-64 T148	added	C3	Phonetic Guide…, in the context menu of the text and in Search Commands	differs	test	B-326	Run on 17 December with Japanese among the languages of the system, on the text of a cell: a popover with a field that holds the reading proposed, a list of four readings (hiragana, katakana, the text itself and one in what looks like bopomofo) and Remove Phonetic Guide Text. The guide shows in small type over the text. In Desk it goes over the text of boxes, shapes, captions and notes; the text of cells is B-326 (C4)
@@ -1408,7 +1408,7 @@ NS-1334	Guide: text	Format text into columns	-	In	NOBJ-02 NVMI-03 T142	mapped	C3
 NS-1335	Guide: text	Format lists	-	In	NOBJ-04 T141	mapped	C3	Text tab > Bullets & Numbering	same	test	-	B-125 AC-29 to AC-35
 NS-1336	Guide: text	Add and edit equations	-	In	NOBJ-14 NXVI-67 T153	added	C2	Insert > Equation…, and a double click to edit it	same	test	-	W104
 NS-1337	Guide: text	Add a highlight effect to text	-	In	NXVI-59 T134	added	C3	Text tab > Advanced Options > Character Background	same	test	-	-
-NS-1338	Guide: text	Add links	-	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; popover of the link	differs	test	B-317	B-169 AC-8 to AC-18. A part of the text of a cell links in C4
+NS-1338	Guide: text	Add links	-	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; popover of the link	same	test	-	B-169 AC-8 to AC-18, and in the text of a cell B-317-text-of-cells AC-16 (D-211)
 NS-1339	Guide: text	Add borders and rules (lines) to separate text	-	In	NXVI-60 T140	added	C3	Layout tab > Background and Borders > Border and Sides	same	test	-	B-125-text-panes AC-13 and AC-14 (D-181)
 NS-1340	Guide: objects	Add an image; Edit an image	-	In	NOBJ-09 NXVI-69 T155 T156 T157	added	C2	Insert > Choose…, the Media button, a drag and a paste; the Image tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-1341	Guide: objects	Add an image gallery	-	In	NXVI-68 T158	added	C2	Insert > Image Gallery, and the Gallery tab	same	test	-	B-124-images AC-22 to AC-25
@@ -1685,7 +1685,7 @@ NS-1611	Keys: Tables	Set the number of stars for a selected star rating cell	0, 
 NS-1612	Keys: Tables	Set the value for a slider in a selected cell	Type a value that’s within the slider range	In	NCEL-18 T088	mapped	C4	-	planned	rule	-	-
 NS-1613	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
 NS-1614	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	NCEL-02 T140	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
-NS-1615	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
+NS-1615	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	NCEL-01 T074	mapped	C4	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 NS-1616	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
 NS-1617	Keys: Tables	Move the selected table one point	Press an arrow key	In	NTAB-08 T171	mapped	C2	An arrow key	same	test	-	b124_t172_s111_s112 of editing/objects.rs
 NS-1618	Keys: Tables	Move the selected table ten points	Press Shift and an arrow key	In	NTAB-08 T171	mapped	C2	Shift and an arrow key	same	test	-	b124_t172_s111_s112 of editing/objects.rs
@@ -1697,9 +1697,9 @@ NS-1623	Keys: Tables	Select the cell above	Shift-Return	In	NTAB-14 T075	mapped	C
 NS-1624	Keys: Tables	Select the cell to the left, right, up, or down	Press an arrow key (from a selected cell)	In	NTAB-14 T074	mapped	C4	The arrow keys	same	test	-	-
 NS-1625	Keys: Tables	Extend the cell selection by one cell	Press Shift and an arrow key (from a selected cell)	In	NTAB-13 T074	mapped	C4	Shift and an arrow key	same	test	-	-
 NS-1626	Keys: Tables	Select the parent of the current selection	Cmd-Return	In	NTAB-13 T074	mapped	C4	Escape selects the table, then nothing	moved	test	B-137	-
-NS-1627	Keys: Tables	Insert a tab when editing text or a formula	Option-Tab	In	NCEL-02 T074	mapped	C4	-	planned	rule	-	-
-NS-1628	Keys: Tables	Insert a line break (soft return) when editing text in a cell	Shift-Option-Return	In	NCEL-02 T074	mapped	C4	-	planned	rule	-	-
-NS-1629	Keys: Tables	Insert a paragraph break (hard return) when editing text in a cell	Option-Return	In	NCEL-02 T074	mapped	C4	-	planned	rule	-	-
+NS-1627	Keys: Tables	Insert a tab when editing text or a formula	Option-Tab	In	NCEL-02 T074	mapped	C4	Ctrl+Tab in a cell; Tab in the field of a formula goes to the next cell	moved	test	-	B-317-text-of-cells AC-10 (D-211). GNOME takes Alt+Tab
+NS-1628	Keys: Tables	Insert a line break (soft return) when editing text in a cell	Shift-Option-Return	In	NCEL-02 T074	mapped	C4	Shift+Alt+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
+NS-1629	Keys: Tables	Insert a paragraph break (hard return) when editing text in a cell	Option-Return	In	NCEL-02 T074	mapped	C4	Alt+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 NS-1630	Keys: Tables	Open the Formula Editor with the contents of the selected cell	Ctrl-=	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-
 NS-1631	Keys: Tables	Convert the formula in the open Formula Editor to text	Ctrl-=	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-
 NS-1632	Keys: Tables	Open the empty Formula Editor	=	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-

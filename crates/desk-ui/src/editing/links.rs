@@ -530,8 +530,8 @@ impl TextEditor {
     /// link at the cursor, selected, to name its place in the Inspector
     /// (EST-25).
     pub fn insert_link(&self) {
+        // Whole cells do not link: the text of one does, while it is edited.
         if self.selected_cells().is_some() {
-            self.insert_cell_links();
             return;
         }
         // Selected objects get a link that the popover of the link then

@@ -353,7 +353,13 @@ impl TextEditor {
     /// under the pointer (B-168 AC-12).
     pub fn select_object_at(&self, x: f64, y: f64) -> bool {
         // In the text of a box, a header or a note, the click stays in
-        // that text.
+        // that text, and in a cell when it is in that cell.
+        if self.types_in_cell()
+            && let Some((page, px, py)) = self.view.page_at(x, y)
+            && !self.in_typed_cell(page, px as f32, py as f32)
+        {
+            self.close_cell_editor(true);
+        }
         if self.story().is_some() {
             return false;
         }
@@ -444,9 +450,13 @@ impl TextEditor {
                 // The table of a sheet has its reference tabs.
                 _ if cells => {}
                 _ => {
-                    for &id in &state.objects {
+                    let typed = state.typed_cell().map(|visit| visit.cells().id);
+                    for id in state.objects.iter().copied().chain(typed) {
                         if let Some((page, placed)) = find(&state.layout, id) {
                             let mut marked = mark(page, &placed);
+                            if typed.is_some() {
+                                marked.handles.clear();
+                            }
                             // Its points show in place of its frame.
                             if edited.contains(&id) {
                                 marked.points = true;
@@ -490,6 +500,23 @@ impl TextEditor {
                             }
                             marks.push(marked);
                         }
+                    }
+                    // The cell whose text is being edited has a frame too.
+                    let cells = state.typed_cell().map(|visit| visit.cells());
+                    if let Some(at) =
+                        cells.and_then(|c| super::tables::cells_rect(&state.layout, c))
+                    {
+                        marks.push(ObjectMark {
+                            page: at.page,
+                            closed: true,
+                            outline: vec![
+                                (at.x0, at.y0),
+                                (at.x1, at.y0),
+                                (at.x1, at.y1),
+                                (at.x0, at.y1),
+                            ],
+                            ..ObjectMark::default()
+                        });
                     }
                     if state.connection_lines {
                         marks.extend(connection_marks(&document, &state.layout, &state.objects));

@@ -17,7 +17,7 @@ impl TextEditor {
 
     /// The table style that the selected table looks like, if any.
     pub fn current_table_style(&self) -> Option<StyleId> {
-        let (table, _) = self.table_selection()?;
+        let (table, _) = self.table_shown(true)?;
         let look = TableLook::of(&table);
         self.document().table_styles().matching(&look).map(|s| s.id)
     }
@@ -33,6 +33,7 @@ impl TextEditor {
     /// Adds a table style with the look of the selected table, after the
     /// others, as Create Table Style does.
     pub fn create_table_style(&self) {
+        self.leave_cell_for_change();
         if self.table_selection().is_none() {
             return;
         }

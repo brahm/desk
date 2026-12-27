@@ -415,6 +415,14 @@ impl PlacedObject {
         self.children.iter().map(show).collect()
     }
 
+    /// The lines of a cell of this table, where the page shows them.
+    pub fn cell_lines(&self, cell: (u32, u32)) -> Option<Vec<PlacedLine>> {
+        let mut cells = self.table.as_ref()?.cells.iter();
+        let mut lines = cells.find(|c| (c.row, c.col) == cell)?.lines.clone();
+        crate::tables::shift(&mut lines, self.x, self.y);
+        Some(lines)
+    }
+
     /// This object, or the one inside it, in a group at any depth, with an
     /// identifier.
     pub fn inner_mut(&mut self, id: desk_model::NodeId) -> Option<&mut Self> {
@@ -1607,8 +1615,17 @@ fn lay_out_text_within(
         ObjectKind::Table(table) => {
             let locale = document.locale();
             let values = placed.numbers.values();
-            let now = desk_model::table::now();
-            let laid = crate::lay_out_table(document, table, system, &locale, now, &values);
+            let laid = match crate::tables::edited_cell(placed.object.id) {
+                Some(edited) => {
+                    let known = (&locale, &*edited.values);
+                    let edited = Some(&*edited);
+                    crate::tables::lay_out_typed(document, table, system, known, &values, edited)
+                }
+                None => {
+                    let now = desk_model::table::now();
+                    crate::lay_out_table(document, table, system, &locale, now, &values)
+                }
+            };
             // The objects in the lines of its cells, on the page where
             // the cells put them (W106).
             placed.inline = Vec::new();

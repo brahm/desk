@@ -224,7 +224,7 @@ impl TextEditor {
     /// cursor. Objects selected take none.
     pub(super) fn type_text(&self, text: &str) {
         if !self.type_in_cell(text) && !self.has_selected_objects() {
-            self.replace_selection("Typing", text);
+            self.type_in_text(text);
         }
     }
 
@@ -273,6 +273,9 @@ impl TextEditor {
             ) && this.instant_alpha_on()
             {
                 this.stop_instant_alpha();
+                return glib::Propagation::Stop;
+            }
+            if this.cell_text_key(key, modifiers) {
                 return glib::Propagation::Stop;
             }
             // Ctrl+Return leaves the text of a box too, as Command does it

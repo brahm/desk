@@ -23,6 +23,7 @@ impl TextEditor {
     /// Keeps a custom format, in place of the one at `index` or after the
     /// others, and gives it to the selected cells.
     pub fn save_custom_format(&self, index: Option<usize>, format: CustomFormat) {
+        self.leave_cell_for_change();
         let Some((table, area)) = self.table_selection() else {
             return;
         };

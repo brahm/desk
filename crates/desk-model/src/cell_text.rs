@@ -9,13 +9,13 @@ use std::hash::{Hash, Hasher};
 use std::ops::Range;
 use std::sync::{Arc, LazyLock};
 
-use desk_table::{Area, CellText, Content, HAlign, Rgba, TableStyle};
+use desk_table::{Area, Cell, CellText, Content, HAlign, Rgba, TableStyle};
 
 use crate::text::is_paragraph_separator;
 use crate::{
     Alignment, CharAttrs, CharFormat, Direction, Document, Edit, FontWeight, Length, LineSpacing,
     LineStyle, ModelError, NodeId, ObjectKind, ParaAttrs, ParaFormat, Paragraph, Position, Run,
-    StyleId, Styles, Table, TextStyling,
+    StyleId, Styles, Table, TextStyling, Tracking,
 };
 
 /// The paragraph style that a paragraph of a cell has while it looks as the
@@ -398,7 +398,169 @@ impl Document {
     }
 }
 
+/// Paragraphs with a change made to the look of each of their runs.
+fn with_letters(paragraphs: &[Paragraph], change: impl Fn(&mut CharAttrs)) -> Vec<Paragraph> {
+    (paragraphs.iter())
+        .map(|p| {
+            let runs = p.runs().map(|run| {
+                let mut run = run.clone();
+                change(&mut run.attrs);
+                run
+            });
+            Paragraph::from_runs(p.id(), p.style(), p.attrs().clone(), runs)
+                .expect("runs keep their text")
+        })
+        .collect()
+}
+
+/// Where all of the text of some paragraphs links to, when it is one place.
+fn whole_link(paragraphs: &[Paragraph]) -> Option<Arc<str>> {
+    let runs = paragraphs.iter().flat_map(Paragraph::runs);
+    let mut links = runs.map(|run| run.attrs.link.as_ref()?.as_ref());
+    let first = links.next()??;
+    links.all(|link| link == Some(first)).then(|| first.clone())
+}
+
+impl Document {
+    /// The paragraphs of the text of a cell. A number, a date and the like
+    /// are the text that would be typed for them, and a formula, which is
+    /// edited by itself, none.
+    pub(crate) fn cell_paragraphs(&self, id: NodeId, row: u32, col: u32) -> Vec<Paragraph> {
+        let Some(ObjectKind::Table(table)) = self.objects().get(id).map(|object| &object.kind)
+        else {
+            return Vec::new();
+        };
+        match table.get(row, col).map(|cell| &cell.content) {
+            Some(Content::Text(text)) => text.paragraphs().to_vec(),
+            None | Some(Content::Empty | Content::Formula(_)) => Vec::new(),
+            Some(_) => {
+                let typed = table.source_text(row, col, &self.locale());
+                RichText::Plain(typed).paragraphs().to_vec()
+            }
+        }
+    }
+
+    /// A copy of the document whose body is the text of a cell of a table in
+    /// its look, to type in it with the tools of the body, and which
+    /// [`Edit::type_cell`] writes back. None when `id` is no table with that
+    /// cell.
+    pub fn with_cell_text(&self, id: NodeId, row: u32, col: u32) -> Option<Document> {
+        let ObjectKind::Table(table) = &self.objects().get(id)?.kind else {
+            return None;
+        };
+        let sample = cell_sample(&table.get(row, col)?.style);
+        let mut paragraphs = self.cell_paragraphs(id, row, col);
+        if paragraphs.is_empty() {
+            paragraphs = RichText::Plain(String::new()).paragraphs().to_vec();
+        }
+        if let Some(link) = table.get(row, col)?.linked() {
+            let whole = CharAttrs {
+                link: Some(Some(link.clone())),
+                ..CharAttrs::default()
+            };
+            paragraphs = with_letters(&paragraphs, |attrs| attrs.merge(&whole));
+        }
+        let mut document = self.clone();
+        let text = spread(&sample, &paragraphs, Some(self.styles()));
+        let text = text.into_iter().map(|p| p.with_id(document.new_id()));
+        let text = text.collect();
+        document = document.with_body(text);
+        let (lines, letters) = table_look(&table.style, table.options.right_to_left);
+        document.styles = document.styles.with_cell_look(lines, letters);
+        // The change that is tracked is that of the cell.
+        document.text_settings.tracking = Tracking::Off;
+        Some(document)
+    }
+}
+
 impl Edit {
+    /// Changes a cell of a table.
+    pub(crate) fn change_cell(
+        &mut self,
+        id: NodeId,
+        row: u32,
+        col: u32,
+        change: impl FnOnce(&mut Cell<RichText>),
+    ) -> Result<(), ModelError> {
+        let unknown = ModelError::UnknownObject(id);
+        let mut object = self.document().objects().get(id).cloned().ok_or(unknown)?;
+        match &mut object.kind {
+            ObjectKind::Table(table) if table.get(row, col).is_some() => {
+                change(Arc::make_mut(table).cell_mut(row, col));
+            }
+            _ => return Err(ModelError::UnknownObject(id)),
+        }
+        if self.document().objects().get(id) == Some(&object) {
+            return Ok(());
+        }
+        self.replace_object(object)
+    }
+
+    /// Writes the text of a cell as `copy`, made by
+    /// [`Document::with_cell_text`], has it now, and gives it. `was` is the
+    /// cell before anything was typed in it: a text that is what it held
+    /// leaves the cell with that, and another that reads as a number, a date
+    /// or a formula makes the cell one, by the format that it had
+    /// (B-317-text-of-cells AC-11). A text that links whole to one place
+    /// makes the cell link there, and `address` says where one with no link
+    /// links to, when all that it holds is an address.
+    pub fn type_cell(
+        &mut self,
+        id: NodeId,
+        (row, col): (u32, u32),
+        was: &Cell<RichText>,
+        copy: &Document,
+        address: impl FnOnce(&str) -> Option<Arc<str>>,
+    ) -> Result<RichText, ModelError> {
+        let linked: Vec<Paragraph> = copy.body().iter().cloned().collect();
+        if crate::captions::holds_marks(&linked) {
+            return Err(ModelError::InvalidText);
+        }
+        let mut settings = copy.clone();
+        settings.styles.remove(CELL_STYLE);
+        settings.text_settings = self.document().text_settings().clone();
+        self.adopt_document_settings(&settings)?;
+        let locale = self.document().locale();
+        let typed = |table: &Table, paragraphs: &[Paragraph]| {
+            let look = table_look(&table.style, table.options.right_to_left);
+            gather(&cell_sample(&was.style), paragraphs, &look)
+        };
+        let object = self.document().objects().get(id);
+        let Some(ObjectKind::Table(table)) = object.map(|object| &object.kind) else {
+            return Err(ModelError::UnknownObject(id));
+        };
+        let mut link = whole_link(&linked);
+        let mut text = match &link {
+            Some(_) => typed(table, &with_letters(&linked, |attrs| attrs.link = None)),
+            None => typed(table, &linked),
+        };
+        let plain = text.plain();
+        // What the cell held, typed in a table of its own.
+        let mut one = Table::new(1, 1);
+        *one.cell_mut(0, 0) = was.clone();
+        let before = one.source_text(0, 0, &locale);
+        if plain.is_empty() {
+            one.cell_mut(0, 0).content = Content::Empty;
+        } else if !text.is_plain() {
+            one.cell_mut(0, 0).content = Content::Text(text.clone());
+        } else if one.source_text(0, 0, &locale) != plain {
+            one.type_text(0, 0, &plain, &locale);
+        }
+        if link.is_some() && !matches!(one.cell(0, 0).content, Content::Text(_)) {
+            // A number that links is a text, as one with a look of its own.
+            text = typed(table, &linked);
+            one.cell_mut(0, 0).content = Content::Text(text.clone());
+            link = None;
+        } else if link.is_none() && text.is_plain() && one.source_text(0, 0, &locale) != before {
+            link = address(&plain);
+        }
+        let now = one.cell(0, 0).clone();
+        self.change_cell(id, row, col, |cell| {
+            (cell.content, cell.format, cell.link) = (now.content, now.format, link);
+        })?;
+        Ok(text)
+    }
+
     /// Changes the looks of some cells of a table with the tools of the body,
     /// given the start and the end of [`Document::with_cells`]: what is set on
     /// the text of a cell goes to the look of the cell, and to the letters
@@ -960,5 +1122,118 @@ mod tests {
             .collect();
         let plain = Some(FontWeight::NORMAL);
         assert_eq!(runs, [("One\t", None), ("Two", plain)]);
+    }
+
+    /// Types `text` in the only cell of a table that held `cell`, over all of
+    /// it, and gives the cell after it.
+    fn typed(cell: Cell<RichText>, text: &str, link: Option<(usize, usize)>) -> Cell<RichText> {
+        let mut table = Table::new(1, 1);
+        *table.cell_mut(0, 0) = cell.clone();
+        let mut document = Document::new_spreadsheet("Sheet", "Table");
+        let id = document.objects().iter().next().unwrap().id;
+        let mut editor = crate::Editor::new(document.clone());
+        editor
+            .edit("Table", |edit| {
+                let mut object = edit.document().objects().get(id).unwrap().clone();
+                object.kind = ObjectKind::Table(Arc::new(table));
+                edit.replace_object(object)
+            })
+            .unwrap();
+        document = editor.document().clone();
+        let mut copy = crate::Editor::new(document.with_cell_text(id, 0, 0).unwrap());
+        copy.edit("Typing", |edit| {
+            let first = edit.document().body().get(0).unwrap();
+            let (start, end) = (
+                Position::new(first.id(), 0),
+                Position::new(first.id(), first.len()),
+            );
+            edit.insert_text(end, text)?;
+            edit.delete(start, end)?;
+            if let Some((from, to)) = link {
+                let at = |offset| Position::new(start.paragraph, offset);
+                edit.set_link(at(from), at(to), Some("https://a.org".into()))?;
+            }
+            Ok(())
+        })
+        .unwrap();
+        let address = |text: &str| (text == "b.org").then(|| "https://b.org".into());
+        let typed = editor.edit("Typing", |edit| {
+            edit.type_cell(id, (0, 0), &cell, copy.document(), address)
+        });
+        assert_eq!(typed.unwrap().plain(), text);
+        // Whatever it holds, the cell gives back the text typed.
+        let again = editor.document().with_cell_text(id, 0, 0).unwrap();
+        assert_eq!(again.body().get(0).unwrap().text(), text);
+        let ObjectKind::Table(table) = &editor.document().objects().get(id).unwrap().kind else {
+            panic!()
+        };
+        table.cell(0, 0).clone()
+    }
+
+    /// B-317-text-of-cells AC-11, AC-16.
+    #[test]
+    fn b317_a_text_typed_in_a_cell_is_what_it_reads_as() {
+        let empty = Cell::default;
+        let content = |text: &str, link| typed(empty(), text, link).content;
+        assert!(matches!(content("12", None), Content::Number(n) if n.0 == 12.0));
+        assert_eq!(content("Rice", None), Content::Text("Rice".into()));
+        assert_eq!(content("", None), Content::Empty);
+        // A text that is what the cell held leaves it as it was, as a text
+        // that reads as a number.
+        let digits = Cell {
+            content: Content::Text("12".into()),
+            ..empty()
+        };
+        assert_eq!(typed(digits.clone(), "12", None), digits);
+        // An address links, and so does a part of the text or all of it.
+        let site = typed(empty(), "b.org", None);
+        assert_eq!(site.link.as_deref(), Some("https://b.org"));
+        let whole = typed(empty(), "Site", Some((0, 4)));
+        assert_eq!(whole.link.as_deref(), Some("https://a.org"));
+        assert_eq!(whole.content, Content::Text("Site".into()));
+        let part = typed(empty(), "The site", Some((4, 8)));
+        assert_eq!(part.link, None);
+        assert!(matches!(part.content, Content::Text(text) if !text.is_plain()));
+        // Figures that link are a text.
+        let figures = typed(empty(), "12", Some((0, 2)));
+        assert!(matches!(figures.content, Content::Text(text) if text.plain() == "12"));
+        // The look of the cell stays its own.
+        let mut bold = Cell {
+            content: Content::Text("Old".into()),
+            ..empty()
+        };
+        let look = CharAttrs {
+            weight: Some(FontWeight::BOLD),
+            ..CharAttrs::default()
+        };
+        bold.style
+            .text
+            .change_letters(|letters| letters.merge(&look));
+        assert_eq!(typed(bold.clone(), "Rice", None).style, bold.style);
+        assert_eq!(
+            typed(bold, "Rice", None).content,
+            Content::Text("Rice".into())
+        );
+    }
+
+    #[test]
+    fn b317_actions_discarded_are_gone_for_undo_and_redo() {
+        let mut editor = crate::Editor::new(Document::new_word_processing());
+        let start = Position::new(editor.document().body().get(0).unwrap().id(), 0);
+        let write = |editor: &mut crate::Editor, text: &str| {
+            editor
+                .edit("Typing", |edit| edit.insert_text(start, text))
+                .unwrap();
+        };
+        write(&mut editor, "One");
+        let recorded = editor.recorded();
+        write(&mut editor, "Two");
+        write(&mut editor, "Three");
+        editor.discard_since(recorded).unwrap();
+        assert_eq!(editor.document().body().get(0).unwrap().text(), "One");
+        assert_eq!(
+            (editor.undo_name(), editor.redo_name()),
+            (Some("Typing"), None)
+        );
     }
 }

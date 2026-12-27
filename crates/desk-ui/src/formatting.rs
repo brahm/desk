@@ -348,7 +348,14 @@ impl Inspector {
         let [breaks, following] = more.groups();
         let [link, bookmarks, suggestions] = links.groups();
         let link_popover = link_popover(&[link]);
-        let arrange_pane = ArrangePane::new(editor.clone(), units, &link_popover);
+        // A change of the table leaves the cell being edited.
+        let of = editor.clone();
+        let outside: EditorOf = Rc::new(move || {
+            let editor = of()?;
+            editor.leave_cell_for_change();
+            Some(editor)
+        });
+        let arrange_pane = ArrangePane::new(outside, units, &link_popover);
         let arrange = || {
             let mut groups: Vec<gtk::Widget> = arrange_pane.groups().into_iter().cloned().collect();
             groups.insert(groups.len() - 1, placeholder.widget().clone().upcast());

@@ -309,8 +309,8 @@ impl TextEditor {
                 .flatten()
                 .filter(|_| state.story.is_none())
                 .map(|e| e.scope),
-            object: self.object_info(),
-            object_text: texts.iter().any(|text| text.has_text),
+            object: self.shown_info(),
+            object_text: state.typed_cell().is_some() || texts.iter().any(|text| text.has_text),
             texts: if texts.is_empty() {
                 let ranges = std::iter::once(&state.selection).chain(&state.others);
                 text_looks(document, ranges.map(Selection::ordered))

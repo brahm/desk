@@ -8,10 +8,10 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
-use desk_model::table::{CellText, Content, HAlign, Locale, VAlign};
+use desk_model::table::{CellText, Content, HAlign, Locale, VAlign, Values};
 use desk_model::{
     Alignment, CellStyle, CharAttrs, Document, FontWeight, LineStyle, NodeId, ParaAttrs, Paragraph,
-    Rgba, RichText, Run, Table, cell_sample, spread,
+    Rgba, RichText, Run, Styles, Table, cell_sample, spread,
 };
 use desk_text::{Column, FieldValues, ParagraphText, TextSystem};
 
@@ -34,6 +34,8 @@ pub struct CellLayout {
     pub lines: Vec<PlacedLine>,
     /// Where its text links to.
     pub link: Option<Arc<str>>,
+    /// How tall its text and its objects are, which its rows make room for.
+    content: f32,
     /// Whether its text does not fit and is cut, with the + mark shown
     /// in the corner (TAB-20).
     pub overflow: bool,
@@ -284,6 +286,325 @@ pub(crate) fn shift(lines: &mut [PlacedLine], dx: f32, dy: f32) {
     }
 }
 
+/// The text of a cell while it is typed. The rest of the table shows the
+/// values from before, as in Numbers 16.0, where a formula changes when the
+/// cursor leaves the cell it reads (B-317-text-of-cells AC-3).
+#[derive(Clone, Debug)]
+pub struct EditedCell {
+    /// The table.
+    pub table: NodeId,
+    /// The cell: its row and its column.
+    pub cell: (u32, u32),
+    /// Its text.
+    pub text: RichText,
+    /// The values of the table when the cursor went in.
+    pub values: Arc<Values>,
+    /// Whether the cell held a number then, which says where text aligned by
+    /// what it holds stands.
+    pub numeric: bool,
+}
+
+thread_local! {
+    static EDITED: RefCell<Option<Arc<EditedCell>>> = const { RefCell::new(None) };
+}
+
+/// Lays out a document with `layout` while the text of a cell is typed.
+pub fn with_edited_cell<T>(cell: Arc<EditedCell>, layout: impl FnOnce() -> T) -> T {
+    let was = EDITED.replace(Some(cell));
+    let out = layout();
+    EDITED.set(was);
+    out
+}
+
+/// The cell of a table whose text is typed, inside [`with_edited_cell`].
+pub(crate) fn edited_cell(table: NodeId) -> Option<Arc<EditedCell>> {
+    EDITED.with_borrow(|cell| cell.clone().filter(|cell| cell.table == table))
+}
+
+/// What the cells of a table are laid out by.
+struct Cells<'a> {
+    document: &'a Document,
+    table: &'a Table,
+    locale: &'a Locale,
+    values: &'a Values,
+    numbers: &'a FieldValues,
+    edited: Option<&'a EditedCell>,
+    /// The start edge of each column, and the end edge of the last.
+    cols: &'a [f32],
+    /// What the table sets for the letters of its cells.
+    letters: CharAttrs,
+    /// The styles of the document, with the look of the cells of the table.
+    styles: Styles,
+}
+
+/// The content of a cell laid out at its width, before the height of its
+/// rows is known.
+struct Prepared {
+    row: u32,
+    col: u32,
+    rows: u32,
+    lines: Vec<PlacedLine>,
+    depth: f32,
+    align: HAlign,
+    fill: Option<Rgba>,
+    symbol: Vec<PlacedLine>,
+    objects: Vec<(NodeId, f32, f32)>,
+    /// The room between the borders and the text.
+    pad: f32,
+}
+
+impl Prepared {
+    /// How tall the text and the objects are.
+    fn height(&self) -> f32 {
+        self.depth + objects_height(&self.objects, !self.lines.is_empty())
+    }
+}
+
+impl<'a> Cells<'a> {
+    fn new(
+        (document, table): (&'a Document, &'a Table),
+        locale: &'a Locale,
+        values: &'a Values,
+        numbers: &'a FieldValues,
+        edited: Option<&'a EditedCell>,
+        cols: &'a [f32],
+    ) -> Self {
+        let rtl = table.options.right_to_left;
+        let (lines, letters) = desk_model::table_look(&table.style, rtl);
+        Self {
+            document,
+            table,
+            locale,
+            values,
+            numbers,
+            edited,
+            cols,
+            styles: document.styles().with_cell_look(lines, letters.clone()),
+            letters,
+        }
+    }
+
+    /// The text being typed in a cell, if any is.
+    fn typed(&self, row: u32, col: u32) -> Option<&EditedCell> {
+        self.edited.filter(|edited| edited.cell == (row, col))
+    }
+
+    /// The width of a cell, or of the merged cells it is the first of.
+    fn width(&self, row: u32, col: u32) -> f32 {
+        let span = self.table.span(row, col);
+        self.cols[span.col_end() as usize] - self.cols[span.col as usize]
+    }
+
+    fn prepare(&self, r: u32, c: u32, system: &mut TextSystem) -> Prepared {
+        let Self {
+            document,
+            table,
+            styles,
+            ..
+        } = self;
+        let span = table.span(r, c);
+        let cell = table.cell(r, c);
+        let width = self.width(r, c);
+        let typed = self.typed(r, c);
+        let shown = table.shown(self.values, r, c, self.locale);
+        let rule = table.rule_style(self.values, r, c);
+        // Its look, with the rules over it.
+        let rule_attrs = rule_attrs(&rule, shown.red);
+        let mut look = cell.style.text.clone();
+        if !rule_attrs.is_empty() {
+            look.change_letters(|letters| letters.merge(&rule_attrs));
+        }
+        let sample = cell_sample(&CellStyle {
+            text: look.clone(),
+            ..cell.style.clone()
+        });
+        let letter = sample.runs().next().and_then(|run| run.style);
+        // Most cells set nothing but letters over the table.
+        let simple = look.is_of_letters();
+        let attrs = if simple {
+            let mut attrs = self.letters.clone();
+            attrs.merge(look.letters());
+            attrs
+        } else {
+            (styles.resolve_character(sample.style(), letter, look.letters())).into()
+        };
+        let text = match (typed, &cell.content) {
+            (Some(typed), _) => typed.text.clone(),
+            (None, Content::Text(text)) => text.clone(),
+            _ => shown.text.as_str().into(),
+        };
+        let numeric = typed.map_or(shown.numeric, |typed| typed.numeric);
+        // From right to left, the cells read from right to left, and
+        // text starts on the right and numbers end on the left
+        // (W139): those of the table, or the cell by its own look.
+        let stands = styles.resolve_paragraph(sample.style(), sample.attrs());
+        let direction = if table.options.right_to_left && sample.attrs().direction.is_none() {
+            desk_model::Direction::RightToLeft
+        } else {
+            stands.direction
+        };
+        let turned = direction == desk_model::Direction::RightToLeft;
+        let alignment = match (stands.alignment, numeric != turned) {
+            (Alignment::Auto, false) => Alignment::Left,
+            (Alignment::Auto, true) => Alignment::Right,
+            (alignment, _) => alignment,
+        };
+        let pad = table.inset(r, c) as f32 / 1000.0;
+        let inner = (width - 2.0 * pad).max(1.0);
+        let wrap = cell.style.wrap;
+        // Text that does not wrap has all the room it needs.
+        let (across, room) = if wrap {
+            (alignment, inner)
+        } else {
+            (Alignment::Left, 100_000.0)
+        };
+        let plain = text.plain();
+        let (lines, depth) = if plain.is_empty() && typed.is_none() {
+            (Vec::new(), 0.0)
+        } else if !(simple && text.is_plain()) {
+            // Paragraphs with looks of their own, or a cell with more
+            // than letters set (B-317).
+            let stands = ParaAttrs {
+                alignment: Some(across),
+                direction: Some(direction),
+                ..ParaAttrs::default()
+            };
+            let sample = sample.with_attrs(&stands);
+            let mut paragraphs = spread(&sample, &text.paragraphs(), Some(styles));
+            if !wrap {
+                paragraphs = paragraphs.iter().map(starts_at_side).collect();
+            }
+            let look = (styles, document.text_settings());
+            column_block(look, &paragraphs, room, self.numbers, system)
+        } else {
+            let lines = text_lines_in(document, &plain, &attrs, across, direction, room, system);
+            let depth = lines_height(&lines);
+            (lines, depth)
+        };
+        let symbol = match &shown.left_symbol {
+            Some(s) if typed.is_none() => {
+                text_lines(document, s, &attrs, Alignment::Left, inner, system)
+            }
+            _ => Vec::new(),
+        };
+        // The fill: the cell's own, its rules', alternating rows, or
+        // that of its part of the table (TAB-14, TAB-21, TAB-22).
+        let fill = rule.fill.or(table.background(r, c));
+        let objects = cell_objects(document, cell, inner);
+        Prepared {
+            row: r,
+            col: c,
+            rows: span.rows,
+            objects,
+            lines,
+            depth,
+            align: match alignment {
+                Alignment::Center => HAlign::Center,
+                Alignment::Right => HAlign::Right,
+                _ => HAlign::Left,
+            },
+            fill,
+            symbol,
+            pad,
+        }
+    }
+
+    /// Whether a cell holds something.
+    fn is_filled(&self, row: u32, col: u32) -> bool {
+        if let Some(edited) = self.typed(row, col) {
+            return !edited.text.plain().is_empty();
+        }
+        !self.table.cell(row, col).content.is_empty()
+            || *self.values.get(row, col) != desk_model::table::Value::Empty
+    }
+
+    /// Puts the content of a cell in its place, whose top and height are
+    /// given.
+    fn place(&self, mut p: Prepared, y: f32, h: f32) -> CellLayout {
+        let table = self.table;
+        let span = table.span(p.row, p.col);
+        let style = &table.cell(p.row, p.col).style;
+        let width = self.width(p.row, p.col);
+        // From right to left, each cell goes as far from the right edge as
+        // it would be from the left, with its text and objects (W139).
+        let mut x = self.cols[span.col as usize];
+        if table.options.right_to_left {
+            x = self.cols[self.cols.len() - 1] - x - width;
+        }
+        let pad = p.pad;
+        let inner_w = (width - 2.0 * pad).max(1.0);
+        let text_h = p.height();
+        let dy = match style.v_align {
+            VAlign::Top => pad,
+            VAlign::Middle => (h - text_h) / 2.0,
+            VAlign::Bottom => h - pad - text_h,
+        };
+        let mut overflow = false;
+        if style.wrap {
+            shift(&mut p.lines, x + pad, y + dy);
+        } else {
+            // Text that does not wrap runs into the empty cells beside
+            // it, or is cut with the + mark when they are not empty
+            // (TAB-20).
+            let natural = lines_width(&p.lines);
+            let dx = match p.align {
+                HAlign::Center => (inner_w - natural) / 2.0,
+                HAlign::Right => inner_w - natural,
+                _ => 0.0,
+            };
+            shift(&mut p.lines, x + pad + dx, y + dy);
+            if natural > inner_w {
+                let next = span.col_end() as usize;
+                let blocked =
+                    next >= table.cols() as usize || self.is_filled(span.row, next as u32);
+                // From right to left, text that starts on the right runs
+                // on to the left, into the next cell, and the cell before
+                // it is on the right (W139).
+                let back = if table.options.right_to_left {
+                    HAlign::Left
+                } else {
+                    HAlign::Right
+                };
+                overflow = blocked || p.align == back;
+            }
+        }
+        if text_h > h - pad {
+            overflow = true;
+        }
+        let symbol_h = lines_height(&p.symbol);
+        shift(&mut p.symbol, x + pad, y + (h - symbol_h).max(0.0) / 2.0);
+        // The objects under the text, each on its own line, set across
+        // as the text is.
+        let mut objects = Vec::with_capacity(p.objects.len());
+        let mut oy = y + dy + p.depth;
+        for (i, (id, w, oh)) in p.objects.iter().enumerate() {
+            if i > 0 || !p.lines.is_empty() {
+                oy += CELL_OBJECT_GAP;
+            }
+            let dx = match p.align {
+                HAlign::Center => (inner_w - w) / 2.0,
+                HAlign::Right => inner_w - w,
+                _ => 0.0,
+            };
+            objects.push((*id, (x + pad + dx.max(0.0), oy, *w, *oh)));
+            oy += oh;
+        }
+        let mut lines = p.lines;
+        lines.extend(p.symbol);
+        CellLayout {
+            row: p.row,
+            col: p.col,
+            rect: (x, y, width, h),
+            content: text_h,
+            fill: p.fill,
+            lines,
+            link: table.link(self.values, p.row, p.col).map(Into::into),
+            overflow,
+            objects,
+        }
+    }
+}
+
 /// Lays out a table: the heights of its rows, which grow to fit the text
 /// of their cells, and the text of each cell, with the values of its
 /// formulas, in its format and the locale.
@@ -296,6 +617,19 @@ pub fn lay_out_table(
     numbers: &FieldValues,
 ) -> TableLayout {
     let values = table.values(now, locale);
+    lay_out_typed(document, table, system, (locale, &values), numbers, None)
+}
+
+/// The same, with the values of the cells, and the text being typed in one
+/// of them.
+pub(crate) fn lay_out_typed(
+    document: &Document,
+    table: &Table,
+    system: &mut TextSystem,
+    (locale, values): (&Locale, &Values),
+    numbers: &FieldValues,
+    edited: Option<&EditedCell>,
+) -> TableLayout {
     let mut cols = vec![0.0f32];
     for c in 0..table.cols() {
         let last = *cols.last().unwrap_or(&0.0);
@@ -329,142 +663,13 @@ pub fn lay_out_table(
             name_outline = Some((0.0, 0.0, width, top - 2.0));
         }
     }
-    // The text of each visible cell, laid out at the width of its column
-    // or its merged columns.
-    struct Prepared {
-        row: u32,
-        col: u32,
-        rows: u32,
-        lines: Vec<PlacedLine>,
-        depth: f32,
-        width: f32,
-        align: HAlign,
-        numeric: bool,
-        valign: VAlign,
-        wrap: bool,
-        fill: Option<Rgba>,
-        symbol: Vec<PlacedLine>,
-        objects: Vec<(desk_model::NodeId, f32, f32)>,
-        /// The room between the borders and the text.
-        pad: f32,
-    }
+    let look = Cells::new((document, table), locale, values, numbers, edited, &cols);
     let mut prepared = Vec::new();
-    // What the table sets for its cells, and the styles that they resolve by.
-    let rtl = table.options.right_to_left;
-    let (lines_look, letters_look) = desk_model::table_look(&table.style, rtl);
-    let styles = document.styles();
-    let styles = styles.with_cell_look(lines_look, letters_look.clone());
     for r in 0..table.rows() {
         for c in 0..table.cols() {
-            if table.is_covered(r, c) {
-                continue;
+            if !table.is_covered(r, c) {
+                prepared.push(look.prepare(r, c, system));
             }
-            let span = table.span(r, c);
-            let cell = table.cell(r, c);
-            let width = cols[span.col_end() as usize] - cols[span.col as usize];
-            let shown = table.shown(&values, r, c, locale);
-            let rule = table.rule_style(&values, r, c);
-            // Its look, with the rules over it.
-            let rule_attrs = rule_attrs(&rule, shown.red);
-            let mut look = cell.style.text.clone();
-            if !rule_attrs.is_empty() {
-                look.change_letters(|letters| letters.merge(&rule_attrs));
-            }
-            let sample = cell_sample(&CellStyle {
-                text: look.clone(),
-                ..cell.style.clone()
-            });
-            let letter = sample.runs().next().and_then(|run| run.style);
-            // Most cells set nothing but letters over the table.
-            let simple = look.is_of_letters();
-            let attrs = if simple {
-                let mut attrs = letters_look.clone();
-                attrs.merge(look.letters());
-                attrs
-            } else {
-                (styles.resolve_character(sample.style(), letter, look.letters())).into()
-            };
-            let text = match &cell.content {
-                Content::Text(text) => text.clone(),
-                _ => shown.text.as_str().into(),
-            };
-            let numeric = shown.numeric;
-            // From right to left, the cells read from right to left, and
-            // text starts on the right and numbers end on the left
-            // (W139): those of the table, or the cell by its own look.
-            let stands = styles.resolve_paragraph(sample.style(), sample.attrs());
-            let direction = if rtl && sample.attrs().direction.is_none() {
-                desk_model::Direction::RightToLeft
-            } else {
-                stands.direction
-            };
-            let turned = direction == desk_model::Direction::RightToLeft;
-            let alignment = match (stands.alignment, numeric != turned) {
-                (Alignment::Auto, false) => Alignment::Left,
-                (Alignment::Auto, true) => Alignment::Right,
-                (alignment, _) => alignment,
-            };
-            let pad = table.inset(r, c) as f32 / 1000.0;
-            let inner = (width - 2.0 * pad).max(1.0);
-            let wrap = cell.style.wrap;
-            // Text that does not wrap has all the room it needs.
-            let (across, room) = if wrap {
-                (alignment, inner)
-            } else {
-                (Alignment::Left, 100_000.0)
-            };
-            let plain = text.plain();
-            let (lines, depth) = if plain.is_empty() {
-                (Vec::new(), 0.0)
-            } else if !(simple && text.is_plain()) {
-                // Paragraphs with looks of their own, or a cell with more
-                // than letters set (B-317).
-                let stands = ParaAttrs {
-                    alignment: Some(across),
-                    direction: Some(direction),
-                    ..ParaAttrs::default()
-                };
-                let sample = sample.with_attrs(&stands);
-                let mut paragraphs = spread(&sample, &text.paragraphs(), Some(&styles));
-                if !wrap {
-                    paragraphs = paragraphs.iter().map(starts_at_side).collect();
-                }
-                let look = (&styles, document.text_settings());
-                column_block(look, &paragraphs, room, numbers, system)
-            } else {
-                let lines =
-                    text_lines_in(document, &plain, &attrs, across, direction, room, system);
-                let depth = lines_height(&lines);
-                (lines, depth)
-            };
-            let symbol = match &shown.left_symbol {
-                Some(s) => text_lines(document, s, &attrs, Alignment::Left, inner, system),
-                None => Vec::new(),
-            };
-            // The fill: the cell's own, its rules', alternating rows, or
-            // that of its part of the table (TAB-14, TAB-21, TAB-22).
-            let fill = rule.fill.or(table.background(r, c));
-            let objects = cell_objects(document, cell, inner);
-            prepared.push(Prepared {
-                row: r,
-                col: c,
-                rows: span.rows,
-                objects,
-                lines,
-                depth,
-                width,
-                align: match alignment {
-                    Alignment::Center => HAlign::Center,
-                    Alignment::Right => HAlign::Right,
-                    _ => HAlign::Left,
-                },
-                numeric,
-                valign: cell.style.v_align,
-                wrap,
-                fill,
-                symbol,
-                pad,
-            });
         }
     }
     // Row heights: at least the height set, and enough for the text of
@@ -473,14 +678,13 @@ pub fn lay_out_table(
     let mut heights: Vec<f32> = (0..table.rows())
         .map(|r| table.height(r) as f32 / 1000.0)
         .collect();
-    let content_height = |p: &Prepared| p.depth + objects_height(&p.objects, !p.lines.is_empty());
     for p in prepared.iter().filter(|p| p.rows == 1) {
-        let need = content_height(p) + 2.0 * p.pad;
+        let need = p.height() + 2.0 * p.pad;
         let h = &mut heights[p.row as usize];
         *h = h.max(need);
     }
     for p in prepared.iter().filter(|p| p.rows > 1) {
-        let need = content_height(p) + 2.0 * p.pad;
+        let need = p.height() + 2.0 * p.pad;
         let span: f32 = heights[p.row as usize..(p.row + p.rows) as usize]
             .iter()
             .sum();
@@ -493,115 +697,64 @@ pub fn lay_out_table(
         let last = *rows.last().unwrap_or(&top);
         rows.push(last + h);
     }
-    let filled: Vec<Vec<bool>> = (0..table.rows())
-        .map(|r| {
-            (0..table.cols())
-                .map(|c| {
-                    let empty = table.cell(r, c).content.is_empty();
-                    !empty || *values.get(r, c) != desk_model::table::Value::Empty
-                })
-                .collect()
+    let cells = prepared
+        .into_iter()
+        .map(|p| {
+            let span = table.span(p.row, p.col);
+            let y = rows[span.row as usize];
+            let h = rows[span.row_end() as usize] - y;
+            look.place(p, y, h)
         })
         .collect();
-    let mut cells = Vec::with_capacity(prepared.len());
-    for mut p in prepared {
-        let span = table.span(p.row, p.col);
-        let x = cols[span.col as usize];
-        let y = rows[span.row as usize];
-        let h = rows[span.row_end() as usize] - y;
-        let pad = p.pad;
-        let inner_w = (p.width - 2.0 * pad).max(1.0);
-        let text_h = p.depth + objects_height(&p.objects, !p.lines.is_empty());
-        let dy = match p.valign {
-            VAlign::Top => pad,
-            VAlign::Middle => (h - text_h) / 2.0,
-            VAlign::Bottom => h - pad - text_h,
-        };
-        let mut overflow = false;
-        if p.wrap {
-            shift(&mut p.lines, x + pad, y + dy);
-        } else {
-            // Text that does not wrap runs into the empty cells beside
-            // it, or is cut with the + mark when they are not empty
-            // (TAB-20).
-            let natural = lines_width(&p.lines);
-            let dx = match p.align {
-                HAlign::Center => (inner_w - natural) / 2.0,
-                HAlign::Right => inner_w - natural,
-                _ => 0.0,
-            };
-            shift(&mut p.lines, x + pad + dx, y + dy);
-            if natural > inner_w {
-                let next = span.col_end() as usize;
-                let blocked = next >= table.cols() as usize || filled[span.row as usize][next];
-                // From right to left, text that starts on the right runs
-                // on to the left, into the next cell, and the cell before
-                // it is on the right (W139).
-                let back = if table.options.right_to_left {
-                    HAlign::Left
-                } else {
-                    HAlign::Right
-                };
-                overflow = blocked || p.align == back;
-            }
-        }
-        if text_h > h - pad {
-            overflow = true;
-        }
-        let _ = p.numeric;
-        let symbol_h = lines_height(&p.symbol);
-        shift(&mut p.symbol, x + pad, y + (h - symbol_h).max(0.0) / 2.0);
-        // The objects under the text, each on its own line, set across
-        // as the text is.
-        let mut objects = Vec::with_capacity(p.objects.len());
-        let mut oy = y + dy + p.depth;
-        for (i, (id, w, oh)) in p.objects.iter().enumerate() {
-            if i > 0 || !p.lines.is_empty() {
-                oy += CELL_OBJECT_GAP;
-            }
-            let dx = match p.align {
-                HAlign::Center => (inner_w - w) / 2.0,
-                HAlign::Right => inner_w - w,
-                _ => 0.0,
-            };
-            objects.push((*id, (x + pad + dx.max(0.0), oy, *w, *oh)));
-            oy += oh;
-        }
-        let mut lines = p.lines;
-        lines.extend(p.symbol);
-        cells.push(CellLayout {
-            row: p.row,
-            col: p.col,
-            rect: (x, y, p.width, h),
-            fill: p.fill,
-            lines,
-            link: table.link(&values, p.row, p.col).map(Into::into),
-            overflow,
-            objects,
-        });
-    }
-    // From right to left, each cell goes as far from the right edge as
-    // it would be from the left, with its text and objects (W139).
-    let rtl = table.options.right_to_left;
-    if rtl {
-        let width = cols[cols.len() - 1];
-        for cell in &mut cells {
-            let (x, _, w, _) = cell.rect;
-            let dx = width - 2.0 * x - w;
-            cell.rect.0 += dx;
-            shift(&mut cell.lines, dx, 0.0);
-            for (_, rect) in &mut cell.objects {
-                rect.0 += dx;
-            }
-        }
-    }
     TableLayout {
         cols,
-        rtl,
+        rtl: table.options.right_to_left,
         rows,
         cells,
         name,
         name_outline,
+    }
+}
+
+impl TableLayout {
+    /// Lays out again only the cell being typed in, when no other cell looks
+    /// different for it: a letter then costs the same in any table.
+    /// Whether it could.
+    pub fn retype(
+        &mut self,
+        document: &Document,
+        table: &Table,
+        edited: &EditedCell,
+        numbers: &FieldValues,
+        system: &mut TextSystem,
+    ) -> bool {
+        let (row, col) = edited.cell;
+        let mut cells = self.cells.iter();
+        let Some(at) = cells.position(|cell| (cell.row, cell.col) == (row, col)) else {
+            return false;
+        };
+        let locale = document.locale();
+        let values = &edited.values;
+        let look = Cells::new(
+            (document, table),
+            &locale,
+            values,
+            numbers,
+            Some(edited),
+            &self.cols,
+        );
+        let was = &self.cells[at];
+        let prepared =
+            crate::with_vertical(document, system, |system| look.prepare(row, col, system));
+        // The text beside a cell runs into it only while it is empty (TAB-20).
+        let filled = |lines: &[PlacedLine]| lines.iter().any(|l| !l.line.range.is_empty());
+        if (prepared.height() - was.content).abs() > 0.001
+            || filled(&prepared.lines) != filled(&was.lines)
+        {
+            return false;
+        }
+        self.cells[at] = look.place(prepared, was.rect.1, was.rect.3);
+        true
     }
 }
 

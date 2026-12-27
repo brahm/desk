@@ -67,74 +67,18 @@ pub(super) fn cell_name(row: u32, col: u32) -> String {
     format!("{}{}", CellRef::column_name(col), row + 1)
 }
 
-/// The field that edits the text of a cell, over it.
+/// The field that edits the formula of a cell, over it.
 pub(crate) struct CellEditor {
     popover: gtk::Popover,
     entry: gtk::Entry,
     /// The cell being edited.
     cell: Option<(NodeId, u32, u32)>,
-    /// Set while the field's text is being set, so that it suggests
-    /// nothing then.
-    filling: bool,
-    /// The text of the field when it last changed, to find what was typed.
-    last: String,
-    /// The link of the text being edited, which goes with it; none when the
-    /// cell is typed over.
-    link: Option<Arc<str>>,
-}
-
-/// The one character typed into `old` to make `new`, and where.
-fn typed_char(old: &str, new: &str) -> Option<(usize, char)> {
-    let at = old
-        .char_indices()
-        .zip(new.chars())
-        .find(|((_, a), b)| a != b)
-        .map_or(old.len(), |((i, _), _)| i);
-    let c = new.get(at..)?.chars().next()?;
-    (new.len() == old.len() + c.len_utf8() && new[at + c.len_utf8()..] == old[at..])
-        .then_some((at, c))
-}
-
-/// What the text before the cursor of a cell becomes when `typed` is
-/// typed after it, with the corrections of the preferences that all the
-/// apps share (TXT-06, TXT-07, W064): smart quotes and dashes, the table of
-/// replacements, capitals, fractions. A formula is left as typed, and so
-/// is a correction that raises text, which a cell cannot show.
-pub(crate) fn correct_in_cell(
-    before: &str,
-    typed: char,
-    preferences: &crate::preferences::Preferences,
-) -> Option<String> {
-    if before.starts_with('=') {
-        return None;
-    }
-    if matches!(typed, '"' | '\'') && preferences.smart_quotes {
-        let mut out = before.to_owned();
-        out.push_str(&preferences.quotes.smart_quote(before, typed));
-        return Some(out);
-    }
-    if preferences.smart_dashes && desk_model::smart_dash(before, typed) {
-        let mut out = before[..before.len() - 1].to_owned();
-        out.push('\u{2014}');
-        return Some(out);
-    }
-    if !desk_model::ends_word(typed) {
-        return None;
-    }
-    let correction = preferences.autocorrect.correct(before)?;
-    if correction.superscript.is_some() {
-        return None;
-    }
-    let mut out = before.to_owned();
-    out.replace_range(correction.range, &correction.text);
-    out.push(typed);
-    Some(out)
 }
 
 /// Where a cell goes when all that was typed in it is an email or web
 /// address, or a phone number, which becomes a link as in the text (TXT-07,
 /// NS-0663).
-fn typed_link(text: &str) -> Option<Arc<str>> {
+pub(super) fn typed_link(text: &str) -> Option<Arc<str>> {
     let text = text.trim();
     let (range, link) = super::links::typed_link(text, &crate::preferences::get())?;
     (range == (0..text.len())).then(|| link.into())
@@ -191,6 +135,48 @@ fn size_in(document: &Document, table: &Table) -> (f64, f64) {
     (f64::from(w), f64::from(h))
 }
 
+/// Lays out a document that opens. Its tables take the size that their text
+/// gives them, which the file of a spreadsheet does not say.
+pub(super) fn opened(document: Document) -> (Document, desk_layout::DocumentLayout) {
+    let layout = crate::lay_out(&document);
+    let placed = layout.pages.iter().flat_map(|page| &page.objects);
+    let sizes: Vec<_> = placed
+        .filter_map(|placed| {
+            let table = placed.table.as_ref()?;
+            let far = |one: f32, other: f32| (one - other).abs() > 0.01;
+            let (width, height) = (table.width(), table.height());
+            (far(width, placed.width) || far(height, placed.height)).then_some((
+                placed.object.id,
+                width,
+                height,
+            ))
+        })
+        .collect();
+    if sizes.is_empty() {
+        return (document, layout);
+    }
+    let locked = document.is_locked();
+    let mut editor = desk_model::Editor::new(document);
+    editor.set_locked(false);
+    let done = editor.edit("Open", |edit| {
+        for (id, width, height) in sizes {
+            if let Some(mut object) = edit.document().objects().get(id).cloned() {
+                object.frame.width = desk_model::Length::from_pt(width.into());
+                object.frame.height = desk_model::Length::from_pt(height.into());
+                edit.untracked(|edit| edit.replace_object(object))?;
+            }
+        }
+        Ok(())
+    });
+    if let Err(error) = done {
+        glib::g_warning!("desk", "cannot fit the tables: {error}");
+    }
+    editor.set_locked(locked);
+    let document = editor.document().clone();
+    let layout = crate::lay_out(&document);
+    (document, layout)
+}
+
 /// A table given another size, by itself or with its group: its columns and
 /// rows grow or shrink in proportion, and the frame takes the size of the
 /// table (TAB-03).
@@ -229,6 +215,33 @@ pub(super) fn fit_tables(document: &Document, object: &mut Object, before: &Obje
     object.kind = ObjectKind::Table(Arc::new(table));
 }
 
+/// The rectangle of some cells of a table, on its page.
+pub(super) fn cells_rect(
+    layout: &desk_layout::DocumentLayout,
+    cells: CellSelection,
+) -> Option<crate::text_nav::SpanRect> {
+    let (page, placed) = find(layout, cells.id)?;
+    let layout = placed.table.as_ref()?;
+    let ObjectKind::Table(table) = &placed.object.kind else {
+        return None;
+    };
+    let area = cells.area(table);
+    let (x0, y0) = (f64::from(placed.x), f64::from(placed.y));
+    let first = layout.cell_rect(area.row, area.col)?;
+    let last = layout.cell_rect(area.row_end() - 1, area.col_end() - 1)?;
+    // From right to left, the first cell is on the right (W139).
+    let left = first.0.min(last.0);
+    let right = (first.0 + first.2).max(last.0 + last.2);
+    Some(crate::text_nav::SpanRect {
+        page,
+        x0: x0 + f64::from(left),
+        y0: y0 + f64::from(first.1),
+        x1: x0 + f64::from(right),
+        y1: y0 + f64::from(last.1 + last.3),
+        turned: false,
+    })
+}
+
 impl TextEditor {
     /// The cells selected, while the only object selected is a table.
     /// None in a locked table, whose cells cannot be edited (PXV-16).
@@ -249,13 +262,11 @@ impl TextEditor {
     /// whole row or column, whether it is one merged cell, and whether its
     /// first row and its first column hold something to fill with.
     pub fn selected_cell_state(&self, into: &mut crate::commands::State) {
-        let Some(cells) = self.selected_cells() else {
+        let Some(cells) = self.shown_cells() else {
             return;
         };
         let state = self.state.borrow();
-        let Some(ObjectKind::Table(table)) = state
-            .editor
-            .document()
+        let Some(ObjectKind::Table(table)) = Self::main_document(&state)
             .objects()
             .get(cells.id)
             .map(|o| &o.kind)
@@ -273,12 +284,6 @@ impl TextEditor {
                 desk_model::table::Content::Empty
             )
         };
-        into.cell_text = area.cells().any(|(row, col)| {
-            matches!(
-                table.cell(row, col).content,
-                desk_model::table::Content::Text(_)
-            )
-        });
         into.fill_down = (area.col..area.col_end()).any(|col| holds(area.row, col));
         into.fill_right = (area.row..area.row_end()).any(|row| holds(row, area.col));
     }
@@ -319,6 +324,17 @@ impl TextEditor {
     /// The selected table and its selected cells, or all its cells when
     /// none are selected.
     pub fn table_selection(&self) -> Option<(Arc<Table>, Area)> {
+        self.table_shown(false)
+    }
+
+    /// The same, or with `typed` the table and the cell whose text is being
+    /// edited, if one is.
+    pub fn table_shown(&self, typed: bool) -> Option<(Arc<Table>, Area)> {
+        if let Some(cells) = self.shown_cells().filter(|_| typed && self.types_in_cell()) {
+            let table = self.table_of(cells.id)?;
+            let area = cells.area(&table);
+            return Some((table, area));
+        }
         let state = self.state.borrow();
         let [id] = state.objects[..] else {
             return None;
@@ -514,6 +530,8 @@ impl TextEditor {
         arrange: Option<impl FnOnce(&mut Table)>,
         change: impl FnOnce(&mut Table, &mut CellSelection),
     ) {
+        // The cell being edited has what was typed, and is selected again.
+        self.leave_cell_for_change();
         let Some((table, _)) = self.table_selection() else {
             return;
         };
@@ -807,27 +825,7 @@ impl TextEditor {
     /// The rectangles of the selected cells, on their page.
     pub(super) fn cell_rects(&self) -> Option<Vec<crate::text_nav::SpanRect>> {
         let cells = self.selected_cells()?;
-        let state = self.state.borrow();
-        let (page, placed) = find(&state.layout, cells.id)?;
-        let layout = placed.table.as_ref()?;
-        let ObjectKind::Table(table) = &placed.object.kind else {
-            return None;
-        };
-        let area = cells.area(table);
-        let (x0, y0) = (f64::from(placed.x), f64::from(placed.y));
-        let first = layout.cell_rect(area.row, area.col)?;
-        let last = layout.cell_rect(area.row_end() - 1, area.col_end() - 1)?;
-        // From right to left, the first cell is on the right (W139).
-        let left = first.0.min(last.0);
-        let right = (first.0 + first.2).max(last.0 + last.2);
-        Some(vec![crate::text_nav::SpanRect {
-            page,
-            x0: x0 + f64::from(left),
-            y0: y0 + f64::from(first.1),
-            x1: x0 + f64::from(right),
-            y1: y0 + f64::from(last.1 + last.3),
-            turned: false,
-        }])
+        Some(vec![cells_rect(&self.state.borrow().layout, cells)?])
     }
 
     /// Shows the selected cells.
@@ -1003,6 +1001,13 @@ impl TextEditor {
         self.selection_changed();
         if presses > 1 {
             self.edit_cell(None);
+            // The cursor goes where the press was in the text.
+            if self.types_in_cell()
+                && let Some((ax, ay)) = self.view.to_area(page, x.into(), y.into())
+                && let Some(spot) = self.spot_at(ax, ay)
+            {
+                self.select(super::Selection::cursor(spot));
+            }
         }
         if let Some(link) = link {
             self.open_link(&link);
@@ -1070,7 +1075,7 @@ impl TextEditor {
     /// Moves the selected cell, or extends the selection, by the rules of
     /// [`Table::step`] (TAB-08), adding a row or a column when Tab leaves
     /// the last cell of a table that says so.
-    fn move_cells(&self, cells: CellSelection, step: Step, extend: bool) {
+    pub(super) fn move_cells(&self, cells: CellSelection, step: Step, extend: bool) {
         let Some((table, _)) = self.table_selection() else {
             return;
         };
@@ -1139,23 +1144,17 @@ impl TextEditor {
         true
     }
 
-    /// Edits the focused cell in the field over it: with its text, or
-    /// with `typed` in place of it.
-    pub fn edit_cell(&self, typed: Option<&str>) {
-        let Some(cells) = self.selected_cells() else {
-            return;
-        };
-        // The cells of a locked document are not edited (W027).
-        if self.refuse_if_locked() {
-            return;
-        }
+    /// Edits a formula of the selected table in the field over its cell: the
+    /// one that the cell has, or `typed` in place of what it holds.
+    // shortcut: a field of its own, with no marks on the cells that it reads, until part 8 of phase C4 brings the editor of formulas.
+    pub(super) fn edit_formula(&self, (r, c): (u32, u32), typed: Option<&str>) {
         let Some((table, _)) = self.table_selection() else {
             return;
         };
-        let (r, c) = cells.focus;
+        let id = self.selected_objects()[0];
         let rect = {
             let state = self.state.borrow();
-            find(&state.layout, cells.id).and_then(|(page, placed)| {
+            find(&state.layout, id).and_then(|(page, placed)| {
                 let (x, y, w, h) = placed.table.as_ref()?.cell_rect(r, c)?;
                 Some((page, placed.x + x, placed.y + y, w, h))
             })
@@ -1167,26 +1166,19 @@ impl TextEditor {
             return;
         };
         let scale = self.view.scale();
-        let (text, link) = match typed {
-            Some(t) => (t.to_owned(), None),
-            None => (
-                table.source_text(r, c, &self.locale()),
-                table.cell(r, c).linked().cloned(),
-            ),
+        let text = match typed {
+            Some(text) => text.to_owned(),
+            None => table.source_text(r, c, &self.locale()),
         };
         self.ensure_cell_editor();
-        let state = self.state.borrow();
-        let Some(editor) = &state.cell_editor else {
-            return;
+        let (popover, entry) = {
+            let mut state = self.state.borrow_mut();
+            let Some(editor) = state.cell_editor.as_mut() else {
+                return;
+            };
+            editor.cell = Some((id, r, c));
+            (editor.popover.clone(), editor.entry.clone())
         };
-        let popover = editor.popover.clone();
-        let entry = editor.entry.clone();
-        drop(state);
-        if let Some(e) = self.state.borrow_mut().cell_editor.as_mut() {
-            e.cell = Some((cells.id, r, c));
-            e.link = link;
-            e.filling = true;
-        }
         entry.set_text(&text);
         entry.set_width_request((f64::from(w) * scale).max(80.0) as i32);
         entry.set_height_request((f64::from(h) * scale).max(24.0) as i32);
@@ -1199,9 +1191,6 @@ impl TextEditor {
         popover.popup();
         entry.grab_focus();
         entry.set_position(-1);
-        if let Some(e) = self.state.borrow_mut().cell_editor.as_mut() {
-            e.filling = false;
-        }
     }
 
     /// Makes the field that edits cells, the first time.
@@ -1259,14 +1248,6 @@ impl TextEditor {
             glib::Propagation::Stop
         });
         entry.add_controller(keys);
-        // The values of the column, as the text is typed (TAB-17), and
-        // the corrections of typing (W064).
-        let weak = self.downgrade();
-        entry.connect_changed(move |entry| {
-            let Some(this) = weak.upgrade() else { return };
-            this.correct_cell(entry);
-            this.suggest(entry);
-        });
         let weak = self.downgrade();
         popover.connect_closed(move |_| {
             if let Some(this) = weak.upgrade() {
@@ -1278,88 +1259,12 @@ impl TextEditor {
             popover,
             entry,
             cell: None,
-            filling: false,
-            last: String::new(),
-            link: None,
         });
-    }
-
-    /// Makes the corrections of typing on the character just typed in the
-    /// field, once the field has taken it.
-    fn correct_cell(&self, entry: &gtk::Entry) {
-        let text = entry.text().to_string();
-        let (old, filling) = match self.state.borrow_mut().cell_editor.as_mut() {
-            Some(e) => (std::mem::replace(&mut e.last, text.clone()), e.filling),
-            None => return,
-        };
-        if filling {
-            return;
-        }
-        let Some((at, typed)) = typed_char(&old, &text) else {
-            return;
-        };
-        let Some(corrected) = correct_in_cell(&text[..at], typed, &crate::preferences::get())
-        else {
-            return;
-        };
-        let rest = text[at + typed.len_utf8()..].to_owned();
-        let weak = self.downgrade();
-        let entry = entry.clone();
-        glib::idle_add_local_once(move || {
-            let Some(this) = weak.upgrade() else { return };
-            if entry.text() != text {
-                return;
-            }
-            if let Some(e) = this.state.borrow_mut().cell_editor.as_mut() {
-                e.filling = true;
-            }
-            entry.set_text(&format!("{corrected}{rest}"));
-            entry.set_position(corrected.chars().count() as i32);
-            if let Some(e) = this.state.borrow_mut().cell_editor.as_mut() {
-                e.filling = false;
-                e.last = entry.text().to_string();
-            }
-        });
-    }
-
-    /// Completes the text typed with a value of the column that starts
-    /// with it, the rest selected.
-    fn suggest(&self, entry: &gtk::Entry) {
-        let (cell, filling) = match &self.state.borrow().cell_editor {
-            Some(e) => (e.cell, e.filling),
-            None => return,
-        };
-        let Some((_, r, c)) = cell else { return };
-        if filling {
-            return;
-        }
-        let text = entry.text().to_string();
-        if text.starts_with('=') || entry.position() != text.chars().count() as i32 {
-            return;
-        }
-        let Some((table, _)) = self.table_selection() else {
-            return;
-        };
-        let Some(suggestion) = table.suggestion(r, c, &text) else {
-            return;
-        };
-        if suggestion.chars().count() <= text.chars().count() {
-            return;
-        }
-        if let Some(e) = self.state.borrow_mut().cell_editor.as_mut() {
-            e.filling = true;
-        }
-        let start = text.chars().count() as i32;
-        entry.set_text(&suggestion);
-        entry.select_region(start, -1);
-        if let Some(e) = self.state.borrow_mut().cell_editor.as_mut() {
-            e.filling = false;
-        }
     }
 
     /// Puts the text of the field in its cell, as one step, and moves.
     fn finish_cell(&self, step: Option<Step>) {
-        let (cell, text, link, popover) = {
+        let (cell, text, popover) = {
             let mut state = self.state.borrow_mut();
             let Some(editor) = state.cell_editor.as_mut() else {
                 return;
@@ -1370,7 +1275,6 @@ impl TextEditor {
             (
                 cell,
                 editor.entry.text().to_string(),
-                editor.link.take(),
                 editor.popover.clone(),
             )
         };
@@ -1387,7 +1291,7 @@ impl TextEditor {
         if before != text {
             self.change_table("Typing", |table, _| {
                 table.type_text(r, c, &text, &locale);
-                table.cell_mut(r, c).link = link.or_else(|| typed_link(&text));
+                table.cell_mut(r, c).link = typed_link(&text);
             });
         }
         self.focus();
@@ -1396,8 +1300,17 @@ impl TextEditor {
         }
     }
 
-    /// Closes the field that edits a cell, keeping what was typed or not.
+    /// Leaves the cell being edited, in its text or in the field of its
+    /// formula, keeping what was typed or not.
     pub(super) fn close_cell_editor(&self, keep: bool) {
+        if self.types_in_cell() {
+            if !keep {
+                self.restore_cell();
+            }
+            self.leave_story(None);
+            self.describe_table_or_chart();
+            return;
+        }
         if keep {
             self.finish_cell(None);
             return;
@@ -1514,6 +1427,40 @@ fn new_table(room: f64) -> Table {
 mod tests {
     use super::*;
 
+    /// B-307: the file of a spreadsheet says the least height of a row, and
+    /// the table that opens is as tall as its text makes it.
+    #[test]
+    fn b307_a_table_opens_as_tall_as_its_text() {
+        crate::with_gtk(|| {
+            let mut editor = desk_model::Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+            let sum = |object: &Object| object.frame.height.to_pt();
+            let (id, before) = editor
+                .edit("Text", |edit| {
+                    let mut object = edit.document().objects().iter().last().cloned().unwrap();
+                    let ObjectKind::Table(table) = &mut object.kind else {
+                        unreachable!()
+                    };
+                    let text = desk_model::table::Content::Text("word ".repeat(40).as_str().into());
+                    Arc::make_mut(table).set_content(2, 1, text);
+                    let was = (object.id, sum(&object));
+                    edit.replace_object(object).map(|()| was)
+                })
+                .unwrap();
+            for locked in [false, true] {
+                editor.set_locked(locked);
+                let view = crate::DocumentView::new();
+                let opened = TextEditor::new(&view, editor.document().clone());
+                let document = opened.document();
+                let state = opened.state.borrow();
+                let (_, placed) = find(&state.layout, id).unwrap();
+                let laid = f64::from(placed.table.as_ref().unwrap().height());
+                let height = sum(document.objects().get(id).unwrap());
+                assert!(height > before + 20.0 && (height - laid).abs() < 0.01);
+                assert_eq!(document.is_locked(), locked);
+            }
+        });
+    }
+
     #[test]
     fn b097_a_new_table_is_as_pages_makes_it() {
         let table = new_table(481.5);
@@ -1523,42 +1470,6 @@ mod tests {
         assert!((0..5).all(|r| table.height(r) == 22_730));
         // A column too narrow for its text keeps the width of Table.
         assert_eq!(new_table(10.0).width(0), 72_000);
-    }
-    use crate::preferences::Preferences;
-
-    #[test]
-    fn w064_cells_take_the_corrections_of_typing() {
-        assert_eq!(typed_char("ab", "abc"), Some((2, 'c')));
-        assert_eq!(typed_char("ac", "abc"), Some((1, 'b')));
-        assert_eq!(typed_char("abc", "ab"), None);
-        assert_eq!(typed_char("ab", "abcd"), None);
-        let mut preferences = Preferences::default();
-        assert_eq!(
-            correct_in_cell("He said ", '"', &preferences).as_deref(),
-            Some("He said “")
-        );
-        // A new install replaces nothing, as Pages.
-        assert_eq!(correct_in_cell("(c)", ' ', &preferences), None);
-        preferences.autocorrect.replace = true;
-        preferences.autocorrect.fractions = true;
-        preferences.autocorrect.ordinals = true;
-        assert_eq!(
-            correct_in_cell("Desk (c)", ' ', &preferences).as_deref(),
-            Some("Desk © ")
-        );
-        assert_eq!(
-            correct_in_cell("1/2", '.', &preferences).as_deref(),
-            Some("½.")
-        );
-        // A cell cannot raise the suffix, nor change a formula.
-        assert_eq!(correct_in_cell("1st", ' ', &preferences), None);
-        assert_eq!(correct_in_cell("=\"a", '"', &preferences), None);
-        assert_eq!(
-            correct_in_cell("a-", '-', &preferences).as_deref(),
-            Some("a—")
-        );
-        preferences.smart_quotes = false;
-        assert_eq!(correct_in_cell("a", '\'', &preferences), None);
     }
 
     #[test]
@@ -1819,12 +1730,12 @@ mod tests {
                 assert_eq!(typed(1, &|| editor.type_text("é")), "é");
                 assert_eq!(typed(2, &|| field(FieldKind::FileName)), "Plan.ods");
                 assert_ne!(typed(3, &|| field(FieldKind::Date)), "");
-                // T146: the nonbreaking space of the keyboard, which the
-                // field takes as text too (NS-1495).
+                // T146: the nonbreaking space of the keyboard, in the text
+                // of the cell (NS-1495).
                 let held = gdk::ModifierType::CONTROL_MASK | gdk::ModifierType::SHIFT_MASK;
                 let space = || {
                     assert!(editor.handle_key(gdk::Key::space, held));
-                    assert!(editor.insert_in_cell("km"));
+                    editor.type_text("km");
                 };
                 assert_eq!(typed(4, &space), "\u{a0}km");
                 window.destroy();
@@ -1848,22 +1759,18 @@ mod tests {
             let typed = |over: Option<&str>, text: &str| {
                 editor.select_cell(id, (1, 1));
                 editor.edit_cell(over);
-                let entry = editor
-                    .state
-                    .borrow()
-                    .cell_editor
-                    .as_ref()
-                    .unwrap()
-                    .entry
-                    .clone();
-                entry.set_text(text);
+                editor.select_all();
+                editor.replace_selection("Typing", text);
                 editor.close_cell_editor(true);
-                editor.select_cell(id, (1, 1));
+                assert!(editor.selected_cells().is_some());
             };
             typed(Some(""), "www.a.org");
             assert_eq!(link().as_deref(), Some("https://www.a.org"));
             // Editing the text keeps the link, and typing over it does not.
-            typed(None, "The site");
+            editor.edit_cell(None);
+            editor.move_to(crate::text_nav::Spot::new(0, 4), false, false);
+            editor.type_text("site.");
+            editor.close_cell_editor(true);
             assert_eq!(link().as_deref(), Some("https://www.a.org"));
             typed(Some("N"), "Notes on a.org");
             assert_eq!(link(), None);

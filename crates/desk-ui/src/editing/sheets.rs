@@ -105,7 +105,7 @@ impl TextEditor {
     /// The cells selected on a sheet, where their table shows its reference
     /// tabs in the place of its handles.
     pub(super) fn sheet_cells(&self) -> Option<super::tables::CellSelection> {
-        self.selected_cells().filter(|_| self.is_spreadsheet())
+        self.shown_cells().filter(|_| self.is_spreadsheet())
     }
 
     /// Shows the reference tabs of the table whose cells are selected on a
@@ -162,7 +162,7 @@ impl TextEditor {
         let Some((id, cell)) = under else {
             return false;
         };
-        let inside = self.selected_cells().is_some_and(|cells| {
+        let inside = self.shown_cells().is_some_and(|cells| {
             cells.id == id
                 && self
                     .table_of(id)

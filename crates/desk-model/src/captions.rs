@@ -84,7 +84,7 @@ impl Object {
 
 /// Whether paragraphs hold an object or a note, which a title or a
 /// caption cannot.
-fn holds_marks(paragraphs: &[Paragraph]) -> bool {
+pub(crate) fn holds_marks(paragraphs: &[Paragraph]) -> bool {
     paragraphs.iter().any(|p| {
         p.runs().any(|r| {
             matches!(

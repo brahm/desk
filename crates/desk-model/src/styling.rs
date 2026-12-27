@@ -91,6 +91,25 @@ impl Fragment {
             .collect()
     }
 
+    /// The same with no objects and no notes, for a text that holds none, as
+    /// that of a caption or a cell.
+    #[must_use]
+    pub fn without_marks(&self) -> Self {
+        let mut fragment = self.clone();
+        (fragment.notes, fragment.objects) = Default::default();
+        for paragraph in &mut fragment.paragraphs {
+            paragraph.runs.retain(|(_, _, attrs)| {
+                !matches!(
+                    attrs.field,
+                    Some(Some(
+                        crate::Field::ObjectMark { .. } | crate::Field::NoteMark { .. }
+                    ))
+                )
+            });
+        }
+        fragment
+    }
+
     /// The text, with a line feed between paragraphs.
     pub fn text(&self) -> String {
         self.paragraphs

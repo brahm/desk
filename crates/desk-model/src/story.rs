@@ -8,9 +8,11 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
+use desk_table::Content;
 use imbl::OrdMap;
 use imbl::ordmap::DiffItem;
 
+use crate::cell_text::RichText;
 use crate::document::{Container, Document, PagedFlow};
 use crate::error::ModelError;
 use crate::header::MarginPlace;
@@ -42,6 +44,15 @@ pub enum Story {
         object: NodeId,
         /// Whether it is the title rather than the caption.
         title: bool,
+    },
+    /// The text of a cell of a table (B-317).
+    Cell {
+        /// The table.
+        table: NodeId,
+        /// The row of the cell.
+        row: u32,
+        /// Its column.
+        col: u32,
     },
 }
 
@@ -89,6 +100,7 @@ impl Document {
                 .and_then(|o| o.shown_caption(title))
                 .map(|c| c.paragraphs.to_vec())
                 .unwrap_or_default(),
+            Story::Cell { table, row, col } => self.cell_paragraphs(table, row, col),
         }
     }
 
@@ -392,7 +404,9 @@ impl Edit {
                 Story::TextBox(id) => ModelError::UnknownObject(id),
                 Story::Note(id) => ModelError::UnknownParagraph(id),
                 Story::Margin { .. } => ModelError::EmptyRange,
-                Story::Caption { object, .. } => ModelError::UnknownObject(object),
+                Story::Caption { object: id, .. } | Story::Cell { table: id, .. } => {
+                    ModelError::UnknownObject(id)
+                }
             });
         }
         let before = paragraphs.clone();
@@ -466,6 +480,10 @@ impl Edit {
                 self.replace_object(object)
             }
             Story::Caption { object, title } => self.set_caption(object, title, paragraphs),
+            Story::Cell { table, row, col } => {
+                let text = Content::Text(RichText::from_paragraphs(paragraphs));
+                self.change_cell(table, row, col, |cell| cell.content = text)
+            }
         }
     }
 

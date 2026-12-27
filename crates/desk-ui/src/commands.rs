@@ -173,8 +173,6 @@ pub struct State {
     /// A cell of their first column holds something, which Autofill
     /// Right copies.
     pub fill_right: bool,
-    /// A cell of those selected holds text, which can link (T093).
-    pub cell_text: bool,
     /// The cells selected are one merged cell.
     pub merged: bool,
     /// The document has a merge field of a recipient.
@@ -230,9 +228,11 @@ pub enum When {
     OnLink,
     /// The cursor is in text: the breaks, the fields, the notes.
     InText,
-    /// The cursor is in a text on a page, and not in a cell, which has no
-    /// page to number.
+    /// The cursor is in a text that has columns, and not in a cell.
     OnPage,
+    /// The cursor is in text, that of a cell too, and whole cells are not
+    /// selected: the numbers of pages (B-317-text-of-cells AC-16).
+    AtCursor,
     /// The cursor is in text, one object but a table is selected, or
     /// nothing is on a sheet or a slide: Comment.
     Anchor,
@@ -383,6 +383,11 @@ impl State {
     pub fn with_a_shape(&self) -> bool {
         self.objects == 2 && self.images == 1 && self.shapes == 1 && !self.inside
     }
+
+    /// Whether cells are selected, and not the text of one.
+    fn whole_cells(&self) -> bool {
+        self.rows > 0 && self.objects > 0
+    }
 }
 
 impl When {
@@ -395,11 +400,14 @@ impl When {
                 state.objects > 0 && state.images + state.media == state.objects
             }
             When::Text => state.text,
-            When::Link if state.rows > 0 => state.link || state.cell_text,
+            // Off for whole cells, but for one of an older document whose
+            // text is all a link.
+            When::Link if state.whole_cells() => state.link,
             When::Link => state.link || state.objects > 0 || (state.text && !state.merge_text),
             When::OnLink => state.link,
             When::InText => state.in_text,
             When::OnPage => state.in_text && state.rows == 0,
+            When::AtCursor => state.in_text && !state.whole_cells(),
             When::Anchor => {
                 state.in_text || state.surface || (state.objects == 1 && state.tables == 0)
             }
@@ -1533,8 +1541,8 @@ pub const SHARED: &[Command] = &[
         .needs(Pages),
     Command::menu("win.captured-pages", n_("_Captured Pages…")).needs(Pages),
     Command::menu("win.insert-auto-page-numbers", n_("_Auto Page Numbers…")).needs(Pages),
-    Command::menu("win.insert-page-number", n_("Page _Number")).when(When::OnPage),
-    Command::menu("win.insert-page-count", n_("Page Co_unt")).when(When::OnPage),
+    Command::menu("win.insert-page-number", n_("Page _Number")).when(When::AtCursor),
+    Command::menu("win.insert-page-count", n_("Page Co_unt")).when(When::AtCursor),
     Command::menu("win.insert-date", n_("_Date"))
         .iwork(n_("Date & Time"))
         .when(When::InText),

@@ -4367,6 +4367,14 @@ impl DocumentWindow {
             let Some(this) = weak.upgrade() else {
                 return glib::Propagation::Proceed;
             };
+            // The text of a cell takes them before the window does.
+            if this.view.area().has_focus()
+                && this
+                    .editor()
+                    .is_some_and(|e| e.breaks_cell_text(key, modifiers))
+            {
+                return glib::Propagation::Stop;
+            }
             let held = gdk::ModifierType::CONTROL_MASK | gdk::ModifierType::ALT_MASK;
             if modifiers & held == gdk::ModifierType::CONTROL_MASK
                 && this.command_state.get().is_some_and(|s| s.objects > 0)

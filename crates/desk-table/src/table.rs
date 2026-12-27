@@ -215,8 +215,9 @@ pub struct TableOptions {
     /// the table goes on to (TAB-12).
     pub repeat_headers: bool,
     /// Whether Return goes to the next cell, rather than to a new line
-    /// in the cell (TAB-08).
-    pub return_moves: bool,
+    /// in the cell (TAB-08). None goes on a sheet and not elsewhere, as
+    /// Numbers, Pages and Keynote 16.0 do.
+    pub return_moves: Option<bool>,
     /// What Tab does in the last cell.
     pub last_cell_tab: LastCellTab,
     /// Whether typing suggests values of the same column (TAB-17).
@@ -234,7 +235,7 @@ impl Default for TableOptions {
             name_centered: false,
             name_outline: false,
             repeat_headers: true,
-            return_moves: true,
+            return_moves: None,
             last_cell_tab: LastCellTab::AddRow,
             autocomplete: true,
             right_to_left: false,

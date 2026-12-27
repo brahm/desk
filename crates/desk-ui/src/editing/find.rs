@@ -425,7 +425,7 @@ impl TextEditor {
                 (rank, end.paragraph, end.offset),
             )
         };
-        if let Some((cells, (table, area))) = self.selected_cells().zip(self.table_selection()) {
+        if let Some((cells, (table, area))) = self.shown_cells().zip(self.table_shown(true)) {
             let cell = (area.row * table.cols() + area.col) as usize;
             let place = (rank(Holder::Table(cells.id)), cell, 0);
             return (place, place);
@@ -540,7 +540,11 @@ impl TextEditor {
         };
         match found {
             Match::Text(found) => match found.story {
-                Some(Story::TextBox(id) | Story::Caption { object: id, .. }) => open(id),
+                Some(
+                    Story::TextBox(id)
+                    | Story::Caption { object: id, .. }
+                    | Story::Cell { table: id, .. },
+                ) => open(id),
                 _ => true,
             },
             Match::Cell { table, cell, .. } => {

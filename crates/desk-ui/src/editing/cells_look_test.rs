@@ -17,6 +17,7 @@ use gtk::prelude::*;
 
 use super::surfaces_test::{changes, last, on_every_surface, pick, select_cells};
 use super::{LetterMark, LetterStep, NewShape, TextEditor};
+use crate::text_nav::{Selection, Spot};
 
 fn letters(change: impl FnOnce(&mut CharAttrs)) -> CharAttrs {
     let mut attrs = CharAttrs::default();
@@ -238,6 +239,118 @@ fn t140_s125_a_cell_has_an_inside_margin_of_its_own() {
             pane.show(editor);
             editor.set_cell_inset(4_000);
             assert_eq!((inset(1, 1), inset(3, 3)), (None, None), "on a {surface}");
+        });
+    });
+}
+
+/// T133 to T137, T139, T140, S125 (AC-9): the letters and the paragraph
+/// selected while the text of a cell is edited take each look, and the rest
+/// of the cell keeps its own (B-323, B-324).
+#[test]
+fn t133_t139_t140_the_text_selected_in_a_cell_takes_each_look() {
+    crate::with_gtk(|| {
+        with_table(|editor, surface, id| {
+            let title = style_named(editor, "Title");
+            let strong = style_named(editor, "Strikethrough");
+            // The first letters of the first of two lines, in B2.
+            let edit = || {
+                editor.select_cell(id, (1, 1));
+                // With no look of what was there.
+                editor.clear_cells(false);
+                editor.edit_cell(Some("One"));
+                editor.split();
+                editor.type_text("Two");
+                let (anchor, focus) = (Spot::new(0, 0), Spot::new(0, 2));
+                editor.select(Selection { anchor, focus });
+            };
+            // The first letters, those after them, and the second line.
+            let held = || {
+                editor.leave_story(None);
+                let table = table(editor, id);
+                let Content::Text(text) = &table.cell(1, 1).content else {
+                    panic!("B2 holds a text");
+                };
+                let paragraphs = text.paragraphs().to_vec();
+                assert_eq!(paragraphs.len(), 2, "on a {surface}");
+                paragraphs
+            };
+            let gradient = Fill::Gradient {
+                from: Rgba::BLACK,
+                to: Rgba::WHITE,
+                angle: 90,
+            };
+            for (what, attrs) in [
+                (
+                    "font",
+                    letters(|l| l.font_family = Some("Liberation Mono".into())),
+                ),
+                (
+                    "size",
+                    letters(|l| l.font_size = Some(Length::from_points(20))),
+                ),
+                ("fill", letters(|l| l.fill = Some(Some(gradient.clone())))),
+                (
+                    "shadow",
+                    letters(|l| l.shadow = Some(Some(Shadow::default()))),
+                ),
+                ("spacing", letters(|l| l.tracking = Some(10))),
+                (
+                    "background",
+                    letters(|l| l.background = Some(Some(Rgba::rgb(255, 255, 0)))),
+                ),
+            ] {
+                edit();
+                editor.set_character_attrs("Look", &attrs);
+                let paragraphs = held();
+                let runs: Vec<_> = paragraphs[0].runs().collect();
+                assert_eq!(runs[0].text(), "On", "{what} on a {surface}");
+                assert_eq!(runs[0].attrs, attrs, "{what} on a {surface}");
+                assert!(runs[1].attrs.is_empty(), "{what} on a {surface}");
+            }
+            let border = ParaBorder {
+                sides: BorderSides::AROUND,
+                ..ParaBorder::default()
+            };
+            let stops = TabStops::new([TabStop::left(Length::from_points(20))]);
+            for (what, attrs) in [
+                (
+                    "spacing",
+                    paragraphs(|p| p.space_after = Some(Length::from_points(6))),
+                ),
+                ("line", paragraphs(|p| p.border = Some(border))),
+                (
+                    "background",
+                    paragraphs(|p| p.background = Some(Some(Rgba::rgb(9, 99, 9)))),
+                ),
+                ("tabs", paragraphs(|p| p.tab_stops = Some(stops))),
+                (
+                    "alignment",
+                    paragraphs(|p| p.alignment = Some(Alignment::Right)),
+                ),
+            ] {
+                edit();
+                editor.set_paragraph_attrs("Look", &attrs);
+                let paragraphs = held();
+                assert_eq!(*paragraphs[0].attrs(), attrs, "{what} on a {surface}");
+                assert!(paragraphs[1].attrs().is_empty(), "{what} on a {surface}");
+            }
+            edit();
+            editor.indent(false);
+            assert!(editor.can_outdent(), "on a {surface}");
+            editor.set_paragraph_direction(Direction::RightToLeft);
+            let paragraphs = held();
+            let attrs = paragraphs[0].attrs();
+            assert_eq!(attrs.direction, Some(Direction::RightToLeft));
+            assert!(attrs.left_indent.or(attrs.right_indent) > Some(Length::ZERO));
+
+            edit();
+            editor.set_paragraph_style(title);
+            editor.set_character_style(Some(strong));
+            assert_eq!(editor.format().style, Some(title), "on a {surface}");
+            let paragraphs = held();
+            assert_eq!(paragraphs[0].style(), title, "on a {surface}");
+            assert_eq!(paragraphs[0].runs().next().unwrap().style, Some(strong));
+            assert_eq!(paragraphs[1].style(), CELL_STYLE, "on a {surface}");
         });
     });
 }

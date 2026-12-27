@@ -2013,16 +2013,18 @@ fn t093_cells_link_on_every_surface() {
                     table.type_text(cell.0, cell.1, text, &locale);
                 }
             });
-            // Cells with text link, those with a number or nothing do not.
-            select((2, 1), (2, 2));
-            assert!(!on(), "on a {surface}");
+            // Whole cells do not link, but for one whose text all links, as
+            // in an older document (B-317-text-of-cells AC-16).
             select((1, 1), (2, 2));
-            assert!(on() && !editor.has_link());
+            assert!(!on(), "on a {surface}");
             editor.insert_link();
-            let new = editor.new_link();
-            assert_eq!(link((1, 1)).as_deref(), Some(new), "on a {surface}");
-            assert_eq!(link((1, 2)).as_deref(), Some("https://a.org"));
-            assert_eq!(table().cell(2, 1).link, None);
+            assert!(!editor.has_link());
+            editor.change_table("Link", |table, _| {
+                for (cell, to) in [((1, 1), "https://a.org"), ((1, 2), "https://a.org")] {
+                    table.cell_mut(cell.0, cell.1).link = Some(to.into());
+                }
+            });
+            assert!(on() && editor.has_link());
             editor.set_link("b.org");
             assert_eq!(link((1, 1)).as_deref(), Some("https://b.org"));
             assert_eq!(link((1, 2)).as_deref(), Some("https://b.org"));
@@ -2061,7 +2063,7 @@ fn t093_cells_link_on_every_surface() {
             assert_eq!(under(beside), None);
             // Remove Link, and typing over a link, take it away.
             editor.set_link("");
-            assert!(!editor.has_link() && on());
+            assert!(!editor.has_link() && !on());
             assert_eq!(table().source_text(1, 2, &editor.locale()), "The site");
         });
     });

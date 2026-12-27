@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Give each cell of a table its inside margin (NS-0427) (#651)
+
+##### What this changes
+
+- The Text tab of a table has the row Inside Margin, as its approved mockup draws it. It sets the room around the text of the cells selected, or of every cell when the whole table is selected. The row of the table grows with it.
+- ODF, Word and books keep the margin of each cell.
+- The margins of cells in files of Pages, of Word and of other programs now show. Before, every cell had the margin of its table.
+
+##### Inventory rows and decisions
+
+- T140 and S125 stay started until the text selected inside a cell takes the same looks (B-317).
+- NS-0427 of the survey of Numbers now has a result.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A new test on a page, a sheet and a slide sets the row for one cell and for the whole table, and undoes it.
+- A new test of the layout checks the place of the text and the height of the row.
+- New tests of the files write and read ODF, Word and a book, and read an ODF file with nothing of Desk. The test of the tables of Pages reads a cell with a margin of its own.
+
+##### Risk of merging
+
+- Low. A table of another program with margins of its own opens with rows a little taller or shorter than before.
+- An older Desk gives the cells of a new file the margin of their table.
+
+##### Left undone
+
+- Word keeps a margin for each side. Desk has one for the four, as it has for a text box, and takes their average.
+
+##### Records updated
+
+- The specification, the backlog, the survey of Numbers and the manuals of the Writer.
+
 #### Format the text of whole cells in the Text tab (B-317) (#650)
 
 ##### What this changes
