@@ -546,6 +546,10 @@ pub struct DrawObject {
     /// `object` and `caption=N`, each with its number of paragraphs (W122,
     /// odf-extensions.md).
     pub captions: Option<String>,
+    /// Whether a frame is as high as its text, and `height` at the least.
+    pub grows: bool,
+    /// Whether it does not show, as `drawooo:display` says; only written.
+    pub hidden: bool,
 }
 
 /// The `svg:viewBox` side that Desk writes a `draw:contour-polygon` in.
@@ -589,6 +593,8 @@ impl DrawObject {
             animation_repeat: false,
             turn: None,
             captions: None,
+            grows: false,
+            hidden: false,
         }
     }
 
@@ -1336,7 +1342,11 @@ fn draw_object_at(
     let length = |ns, name| e.attr(ns, name).and_then(Length::parse);
     // A text box takes its height from its text when it has only the
     // least height.
-    let height = length(SVG, "height").or_else(|| length(FO, "min-height"));
+    let least = |name| {
+        let text = e.child(DRAW, "text-box").and_then(|t| t.attr(FO, name));
+        text.and_then(Length::parse).or_else(|| length(FO, name))
+    };
+    let height = length(SVG, "height").or_else(|| least("min-height"));
     let shape = matches!(
         kind,
         DrawKind::Rect { .. }
@@ -1378,7 +1388,7 @@ fn draw_object_at(
             .and_then(|n| n.trim().parse().ok()),
         x: length(SVG, "x"),
         y: length(SVG, "y"),
-        width: length(SVG, "width").or_else(|| length(FO, "min-width")),
+        width: length(SVG, "width").or_else(|| least("min-width")),
         height,
         transform: e.attr(DRAW, "transform").map(str::to_owned),
         z_index: e.attr(DRAW, "z-index").and_then(|n| n.trim().parse().ok()),
@@ -1423,6 +1433,8 @@ fn draw_object_at(
             .filter(|_| e.name.is(DRAW, "g"))
             .map(str::to_owned),
         captions: e.attr(DESK, "captions").map(str::to_owned),
+        grows: false,
+        hidden: false,
     })
 }
 
@@ -1615,6 +1627,13 @@ fn write_shape(w: &mut Writer, object: &DrawObject, flow: &dyn Fn(&mut Writer, &
     }
     w.attr_opt("desk:template-object", object.template_object.as_deref());
     w.attr_opt("desk:captions", object.captions.as_deref());
+    if object.hidden {
+        w.attr("drawooo:display", "none");
+    }
+    // The table of a page is as high as LibreOffice makes its rows.
+    let in_text = matches!(object.kind, DrawKind::Table(_)) && object.anchor.is_some();
+    let grows = object.grows || in_text;
+    let least_height = object.height.filter(|_| grows).map(|h| h.to_string());
     if let DrawKind::Group(_) = &object.kind {
         w.attr_opt("desk:turn", object.turn.as_deref());
     }
@@ -1637,7 +1656,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, flow: &dyn Fn(&mut Writer, &
             ("svg:x", object.x),
             ("svg:y", object.y),
             ("svg:width", object.width),
-            ("svg:height", object.height),
+            ("svg:height", object.height.filter(|_| !grows)),
         ] {
             if let Some(value) = value {
                 w.attr(attr, &value.to_string());
@@ -1850,6 +1869,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, flow: &dyn Fn(&mut Writer, &
         }
         DrawKind::Table(table) => {
             w.start("draw:text-box");
+            w.attr_opt("fo:min-height", least_height.as_deref());
             crate::table::write_table(w, table, flow);
             w.start("text:p").end();
             w.end();
@@ -1871,6 +1891,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, flow: &dyn Fn(&mut Writer, &
         } => {
             w.start("draw:text-box");
             w.attr_opt("draw:chain-next-name", chain_next.as_deref());
+            w.attr_opt("fo:min-height", least_height.as_deref());
             if *thread {
                 // docs/odf-extensions.md: desk:thread.
                 w.attr("desk:thread", "true");

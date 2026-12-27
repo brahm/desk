@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Keep the looks of the text inside the cells of tables (B-317) (#648)
+
+##### What this changes
+
+- The text of a cell can have looks of its own in part of its letters or in one of its lines: styles, colors, links, alignment and lists. Until now a cell held plain text.
+- Files of LibreOffice, and those of Desk, keep these looks in ODT, ODS and ODP, and the three apps draw them. Word files, books and PDF have them too. A link over part of a cell can be clicked, on the screen and in the PDF.
+- Merged cells keep the look of each part. A style renamed or deleted, and a font replaced, reach the text of the cells.
+- LibreOffice did not show a table that floats on a page of a file saved by Desk, nor a table of a slide. Now it shows both, with the font, the size and the fills that they have in Desk.
+
+This is the first of four steps. Formatting whole cells, typing in the cell itself, and lists, spelling and the phonetic guide come next.
+
+##### Inventory rows and decisions
+
+- B-317, T083 and T093, which go on. The criteria are AC-1 to AC-7 of `B-317-text-of-cells.md`, new in this change.
+
+##### Decisions assumed
+
+- D-209: what a letter has of its own wins over a conditional rule of the cell, and a line with a paragraph style takes the whole look of the style. A table of a slide goes to ODP with no group of header rows, as LibreOffice reads none there.
+
+##### How it was tested
+
+- New tests write and read a formatted cell in ODT, ODS, ODP, Word and EPUB, lay it out, find its links, merge it and change its styles and fonts.
+- The files were opened in LibreOffice 24.2, which shows the same text, fonts and fills, and checked against the schema of ODF 1.3.
+- The tests of the workspace pass, with 40 random documents in each app.
+
+##### Risk of merging
+
+- Medium. The type of the text of a cell changed for the three apps. Plain cells are kept and written as before.
+- An older Desk opens the new files with the letters of each cell and without their looks.
+
+##### Left undone
+
+- Typing over a formatted cell, or replacing a word in it, still makes it plain. Typing in the cell itself comes with the third step (B-317).
+- A look that covers the whole text of a cell in a file of LibreOffice does not show yet. It comes with the second step.
+- An object with a title or a caption does not show in LibreOffice, found during this work. The next pull request fixes it.
+
+##### Records updated
+
+- The specification, the decisions, the inventory, the plan of phase C4 and the page of the extensions of ODF.
+
 #### Make a new text box as wide as its text on sheets and slides (T132) (#647)
 
 ##### What this changes

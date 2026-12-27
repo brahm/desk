@@ -1819,11 +1819,12 @@ fn import_one(
 ) -> Result<Option<Object>, FilterError> {
     // The frame that Desk writes around an object with a title or a
     // caption (W122).
-    if let Some((inner, parts)) = captioned_parts(object) {
+    if let Some(held) = captioned_held(object) {
         // Frames in frames count toward the depth of texts in objects.
         if depth >= NESTED_TEXT_DEPTH {
             return Ok(None);
         }
+        let inner = held.placed(object);
         let Some(mut built) = import_one(
             source,
             document,
@@ -1836,18 +1837,17 @@ fn import_one(
         else {
             return Ok(None);
         };
-        let odf::DrawKind::TextBox { paragraphs, .. } = &object.kind else {
-            return Ok(Some(built));
-        };
+        if matches!(object.kind, odf::DrawKind::TextBox { .. }) {
+            // The text goes around the frame, and not around what it holds.
+            let g = graphic(source, object.style.as_deref());
+            built.wrap_margin = g.margin.map_or(Length::ZERO, length);
+            if inner.anchor.as_deref() != Some("as-char") {
+                built.wrap = model_wrap(&g, by_desk(source));
+            }
+        }
         let mut captions = desk_model::Captions::default();
-        let mut at = 0;
-        for (part, count) in parts {
-            let Some(((title, shown), count)) = part.zip(count) else {
-                at += 1;
-                continue;
-            };
-            let read = story(document, &paragraphs[at..at + count], paragraph)?;
-            at += count;
+        for (title, shown, paragraphs) in held.captions {
+            let read = story(document, paragraphs, paragraph)?;
             let caption = captions.get_mut(title);
             caption.shown = shown;
             caption.paragraphs = Arc::from(read);
@@ -2081,112 +2081,107 @@ fn import_one(
     Ok(Some(built))
 }
 
-/// The object in a frame that Desk wrote around it for its title and
-/// caption, standing where the frame stands, and the parts of the text
-/// of the frame in order: a title (`Some(true)`) or a caption
-/// (`Some(false)`), each with whether it shows, and its number of
-/// paragraphs, and the object (`None`).
-///
-/// None for any other frame, or one whose parts do not match its text
-/// (W122).
-#[allow(clippy::type_complexity)]
-fn captioned_parts(
-    object: &odf::DrawObject,
-) -> Option<(odf::DrawObject, Vec<(Option<(bool, bool)>, Option<usize>)>)> {
-    let (held, parts) = captioned_held(object)?;
-    let mut inner = held.clone();
-    inner.anchor.clone_from(&object.anchor);
-    inner.anchor_page = object.anchor_page;
-    inner.z_index = object.z_index;
-    if inner.transform.is_none() && (inner.x.is_none() || inner.y.is_none()) {
-        inner.x = object.x;
-        inner.y = object.y;
-    }
-    Some((inner, parts))
+/// An object in the frame or the group that Desk wrote around it for its
+/// title and its caption (W122).
+struct Captioned<'a> {
+    /// The object as written there.
+    inner: &'a odf::DrawObject,
+    /// The title (`true`) and the caption (`false`), each with whether it
+    /// shows and its text, in their order.
+    captions: Vec<(bool, bool, &'a [odf::Paragraph])>,
 }
 
-/// The object in a frame that Desk wrote around it for its title and
-/// caption, as written there, and the parts of the text of the frame
-/// (W122).
-#[allow(clippy::type_complexity)]
-fn captioned_held(
-    object: &odf::DrawObject,
-) -> Option<(&odf::DrawObject, Vec<(Option<(bool, bool)>, Option<usize>)>)> {
+impl Captioned<'_> {
+    /// The object standing where what is around it stands.
+    fn placed(&self, around: &odf::DrawObject) -> odf::DrawObject {
+        let mut inner = self.inner.clone();
+        inner.anchor.clone_from(&around.anchor);
+        inner.anchor_page = around.anchor_page;
+        inner.z_index = around.z_index;
+        if inner.transform.is_none() && (inner.x.is_none() || inner.y.is_none()) {
+            inner.x = around.x;
+            inner.y = around.y;
+        }
+        inner
+    }
+}
+
+/// The object and its title and caption, by `desk:captions`: in the text of
+/// a frame, or beside each other in a group. None for anything else, and for
+/// parts that do not match what the frame or the group holds.
+fn captioned_held(object: &odf::DrawObject) -> Option<Captioned<'_>> {
     let value = object.captions.as_deref()?;
-    let odf::DrawKind::TextBox { paragraphs, .. } = &object.kind else {
-        return None;
+    // The paragraphs still to take of a frame, or the objects of a group.
+    let (mut text, mut members) = match &object.kind {
+        odf::DrawKind::TextBox { paragraphs, .. } => (Some(&paragraphs[..]), [].iter()),
+        odf::DrawKind::Group(members) => (None, members.iter()),
+        _ => return None,
     };
-    let mut parts = Vec::new();
-    let mut seen = (false, false, false);
+    let mut inner = None;
+    let mut captions: Vec<(bool, bool, &[odf::Paragraph])> = Vec::new();
     for token in value.split_whitespace() {
         if token == "title-below" {
             continue;
         }
         if token == "object" {
-            if seen.2 {
+            if inner.is_some() {
                 return None;
             }
-            seen.2 = true;
-            parts.push((None, None));
+            inner = Some(match &mut text {
+                Some(text) => only_object(text.split_off_first()?)?,
+                None => members.next()?,
+            });
             continue;
         }
         let (name, count) = token.split_once('=')?;
         let count: usize = count.parse().ok()?;
         // One turned off keeps its text after the others (B-081).
         let (title, shown) = match name {
-            "title" | "title-off" if !seen.0 => {
-                seen.0 = true;
-                (true, name == "title")
-            }
-            "caption" | "caption-off" if !seen.1 => {
-                seen.1 = true;
-                (false, name == "caption")
-            }
+            "title" | "title-off" => (true, name == "title"),
+            "caption" | "caption-off" => (false, name == "caption"),
             _ => return None,
         };
-        parts.push((Some((title, shown)), Some(count)));
+        if captions.iter().any(|(other, ..)| *other == title) {
+            return None;
+        }
+        let paragraphs = match &mut text {
+            Some(text) => text.split_off(..count)?,
+            None => match &members.next()?.kind {
+                odf::DrawKind::TextBox { paragraphs, .. } if paragraphs.len() == count => {
+                    paragraphs
+                }
+                _ => return None,
+            },
+        };
+        // It holds text only: one with an object or a note makes the
+        // frame an ordinary text box.
+        let mut spans = paragraphs.iter().flat_map(|p| &p.spans);
+        if spans.any(|s| matches!(s.field, Some(odf::Field::Object(_) | odf::Field::Note(_)))) {
+            return None;
+        }
+        captions.push((title, shown, paragraphs));
     }
-    // Counts that do not add up to the paragraphs, however large, make
-    // the frame a text box.
-    let total = parts
-        .iter()
-        .filter_map(|(_, c)| *c)
-        .try_fold(1usize, usize::checked_add)?;
-    if !seen.2 || total != paragraphs.len() {
+    if text.is_some_and(|rest| !rest.is_empty()) || members.next().is_some() {
         return None;
     }
-    let before: usize = parts
-        .iter()
-        .take_while(|(p, _)| p.is_some())
-        .filter_map(|(_, c)| *c)
-        .sum();
-    // A title or a caption holds text only: one with an object or a
-    // note makes the frame an ordinary text box.
-    let marked = paragraphs.iter().enumerate().any(|(i, p)| {
-        i != before
-            && p.spans
-                .iter()
-                .any(|s| matches!(s.field, Some(odf::Field::Object(_) | odf::Field::Note(_))))
-    });
-    if marked {
-        return None;
-    }
-    let held = &paragraphs[before];
-    let mut objects = held.spans.iter().filter_map(|s| match &s.field {
+    let inner = inner?;
+    Some(Captioned { inner, captions })
+}
+
+/// The object of a paragraph that has one.
+fn only_object(paragraph: &odf::Paragraph) -> Option<&odf::DrawObject> {
+    let mut objects = paragraph.spans.iter().filter_map(|s| match &s.field {
         Some(odf::Field::Object(o)) => Some(&**o),
         _ => None,
     });
-    let inner = objects.next()?;
-    if objects.next().is_some() {
-        return None;
-    }
-    Some((inner, parts))
+    let object = objects.next()?;
+    objects.next().is_none().then_some(object)
 }
 
 /// The object in a frame that Desk wrote around it for its title and
 /// caption, as written there (W122).
 fn captioned_inner(object: &odf::DrawObject) -> Option<&odf::DrawObject> {
-    captioned_held(object).map(|(inner, _)| inner)
+    captioned_held(object).map(|held| held.inner)
 }
 
 /// Whether the title is below the object, by the parts of a captioned
@@ -3707,7 +3702,7 @@ impl Exporter<'_> {
                 let mut members = Vec::new();
                 for o in object.loosened() {
                     let drawn = self.object(&o, anchor, None, dx);
-                    members.push(self.captioned(&o, drawn));
+                    members.push(self.captioned(&o, drawn, true));
                 }
                 odf::DrawKind::Group(members)
             }
@@ -3819,8 +3814,13 @@ impl Exporter<'_> {
             turn.extend(turns.iter().filter_map(|(on, way)| on.then_some(*way)));
             out.turn = Some(turn);
         }
-        out.anchor = page.map(|_| "page").or(Some(anchor)).map(str::to_owned);
-        out.anchor_page = page.map(|p| p + 1);
+        // A slide and a sheet have no place for one, but in a text.
+        if anchor == "as-char"
+            || !self.document.is_presentation() && self.document.sheets().is_none()
+        {
+            out.anchor = page.map(|_| "page").or(Some(anchor)).map(str::to_owned);
+            out.anchor_page = page.map(|p| p + 1);
+        }
         out.width = Some(odf::Length(w));
         out.height = Some(odf::Length(h));
         if object.rotation == 0 {
@@ -3842,23 +3842,25 @@ impl Exporter<'_> {
         out
     }
 
-    /// An object with a title or a caption that shows, written as
-    /// LibreOffice writes a caption: in a frame of text around it, with
-    /// the paragraphs of its title before the object, as a character, and
-    /// those of its caption after (W122). The frame stands where the
-    /// object does, as it moves, and `desk:captions` says which
-    /// paragraphs are which; the object keeps its size and rotation.
+    /// An object with a title or a caption that shows, each where
+    /// LibreOffice shows it (W122). On a page it is as LibreOffice writes a
+    /// caption: in a frame of text, with the paragraphs of its title before
+    /// the object, as a character, and those of its caption after. On a slide,
+    /// on a sheet and in a group (`member`), where a text holds no object, a
+    /// group has the object with a text box for each. `desk:captions` says
+    /// which part is which; the object keeps its place, size and rotation.
     pub(super) fn captioned(
         &mut self,
         object: &Object,
-        mut inner: odf::DrawObject,
+        inner: odf::DrawObject,
+        member: bool,
     ) -> odf::DrawObject {
         let Some(captions) = object.captions.as_deref() else {
             return inner;
         };
         let (above, below) = captions.shown();
         // A title or a caption turned off keeps its text, hidden at the
-        // end of the frame (B-081).
+        // end (B-081).
         let hidden: Vec<(bool, &desk_model::Caption)> = [true, false]
             .into_iter()
             .map(|title| (title, captions.get(title)))
@@ -3868,11 +3870,82 @@ impl Exporter<'_> {
             return inner;
         }
         let mut track = super::Track::new(self.document);
-        let mut paragraphs: Vec<odf::Paragraph> = Vec::new();
-        let mut parts: Vec<String> = Vec::new();
-        if let Some(title) = above {
-            self.caption_part(title, true, &mut track, &mut paragraphs, &mut parts);
+        let mut part = |name: &str, caption: &desk_model::Caption| CaptionPart {
+            name: format!("{name}={}", caption.paragraphs.len()),
+            text: self.story(&caption.paragraphs, &mut track),
+        };
+        let above: Vec<CaptionPart> = above
+            .map(|title| part("title", title))
+            .into_iter()
+            .collect();
+        let below: Vec<CaptionPart> = below
+            .into_iter()
+            .map(|caption| {
+                let title = std::ptr::eq(caption, &captions.title);
+                part(if title { "title" } else { "caption" }, caption)
+            })
+            .collect();
+        let mut hidden: Vec<CaptionPart> = hidden
+            .into_iter()
+            .map(|(title, caption)| part(if title { "title-off" } else { "caption-off" }, caption))
+            .collect();
+        for written in hidden.iter_mut().flat_map(|part| &mut part.text) {
+            self.hide_text(written);
         }
+        let names = |parts: &[CaptionPart]| -> Vec<String> {
+            parts.iter().map(|part| part.name.clone()).collect()
+        };
+        let mut value = [
+            names(&above),
+            vec!["object".into()],
+            names(&below),
+            names(&hidden),
+        ]
+        .concat();
+        // A title below that is turned off keeps its place.
+        if captions.title_below && !captions.title.shown {
+            value.push("title-below".into());
+        }
+        let has_pages = !self.document.is_presentation() && self.document.sheets().is_none();
+        let in_text = inner.anchor.as_deref() == Some("as-char");
+        let mut outer = if in_text || (has_pages && !member) {
+            self.captioned_frame(object, inner, above, below, hidden)
+        } else {
+            self.captioned_group(object, inner, above, below, hidden)
+        };
+        outer.captions = Some(value.join(" "));
+        outer
+    }
+
+    /// Hides a paragraph with a style of its own.
+    fn hide_text(&mut self, written: &mut odf::Paragraph) {
+        // An automatic style cannot be a parent: its own parent and
+        // properties are taken, with the text hidden.
+        let named = written.style.take();
+        let own = named.as_deref().and_then(|name| {
+            self.automatic
+                .iter()
+                .find(|s| s.family == odf::Family::Paragraph && s.name == name)
+        });
+        let (parent, list, mut properties) = match own {
+            Some(s) => (s.parent.clone(), s.list_style.clone(), s.properties.clone()),
+            None => (named, None, odf::Properties::default()),
+        };
+        properties.text.hidden = true;
+        let prefix = if self.master { "MOP" } else { "OP" };
+        written.style = Some(self.style(prefix, odf::Family::Paragraph, parent, list, properties));
+    }
+
+    /// The object with its title and caption in the text of a frame, which
+    /// stands where the object does, as it moves.
+    fn captioned_frame(
+        &mut self,
+        object: &Object,
+        mut inner: odf::DrawObject,
+        above: Vec<CaptionPart>,
+        below: Vec<CaptionPart>,
+        hidden: Vec<CaptionPart>,
+    ) -> odf::DrawObject {
         let anchor = inner.anchor.take();
         let anchor_page = inner.anchor_page.take();
         let z_index = inner.z_index.take();
@@ -3880,20 +3953,14 @@ impl Exporter<'_> {
         // program that reads it as a character leaves aside; the frame
         // starts higher by about the title, which other programs show
         // above the object.
-        let rotated = inner.transform.is_some();
-        let frame = |l: desk_model::Length| rotated.then(|| odf::Length(l.to_pt()));
-        let x = inner.x.or_else(|| frame(object.frame.x));
-        let title_lines = above.map_or(0, |t| t.paragraphs.len()) as f64;
-        let y = inner.y.or_else(|| frame(object.frame.y)).map(|y| {
-            let above = if title_lines > 0.0 {
-                title_lines * 14.0 + 4.0
-            } else {
-                0.0
-            };
-            odf::Length(y.0 - above)
-        });
+        let (x, y) = corner(object, &inner);
+        let above_lines = lines_of(&above);
+        let y = y.map(|y| odf::Length(y.0 - room(above_lines)));
         let width = inner.width;
         inner.anchor = Some("as-char".into());
+        inner.style = inner.style.map(|name| self.in_a_line(name));
+        let shown = above_lines + lines_of(&below);
+        let mut paragraphs: Vec<odf::Paragraph> = above.into_iter().flat_map(|p| p.text).collect();
         let style = paragraphs.first().and_then(|p| p.style.clone());
         paragraphs.push(odf::Paragraph {
             style,
@@ -3903,49 +3970,8 @@ impl Exporter<'_> {
             }],
             ..odf::Paragraph::default()
         });
-        parts.push("object".into());
-        for caption in below {
-            let title = std::ptr::eq(caption, &captions.title);
-            self.caption_part(caption, title, &mut track, &mut paragraphs, &mut parts);
-        }
-        let shown_paragraphs = paragraphs.len();
-        for (title, caption) in hidden {
-            let name = if title { "title-off" } else { "caption-off" };
-            parts.push(format!("{name}={}", caption.paragraphs.len()));
-            for mut written in self.story(&caption.paragraphs, &mut track) {
-                // An automatic style cannot be a parent: its own parent
-                // and properties are taken, with the text hidden.
-                let named = written.style.take();
-                let own = named.as_deref().and_then(|name| {
-                    self.automatic
-                        .iter()
-                        .find(|s| s.family == odf::Family::Paragraph && s.name == name)
-                });
-                let (parent, list, mut properties) = match own {
-                    Some(s) => (s.parent.clone(), s.list_style.clone(), s.properties.clone()),
-                    None => (named, None, odf::Properties::default()),
-                };
-                properties.text.hidden = true;
-                let prefix = if self.master { "MOP" } else { "OP" };
-                written.style =
-                    Some(self.style(prefix, odf::Family::Paragraph, parent, list, properties));
-                paragraphs.push(written);
-            }
-        }
-        // A title below that is turned off keeps its place.
-        if captions.title_below && !captions.title.shown {
-            parts.push("title-below".into());
-        }
-        // As high as the object and a line of each paragraph, for the
-        // programs that keep the frame at its height.
-        let lines = shown_paragraphs.saturating_sub(1) as f64;
-        let height = object.frame.height.to_pt() + lines * 14.0 + 4.0;
-        let mut g = odf::GraphicProperties {
-            fill: Some("none".into()),
-            stroke: Some("none".into()),
-            padding: Some(odf::Length(0.0)),
-            ..odf::GraphicProperties::default()
-        };
+        paragraphs.extend(below.into_iter().chain(hidden).flat_map(|p| p.text));
+        let mut g = frame_of_text();
         let (wrap, through) = odf_wrap(object.wrap);
         g.wrap = Some(wrap.into());
         g.run_through = through.map(Into::into);
@@ -3964,46 +3990,148 @@ impl Exporter<'_> {
             g.vertical_pos = Some("from-top".into());
             g.vertical_rel = Some(rel.into());
         }
-        let style = self.style(
-            "gr",
-            odf::Family::Graphic,
-            (!self.document.is_presentation()).then(|| FRAME.to_owned()),
-            None,
-            odf::Properties {
-                graphic: g,
-                ..Default::default()
-            },
-        );
-        let mut outer = odf::DrawObject::new(odf::DrawKind::TextBox {
-            paragraphs,
-            chain_next: None,
-            thread: false,
-        });
-        outer.style = Some(style);
+        let parent = (!self.document.is_presentation()).then(|| FRAME.to_owned());
+        let mut outer = self.text_frame(paragraphs, g, parent);
         outer.anchor = anchor;
         outer.anchor_page = anchor_page;
         outer.z_index = z_index;
         outer.x = x;
         outer.y = y;
         outer.width = width;
+        // As high as the object and a line of each paragraph at the least.
+        let height = object.frame.height.to_pt() + room(shown);
         outer.height = Some(odf::Length(height));
-        outer.captions = Some(parts.join(" "));
+        outer.grows = true;
         outer
     }
 
-    /// Writes the paragraphs of a title or a caption, and its part of
-    /// `desk:captions`.
-    fn caption_part(
+    /// The object and a text box for its title and its caption, in a group.
+    fn captioned_group(
         &mut self,
-        caption: &desk_model::Caption,
-        title: bool,
-        track: &mut super::Track,
-        paragraphs: &mut Vec<odf::Paragraph>,
-        parts: &mut Vec<String>,
-    ) {
-        let name = if title { "title" } else { "caption" };
-        parts.push(format!("{name}={}", caption.paragraphs.len()));
-        paragraphs.extend(self.story(&caption.paragraphs, track));
+        object: &Object,
+        mut inner: odf::DrawObject,
+        above: Vec<CaptionPart>,
+        below: Vec<CaptionPart>,
+        hidden: Vec<CaptionPart>,
+    ) -> odf::DrawObject {
+        let (x, y) = corner(object, &inner);
+        let y = y.map_or(0.0, |y| y.0);
+        let bottom = y + object.frame.height.to_pt();
+        let width = Some(odf_length(object.frame.width));
+        let mut boxed = |part: CaptionPart, y: f64| {
+            let height = part.text.len() as f64 * CAPTION_LINE;
+            let mut drawn = self.text_frame(part.text, frame_of_text(), None);
+            drawn.anchor.clone_from(&inner.anchor);
+            drawn.anchor_page = inner.anchor_page;
+            (drawn.x, drawn.y) = (x, Some(odf::Length(y)));
+            (drawn.width, drawn.height) = (width, Some(odf::Length(height)));
+            (drawn, y + height)
+        };
+        let mut members = Vec::new();
+        let top = y - room(lines_of(&above));
+        members.extend(above.into_iter().map(|part| boxed(part, top).0));
+        let at = members.len();
+        let mut next = bottom;
+        for part in below {
+            let (drawn, end) = boxed(part, next);
+            next = end;
+            members.push(drawn);
+        }
+        for part in hidden {
+            let (mut drawn, _) = boxed(part, bottom);
+            drawn.hidden = true;
+            members.push(drawn);
+        }
+        let mut outer = odf::DrawObject::new(odf::DrawKind::Group(Vec::new()));
+        outer.anchor.clone_from(&inner.anchor);
+        outer.anchor_page = inner.anchor_page;
+        outer.z_index = inner.z_index.take();
+        members.insert(at, inner);
+        outer.kind = odf::DrawKind::Group(members);
+        outer
+    }
+
+    /// A frame of text with a style of its own.
+    fn text_frame(
+        &mut self,
+        paragraphs: Vec<odf::Paragraph>,
+        graphic: odf::GraphicProperties,
+        parent: Option<String>,
+    ) -> odf::DrawObject {
+        let properties = odf::Properties {
+            graphic,
+            ..Default::default()
+        };
+        let mut frame = odf::DrawObject::new(odf::DrawKind::TextBox {
+            paragraphs,
+            chain_next: None,
+            thread: false,
+        });
+        frame.style = Some(self.style("gr", odf::Family::Graphic, parent, None, properties));
+        frame
+    }
+
+    /// The style of an object, by its name, for the same object as a
+    /// character of a frame: on the line, with no room around it, and over
+    /// the frame.
+    fn in_a_line(&mut self, name: String) -> String {
+        let graphic = |s: &&odf::Style| s.family == odf::Family::Graphic && s.name == name;
+        let Some(own) = self.automatic.iter().find(graphic) else {
+            return name;
+        };
+        let (parent, mut properties) = (own.parent.clone(), own.properties.clone());
+        let g = &mut properties.graphic;
+        g.margin = None;
+        (g.horizontal_pos, g.horizontal_rel) = (None, None);
+        g.vertical_pos = Some("top".into());
+        g.vertical_rel = Some("baseline".into());
+        g.run_through = Some("foreground".into());
+        self.style("gr", odf::Family::Graphic, parent, None, properties)
+    }
+}
+
+/// A title or a caption as it is written: its part of `desk:captions`, and
+/// its paragraphs.
+struct CaptionPart {
+    name: String,
+    text: Vec<odf::Paragraph>,
+}
+
+/// About the height of a line of a caption, in points.
+const CAPTION_LINE: f64 = 14.0;
+
+fn lines_of(parts: &[CaptionPart]) -> usize {
+    parts.iter().map(|part| part.text.len()).sum()
+}
+
+/// About the height of the lines of a caption with the space beside the
+/// object, in points.
+fn room(lines: usize) -> f64 {
+    if lines == 0 {
+        0.0
+    } else {
+        lines as f64 * CAPTION_LINE + 4.0
+    }
+}
+
+/// Where the corner of an object is, which a turned one says in its
+/// transform alone.
+fn corner(object: &Object, drawn: &odf::DrawObject) -> (Option<odf::Length>, Option<odf::Length>) {
+    let turned = drawn.transform.is_some();
+    let frame = |l: Length| turned.then(|| odf_length(l));
+    (
+        drawn.x.or_else(|| frame(object.frame.x)),
+        drawn.y.or_else(|| frame(object.frame.y)),
+    )
+}
+
+/// The look of the frame of a title or a caption: none.
+fn frame_of_text() -> odf::GraphicProperties {
+    odf::GraphicProperties {
+        fill: Some("none".into()),
+        stroke: Some("none".into()),
+        padding: Some(odf::Length(0.0)),
+        ..odf::GraphicProperties::default()
     }
 }
 
@@ -4293,7 +4421,7 @@ impl Nested {
         self.within.push(name.to_owned());
         self.fill(exporter, &mut drawn);
         self.within.pop();
-        let drawn = exporter.captioned(object, drawn);
+        let drawn = exporter.captioned(object, drawn, false);
         self.drawn.insert(name.to_owned(), drawn.clone());
         Some(drawn)
     }
@@ -4477,7 +4605,7 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
         };
         drawn.z_index = Some(z as u32);
         nested.fill(exporter, &mut drawn);
-        let drawn = exporter.captioned(object, drawn);
+        let drawn = exporter.captioned(object, drawn, false);
         // On its slide, in a presentation, which has no text and writes
         // nothing off its slides (SF-13).
         let drawn = if out.slides.is_some() {
@@ -4551,7 +4679,7 @@ fn export_page_templates(exporter: &mut Exporter<'_>, out: &mut odf::TextDocumen
                     *end_shape = joined(line.end);
                 }
                 // With its title and caption (B-081).
-                exporter.captioned(object, drawn)
+                exporter.captioned(object, drawn, false)
             })
             .collect();
         // What fills its pages, with its gradient or picture (B-091).
@@ -4642,7 +4770,7 @@ pub(super) fn export_master_objects(
         drawn.z_index = Some(z as u32);
         nested.fill(&mut exporter, &mut drawn);
         // With its title and caption (B-081).
-        let drawn = exporter.captioned(object, drawn);
+        let drawn = exporter.captioned(object, drawn, false);
         for (copy, _) in copies.iter().filter(|(_, of)| **of == section) {
             if let Some(name) = masters.get(copy)
                 && let Some((_, page)) = out.masters.iter_mut().find(|(n, _)| n == name)
