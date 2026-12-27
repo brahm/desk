@@ -571,7 +571,9 @@ impl<'a> Exporter<'a> {
             return;
         };
         let object = object.clone();
-        let content = if let Some((mut shape, text)) = shapes::write(&object) {
+        let mut frame = object.frame;
+        let content = if let Some((mut shape, text, whole)) = shapes::write(&object) {
+            frame = whole;
             if let Some(text) = text {
                 let mut open = Open::default();
                 for paragraph in text.paragraphs.iter() {
@@ -588,7 +590,7 @@ impl<'a> Exporter<'a> {
             };
             w::DrawingContent::Picture(pictures::put(&mut self.out.media, data, jpeg))
         };
-        let size = (emu(object.frame.width), emu(object.frame.height));
+        let size = (emu(frame.width), emu(frame.height));
         let placement = if inline {
             w::Placement::Inline
         } else {
@@ -610,7 +612,7 @@ impl<'a> Exporter<'a> {
                 .spans(text)
                 .first()
                 .map_or(text, |&(_, width)| width);
-            let (wrap, behind) = match object.wrap.in_column(object.frame.width.to_pt(), column) {
+            let (wrap, behind) = match object.wrap.in_column(frame.width.to_pt(), column) {
                 Wrap::Both | Wrap::Automatic => (w::WrapKind::Square, false),
                 Wrap::Largest => (w::WrapKind::Largest, false),
                 Wrap::Left => (w::WrapKind::Left, false),
@@ -619,7 +621,7 @@ impl<'a> Exporter<'a> {
                 Wrap::Through => (w::WrapKind::None, false),
                 Wrap::Behind => (w::WrapKind::None, true),
             };
-            let mut y = object.frame.y;
+            let mut y = frame.y;
             let (from, wrap, behind) = match object.anchor {
                 Anchor::Paragraph(_, pin) => {
                     y = y - pin.down;
@@ -635,7 +637,7 @@ impl<'a> Exporter<'a> {
             };
             w::Placement::Anchored {
                 from,
-                offset: (emu(object.frame.x), emu(y)),
+                offset: (emu(frame.x), emu(y)),
                 wrap,
                 behind,
                 order: self.order,

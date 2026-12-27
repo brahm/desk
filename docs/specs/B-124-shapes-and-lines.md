@@ -273,10 +273,12 @@ The scale of a picture that repeats (PS-1390, D-146, D-161):
   reads the size that they give.
 - AC-54. Under Image Size, Tile has the row Scale: a slider from 10 to 200 %
   and a field. It starts at 100 %. A file with another scale keeps it.
+- AC-60. A balloon goes to a file of Word as a callout, and one of Word opens as a
+  balloon. The body and the point of the tail stay where they are on the page, also
+  when it is rotated or flipped (B-284, D-278).
 
 ## Out of this item
 
-- The tail of a balloon in the files of iWork and of Word comes in C6
-  (B-284).
+- The tail of a balloon in the files of iWork comes in C6 (B-284).
 - A line with corners does not go around the other objects in its way, as
   in Pages 16.0.

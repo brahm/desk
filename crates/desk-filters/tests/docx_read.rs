@@ -982,3 +982,148 @@ fn b313_the_pin_of_an_object_goes_to_odf_and_word_and_comes_back() {
     assert_eq!((index, pin.at), (1, at));
     assert!((frame.y - pin.down - Length::from_points(12)).to_pt().abs() < 0.1);
 }
+
+/// W113, OBJ-11, B-124 AC-60: a balloon goes to Word as a callout that Word can change, and comes
+/// back with its body and the point of its tail where they were, turned or flipped, with
+/// the point on any side (B-284).
+#[test]
+fn b_284_the_tail_of_a_balloon_goes_to_word_and_comes_back() {
+    use desk_model::Balloon;
+    // The middle of the body and the point of the tail on the page.
+    let places = |object: &Object| {
+        let ObjectKind::Shape(shape) = &object.kind else {
+            panic!("{:?}", object.kind);
+        };
+        let (w, h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
+        let balloon = Balloon::of(shape, w, h).unwrap_or_else(|| panic!("{shape:?}"));
+        let (x, y, width, height) = balloon.body;
+        let (sin, cos) = (f64::from(object.rotation) / 100.0).to_radians().sin_cos();
+        let on_page = |(x, y): (f64, f64)| {
+            let flipped = |on: bool, v: f64| if on { -v } else { v };
+            let dx = flipped(object.flip_horizontal, x - w / 2.0);
+            let dy = flipped(object.flip_vertical, y - h / 2.0);
+            (
+                object.frame.x.to_pt() + w / 2.0 + dx * cos + dy * sin,
+                object.frame.y.to_pt() + h / 2.0 + dy * cos - dx * sin,
+            )
+        };
+        let middle = on_page((x + width / 2.0, y + height / 2.0));
+        [
+            middle,
+            on_page(balloon.tip),
+            (width, height),
+            (balloon.corner(), 0.0),
+        ]
+    };
+    for (tip, radius, rotation, flips) in [
+        ((20.0, 130.0), 12.0, 0, (false, false)),
+        ((-60.0, 40.0), 0.0, 0, (false, false)),
+        ((150.0, -30.0), 40.0, 3_000, (false, false)),
+        ((130.0, 100.0), 5.0, 9_000, (true, false)),
+        ((40.0, -25.0), 5.0, 31_500, (true, true)),
+    ] {
+        let balloon = Balloon {
+            radius,
+            body: (0.0, 0.0, 120.0, 80.0),
+            tip,
+            base: 20.0,
+        };
+        let ((x, y, w, h), shape) = balloon.framed();
+        let mut document = Document::new_word_processing();
+        document
+            .transact("Balloon", |edit| {
+                let frame = Frame::from_pt(200.0 + x, 300.0 + y, w, h);
+                let mut object =
+                    Object::new(edit.new_id(), ObjectKind::Shape(shape.clone()), frame);
+                object.rotation = rotation;
+                (object.flip_horizontal, object.flip_vertical) = flips;
+                object.style.fill = Some(desk_model::Fill::Color(desk_model::Rgba::rgb(0, 0, 99)));
+                edit.add_object(object)
+            })
+            .unwrap();
+        let before = places(document.objects().iter().next().unwrap());
+        let bytes = write_docx(&document, &DocxExtras::default()).unwrap();
+        if let Some(folder) = std::env::var_os("DESK_DOCX_OUT") {
+            let name = format!("balloon{rotation}{radius}.docx");
+            std::fs::write(std::path::Path::new(&folder).join(name), &bytes).unwrap();
+        }
+        let read = read_docx(&bytes).unwrap();
+        let after = places(read.objects().iter().next().expect("the balloon"));
+        for (a, b) in before.into_iter().zip(after) {
+            assert!(
+                (a.0 - b.0).abs() < 0.1 && (a.1 - b.1).abs() < 0.1,
+                "{tip:?} {rotation}: {before:?} {after:?}"
+            );
+        }
+    }
+}
+
+/// W113, B-124 AC-60: the callouts that Word makes open with the tail where it points, an oval one as
+/// the roundest balloon, and a shape flipped in Word opens flipped (B-284).
+#[test]
+fn b_284_the_callouts_of_word_open_with_their_tail() {
+    use desk_model::Balloon;
+    let open = |geometry: &str, adjust: &[(&str, i64)], (across, down): (bool, bool)| {
+        let shape = w::Shape {
+            geometry: geometry.to_owned(),
+            adjust: adjust.iter().map(|(n, v)| ((*n).to_owned(), *v)).collect(),
+            flip_horizontal: across,
+            flip_vertical: down,
+            ..w::Shape::default()
+        };
+        let drawing = w::Drawing {
+            content: w::DrawingContent::Shape(Box::new(shape)),
+            size: (100 * 12_700, 40 * 12_700),
+            name: String::new(),
+            description: String::new(),
+            placement: w::Placement::Anchored {
+                from: w::AnchorFrom::Page,
+                offset: (200 * 12_700, 300 * 12_700),
+                wrap: w::WrapKind::Square,
+                behind: false,
+                order: 1,
+                distance: 0,
+            },
+        };
+        let (document, _) = opened(&w::WordDocument {
+            body: vec![paragraph(vec![w::Inline::Run(w::Run {
+                content: vec![w::RunContent::Drawing(drawing)],
+                ..w::Run::default()
+            })])],
+            ..w::WordDocument::default()
+        });
+        document.objects().iter().next().unwrap().clone()
+    };
+    let callout = |geometry: &str, adjust: &[(&str, i64)], flips| {
+        let object = open(geometry, adjust, flips);
+        let ObjectKind::Shape(shape) = &object.kind else {
+            panic!("{:?}", object.kind);
+        };
+        let frame = object.frame;
+        let balloon = Balloon::of(shape, frame.width.to_pt(), frame.height.to_pt()).unwrap();
+        let (x, y) = (frame.x.to_pt(), frame.y.to_pt());
+        let places = [
+            x + balloon.body.0,
+            y + balloon.body.1,
+            x + balloon.tip.0,
+            y + balloon.tip.1,
+            balloon.corner(),
+        ];
+        assert!(!object.flip_horizontal && !object.flip_vertical);
+        places.map(|v| v.round())
+    };
+    // The tail of a new callout of Word is below, at the left.
+    let new = callout("wedgeRectCallout", &[], (false, false));
+    assert_eq!(new, [200.0, 300.0, 229.0, 345.0, 0.0]);
+    let flipped = callout("wedgeRoundRectCallout", &[("adj3", 25_000)], (true, true));
+    assert_eq!(flipped, [200.0, 300.0, 271.0, 295.0, 10.0]);
+    let set = [("adj1", 100_000), ("adj2", 0)];
+    let oval = callout("wedgeEllipseCallout", &set, (false, false));
+    assert_eq!(oval, [200.0, 300.0, 350.0, 320.0, 20.0]);
+    // No number of a file makes a frame without end.
+    let far = callout("wedgeRectCallout", &[("adj1", i64::MAX)], (false, false));
+    assert_eq!(far, [200.0, 300.0, 1250.0, 345.0, 0.0]);
+
+    let triangle = open("triangle", &[], (false, true));
+    assert!(triangle.flip_vertical && !triangle.flip_horizontal);
+}

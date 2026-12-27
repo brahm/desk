@@ -19,6 +19,7 @@ use captures::import_captures;
 pub use export::export;
 pub(crate) use formats::odf_outline;
 use import::import_text;
+pub(crate) use objects::parametric_shape;
 
 mod automatic;
 mod body;

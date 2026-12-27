@@ -39,7 +39,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use desk_model::{BorderStyle, Document, Length, LineColor, Rgba, TextOutline};
+use desk_model::{BorderStyle, Document, Frame, Length, LineColor, Rgba, TextOutline};
 use desk_odf as odf;
 use desk_ooxml as w;
 
@@ -1783,10 +1783,11 @@ impl<'a> Converter<'a> {
     /// A drawing of Word, a picture or a shape, as an object of ODF in the
     /// text or beside it; one that Desk cannot read is logged.
     fn drawing(&mut self, pieces: &mut Pieces, drawing: &w::Drawing, link: Option<&str>) {
-        let size = (
+        let mut size = (
             units::length(drawing.size.0.max(1)),
             units::length(drawing.size.1.max(1)),
         );
+        let mut corner = (odf::Length(0.0), odf::Length(0.0));
         let mut graphic = odf::GraphicProperties::default();
         let mut rotation = 0.0;
         let mut object = match &drawing.content {
@@ -1814,10 +1815,13 @@ impl<'a> Converter<'a> {
                 })
             }
             w::DrawingContent::Shape(shape) => {
-                let Some((object, look)) = self.shape(shape, size) else {
+                let Some((object, look, frame)) = self.shape(shape, size) else {
                     return;
                 };
                 graphic = look;
+                let points = |length: Length| odf::Length(length.to_pt());
+                size = (points(frame.width), points(frame.height));
+                corner = (points(frame.x), points(frame.y));
                 rotation = shapes::rotation(shape);
                 object
             }
@@ -1861,7 +1865,10 @@ impl<'a> Converter<'a> {
                 object.pin = (*from == w::AnchorFrom::Line)
                     .then(|| format!("{} 0pt", characters(pieces.current()) + 1));
                 object.anchor = Some(if page { "page" } else { "paragraph" }.to_owned());
-                let at = (units::length(offset.0), units::length(offset.1));
+                let at = (
+                    odf::Length(units::length(offset.0).0 + corner.0.0),
+                    odf::Length(units::length(offset.1).0 + corner.1.0),
+                );
                 shapes::place(&mut object, size, rotation, at);
                 object.z_index = Some(*order);
                 let (wrap, run_through) = match wrap {
@@ -1906,7 +1913,7 @@ impl<'a> Converter<'a> {
         &mut self,
         shape: &w::Shape,
         size: (odf::Length, odf::Length),
-    ) -> Option<(odf::DrawObject, odf::GraphicProperties)> {
+    ) -> Option<(odf::DrawObject, odf::GraphicProperties, Frame)> {
         if shape.geometry.is_empty() {
             self.log.add(Warning::Content(Content::UnreadObjects), 1);
         }
