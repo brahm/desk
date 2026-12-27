@@ -358,40 +358,46 @@ pub fn list_drop_level(document: &Document, item: usize, before: usize, wanted: 
 
 /// The rectangles that show a selection, line by line.
 pub fn selection_rects(layout: &DocumentLayout, selection: &Selection) -> Vec<SpanRect> {
+    let pages = layout.pages.iter().enumerate();
+    pages
+        .flat_map(|(page, on)| rects_on(page, &on.lines, selection))
+        .collect()
+}
+
+/// The same, on lines of a page.
+pub(crate) fn rects_on(page: usize, lines: &[PlacedLine], selection: &Selection) -> Vec<SpanRect> {
     let (start, end) = selection.ordered();
     let mut rects = Vec::new();
     if start == end {
         return rects;
     }
-    for (page, p) in layout.pages.iter().enumerate() {
-        for line in &p.lines {
-            let range = &line.line.range;
-            let here = Spot::new(line.paragraph, range.start);
-            let line_end = Spot::new(line.paragraph, range.end);
-            if line_end < start || here > end {
-                continue;
-            }
-            let from = if start > here {
-                start.offset
-            } else {
-                range.start
-            };
-            let to = if end < line_end {
-                end.offset
-            } else {
-                range.end
-            };
-            let x0 = line.origin.0 + line.line.caret_x(from);
-            let mut x1 = line.origin.0 + line.line.caret_x(to);
-            // A selection that goes on past the line shows the end of its
-            // paragraph or its break as a little more.
-            if end > line_end && line.paragraph < end.paragraph && range.end == line_end.offset {
-                x1 += 4.0;
-            }
-            if x1 > x0 {
-                let rect = (x0, line.top(), x1, line.bottom());
-                rects.push(SpanRect::of_line(page, line, rect));
-            }
+    for line in lines {
+        let range = &line.line.range;
+        let here = Spot::new(line.paragraph, range.start);
+        let line_end = Spot::new(line.paragraph, range.end);
+        if line_end < start || here > end {
+            continue;
+        }
+        let from = if start > here {
+            start.offset
+        } else {
+            range.start
+        };
+        let to = if end < line_end {
+            end.offset
+        } else {
+            range.end
+        };
+        let x0 = line.origin.0 + line.line.caret_x(from);
+        let mut x1 = line.origin.0 + line.line.caret_x(to);
+        // A selection that goes on past the line shows the end of its
+        // paragraph or its break as a little more.
+        if end > line_end && line.paragraph < end.paragraph && range.end == line_end.offset {
+            x1 += 4.0;
+        }
+        if x1 > x0 {
+            let rect = (x0, line.top(), x1, line.bottom());
+            rects.push(SpanRect::of_line(page, line, rect));
         }
     }
     rects

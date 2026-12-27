@@ -503,14 +503,15 @@ impl Edit {
     /// or a formula makes the cell one, by the format that it had
     /// (B-317-text-of-cells AC-11). A text that links whole to one place
     /// makes the cell link there, and `address` says where one with no link
-    /// links to, when all that it holds is an address.
+    /// links to, when all that it holds is an address, and whether it then
+    /// takes the character style Link.
     pub fn type_cell(
         &mut self,
         id: NodeId,
         (row, col): (u32, u32),
         was: &Cell<RichText>,
         copy: &Document,
-        address: impl FnOnce(&str) -> Option<Arc<str>>,
+        address: impl FnOnce(&str) -> Option<(Arc<str>, bool)>,
     ) -> Result<RichText, ModelError> {
         let linked: Vec<Paragraph> = copy.body().iter().cloned().collect();
         if crate::captions::holds_marks(&linked) {
@@ -545,6 +546,9 @@ impl Edit {
             one.cell_mut(0, 0).content = Content::Text(text.clone());
         } else if one.source_text(0, 0, &locale) != plain {
             one.type_text(0, 0, &plain, &locale);
+        } else if matches!(&was.content, Content::Text(was) if !was.is_plain()) {
+            // The same letters, whose looks were taken off.
+            one.cell_mut(0, 0).content = Content::Text(text.clone());
         }
         if link.is_some() && !matches!(one.cell(0, 0).content, Content::Text(_)) {
             // A number that links is a text, as one with a look of its own.
@@ -552,7 +556,24 @@ impl Edit {
             one.cell_mut(0, 0).content = Content::Text(text.clone());
             link = None;
         } else if link.is_none() && text.is_plain() && one.source_text(0, 0, &locale) != before {
-            link = address(&plain);
+            let found = address(&plain);
+            if let Some((_, true)) = found
+                && matches!(one.cell(0, 0).content, Content::Text(_))
+            {
+                // The text being typed shows it when the cursor leaves.
+                let style = Some(self.link_style()?);
+                let whole = text.paragraphs();
+                let linked = whole.iter().map(|p| {
+                    let runs = p.runs().cloned().map(|mut run| {
+                        run.style = style;
+                        run
+                    });
+                    Paragraph::from_runs(p.id(), p.style(), p.attrs().clone(), runs)
+                });
+                let linked = linked.collect::<Result<Vec<_>, _>>()?;
+                one.cell_mut(0, 0).content = Content::Text(RichText::from_paragraphs(linked));
+            }
+            link = found.map(|(link, _)| link);
         }
         let now = one.cell(0, 0).clone();
         self.change_cell(id, row, col, |cell| {
@@ -1156,7 +1177,7 @@ mod tests {
             Ok(())
         })
         .unwrap();
-        let address = |text: &str| (text == "b.org").then(|| "https://b.org".into());
+        let address = |text: &str| (text == "b.org").then(|| ("https://b.org".into(), false));
         let typed = editor.edit("Typing", |edit| {
             edit.type_cell(id, (0, 0), &cell, copy.document(), address)
         });

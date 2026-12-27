@@ -31,6 +31,21 @@ fn paragraph(style: NodeId, attrs: ParaAttrs, runs: &[(&str, CharAttrs)]) -> Par
     Paragraph::from_runs(NodeId::new(1).unwrap(), style, attrs, runs).unwrap()
 }
 
+/// Keeps a written file for ci/validate-odf.sh, which validates it against
+/// the ODF schemas, when `DESK_ODF_OUT` names a directory.
+fn keep(name: &str, format: Format, bytes: &[u8]) {
+    let extension = match format {
+        Format::Odt => "odt",
+        Format::Ods => "ods",
+        Format::Odp => "odp",
+        _ => return,
+    };
+    if let Some(dir) = std::env::var_os("DESK_ODF_OUT") {
+        let file = format!("b-317-{name}.{extension}");
+        std::fs::write(std::path::Path::new(&dir).join(file), bytes).unwrap();
+    }
+}
+
 /// A text with a word in bold and one that links, a centered paragraph, and
 /// one with a paragraph style.
 fn rich(document: &Document) -> RichText {
@@ -109,6 +124,7 @@ fn b317_ac6_a_file_keeps_the_text_of_a_cell() {
     ] {
         let document = with_table(document);
         let bytes = files::write(&document, format, None, None).unwrap();
+        keep("looks", format, &bytes);
         let path =
             std::env::temp_dir().join(format!("desk-cells-{}.{format:?}", std::process::id()));
         std::fs::write(&path, bytes).unwrap();
@@ -324,6 +340,7 @@ fn b317_ac6_a_file_keeps_the_look_of_a_cell() {
     ] {
         let document = with_looks(document);
         let bytes = files::write(&document, format, None, None).unwrap();
+        keep("whole-looks", format, &bytes);
         let path =
             std::env::temp_dir().join(format!("desk-looks-{}.{format:?}", std::process::id()));
         std::fs::write(&path, bytes).unwrap();
@@ -387,4 +404,93 @@ fn b317_ac7_word_and_a_book_show_the_look_of_a_cell() {
     assert_eq!(paragraph.space_before.to_pt(), 6.0);
     assert_eq!(letters.weight, FontWeight::BOLD);
     assert_eq!(look(&read, 2, 0).1.color, Rgba::rgb(200, 0, 0));
+}
+
+/// B-317 (AC-17, AC-19), T139, T148. The files keep the lists of the text of a
+/// cell and the readings over its letters, and a book shows them.
+#[test]
+fn b317_ac17_ac19_the_files_keep_the_lists_and_the_readings_of_a_cell() {
+    let with_items = |mut document: Document, in_text: bool| {
+        document.add_list_styles(None);
+        let list = document.styles().by_name(StyleFamily::List, "Numbered");
+        let list = list.unwrap().id();
+        let item = |level| ParaAttrs {
+            list_style: Some(Some(list)),
+            list_level: Some(level),
+            ..ParaAttrs::default()
+        };
+        let read = CharAttrs {
+            ruby: Some(Some("かんじ".into())),
+            ..CharAttrs::default()
+        };
+        let none = CharAttrs::default;
+        let text = RichText::from_paragraphs([
+            paragraph(CELL_STYLE, item(0), &[("Rice", none())]),
+            paragraph(CELL_STYLE, item(1), &[("漢字", read), (" too", none())]),
+            paragraph(CELL_STYLE, item(0), &[("Beans", none())]),
+        ]);
+        let mut editor = Editor::new(with_table(document));
+        editor
+            .edit("Items", |edit| {
+                let mut object = edit.document().objects().iter().last().cloned().unwrap();
+                if in_text {
+                    let first = edit.document().body().get(0).unwrap().id();
+                    object.anchor = Anchor::Paragraph(first, desk_model::Pin::START);
+                }
+                let ObjectKind::Table(table) = &mut object.kind else {
+                    unreachable!()
+                };
+                Arc::make_mut(table).set_content(1, 0, Content::Text(text));
+                edit.replace_object(object)
+            })
+            .unwrap();
+        editor.document().clone()
+    };
+    // The labels of the lines of the cell, and the reading.
+    let shown = |document: &Document| {
+        let paragraphs = text(table(document), 1, 0).paragraphs().to_vec();
+        let items = document.styles().list_items(&paragraphs);
+        let labels: Vec<_> = (items.into_iter())
+            .map(|item| item.map(|item| (item.label, item.level)))
+            .collect();
+        let first = paragraphs[1].runs().next().unwrap().clone();
+        (labels, first.text().to_owned(), first.attrs.ruby)
+    };
+    let word = with_items(Document::new_word_processing(), true);
+    let expected = shown(&word);
+    let labels = ["1.", "1.", "2."].map(str::to_owned);
+    let found: Vec<_> = (expected.0.iter())
+        .map(|item| item.as_ref().unwrap().0.clone())
+        .collect();
+    assert_eq!(found, labels);
+    let bytes = write_docx(&word, &DocxExtras::default()).unwrap();
+    assert_eq!(shown(&read_docx(&bytes).unwrap()), expected);
+
+    for (format, document) in [
+        (Format::Odt, Document::new_word_processing()),
+        (Format::Ods, Document::new_spreadsheet("Sheet", "Table")),
+        (Format::Odp, Document::new_presentation()),
+    ] {
+        let bytes = files::write(&with_items(document, false), format, None, None).unwrap();
+        keep("lists", format, &bytes);
+        let path =
+            std::env::temp_dir().join(format!("desk-items-{}.{format:?}", std::process::id()));
+        std::fs::write(&path, bytes).unwrap();
+        let read = files::read(&path, format, None, ("Sheet", "Table"));
+        std::fs::remove_file(&path).unwrap();
+        assert_eq!(shown(&read.unwrap().document), expected, "{format:?}");
+    }
+
+    let bytes = write_epub(&word, &EpubOptions::default(), &EpubExtras::default()).unwrap();
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).unwrap();
+    let chapter = zip.by_name("OEBPS/text/chapter1.xhtml").unwrap();
+    let chapter = std::io::read_to_string(chapter).unwrap();
+    let cell = &chapter[chapter.find("<table>").expect("a table")..];
+    for part in [
+        "<span class=\"label\">1.</span>Rice",
+        "<ruby>漢字<rt>かんじ</rt></ruby>",
+        "<span class=\"label\">2.</span>Beans",
+    ] {
+        assert!(cell.contains(part), "{part} in {cell}");
+    }
 }

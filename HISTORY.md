@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Type in the text of a cell itself (B-317) (#652)
 * Give each cell of a table its inside margin (NS-0427) (#651)
 * Format the text of whole cells in the Text tab (B-317) (#650)
 * Show objects with a title or a caption in LibreOffice (W122) (#649)

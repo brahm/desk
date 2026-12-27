@@ -89,13 +89,19 @@ Text tab in `docs/mockups/panes` (D-205).
 - AC-17. A cell takes lists, by the same controls, and by typing `1.` and
   a space when lists are detected. The controls of lists show while the text of a
   cell is edited, and not for whole cells.
+- AC-18. The spelling and the grammar look at the text of cells: the marks
+  under the words of every cell, Check Document Now, the guesses, the automatic
+  corrections and Change Back to (B-325). Numbers, dates and formulas have no
+  marks. A typed letter reads only the row that it changes.
+- AC-19. The phonetic guide goes over letters selected in a cell, and the row
+  grows for it (B-326). A text whose looks are all taken off is a plain text
+  again.
 - AC-20. Text typed over a cell takes the look of its first letter. After
   Delete the cell has the look it had with no formatted text.
 - AC-21. Formatted text pasted over a cell goes whole into it, with its lines and
   its look, and the cell stays in edit. Plain text goes in rows and columns, or
   into the text while the cell is edited.
-- AC-18. The spelling and the grammar look at the text of cells: the marks
-  under the words, Check Document Now, the guesses, the automatic
-  corrections and Change Back to (B-325).
-- AC-19. The phonetic guide goes over letters selected in a cell
-  (B-326).
+- AC-23. An address that is all the text of a cell takes the style Link when the
+  cursor leaves, unless Apply Link Style is off (D-212).
+- AC-24. A file keeps the lists of a cell and the readings over its letters: ODF,
+  Word and EPUB, which shows the labels.

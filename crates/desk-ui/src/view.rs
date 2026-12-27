@@ -756,6 +756,12 @@ impl DocumentView {
         self.area.queue_draw();
     }
 
+    /// The parts of the selection drawn on a page.
+    #[cfg(test)]
+    pub(crate) fn shown_selection(&self, page: usize) -> Vec<SpanRect> {
+        self.state.borrow().shown_selection(page).copied().collect()
+    }
+
     /// Shows the reference tabs of a table over its page, with its selected
     /// cells as they draw them, or none (T058).
     pub(crate) fn set_reference_tabs(&self, tabs: Option<ReferenceTabs>) {
@@ -2005,6 +2011,17 @@ fn around([a, b, c]: [(f64, f64); 3]) -> (f64, f64, f64, f64) {
     (x, y, most(across) - x, most(down) - y)
 }
 
+impl State {
+    /// The parts of the selection drawn on a page. The tabs of a table draw its
+    /// selected cells; a text selected in a cell being edited has a cursor.
+    fn shown_selection(&self, page: usize) -> impl Iterator<Item = &SpanRect> {
+        let tabs = self.tabs.as_ref().is_some_and(|tabs| tabs.page == page);
+        let shown = !tabs || self.caret.is_some();
+        let spans = self.selection.iter();
+        spans.filter(move |span| shown && span.page == page)
+    }
+}
+
 /// The selection and the cursor on a page.
 fn draw_marks(
     cr: &gtk::cairo::Context,
@@ -2022,13 +2039,11 @@ fn draw_marks(
     // The accent color of GNOME, lighter without focus.
     let alpha = if focused { 0.3 } else { 0.15 };
     cr.set_source_rgba(0.21, 0.52, 0.89, alpha);
-    // The tabs of a table draw its selected cells.
     let tabs = state.tabs.as_ref().filter(|tabs| tabs.page == page);
     if let Some(tabs) = tabs {
         tabs.draw(cr, rect, scale);
     }
-    let spans = state.selection.iter().filter(|_| tabs.is_none());
-    for span in spans.filter(|s| s.page == page) {
+    for span in state.shown_selection(page) {
         cr.rectangle(
             rect.x + span.x0 * scale,
             rect.y + span.y0 * scale,

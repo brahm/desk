@@ -85,7 +85,9 @@ impl CellVisit {
         let (id, cell) = (self.shown.table, self.shown.cell);
         let was = &self.was;
         let text = main.edit(TYPING, |edit| {
-            edit.type_cell(id, cell, was, copy, typed_link)
+            edit.type_cell(id, cell, was, copy, |text| {
+                Some((typed_link(text)?, crate::preferences::get().link_style))
+            })
         })?;
         self.shown = Arc::new(EditedCell {
             text,
@@ -515,22 +517,22 @@ pub(super) fn settle(
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use desk_model::table::CellText;
     use gtk::prelude::*;
 
-    use desk_model::{CharAttrs, FontWeight, Position, Rgba};
+    use desk_model::{CharAttrs, FontWeight, Position, Rgba, StyleFamily};
 
     use super::*;
     use crate::editing::surfaces_test::{last, on_every_surface};
     use crate::preferences::{Preferences, with_changed};
 
-    const NONE: gdk::ModifierType = gdk::ModifierType::empty();
+    pub(in crate::editing) const NONE: gdk::ModifierType = gdk::ModifierType::empty();
     const SHIFT: gdk::ModifierType = gdk::ModifierType::SHIFT_MASK;
-    const CONTROL: gdk::ModifierType = gdk::ModifierType::CONTROL_MASK;
+    pub(in crate::editing) const CONTROL: gdk::ModifierType = gdk::ModifierType::CONTROL_MASK;
 
     /// Presses a key as the keyboard of the document does.
-    fn press(editor: &TextEditor, key: gdk::Key, held: gdk::ModifierType) {
+    pub(in crate::editing) fn press(editor: &TextEditor, key: gdk::Key, held: gdk::ModifierType) {
         let taken = editor.cell_text_key(key, held)
             || editor.table_key(key, held)
             || editor.object_key(key, held)
@@ -552,13 +554,18 @@ mod tests {
         press(editor, arrow, NONE);
     }
 
-    fn write(editor: &TextEditor, text: &str) {
+    pub(in crate::editing) fn write(editor: &TextEditor, text: &str) {
         for letter in text.chars() {
             editor.type_text(letter.encode_utf8(&mut [0; 4]));
         }
     }
 
-    fn cell(editor: &TextEditor, id: NodeId, row: u32, col: u32) -> Cell<RichText> {
+    pub(in crate::editing) fn cell(
+        editor: &TextEditor,
+        id: NodeId,
+        row: u32,
+        col: u32,
+    ) -> Cell<RichText> {
         editor.table_of(id).unwrap().cell(row, col).clone()
     }
 
@@ -569,7 +576,9 @@ mod tests {
         lines.iter().map(|line| line.line.range.len()).sum()
     }
 
-    fn with_table(test: impl Fn(&TextEditor, NodeId) + Send + std::panic::UnwindSafe + 'static) {
+    pub(in crate::editing) fn with_table(
+        test: impl Fn(&TextEditor, NodeId) + Send + std::panic::UnwindSafe + 'static,
+    ) {
         crate::with_gtk(move || on_every_table(test));
     }
 
@@ -942,6 +951,7 @@ mod tests {
         editor.selected_object_state(&mut state);
         editor.selected_cell_state(&mut state);
         state.link = editor.has_link();
+        state.cells_look = editor.formats_cells();
         when.holds(&state)
     }
 
@@ -1000,6 +1010,148 @@ mod tests {
             editor.set_link("");
             enter(editor, gdk::Key::Down);
             assert_eq!(cell(editor, id, 2, 1).link, None);
+        });
+    }
+
+    /// T139 (NS-1740): an address that the cell holds whole takes the style
+    /// Link when the cursor leaves, unless the preferences say no.
+    #[test]
+    fn t139_an_address_in_a_cell_takes_the_style_link() {
+        with_table(|editor, id| {
+            for (at, look) in [((1, 1), true), ((1, 2), false)] {
+                editor.select_cell(id, at);
+                with_changed(
+                    |p| p.link_style = look,
+                    || {
+                        write(editor, "www.a.org");
+                        press(editor, gdk::Key::Return, CONTROL);
+                    },
+                );
+                let cell = cell(editor, id, at.0, at.1);
+                assert_eq!(cell.link.as_deref(), Some("https://www.a.org"));
+                let Content::Text(text) = &cell.content else {
+                    panic!("{:?}", cell.content)
+                };
+                assert_eq!(text.plain(), "www.a.org");
+                let style = text.paragraphs()[0].runs().next().unwrap().style;
+                let styles = editor.styles();
+                let link = styles.by_name(StyleFamily::Character, "Link");
+                assert_eq!(style, link.map(|link| link.id()).filter(|_| look));
+                // Edited again and left, it is as it was.
+                editor.edit_cell(None);
+                press(editor, gdk::Key::Return, CONTROL);
+                assert_eq!(super::tests::cell(editor, id, at.0, at.1), cell);
+            }
+        });
+    }
+
+    /// B-317 (AC-9): the letters selected in a cell show, under the tabs of a
+    /// table too.
+    #[test]
+    fn b317_ac9_the_selection_in_a_cell_shows() {
+        with_table(|editor, id| {
+            write(editor, "Some words");
+            assert_eq!(editor.view.shown_selection(0), []);
+            editor.select_all();
+            assert_eq!(editor.view.shown_selection(0).len(), 1);
+            press(editor, gdk::Key::Return, CONTROL);
+            editor.select_cell(id, (2, 2));
+            // The tabs of a sheet draw the cells themselves.
+            let drawn = usize::from(!editor.is_spreadsheet());
+            assert_eq!(editor.view.shown_selection(0).len(), drawn);
+        });
+    }
+
+    /// B-324, B-317 (AC-17), T141: a list is typed in a cell, its items change
+    /// and the page draws their labels. The controls of lists are on while the
+    /// text is edited.
+    #[test]
+    fn b317_ac17_t141_a_cell_takes_a_list() {
+        const ALT: gdk::ModifierType = gdk::ModifierType::ALT_MASK;
+        with_table(|editor, id| {
+            with_changed(|p| p.automatic_lists = true, || write(editor, "1. Rice"));
+            assert!(on(editor, crate::commands::When::Lists));
+            press(editor, gdk::Key::Return, ALT);
+            write(editor, "Beans");
+            let labels = || {
+                let state = editor.state.borrow();
+                let (_, lines) = lines(TextEditor::main_layout(&state), id, (1, 1)).unwrap();
+                lines
+                    .iter()
+                    .filter(|line| line.line.label.is_some())
+                    .count()
+            };
+            let level = || {
+                let document = editor.document();
+                let story = Story::Cell {
+                    table: id,
+                    row: 1,
+                    col: 1,
+                };
+                let paragraphs = document.story_paragraphs(story);
+                let items = document.styles().list_items(&paragraphs);
+                let items = items.into_iter().flatten();
+                items
+                    .map(|item| (item.label, item.level))
+                    .collect::<Vec<_>>()
+            };
+            let numbers = [("1.".to_owned(), 0), ("2.".to_owned(), 0)];
+            assert_eq!(level(), numbers);
+            assert_eq!(labels(), 2);
+            // Tab leaves the cell: the keys of the indent change the level.
+            editor.indent(false);
+            assert_eq!(level()[1], ("1.".to_owned(), 1));
+            editor.indent(true);
+            press(editor, gdk::Key::Return, CONTROL);
+            assert_eq!(level(), numbers);
+            assert_eq!(labels(), 2);
+            assert!(!on(editor, crate::commands::When::Lists));
+            // An item with nothing in it ends the list.
+            editor.edit_cell(None);
+            press(editor, gdk::Key::Return, ALT);
+            press(editor, gdk::Key::Return, ALT);
+            write(editor, "end");
+            assert_eq!(labels(), 2);
+            // The bullets of the pane take the place of the numbers.
+            editor.select_all();
+            crate::lists_pane::set_list(editor, "bullets");
+            assert_eq!(level(), vec![("•".to_owned(), 0); 3]);
+            assert_eq!(labels(), 3);
+        });
+    }
+
+    /// B-326, B-317 (AC-19), T148: the reading goes over the letters of a
+    /// cell, and goes away.
+    #[test]
+    fn b326_t148_the_phonetic_guide_goes_over_the_text_of_a_cell() {
+        with_table(|editor, id| {
+            write(editor, "漢字 too");
+            editor.select(Selection {
+                anchor: text_nav::Spot::new(0, 0),
+                focus: text_nav::Spot::new(0, 6),
+            });
+            assert!(on(editor, crate::commands::When::Text));
+            assert_eq!(editor.phonetic_text().unwrap().0, "漢字");
+            let height = || editor.document().objects().get(id).unwrap().frame.height;
+            let before = height();
+            editor.set_phonetic_guide("かんじ", false);
+            assert!(height() > before);
+            let ruby = || {
+                let Content::Text(text) = cell(editor, id, 1, 1).content else {
+                    unreachable!()
+                };
+                let first = text.paragraphs()[0].runs().next().cloned();
+                first.and_then(|run| run.attrs.ruby.flatten())
+            };
+            assert_eq!(ruby().as_deref(), Some("かんじ"));
+            press(editor, gdk::Key::Return, CONTROL);
+            assert_eq!(ruby().as_deref(), Some("かんじ"));
+            editor.edit_cell(None);
+            press(editor, gdk::Key::Home, NONE);
+            assert_eq!(editor.phonetic_guide().as_deref(), Some("かんじ"));
+            editor.set_phonetic_guide("", false);
+            assert_eq!(ruby(), None);
+            assert_eq!(height(), before);
         });
     }
 

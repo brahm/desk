@@ -83,9 +83,24 @@ struct Words {
     /// and which stay mistakes.
     left: BTreeSet<String>,
     ignored: HashSet<String>,
+    /// How many times the words learned and ignored changed.
+    changes: u64,
     /// The mistakes of paragraphs, by a hash of their text, languages and
     /// what is checked, since the last change of the words.
     cache: HashMap<u64, Vec<Mistake>>,
+}
+
+impl Words {
+    fn changed(&mut self) {
+        self.changes += 1;
+        self.cache.clear();
+    }
+}
+
+/// What the mistakes of a text depend on besides it: how many times the
+/// words changed, and the language chosen for every text.
+pub(crate) fn words_now() -> (u64, Option<String>) {
+    (with_words(|w| w.changes), chosen_language())
 }
 
 thread_local! {
@@ -152,7 +167,7 @@ pub fn learn(word: &str) {
         if learned.insert(word.to_owned()) {
             save(LEARNED, learned);
         }
-        w.cache.clear();
+        w.changed();
     });
 }
 
@@ -165,7 +180,7 @@ pub fn forget(word: &str) {
             save(LEARNED, learned);
         }
         w.ignored.remove(word);
-        w.cache.clear();
+        w.changed();
     });
 }
 
@@ -202,7 +217,7 @@ pub fn kept() -> Vec<String> {
 pub fn ignore(word: &str) {
     with_words(|w| {
         w.ignored.insert(word.to_owned());
-        w.cache.clear();
+        w.changed();
     });
 }
 
@@ -281,6 +296,18 @@ fn in_other_language(language: &str, word: &str) -> bool {
         .any(|speller| speller.check(word))
 }
 
+/// The addresses of the web and of mail in a text, whose words are not of a
+/// language.
+fn addresses(text: &str) -> Vec<Range<usize>> {
+    let ends = text
+        .char_indices()
+        .skip(1)
+        .filter(|(_, c)| c.is_whitespace());
+    let ends = ends.map(|(at, _)| at).chain([text.len()]);
+    let found = ends.filter_map(|end| crate::editing::typed_address(&text[..end]));
+    found.map(|(range, _)| range).collect()
+}
+
 /// The mistakes of a paragraph, in order: misspelled words when
 /// `spelling` is on and the language has a dictionary, and the mistakes
 /// of the proofreader when `proofreading` is on.
@@ -306,7 +333,12 @@ pub fn mistakes(
     }
     let mut out = Vec::new();
     if spelling {
+        let addresses = addresses(&text);
         for range in desk_lang::words(&text) {
+            let next = addresses.partition_point(|address| address.end <= range.start);
+            if (addresses.get(next)).is_some_and(|address| address.contains(&range.start)) {
+                continue;
+            }
             let Some((_, language)) = languages.iter().find(|(r, _)| r.contains(&range.start))
             else {
                 continue;
@@ -520,6 +552,27 @@ mod tests {
             .map(|m| &text[m.range.clone()])
             .collect();
         assert_eq!(found, ["vermelah", "Teh"]);
+    }
+
+    #[test]
+    fn txt_10_the_words_of_an_address_are_no_mistakes() {
+        if desk_lang::speller("en-US").is_none() {
+            return;
+        }
+        let mut editor = Editor::new(Document::new_word_processing());
+        let start = editor.document().start();
+        editor
+            .edit("Typing", |edit| {
+                edit.set_document_language(Language::new("en-US"))?;
+                edit.insert_text(start, "Teh site www.qzxw.org, or (zqwx@qzxw.org)  zzqxw.")
+            })
+            .unwrap();
+        let document = editor.document();
+        let paragraph = document.body().get(0).unwrap();
+        let text = paragraph.text();
+        let found = mistakes(document.styles(), paragraph, true, false);
+        let found: Vec<_> = found.iter().map(|m| &text[m.range.clone()]).collect();
+        assert_eq!(found, ["Teh", "zzqxw"]);
     }
 
     #[test]

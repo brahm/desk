@@ -651,11 +651,18 @@ impl TextEditor {
             None => self.leave_story(None),
             Some(story) => {
                 let page = {
-                    let state = self.state.borrow();
-                    story_pages(Self::main_layout(&state))
-                        .into_iter()
-                        .find(|(s, _)| *s == story)
-                        .map_or(0, |(_, page)| page)
+                    let mut state = self.state.borrow_mut();
+                    if let Story::Cell { table, .. } = story {
+                        // The text of a cell is edited with no cell selected.
+                        state.objects.clear();
+                        super::objects::find(Self::main_layout(&state), table)
+                            .map_or(0, |(page, _)| page)
+                    } else {
+                        story_pages(Self::main_layout(&state))
+                            .into_iter()
+                            .find(|(s, _)| *s == story)
+                            .map_or(0, |(_, page)| page)
+                    }
                 };
                 self.enter_story(story, page, None);
             }
