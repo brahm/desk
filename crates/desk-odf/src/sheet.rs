@@ -520,7 +520,7 @@ pub(crate) fn read_spreadsheet(
 pub(crate) fn write_spreadsheet(
     w: &mut crate::xml::Writer,
     sheets: &[SheetBody],
-    ranges: &[NamedRange],
+    document: &crate::text::TextDocument,
     flow: &dyn Fn(&mut crate::xml::Writer, &[crate::text::Paragraph]),
 ) {
     w.start("office:spreadsheet");
@@ -532,6 +532,7 @@ pub(crate) fn write_spreadsheet(
         .attr("table:use-regular-expressions", "false")
         .attr("table:use-wildcards", "true");
     w.end();
+    crate::validation::write_validations(w, &document.validations);
     for sheet in sheets {
         // ODF has a sheet hold one column and one row at least.
         let mut grid = std::borrow::Cow::Borrowed(&sheet.grid);
@@ -560,6 +561,7 @@ pub(crate) fn write_spreadsheet(
             w.end();
         });
     }
+    let ranges = &document.named_ranges;
     if !ranges.is_empty() {
         w.start("table:named-expressions");
         for range in ranges {

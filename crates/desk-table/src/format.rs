@@ -9,6 +9,7 @@ use std::sync::Arc;
 use desk_formula::{Value, date_from_days, days_from_date};
 
 use crate::cell::{Content, Num};
+use crate::control::{Choices, Dial};
 use crate::pattern::{
     Fill, Pattern, PatternKind, Piece, Scale, Section, Space, push_text, read_date, write_date,
 };
@@ -311,6 +312,16 @@ pub enum Format {
     /// money, a percentage, a date or the like: the format that it was
     /// typed in.
     Typed(Box<Format>),
+    /// A checkbox, checked when the cell is true (T088).
+    Checkbox,
+    /// Stars, from none to five and by halves (T089).
+    Rating,
+    /// A number chosen with a slider (T088).
+    Slider(Arc<Dial>),
+    /// A number changed one step at a time (T088).
+    Stepper(Arc<Dial>),
+    /// A value chosen in a menu (T088).
+    PopUp(Arc<Choices>),
     /// A number.
     Number {
         /// The decimal places; none for as many as the number has.
@@ -1264,13 +1275,15 @@ impl Format {
     pub fn written(&self) -> &Self {
         match self {
             Self::Typed(own) => own.written(),
+            Self::Slider(dial) | Self::Stepper(dial) => dial.shown.written(),
             own => own,
         }
     }
 
     /// A value written in this format.
     pub fn show(&self, value: &Value, locale: &Locale) -> Shown {
-        if let Self::Typed(own) = self {
+        let own = self.written_for(value);
+        if !std::ptr::eq(own, self) {
             return own.show(value, locale);
         }
         let words = locale.words;
@@ -1341,6 +1354,11 @@ impl Format {
         match self {
             Self::Automatic
             | Self::Typed(_)
+            | Self::Checkbox
+            | Self::Rating
+            | Self::Slider(_)
+            | Self::Stepper(_)
+            | Self::PopUp(_)
             | Self::Text
             | Self::DateTime { .. }
             | Self::Duration { .. } => {
@@ -1499,7 +1517,8 @@ impl Format {
     /// does it: automatic numbers, numbers in other bases, and true and
     /// false.
     pub fn pattern(&self, value: &Value, locale: &Locale) -> Option<Pattern> {
-        if let Self::Typed(own) = self {
+        let own = self.written_for(value);
+        if !std::ptr::eq(own, self) {
             return own.pattern(value, locale);
         }
         let words = locale.words;
@@ -1540,7 +1559,14 @@ impl Format {
             Value::Empty | Value::Text(_) | Value::Error(_) => None,
         };
         match self {
-            Self::Automatic | Self::Typed(_) | Self::Base { .. } => None,
+            Self::Automatic
+            | Self::Typed(_)
+            | Self::Checkbox
+            | Self::Rating
+            | Self::Slider(_)
+            | Self::Stepper(_)
+            | Self::PopUp(_)
+            | Self::Base { .. } => None,
             // Their numbers are written as they are.
             Self::DateTime { .. } | Self::Duration { .. } if n.is_some() => None,
             Self::DateTime { date, time } => of_date(*date, *time),

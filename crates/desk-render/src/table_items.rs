@@ -3,11 +3,100 @@
 
 //! The cells and the borders of a table in the display list (TAB-01).
 
-use desk_model::Rgba;
+use desk_layout::{CellMark, PlacedMark};
+use desk_model::table::MOST_STARS;
+use desk_model::{Length, Rgba, Shape};
 
-use crate::display::{DisplayList, Item, tagged};
-use crate::object_items::moved_lines;
+use crate::display::{DisplayList, Item, Paint, PathOp, PathStroke, tagged};
+use crate::object_items::{moved_lines, shape_path};
 use crate::tags::{self, Path};
+
+/// The colors of a checkbox: the blue of the switches of GNOME, and the
+/// gray of the line of an empty one.
+const CHECKED: Rgba = Rgba::rgb(0x35, 0x84, 0xe4);
+const UNCHECKED: Rgba = Rgba::rgb(0x9a, 0x99, 0x96);
+
+/// The checkbox or the stars of a cell whose corner is given (T088, T089).
+fn mark_items(placed: &PlacedMark, x: f32, y: f32) -> Vec<Item> {
+    let (left, top, w, h) = placed.rect;
+    let (x, y) = (x + left, y + top);
+    let filled = |path, color| Item::Path {
+        path,
+        fill: Some(Paint::Color(color)),
+        stroke: None,
+    };
+    match placed.mark {
+        CellMark::Checkbox(on) => {
+            // The line of the box is inside its side.
+            let line = h * 0.08;
+            let shape = Shape::RoundedRectangle {
+                radius: Length::from_pt(f64::from(h) * 0.22),
+            };
+            let half = line / 2.0;
+            let path = shape_path(&shape, x + half, y + half, w - line, h - line);
+            let color = if on { CHECKED } else { UNCHECKED };
+            let stroke = |color, width| {
+                Some(PathStroke {
+                    width,
+                    color,
+                    dashes: Vec::new(),
+                    brush: None,
+                    round: true,
+                })
+            };
+            let mut items = vec![Item::Path {
+                path,
+                fill: Some(Paint::Color(if on { CHECKED } else { Rgba::WHITE })),
+                stroke: stroke(color, line),
+            }];
+            if on {
+                let at = |(px, py): (f32, f32)| (x + px * w, y + py * h);
+                let [a, b, c] = [(0.26, 0.52), (0.43, 0.7), (0.75, 0.31)].map(at);
+                items.push(Item::Path {
+                    path: vec![
+                        PathOp::Move(a.0, a.1),
+                        PathOp::Line(b.0, b.1),
+                        PathOp::Line(c.0, c.1),
+                    ],
+                    fill: None,
+                    stroke: stroke(Rgba::WHITE, h * 0.12),
+                });
+            }
+            items
+        }
+        CellMark::Stars(stars) => {
+            let star = Shape::star();
+            let side = w / MOST_STARS as f32;
+            let one = |at: u8| {
+                let left = x + side * f32::from(at);
+                let part = (stars - f32::from(at)).clamp(0.0, 1.0);
+                let inset = side * 0.05;
+                let size = side - 2.0 * inset;
+                let path = shape_path(&star, left + inset, y + inset, size, size);
+                let whole = filled(path, placed.color);
+                if part >= 1.0 {
+                    return whole;
+                }
+                if part > 0.0 {
+                    return Item::Clipped {
+                        rect: (left, y, side * part, h),
+                        items: vec![whole],
+                    };
+                }
+                // A dot where a star can go.
+                let dot = side * 0.2;
+                let middle = (side - dot) / 2.0;
+                let path = shape_path(&Shape::Ellipse, left + middle, y + middle, dot, dot);
+                let color = Rgba {
+                    a: placed.color.a / 3,
+                    ..placed.color
+                };
+                filled(path, color)
+            };
+            (0..MOST_STARS as u8).map(one).collect()
+        }
+    }
+}
 
 /// What a table draws: the fills of its cells, their borders and their
 /// text, at a place on the page (TAB-04, TAB-14, TAB-20, TAB-25), each
@@ -89,9 +178,13 @@ pub(crate) fn table_items(
         let (cx, cy, cw, ch) = cell.rect;
         let lines = moved_lines(&cell.lines, x, y);
         let path = path.map(|path| tags::cell(path, table, cell.row, cell.col));
-        // An empty cell is one too, so that those after it keep their
-        // columns.
-        if lines.is_empty() && path.is_some() {
+        if let Some(mark) = &cell.mark {
+            let path = path.as_ref().map(|path| tags::mark(path, mark.mark));
+            let items = mark_items(mark, x + cx, y + cy);
+            list.items.push(tagged(path, order, items));
+        } else if lines.is_empty() && path.is_some() {
+            // An empty cell is one too, so that those after it keep their
+            // columns.
             list.items.push(tagged(path.clone(), order, Vec::new()));
         }
         let path = path.map(|path| (path, order));

@@ -16,6 +16,7 @@
 mod cell;
 mod clock;
 mod conditional;
+mod control;
 mod copy;
 mod currency;
 mod drag;
@@ -33,6 +34,7 @@ mod words;
 pub use cell::{Cell, CellFill, CellStyle, CellText, Content, HAlign, Num, Rgba, Tracked, VAlign};
 pub use clock::now;
 pub use conditional::{Condition, Operand, Rule, RuleStyle};
+pub use control::{Choice, Choices, Dial, MOST_CHOICES, MOST_STARS};
 pub use currency::{CURRENCIES, Currency, currency};
 pub use eval::{Values, WorkScope, header_range, share_work};
 pub use format::{

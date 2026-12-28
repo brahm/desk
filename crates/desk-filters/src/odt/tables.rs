@@ -192,6 +192,10 @@ pub(crate) trait TableStyles {
     /// The name of the data style that writes the values of a cell (T084).
     fn data_style(&mut self, written: super::data_styles::Written) -> String;
 
+    /// The name of what a cell with a control can take, in a spreadsheet
+    /// (T089).
+    fn validation(&mut self, format: &Format) -> Option<String>;
+
     /// The paragraphs of a cell that have looks of their own (B-317).
     fn cell_text(
         &mut self,
@@ -417,6 +421,7 @@ pub(crate) fn export_table(
                 out_cell.currency = Some(currency_code(symbol, locale));
             }
             let data_style = data_styles::export(written, value, locale);
+            out_cell.validation = styles.validation(&cell.format);
             let style = &cell.style;
             let format = cell_styles.resolve_character(sample.style(), letter, look.letters());
             let mut letters = if letters_only {
@@ -646,6 +651,16 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
                 }
                 _ => {}
             }
+            // A cell that takes one of some values has them as a menu.
+            let menu = cell.validation.as_deref();
+            let menu = menu.and_then(|name| source.menu(name, &locale));
+            let takes = |menu: &desk_table::Choices| match target.content.constant() {
+                Some(value) => menu.position(&value).is_some(),
+                None => target.content.is_empty(),
+            };
+            if let Some(menu) = menu.filter(|menu| takes(menu)) {
+                target.format = Format::PopUp(menu);
+            }
             let Some(style) = style_of(source, odf::Family::TableCell, cell.style.as_deref())
                 .or_else(|| {
                     let column = odf_table.columns.get(c as usize)?;
@@ -662,7 +677,9 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
             // time as a length of thousands of days.
             let of_dates = matches!(target.content, Content::Date(_))
                 || matches!(target.content, Content::Duration(length) if length.0 >= 1.0);
-            if let Some(format) = source.format(style, of_dates, &locale) {
+            if !target.format.is_control()
+                && let Some(format) = source.format(style, of_dates, &locale)
+            {
                 // LibreOffice keeps a time of the day as the length since
                 // midnight.
                 if let Content::Duration(length) = target.content

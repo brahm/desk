@@ -57,6 +57,7 @@ mod slides;
 mod table;
 mod text;
 mod units;
+mod validation;
 mod write;
 mod xml;
 
@@ -103,4 +104,5 @@ pub use text::{
     TextSettings, TextShadow, TextTransform, TocLevel, Unread, ViewSettings, Weight, WritingMode,
 };
 pub use units::{Color, Length};
+pub use validation::Validation;
 pub use write::{Streams, VERSION, write_streams};

@@ -13,7 +13,7 @@
 use std::sync::Arc;
 
 use desk_layout::{DocumentLayout, EditedCell};
-use desk_model::table::{Cell, Content, Step};
+use desk_model::table::{Area, Cell, Content, Step};
 use desk_model::{Document, Editor, Length, NodeId, ObjectKind, RichText, Story, Table};
 use gtk::gdk;
 
@@ -224,6 +224,15 @@ fn step_of(key: gdk::Key, shift: bool, rtl: bool) -> Option<Step> {
     })
 }
 
+/// The cell of a selection that takes what is typed: that of the keyboard,
+/// or the first of its merged cells.
+pub(super) fn cell_to_type_in(table: &Table, area: Area, cells: CellSelection) -> (u32, u32) {
+    match table.merge_at(cells.focus.0, cells.focus.1) {
+        Some(_) => (area.row, area.col),
+        None => cells.focus,
+    }
+}
+
 impl TextEditor {
     /// The cells selected, or the one whose text is being edited.
     pub fn shown_cells(&self) -> Option<CellSelection> {
@@ -250,16 +259,16 @@ impl TextEditor {
         let Some((table, area)) = self.table_selection() else {
             return;
         };
-        let (row, col) = match table.merge_at(cells.focus.0, cells.focus.1) {
-            Some(_) => (area.row, area.col),
-            None => cells.focus,
-        };
+        let (row, col) = cell_to_type_in(&table, area, cells);
         let formula = match typed {
             Some(text) => text.starts_with('='),
             None => matches!(table.cell(row, col).content, Content::Formula(_)),
         };
         if formula {
             self.edit_formula((row, col), typed);
+            return;
+        }
+        if self.has_controls() && table.cell(row, col).format.takes_no_text() {
             return;
         }
         let shown = find(&self.state.borrow().layout, cells.id)

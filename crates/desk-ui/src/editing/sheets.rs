@@ -157,6 +157,7 @@ impl TextEditor {
             Vec::new()
         };
         self.view.set_frozen(frozen);
+        self.show_cell_control();
     }
 
     /// Answers a right click on the reference tabs, or on a cell of a sheet:

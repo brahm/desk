@@ -536,6 +536,8 @@ mod tests {
                 (TableKind::Basic, (1, 0, 0)),
                 (TableKind::Plain, (0, 0, 0)),
                 (TableKind::Sums, (1, 1, 1)),
+                (TableKind::Checklist, (1, 0, 0)),
+                (TableKind::SumsChecklist, (1, 0, 1)),
             ] {
                 editor.select_objects(Vec::new());
                 changes(editor, "a kind", || {
@@ -551,7 +553,7 @@ mod tests {
                 assert_eq!(is, parts, "{kind:?}");
                 let foot = table.rows() - 1;
                 let sum = |col| table.cell(foot, col).content.formula().map(str::to_owned);
-                if kind == TableKind::Sums {
+                if matches!(kind, TableKind::Sums | TableKind::SumsChecklist) {
                     assert_eq!(sum(0), None);
                     assert_eq!(sum(1), Some(format!("=SUM(B2:B{foot})")));
                 } else {

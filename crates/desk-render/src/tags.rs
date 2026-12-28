@@ -20,6 +20,7 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
+use desk_layout::CellMark;
 use desk_model::{Document, NodeId, Object, ObjectKind, Paragraph, Story, heading_level};
 
 use crate::RenderError;
@@ -359,6 +360,21 @@ pub(crate) fn cell(path: &[Element], table: &desk_model::Table, row: u32, col: u
             ..Element::new(if head || side { "TH" } else { "TD" }, u64::from(col))
         },
     )
+}
+
+/// The elements of the checkbox or of the stars in a cell, a figure that a
+/// sign describes in any language.
+pub(crate) fn mark(cell: &[Element], mark: CellMark) -> Path {
+    let sign = match mark {
+        CellMark::Checkbox(true) => "☑".into(),
+        CellMark::Checkbox(false) => "☐".into(),
+        CellMark::Stars(stars) => format!("{stars} ★").into(),
+    };
+    let figure = Element {
+        description: Some(sign),
+        ..Element::new("Figure", 0)
+    };
+    inside(cell, figure)
 }
 
 /// What is in an element, in the order it is read.

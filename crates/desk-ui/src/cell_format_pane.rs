@@ -7,11 +7,12 @@
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use std::sync::Arc;
 
 use adw::prelude::*;
 use desk_model::table::{
-    CURRENCIES, CustomFormat, DateStyle, DurationStyle, DurationUnit, Format, FractionPrecision,
-    Locale, Negative, PatternKind, TimeStyle, Value,
+    CURRENCIES, CustomFormat, DateStyle, Dial, DurationStyle, DurationUnit, Format,
+    FractionPrecision, Locale, Negative, Num, PatternKind, TimeStyle, Value,
 };
 use gtk::{gio, glib};
 
@@ -19,6 +20,9 @@ use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
 use crate::i18n::{n_, tr, trc};
 use crate::rows;
+
+mod items;
+use items::ItemRows;
 
 /// The formats of the menu after Automatic, in the order of iWork.
 const FORMATS: [&str; 9] = [
@@ -33,8 +37,28 @@ const FORMATS: [&str; 9] = [
     n_("Duration"),
 ];
 
-/// Where the custom formats start in the menu.
-const CUSTOM: usize = FORMATS.len() + 1;
+/// The controls of the menu, after the formats: they are of spreadsheets
+/// alone, as in iWork (AC-23).
+const CONTROLS: [&str; 5] = [
+    n_("Checkbox"),
+    n_("Star Rating"),
+    n_("Slider"),
+    n_("Stepper"),
+    n_("Pop-Up Menu"),
+];
+
+/// Where the controls start in the menu.
+const CONTROL: usize = FORMATS.len() + 1;
+
+/// The place of the pop-up menu in the menu of the formats.
+const POP_UP: usize = CONTROL + CONTROLS.len() - 1;
+
+/// The formats of numbers, the first of the menu, in which a slider and a
+/// stepper can write theirs.
+const NUMBERS: usize = 6;
+
+/// The largest number that a slider can be given as its range.
+const FAR: f64 = 1e12;
 
 /// The looks of the negative numbers, by what the menu calls them.
 const NEGATIVES: [(Negative, &str); 4] = [
@@ -94,7 +118,45 @@ fn place(format: &Format) -> usize {
         Format::Text => 7,
         Format::DateTime { .. } => 8,
         Format::Duration { .. } => 9,
+        Format::Checkbox => CONTROL,
+        Format::Rating => CONTROL + 1,
+        Format::Slider(_) => CONTROL + 2,
+        Format::Stepper(_) => CONTROL + 3,
+        Format::PopUp(_) => POP_UP,
     }
+}
+
+/// Whether a slider or a stepper can write its number in a format.
+pub(crate) fn writes_numbers(format: &Format) -> bool {
+    (1..=NUMBERS).contains(&place(format))
+}
+
+/// The control at a place of the menu, before it is fitted to the cells.
+fn control_at(place: usize) -> Option<Format> {
+    Some(match place.checked_sub(CONTROL)? {
+        0 => Format::Checkbox,
+        1 => Format::Rating,
+        2 => Format::Slider(Arc::default()),
+        3 => Format::Stepper(Arc::default()),
+        4 => Format::PopUp(Arc::default()),
+        _ => return None,
+    })
+}
+
+/// Changes one option of the format of the selected cells: that of the
+/// number, for a slider or a stepper.
+fn change_options(editor: &TextEditor, change: impl Fn(&mut Format)) {
+    editor.change_cell_formats(|format| change(format.number_mut()));
+}
+
+/// Changes the numbers that the sliders and the steppers of the selected
+/// cells give.
+fn change_dials(editor: &TextEditor, change: impl Fn(&mut Dial)) {
+    editor.change_cell_formats(|format| {
+        if let Some(dial) = format.dial_mut() {
+            change(dial);
+        }
+    });
 }
 
 /// What the formats of numbers have in common.
@@ -229,6 +291,16 @@ pub(crate) fn sample_of(kind: PatternKind) -> Value {
     }
 }
 
+/// A number with the decimals that it has.
+fn plain(n: f64, locale: &Locale) -> String {
+    let format = Format::Number {
+        decimals: None,
+        thousands: false,
+        negative: Negative::Minus,
+    };
+    format.show(&Value::Number(n), locale).text
+}
+
 /// A line between the parts of a menu.
 fn dividers() -> gtk::SignalListItemFactory {
     let factory = gtk::SignalListItemFactory::new();
@@ -251,6 +323,13 @@ fn dividers() -> gtk::SignalListItemFactory {
 pub struct FormatRows {
     group: rows::Group,
     format: rows::ComboRow,
+    /// The range of a slider or of a stepper, the place of the slider, and
+    /// the format of the number.
+    least: rows::SpinRow,
+    most: rows::SpinRow,
+    step: rows::SpinRow,
+    position: rows::ComboRow,
+    display: rows::ComboRow,
     currency: rows::ComboRow,
     decimals: rows::SpinRow,
     negative: rows::ComboRow,
@@ -270,6 +349,8 @@ pub struct FormatRows {
     /// How a number, a date or a text looks in the custom format of the
     /// cell (PS-3219).
     sample: rows::ActionRow,
+    /// The items of a pop-up menu, and the rows under them.
+    items: Rc<ItemRows>,
     /// Edit Custom Format, for a format of the document (TAB-31).
     edit: gtk::Button,
     /// The custom formats that the menu has: those of the document, and
@@ -277,6 +358,10 @@ pub struct FormatRows {
     custom: RefCell<Vec<CustomFormat>>,
     /// The formats of the document among them, which can be edited.
     saved: Cell<usize>,
+    /// Whether the menu has the controls.
+    controls: Cell<bool>,
+    /// How the range of a slider is written.
+    numbers: Rc<RefCell<Locale>>,
     /// The signs of the menu of currencies, and what it was made for.
     signs: RefCell<Vec<String>>,
     signs_for: RefCell<Option<(String, String)>>,
@@ -294,6 +379,27 @@ impl FormatRows {
         let spin = |title: String, least: f64, most: f64| {
             let row = rows::SpinRow::with_range(least, most, 1.0);
             row.set_title(&title);
+            row
+        };
+        let numbers: Rc<RefCell<Locale>> = Rc::default();
+        // A number of any size, with the decimals it has.
+        let free = |title: &str, least: f64| {
+            let row = spin(tr(title), least, FAR);
+            let locale = numbers.clone();
+            row.connect_output(move |row| {
+                let text = plain(row.value(), &locale.borrow());
+                if row.text() != text {
+                    row.set_text(&text);
+                }
+                true
+            });
+            let locale = numbers.clone();
+            row.connect_input(move |row| {
+                let text = row.text();
+                let read = desk_model::table::parse_number(text.trim(), &locale.borrow());
+                Some(read.map(|(n, _)| n).ok_or(()))
+            });
+            row.update();
             row
         };
         let format = combo(&tr("Data Format"), &[]);
@@ -326,6 +432,11 @@ impl FormatRows {
         let this = Rc::new(Self {
             group: rows::Group::builder().title(tr("Data Format")).build(),
             format,
+            least: free(n_("Minimum"), -FAR),
+            most: free(n_("Maximum"), -FAR),
+            step: free(n_("Increment"), 0.0),
+            position: combo(&tr("Position"), &[tr("Right"), tr("Below")]),
+            display: combo(&tr("Display As"), &named(&FORMATS[..NUMBERS])),
             currency,
             decimals,
             negative: combo(
@@ -355,9 +466,12 @@ impl FormatRows {
                 .subtitle(tr("Everything is kept as it is typed, numbers too"))
                 .build(),
             sample: rows::ActionRow::builder().title(tr("Sample")).build(),
+            items: ItemRows::new(editor.clone(), formats),
             edit,
             custom: RefCell::default(),
             saved: Cell::default(),
+            controls: Cell::default(),
+            numbers: numbers.clone(),
             signs: RefCell::default(),
             signs_for: RefCell::default(),
             dates: RefCell::default(),
@@ -369,7 +483,7 @@ impl FormatRows {
             this.group.add(row);
         }
         this.group.add(&this.edit);
-        this.group.add(&formats);
+        this.items.add_to(&this.group);
         this.connect(&editor, &create);
         this
     }
@@ -380,8 +494,13 @@ impl FormatRows {
     }
 
     /// The rows of the options, in the order of the mockups.
-    fn options(&self) -> [&dyn rows::Row; 17] {
+    fn options(&self) -> [&dyn rows::Row; 22] {
         [
+            &self.least,
+            &self.most,
+            &self.step,
+            &self.position,
+            &self.display,
             &self.currency,
             &self.decimals,
             &self.negative,
@@ -424,7 +543,7 @@ impl FormatRows {
                 .get(this.currency.selected() as usize)
                 .cloned();
             if let Some(sign) = sign {
-                editor.change_cell_formats(|format| {
+                change_options(editor, |format| {
                     if let Format::Currency { symbol, .. } = format {
                         *symbol = sign.clone();
                     }
@@ -435,7 +554,7 @@ impl FormatRows {
         let f = run(|this, editor| {
             let value = this.decimals.value();
             let chosen = (value >= 0.0).then_some(value as u8);
-            editor.change_cell_formats(|format| match format {
+            change_options(editor, |format| match format {
                 Format::Number { decimals, .. }
                 | Format::Percent { decimals, .. }
                 | Format::Currency { decimals, .. }
@@ -448,7 +567,7 @@ impl FormatRows {
             let Some((chosen, _)) = NEGATIVES.get(this.negative.selected() as usize) else {
                 return;
             };
-            editor.change_cell_formats(|format| match format {
+            change_options(editor, |format| match format {
                 Format::Number { negative, .. }
                 | Format::Percent { negative, .. }
                 | Format::Currency { negative, .. } => *negative = *chosen,
@@ -458,7 +577,7 @@ impl FormatRows {
         self.negative.connect_selected_notify(move |_| f());
         let f = run(|this, editor| {
             let on = this.thousands.is_active();
-            editor.change_cell_formats(|format| match format {
+            change_options(editor, |format| match format {
                 Format::Number { thousands, .. }
                 | Format::Percent { thousands, .. }
                 | Format::Currency { thousands, .. } => *thousands = on,
@@ -468,7 +587,7 @@ impl FormatRows {
         self.thousands.connect_active_notify(move |_| f());
         let f = run(|this, editor| {
             let on = this.accounting.is_active();
-            editor.change_cell_formats(|format| {
+            change_options(editor, |format| {
                 if let Format::Currency { accounting, .. } = format {
                     *accounting = on;
                 }
@@ -477,15 +596,17 @@ impl FormatRows {
         self.accounting.connect_active_notify(move |_| f());
         let f = run(|this, editor| {
             if let Some((precision, _)) = ACCURACIES.get(this.accuracy.selected() as usize) {
-                editor.set_cell_format(Format::Fraction {
-                    precision: *precision,
+                change_options(editor, |format| {
+                    if let Format::Fraction { precision: own } = format {
+                        *own = *precision;
+                    }
                 });
             }
         });
         self.accuracy.connect_selected_notify(move |_| f());
         let f = run(|this, editor| {
             let chosen = this.base.value() as u8;
-            editor.change_cell_formats(|format| {
+            change_options(editor, |format| {
                 if let Format::Base { base, .. } = format {
                     *base = chosen;
                 }
@@ -494,7 +615,7 @@ impl FormatRows {
         self.base.connect_value_notify(move |_| f());
         let f = run(|this, editor| {
             let chosen = this.places.value() as u8;
-            editor.change_cell_formats(|format| {
+            change_options(editor, |format| {
                 if let Format::Base { places, .. } = format {
                     *places = chosen;
                 }
@@ -503,7 +624,7 @@ impl FormatRows {
         self.places.connect_value_notify(move |_| f());
         let f = run(|this, editor| {
             let on = this.complement.selected() == 1;
-            editor.change_cell_formats(|format| {
+            change_options(editor, |format| {
                 if let Format::Base {
                     twos_complement, ..
                 } = format
@@ -519,7 +640,7 @@ impl FormatRows {
                 Some(at) => this.dates.borrow().get(at).copied(),
             };
             let Some(chosen) = chosen else { return };
-            editor.change_cell_formats(|format| {
+            change_options(editor, |format| {
                 if let Format::DateTime { date, .. } = format {
                     *date = chosen;
                 }
@@ -532,7 +653,7 @@ impl FormatRows {
                 Some(at) => TimeStyle::FORMS.get(at).copied(),
             };
             let Some(chosen) = chosen else { return };
-            editor.change_cell_formats(|format| {
+            change_options(editor, |format| {
                 if let Format::DateTime { time, .. } = format {
                     *time = chosen;
                 }
@@ -542,7 +663,7 @@ impl FormatRows {
         let f = run(|this, editor| {
             let chosen = (this.units.selected() == 1)
                 .then_some((DurationUnit::Hours, DurationUnit::Seconds));
-            editor.change_cell_formats(|format| {
+            change_options(editor, |format| {
                 if let Format::Duration { units, .. } = format {
                     *units = chosen;
                 }
@@ -552,7 +673,7 @@ impl FormatRows {
         // The largest and the smallest unit push each other.
         let f = run(|this, editor| {
             if let Some(unit) = DurationUnit::ALL.get(this.largest.selected() as usize) {
-                editor.change_cell_formats(|format| {
+                change_options(editor, |format| {
                     if let Format::Duration { units, .. } = format {
                         *units = units.map(|(_, last)| (*unit, last.max(*unit)));
                     }
@@ -562,7 +683,7 @@ impl FormatRows {
         self.largest.connect_selected_notify(move |_| f());
         let f = run(|this, editor| {
             if let Some(unit) = DurationUnit::ALL.get(this.smallest.selected() as usize) {
-                editor.change_cell_formats(|format| {
+                change_options(editor, |format| {
                     if let Format::Duration { units, .. } = format {
                         *units = units.map(|(first, _)| (first.min(*unit), *unit));
                     }
@@ -572,7 +693,7 @@ impl FormatRows {
         self.smallest.connect_selected_notify(move |_| f());
         let f = run(|this, editor| {
             if let Some(chosen) = DURATIONS.get(this.style.selected() as usize) {
-                editor.change_cell_formats(|format| {
+                change_options(editor, |format| {
                     if let Format::Duration { style, .. } = format {
                         *style = *chosen;
                     }
@@ -585,28 +706,86 @@ impl FormatRows {
         });
         create.connect_clicked(move |_| f());
         let f = run(|this, editor| {
-            let at = (this.format.selected() as usize).checked_sub(CUSTOM);
+            let at = (this.format.selected() as usize).checked_sub(this.custom_at());
             if let Some(at) = at.filter(|at| *at < this.saved.get()) {
                 crate::custom_format::present(&*this.format, editor, Some(at));
             }
         });
         self.edit.connect_clicked(move |_| f());
+        self.connect_dial(&run);
+    }
+
+    /// The rows of a slider and of a stepper (NS-0359, NS-0360).
+    fn connect_dial<F: Fn() + 'static>(&self, run: &impl Fn(fn(&Self, &TextEditor)) -> F) {
+        // The least and the most push each other.
+        let f = run(|this, editor| {
+            let to = Num(this.least.value());
+            change_dials(editor, |dial| {
+                dial.least = to;
+                dial.most = Num(dial.most.0.max(to.0));
+            });
+        });
+        self.least.connect_value_notify(move |_| f());
+        let f = run(|this, editor| {
+            let to = Num(this.most.value());
+            change_dials(editor, |dial| {
+                dial.most = to;
+                dial.least = Num(dial.least.0.min(to.0));
+            });
+        });
+        self.most.connect_value_notify(move |_| f());
+        let f = run(|this, editor| {
+            let to = this.step.value();
+            if to > 0.0 {
+                change_dials(editor, |dial| dial.step = Num(to));
+            } else {
+                this.show(editor);
+            }
+        });
+        self.step.connect_value_notify(move |_| f());
+        let f = run(|this, editor| {
+            let below = this.position.selected() == 1;
+            change_dials(editor, |dial| dial.below = below);
+        });
+        self.position.connect_selected_notify(move |_| f());
+        let f = run(|this, editor| {
+            let place = this.display.selected() as usize + 1;
+            let currency = editor.locale().currency.clone();
+            change_options(editor, |format| {
+                if self::place(format) != place {
+                    *format = format_at(place, format, &currency);
+                }
+            });
+        });
+        self.display.connect_selected_notify(move |_| f());
     }
 
     /// Gives the cells the format chosen in the menu.
     fn choose(&self, editor: &TextEditor) {
         let place = self.format.selected() as usize;
-        if place < CUSTOM {
+        let controls = self.controls.get().then(|| control_at(place)).flatten();
+        if let Some(control) = controls {
+            let own = editor.cell_formats();
+            if !own.iter().all(|format| self::place(format) == place) {
+                editor.set_cell_format(editor.fitted_control(control));
+                // A text that is no value of the control keeps its cell as
+                // it was.
+                self.show(editor);
+            }
+            return;
+        }
+        if place < CONTROL {
             let currency = editor.locale().currency.clone();
             editor.change_cell_formats(|format| {
                 let same = !matches!(format, Format::Custom(_)) && self::place(format) == place;
                 if !same {
-                    *format = format_at(place, format, &currency);
+                    *format = format_at(place, format.number_mut(), &currency);
                 }
             });
+            self.show(editor);
             return;
         }
-        let custom = self.custom.borrow().get(place - CUSTOM).cloned();
+        let custom = self.custom.borrow().get(place - self.custom_at()).cloned();
         match custom {
             Some(custom) => editor.set_cell_format(Format::Custom(custom)),
             None => {
@@ -614,6 +793,12 @@ impl FormatRows {
                 self.show(editor);
             }
         }
+    }
+
+    /// Where the custom formats start in the menu.
+    fn custom_at(&self) -> usize {
+        let controls = self.controls.get().then_some(CONTROLS.len());
+        CONTROL + controls.unwrap_or(0)
     }
 
     /// The menu of the formats: Automatic, those of iWork, the custom ones
@@ -626,12 +811,17 @@ impl FormatRows {
         {
             custom.push(own.clone());
         }
-        if self.format.model().is_some_and(|m| m.n_items() > 0) && *self.custom.borrow() == custom {
+        let has = editor.has_controls() || format.is_some_and(Format::is_control);
+        let same = self.controls.replace(has) == has && *self.custom.borrow() == custom;
+        if same && self.format.model().is_some_and(|m| m.n_items() > 0) {
             return;
         }
         let parts = gio::ListStore::new::<gtk::StringList>();
         parts.append(&strings(&[tr("Automatic")]));
         parts.append(&strings(&FORMATS.map(tr)));
+        if has {
+            parts.append(&strings(&CONTROLS.map(tr)));
+        }
         if !custom.is_empty() {
             let names: Vec<String> = custom.iter().map(|c| c.name.clone()).collect();
             parts.append(&strings(&names));
@@ -714,15 +904,73 @@ impl FormatRows {
                 Format::Custom(own) => {
                     let at = self.custom.borrow().iter().position(|c| c == own);
                     edits = at.is_some_and(|at| at < self.saved.get());
-                    at.map_or(0, |at| CUSTOM + at)
+                    at.map_or(0, |at| self.custom_at() + at)
                 }
                 _ => place(format),
             };
             self.format.set_selected(place as u32);
         }
         self.edit.set_visible(edits);
-        self.show_options(editor, if same_menu { &formats } else { &[] });
+        let formats: &[Format] = if same_menu { &formats } else { &[] };
+        self.show_dial(editor, formats);
+        self.items.show(editor, formats);
+        // The options are those of the numbers of the sliders.
+        let written: Vec<Format> = formats
+            .iter()
+            .map(|format| format.dial().map_or(format, |dial| &dial.shown).clone())
+            .collect();
+        let one = shared(&written, |format| Some(place(format))).is_some();
+        self.show_options(editor, if one { &written } else { &[] });
         self.updating.set(false);
+    }
+
+    /// Shows the range of the sliders or of the steppers.
+    fn show_dial(&self, editor: &TextEditor, formats: &[Format]) {
+        let dials = formats.first().is_some_and(|f| f.dial().is_some());
+        let slides = matches!(formats.first(), Some(Format::Slider(_)));
+        for row in [&self.least, &self.most, &self.step] {
+            row.set_visible(dials);
+        }
+        rows::Row::show(&self.position, slides);
+        rows::Row::show(&self.display, dials);
+        if !dials {
+            return;
+        }
+        let locale = editor.locale();
+        let other = self.numbers.replace(locale.clone()) != locale;
+        let of = |read: fn(&Dial) -> f64| shared(formats, |f| f.dial().map(read));
+        let step = of(|dial| dial.step.0);
+        for (row, value) in [
+            (&self.least, of(|dial| dial.least.0)),
+            (&self.most, of(|dial| dial.most.0)),
+            (&self.step, step),
+        ] {
+            row.set_different(value.is_none());
+            if let Some(value) = value {
+                row.set_value(value);
+            }
+            if other {
+                row.set_text(&plain(row.value(), &locale));
+            }
+        }
+        // The buttons go by the step of the slider; those of the step, by
+        // one unit of its first digit.
+        let unit = step.filter(|step| *step > 0.0).unwrap_or(1.0);
+        self.least.adjustment().set_step_increment(unit);
+        self.most.adjustment().set_step_increment(unit);
+        let unit = 10_f64.powf(unit.log10().floor());
+        self.step.adjustment().set_step_increment(unit);
+        let choose = |row: &rows::ComboRow, at: Option<usize>| {
+            row.set_different(at.is_none());
+            if let Some(at) = at {
+                row.set_selected(at as u32);
+            }
+        };
+        let below = shared(formats, |f| f.dial().map(|dial| dial.below));
+        choose(&self.position, below.map(usize::from));
+        let shown = shared(formats, |f| f.dial().map(|dial| place(&dial.shown)));
+        // Another format, as a file can have, is written as a number.
+        choose(&self.display, shown.map(|at| at.clamp(1, NUMBERS) - 1));
     }
 
     fn show_options(&self, editor: &TextEditor, formats: &[Format]) {
@@ -1261,6 +1509,91 @@ mod tests {
                 assert!(
                     matches!(text(), Content::Text(t) if desk_model::table::CellText::plain(&t) == "-5")
                 );
+            });
+        });
+    }
+
+    /// T088, T089 (AC-19, AC-21, AC-22; NS-0375 to NS-0377, KS-0399): a
+    /// spreadsheet has the controls, with their rows as the mockups 506 and
+    /// 507 draw them.
+    #[test]
+    fn b122_t088_t089_the_controls_have_their_options() {
+        crate::with_gtk(|| {
+            on_every_surface(|editor, surface| {
+                editor.insert_table();
+                let id = last(editor);
+                select_cells(editor, id, (1, 1), (1, 1));
+                let pane = pane(editor);
+                pane.show(editor);
+                let named = |name: &str| {
+                    let model = pane.format.model().unwrap();
+                    (0..model.n_items()).find(|at| {
+                        let item = model.item(*at).and_downcast::<gtk::StringObject>();
+                        item.is_some_and(|item| item.string() == name)
+                    })
+                };
+                let sheet = surface == "sheet";
+                for name in CONTROLS {
+                    assert_eq!(named(name).is_some(), sheet, "{name} on a {surface}");
+                }
+                if !sheet {
+                    return;
+                }
+                let format = || {
+                    pane.show(editor);
+                    let table = editor.table_selection().unwrap().0;
+                    table.cell(1, 1).format.clone()
+                };
+                let shown = || -> Vec<String> {
+                    let rows = pane.options().into_iter().flat_map(rows::Row::lines);
+                    rows.filter(|line| line.get_visible())
+                        .map(|line| line.property::<String>("title"))
+                        .collect()
+                };
+                pane.format.set_selected(named("Checkbox").unwrap());
+                assert_eq!(format(), Format::Checkbox);
+                assert!(shown().is_empty());
+                pane.format.set_selected(named("Slider").unwrap());
+                let slider = [
+                    "Minimum",
+                    "Maximum",
+                    "Increment",
+                    "Position",
+                    "Display As",
+                    "Decimals",
+                    "Negative Numbers",
+                    "Thousands Separator",
+                ];
+                format();
+                assert_eq!(shown(), slider);
+                assert_eq!(pane.most.text(), "100");
+                pane.step.set_value(0.25);
+                pane.position.set_selected(0);
+                // The least pushes the most.
+                pane.least.set_value(200.0);
+                pane.display.set_selected(1);
+                pane.decimals.set_value(1.0);
+                let now = format();
+                let dial = now.dial().unwrap();
+                assert_eq!((dial.least, dial.most), (Num(200.0), Num(200.0)));
+                assert_eq!((dial.step, dial.below), (Num(0.25), false));
+                assert!(matches!(
+                    dial.shown,
+                    Format::Currency {
+                        decimals: Some(1),
+                        ..
+                    }
+                ));
+                assert_eq!(pane.step.text(), "0.25");
+                // An increment of nothing is refused.
+                pane.step.set_value(0.0);
+                format();
+                assert_eq!(pane.step.text(), "0.25");
+                pane.format.set_selected(named("Stepper").unwrap());
+                assert!(matches!(format(), Format::Stepper(_)));
+                assert!(!shown().contains(&"Position".to_owned()));
+                pane.format.set_selected(named("Text").unwrap());
+                assert_eq!(format(), Format::Text);
             });
         });
     }

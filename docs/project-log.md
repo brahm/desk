@@ -4348,6 +4348,48 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-28
+
+#### Show automatic cells as they were typed or computed (T084) (#670)
+
+##### What this changes
+
+An Automatic cell now shows what it holds in the way it was typed or computed, and stays Automatic.
+
+- A length of time can be typed as "1h 30m" or "2 weeks", in the language of the document or in English. A cell of durations takes the clock too, as 51:04:05.
+- An amount of money, a percentage, a date or a duration shows as it was typed. Before, the cell took that format for good, and a plain number typed later still showed as money.
+- The result of a formula shows as money, a percentage, a date or a duration, by what the formula adds. The sum of a column of prices is now a price.
+- A format chosen in the Cell tab still stays, whatever is typed in the cell.
+- Ctrl+Enter goes from the cells to their table, as the guides of iWork say.
+
+##### Inventory rows and decisions
+
+- T084 and S125 are done. This closes the formats of the values in part 6 of C4; the controls in cells come next.
+
+##### Decisions assumed
+
+- D-224: what a plain number typed over money shows, which format a formula with several takes, and how far a range is looked at.
+
+##### How it was tested
+
+- New tests type and compute the values in the engine, and in a table of a page, of a sheet and of a slide.
+- 30 formulas have the format of their result checked, among them products, rates, conditions and lookups.
+- The files keep these formats for LibreOffice as money, percentages, dates and durations.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. The values do not change. The results of formulas in Automatic cells can show a sign of money or of percentage where they showed a plain number.
+
+##### Left undone
+
+- The count of the bar at the foot, the button of quick formulas and two preferences of the tables stay in B-137, for part 8 of C4.
+- The points of D-224 are still to be read on the Mac.
+
+##### Records updated
+
+- The specification, the inventory, the surveys of the three apps and D-224.
+
 ### 2026-12-27
 
 #### Write the formats of cells as ODF data styles (T084) (#669)

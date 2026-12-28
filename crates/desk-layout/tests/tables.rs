@@ -7,9 +7,9 @@
 use std::sync::Arc;
 
 use desk_layout::{
-    CellLayout, EditedCell, TableLayout, lay_out_table, table_size, with_edited_cell,
+    CellLayout, CellMark, EditedCell, TableLayout, lay_out_table, table_size, with_edited_cell,
 };
-use desk_model::table::{Locale, Rgba, VAlign};
+use desk_model::table::{Format, Locale, Rgba, VAlign};
 use desk_model::{Document, Table};
 use desk_text::TextSystem;
 
@@ -637,4 +637,57 @@ fn b343_an_edit_lays_out_the_rows_that_it_changed() {
         }
         before = now;
     }
+}
+
+/// T088, T089 (B-122-cell-formats AC-19): a checkbox and stars take the
+/// place of the value, at the size of the letters, and no more than their
+/// cell has room for.
+#[test]
+fn b122_t088_t089_a_checkbox_and_stars_show_in_place_of_the_value() {
+    let en = Locale::en_us();
+    let mut table = Table::new(3, 2);
+    table.cell_mut(1, 0).set_format(Format::Checkbox, &en);
+    table.type_text(1, 0, "1", &en);
+    table.cell_mut(1, 1).set_format(Format::Rating, &en);
+    table.type_text(1, 1, "2.5", &en);
+    let laid = lay_out(&table);
+    let mark = |laid: &TableLayout, col| {
+        let cell = cell(laid, 1, col);
+        assert!(cell.lines.is_empty() && !cell.overflow);
+        (cell.mark.unwrap(), cell.rect)
+    };
+    let (check, rect) = mark(&laid, 0);
+    assert_eq!(check.mark, CellMark::Checkbox(true));
+    let (x, _, w, h) = check.rect;
+    assert!((w - h).abs() < 0.01 && w > 8.0, "{check:?}");
+    // In the middle of its cell, and the stars at its start.
+    assert!((x + w / 2.0 - rect.2 / 2.0).abs() < 0.01);
+    let (stars, rect) = mark(&laid, 1);
+    assert_eq!(stars.mark, CellMark::Stars(2.5));
+    assert!((stars.rect.0 - 4.0).abs() < 0.01 && stars.rect.2 > 40.0);
+    let at = |along: f32| {
+        let x = rect.0 + stars.rect.0 + stars.rect.2 * along;
+        cell(&laid, 1, 1).along_mark(x, rect.1 + rect.3 / 2.0)
+    };
+    assert!((at(0.5).unwrap() - 0.5).abs() < 0.001);
+    assert_eq!((at(-0.1), at(1.1)), (None, None));
+    // In a narrow column they get smaller, and larger letters make both and
+    // their row larger.
+    table.set_width(1, 30_000);
+    let narrow = mark(&lay_out(&table), 1).0;
+    assert!((narrow.rect.2 - 22.0).abs() < 0.01, "{narrow:?}");
+    table.cell_mut(1, 0).style.text = desk_model::CellLook::default();
+    table.cell_mut(1, 0).style.text.change_letters(|letters| {
+        letters.font_size = Some(desk_model::Length::from_pt(40.0));
+    });
+    let large = lay_out(&table);
+    assert!((mark(&large, 0).0.rect.2 - 44.0).abs() < 0.01);
+    assert!(mark(&large, 0).1.3 >= 52.0);
+    // The result of a formula shows as the control, and an error as text.
+    table.type_text(1, 0, "=1=1", &en);
+    assert_eq!(mark(&lay_out(&table), 0).0.mark, CellMark::Checkbox(true));
+    table.type_text(1, 0, "=1/0", &en);
+    let error = lay_out(&table);
+    assert!(cell(&error, 1, 0).mark.is_none());
+    assert!(!cell(&error, 1, 0).lines.is_empty());
 }

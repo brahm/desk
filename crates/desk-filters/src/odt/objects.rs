@@ -3035,6 +3035,9 @@ pub(super) struct Exporter<'a> {
     pub formulas: Vec<(String, String)>,
     /// The data styles of the cells.
     pub data_styles: Vec<odf::DataStyle>,
+    /// What the cells with controls can take, and the name of that of each
+    /// format.
+    pub validations: (HashMap<desk_table::Format, String>, Vec<odf::Validation>),
     /// The gradients and pictures that fill letters.
     pub text_fills: &'a mut super::TextFills,
     /// The list styles of the items with levels of their own.
@@ -3057,6 +3060,37 @@ impl super::tables::TableStyles for Exporter<'_> {
             _ => "Ce",
         };
         self.style(prefix, family, None, None, properties)
+    }
+
+    fn validation(&mut self, format: &desk_table::Format) -> Option<String> {
+        use desk_table::Format;
+        if !format.is_control() || !self.document.is_spreadsheet() {
+            return None;
+        }
+        let (names, validations) = &mut self.validations;
+        if let Some(name) = names.get(format) {
+            return Some(name.clone());
+        }
+        let condition = match format {
+            Format::PopUp(choices) => {
+                let locale = self.document.locale();
+                let items = choices.items.iter().map(|item| item.text(&locale));
+                odf::Validation::one_of(&items.collect::<Vec<_>>())
+            }
+            Format::Rating => odf::Validation::between(0.0, desk_table::MOST_STARS),
+            _ => {
+                let dial = format.dial()?;
+                odf::Validation::between(dial.least.0, dial.within(dial.most.0))
+            }
+        };
+        let name = format!("val{}", validations.len() + 1);
+        validations.push(odf::Validation {
+            name: name.clone(),
+            condition,
+            menu: matches!(format, Format::PopUp(_)),
+        });
+        names.insert(format.clone(), name.clone());
+        Some(name)
     }
 
     fn data_style(&mut self, written: super::data_styles::Written) -> String {
@@ -4746,6 +4780,7 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
     out.gradients = std::mem::take(&mut exporter.gradients);
     out.markers = std::mem::take(&mut exporter.markers);
     out.data_styles = std::mem::take(&mut exporter.data_styles);
+    out.validations = std::mem::take(&mut exporter.validations.1);
     out.stroke_dashes = std::mem::take(&mut exporter.stroke_dashes);
     out.fill_images = std::mem::take(&mut exporter.fill_images);
     out.charts.append(&mut exporter.charts);
@@ -4845,6 +4880,7 @@ pub(super) fn export_master_objects(
         charts: Vec::new(),
         formulas: Vec::new(),
         data_styles: Vec::new(),
+        validations: Default::default(),
         text_fills,
         list_overrides,
         comments,

@@ -508,6 +508,13 @@ impl<T: CellText> Table<T> {
             return;
         }
         let format = self.cell(row, col).format.clone();
+        // A control keeps its value when the text is of none of its own.
+        if format.is_control() && !text.trim_start().starts_with('=') {
+            if let Some(content) = format.take_typed(text, locale) {
+                self.set_content(row, col, content);
+            }
+            return;
+        }
         let (content, new_format) = crate::format::parse_input(text, &format, locale);
         let cell = self.cell_mut(row, col);
         cell.content = content;
