@@ -974,7 +974,7 @@ PS-0945	Keys: Tables	Select more cells	Shift-click	In	TAB-07	Shift+click	same	co
 PS-0946	Keys: Tables	Select only the body cells of the row or column	double click the letter or the number	In	TAB-07	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 PS-0947	Keys: Tables	Go to the start of the next row	Tab in the last column	In	TAB-08	Tab	same	test	-	Read in the code (table_key)
 PS-0948	Keys: Tables	Cancel the reordering of rows or columns	Esc during the drag	In	TAB-03	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
-PS-0949	Keys: Tables	Select the table from a cell	Cmd-Return	In	TAB-07	Esc	differs	code	B-122	Another key
+PS-0949	Keys: Tables	Select the table from a cell	Cmd-Return	In	TAB-07	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
 PS-0950	Keys: Tables	Select all the content of the table	Cmd-A with a cell selected	In	TAB-07	-	unchecked	none	B-133	Not probed
 PS-0951	Keys: Tables	Delete the table or the content of the cells	Delete	In	TAB-16	Delete or Backspace	same	presence	B-133	Read in the code (table_key, object_key)
 PS-0952	Keys: Tables	Swap the content of cells	drag the cell to another	In	TAB-26	-	unchecked	none	B-133	Not probed
@@ -988,7 +988,7 @@ PS-0959	Keys: Tables	Add or remove a cell of the selection	Cmd-click	In	TAB-07	C
 PS-0960	Keys: Tables	Start editing the cell	Return or Enter	In	TAB-16	Return or Enter	same	presence	B-133	Read in the code (table_key)
 PS-0961	Keys: Tables	Automatic alignment of the content	Option-Cmd-U	In	TAB-17	Ctrl+Alt+U	same	test	-	b317 AC-14: t140_t133_the_keys_of_the_text_change_the_selected_cells. Ctrl+Alt+U
 PS-0962	Keys: Tables	Stop editing and select the cell	Cmd-Return	In	TAB-16	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
-PS-0963	Keys: Tables	Stop editing and select the table	Cmd-Return twice	In	TAB-16	Esc, then Esc	differs	code	B-122	Code: Esc closes the field, and Esc with cells selected selects the table
+PS-0963	Keys: Tables	Stop editing and select the table	Cmd-Return twice	In	TAB-16	Ctrl+Return twice	same	test	-	A test on a page, a sheet and a slide
 PS-0964	Keys: Tables	Move the table one point	arrow key	In	TAB-03	arrow key, with the table selected as an object	same	test	-	Read in the code (object_key)
 PS-0965	Keys: Tables	Move the table ten points	Shift-arrow key	In	TAB-03	Shift+arrow key	same	test	-	Read in the code (object_key)
 PS-0966	Keys: Tables	Constrain the movement of the table	Shift-drag	In	TAB-03	Shift+drag	same	test	-	Read in the code (drag_objects)

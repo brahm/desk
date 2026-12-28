@@ -388,8 +388,9 @@ pub(crate) fn export_table(
                 out_cell.formula = Some(parsed.to_odf());
             }
             use desk_formula::Value;
+            let written = table.format(&values, r, c);
             let (kind, v) = match value {
-                Value::Number(n) => match &cell.format {
+                Value::Number(n) => match written {
                     Format::Percent { .. } => ("percentage", n.to_string()),
                     Format::Currency { .. } => ("currency", n.to_string()),
                     _ => ("float", n.to_string()),
@@ -410,12 +411,12 @@ pub(crate) fn export_table(
             }
             // ODF allows `office:currency` only on a cell whose value is
             // money: text in a currency cell, as tab-28 has, goes without.
-            if let Format::Currency { symbol, .. } = &cell.format
+            if let Format::Currency { symbol, .. } = written
                 && kind == "currency"
             {
                 out_cell.currency = Some(currency_code(symbol, locale));
             }
-            let data_style = data_styles::export(&cell.format, value, locale);
+            let data_style = data_styles::export(written, value, locale);
             let style = &cell.style;
             let format = cell_styles.resolve_character(sample.style(), letter, look.letters());
             let mut letters = if letters_only {

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Write the formats of cells as ODF data styles (T084) (#669)
 * Make custom formats of cells from pieces, with rules (T086) (#668)
 * Store the approved pictures of the formulas and the charts (B-272) (#667)
 * Give the Cell tab the options of each data format (B-122) (#666)

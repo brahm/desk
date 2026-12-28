@@ -14,6 +14,7 @@ use desk_formula::{Axis, CellRef, Computed, Context, ErrorKind, Expr, Formula, M
 use crate::cell::{CellText, Content};
 use crate::conditional::{self, RuleStyle};
 use crate::format::{DateStyle, Format, Locale, Negative, Shown, TimeStyle};
+use crate::results::{Formats, format_of, rank};
 use crate::table::Table;
 
 /// The values of the cells of a table, computed once.
@@ -27,6 +28,9 @@ pub struct Values {
     arrays: BTreeMap<(u32, u32), (u32, u32)>,
     /// The addresses that HYPERLINK gives to the cells.
     links: BTreeMap<(u32, u32), String>,
+    /// How the results of the formulas in Automatic cells show, when they
+    /// are of money or the like.
+    formats: BTreeMap<(u32, u32), Format>,
 }
 
 impl Values {
@@ -49,13 +53,13 @@ impl Values {
             let start = row as usize * cols;
             values.values.get(start..start + cols)
         }
-        let links = |values: &Self, row: u32| {
-            let links = values.links.range((row, 0)..=(row, u32::MAX));
-            links
-                .map(|((_, col), link)| (*col, link.clone()))
-                .collect::<Vec<_>>()
-        };
-        of(self, row) == of(other, other_row) && links(self, row) == links(other, other_row)
+        fn kept<T: Clone>(all: &BTreeMap<(u32, u32), T>, row: u32) -> Vec<(u32, T)> {
+            let own = all.range((row, 0)..=(row, u32::MAX));
+            own.map(|((_, col), one)| (*col, one.clone())).collect()
+        }
+        of(self, row) == of(other, other_row)
+            && kept(&self.links, row) == kept(&other.links, other_row)
+            && kept(&self.formats, row) == kept(&other.formats, other_row)
     }
 
     /// The rows and columns of the cells that the formula of a cell fills;
@@ -287,6 +291,7 @@ struct Evaluator<'a, T: CellText> {
     /// The rows and columns that the formulas ask for.
     wanted: RefCell<BTreeMap<(u32, u32), (u32, u32)>>,
     links: RefCell<BTreeMap<(u32, u32), String>>,
+    formats: RefCell<BTreeMap<(u32, u32), Format>>,
     /// The formula cells that the one being computed read and that are not
     /// computed: functions such as OFFSET say only then what they read.
     needed: RefCell<Vec<(u32, u32)>>,
@@ -462,6 +467,7 @@ impl<T: CellText> Evaluator<'_, T> {
                     let needed = self.needed.take();
                     if needed.is_empty() || self.work_left.get() == 0 {
                         self.computed(r, c, computed);
+                        self.keep_format(r, c, &formula.expr);
                         continue;
                     }
                     // Again, once what it read is computed.
@@ -469,6 +475,23 @@ impl<T: CellText> Evaluator<'_, T> {
                     on_path.insert((r, c));
                     steps.push(Step::Leave(r, c, Some(formula)));
                     steps.extend(needed.into_iter().map(|(r, c)| Step::Enter(r, c)));
+                }
+            }
+        }
+    }
+
+    /// Keeps how the result of a formula shows, in the cells that it fills.
+    fn keep_format(&self, row: u32, col: u32, expr: &Expr) {
+        let Some(format) = format_of(expr, self) else {
+            return;
+        };
+        let shape = self.spills.granted.get(&(row, col));
+        let (rows, cols) = shape.copied().unwrap_or((1, 1));
+        let mut formats = self.formats.borrow_mut();
+        for r in row..row + rows {
+            for c in col..col + cols {
+                if self.table.cell(r, c).format.is_automatic() {
+                    formats.insert((r, c), format.clone());
                 }
             }
         }
@@ -541,6 +564,32 @@ impl<T: CellText> Evaluator<'_, T> {
             Content::Duration(d) => Value::Duration(d.0),
         };
         slot.get_or_init(|| v)
+    }
+}
+
+impl<T: CellText> Formats for Evaluator<'_, T> {
+    fn at(&self, cell: CellRef) -> Option<Option<Format>> {
+        let (row, col) = (cell.row, cell.col);
+        if row >= self.table.rows() || col >= self.table.cols() {
+            return None;
+        }
+        let cell = self.table.cell(row, col);
+        let number = match &cell.content {
+            Content::Number(_) | Content::Date(_) | Content::Duration(_) => true,
+            Content::Text(_) | Content::Bool(_) => false,
+            Content::Formula(_) | Content::Empty => matches!(
+                self.values[self.index(row, col)].get(),
+                Some(Value::Number(_) | Value::Date(_) | Value::Duration(_))
+            ),
+        };
+        let formats = self.formats.borrow();
+        let own = formats.get(&(row, col)).unwrap_or(cell.format.written());
+        number.then(|| rank(own).map(|_| own.clone()))
+    }
+
+    fn header(&self, name: &str) -> Option<(CellRef, CellRef)> {
+        let cost = self.spend(self.header_cost());
+        cost.then(|| header_range(self.table, name)).flatten()
     }
 }
 
@@ -787,8 +836,8 @@ impl<T: CellText> Table<T> {
     }
 
     /// What the values of the table depend on, apart from the time,
-    /// which is the same for the whole scope: its cells, headers and
-    /// footers.
+    /// which is the same for the whole scope: its cells with their formats,
+    /// headers and footers.
     fn fingerprint(&self, keys: &std::collections::hash_map::RandomState) -> u64 {
         use std::hash::{BuildHasher, Hash, Hasher};
         let mut h = keys.build_hasher();
@@ -796,7 +845,8 @@ impl<T: CellText> Table<T> {
         (self.header_rows(), self.header_cols(), self.footer_rows()).hash(&mut h);
         for r in 0..self.rows() {
             for c in 0..self.cols() {
-                self.cell(r, c).content.hash(&mut h);
+                let cell = self.cell(r, c);
+                (&cell.content, &cell.format).hash(&mut h);
             }
         }
         h.finish()
@@ -821,6 +871,7 @@ impl<T: CellText> Table<T> {
                 spills: &spills,
                 wanted: RefCell::default(),
                 links: RefCell::default(),
+                formats: RefCell::default(),
                 needed: RefCell::default(),
                 values: vec![OnceCell::new(); self.rows() as usize * self.cols() as usize],
                 pending: RefCell::new(Pending::new(self, &spills)),
@@ -876,6 +927,7 @@ impl<T: CellText> Table<T> {
                 cols: self.cols(),
                 arrays: arrays.collect(),
                 links: eval.links.into_inner(),
+                formats: eval.formats.into_inner(),
                 values: eval
                     .values
                     .into_iter()
@@ -889,9 +941,15 @@ impl<T: CellText> Table<T> {
 
     /// A cell as it shows: its value in its format.
     pub fn shown(&self, values: &Values, row: u32, col: u32, locale: &Locale) -> Shown {
-        self.cell(row, col)
-            .format
+        self.format(values, row, col)
             .show(values.get(row, col), locale)
+    }
+
+    /// The format that writes the value of a cell: its own, or that of the
+    /// money or the like that the formula of an Automatic cell computes.
+    pub fn format<'a>(&'a self, values: &'a Values, row: u32, col: u32) -> &'a Format {
+        let result = values.formats.get(&(row, col));
+        result.unwrap_or_else(|| self.cell(row, col).format.written())
     }
 
     /// Where the text of a cell links to: to the place that it was given,

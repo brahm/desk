@@ -307,6 +307,10 @@ pub enum Format {
     /// percentages and currency as they were entered.
     #[default]
     Automatic,
+    /// Automatic too, in a cell that holds something typed as an amount of
+    /// money, a percentage, a date or the like: the format that it was
+    /// typed in.
+    Typed(Box<Format>),
     /// A number.
     Number {
         /// The decimal places; none for as many as the number has.
@@ -1250,8 +1254,25 @@ impl Format {
         matches!(self, Self::Text)
     }
 
+    /// Whether what is typed in the cell says how it shows.
+    pub fn is_automatic(&self) -> bool {
+        matches!(self, Self::Automatic | Self::Typed(_))
+    }
+
+    /// The format that writes the value: of an automatic cell, the one that
+    /// it was typed in.
+    pub fn written(&self) -> &Self {
+        match self {
+            Self::Typed(own) => own.written(),
+            own => own,
+        }
+    }
+
     /// A value written in this format.
     pub fn show(&self, value: &Value, locale: &Locale) -> Shown {
+        if let Self::Typed(own) = self {
+            return own.show(value, locale);
+        }
         let words = locale.words;
         let numeric = |text: String, red: bool| Shown {
             text,
@@ -1318,7 +1339,11 @@ impl Format {
             }
         };
         match self {
-            Self::Automatic | Self::Text | Self::DateTime { .. } | Self::Duration { .. } => {
+            Self::Automatic
+            | Self::Typed(_)
+            | Self::Text
+            | Self::DateTime { .. }
+            | Self::Duration { .. } => {
                 let (text, red) = signed(
                     plain_number(n, None, false, locale),
                     n < 0.0,
@@ -1474,6 +1499,9 @@ impl Format {
     /// does it: automatic numbers, numbers in other bases, and true and
     /// false.
     pub fn pattern(&self, value: &Value, locale: &Locale) -> Option<Pattern> {
+        if let Self::Typed(own) = self {
+            return own.pattern(value, locale);
+        }
         let words = locale.words;
         let of = |kind, sections| Some(Pattern { kind, sections });
         let dates = |pieces: Vec<Piece>| {
@@ -1512,7 +1540,7 @@ impl Format {
             Value::Empty | Value::Text(_) | Value::Error(_) => None,
         };
         match self {
-            Self::Automatic | Self::Base { .. } => None,
+            Self::Automatic | Self::Typed(_) | Self::Base { .. } => None,
             // Their numbers are written as they are.
             Self::DateTime { .. } | Self::Duration { .. } if n.is_some() => None,
             Self::DateTime { date, time } => of_date(*date, *time),
@@ -1638,15 +1666,20 @@ pub fn parse_input<T: crate::CellText>(
         return (Content::Bool(false), None);
     }
     if let Some((n, typed)) = parse_number(trimmed, locale) {
-        let new_format = match (format, typed) {
-            (Format::Automatic, Some(f)) => Some(f),
-            _ => None,
+        let typed = typed.filter(|_| format.is_automatic());
+        return (Content::Number(Num(n)), typed);
+    }
+    if let Some(d) = parse_duration(trimmed, format, locale) {
+        let typed = Format::Duration {
+            style: DurationStyle::Compact,
+            units: None,
         };
-        return (Content::Number(Num(n)), new_format);
+        let typed = format.is_automatic().then_some(typed);
+        return (Content::Duration(Num(d)), typed);
     }
     if let Some(d) = parse_date(trimmed, locale) {
         let new_format = match format {
-            Format::Automatic => Some(Format::DateTime {
+            Format::Automatic | Format::Typed(_) => Some(Format::DateTime {
                 date: if d >= 1.0 {
                     DateStyle::Short
                 } else {
@@ -1834,6 +1867,77 @@ fn grouped_by(s: &str, sep: char) -> bool {
         && parts[1..]
             .iter()
             .all(|p| p.len() == 3 && p.chars().all(|c| c.is_ascii_digit()))
+}
+
+/// A length of time in days, typed with its units, as `1h 30m` or `2
+/// weeks`, in the language of the document or in English. A cell whose
+/// format is Duration takes the clock too, as `51:04:05`: hours and
+/// minutes first, or minutes and seconds when those are its units.
+pub fn parse_duration(text: &str, format: &Format, locale: &Locale) -> Option<f64> {
+    let (negative, text) = match text.trim().strip_prefix(['-', '\u{2212}']) {
+        Some(rest) => (true, rest.trim_start()),
+        None => (false, text.trim()),
+    };
+    // No duration is longer than its units in full.
+    if text.len() > 200 || !text.starts_with(|c: char| c.is_ascii_digit()) {
+        return None;
+    }
+    let count = |digits: &str| -> Option<f64> {
+        let digits = digits.replace(locale.decimal, ".");
+        let plain = digits.bytes().all(|c| c.is_ascii_digit() || c == b'.');
+        digits.parse().ok().filter(|_| plain)
+    };
+    let mut total = 0.0;
+    if let Format::Duration { units, .. } = format
+        && text.contains(':')
+    {
+        let parts: Vec<f64> = text.split(':').map(count).collect::<Option<_>>()?;
+        let of_minutes = matches!(units, Some((largest, _)) if *largest >= DurationUnit::Minutes);
+        let first = if parts.len() == 2 && of_minutes {
+            60_000.0
+        } else {
+            3_600_000.0
+        };
+        if parts.len() > 3 || parts.iter().skip(1).any(|n| *n >= 60.0) {
+            return None;
+        }
+        for (n, unit) in parts.iter().zip([first, first / 60.0, first / 3600.0]) {
+            total += n * unit;
+        }
+    } else {
+        let english = Locale::en_us();
+        let words = [locale.words, english.words];
+        let unit_of = |name: &str| {
+            let name = name.to_lowercase();
+            DurationUnit::ALL.into_iter().find(|unit| {
+                let named = |words: &&Words| {
+                    let (short, forms) = words.units[*unit as usize];
+                    short.to_lowercase() == name || forms.iter().any(|f| f.to_lowercase() == name)
+                };
+                words.iter().any(named)
+            })
+        };
+        let mut rest = text;
+        let mut last = None;
+        while !rest.is_empty() {
+            let end = rest.find(|c: char| !c.is_ascii_digit() && c != locale.decimal)?;
+            let n = count(&rest[..end])?;
+            rest = rest[end..].trim_start();
+            let end = rest
+                .find(|c: char| c.is_ascii_digit())
+                .unwrap_or(rest.len());
+            let unit = unit_of(rest[..end].trim_end())?;
+            // The largest first, each once.
+            if last.is_some_and(|last| last >= unit) {
+                return None;
+            }
+            last = Some(unit);
+            total += n * unit.milliseconds() as f64;
+            rest = &rest[end..];
+        }
+    }
+    let days = total / 86_400_000.0;
+    Some(if negative { -days } else { days })
 }
 
 /// The year it is now.
@@ -2559,6 +2663,65 @@ mod tests {
         assert_eq!(read("abc", &en).0, Content::Text("abc".into()));
         let as_text = parse_input::<String>("12", &Format::Text, &en).0;
         assert_eq!(as_text, Content::Text("12".into()));
+    }
+
+    /// T084 (B-122-cell-formats AC-17, NCEL-13): a length of time typed
+    /// with its units, in the language of the document or in English.
+    #[test]
+    fn b122_ac17_durations_are_typed_with_their_units() {
+        let (en, pt) = (Locale::en_us(), Locale::pt_br());
+        let automatic = |text: &str, locale: &Locale| {
+            let days = parse_duration(text, &Format::Automatic, locale)?;
+            Some((days * 86_400_000.0).round() / 1000.0)
+        };
+        assert_eq!(automatic("1h 30m", &en), Some(5400.0));
+        assert_eq!(automatic("1h30m", &en), Some(5400.0));
+        assert_eq!(automatic("1.5h", &en), Some(5400.0));
+        assert_eq!(automatic("-2 Weeks 1 day", &en), Some(-1_296_000.0));
+        assert_eq!(automatic("250ms", &en), Some(0.25));
+        assert_eq!(automatic("1,5 hora", &pt), Some(5400.0));
+        assert_eq!(automatic("2 sem 3 min", &pt), Some(1_209_780.0));
+        // In English in every language, as the names of the functions.
+        assert_eq!(automatic("1h 30m", &pt), Some(5400.0));
+        // Text that is no length of time.
+        for text in [
+            "",
+            "h",
+            "5",
+            "5 kg",
+            "30m 1h",
+            "1h 2h",
+            "1h 30",
+            "1:30",
+            "1..5h",
+            "\u{0661}h",
+        ] {
+            assert_eq!(automatic(text, &en), None, "{text}");
+        }
+        assert_eq!(automatic(&"1h".repeat(5000), &en), None);
+        // A cell of durations takes the clock too.
+        let clock = |text: &str, units| {
+            let format = Format::Duration {
+                style: DurationStyle::Clock,
+                units,
+            };
+            let days = parse_duration(text, &format, &en)?;
+            Some((days * 86_400_000.0).round() / 1000.0)
+        };
+        assert_eq!(clock("51:04:05", None), Some(183_845.0));
+        assert_eq!(clock("1:30", None), Some(5400.0));
+        let minutes = Some((DurationUnit::Minutes, DurationUnit::Seconds));
+        assert_eq!(clock("1:30.5", minutes), Some(90.5));
+        assert_eq!(clock("1:75", None), None);
+        assert_eq!(clock("1:00:00:00", None), None);
+        let read = |text: &str, format: &Format| parse_input::<String>(text, format, &en);
+        let (content, typed) = read("1h 30m", &Format::Automatic);
+        assert_eq!(content, Content::Duration(Num(0.0625)));
+        assert!(matches!(typed, Some(Format::Duration { .. })));
+        assert_eq!(
+            read("1h 30m", &Format::Text).0,
+            Content::Text("1h 30m".into())
+        );
     }
 
     /// T084 (B-122-cell-formats AC-11): the pattern of a format, which goes

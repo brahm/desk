@@ -320,7 +320,10 @@ impl<T: CellText> Cell<T> {
     pub fn cleared(&self) -> Self {
         Self {
             content: Content::Empty,
-            format: self.format.clone(),
+            format: match &self.format {
+                Format::Typed(_) => Format::Automatic,
+                own => own.clone(),
+            },
             style: self.style.clone(),
             rules: self.rules.clone(),
             comment: self.comment,
@@ -333,7 +336,7 @@ impl<T: CellText> Cell<T> {
     /// Writes the value in another format. A number, a date or a duration
     /// in a cell that becomes Text is the text that showed, and a text that
     /// was in one is what it says again (NCEL-17).
-    pub fn set_format(&mut self, format: Format, locale: &Locale) {
+    pub fn set_format(&mut self, mut format: Format, locale: &Locale) {
         if format.is_text() != self.format.is_text() {
             let value = match &self.content {
                 Content::Number(n) => Some(Value::Number(n.0)),
@@ -344,7 +347,7 @@ impl<T: CellText> Cell<T> {
             };
             if let Some(value) = value.filter(|_| format.is_text()) {
                 // Text has no red to tell that a number is negative.
-                let mut own = self.format.clone();
+                let mut own = self.format.written().clone();
                 if let Format::Number { negative, .. }
                 | Format::Currency { negative, .. }
                 | Format::Percent { negative, .. } = &mut own
@@ -358,9 +361,12 @@ impl<T: CellText> Cell<T> {
             } else if let Content::Text(text) = &self.content
                 && self.format.is_text()
             {
-                let read = parse_input::<T>(&text.plain(), &Format::Automatic, locale).0;
+                let (read, typed) = parse_input(&text.plain(), &Format::Automatic, locale);
                 if !matches!(read, Content::Text(_) | Content::Formula(_)) {
                     self.content = read;
+                    if let Some(typed) = typed.filter(|_| format.is_automatic()) {
+                        format = Format::Typed(Box::new(typed));
+                    }
                 }
             }
         }

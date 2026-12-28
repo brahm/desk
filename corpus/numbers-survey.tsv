@@ -83,7 +83,7 @@ NS-0049	Edit	Clear All	-	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
 NS-0050	Edit	Duplicate Selection	Cmd-D	In	NOBJ-12 T172	mapped	C2	Context menu and Search Commands > Duplicate (Ctrl+D)	same	test	-	editing/copies.rs and tests/ui/tables.py
 NS-0051	Edit	Select All	Cmd-A	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
 NS-0052	Edit	Deselect All	Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Deselect All (Shift+Ctrl+A), in Search Commands	same	screen	-	-
-NS-0053	Edit	Select Parent	Cmd-Return	In	NTAB-13 T074	mapped	C4	Escape selects the table, then nothing	moved	test	B-137	Cmd-Return selects the table of the cell in Numbers; Desk Tables does it with Escape and has no Ctrl+Return
+NS-0053	Edit	Select Parent	Cmd-Return	In	NTAB-13 T074	mapped	C4	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
 NS-0054	Edit	Remove Highlights and Comments	-	In	NCEL-11 T174	mapped	C3	Search Commands > Remove Highlights and Comments	by decision	test	-	The approved Edit actions draw no such item (D-151)
 NS-0055	Edit	Edit Cell as Formula	Ctrl-=	In	NFOR-05 T103	differs	C4	-	planned	rule	B-141	NFOR-05 has Option-Return and the Function button; 16.0 has this command and its key
 NS-0056	Edit	Find > Find…	Cmd-F	In	NOBJ-08 T173	mapped	C3	The Find button of the header bar (Ctrl+F)	same	test	-	-
@@ -385,7 +385,7 @@ NS-0351	Format: Table	Alternating Row Color: checkbox and colour	-	In	NTAB-22 T0
 NS-0352	Format: Table	Row & Column Size: Height and Width fields, each with Fit	-	In	NTAB-21 T061	mapped	C4	Table tab > Rows and Columns > Row Height and Column Width, each with Fit	same	test	-	B-122-rows-columns-bars AC-14
 NS-1746	Format: Table	Table Direction: two buttons, left to right and right to left	-	In	NGNM-08 NXVI-13 T071	added	C4	Table tab > Right to Left; Search Commands > Reverse Table Direction	moved	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 NS-0353	Format: Table	A pivot table: no menus of headers and footer, the counts of rows and columns are read only	-	In	NXVI-42 T101	added	T3	-	planned	rule	-	-
-NS-0354	Format: Cell	Data Format menu: Automatic	-	In	NCEL-12 NCEL-13 T084	mapped	C4	Format pane > Cell > Data Format > Format shows Number on a new cell	differs	screen	B-137	A new cell of Numbers is Automatic; the menu of Desk lists Automatic, Number, Currency, Percentage, Checkbox, Date and Time, Duration, Fraction, Scientific, Text and More Formats, and did not open in this pass
+NS-0354	Format: Cell	Data Format menu: Automatic	-	In	NCEL-12 NCEL-13 T084	mapped	C4	Cell tab > Data Format > Automatic	same	test	-	B-122-cell-formats AC-17 and AC-18 (D-224): a new cell is Automatic, and stays so with money or a date typed in it
 NS-0355	Format: Cell	Data Format menu: Number, Currency, Percentage	-	In	NCEL-14 T084	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
 NS-0356	Format: Cell	Data Format menu: Fraction, Scientific, Text	-	In	NCEL-15 NCEL-16 NCEL-17 T084	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
 NS-0357	Format: Cell	Data Format menu: Numeral System	-	In	NCEL-16 T085	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
@@ -1665,7 +1665,7 @@ NS-1591	Keys: Tables	Select additional columns	Shift-Right Arrow or Shift-Left A
 NS-1592	Keys: Tables	Select additional cells	Shift-click	In	NTAB-13 NGNM-11 T074	mapped	C4	Shift+click selects the cells up to the one pressed	same	test	-	B-122-rows-columns-bars AC-23
 NS-1593	Keys: Tables	Select only body cells in a row or column	Double-click the letter for the column or the number for the row	In	NTAB-13 NGNM-11 T074	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 NS-1594	Keys: Tables	Stop the reordering of rows or columns	Press Esc while dragging	In	NTAB-17 T058	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
-NS-1595	Keys: Tables	Select a table from a cell selection	Cmd-Return	In	NTAB-13 T074	mapped	C4	Escape selects the table, then nothing	moved	test	B-137	No Ctrl+Return in Desk Tables
+NS-1595	Keys: Tables	Select a table from a cell selection	Cmd-Return	In	NTAB-13 T074	mapped	C4	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
 NS-1596	Keys: Tables	Select the first cell in a selected table	Option-Return	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
 NS-1597	Keys: Tables	Select all content in a table	Cmd-A	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
 NS-1598	Keys: Tables	Delete the selected table, or the contents of selected cells	Delete	In	NCEL-01 NTAB-05 T051 T080	mapped	C4	Delete removes the table selected	same	test	-	The content of cells comes with phase T2
@@ -1686,7 +1686,7 @@ NS-1612	Keys: Tables	Set the value for a slider in a selected cell	Type a value 
 NS-1613	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	NTAB-13 NGNM-11 T074	mapped	C4	Ctrl+click on a cell, a letter or a number	same	test	-	B-122-rows-columns-bars AC-23 (D-220)
 NS-1614	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	NCEL-02 T140	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
 NS-1615	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	NCEL-01 T074	mapped	C4	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
-NS-1616	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
+NS-1616	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	NCEL-01 T074	mapped	C4	Ctrl+Return twice	same	test	-	A test on a page, a sheet and a slide
 NS-1617	Keys: Tables	Move the selected table one point	Press an arrow key	In	NTAB-08 T171	mapped	C2	An arrow key	same	test	-	b124_t172_s111_s112 of editing/objects.rs
 NS-1618	Keys: Tables	Move the selected table ten points	Press Shift and an arrow key	In	NTAB-08 T171	mapped	C2	Shift and an arrow key	same	test	-	b124_t172_s111_s112 of editing/objects.rs
 NS-1619	Keys: Tables	Resize all columns in a table proportionately	Select the table, then Shift-drag a resize handle	In	NTAB-08 NTAB-21 T061	mapped	C4	On the page, the handles of the table	same	test	-	A test cites TAB-03: the columns and the rows take the size in proportion. Shift keeps the proportion of any object
@@ -1696,7 +1696,7 @@ NS-1622	Keys: Tables	Select the cell below	Return	In	NTAB-14 T075	mapped	C4	Retu
 NS-1623	Keys: Tables	Select the cell above	Shift-Return	In	NTAB-14 T075	mapped	C4	Shift+Return	same	test	-	-
 NS-1624	Keys: Tables	Select the cell to the left, right, up, or down	Press an arrow key (from a selected cell)	In	NTAB-14 T074	mapped	C4	The arrow keys	same	test	-	-
 NS-1625	Keys: Tables	Extend the cell selection by one cell	Press Shift and an arrow key (from a selected cell)	In	NTAB-13 T074	mapped	C4	Shift and an arrow key	same	test	-	-
-NS-1626	Keys: Tables	Select the parent of the current selection	Cmd-Return	In	NTAB-13 T074	mapped	C4	Escape selects the table, then nothing	moved	test	B-137	-
+NS-1626	Keys: Tables	Select the parent of the current selection	Cmd-Return	In	NTAB-13 T074	mapped	C4	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
 NS-1627	Keys: Tables	Insert a tab when editing text or a formula	Option-Tab	In	NCEL-02 T074	mapped	C4	Ctrl+Tab in a cell; Tab in the field of a formula goes to the next cell	moved	test	-	B-317-text-of-cells AC-10 (D-211). GNOME takes Alt+Tab
 NS-1628	Keys: Tables	Insert a line break (soft return) when editing text in a cell	Shift-Option-Return	In	NCEL-02 T074	mapped	C4	Shift+Alt+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 NS-1629	Keys: Tables	Insert a paragraph break (hard return) when editing text in a cell	Option-Return	In	NCEL-02 T074	mapped	C4	Alt+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)

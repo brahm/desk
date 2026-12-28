@@ -571,6 +571,9 @@ impl<T: CellText> Table<T> {
             } else {
                 let cell = self.cell_mut(r, c);
                 cell.content = Content::Empty;
+                if cell.format.is_automatic() {
+                    cell.format = crate::Format::Automatic;
+                }
                 // The objects in its lines are of what it holds (W106).
                 cell.objects = Default::default();
                 cell.link = None;

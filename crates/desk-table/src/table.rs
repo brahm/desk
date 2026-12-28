@@ -513,8 +513,10 @@ impl<T: CellText> Table<T> {
         cell.content = content;
         // What is typed over a link takes its place.
         cell.link = None;
-        if let Some(f) = new_format {
-            cell.format = f;
+        if format.is_automatic() {
+            cell.format = new_format.map_or(crate::Format::Automatic, |own| {
+                crate::Format::Typed(Box::new(own))
+            });
         }
     }
 
@@ -1137,7 +1139,7 @@ impl<T: CellText> Table<T> {
                     .show(&desk_formula::Value::Bool(*b), locale)
                     .text
             }
-            Content::Number(n) => match &cell.format {
+            Content::Number(n) => match cell.format.written() {
                 crate::Format::Percent { .. } => {
                     let s = crate::Format::Automatic
                         .show(&desk_formula::Value::Number(n.0 * 100.0), locale)

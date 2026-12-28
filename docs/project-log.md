@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Write the formats of cells as ODF data styles (T084) (#669)
+
+##### What this changes
+
+The formats of cells now go in ODF files as the data styles of the standard, so LibreOffice shows the same text as Desk. Before, only Desk knew them, and LibreOffice wrote every number in its own way.
+
+- Numbers, money, percentages, fractions, scientific numbers, dates, times, durations and custom formats have a data style each. Rules, red, the accounting style and the words of the language go with them.
+- A file of LibreOffice opens with its formats. One that Desk has becomes that format, and any other a custom format with its name.
+- Desk now rounds the half of the last digit up. 1234.5 with no decimals shows 1235, as in LibreOffice and Excel, and showed 1234 before.
+- A date or a duration keeps its thousandths of a second in the file.
+- The language of a spreadsheet of LibreOffice is read from the style of its cells.
+
+##### Inventory rows and decisions
+
+- This is the third piece of part 6 of C4. T084 and S125 wait for Automatic, the next piece.
+
+##### Decisions assumed
+
+- D-223: which way a half is rounded, what goes with no data style, and how the times and the unknown formats of other programs open.
+
+##### How it was tested
+
+- Six tests write files, take the copy of Desk out of them, and compare the formats, the values and the texts that come back.
+- LibreOffice Calc opened those files. It shows the same text as Desk in 406 values, in English, Portuguese and French. Two durations with days show hours, as D-223 says, and ten French dates have the short month with a point.
+- LibreOffice Writer shows the same text in 110 of 110 cells.
+- The files are valid by the schema of ODF 1.3.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+- The automatic review found that rounding an infinite number stopped a debug build. The test of it failed first, and the count of digits is now in one function.
+
+##### Risk of merging
+
+- Medium. A number that ends in a half shows one more in its last digit than before. Values and formulas do not change.
+
+##### Left undone
+
+- Weeks, days, other bases, hundreds and percentages with no sign have no place in the standard, so other programs show those cells in their own way.
+- How Numbers rounds a half is still to be read on the Mac.
+
+##### Records updated
+
+- The specification, the extensions of ODF, the inventory and D-223.
+
 #### Make custom formats of cells from pieces, with rules (T086) (#668)
 
 ##### What this changes
