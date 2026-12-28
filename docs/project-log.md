@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-28
 
+#### Put checkboxes, stars, sliders and menus in cells (T088, T089) (#671)
+
+##### What this changes
+
+The cells of Desk Tables can have a control in place of their text, chosen in the Data Format menu of the Cell tab.
+
+- A checkbox answers a click, Space and the keys 1, 0, Y and N.
+- A star rating goes from none to five, by halves, with a click or with the digits, + and −.
+- A slider and a stepper stand beside the selected cell. The Cell tab has their range, their increment, the place of the slider and the format of the number.
+- A pop-up menu starts with the values of the selected cells. Its items can be added, renamed, moved and deleted in the Cell tab.
+- Checkboxes and stars are drawn in the PDF too, and a tagged PDF says their value.
+- LibreOffice shows the values, and has the items of a pop-up menu as a menu. Such a menu of its files opens as a pop-up menu in Desk.
+- Search Commands makes two new kinds of table, Checklist and Checklist With Sums.
+
+##### Inventory rows and decisions
+
+- T088 and T089 are done, and T051 has its last two kinds.
+- B-015 has its half on the controls (IOP-12) built. Its other half, the formulas that name another table, stays open for part 8 of C4.
+
+##### Decisions assumed
+
+- D-225: where the controls show, what the keys and clicks at the edges do, what a cell keeps when its value is of no control, and how the menus go to ODF.
+
+##### How it was tested
+
+- A test that failed first checks that a 5 typed on a rating after the point of another cell gives five stars.
+- A test that failed first checks that a slider and a stepper keep their number when their text is all deleted.
+- New tests check the values that each control takes, the way there and back between formats, the clicks and keys, the panes, the drawing, the tagged PDF and the files.
+- LibreOffice opened the files written by the tests with the same values and the same menus.
+- The files pass the schema of ODF 1.3.
+- The app was used on the screen with each of the five controls, and the panes match the mockups 506 and 507.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. No cell has a control until it is chosen, or until a file brings a list of values. An older Desk opens a table with controls from the parts of the standard, with its values and without the controls.
+
+##### Left undone
+
+- The Table button does not have the new kinds yet: the picture of its popover waits for the maker.
+- The points of D-225 are still to be read on the Mac.
+
+##### Records updated
+
+- The specification, the extensions of ODF, the component table, the inventory, the shared functions, the surveys of Numbers and Keynote, and D-225.
+
 #### Show automatic cells as they were typed or computed (T084) (#670)
 
 ##### What this changes
