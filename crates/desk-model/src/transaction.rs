@@ -55,6 +55,8 @@ pub struct Edit {
     tracker: Option<Tracker>,
     /// How the pages of the document are found (B-257).
     pub(crate) pages: Option<crate::SectionPages>,
+    /// The table that each copy of one is of, for its formulas (T108).
+    pub(crate) copied: std::collections::HashMap<NodeId, NodeId>,
 }
 
 /// The author and date of the changes that an edit tracks, with the
@@ -209,7 +211,12 @@ impl Edit {
     /// Whether the edit took a paragraph away.
     pub(crate) fn removed_paragraphs(&self) -> bool {
         let removes = |op: &Op| matches!(op, Op::RemoveParagraph { .. });
-        self.ops.iter().any(removes)
+        self.has_op(removes)
+    }
+
+    /// Whether the edit has an operation that is as `is` says.
+    pub(crate) fn has_op(&self, is: impl FnMut(&Op) -> bool) -> bool {
+        self.ops.iter().any(is)
     }
 
     /// Applies one operation. The objects pinned in the text it replaces
@@ -1871,10 +1878,12 @@ impl Document {
             inverse: Vec::new(),
             tracker,
             pages: None,
+            copied: std::collections::HashMap::new(),
         };
         let value = edits(&mut edit)?;
         edit.follow_paragraphs(self)?;
         edit.follow_connections()?;
+        edit.follow_tables(self)?;
         *self = edit.doc;
         let transaction = Transaction {
             name: name.into(),

@@ -132,6 +132,8 @@ pub fn write_epub(
     options: &EpubOptions,
     extras: &EpubExtras,
 ) -> Result<Vec<u8>, FilterError> {
+    // The tables that read each other are computed once.
+    let _work = desk_table::share_work();
     let mut book = Book::new(document, options, extras);
     match options.layout {
         EpubLayout::Reflowable => book.reflowable(),
@@ -548,7 +550,7 @@ impl<'a> Book<'a> {
             return String::new();
         };
         let locale = document.locale();
-        let values = t.values(desk_table::now(), &locale);
+        let values = document.table_values(t, desk_table::now(), &locale);
         // The columns from the right, and the text of the cells from
         // right to left, as Desk lays them out (W139).
         let mut out = String::from(if t.options.right_to_left {

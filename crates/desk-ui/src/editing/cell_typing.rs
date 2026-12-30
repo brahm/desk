@@ -42,7 +42,7 @@ impl CellVisit {
         let table = table_in(document, id)?;
         let was = table.get(row, col)?.clone();
         let locale = document.locale();
-        let values = Arc::new(table.values(desk_model::table::now(), &locale));
+        let values = document.table_values(table, desk_model::table::now(), &locale);
         let numeric = table.shown(&values, row, col, &locale).numeric;
         let text = match &was.content {
             Content::Text(text) => text.clone(),

@@ -243,7 +243,7 @@ fn cell_text(document: &Document, table: NodeId, (row, col): (u32, u32)) -> Stri
     let shown = document.objects().get(table).and_then(|o| match &o.kind {
         ObjectKind::Table(t) => {
             let locale = document.locale();
-            let values = t.values(desk_model::table::now(), &locale);
+            let values = document.table_values(t, desk_model::table::now(), &locale);
             Some(t.shown(&values, row, col, &locale).text)
         }
         _ => None,

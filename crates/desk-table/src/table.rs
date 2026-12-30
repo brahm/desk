@@ -336,9 +336,116 @@ pub struct Table<T: CellText> {
     pub follows: Option<std::num::NonZeroU64>,
     /// The options.
     pub options: TableOptions,
+    /// What became of its rows and columns, for the formulas of the other
+    /// tables of its document.
+    pub(crate) changes: Changes,
+}
+
+/// A change of where the cells of a table are, as the formulas that read it
+/// follow it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LineChange {
+    /// Some added before one, or, below 0, deleted from one on.
+    Shift {
+        /// Whether they are rows or columns.
+        axis: Axis,
+        /// The first of them.
+        at: u32,
+        /// How many.
+        count: i64,
+    },
+    /// Some taken to another place.
+    Reorder(Reorder),
+    /// Some cells taken to others, the first of them to `to`.
+    Cells {
+        /// Where they were.
+        area: Area,
+        /// The row and the column.
+        to: (u32, u32),
+    },
+}
+
+impl LineChange {
+    /// A formula of the table once the change is made.
+    pub fn follow(&self, formula: &Formula) -> Formula {
+        match *self {
+            Self::Shift { axis, at, count } => formula.shifted(axis, at, count),
+            Self::Reorder(order) => formula.reordered(order),
+            Self::Cells { area, to } => {
+                let place = |(row, col)| desk_formula::CellRef::new(col, row);
+                formula.carried(
+                    place((area.row, area.col)),
+                    (area.rows, area.cols),
+                    place(to),
+                )
+            }
+        }
+    }
+}
+
+/// The changes of where the cells of a table are since it was made or read.
+/// They say how it became what it is, and are no part of it: two tables that
+/// differ in them only are the same. A copy of a table shares them, so that
+/// an edit costs the same however many came before it.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Changes(Option<Arc<Step>>);
+
+/// A change and those before it.
+#[derive(Debug)]
+struct Step {
+    change: LineChange,
+    before: Changes,
+}
+
+impl Drop for Step {
+    /// Lets the changes go one after the other: each inside the one after it
+    /// would overflow the stack.
+    fn drop(&mut self) {
+        let mut next = self.before.0.take();
+        while let Some(mut step) = next.and_then(Arc::into_inner) {
+            next = step.before.0.take();
+        }
+    }
+}
+
+/// Whether two are the same change of the same table.
+fn same_step(a: Option<&Arc<Step>>, b: Option<&Arc<Step>>) -> bool {
+    match (a, b) {
+        (Some(a), Some(b)) => Arc::ptr_eq(a, b),
+        (a, b) => a.is_none() && b.is_none(),
+    }
+}
+
+impl PartialEq for Changes {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+
+impl Eq for Changes {}
+
+impl std::hash::Hash for Changes {
+    fn hash<H: std::hash::Hasher>(&self, _: &mut H) {}
 }
 
 impl<T: CellText> Table<T> {
+    /// What became of the rows and the columns since the table was as `old`,
+    /// which it was a copy of; nothing when it was not.
+    pub fn changes_since(&self, old: &Self) -> Vec<LineChange> {
+        let until = old.changes.0.as_ref();
+        let mut out = Vec::new();
+        let mut at = self.changes.0.as_ref();
+        while !same_step(at, until) {
+            let Some(step) = at else {
+                return Vec::new();
+            };
+            out.push(step.change);
+            at = step.before.0.as_ref();
+        }
+        out.reverse();
+        out
+    }
+
     /// A table of empty cells, with one header row and one header column
     /// when it is at least 2 by 2, as iWork makes them, columns of 1 inch
     /// and rows of 20 points, and thin borders all around.
@@ -363,6 +470,7 @@ impl<T: CellText> Table<T> {
             merges: Arc::default(),
             style: TableStyle::default(),
             follows: None,
+            changes: Changes::default(),
             options: TableOptions::default(),
         }
     }
@@ -1018,33 +1126,28 @@ impl<T: CellText> Table<T> {
                 },
             })
         });
-        let place = |r: desk_formula::CellRef| match axis {
-            Axis::Rows => desk_formula::CellRef {
-                row: order.place(r.row),
-                ..r
-            },
-            Axis::Columns => desk_formula::CellRef {
-                col: order.place(r.col),
-                ..r
-            },
-        };
-        self.change_references(|formula| formula.reordered(order), |r| Some(place(r)));
+        self.follow(LineChange::Reorder(order));
         Ok(())
     }
 
     fn shift_formulas(&mut self, axis: Axis, at: u32, count: i64) {
+        self.follow(LineChange::Shift { axis, at, count });
+    }
+
+    /// Changes what reads the cells of the table once they are elsewhere.
+    pub(crate) fn follow(&mut self, change: LineChange) {
         // A cell a rule compares with moves as a formula's reference does,
         // and is deleted with its row or column.
-        let shift = |r: desk_formula::CellRef| match (Formula {
-            expr: desk_formula::Expr::Cell(r),
-        })
-        .shifted(axis, at, count)
-        .expr
-        {
-            desk_formula::Expr::Cell(r) => Some(r),
-            _ => None,
+        let one = |r: desk_formula::CellRef| {
+            let expr = desk_formula::Expr::Cell(r);
+            match change.follow(&Formula { expr }).expr {
+                desk_formula::Expr::Cell(r) => Some(r),
+                _ => None,
+            }
         };
-        self.change_references(|formula| formula.shifted(axis, at, count), shift);
+        let before = std::mem::take(&mut self.changes);
+        self.changes.0 = Some(Arc::new(Step { change, before }));
+        self.change_references(|formula| change.follow(formula), one);
     }
 
     /// Changes the formulas and the cells that rules compare with.
@@ -1325,7 +1428,8 @@ mod tests {
         assert_eq!(added, table);
         // Rows already in order stay.
         let mut sorted = table.clone();
-        sorted.sort(0, true, None, 0.0, &crate::Locale::en_us());
+        let values = sorted.values(0.0, &crate::Locale::en_us());
+        sorted.sort(0, true, None, &values);
         assert_eq!(own(&sorted), [0_usize; 0]);
     }
 

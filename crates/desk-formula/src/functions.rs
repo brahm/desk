@@ -11,7 +11,7 @@ use std::sync::LazyLock;
 
 use unicode_segmentation::UnicodeSegmentation;
 
-use crate::eval::{Area, Arg, Cells, Eval, Index, Key, MAX_TEXT, Totals, compare};
+use crate::eval::{Area, Arg, Cells, Eval, Index, Key, MAX_TEXT, TABLE_COLUMNS, Totals, compare};
 use crate::parse::{BinaryOp, Expr};
 use crate::value::{ErrorKind, Kind, Value, date_from_days, days_from_date, number, read_duration};
 
@@ -1878,7 +1878,11 @@ static BASICS: &[FunctionInfo] = &[
             if optional(e, a, 1, 0.0)? == 0.0 {
                 return Ok(Value::Number(f64::from(to - from + 1)));
             }
-            let body = e.context.body_rows();
+            let col = e
+                .area(at(a, 0)?)
+                .and_then(Result::ok)
+                .map_or(0, |a| a.start().1);
+            let body = e.context.body_rows(col);
             let (from, to) = (from.max(body.start), (to + 1).min(body.end));
             Ok(Value::Number(f64::from(to.saturating_sub(from))))
         }
@@ -1899,7 +1903,7 @@ static BASICS: &[FunctionInfo] = &[
             if optional(e, a, 1, 0.0)? == 0.0 {
                 return Ok(Value::Number(f64::from(to - from + 1)));
             }
-            let body = e.context.body_cols();
+            let body = e.context.body_cols(from);
             let (from, to) = (from.max(body.start), (to + 1).min(body.end));
             Ok(Value::Number(f64::from(to.saturating_sub(from))))
         }
@@ -1929,7 +1933,7 @@ static BASICS: &[FunctionInfo] = &[
                 None | Some(Expr::Omitted) => e.context.here().ok_or(ErrorKind::Reference)?.col,
                 Some(x) => e.area(x).ok_or(ErrorKind::Value)??.start().1,
             };
-            Ok(Value::Number(f64::from(col + 1)))
+            Ok(Value::Number(f64::from(col % TABLE_COLUMNS + 1)))
         }
     ),
     // Text.

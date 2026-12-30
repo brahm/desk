@@ -1704,6 +1704,7 @@ impl Document {
                     self.ids.observe(id);
                 }
                 let id = object.id;
+                let object = crate::references::apart(object);
                 self.objects_mut()?.insert(index, object);
                 Ok(Op::RemoveObject { object: id })
             }

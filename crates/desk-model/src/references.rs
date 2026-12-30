@@ -1,0 +1,425 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! The formulas that read the tables of a document, and how they follow them
+//! (T108).
+
+use std::collections::HashMap;
+use std::sync::Arc;
+
+use desk_table::{
+    Book, BookTable, Content, Expr, Formula, LineChange, Locale, Names, TableName, Values,
+};
+
+use crate::sheets::same_name;
+use crate::{Anchor, Document, Edit, ModelError, NodeId, Object, ObjectKind, Op, RichText, Table};
+
+/// A table of a document, with the object that is it and where it is.
+struct Held<'a> {
+    id: NodeId,
+    on: u32,
+    sheet: Option<&'a str>,
+    table: &'a Arc<Table>,
+}
+
+/// The tables of an object: itself, or those of a group.
+fn add_tables<'a>(object: &'a Object, on: u32, sheet: Option<&'a str>, out: &mut Vec<Held<'a>>) {
+    match &object.kind {
+        ObjectKind::Table(table) => out.push(Held {
+            id: object.id,
+            on,
+            sheet,
+            table,
+        }),
+        ObjectKind::Group(members) => {
+            for member in members.iter() {
+                add_tables(member, on, sheet, out);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// The tables of a document, in its order.
+struct Tables<'a> {
+    held: Vec<Held<'a>>,
+    book: Book<'a, RichText>,
+}
+
+impl<'a> Tables<'a> {
+    fn of(document: &'a Document) -> Self {
+        let sheets: HashMap<NodeId, (u32, &str)> = (document.sheets().into_iter().flatten())
+            .zip(0..)
+            .map(|(sheet, at)| (sheet.id, (at, sheet.name.as_str())))
+            .collect();
+        let mut held = Vec::new();
+        for object in document.objects().iter() {
+            let (on, sheet) = match object.anchor {
+                Anchor::Page(page) => (page.saturating_add(1), None),
+                Anchor::Sheet(id) => sheets.get(&id).map_or((0, None), |(at, n)| (*at, Some(*n))),
+                _ => (0, None),
+            };
+            add_tables(object, on, sheet, &mut held);
+        }
+        // Those of the first sheets first, whatever the order of the objects.
+        held.sort_by_key(|table| table.on);
+        let book = Book::new(held.iter().map(|table| BookTable {
+            on: table.on,
+            sheet: table.sheet,
+            table: table.table,
+            kept: Some(table.table),
+        }));
+        Self { held, book }
+    }
+
+    fn place_of(&self, id: NodeId) -> Option<usize> {
+        self.held.iter().position(|table| table.id == id)
+    }
+
+    /// The name that a formula of a table reads another one by: with its
+    /// sheet when it is on another one.
+    fn name_from(&self, from: usize, to: usize) -> Option<TableName> {
+        let (from, to) = (self.held.get(from)?, self.held.get(to)?);
+        let other = to.sheet.filter(|_| from.on != to.on);
+        Some(TableName {
+            sheet: other.map(str::to_owned),
+            table: to.table.name.clone(),
+        })
+    }
+}
+
+impl Document {
+    /// The values of the cells of a table of the document, with what its
+    /// formulas read in the others (T108). `table` may be another state of
+    /// one of them, as while it is being resized, which the document has
+    /// under the same name.
+    pub fn table_values(&self, table: &Table, now: f64, locale: &Locale) -> Arc<Values> {
+        if !table.has_links() {
+            return Arc::new(table.values(now, locale));
+        }
+        let tables = Tables::of(self);
+        let is = |held: &Held<'_>| std::ptr::eq(Arc::as_ptr(held.table), table);
+        if let Some(at) = tables.held.iter().position(is) {
+            return tables.book.values(at, now, locale);
+        }
+        let size = |table: &Table| (table.rows(), table.cols());
+        let named =
+            |held: &Held<'_>| held.table.name == table.name && size(held.table) == size(table);
+        let at = tables.held.iter().position(named);
+        let mut places: Vec<BookTable<'_, RichText>> = tables
+            .held
+            .iter()
+            .map(|held| BookTable {
+                on: held.on,
+                sheet: held.sheet,
+                table: held.table,
+                kept: Some(held.table),
+            })
+            .collect();
+        let place = |on, sheet| BookTable {
+            on,
+            sheet,
+            table,
+            kept: None,
+        };
+        let at = match at {
+            Some(at) => {
+                places[at] = place(places[at].on, places[at].sheet);
+                at
+            }
+            None => {
+                places.push(place(0, None));
+                places.len() - 1
+            }
+        };
+        Book::new(places).values(at, now, locale)
+    }
+
+    /// A formula typed in a table as the document keeps it: with the names of
+    /// headers written out, the table of what only another one names, the sheet
+    /// of a table of another one, and no name of its own table (T108-references
+    /// AC-5, AC-7, AC-8). The text itself when it is no formula, or one with
+    /// nothing to change.
+    pub fn typed_formula(&self, table: NodeId, text: &str) -> String {
+        let formula = text
+            .trim_start()
+            .starts_with('=')
+            .then(|| Formula::parse(text));
+        let Some(Ok(formula)) = formula else {
+            return text.to_owned();
+        };
+        let tables = Tables::of(self);
+        let Some(at) = tables.place_of(table) else {
+            return text.to_owned();
+        };
+        let mut names: HashMap<usize, Names> = HashMap::new();
+        let mut spelled = |at: usize, part: &Expr| {
+            let table = tables.held.get(at).map(|held| held.table)?;
+            let names = names.entry(at).or_insert_with(|| Names::of(table));
+            names.spelled(part)
+        };
+        let changed = formula.map_references(&mut |table, part| {
+            if let Some(name) = table {
+                let of = tables.book.find(at, name)?;
+                let part = spelled(of, part).unwrap_or_else(|| part.clone());
+                if of == at {
+                    return Some(part);
+                }
+                let name = tables.name_from(at, of)?;
+                return Some(Expr::Of(Box::new(name), Box::new(part)));
+            }
+            if let Some(part) = spelled(at, part) {
+                return Some(part);
+            }
+            // A header that only one other table has names that table.
+            if !matches!(part, Expr::Header(_)) {
+                return None;
+            }
+            let mut others = (0..tables.held.len())
+                .filter(|other| *other != at)
+                .filter_map(|other| Some((other, spelled(other, part)?)));
+            let ((of, part), None) = (others.next()?, others.next()) else {
+                return None;
+            };
+            let name = tables.name_from(at, of)?;
+            Some(Expr::Of(Box::new(name), Box::new(part)))
+        });
+        if changed == formula {
+            text.to_owned()
+        } else {
+            changed.to_string()
+        }
+    }
+}
+
+/// What the formulas of a table read, as cells: programs that know no names of
+/// headers, nor tables inside a sheet, need them so.
+pub struct FormulaCells<'a> {
+    table: &'a Table,
+    /// The names of its headers, once a formula has one.
+    own: Option<Names>,
+    /// The tables of the document, when its formulas read others, with its
+    /// place and the names of the headers of those that they name.
+    others: Option<(Tables<'a>, usize)>,
+    names: HashMap<usize, Names>,
+}
+
+impl Document {
+    /// What the formulas of one of its tables read.
+    pub fn formula_cells<'a>(&'a self, table: &'a Table) -> FormulaCells<'a> {
+        let others = table.has_links().then(|| {
+            let tables = Tables::of(self);
+            let is = |held: &Held<'_>| std::ptr::eq(Arc::as_ptr(held.table), table);
+            let at = tables.held.iter().position(is);
+            at.map(|at| (tables, at))
+        });
+        FormulaCells {
+            table,
+            own: None,
+            others: others.flatten(),
+            names: HashMap::new(),
+        }
+    }
+}
+
+impl FormulaCells<'_> {
+    /// A formula of the table with the cells that its headers and its whole
+    /// rows and columns stand for. A table has its whole name, with the sheet
+    /// that it is on; one that is not there stays as it is.
+    pub fn of(&mut self, formula: &Formula) -> Formula {
+        formula.map_references(&mut |name, part| {
+            let named = matches!(part, Expr::Header(_) | Expr::Lines(..));
+            let Some(name) = name else {
+                let names = named.then(|| self.own.get_or_insert_with(|| Names::of(self.table)))?;
+                return Some(self.table.cells_named(names, part));
+            };
+            let (tables, at) = self.others.as_ref()?;
+            let of = tables.book.find(*at, name)?;
+            let held = tables.held.get(of)?;
+            let part = if named {
+                let names = self.names.entry(of);
+                held.table
+                    .cells_named(names.or_insert_with(|| Names::of(held.table)), part)
+            } else {
+                part.clone()
+            };
+            if let Expr::Error(_) = part {
+                return Some(part);
+            }
+            let name = TableName {
+                sheet: held.sheet.map(str::to_owned),
+                table: held.table.name.clone(),
+            };
+            Some(Expr::Of(Box::new(name), Box::new(part)))
+        })
+    }
+}
+
+/// How a table that formulas read changed in an action.
+struct Followed {
+    lines: Vec<LineChange>,
+    /// The names of its headers before and now, when one names nothing now.
+    names: Option<(Names, Names)>,
+}
+
+impl Followed {
+    /// What names some cells of the table in one of its own formulas, once it
+    /// changed; none when it stays.
+    fn renamed(&self, part: &Expr) -> Option<Expr> {
+        let (old, new) = self.names.as_ref()?;
+        old.renamed(new, &self.lines, part)
+    }
+
+    /// The same in a formula of another table, whose cells move here too.
+    fn follow(&self, part: &Expr) -> Expr {
+        if let Some(part) = self.renamed(part) {
+            return part;
+        }
+        let part = Formula { expr: part.clone() };
+        let now = |part: Formula, change: &LineChange| change.follow(&part);
+        self.lines.iter().fold(part, now).expr
+    }
+}
+
+/// An object whose tables that read others are in memory of their own: a copy
+/// of one, with the same formulas, may read other tables from another sheet.
+pub(crate) fn apart(mut object: Object) -> Object {
+    match &mut object.kind {
+        ObjectKind::Table(table) if table.has_links() => {
+            *table = Arc::new(Table::clone(table));
+        }
+        ObjectKind::Group(members) => *members = members.iter().cloned().map(apart).collect(),
+        _ => {}
+    }
+    object
+}
+
+/// Puts a table in an object, or in one of a group.
+fn with_table(object: &Object, id: NodeId, table: &Arc<Table>) -> Object {
+    let mut object = object.clone();
+    match &mut object.kind {
+        ObjectKind::Table(own) if object.id == id => *own = table.clone(),
+        ObjectKind::Group(members) => {
+            let changed = members.iter().map(|member| with_table(member, id, table));
+            *members = changed.collect();
+        }
+        _ => {}
+    }
+    object
+}
+
+impl Edit {
+    /// Takes the formulas of the tables along when the rows, the columns, the
+    /// headers or the names of those that they read changed since `before`, in
+    /// the same step of the history (T108-references AC-13, AC-14).
+    pub(crate) fn follow_tables(&mut self, before: &Document) -> Result<(), ModelError> {
+        let touched = |op: &Op| match op {
+            Op::ReplaceObject { object } | Op::InsertObject { object, .. } => {
+                matches!(object.kind, ObjectKind::Table(_) | ObjectKind::Group(_))
+            }
+            Op::RemoveObject { .. } | Op::ReplaceSheet { .. } | Op::MoveSheet { .. } => true,
+            _ => false,
+        };
+        if !self.has_op(touched) {
+            return Ok(());
+        }
+        let (was, now) = (Tables::of(before), Tables::of(self.document()));
+        let places = |tables: &Tables<'_>| -> HashMap<NodeId, usize> {
+            let ids = tables.held.iter().map(|table| table.id);
+            ids.zip(0..).collect()
+        };
+        let (old_places, new_places) = (places(&was), places(&now));
+        let mut followed: HashMap<NodeId, Followed> = HashMap::new();
+        for held in &now.held {
+            let old = old_places.get(&held.id).and_then(|at| was.held.get(*at));
+            let Some(old) = old.filter(|old| !Arc::ptr_eq(old.table, held.table)) else {
+                continue;
+            };
+            let lines = held.table.changes_since(old.table);
+            let names = held.table.names_lost(old.table);
+            if !lines.is_empty() || names.is_some() {
+                followed.insert(held.id, Followed { lines, names });
+            }
+        }
+        let name = |held: &Held<'_>| (held.id, held.on, held.sheet.map(str::to_owned));
+        let same = |a: &Held<'_>, b: &Held<'_>| {
+            name(a) == name(b) && same_name(&a.table.name, &b.table.name)
+        };
+        let named = was.held.len() == now.held.len()
+            && was.held.iter().zip(&now.held).all(|(a, b)| same(a, b));
+        if named && followed.is_empty() {
+            return Ok(());
+        }
+        let mut changed: Vec<(NodeId, Arc<Table>)> = Vec::new();
+        for (at, held) in now.held.iter().enumerate() {
+            let own = followed.get(&held.id);
+            let renames = own.is_some_and(|own| own.names.is_some());
+            if !renames && !held.table.has_links() {
+                continue;
+            }
+            // A copy reads what the table that it is of reads.
+            let source = self.copied.get(&held.id).unwrap_or(&held.id);
+            let Some(old) = old_places.get(source).copied() else {
+                continue;
+            };
+            let follow = |formula: &Formula| {
+                formula.map_references(&mut |name, part| {
+                    let Some(name) = name else {
+                        return own?.renamed(part);
+                    };
+                    let id = was.held.get(was.book.find(old, name)?)?.id;
+                    let Some(&of) = new_places.get(&id) else {
+                        // No other table of its name takes its place.
+                        now.book.find(at, name)?;
+                        let sheet = was.held.get(old)?.sheet.map(str::to_owned);
+                        let name = TableName {
+                            sheet: name.sheet.clone().or(sheet),
+                            table: name.table.clone(),
+                        };
+                        return Some(Expr::Of(Box::new(name), Box::new(part.clone())));
+                    };
+                    let part = match followed.get(&id) {
+                        Some(followed) => followed.follow(part),
+                        None => part.clone(),
+                    };
+                    if let Expr::Error(_) = part {
+                        return Some(part);
+                    }
+                    let name = if now.book.find(at, name) == Some(of) {
+                        name.clone()
+                    } else {
+                        now.name_from(at, of)?
+                    };
+                    Some(Expr::Of(Box::new(name), Box::new(part)))
+                })
+            };
+            let mut table: Option<Table> = None;
+            for (row, col) in held.table.formulas() {
+                let Content::Formula(text) = &held.table.cell(row, col).content else {
+                    continue;
+                };
+                if !renames && !text.contains("::") {
+                    continue;
+                }
+                let Ok(formula) = Formula::parse(text) else {
+                    continue;
+                };
+                let new = follow(&formula);
+                if new != formula {
+                    let table = table.get_or_insert_with(|| Table::clone(held.table));
+                    table.set_content(row, col, Content::Formula(new.to_string()));
+                }
+            }
+            changed.extend(table.map(|table| (held.id, Arc::new(table))));
+        }
+        for (id, table) in changed {
+            let objects = self.document().objects();
+            let top = objects.group_of(id).or_else(|| objects.get(id)).cloned();
+            if let Some(object) = top {
+                let object = with_table(&object, id, &table);
+                self.apply(Op::ReplaceObject { object })?;
+            }
+        }
+        Ok(())
+    }
+}

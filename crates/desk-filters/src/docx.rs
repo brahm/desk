@@ -60,6 +60,8 @@ static EMPTY_NUMBERS: std::sync::LazyLock<HashMap<NodeId, String>> =
 
 /// Writes a document as a `.docx` file.
 pub fn write_docx(document: &Document, extras: &DocxExtras) -> Result<Vec<u8>, FilterError> {
+    // The tables that read each other are computed once.
+    let _work = desk_table::share_work();
     let word = export(document, extras);
     Ok(w::write_docx(&word)?)
 }
@@ -1501,9 +1503,8 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
     let ObjectKind::Table(t) = &object.kind else {
         return None;
     };
-    let t = t.clone();
     let locale = document.locale();
-    let values = t.values(desk_table::now(), &locale);
+    let values = document.table_values(t, desk_table::now(), &locale);
     let thousandths = |v: u32| (v / 50).max(1);
     let border = |b: Option<desk_table::Border>| {
         b.map(|b| w::Border {
@@ -1558,7 +1559,7 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
             let styles = document.styles();
             let mut open = Open::default();
             let mut content: Vec<w::Block> =
-                crate::cells::cell_paragraphs(styles, &t, &values, (r, c), &shown)
+                crate::cells::cell_paragraphs(styles, t, &values, (r, c), &shown)
                     .iter()
                     .map(|paragraph| {
                         let (paragraph, _) = exporter.paragraph(paragraph, Story::Shape, &mut open);

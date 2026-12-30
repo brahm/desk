@@ -783,7 +783,7 @@ pub fn lay_out_table(
     now: f64,
     numbers: &FieldValues,
 ) -> TableLayout {
-    let values = Arc::new(table.values(now, locale));
+    let values = document.table_values(table, now, locale);
     lay_out_typed(document, table, system, (locale, &values), numbers, None)
 }
 
@@ -976,9 +976,17 @@ pub fn row_needs(document: &Document, table: &Table, system: &mut TextSystem) ->
         open.set_height(row, 0);
     }
     crate::with_vertical(document, system, |system| {
-        let now = desk_model::table::now();
-        let numbers = FieldValues::default();
-        let laid = lay_out_table(document, &open, system, &document.locale(), now, &numbers);
+        let locale = document.locale();
+        let values = document.table_values(table, desk_model::table::now(), &locale);
+        let known = (&locale, &values);
+        let laid = lay_out_typed(
+            document,
+            &open,
+            system,
+            known,
+            &FieldValues::default(),
+            None,
+        );
         laid.rows
             .windows(2)
             .map(|edges| edges[1] - edges[0])
@@ -1008,7 +1016,7 @@ pub fn column_need(
             }
         }
         let locale = document.locale();
-        let values = table.values(desk_model::table::now(), &locale);
+        let values = document.table_values(table, desk_model::table::now(), &locale);
         let numbers = FieldValues::default();
         let cols: Vec<f32> = (0..=table.cols()).map(|col| col as f32).collect();
         let look = Cells::new((document, &open), &locale, &values, &numbers, None, &cols);

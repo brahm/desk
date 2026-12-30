@@ -357,6 +357,132 @@ fn b_266_the_formulas_of_a_second_table_read_its_own_cells() {
     }
 }
 
+/// T108 (T108-references AC-16): a formula that reads other tables goes with
+/// the cells that they have in their sheets, and its text comes back.
+#[test]
+fn t108_formulas_of_other_tables_go_as_cells_of_their_sheets() {
+    let mut editor = Editor::new(spreadsheet());
+    let sheets: Vec<NodeId> = editor
+        .document()
+        .sheets()
+        .unwrap()
+        .iter()
+        .map(|s| s.id)
+        .collect();
+    let table = |editor: &Editor, sheet: usize, at: usize| {
+        editor.document().sheet_objects(sheets[sheet])[at].clone()
+    };
+    let write = |editor: &mut Editor, mut object: Object, cells: &[(u32, u32, &str)]| {
+        let ObjectKind::Table(table) = &mut object.kind else {
+            unreachable!()
+        };
+        let table = Arc::make_mut(table);
+        for (row, col, text) in cells {
+            table.type_text(*row, *col, text, &Locale::en_us());
+        }
+        let done = editor.edit("Type", |edit| edit.replace_object(object));
+        done.unwrap();
+    };
+    // The second table of the first sheet starts in row 24 of the grid.
+    let small = table(&editor, 0, 1);
+    write(
+        &mut editor,
+        small,
+        &[(0, 1, "Paid"), (1, 1, "4"), (2, 1, "5")],
+    );
+    let formulas = [
+        "=SUM(Sheet 1::Table 1::Paid)+Sheet 1::Costs::B2",
+        "=SUM(Sheet 1::Table 1::$B$2:B3,B)",
+        "=Nothing::B2",
+    ];
+    let other = table(&editor, 1, 0);
+    let cells: Vec<_> = (1..)
+        .zip(formulas)
+        .map(|(row, text)| (row, 2, text))
+        .collect();
+    write(&mut editor, other, &[(1, 1, "100"), (2, 1, "200")]);
+    let other = table(&editor, 1, 0);
+    write(&mut editor, other, &cells);
+    let costs = table(&editor, 0, 0);
+    write(&mut editor, costs, &[(5, 1, "=Table 1::B3*2")]);
+    let document = editor.document();
+    let bytes = write_ods_with_thumbnail(document, None).unwrap();
+    keep("references.ods", &bytes);
+    assert_eq!(
+        content(&read_ods(&bytes, "Sheet", "Table").unwrap()),
+        content(document)
+    );
+    let mut source = odf::read_ods_document(&bytes).unwrap();
+    let grids = source.sheets.as_ref().unwrap();
+    let written = |sheet: usize, row: usize, col: usize| {
+        grids[sheet].grid.rows[row].cells[col]
+            .formula
+            .clone()
+            .unwrap()
+    };
+    assert_eq!(written(0, 5, 1), "of:=[$'Sheet 1'.B26]*2");
+    assert_eq!(
+        written(1, 1, 2),
+        "of:=SUM([$'Sheet 1'.B$25:.B$26])+[$'Sheet 1'.B2]"
+    );
+    assert_eq!(
+        written(1, 2, 2),
+        "of:=SUM([$'Sheet 1'.$B$25:.B26];[.B$2:.B$10])"
+    );
+    assert_eq!(written(1, 3, 2), "of:=#REF!");
+    // Read from the grid alone they read the same cells.
+    for range in &mut source.named_ranges {
+        range.desk = Some("x".to_owned());
+    }
+    let read = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    let sheet = |n: usize| read.sheets().unwrap()[n].id;
+    let text = |object: &Object, row, col| {
+        let ObjectKind::Table(table) = &object.kind else {
+            unreachable!()
+        };
+        let values = read.table_values(table, 0.0, &Locale::en_us());
+        let shown = table.shown(&values, row, col, &Locale::en_us()).text;
+        (table.source_text(row, col, &Locale::en_us()), shown)
+    };
+    let of = |text: &str, shown: &str| (text.to_owned(), shown.to_owned());
+    let other = read.sheet_objects(sheet(1))[0];
+    assert_eq!(
+        text(other, 1, 2),
+        of("=SUM(Sheet 1::Table 1::B$2:B$3)+Sheet 1::Costs::B2", "21.5")
+    );
+    assert_eq!(
+        text(other, 2, 2),
+        of("=SUM(Sheet 1::Table 1::$B$2:B3,B$2:B$10)", "309")
+    );
+    let costs = read.sheet_objects(sheet(0))[0];
+    assert_eq!(text(costs, 5, 1), of("=Table 1::B3*2", "10"));
+}
+
+/// T108 (T108-references AC-17): a formula of a file of another program that
+/// reads another sheet reads the table of that sheet.
+#[test]
+fn t108_another_sheet_of_another_program_is_its_table() {
+    let content = r#"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2" office:version="1.3">
+<office:body><office:spreadsheet>
+<table:table table:name="Total"><table:table-row><table:table-cell table:formula="of:=SUM([$'My Data'.A1:.A9];[.B1])" office:value-type="float" office:value="7"><text:p>7</text:p></table:table-cell><table:table-cell office:value-type="float" office:value="2"><text:p>2</text:p></table:table-cell><table:table-cell table:formula="of:=['file:///x.ods'#$S.A1]+[Gone.A1]" office:value-type="float" office:value="7"><text:p>7</text:p></table:table-cell></table:table-row></table:table>
+<table:table table:name="My Data"><table:table-row><table:table-cell office:value-type="float" office:value="5"><text:p>5</text:p></table:table-cell></table:table-row></table:table>
+</office:spreadsheet></office:body></office:document-content>"#;
+    let source = odf::read_streams(content, None, None).unwrap();
+    let document = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    let table = first_table(&document);
+    let en = Locale::en_us();
+    let formula = |col| table.source_text(0, col, &en);
+    assert_eq!(formula(0), "=SUM(My Data::Table 1::A1:A9,B1)");
+    assert_eq!(formula(2), "='file:///x.ods'::S::A1+#REF!");
+    let id = document.sheet_objects(document.sheets().unwrap()[0].id)[0].id;
+    let Some(ObjectKind::Table(held)) = document.objects().get(id).map(|o| &o.kind) else {
+        unreachable!()
+    };
+    let values = document.table_values(held, 0.0, &en);
+    assert_eq!(table.shown(&values, 0, 0, &en).text, "7");
+}
+
 /// The first table of the first sheet.
 fn first_table(document: &Document) -> desk_model::Table {
     let sheet = document.sheets().unwrap()[0].id;

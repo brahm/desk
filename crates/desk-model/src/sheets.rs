@@ -394,6 +394,8 @@ impl Edit {
         let nested = self.document().objects_in_texts_of(&objects);
         objects.extend(nested);
         self.add_copies(&objects)?;
+        // Its tables read one another (T108-references AC-15).
+        self.copied.clear();
         let comments: Vec<_> = self.document().comments().iter().cloned().collect();
         self.copy_surface_comments(&comments, id, copy)?;
         Ok(copy)

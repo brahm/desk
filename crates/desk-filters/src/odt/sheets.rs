@@ -9,8 +9,10 @@
 
 use std::collections::HashMap;
 
-use desk_model::{Document, NodeId, Object, ObjectKind, Shape};
+use desk_formula::{ErrorKind, Expr, Formula, TableName};
+use desk_model::{Anchor, Document, NodeId, Object, ObjectKind, Shape};
 use desk_odf as odf;
+use desk_table::Area;
 
 use super::objects::Exporter;
 
@@ -126,6 +128,127 @@ pub(super) fn export_object(
     });
 }
 
+/// Where the first cell of each table stands in the grid of its sheet, by the
+/// names of the sheet and of the table.
+pub(super) fn places(document: &Document) -> HashMap<(String, String), u32> {
+    let mut rows: HashMap<NodeId, u32> = HashMap::new();
+    let mut places = HashMap::new();
+    for object in document.objects().iter() {
+        if let (Anchor::Sheet(id), ObjectKind::Table(table)) = (object.anchor, &object.kind)
+            && let Ok(sheet) = document.sheet(id)
+        {
+            // As `export_object` puts them, with an empty row between two.
+            let used = rows.entry(id).or_default();
+            let top = if *used > 0 { *used + 1 } else { 0 };
+            *used = top + table.rows();
+            let name = (sheet.name.clone(), table.name.clone());
+            // The first of a name is the one that it reads.
+            places.entry(name).or_insert(top);
+        }
+    }
+    places
+}
+
+/// A formula with the cells of the other tables where the sheets of a file
+/// have them: a table has no name of its own there. One that is in no grid,
+/// as in a group, or in no document has no cells.
+pub(super) fn in_sheets(formula: &Formula, places: &HashMap<(String, String), u32>) -> Formula {
+    formula.map_references(&mut |name, part| {
+        let name = name?;
+        let place = |sheet: &String| {
+            let top = places.get(&(sheet.clone(), name.table.clone()));
+            top.map(|top| (sheet.clone(), top))
+        };
+        let Some((sheet, top)) = name.sheet.as_ref().and_then(place) else {
+            return Some(Expr::Error(ErrorKind::Reference));
+        };
+        let part = Formula { expr: part.clone() }
+            .placed(0, i64::from(*top))
+            .expr;
+        let name = TableName {
+            sheet: None,
+            table: sheet,
+        };
+        Some(Expr::Of(Box::new(name), Box::new(part)))
+    })
+}
+
+/// The cells of the tables of a file, by their sheet: what a formula of one
+/// reads on the grid of a sheet is of the table that has it.
+#[derive(Default)]
+struct Areas(HashMap<String, Vec<(Area, String)>>);
+
+impl Areas {
+    fn new(tables: impl Iterator<Item = (String, Area, String)>) -> Self {
+        let mut areas = Self::default();
+        for (sheet, area, table) in tables {
+            let on = areas.0.entry(sheet.to_lowercase()).or_default();
+            on.push((area, table));
+        }
+        areas
+    }
+
+    /// The table that has a cell of a sheet, or the first cell of a range.
+    fn at(&self, sheet: &str, row: u32, col: u32) -> Option<&(Area, String)> {
+        let on = self.0.get(&sheet.to_lowercase())?;
+        let found = on.iter().find(|(area, _)| area.contains(row, col));
+        // A table alone at the start of its sheet takes the cells after it
+        // too, as that of another program does.
+        found.or(match on.as_slice() {
+            [only] if (only.0.row, only.0.col) == (0, 0) => Some(only),
+            _ => None,
+        })
+    }
+
+    /// The formulas of a table, whose references are of the grid of its sheet,
+    /// with those of the tables of the document.
+    fn give(&self, sheet: &str, area: Area, table: &mut [odf::TableRow]) {
+        let cells = table.iter_mut().flat_map(|row| &mut row.cells);
+        for formula in cells.filter_map(|cell| cell.formula.as_mut()) {
+            // A table alone at the start of its sheet has its references.
+            let others = formula.split('[').skip(1).any(|r| !r.starts_with('.'));
+            if (area.row, area.col) == (0, 0) && !others {
+                continue;
+            }
+            let Ok(parsed) = Formula::parse_odf(formula) else {
+                continue;
+            };
+            let given = parsed.map_references(&mut |name, part| {
+                // Another file stays another.
+                if name.is_some_and(|name| name.sheet.is_some()) {
+                    return None;
+                }
+                let on = name.map_or(sheet, |name| &name.table);
+                let (row, col) = match part {
+                    Expr::Cell(a) | Expr::Spilled(a) => (a.row, a.col),
+                    Expr::Range(a, b) => (a.row.min(b.row), a.col.min(b.col)),
+                    // Whole ones are those of the first table that they meet.
+                    Expr::Lines(_, a, b) => (a.row.min(b.row), a.col.min(b.col)),
+                    _ => return None,
+                };
+                let here = on.to_lowercase() == sheet.to_lowercase();
+                let found = if here && area.contains(row, col) {
+                    Some((area, String::new()))
+                } else {
+                    self.at(on, row, col).cloned()
+                };
+                let Some((of, table)) = found else {
+                    return Some(Expr::Error(ErrorKind::Reference));
+                };
+                let part = Formula { expr: part.clone() };
+                let part = part.placed(-i64::from(of.col), -i64::from(of.row)).expr;
+                if (here && of == area) || matches!(part, Expr::Error(_)) {
+                    return Some(part);
+                }
+                let sheet = (!here).then(|| on.to_owned());
+                let name = TableName { sheet, table };
+                Some(Expr::Of(Box::new(name), Box::new(part)))
+            });
+            *formula = given.to_odf();
+        }
+    }
+}
+
 /// Puts the references of the formulas of a table, which count from its
 /// first cell, `cols` columns and `rows` rows away: a sheet of ODF is one
 /// grid, and a table is a part of it.
@@ -135,7 +258,7 @@ fn place_formulas(table: &mut [odf::TableRow], cols: i64, rows: i64) {
     }
     let cells = table.iter_mut().flat_map(|row| &mut row.cells);
     for formula in cells.filter_map(|cell| cell.formula.as_mut()) {
-        if let Ok(parsed) = desk_formula::Formula::parse_odf(formula) {
+        if let Ok(parsed) = Formula::parse_odf(formula) {
             *formula = parsed.placed(cols, rows).to_odf();
         }
     }
@@ -247,9 +370,13 @@ fn add_tables(
     let grids = source.sheets.as_deref().unwrap_or_default();
     let by_desk = source.named_ranges.iter().any(|r| r.desk.is_some());
     if !by_desk {
+        let name = format!("{table} 1");
+        let sheets = grids.iter().filter_map(|body| body.grid.name.clone());
+        let cell = Area::cell(0, 0);
+        let areas = Areas::new(sheets.map(|sheet| (sheet, cell, name.clone())));
         for (shapes, body) in shapes.iter_mut().zip(grids) {
             let mut grid = body.grid.clone();
-            grid.name = Some(format!("{table} 1"));
+            let sheet = grid.name.replace(name.clone()).unwrap_or_default();
             grid.desk = None;
             // The cells the sheet uses: the rows and the columns up to the
             // last that holds anything.
@@ -263,6 +390,7 @@ fn add_tables(
             for row in &mut grid.rows {
                 row.cells.truncate(columns);
             }
+            areas.give(&sheet, cell, &mut grid.rows);
             shapes.push(drawn(grid, desk_model::FIRST_TABLE_ORIGIN));
         }
         return 0;
@@ -273,6 +401,15 @@ fn add_tables(
         .filter(|r| r.desk.is_some())
         .collect();
     ranges.sort_by_key(|r| r.z_index.unwrap_or(u32::MAX));
+    let area = |range: &odf::NamedRange| Area {
+        row: range.start.0,
+        col: range.start.1,
+        rows: (range.end.0.saturating_sub(range.start.0)).saturating_add(1),
+        cols: (range.end.1.saturating_sub(range.start.1)).saturating_add(1),
+    };
+    let named = ranges.iter().take(odf::MAX_SHEETS);
+    let named = named.map(|range| (range.sheet.clone(), area(range), range.name.clone()));
+    let areas = Areas::new(named);
     // The shapes that may stand for a table, by sheet and place from back
     // to front: no two objects that Desk writes have the same place.
     let mut stand_ins: HashMap<(usize, u32), usize> = HashMap::new();
@@ -338,7 +475,7 @@ fn add_tables(
                 .collect(),
             ..odf::Table::default()
         };
-        place_formulas(&mut part.rows, -i64::from(first), -i64::from(range.start.0));
+        areas.give(&range.sheet, area(range), &mut part.rows);
         let mut table = drawn(part, range.at.map_or((0.0, 0.0), |(x, y)| (x.0, y.0)));
         table.z_index = range.z_index;
         let stands = range

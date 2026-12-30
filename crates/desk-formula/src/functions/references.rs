@@ -6,6 +6,7 @@
 
 use super::*;
 use crate::eval::Cells;
+use crate::eval::{TABLE_COLUMNS, table_start};
 use crate::parse::{Axis, CellRef, Formula};
 
 /// The rows and the columns that INDEX names in a range: where they start
@@ -93,6 +94,10 @@ fn offset_cells(e: &Eval<'_>, a: &[Expr]) -> Cells {
             moved(from, len - 1)
         };
         let end = CellRef::new(last(start.col, 4, cols)?, last(start.row, 3, rows)?);
+        // Past the edge of its table is no cell of another.
+        if table_start(start.col) != table_start(col) {
+            return Err(ErrorKind::Reference);
+        }
         Ok(Area::between(start, end))
     })())
 }
@@ -111,7 +116,11 @@ fn row_and_column(e: &Eval<'_>, text: &str) -> Option<CellRef> {
             }
         }
     };
-    Some(CellRef::new(place(col, |c| c.col)?, place(row, |c| c.row)?))
+    let here = |c: CellRef| c.col % TABLE_COLUMNS;
+    let col = place(col, here).filter(|col| *col < TABLE_COLUMNS)?;
+    // In the table of the formula.
+    let table = e.context.here().map_or(0, |c| table_start(c.col));
+    Some(CellRef::new(table + col, place(row, |c| c.row)?))
 }
 
 fn indirect_cells(e: &Eval<'_>, a: &[Expr]) -> Cells {
@@ -132,13 +141,19 @@ fn indirect_cells(e: &Eval<'_>, a: &[Expr]) -> Cells {
         }
         // Only a reference, and none that a function gives.
         let read = Formula::parse(&address).map_err(|_| ErrorKind::Reference)?;
-        match read.expr {
-            Expr::Cell(_) | Expr::Range(..) | Expr::Header(_) | Expr::Spilled(_) => e
-                .area(&read.expr)
-                .unwrap_or(Err(ErrorKind::Reference))
-                .map_err(|_| ErrorKind::Reference),
-            _ => Err(ErrorKind::Reference),
-        }
+        let is_reference = matches!(
+            read.expr,
+            Expr::Cell(_)
+                | Expr::Range(..)
+                | Expr::Header(_)
+                | Expr::Spilled(_)
+                | Expr::Lines(..)
+                | Expr::Of(..)
+        );
+        let bound = is_reference.then(|| e.context.bound(&read));
+        let area = bound.and_then(|cells| e.area(&cells.expr));
+        area.unwrap_or(Err(ErrorKind::Reference))
+            .map_err(|_| ErrorKind::Reference)
     })())
 }
 
@@ -319,13 +334,16 @@ fn xlookup_cells(e: &Eval<'_>, a: &[Expr]) -> Cells {
 fn name_of(e: &Eval<'_>, area: Area, by_headers: bool) -> String {
     let cell = |(row, col): (u32, u32)| CellRef::new(col, row);
     let (first, last) = (cell(area.start()), cell(area.end()));
-    let (rows, cols) = (e.context.body_rows(), e.context.body_cols());
-    let header = |axis: Axis, i: u32| e.context.header_names(axis, i).into_iter().next();
+    let (rows, cols) = (
+        e.context.body_rows(first.col),
+        e.context.body_cols(first.col),
+    );
+    let header = |axis: Axis, at: CellRef| e.context.header_names(axis, at).into_iter().next();
     let of = |c: CellRef| {
         let named = by_headers && rows.contains(&c.row) && cols.contains(&c.col);
-        match (header(Axis::Columns, c.col), header(Axis::Rows, c.row)) {
+        match (header(Axis::Columns, c), header(Axis::Rows, c)) {
             (Some(column), Some(row)) if named => format!("{column} {row}"),
-            _ => c.to_string(),
+            _ => CellRef::new(c.col % TABLE_COLUMNS, c.row).to_string(),
         }
     };
     if first == last {
@@ -337,14 +355,14 @@ fn name_of(e: &Eval<'_>, area: Area, by_headers: bool) -> String {
     if by_headers
         && first.col == last.col
         && whole(first.row, last.row, &rows)
-        && let Some(name) = header(Axis::Columns, first.col)
+        && let Some(name) = header(Axis::Columns, first)
     {
         return name;
     }
     if by_headers
         && first.row == last.row
         && whole(first.col, last.col, &cols)
-        && let Some(name) = header(Axis::Rows, first.row)
+        && let Some(name) = header(Axis::Rows, first)
     {
         return name;
     }
@@ -561,10 +579,14 @@ pub(super) static REFERENCES: &[FunctionInfo] = &[
                 _ => return Err(ErrorKind::Value),
             };
             let name = name_of(e, area, by_headers);
+            let mut table = e.context.table_name(area.start().1);
             Ok(Value::Text(match optional(e, a, 1, 0.0)? {
                 0.0 => name,
-                // TODO(B-336): the name of the sheet before that of the table.
-                1.0 | 2.0 => format!("{}::{name}", e.context.table_name()),
+                1.0 => {
+                    table.sheet = None;
+                    format!("{table}{name}")
+                }
+                2.0 => format!("{table}{name}"),
                 _ => return Err(ErrorKind::Value),
             }))
         }

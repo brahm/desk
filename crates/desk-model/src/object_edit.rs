@@ -768,6 +768,12 @@ impl Edit {
         for (mut copy, source) in copies.into_iter().zip(&objects) {
             self.copy_text_objects(&mut copy, given, &mut vec![source.id])?;
             self.copy_cell_objects(&mut copy, source, given)?;
+            let here = self.document().objects().get(source.id);
+            if matches!(source.kind, ObjectKind::Table(_))
+                && here.is_some_and(|own| own.kind == source.kind)
+            {
+                self.copied.insert(copy.id, source.id);
+            }
             ids.push(copy.id);
             self.add_object(copy)?;
         }

@@ -13,7 +13,7 @@
 //! destination.
 
 use crate::cell::{Cell, CellText, Content};
-use crate::table::{Area, Table};
+use crate::table::{Area, LineChange, Table};
 
 /// A cell taken `rows` rows and `cols` columns away, with the relative
 /// references of its formula moved along.
@@ -103,7 +103,8 @@ impl<T: CellText> Table<T> {
     /// Moves the cells of `area` so that its first cell goes to `to`, in
     /// this table, or copies them when `copying`: the cells they land on
     /// are replaced, and the cells they leave are emptied. Formulas that
-    /// move keep pointing at the same cells. The cells they landed on.
+    /// move keep pointing at the same cells, and those that read a cell that
+    /// moves follow it (NFOR-12). The cells they landed on.
     pub fn move_cells(&mut self, area: Area, to: (u32, u32), copying: bool) -> Area {
         let mut area = self.clamped(area);
         // The table grows first, so that the formulas kept below move with
@@ -156,6 +157,14 @@ impl<T: CellText> Table<T> {
                     self.cell_mut(tr, tc).content = Content::Formula(f.clone());
                 }
             }
+            let to = (landed.row, landed.col);
+            // Those that found no place are nowhere.
+            let area = Area {
+                rows: landed.rows,
+                cols: landed.cols,
+                ..area
+            };
+            self.follow(LineChange::Cells { area, to });
         }
         landed
     }
@@ -209,10 +218,31 @@ mod tests {
         assert_eq!(t.cell(1, 2).content, Content::Number(Num(10.0)));
         assert_eq!(t.cell(2, 2).content, Content::Number(Num(20.0)));
         assert!(t.cell(1, 1).content.is_empty() && t.cell(2, 1).content.is_empty());
-        // A formula moved keeps pointing at the same cells.
+        // A formula follows the cells that it reads (T108-references AC-13).
+        assert_eq!(t.cell(3, 1).content, Content::Formula("=C2+C3".into()));
+        // One that moves keeps pointing at the same cells.
         let landed = t.move_cells(Area::between((3, 1), (3, 1)), (3, 0), false);
         assert_eq!(landed, Area::between((3, 0), (3, 0)));
-        assert_eq!(t.cell(3, 0).content, Content::Formula("=B2+B3".into()));
+        assert_eq!(t.cell(3, 0).content, Content::Formula("=C2+C3".into()));
+        // A range follows when all of it moves, and alone keeps its cells.
+        let locale = Locale::pt_br();
+        t.type_text(3, 1, "=SOMA(C2:C3)+C2+SOMA($C2:C$3)", &locale);
+        t.move_cells(Area::between((1, 2), (1, 2)), (0, 2), false);
+        assert_eq!(
+            t.source_text(3, 1, &locale),
+            "=SOMA(C2:C3)+C1+SOMA($C2:C$3)"
+        );
+        t.move_cells(Area::between((1, 2), (2, 2)), (1, 0), false);
+        assert_eq!(
+            t.source_text(3, 1, &locale),
+            "=SOMA(A2:A3)+C1+SOMA($A2:A$3)"
+        );
+        // A cell that moves with the formula that reads it.
+        t.move_cells(Area::between((1, 0), (3, 1)), (1, 1), false);
+        assert_eq!(
+            t.source_text(3, 2, &locale),
+            "=SOMA(B2:B3)+C1+SOMA($B2:B$3)"
+        );
     }
 
     #[test]
