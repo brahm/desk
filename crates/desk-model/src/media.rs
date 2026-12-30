@@ -10,7 +10,7 @@
 use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 
-use crate::picture::Picture;
+use crate::Picture;
 
 /// The format of a movie or a sound, from the start of its file.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

@@ -70,7 +70,6 @@ pub(crate) fn fill_paint(fill: Fill, frame: (f32, f32, f32, f32)) -> Paint {
             },
             other => other,
         },
-        _ => Paint::Color(Rgba::BLACK),
     }
 }
 

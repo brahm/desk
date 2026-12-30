@@ -3,16 +3,18 @@
 
 # The look of tables
 
-Part 7 of [phase C4](../phases/C4.md): the rules that highlight cells, and the
-lines, the colors of the rows and the size of the text of a table, in the three
-apps. References for the rules: the surveys of the corpus read on the Mac (NS-0397 to
+Part 7 of [phase C4](../phases/C4.md): the rules that highlight cells, the
+lines, the colors of the rows and the size of the text of a table, and the fill of
+its cells, in the three apps. References for the rules: the surveys of the corpus read on the Mac (NS-0397 to
 NS-0413, NS-1291, PS-1442 to PS-1453, KS-0402, KS-0966), the guide of Numbers
 for Mac ("Use cell conditions"), the matrices of iWork '09 (NCEL-06, TAB-21,
 KTAB-08, NXVI-26), and the mockups [tables/508 and 512](../mockups/README.md)
 (D-205). References for the lines: the surveys NS-0347 to NS-0351, NS-0394 to
 NS-0396, NS-1653 to NS-1656, PS-0515 to PS-0519, PS-0532 to PS-0534 and KS-0392 to
 KS-0401, the rows NXVI-15 to NXVI-21, NCEL-09 and NTAB-13 of the matrix, and the
-mockups of the Table and the Cell tab and tables/511. Rows of the inventory: T065,
+mockups of the Table and the Cell tab and tables/511. References for the fills:
+NS-0393, PS-0531, KS-0400, and the rows TAB-22, NTAB-10, NCEL-07 and KTAB-06 of the
+matrices. Rows of the inventory: T065,
 T066, T067, T090 and the rules of S127; of the backlog, B-122.
 
 ## Acceptance criteria
@@ -95,12 +97,31 @@ T066, T067, T090 and the rules of S127; of the backlog, B-122.
 - AC-20. All of it works in a table of a page, of a sheet and of a slide, and
   each change is one step of Undo.
 
+### The fill of the cells
+
+- AC-21. Fill, in the Cell tab, has the kinds of iWork: No Fill, Color, Gradient,
+  Advanced Gradient, Image and Tinted Image, with the rows of the fill of an
+  object. It changes the selected cells, or all of them with the whole table
+  selected. No Fill leaves nothing in a cell that the look of the table fills.
+  Cells whose fills differ show Different Values: in the color when all have
+  one, and else in the kind.
+- AC-22. A gradient goes across its cell or its merged cells, and a picture is sized as in
+  an object and cut at the borders of the cell. The text stands over both, and the
+  fill of a rule over the fill of the cell.
+- AC-23. The fills stay in a file of ODF. Other programs show the picture, and the
+  first color of a gradient. The fills of cells in the files of Pages, Numbers and
+  Keynote open with their gradients and pictures.
+- AC-24. All of it works in a table of a page, of a sheet and of a slide, and
+  each change is one step of Undo.
+
 ## Decided on the record
 
-D-226 has what no reading, guide or standard says about the rules, and D-227
-about the lines.
+D-226 has what no reading, guide or standard says about the rules, D-227
+about the lines, and D-228 about the fills.
 
 ## Not here
 
+- An object pasted in a cell, which becomes the image fill of the cell in Numbers
+  (NXVI-27, T082), comes in part 9.
 - Cells of other tables, and cells named by their headers, come with the formulas
   of part 8 (T108).

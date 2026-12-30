@@ -42,6 +42,11 @@ pub(super) struct Taken {
 /// alone (B-073).
 pub(super) type ChangeKey<'a> = (ChangeKind, Result<&'a str, &'a str>);
 
+/// The name in a file of the change of a cell: that of its region.
+pub(super) fn cell_change(tracked: &desk_model::table::Tracked<desk_model::RichText>) -> String {
+    format!("c{}", tracked.change.get())
+}
+
 /// The change that a region is part of, as [`ChangeKey`] tells them.
 pub(super) fn key(region: &odf::ChangedRegion) -> ChangeKey<'_> {
     (
@@ -755,7 +760,7 @@ pub(super) fn export_all(
                 let Some(tracked) = &table.cell(r, c).tracked else {
                     continue;
                 };
-                let name = format!("c{}", tracked.change.get());
+                let name = cell_change(tracked);
                 let Some(change) = NodeId::new(tracked.change.get())
                     .and_then(|id| document.changes().get(id))
                     .filter(|c| c.kind == ChangeKind::Cell)
@@ -1004,7 +1009,7 @@ pub(super) fn import_cells(
                     let Some(tracked) = table.cell(r, c).tracked.clone() else {
                         continue;
                     };
-                    let name = format!("c{}", tracked.change.get());
+                    let name = cell_change(&tracked);
                     let change = match regions.get(name.as_str()) {
                         Some(region) => match changes.get(&key(region)) {
                             Some(&change) => Some(change),

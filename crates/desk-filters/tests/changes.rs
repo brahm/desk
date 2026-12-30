@@ -1547,11 +1547,19 @@ fn rev_05_cells_changed_are_kept_in_odt() {
     use desk_model::{Anchor, Frame, Object, ObjectKind, Table, TextSettings, Tracking};
     let mut editor = desk_model::Editor::new(Document::new_word_processing());
     let start = editor.document().start();
+    // What fills a cell before the change of its fill (TAB-22).
+    let svg = "<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'/>";
+    let image = CellFill::Image {
+        picture: desk_model::Picture::from_svg(svg.as_bytes(), 4.0, 4.0).unwrap(),
+        mode: desk_model::ImageFill::Stretch,
+        tint: None,
+    };
     let table = editor
         .edit("Table", |edit| {
             edit.insert_text(start, "One")?;
             let mut table = Table::new(2, 2);
             table.cell_mut(0, 0).content = Content::Text("a".into());
+            table.cell_mut(1, 1).style.fill = Some(image.clone());
             let mut object = Object::new(
                 edit.new_id(),
                 ObjectKind::Table(std::sync::Arc::new(table)),
@@ -1617,6 +1625,6 @@ fn rev_05_cells_changed_are_kept_in_odt() {
         unreachable!()
     };
     assert_eq!(t.cell(0, 0).content, Content::Text("a".into()));
-    assert_eq!(t.cell(1, 1).style.fill, None);
+    assert_eq!(t.cell(1, 1).style.fill, Some(image));
     assert!(read.changes().is_empty());
 }

@@ -8,6 +8,7 @@ use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 
 use crate::conditional::Rule;
+use crate::fill::Fill;
 use crate::format::{Format, Locale, Negative, parse_input};
 use desk_formula::Value;
 
@@ -152,24 +153,6 @@ impl Rgba {
     }
 }
 
-/// How a cell is filled (TAB-22).
-#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
-pub enum CellFill {
-    /// One color.
-    Color(Rgba),
-    /// A gradient from one color to another, at an angle in degrees.
-    Gradient {
-        /// The color it starts with.
-        start: Rgba,
-        /// The color it ends with.
-        end: Rgba,
-        /// The angle, counterclockwise from left to right.
-        angle: i16,
-    },
-    /// A picture, as the app keeps it, scaled to fill the cell.
-    Image(Arc<[u8]>),
-}
-
 /// Where the text of a cell sits across it.
 #[derive(
     Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
@@ -207,7 +190,7 @@ pub enum VAlign {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct CellStyle<L> {
     /// Its fill; none for that of its area of the table.
-    pub fill: Option<CellFill>,
+    pub fill: Option<Fill>,
     /// The look of its text.
     pub text: L,
     /// Where the text sits across.

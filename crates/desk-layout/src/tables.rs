@@ -8,7 +8,9 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
-use desk_model::table::{CellText, Content, Format, HAlign, Locale, VAlign, Value, Values};
+use desk_model::table::{
+    CellFill, CellText, Content, Format, HAlign, Locale, VAlign, Value, Values,
+};
 use desk_model::{
     Alignment, CellStyle, CharAttrs, Document, FontWeight, LineStyle, NodeId, ParaAttrs, Paragraph,
     Rgba, RichText, Run, Styles, Table, cell_sample, spread,
@@ -30,7 +32,7 @@ pub struct CellLayout {
     pub rect: (f32, f32, f32, f32),
     /// Its fill: of the cell, of its rules, of alternating rows or of its
     /// part of the table.
-    pub fill: Option<Rgba>,
+    pub fill: Option<CellFill>,
     /// Its text, from the top left corner of the frame.
     pub lines: Vec<PlacedLine>,
     /// Where its text links to.
@@ -406,7 +408,7 @@ struct Prepared {
     lines: Vec<PlacedLine>,
     depth: f32,
     align: HAlign,
-    fill: Option<Rgba>,
+    fill: Option<CellFill>,
     symbol: Vec<PlacedLine>,
     objects: Vec<(NodeId, f32, f32)>,
     /// What shows in place of the text, with the width and the height that
@@ -428,7 +430,7 @@ impl Prepared {
 enum Waiting {
     New(Prepared),
     /// One of the layout made before, now at a row and with a fill.
-    Kept(Arc<CellLayout>, u32, Option<Rgba>),
+    Kept(Arc<CellLayout>, u32, Option<CellFill>),
 }
 
 impl<'a> Cells<'a> {
@@ -578,7 +580,10 @@ impl<'a> Cells<'a> {
         };
         // The fill: the cell's own, its rules', alternating rows, or
         // that of its part of the table (TAB-14, TAB-21, TAB-22).
-        let fill = rule.fill.or(table.background(r, c));
+        let fill = rule
+            .fill
+            .map(CellFill::Color)
+            .or_else(|| table.cell_fill(r, c));
         let objects = cell_objects(document, cell, inner);
         Prepared {
             row: r,
@@ -610,7 +615,8 @@ impl<'a> Cells<'a> {
             if rule != cell.rule || !own.objects.is_empty() {
                 return None;
             }
-            let fill = rule.fill.or(self.table.background(row, cell.col));
+            let fill = rule.fill.map(CellFill::Color);
+            let fill = fill.or_else(|| self.table.cell_fill(row, cell.col));
             Some(Waiting::Kept(cell.clone(), row, fill))
         });
         kept.collect()
@@ -640,7 +646,7 @@ impl<'a> Cells<'a> {
             return Arc::new(self.place(prepared, y, h));
         }
         let down = y - cell.rect.1;
-        if (cell.row, cell.fill) == (row, fill) && down == 0.0 {
+        if (cell.row, &cell.fill) == (row, &fill) && down == 0.0 {
             return cell;
         }
         let mut cell = CellLayout::clone(&cell);

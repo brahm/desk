@@ -32,7 +32,7 @@ pub struct PageTemplate {
     /// What fills the pages that have it, over the background of the
     /// document, as the Background of a template in Edit Page Templates
     /// of Pages 15.4 (B-091); none for that of the document.
-    pub background: Option<crate::object::Fill>,
+    pub background: Option<crate::Fill>,
     /// The guides that its pages show (OBJ-28), on no page of their own.
     pub guides: Vec<crate::FixedGuide>,
 }
@@ -435,7 +435,7 @@ impl Edit {
     pub fn set_page_template_background(
         &mut self,
         name: &str,
-        background: Option<crate::object::Fill>,
+        background: Option<crate::Fill>,
     ) -> Result<(), ModelError> {
         let mut templates = self.document().page_templates().clone();
         let Some(template) = templates.templates.iter_mut().find(|t| &*t.name == name) else {

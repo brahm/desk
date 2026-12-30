@@ -77,6 +77,17 @@ pub struct Picture {
 }
 
 impl Picture {
+    /// One whose data is still to be read from its part of the file.
+    pub(crate) fn unread() -> Self {
+        Self {
+            png: Arc::from([]),
+            format: PictureFormat::Png,
+            width: 1,
+            height: 1,
+            name: None,
+        }
+    }
+
     /// A picture from the bytes of a PNG file, or `None` when they are not
     /// one or it has no pixels.
     pub fn from_png(png: impl Into<Arc<[u8]>>) -> Option<Self> {

@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Set the lines of a table and of its cells (T065, T066, T067) (#673)
+
+##### What this changes
+
+A table has the lines of iWork 16.0 in the three apps: its outline, the gridlines of each part, and the borders of its cells by side.
+
+- Appearance, in the Table tab, sets the outline with its style, color and width, and the gridlines of the body, the headers and the footer.
+- It also sets the color of every other row, and the size of the text of the whole table. Text with a size of its own stays as much larger or smaller.
+- The new group Border of the Cell tab has nine buttons for the sides, with the style, the color and the width of what they choose.
+- Border Styles has the last four borders used, those of the table style, Default Style and No Border.
+- Alt+Shift and an arrow add or take away the border on that side. The commands are in Search Commands too.
+- A cell shows the lines of its table, or a border of its own. A table style that is applied or pasted now leaves the cells the borders of their own.
+- The table styles of an ODF file say the lines of each part.
+- The new texts are in the 39 languages.
+
+##### Inventory rows and decisions
+
+- T065, T066 and T067 are done.
+
+##### Decisions assumed
+
+- D-227: the seven lines of a table, what the outline does to the borders of cells, how a file of another program is read, what Border Styles lists, and the keys.
+
+##### How it was tested
+
+- New tests check the lines of each part, each button of the sides, merged cells, tables with the columns from the right, and one step of Undo for each change on a page, a sheet and a slide.
+- A test reads a spreadsheet that says the lines of each cell alone, and finds the same lines and the cells that have their own.
+- The files pass the schema of ODF 1.3.
+- The two tabs and the popover were compared on the screen with their mockups.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. Tables of older files show the same lines. An older Desk opens a table of the new files from the parts of the standard.
+
+##### Left undone
+
+- The fills of cells and the menu of table styles are the next pieces of part 7 of C4 (T068, B-032, B-035, B-297).
+- The points of D-227 are still to be read on the Mac.
+
+##### Records updated
+
+- The specification, the extensions of ODF, the components of the interface, the inventory, the shared functions, the surveys of the three apps, and D-227.
+
 #### Highlight cells by rules (T090) (#672)
 
 ##### What this changes

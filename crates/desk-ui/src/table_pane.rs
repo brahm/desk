@@ -4,7 +4,7 @@
 //! The Table, Cell and Text tabs of the Inspector for a selected table
 //! (TAB-02 to TAB-32): the headers, footers, name and options of the
 //! table, the rows and columns, the data format, fill, borders,
-//! conditional highlighting and comment of the selected cells, and the
+//! conditional highlighting of the selected cells, and the
 //! formatting and alignment of their text.
 
 use std::cell::Cell;
@@ -12,10 +12,11 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::Length;
-use desk_model::table::{CellFill, LastCellTab, MAX_HEADERS, MAX_INSET, VAlign};
+use desk_model::table::{LastCellTab, MAX_HEADERS, MAX_INSET, VAlign};
 
+use crate::cell_fill::CellFillRows;
 use crate::cell_format_pane::FormatRows;
-use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
+use crate::formatting::{EditorOf, labelled};
 use crate::i18n::{n_, tr, trc};
 use crate::preferences::Units;
 use crate::rules_pane::RuleRows;
@@ -36,13 +37,6 @@ fn command_button(label: &str, tip: &str, action: &str) -> gtk::Button {
     button.set_tooltip_text(Some(tip));
     button.update_property(&[gtk::accessible::Property::Label(tip)]);
     button
-}
-
-fn color_button() -> gtk::ColorDialogButton {
-    gtk::ColorDialogButton::builder()
-        .dialog(&gtk::ColorDialog::new())
-        .valign(gtk::Align::Center)
-        .build()
 }
 
 pub(crate) fn toggle(icon: &str, tip: &str) -> gtk::ToggleButton {
@@ -88,7 +82,6 @@ pub struct TableGroups {
     rows_cols: rows::Group,
     appearance: Rc<LookRows>,
     typing: rows::Group,
-    cell: rows::Group,
     borders: Rc<BorderRows>,
     rules: Rc<RuleRows>,
     text: rows::Group,
@@ -114,10 +107,8 @@ pub struct TableGroups {
     grow: rows::SwitchRow,
     /// Data Format, of the Cell tab.
     formats: Rc<FormatRows>,
-    fill_on: rows::SwitchRow,
-    fill: gtk::ColorDialogButton,
+    fill: CellFillRows,
     wrap: rows::SwitchRow,
-    comment: rows::EntryRow,
     /// The buttons of [`V_ALIGNMENTS`].
     v_align: [gtk::ToggleButton; 3],
     /// Layout, of the Text tab.
@@ -226,15 +217,8 @@ impl TableGroups {
         ));
 
         let formats = FormatRows::new(editor.clone());
-        let fill_on = switch(n_("Fill"));
-        let fill = color_button();
-        fill_on.add_suffix(&fill);
         let wrap = switch(n_("Wrap Text in Cell"));
-        let comment = rows::EntryRow::builder().title(tr("Comment")).build();
-        let cell = rows::Group::builder().title(tr("Cell")).build();
-        cell.add(&fill_on);
-        cell.add(&comment);
-
+        let fill = CellFillRows::new(editor.clone());
         let borders = BorderRows::new(editor.clone());
         let rules = RuleRows::new(editor.clone());
 
@@ -326,7 +310,6 @@ impl TableGroups {
             rows_cols,
             appearance,
             typing,
-            cell,
             borders,
             rules,
             text,
@@ -347,10 +330,8 @@ impl TableGroups {
             width,
             grow,
             formats,
-            fill_on,
             fill,
             wrap,
-            comment,
             v_align,
             layout,
             inset,
@@ -363,7 +344,7 @@ impl TableGroups {
     }
 
     /// The groups: Table Styles, Table, Headers and Footer, Rows and Columns,
-    /// Appearance and Typing for the Table tab, Data Format, Cell,
+    /// Appearance and Typing for the Table tab, Data Format, Fill,
     /// Border and Conditional Highlighting for the Cell tab, and Alignment and Layout for the Text
     /// tab.
     pub fn groups(&self) -> [&rows::Group; 12] {
@@ -375,7 +356,7 @@ impl TableGroups {
             self.appearance.group(),
             &self.typing,
             self.formats.group(),
-            &self.cell,
+            self.fill.group(),
             self.borders.group(),
             self.rules.group(),
             &self.text,
@@ -490,22 +471,6 @@ impl TableGroups {
             });
             self.last_tab.connect_selected_notify(move |_| f());
         }
-        // The fill of the cells.
-        let fill = run(
-            self,
-            Box::new(|this, editor| {
-                let fill = this
-                    .fill_on
-                    .is_active()
-                    .then(|| CellFill::Color(from_gdk(&this.fill.rgba())));
-                editor.set_cell_style("Fill", |s| s.fill = fill.clone());
-            }),
-        );
-        {
-            let f = fill.clone();
-            self.fill_on.connect_active_notify(move |_| f());
-        }
-        self.fill.connect_rgba_notify(move |_| fill());
         {
             let f = run(
                 self,
@@ -515,16 +480,6 @@ impl TableGroups {
                 }),
             );
             self.wrap.connect_active_notify(move |_| f());
-        }
-        {
-            let f = run(
-                self,
-                Box::new(|this, editor| {
-                    let text = this.comment.text().to_string();
-                    editor.set_cell_comments(&crate::comments_page::author(), &text);
-                }),
-            );
-            self.comment.connect_apply(move |_| f());
         }
         for (button, (_, align, _)) in self.v_align.iter().zip(V_ALIGNMENTS) {
             let f = run(
@@ -696,20 +651,10 @@ impl TableGroups {
         let cell = table.cell(area.row, area.col);
         self.formats.show(editor);
         let style = &cell.style;
-        set_switch(&self.fill_on, style.fill.is_some());
-        if let Some(CellFill::Color(c)) = &style.fill {
-            self.fill.set_rgba(&to_gdk(*c));
-        }
+        self.fill.show(editor);
         set_switch(&self.wrap, style.wrap);
         self.wrap
             .set_different(editor.shared_by_cells(|s| s.wrap).is_none());
-        let comment = editor
-            .cell_comment_text()
-            .map(|t| t.to_string())
-            .unwrap_or_default();
-        if self.comment.text() != comment {
-            self.comment.set_text(&comment);
-        }
         self.rules.show(editor);
         let v_align = editor.shared_by_cells(|s| s.v_align);
         for (button, (_, align, _)) in self.v_align.iter().zip(V_ALIGNMENTS) {
@@ -723,7 +668,6 @@ impl TableGroups {
         // The cells' tabs say nothing while the whole table is selected.
         let cells = editor.shown_cells().is_some();
         self.formats.group().set_sensitive(cells && editable);
-        self.cell.set_sensitive(cells);
         self.rules.group().set_sensitive(editable);
         self.updating.set(false);
     }

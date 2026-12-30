@@ -8,7 +8,8 @@ use std::sync::Arc;
 
 use desk_formula::{Axis, Formula, Reorder};
 
-use crate::cell::{Cell, CellFill, CellText, Content, Rgba};
+use crate::cell::{Cell, CellText, Content, Rgba};
+use crate::fill::Fill;
 use crate::lines::{Edge, Lines};
 use crate::merges::Merges;
 
@@ -555,24 +556,42 @@ impl<T: CellText> Table<T> {
         }
     }
 
-    /// The fill of a cell without that of its rules: its own, that of
-    /// alternating rows, or that of its part of the table (TAB-14, TAB-22).
-    pub fn background(&self, row: u32, col: u32) -> Option<Rgba> {
+    /// The fill of a cell in the look of the table: that of alternating rows,
+    /// or of its part of the table (TAB-14).
+    fn look_fill(&self, row: u32, col: u32) -> Option<Rgba> {
         let region = self.region(row, col);
         let style = &self.style;
-        let own = match &self.cell(row, col).style.fill {
-            Some(CellFill::Color(color)) => Some(*color),
-            Some(CellFill::Gradient { start, .. }) => Some(*start),
-            _ => None,
-        };
         let second = region == Region::Body && (row - self.body_start()) % 2 == 1;
-        own.or(style.alternating.filter(|_| second))
-            .or(match region {
-                Region::HeaderRow => style.header_row_fill,
-                Region::HeaderColumn => style.header_column_fill,
-                Region::Footer => style.footer_fill,
-                Region::Body => style.body_fill,
-            })
+        style.alternating.filter(|_| second).or(match region {
+            Region::HeaderRow => style.header_row_fill,
+            Region::HeaderColumn => style.header_column_fill,
+            Region::Footer => style.footer_fill,
+            Region::Body => style.body_fill,
+        })
+    }
+
+    /// The fill of a cell without that of its rules: its own, or that of the
+    /// look of the table (TAB-22).
+    pub fn cell_fill(&self, row: u32, col: u32) -> Option<Fill> {
+        match &self.cell(row, col).style.fill {
+            Some(own) => (*own != Fill::NOTHING).then(|| own.clone()),
+            None => self.look_fill(row, col).map(Fill::Color),
+        }
+    }
+
+    /// Fills a cell, or takes its fill away. One that is as in the look of
+    /// the table stays that of the look.
+    pub fn set_cell_fill(&mut self, row: u32, col: u32, fill: Option<Fill>) {
+        let of_look = self.look_fill(row, col).map(Fill::Color);
+        let own = (fill != of_look).then(|| fill.unwrap_or(Fill::NOTHING));
+        if self.cell(row, col).style.fill != own {
+            self.cell_mut(row, col).style.fill = own;
+        }
+    }
+
+    /// The fill of a cell for a program that fills it with one color only.
+    pub fn background(&self, row: u32, col: u32) -> Option<Rgba> {
+        self.cell_fill(row, col).and_then(|fill| fill.one_color())
     }
 
     /// The room between the borders of a cell and its text, in thousandths of

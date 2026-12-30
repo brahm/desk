@@ -541,7 +541,7 @@ impl FillRows {
         *self.on_change.borrow_mut() = Some(Rc::new(f));
     }
 
-    fn changed(&self) {
+    pub(crate) fn changed(&self) {
         let on = self.on_change.borrow().clone();
         if let Some(on) = on {
             on();

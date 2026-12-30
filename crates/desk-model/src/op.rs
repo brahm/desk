@@ -113,7 +113,7 @@ pub enum Op {
         /// first section.
         section: Option<NodeId>,
         /// What fills its pages; none for no fill.
-        fill: Option<crate::object::Fill>,
+        fill: Option<crate::Fill>,
     },
     /// Adds, replaces or removes a note (EST-13).
     SetNote {

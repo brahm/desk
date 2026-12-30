@@ -7,6 +7,7 @@ use std::collections::BTreeSet;
 
 use unicode_segmentation::UnicodeSegmentation;
 
+use crate::Picture;
 use crate::comment::{Comment, Comments};
 use crate::error::ModelError;
 use crate::header::HeadersFooters;
@@ -16,7 +17,6 @@ use crate::list::ListStyle;
 use crate::note::{Note, NoteSettings, Notes};
 use crate::object::{Object, Objects};
 use crate::op::Op;
-use crate::picture::Picture;
 use crate::section::{Columns, Layout, Section, SectionStart};
 use crate::style::{ParagraphStyle, Style, StyleFamily, StyleId, Styles};
 use crate::text::{Paragraph, Position, TextFlow};
@@ -454,7 +454,7 @@ pub struct PagedFlow {
     pub section_margins: imbl::OrdMap<NodeId, HeadersFooters>,
     /// What fills the pages of each section that has a background, by
     /// the paragraph that starts it, or none for the first (W098).
-    pub backgrounds: imbl::OrdMap<Option<NodeId>, crate::object::Fill>,
+    pub backgrounds: imbl::OrdMap<Option<NodeId>, crate::Fill>,
     /// The pages captured to insert again, in the order they were first
     /// captured (EST-20).
     pub captures: imbl::Vector<crate::CapturedPages>,
@@ -917,7 +917,7 @@ impl Document {
 
     /// What fills the pages of a section, by the paragraph that starts
     /// it, or of the first section with none; none for no fill (W098).
-    pub fn section_background(&self, section: Option<NodeId>) -> Option<&crate::object::Fill> {
+    pub fn section_background(&self, section: Option<NodeId>) -> Option<&crate::Fill> {
         let flow = self.flow();
         flow.backgrounds.get(&section)
     }
@@ -931,7 +931,7 @@ impl Document {
 
     /// Every section that has a background, the first one as none, with
     /// what fills its pages.
-    pub fn section_backgrounds(&self) -> Vec<(Option<NodeId>, &crate::object::Fill)> {
+    pub fn section_backgrounds(&self) -> Vec<(Option<NodeId>, &crate::Fill)> {
         let flow = self.flow();
         flow.backgrounds.iter().map(|(id, f)| (*id, f)).collect()
     }
@@ -1835,7 +1835,8 @@ impl Default for Document {
 /// Adds the colors of the fill and the line of an object, and of the
 /// objects of a group, to the colors of a document.
 fn object_colors(object: &Object, add: &mut impl FnMut(crate::Rgba)) {
-    use crate::object::{Fill, ObjectKind};
+    use crate::Fill;
+    use crate::object::ObjectKind;
     match &object.style.fill {
         Some(Fill::Color(color)) => add(*color),
         Some(Fill::Gradient { from, to, .. }) => {

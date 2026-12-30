@@ -36,7 +36,7 @@ fn stroke_index(style: BorderStyle) -> u32 {
 }
 
 /// The color a fill or a line starts with when it is turned on.
-const BLUE: Rgba = Rgba::rgb(0x46, 0x82, 0xb4);
+pub(crate) const BLUE: Rgba = Rgba::rgb(0x46, 0x82, 0xb4);
 
 /// The Graphic group of the Inspector.
 pub struct GraphicGroup {

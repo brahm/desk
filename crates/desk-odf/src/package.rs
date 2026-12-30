@@ -159,6 +159,12 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
                 .map(str::to_owned),
         )
         .chain(document.fill_images.iter().map(|i| i.href.clone()))
+        .chain(
+            // The pictures that fill the cells of tables.
+            (document.automatic_styles.iter().chain(&document.styles))
+                .filter_map(|s| s.properties.table.background_image.as_ref())
+                .map(|image| image.href.clone()),
+        )
         .collect();
     hrefs.sort();
     hrefs.dedup();

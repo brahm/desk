@@ -5,9 +5,10 @@
 
 use desk_layout::{CellMark, PlacedMark};
 use desk_model::table::MOST_STARS;
-use desk_model::{Length, Rgba, Shape};
+use desk_model::{Fill, Length, Rgba, Shape};
 
 use crate::display::{DisplayList, Item, Paint, PathOp, PathStroke, tagged};
+use crate::fills::fill_paint;
 use crate::object_items::{moved_lines, shape_path};
 use crate::tags::{self, Path};
 
@@ -111,15 +112,23 @@ pub(crate) fn table_items(
 ) -> Vec<Item> {
     let mut list = DisplayList::default();
     for cell in &laid.cells {
-        if let Some(color) = cell.fill {
-            let (cx, cy, cw, ch) = cell.rect;
-            list.items.push(Item::Rect {
-                x: x + cx,
-                y: y + cy,
-                width: cw,
-                height: ch,
-                color,
-            });
+        let (cx, cy, width, height) = cell.rect;
+        let (x, y) = (x + cx, y + cy);
+        match &cell.fill {
+            Some(Fill::Color(color)) => list.items.push(Item::Rect {
+                x,
+                y,
+                width,
+                height,
+                color: *color,
+            }),
+            // The picture of a cell is cut at its borders.
+            Some(fill) => list.items.push(Item::Path {
+                path: shape_path(&Shape::Rectangle, x, y, width, height),
+                fill: Some(fill_paint(fill.clone(), (x, y, width, height))),
+                stroke: None,
+            }),
+            None => {}
         }
     }
     // The borders, by segment, but those inside merged cells.

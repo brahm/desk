@@ -45,6 +45,8 @@ fn tab_14_alternating_rows_take_their_color() {
         .map(|r| {
             cell(&layout, r, 1)
                 .fill
+                .as_ref()
+                .and_then(desk_model::Fill::one_color)
                 .is_some_and(|f| f.r == 0xee && f.g == 0xee)
         })
         .collect();
@@ -143,7 +145,10 @@ fn tab_04_each_part_of_the_table_takes_the_fill_of_its_style() {
     let own = Rgba::rgb(0xff, 0x00, 0x00);
     table.cell_mut(2, 2).style.fill = Some(desk_model::table::CellFill::Color(own));
     let layout = lay_out(&table);
-    let fill = |r, c| cell(&layout, r, c).fill.map(|f| (f.r, f.g, f.b));
+    let fill = |r, c| {
+        let fill = cell(&layout, r, c).fill.as_ref()?.one_color()?;
+        Some((fill.r, fill.g, fill.b))
+    };
     let rgb = |c: Rgba| Some((c.r, c.g, c.b));
     assert_eq!(fill(0, 1), rgb(header_row));
     assert_eq!(fill(2, 0), rgb(header_col));
@@ -616,8 +621,8 @@ fn b343_an_edit_lays_out_the_rows_that_it_changed() {
             let at = (cell.row, cell.col);
             assert_eq!(at, (right.row, right.col), "{what}");
             assert_eq!(
-                (cell.fill, cell.overflow),
-                (right.fill, right.overflow),
+                (&cell.fill, cell.overflow),
+                (&right.fill, right.overflow),
                 "{what} {at:?}"
             );
             let near = |a: f32, b: f32| (a - b).abs() < 0.01;

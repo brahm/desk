@@ -27,7 +27,7 @@ use super::{
     odf_paragraph_properties, para_attrs, paragraph_properties, rgba, text_properties,
 };
 
-use crate::picture::OBJECT_MAX_SIDE as MAX_SIDE;
+pub(super) use crate::picture::OBJECT_MAX_SIDE as MAX_SIDE;
 
 /// The graphic properties of a style, with those of its parents under
 /// them.
@@ -3091,6 +3091,18 @@ impl super::tables::TableStyles for Exporter<'_> {
         });
         names.insert(format.clone(), name.clone());
         Some(name)
+    }
+
+    fn cell_picture(&mut self, picture: &desk_model::Picture) -> String {
+        self.picture(picture)
+    }
+
+    fn tracked_picture(&mut self, change: &str, picture: &desk_model::Picture) {
+        let href = self.picture(picture);
+        self.fill_images.push(odf::FillImage {
+            name: change.to_owned(),
+            href,
+        });
     }
 
     fn data_style(&mut self, written: super::data_styles::Written) -> String {

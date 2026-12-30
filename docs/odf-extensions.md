@@ -723,6 +723,12 @@ document.
   list when all are of the look. `lines_in_look` says that a file has them so.
   In a file without it each cell has its lines, and Desk finds those of the
   look. Other programs have the borders of each cell in its standard style.
+  The fill of a cell (TAB-22, D-228) is `fill`, in the `style` of the cell: a
+  `Color`, a `Gradient`, an `Advanced` gradient or an `Image` with its `mode` and
+  its `tint`. The picture is not in the JSON: it is the `style:background-image`
+  of the standard style of the cell, where Desk reads it again. That of a cell
+  before a tracked change is a `draw:fill-image` with the name of the change. For other programs a
+  gradient is its first color, the background color of that style.
 - Versioning: as for `desk:chart`.
 
 #### `desk:paragraph-style-name`, `desk:text-style-name`
