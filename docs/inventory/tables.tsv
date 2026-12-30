@@ -79,8 +79,8 @@ T075	3.5 Cells: content, formats and controls	Return key moves to the next cell	
 T076	3.5 Cells: content, formats and controls	Autocomplete with the values of the column	Equal	Equal in both	-	In	Started	-	C4	Suggestions from the column in Writer
 T077	3.5 Cells: content, formats and controls	Magic Fill 🤖💲	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Magic Fill (AI, subscription)
 T078	3.5 Cells: content, formats and controls	Autofill	Equal	Equal in both	-	In	Done	-	C4	The dot of the selection fills with the pointer, Ctrl+\ with the arrows, and Autofill Cells has its commands (B-122)
-T079	3.5 Cells: content, formats and controls	Copy, move, paste values	Equal	Equal in both	-	In	Started	-	C4	Copy and paste in Writer; pasting values and moving formulas are missing (NFOR-13)
-T080	3.5 Cells: content, formats and controls	Clear	Equal	Equal in both	-	In	Started	-	C4	Clear in the engine
+T079	3.5 Cells: content, formats and controls	Copy, move, paste values	Equal	Equal in both	-	In	Done	-	C4	Cells are cut, copied, pasted and moved with their formulas, look and comments on a page, a sheet and a slide, with Paste and Match Style, Paste Formula Results, the copied rows and columns, and the marked cells of iWork ’09 (T079-copy-of-cells, D-237); between the three apps the formulas come with X1 (B-014)
+T080	3.5 Cells: content, formats and controls	Clear	Equal	Equal in both	-	In	Done	-	C4	Delete empties the cells and Clear makes them new, on a page, a sheet and a slide (T079-copy-of-cells AC-16)
 T081	3.5 Cells: content, formats and controls	Highlight the row and column under the pointer	Only 15	15.4	D-001	In	Done	-	C4	With Alt held, the row and the column of the cell under the pointer are tinted (B-122)
 T082	3.5 Cells: content, formats and controls	Objects inside cells	Different	15.4	D-001	In	Started	-	C4	Image as cell background in the engine; shape, chart and equation are missing
 T083	3.5 Cells: content, formats and controls	Wrap text in the cell	Equal	Equal in both	-	In	Done	-	C4	The text of a cell wraps while it is typed and the row grows with it, in the three apps (B-317); Wrap Text in Cell turns it off

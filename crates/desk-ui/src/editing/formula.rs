@@ -563,7 +563,17 @@ impl TextEditor {
                 handles: edited && has_corners(&part),
             })
         });
+        let marks = marks.chain(self.marked_mark());
         self.view.set_reference_marks(marks.collect());
+    }
+
+    /// The outline of the cells marked to move.
+    fn marked_mark(&self) -> Option<ReferenceMark> {
+        self.marked_rect().map(|at| ReferenceMark {
+            at,
+            color: COLORS[0],
+            handles: false,
+        })
     }
 
     /// Marks the cells that the formula of the selected cell reads, as iWork
@@ -585,7 +595,7 @@ impl TextEditor {
         });
         match formula {
             Some((id, text)) => self.mark_read_cells(id, self.tokens_of(id, &text), false),
-            None => self.view.set_reference_marks(Vec::new()),
+            None => (self.view).set_reference_marks(self.marked_mark().into_iter().collect()),
         }
     }
 

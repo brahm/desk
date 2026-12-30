@@ -33,17 +33,17 @@ const SOUND_OFFSET: f64 = 30.0;
 /// The objects last copied in Desk, fixed on the page they were on, by
 /// its index, while the clipboard still holds what Desk put there.
 #[derive(Clone, Debug)]
-struct CopiedObjects {
-    page: usize,
-    objects: Vec<Object>,
+pub(super) struct CopiedObjects {
+    pub(super) page: usize,
+    pub(super) objects: Vec<Object>,
     /// Those that moved with the text, as those of another app do in a
     /// document with body text.
-    moving: Vec<NodeId>,
+    pub(super) moving: Vec<NodeId>,
     /// The objects in their texts, and in the texts of those, which
     /// their copies take copies of (W106).
-    nested: Vec<Object>,
+    pub(super) nested: Vec<Object>,
     /// The document they are from, whose styles their text names.
-    document: desk_model::Document,
+    pub(super) document: desk_model::Document,
 }
 
 impl CopiedObjects {
@@ -85,6 +85,23 @@ pub(super) struct MarqueeDrag {
 
 thread_local! {
     static COPIED_OBJECTS: RefCell<Option<CopiedObjects>> = const { RefCell::new(None) };
+}
+
+/// The table copied alone, with the document it is from, while the clipboard
+/// of the app still holds it.
+pub(super) fn copied_table(editor: &TextEditor) -> Option<(desk_model::Document, NodeId)> {
+    if !editor.view.area().clipboard().is_local() {
+        return None;
+    }
+    COPIED_OBJECTS.with(|c| match c.borrow().as_ref() {
+        Some(copied) => match &copied.objects[..] {
+            [table] if matches!(table.kind, ObjectKind::Table(_)) => {
+                Some((copied.document.clone(), table.id))
+            }
+            _ => None,
+        },
+        None => None,
+    })
 }
 
 /// Forgets the objects copied, as text was copied after them.
@@ -283,24 +300,15 @@ impl TextEditor {
         let Some(cells) = self.selected_cells() else {
             return;
         };
-        let mut objects: Vec<Object> = copied
-            .objects
-            .iter()
-            .map(|o| Object {
-                anchor: Anchor::Page(0),
-                // A locked object would stay on the page.
-                locked: false,
-                ..o.clone()
-            })
-            .collect();
-        objects.extend(copied.nested.iter().cloned());
+        let objects = for_a_text(copied);
         let table = cells.id;
         let at = cells.focus;
         self.arrange_objects("Paste", |edit, _| {
             let objects = edit.adopt_object_styles(&copied.document, &objects)?;
-            let ids = edit.add_copies(&objects)?;
-            for &id in ids.iter().take(copied.objects.len()) {
-                edit.put_object_in_cell(id, table, at)?;
+            let marks: Vec<NodeId> = copied.objects.iter().map(|o| o.id).collect();
+            let copies = edit.copy_marked_objects(&marks, &objects)?;
+            for id in marks.iter().filter_map(|id| copies.get(id)) {
+                edit.put_object_in_cell(*id, table, at)?;
             }
             let Some(mut object) = edit.document().objects().get(table).cloned() else {
                 return Ok(None);
@@ -354,7 +362,7 @@ impl TextEditor {
     /// theirs, or a little lower and to the right when copies already
     /// stand there. One that was in the line of the text goes in at the
     /// cursor (OBJ-22).
-    fn paste_copied(&self, copied: &CopiedObjects, keep: bool) {
+    pub(super) fn paste_copied(&self, copied: &CopiedObjects, keep: bool) {
         if !self.has_selected_objects()
             && matches!(self.story(), Some(Story::TextBox(_)))
             && copied.objects.iter().all(nests_in_text)
@@ -602,15 +610,7 @@ impl TextEditor {
     fn paste_in_story(&self, copied: &CopiedObjects) {
         let before = self.selection();
         let (start, end) = before.ordered();
-        let mut objects: Vec<Object> = copied
-            .objects
-            .iter()
-            .map(|o| Object {
-                anchor: Anchor::Page(0),
-                ..o.clone()
-            })
-            .collect();
-        objects.extend(copied.nested.iter().cloned());
+        let objects = for_a_text(copied);
         let result = self.state.borrow_mut().editor.edit("Paste", |edit| {
             let from = super::at_spot(edit.document(), start)?;
             let to = super::at_spot(edit.document(), end)?;
@@ -620,8 +620,10 @@ impl TextEditor {
                 edit.delete(from, to)?
             };
             let objects = edit.adopt_object_styles(&copied.document, &objects)?;
-            for id in edit.add_copies(&objects)? {
-                edit.put_object_in_text(id, at)?;
+            let marks: Vec<NodeId> = copied.objects.iter().map(|o| o.id).collect();
+            let copies = edit.copy_marked_objects(&marks, &objects)?;
+            for id in marks.iter().filter_map(|id| copies.get(id)) {
+                edit.put_object_in_text(*id, at)?;
                 at.offset += desk_model::FIELD_CHARACTER.len_utf8();
             }
             Ok(crate::text_nav::Spot::of(edit.document(), at))
@@ -829,6 +831,16 @@ fn in_cell(copied: &CopiedObjects) -> bool {
     !copied.objects.is_empty() && copied.objects.iter().all(nests_in_text)
 }
 
+/// Copied objects, to put in a text. A locked one would not go there.
+fn for_a_text(copied: &CopiedObjects) -> Vec<Object> {
+    let placed = copied.objects.iter().map(|o| Object {
+        anchor: Anchor::InText,
+        locked: false,
+        ..o.clone()
+    });
+    placed.chain(copied.nested.iter().cloned()).collect()
+}
+
 /// Whether an object goes in the lines of the text of a text box or a
 /// shape when it is pasted there: a picture, a shape or an equation, as
 /// Pages 15.4 nests them (W106).
@@ -952,15 +964,17 @@ mod tests {
             let view = crate::view::DocumentView::new();
             let text = TextEditor::new(&view, editor.document().clone());
             text.enter_story(Story::TextBox(boxed), 0, None);
-            let square = Object::new(
-                desk_model::NodeId::new(9_999).unwrap(),
-                ObjectKind::Shape(Shape::Rectangle),
-                Frame::from_pt(10.0, 10.0, 20.0, 20.0),
-            );
+            let [square, other] = [9_998, 9_999].map(|id| {
+                Object::new(
+                    desk_model::NodeId::new(id).unwrap(),
+                    ObjectKind::Shape(Shape::Rectangle),
+                    Frame::from_pt(10.0, 10.0, 20.0, 20.0),
+                )
+            });
             let copied = CopiedObjects {
                 page: 0,
                 moving: Vec::new(),
-                objects: vec![square.clone(), square],
+                objects: vec![square, other],
                 nested: Vec::new(),
                 document: editor.document().clone(),
             };

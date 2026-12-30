@@ -55,6 +55,8 @@ const NAMES: &[&str] = &[
     n_("Move Column"),
     n_("Move Row"),
     n_("Copy Cells"),
+    n_("Insert Copied Rows"),
+    n_("Insert Copied Columns"),
     n_("Create Custom Format"),
     n_("Edit Custom Format"),
     n_("Move Custom Format"),

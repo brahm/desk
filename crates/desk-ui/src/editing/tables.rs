@@ -1295,10 +1295,14 @@ impl TextEditor {
         Some(table.areas_text(&areas, &values, &self.locale()))
     }
 
-    /// Pastes text of tabs and lines into the cells from the focused one,
+    /// Pastes text of tabs and lines into the cells from the first one selected,
     /// as iWork does with cells copied from a spreadsheet (IOP-19).
     pub fn paste_in_cells(&self, text: &str) -> bool {
-        let Some(cells) = self.selected_cells() else {
+        let first = |area: &Area| (area.row, area.col);
+        let areas = self
+            .table_areas(false)
+            .filter(|_| self.selected_cells().is_some());
+        let Some(at) = areas.and_then(|(_, areas)| areas.first().map(first)) else {
             return false;
         };
         let locale = self.locale();
@@ -1307,10 +1311,10 @@ impl TextEditor {
         self.edit_table(
             "Paste",
             Some(move |table: &mut Table| {
-                table.grow_for_text(cells.focus, &grow);
+                table.grow_for_text(at, &grow);
             }),
             |table, sel| {
-                let area = table.paste_text(cells.focus, &text, &locale);
+                let area = table.paste_text(at, &text, &locale);
                 sel.anchor = (area.row, area.col);
                 sel.focus = (area.row_end() - 1, area.col_end() - 1);
             },

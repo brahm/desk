@@ -25,6 +25,9 @@ use crate::view::{CommentFlag, DocumentView, WeakView};
 
 mod cell_areas;
 pub(crate) mod cell_controls;
+mod cell_copies;
+#[cfg(test)]
+mod cell_copies_test;
 mod cell_drag;
 mod cell_links;
 mod cell_rules;
@@ -266,6 +269,8 @@ struct State {
     item_drag: Option<ItemDrag>,
     /// Selected cells being dragged (TAB-26, PXV-17).
     cell_drag: Option<cell_drag::CellDrag>,
+    /// The cells marked to move.
+    marked_cells: Option<cell_copies::MarkedCells>,
     /// The picture that clicks take colors out of, while Instant Alpha
     /// is on (OBJ-06), and whether a press on it is being dragged.
     alpha_pick: Option<(desk_model::NodeId, bool)>,
@@ -501,6 +506,11 @@ impl WeakEditor {
             state: self.state.upgrade()?,
         })
     }
+
+    /// Whether this is an editor.
+    fn is(&self, editor: &TextEditor) -> bool {
+        std::ptr::eq(self.state.as_ptr(), Rc::as_ptr(&editor.state))
+    }
 }
 
 impl crate::area::AccessPlaces for WeakEditor {
@@ -605,6 +615,7 @@ impl TextEditor {
                 drag_from: None,
                 item_drag: None,
                 cell_drag: None,
+                marked_cells: None,
                 alpha_pick: None,
                 pen: None,
                 drawn: None,

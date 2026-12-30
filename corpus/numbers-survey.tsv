@@ -71,15 +71,15 @@ NS-0037	File	Print…	Cmd-P	In	NINT-05 NIMP-01 NIMP-07 T035	mapped	T5	-	planned	
 NS-0038	File	Print Without Preview…	Option-Cmd-P	In	NIMP-07 T035	mapped	T5	-	planned	rule	-	Opens the print dialog of the system at once, without the print view of Numbers
 NS-0039	Edit	Undo	Cmd-Z	In	NDOC-08 T019	mapped	B1	Context menu > Undo (Ctrl+Z), with the name of the change	same	test	-	-
 NS-0040	Edit	Redo	Shift-Cmd-Z	In	NDOC-08 T019	mapped	B1	Context menu > Redo (Shift+Ctrl+Z, Ctrl+Y)	same	test	-	-
-NS-0041	Edit	Cut	Cmd-X	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
-NS-0042	Edit	Copy	Cmd-C	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
+NS-0041	Edit	Cut	Cmd-X	In	NCEL-10 T079	mapped	C4	Cut (Ctrl+X) with cells selected	same	test	-	T079-copy-of-cells AC-13
+NS-0042	Edit	Copy	Cmd-C	In	NCEL-10 T079	mapped	C4	Copy (Ctrl+C) with cells selected	same	test	-	T079-copy-of-cells AC-1
 NS-0043	Edit	Copy Snapshot	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	Pastes a new table with the values and no formulas, named after the source with Snapshot; it is not a picture
-NS-0044	Edit	Paste	Cmd-V	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
-NS-0045	Edit	Paste and Match Style	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	C4	-	planned	rule	-	-
-NS-0046	Edit	Paste and Preserve Style	-	In	NEST-04 T079	mapped	C4	-	planned	rule	-	Shows in place of Paste and Match Style with Option held. Run on 17 December in seven cases, and it gave what Paste and Match Style gives in each. A linked word of a shape into a text box: plain text of the paragraph, where Paste kept the link. A cell with text and a fill into empty cells: the text with no fill, where Paste brought the fill. A cell with a currency format, bold text and a fill into empty cells: the value and its currency format, with no bold and no fill, where Paste brought the two. The same cell into cells with a fill: the value and its format, and the fill of the cell it went to. A cell with a currency format into cells with a percent format: the currency format, from the three commands. A header cell into body cells: plain text from the three commands. A paragraph whose style was redefined, into a text box of another spreadsheet: the three took the definition of that spreadsheet. That Option chose the other command was checked with File > Duplicate, which gave Save As. Desk has one command for the two (D-055)
-NS-0047	Edit	Paste Formula Results	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	-	planned	rule	-	-
-NS-0048	Edit	Delete	-	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
-NS-0049	Edit	Clear All	-	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
+NS-0044	Edit	Paste	Cmd-V	In	NCEL-10 T079	mapped	C4	Paste (Ctrl+V) with cells selected, or with none	same	test	-	T079-copy-of-cells AC-2 to AC-5, AC-8
+NS-0045	Edit	Paste and Match Style	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	C4	Paste and Match Style (Shift+Ctrl+V)	same	test	-	T079-copy-of-cells AC-6
+NS-0046	Edit	Paste and Preserve Style	-	In	NEST-04 T079	mapped	C4	Paste and Match Style (Shift+Ctrl+V)	by decision	test	-	T079-copy-of-cells AC-6. Shows in place of Paste and Match Style with Option held. Run on 17 December in seven cases, and it gave what Paste and Match Style gives in each. A linked word of a shape into a text box: plain text of the paragraph, where Paste kept the link. A cell with text and a fill into empty cells: the text with no fill, where Paste brought the fill. A cell with a currency format, bold text and a fill into empty cells: the value and its currency format, with no bold and no fill, where Paste brought the two. The same cell into cells with a fill: the value and its format, and the fill of the cell it went to. A cell with a currency format into cells with a percent format: the currency format, from the three commands. A header cell into body cells: plain text from the three commands. A paragraph whose style was redefined, into a text box of another spreadsheet: the three took the definition of that spreadsheet. That Option chose the other command was checked with File > Duplicate, which gave Save As. Desk has one command for the two (D-055)
+NS-0047	Edit	Paste Formula Results	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	Context menu of cells and Search Commands > Paste Formula Results	same	test	-	T079-copy-of-cells AC-7
+NS-0048	Edit	Delete	-	In	NCEL-01 T080	mapped	C4	Delete with cells selected	same	test	-	T079-copy-of-cells AC-16
+NS-0049	Edit	Clear All	-	In	NCEL-01 T080	mapped	C4	Context menu of cells > Clear	moved	test	-	T079-copy-of-cells AC-16
 NS-0050	Edit	Duplicate Selection	Cmd-D	In	NOBJ-12 T172	mapped	C2	Context menu and Search Commands > Duplicate (Ctrl+D)	same	test	-	editing/copies.rs and tests/ui/tables.py
 NS-0051	Edit	Select All	Cmd-A	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
 NS-0052	Edit	Deselect All	Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Deselect All (Shift+Ctrl+A), in Search Commands	same	screen	-	-
@@ -135,8 +135,8 @@ NS-0101	Insert	Image Gallery	-	In	NXVI-68 T158	added	C2	Insert > Image Gallery	s
 NS-0102	Insert	Web Video…	-	Out	T165	-	-	-	out	rule	-	Online (YouTube, Vimeo)
 NS-0103	Insert	Insert from iPhone or iPad > Take Photo, Scan Documents, Add Sketch	-	NA	T164	-	-	-	n/a	rule	-	Continuity Camera (D-005); the menu was empty with no device near
 NS-0104	Insert	Record Audio	-	In	NXVI-71 T165	added	C2	Insert > Record Audio…	same	presence	-	-
-NS-0105	Insert	Copied Rows	-	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
-NS-0106	Insert	Copied Columns	-	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
+NS-0105	Insert	Copied Rows	-	In	NCEL-10 T079	mapped	C4	Search Commands > Insert Copied Rows	moved	test	-	T079-copy-of-cells AC-9
+NS-0106	Insert	Copied Columns	-	In	NCEL-10 T079	mapped	C4	Search Commands > Insert Copied Columns	moved	test	-	T079-copy-of-cells AC-9
 NS-0107	Insert	Formula > Sum, Average, Minimum, Maximum, Count, Product	-	In	NFOR-04 T105	mapped	C4	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1 to AC-7; what the guide leaves open is D-235
 NS-0108	Insert	Formula > Stock Quote	-	Out	T091	-	-	-	out	rule	-	-
 NS-0109	Insert	Formula > New Formula	-	In	NFOR-05 T103	mapped	C4	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1
@@ -326,7 +326,7 @@ NS-0292	Menus: nothing selected	Window: with one sheet and one tab, the items of
 NS-0293	Menus: nothing selected	The Format sidebar shows Sheet: Sheet Name; Background Color; Tab Color; Duplicate Sheet, Hide Sheet (inactive with one sheet), Delete Sheet	-	In	NINT-09 NXVI-09 NXVI-07 NXVI-08 T005 T039 T040 T041 T042	added	B1 done T1	Inspector > Document > Sheet holds the name alone	differs	screen	B-136	No colour of the background or of the tab, and no Duplicate, Hide or Delete button in the pane; duplicate and delete are in the context menu of the sheet
 NS-0294	Menus: a range of cells	Edit: Copy Snapshot shows with cells of a table alone	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	-
 NS-0295	Menus: a range of cells	Edit: Cut, Copy, Paste, Paste and Match Style, Delete, Clear All, Duplicate Selection, Select All, Deselect All and Select Parent are active	-	In	NGNM-10 T001	mapped	C1	The same rules of the commands	same	test	-	b261_the_menus_of_a_sheet_and_a_slide_turn_on_and_off_as_iwork_does. Select Parent is NS-0053 (C4)
-NS-0296	Menus: a range of cells	Edit: Paste Formula Results is inactive with no formula copied, and Edit Cell as Formula with more than one cell	-	In	NFOR-13 NFOR-05 T079 T103	mapped	C4	Edit Cell as Formula is off with more than one cell; Paste Formula Results is off	same	test	-	T103-formula-editor AC-5. Paste Formula Results comes with T079
+NS-0296	Menus: a range of cells	Edit: Paste Formula Results is inactive with no formula copied, and Edit Cell as Formula with more than one cell	-	In	NFOR-13 NFOR-05 T079 T103	mapped	C4	Edit Cell as Formula is off with more than one cell, and Paste Formula Results with no formula copied	same	test	-	T103-formula-editor AC-5 and T079-copy-of-cells AC-7
 NS-0297	Menus: a range of cells	Organize, a body cell: Show Sort Options, Show Filter Options, Add Category for the column, Create Group for Row, Show Category Options and Create Pivot Table are active	-	In	NTAB-24 NTAB-25 NTAB-26 NXVI-37 T009 T100 T101	added	T3	-	planned	rule	-	-
 NS-0298	Menus: a range of cells	Organize > Create Pivot Table: For Selected Cells on New Sheet and on Current Sheet are inactive with one cell	-	In	NXVI-37 T101	added	T3	-	planned	rule	-	-
 NS-0299	Menus: a chart	Edit: Cut, Copy, Paste, Paste and Match Style, Delete, Duplicate Selection, Select All and Deselect All are active; Clear All, Select Parent and Edit Cell as Formula are not	-	In	NGNM-10 T001	mapped	C1	The same rules of the commands	same	test	-	b261_the_menus_of_a_sheet_and_a_slide_turn_on_and_off_as_iwork_does. Select Parent and Edit Cell as Formula have rows of their own (C4)
@@ -1172,7 +1172,7 @@ NS-1116	Context menu: cell	Filter Table by the value of the cell; Quick Filter�
 NS-1117	Context menu: cell	Show Category Options	-	In	NTAB-26 T100	mapped	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1118	Context menu: cell	Merge Cells, Unmerge Cells	-	In	NCEL-08 T062	mapped	C4	Context menu of the cells > Merge Cells, which unmerges merged ones; Table tab > Cells	moved	test	-	B-122-rows-columns-bars AC-5
 NS-1119	Context menu: cell	Magic Fill	-	Out	T077	-	-	-	out	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
-NS-1120	Context menu: cell	Cut, Copy, Paste, Paste and Match Style, Clear All	-	In	NCEL-10 NCEL-01 T079 T080	mapped	C4	Context menu > Cut, Copy, Paste, Paste Formula Results, Clear, off until C4	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
+NS-1120	Context menu: cell	Cut, Copy, Paste, Paste and Match Style, Clear All	-	In	NCEL-10 NCEL-01 T079 T080	mapped	C4	Context menu of cells > Cut, Copy, Paste, Paste Formula Results, Clear	by decision	test	-	T079-copy-of-cells AC-2, AC-7, AC-13 and AC-16. Paste and Match Style is in Search Commands. The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1121	Context menu: cell	Copy Snapshot	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1122	Context menu: cell	Wrap Text	-	In	NCEL-05 T083	mapped	C4	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1123	Context menu: cell	Add to Playground…	-	Out	T159	-	-	-	out	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
@@ -1354,7 +1354,7 @@ NS-1280	Guide: tables	Add objects to cells	-	In	NXVI-27 T082	added	C4	-	planned	
 NS-1281	Guide: tables	Add stock information	-	Out	T091	-	-	-	out	rule	-	-
 NS-1282	Guide: tables	Autofill cells	-	In	NCEL-04 T078	mapped	C4	On the page, around the table; Autofill Cells > Autofill With the Arrows, Ctrl+\	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 NS-1283	Guide: tables	Use Magic Fill	-	Out	T077	-	-	-	out	rule	-	-
-NS-1284	Guide: tables	Copy, move, or delete cell content	-	In	NCEL-10 NCEL-01 T079 T080 T053	mapped	C4	-	planned	rule	-	Cells dragged outside the table make a new table (T053)
+NS-1284	Guide: tables	Copy, move, or delete cell content	-	In	NCEL-10 NCEL-01 T079 T080 T053	mapped	C4	Copy, Paste, Clear and the drag of cells on a page, a sheet and a slide	same	test	-	T079-copy-of-cells AC-1 to AC-16; cells dragged outside the table make a new table (T053)
 NS-1285	Guide: tables	Create a snapshot of a table	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	-
 NS-1286	Guide: tables	Format dates, currency, and more	-	In	NCEL-12 NCEL-14 NCEL-15 T084	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1 to AC-10
 NS-1287	Guide: tables	Create a custom cell format	-	In	NCEL-19 NCEL-20 NCEL-21 T086	mapped	C4	Create Custom Format	same	test	-	B-122-cell-formats AC-13 to AC-16
@@ -1558,12 +1558,12 @@ NS-1484	Keys: Formatting text	Increase the indent level of a block of text or a 
 NS-1485	Keys: Formatting text	Decrease the indent level of a list item or headline	Shift-Tab	In	NOBJ-04 T141	mapped	C3	Shift+Tab	same	test	-	t141_s091_lists_are_typed_in_a_text_box
 NS-1486	Keys: Formatting text	Increase the indent level of a list item or headline	Tab	In	NOBJ-04 T141	mapped	C3	Tab	same	test	-	t141_s091_lists_are_typed_in_a_text_box
 NS-1487	Keys: Formatting text	Turn text or an object into a link	Cmd-K	In	NOBJ-06 T154	mapped	C3	Add Link…; Ctrl+K	same	test	-	B-169 AC-13
-NS-1488	Keys: Formatting text	Cut the selection	Cmd-X	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
-NS-1489	Keys: Formatting text	Copy the selection	Cmd-C	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
+NS-1488	Keys: Formatting text	Cut the selection	Cmd-X	In	NCEL-10 T079	mapped	C4	Ctrl+X	same	test	-	T079-copy-of-cells AC-13
+NS-1489	Keys: Formatting text	Copy the selection	Cmd-C	In	NCEL-10 T079	mapped	C4	Ctrl+C	same	test	-	T079-copy-of-cells AC-1
 NS-1490	Keys: Formatting text	Copy the paragraph style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	Ctrl+Alt+C	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects
-NS-1491	Keys: Formatting text	Paste the selection	Cmd-V	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
+NS-1491	Keys: Formatting text	Paste the selection	Cmd-V	In	NCEL-10 T079	mapped	C4	Ctrl+V	same	test	-	T079-copy-of-cells AC-2
 NS-1492	Keys: Formatting text	Paste the paragraph style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	Ctrl+Alt+V	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects
-NS-1493	Keys: Formatting text	Paste and match the style of the destination text	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	C4	-	planned	rule	-	-
+NS-1493	Keys: Formatting text	Paste and match the style of the destination text	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	C4	Shift+Ctrl+V	same	test	-	T079-copy-of-cells AC-6
 NS-1494	Keys: Formatting text	Add a range to (or remove it from) the selection	Shift-drag or Cmd-drag	In	NOBJ-03 NGNM-11 T133	mapped	C3	Ctrl+click and drag	same	screen	-	Seen on a text box: B-169 AC-27
 NS-1495	Keys: Formatting text	Insert a nonbreaking space	Option-Space bar	In	NOBJ-07 T146	mapped	C3	Ctrl+Shift+Space	same	test	-	In a cell too (D-197)
 NS-1496	Keys: Formatting text	Insert a line break (soft return)	Shift-Return	In	NCEL-02 T140	mapped	C3	Shift+Return	same	test	-	B-169 AC-27
@@ -1670,11 +1670,11 @@ NS-1596	Keys: Tables	Select the first cell in a selected table	Option-Return	In	
 NS-1597	Keys: Tables	Select all content in a table	Cmd-A	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
 NS-1598	Keys: Tables	Delete the selected table, or the contents of selected cells	Delete	In	NCEL-01 NTAB-05 T051 T080	mapped	C4	Delete removes the table selected	same	test	-	The content of cells comes with phase T2
 NS-1599	Keys: Tables	Constrain the movement of the table and snap to guides	Shift-drag the table	In	NTAB-08 T171	mapped	C2	Shift+drag	same	test	-	Every object moves the same way (TAB-03)
-NS-1600	Keys: Tables	Replace the contents of the selected cell with the contents of the destination cell	Drag the selected cell to another cell	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
-NS-1601	Keys: Tables	Copy the contents of the selected cell into the destination cell	Option-drag the selected cell to another cell	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
+NS-1600	Keys: Tables	Replace the contents of the selected cell with the contents of the destination cell	Drag the selected cell to another cell	In	NCEL-10 T079	mapped	C4	A drag of the selected cells	same	test	-	T079-copy-of-cells AC-14 and AC-15
+NS-1601	Keys: Tables	Copy the contents of the selected cell into the destination cell	Option-drag the selected cell to another cell	In	NCEL-10 T079	mapped	C4	A drag of the selected cells with Alt	same	test	-	T079-copy-of-cells AC-12
 NS-1602	Keys: Tables	Copy cell style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	Ctrl+Alt+C	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 NS-1603	Keys: Tables	Paste cell style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	Ctrl+Alt+V	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
-NS-1604	Keys: Tables	Paste and preserve the style of the destination cell	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	C4	-	planned	rule	-	-
+NS-1604	Keys: Tables	Paste and preserve the style of the destination cell	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	C4	Shift+Ctrl+V	same	test	-	T079-copy-of-cells AC-6
 NS-1605	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
 NS-1606	Keys: Tables	Edit a cell	Option-Return	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
 NS-1607	Keys: Tables	Highlight the row and column for a cell	Press Option as you move over a cell	In	NXVI-19 T081	added	C4	Alt held as the pointer goes over a cell	same	test	-	B-122-rows-columns-bars AC-21
@@ -1704,7 +1704,7 @@ NS-1630	Keys: Tables	Open the Formula Editor with the contents of the selected c
 NS-1631	Keys: Tables	Convert the formula in the open Formula Editor to text	Ctrl-=	In	NFOR-05 T103	mapped	C4	Edit Cell as Formula, or the menu of Σ	moved	test	-	T103-formula-editor AC-4 and AC-5 (D-233)
 NS-1632	Keys: Tables	Open the empty Formula Editor	=	In	NFOR-05 T103	mapped	C4	= in a selected cell	same	test	-	T103-formula-editor AC-1
 NS-1633	Keys: Tables	Open the Formula Editor for the cell containing a formula or formatted number	Double-click or Option-Return	In	NFOR-05 T103	mapped	C4	A double click on the cell, or F2	same	test	-	T103-formula-editor AC-1. Alt+Return on a cell stays Document Info, as in GNOME (D-214, D-233)
-NS-1634	Keys: Tables	Paste formula results	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	-	planned	rule	-	-
+NS-1634	Keys: Tables	Paste formula results	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	Context menu of cells and Search Commands > Paste Formula Results	by decision	test	-	T079-copy-of-cells AC-7. It has no key of its own, as Shift+Ctrl+V is Paste and Match Style in GNOME (D-055)
 NS-1635	Keys: Tables	In the Formula Editor, save changes	Return or Tab	In	NFOR-05 T103	mapped	C4	Return or Tab	same	test	-	T103-formula-editor AC-3
 NS-1636	Keys: Tables	In the Formula Editor, discard changes	Esc	In	NFOR-05 T103	mapped	C4	Esc, or Cancel	same	test	-	T103-formula-editor AC-3
 NS-1637	Keys: Tables	Turn Filters on or off	Option-Cmd-F	In	NTAB-25 T097	mapped	T3	-	planned	rule	-	-
@@ -1716,7 +1716,7 @@ NS-1642	Keys: Tables	Select the last populated cell in the current row	Option-Cm
 NS-1643	Keys: Tables	Select the first populated cell in the current column	Option-Cmd-Up Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 NS-1644	Keys: Tables	Select the last populated cell in the current column	Option-Cmd-Down Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 NS-1645	Keys: Tables	Select the table name	Shift-Tab	In	NTAB-09 T064	mapped	done	-	absent	code	B-136	With the table selected, Shift+Tab leaves the canvas; no key goes to the name of the table
-NS-1646	Keys: Tables	Paste a formula result	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	-	planned	rule	-	The guide lists this key twice
+NS-1646	Keys: Tables	Paste a formula result	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	Context menu of cells and Search Commands > Paste Formula Results	by decision	test	-	T079-copy-of-cells AC-7. It has no key of its own, as Shift+Ctrl+V is Paste and Match Style in GNOME (D-055). The guide lists this key twice
 NS-1647	Keys: Tables	Expand the current selection to include the first populated cell in the current row	Option-Shift-Cmd-Left Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 NS-1648	Keys: Tables	Expand the current selection to include the last populated cell in the current row	Option-Shift-Cmd-Right Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 NS-1649	Keys: Tables	Expand the current selection to include the first populated cell in the current column	Option-Shift-Cmd-Up Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
@@ -1787,8 +1787,8 @@ NS-1774	Only in Numbers '09	Format > Chart > Format X-Axis: Show Axis, Show Char
 NS-1775	Only in Numbers '09	Format > Chart > Format Y-Axis: Show Axis, Show Chart Borders, Show Title; Show Value Labels, Show Minimum Value; Log Scale, Percentage Scale; No Tick Marks and Major Tick Marks Inside, Centered or Outside; Show Minor Tick Marks; Show Major Gridlines	-	In	NGRF-13 T121	mapped	C5	-	planned	rule	-	In Numbers 16.0 these are in the Axis tab of the Format sidebar. Read on the Lion VM on 17 December with a column chart: Percentage Scale and Show Minor Tick Marks were inactive
 NS-1776	Only in Numbers '09	Format > Chart > Show Legend, which becomes Hide Legend	-	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	Numbers 16.0 has it in the same menu. Read on the Lion VM on 17 December: inactive with no chart selected
 NS-1693	Only in Numbers '09	The menu of a table style: Set as Default Style for New Tables	-	In	NEST-05 T068	mapped	C4	Menu of a sample of a table style > Set as Default Style for New Tables	same	test	-	B-122-look-of-tables AC-29
-NS-1694	Only in Numbers '09	Edit > Mark for Move, Move	-	In	NTAB-17 NCEL-10 T079	mapped	C4	-	planned	rule	-	Not in Numbers 16.0, which moves cells by dragging
-NS-1695	Only in Numbers '09	Insert > Copied Rows, Copied Columns	-	In	NTAB-17 T058	mapped	C4	-	planned	rule	-	Not in Numbers 16.0, where Paste on a selected row or column does it
+NS-1694	Only in Numbers '09	Edit > Mark for Move, Move	-	In	NTAB-17 NCEL-10 T079	mapped	C4	Search Commands > Mark for Move, Move Marked Cells	moved	test	-	T079-copy-of-cells AC-14. Not in Numbers 16.0, which moves cells by dragging
+NS-1695	Only in Numbers '09	Insert > Copied Rows, Copied Columns	-	In	NTAB-17 T058	mapped	C4	Search Commands > Insert Copied Rows, Insert Copied Columns	moved	test	-	T079-copy-of-cells AC-9. Not in Numbers 16.0, where Paste on a selected row or column does it
 NS-1696	Only in Numbers '09	Table > Allow Border Selection	-	In	NTAB-13 NCEL-09 T065	mapped	C4	Cell tab > Border > Sides, nine buttons	by decision	test	-	B-122-look-of-tables AC-15: the borders are chosen as in Numbers 16.0, which has no such mode (D-001)
 NS-1697	Only in Numbers '09	Table > Show Reorganize Panel; Enable All Categories	-	In	NTAB-24 NTAB-25 NTAB-26 T009 T096 T097 T100	mapped	T3	-	planned	rule	-	In Numbers 16.0 sort, filter and categories are tabs of the Organize sidebar
 NS-1698	Only in Numbers '09	View > Show Print View, Show Layout	-	In	NINT-05 NIMP-01 T045	mapped	T1	-	planned	rule	-	In Numbers 16.0 the Print view opens with File > Print…. Read on the Lion VM on 17 December: the shortcuts are Option-Cmd-P and Shift-Cmd-L; File > Show Print View, the menu of the View button and a button of the bottom bar open the Print View too; Show Layout draws the boxes of the header, of the body and of the footer on each page

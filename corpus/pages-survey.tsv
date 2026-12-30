@@ -77,7 +77,7 @@ PS-0048	Edit	Cut	Cmd-X	In	TXT-04 W049	Context menu > Cut (Ctrl+X)	same	test	-	No
 PS-0049	Edit	Copy	Cmd-C	In	TXT-04 W049	Context menu > Copy (Ctrl+C)	same	test	-	Not listed in Search Commands
 PS-0050	Edit	Paste	Cmd-V	In	TXT-04 W049	Context menu > Paste (Ctrl+V)	same	test	-	Not listed in Search Commands
 PS-0051	Edit	Paste and Match Style	Option-Shift-Cmd-V	In	TXT-04 W049	Context menu and Search Commands > Paste and Match Style (Shift+Ctrl+V)	same	test	-	-
-PS-0052	Edit	Paste Formula Results	-	In	TAB-32 W133	-	absent	screen	B-122	No row of the matrix names it
+PS-0052	Edit	Paste Formula Results	-	In	TAB-32 W133	Search Commands > Paste Formula Results	moved	test	-	T079-copy-of-cells AC-7
 PS-0053	Edit	Delete	-	In	TXT-04 W049	Delete key	same	test	-	No menu item in Desk
 PS-0054	Edit	Clear All	-	In	TAB-16 W128	Context menu of the cells > Clear	by decision	test	-	Named Clear, as mockup tables/66 names it (D-094)
 PS-0055	Edit	Duplicate Selection	Cmd-D	In	OBJ-22 W125	Context menu and Search Commands > Duplicate (Ctrl+D)	same	test	-	-
@@ -1227,7 +1227,7 @@ PS-1198	Menu state with the pointer in the text: Edit	Cut (off: no selection)	Cm
 PS-1199	Menu state with the pointer in the text: Edit	Copy (off: no selection)	Cmd-C	In	TXT-04 W049 PXV-62	Context menu > Copy (Ctrl+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1200	Menu state with the pointer in the text: Edit	Paste (off: the clipboard is empty)	Cmd-V	In	TXT-04 W049 PXV-62	Context menu > Paste (Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1201	Menu state with the pointer in the text: Edit	Paste and Match Style (off: the clipboard is empty)	Option-Shift-Cmd-V	In	TXT-04 W049 PXV-62	Context menu and Search Commands > Paste and Match Style (Shift+Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1202	Menu state with the pointer in the text: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk to turn off
+PS-1202	Menu state with the pointer in the text: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	Search Commands > Paste Formula Results	same	test	-	The rule of the command turns it off as Pages does (T079-copy-of-cells AC-7)
 PS-1203	Menu state with the pointer in the text: Edit	Delete (off: no selection)	-	In	TXT-04 W049	Delete key	same	test	-	Desk has no menu item for it, so there is no state to show
 PS-1204	Menu state with the pointer in the text: Edit	Clear All (off)	-	In	TAB-16 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1205	Menu state with the pointer in the text: Edit	Duplicate Selection (off: no object is selected)	Cmd-D	In	OBJ-22 W125 PXV-62	Context menu and Search Commands > Duplicate (Ctrl+D)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -1245,12 +1245,12 @@ PS-1216	Menu state with the pointer in the text: Edit > Transformations	Capitali
 PS-1217	Menu state with the pointer in the text: Edit > Speech	Stop Speaking (off: nothing is being spoken)	-	NA	GNM-04 W163	-	n/a	rule	-	The row of the menu says why
 PS-1218	Menu state with the pointer in the text: Insert	Highlight (off: no selection)	Shift-Cmd-H	In	PXV-19 W059 PXV-62	Insert > Highlight (Shift+Ctrl+H)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1219	Menu state with the pointer in the text: Insert	EndNote Citation (off: EndNote is not installed)	Option-Shift-Cmd-E	Out	EST-24 W103	-	out	rule	-	The row of the menu says why
-PS-1220	Menu state with the pointer in the text: Insert > Formula	Sum (off: only in a table cell)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk to turn off
-PS-1221	Menu state with the pointer in the text: Insert > Formula	Average (off: only in a table cell)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk to turn off
-PS-1222	Menu state with the pointer in the text: Insert > Formula	Minimum (off: only in a table cell)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk to turn off
-PS-1223	Menu state with the pointer in the text: Insert > Formula	Maximum (off: only in a table cell)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk to turn off
-PS-1224	Menu state with the pointer in the text: Insert > Formula	Count (off: only in a table cell)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk to turn off
-PS-1225	Menu state with the pointer in the text: Insert > Formula	Product (off: only in a table cell)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk to turn off
+PS-1220	Menu state with the pointer in the text: Insert > Formula	Sum (off: only in a table cell)	-	In	TAB-32 W133	Insert menu > Formula, and Search Commands	same	test	-	Off with no cell selected (T105-quick-formulas AC-1)
+PS-1221	Menu state with the pointer in the text: Insert > Formula	Average (off: only in a table cell)	-	In	TAB-32 W133	Insert menu > Formula, and Search Commands	same	test	-	Off with no cell selected (T105-quick-formulas AC-1)
+PS-1222	Menu state with the pointer in the text: Insert > Formula	Minimum (off: only in a table cell)	-	In	TAB-32 W133	Insert menu > Formula, and Search Commands	same	test	-	Off with no cell selected (T105-quick-formulas AC-1)
+PS-1223	Menu state with the pointer in the text: Insert > Formula	Maximum (off: only in a table cell)	-	In	TAB-32 W133	Insert menu > Formula, and Search Commands	same	test	-	Off with no cell selected (T105-quick-formulas AC-1)
+PS-1224	Menu state with the pointer in the text: Insert > Formula	Count (off: only in a table cell)	-	In	TAB-32 W133	Insert menu > Formula, and Search Commands	same	test	-	Off with no cell selected (T105-quick-formulas AC-1)
+PS-1225	Menu state with the pointer in the text: Insert > Formula	Product (off: only in a table cell)	-	In	TAB-32 W133	Insert menu > Formula, and Search Commands	same	test	-	Off with no cell selected (T105-quick-formulas AC-1)
 PS-1226	Menu state with the pointer in the text: Insert > Formula	New Formula (off: only in a table cell)	-	In	TAB-32 W133	"=" typed in a cell	same	test	-	Typing = starts a formula in a cell only, so there is no command to turn off
 PS-1227	Menu state with the pointer in the text: Format > Text	Auto-align Table Cell (off: only in a table cell)	Option-Cmd-U	In	TAB-17 W128	Table > Text tab > Alignment > Automatic; Ctrl+Alt+U; Search Commands	same	test	-	B-125 AC-27
 PS-1228	Menu state with the pointer in the text: Format > Text	Decrease Indent Level (off: the paragraph is at level zero)	Cmd-[	In	LST-02 FMT-18 W082	Decrease Indent	same	test	-	B-125-text-panes AC-6
@@ -1716,7 +1716,7 @@ PS-1687	Menu state with a movie inline with text selected: Edit	Cut (on)	Cmd-X	I
 PS-1688	Menu state with a movie inline with text selected: Edit	Copy (on)	Cmd-C	In	TXT-04 W049	Context menu > Copy (Ctrl+C)	same	screen	-	Seen on 16 December: the action copy is on
 PS-1689	Menu state with a movie inline with text selected: Edit	Paste (off)	Cmd-V	In	TXT-04 W049 PXV-62	Context menu > Paste (Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1690	Menu state with a movie inline with text selected: Edit	Paste and Match Style (off)	Option-Shift-Cmd-V	In	TXT-04 W049 PXV-62	Context menu and Search Commands > Paste and Match Style (Shift+Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1691	Menu state with a movie inline with text selected: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk for it
+PS-1691	Menu state with a movie inline with text selected: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	Search Commands > Paste Formula Results	same	test	-	The rule of the command turns it off as Pages does (T079-copy-of-cells AC-7)
 PS-1692	Menu state with a movie inline with text selected: Edit	Delete (on)	-	In	TXT-04 W049	Delete key	same	test	-	Desk has no menu item for it, so there is no state to show
 PS-1693	Menu state with a movie inline with text selected: Edit	Clear All (off)	-	In	TAB-16 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1694	Menu state with a movie inline with text selected: Edit	Duplicate Selection (on)	Cmd-D	In	OBJ-22 W125	Context menu and Search Commands > Duplicate (Ctrl+D)	same	screen	-	Seen on 16 December: the action duplicate-objects is on
@@ -1764,7 +1764,7 @@ PS-1735	Menu state with a movie inline with text selected: Insert	Image Gallery 
 PS-1736	Menu state with a movie inline with text selected: Insert	Web Video… (on)	-	Out	W118	-	out	rule	-	The row of the menu says why
 PS-1737	Menu state with a movie inline with text selected: Insert	Insert from iPhone or iPad (submenu, on)	-	NA	W108	-	n/a	rule	-	The row of the menu says why
 PS-1738	Menu state with a movie inline with text selected: Insert	Record Audio (on)	-	In	OBJ-18 W118	Insert > Record Audio…	same	screen	-	Seen on 16 December: the action record-audio is on
-PS-1739	Menu state with a movie inline with text selected: Insert	Formula (submenu, on)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk for it
+PS-1739	Menu state with a movie inline with text selected: Insert	Formula (submenu, on)	-	In	TAB-32 W133	Insert menu > Formula	same	test	-	T105-quick-formulas AC-1
 PS-1740	Menu state with a movie inline with text selected: Insert	Equation… (on)	Option-Cmd-E	In	PXV-22 W104	Insert > Equation… (Ctrl+Alt+E)	same	screen	-	Seen on 16 December: the action insert-equation is on
 PS-1741	Menu state with a movie inline with text selected: Insert	EndNote Citation (off)	Option-Shift-Cmd-E	Out	EST-24 W103	-	out	rule	-	The row of the menu says why
 PS-1742	Menu state with a movie inline with text selected: Insert	Mail Merge Field (submenu, on)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Full Name	same	screen	-	Seen on 16 December: the action insert-merge-field is on
@@ -1971,7 +1971,7 @@ PS-1942	Menu state with a masked image selected: Edit	Cut (on)	Cmd-X	In	TXT-04 W
 PS-1943	Menu state with a masked image selected: Edit	Copy (on)	Cmd-C	In	TXT-04 W049	Context menu > Copy (Ctrl+C)	same	screen	-	Seen on 16 December: the action copy is on
 PS-1944	Menu state with a masked image selected: Edit	Paste (off)	Cmd-V	In	TXT-04 W049 PXV-62	Context menu > Paste (Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1945	Menu state with a masked image selected: Edit	Paste and Match Style (off)	Option-Shift-Cmd-V	In	TXT-04 W049 PXV-62	Context menu and Search Commands > Paste and Match Style (Shift+Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1946	Menu state with a masked image selected: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk for it
+PS-1946	Menu state with a masked image selected: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	Search Commands > Paste Formula Results	same	test	-	The rule of the command turns it off as Pages does (T079-copy-of-cells AC-7)
 PS-1947	Menu state with a masked image selected: Edit	Delete (on)	-	In	TXT-04 W049	Delete key	same	test	-	Desk has no menu item for it, so there is no state to show
 PS-1948	Menu state with a masked image selected: Edit	Clear All (off)	-	In	TAB-16 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1949	Menu state with a masked image selected: Edit	Duplicate Selection (on)	Cmd-D	In	OBJ-22 W125	Context menu and Search Commands > Duplicate (Ctrl+D)	same	screen	-	Seen on 16 December: the action duplicate-objects is on
@@ -2296,7 +2296,7 @@ PS-2267	Menu state with a whole table selected: Edit	Cut (on)	Cmd-X	In	TXT-04 W0
 PS-2268	Menu state with a whole table selected: Edit	Copy (on)	Cmd-C	In	TXT-04 W049	Context menu > Copy (Ctrl+C)	same	screen	-	Seen on 17 December: the action copy is on
 PS-2269	Menu state with a whole table selected: Edit	Paste (off)	Cmd-V	In	TXT-04 W049 PXV-62	Context menu > Paste (Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2270	Menu state with a whole table selected: Edit	Paste and Match Style (off)	Option-Shift-Cmd-V	In	TXT-04 W049 PXV-62	Context menu and Search Commands > Paste and Match Style (Shift+Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2271	Menu state with a whole table selected: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk for it
+PS-2271	Menu state with a whole table selected: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	Search Commands > Paste Formula Results	same	test	-	The rule of the command turns it off as Pages does (T079-copy-of-cells AC-7)
 PS-2272	Menu state with a whole table selected: Edit	Delete (on)	-	In	TXT-04 W049	Delete key	same	test	-	Desk has no menu item for it, so there is no state to show
 PS-2273	Menu state with a whole table selected: Edit	Clear All (off)	-	In	TAB-16 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-2274	Menu state with a whole table selected: Edit	Duplicate Selection (on)	Cmd-D	In	OBJ-22 W125	Context menu and Search Commands > Duplicate (Ctrl+D)	same	screen	-	Seen on 17 December: the action duplicate-objects is on
@@ -2344,7 +2344,7 @@ PS-2315	Menu state with a whole table selected: Insert	Image Gallery (on)	-	In	P
 PS-2316	Menu state with a whole table selected: Insert	Web Video… (on)	-	Out	W118	-	out	rule	-	The row of the menu says why
 PS-2317	Menu state with a whole table selected: Insert	Insert from iPhone (submenu, on)	-	NA	W108	-	n/a	rule	-	The row of the menu says why
 PS-2318	Menu state with a whole table selected: Insert	Record Audio (on)	-	In	OBJ-18 W118	Insert > Record Audio…	same	screen	-	Seen on 17 December: the action record-audio is on
-PS-2319	Menu state with a whole table selected: Insert	Formula (submenu, on)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk for it
+PS-2319	Menu state with a whole table selected: Insert	Formula (submenu, on)	-	In	TAB-32 W133	Insert menu > Formula	same	test	-	T105-quick-formulas AC-1
 PS-2320	Menu state with a whole table selected: Insert	Equation… (off)	Option-Cmd-E	In	PXV-22 W104 PXV-62	Insert > Equation… (Ctrl+Alt+E)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2321	Menu state with a whole table selected: Insert	EndNote Citation (off)	Option-Shift-Cmd-E	Out	EST-24 W103	-	out	rule	-	The row of the menu says why
 PS-2322	Menu state with a whole table selected: Insert	Mail Merge Field (submenu, on)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Full Name	same	screen	-	Seen on 17 December: the action insert-merge-field is on
@@ -2440,7 +2440,7 @@ PS-2411	Menu state with a page template being edited: Insert	Image Gallery (off)
 PS-2412	Menu state with a page template being edited: Insert	Web Video… (on)	-	Out	W118	-	out	rule	-	The row of the menu says why
 PS-2413	Menu state with a page template being edited: Insert	Insert from iPhone (submenu, on)	-	NA	W108	-	n/a	rule	-	The row of the menu says why
 PS-2414	Menu state with a page template being edited: Insert	Record Audio (off)	-	In	OBJ-18 W118 PXV-62	Insert > Record Audio…	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2415	Menu state with a page template being edited: Insert	Formula (submenu, on)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk for it
+PS-2415	Menu state with a page template being edited: Insert	Formula (submenu, on)	-	In	TAB-32 W133	Insert menu > Formula	same	test	-	T105-quick-formulas AC-1
 PS-2416	Menu state with a page template being edited: Insert	Equation… (on)	Option-Cmd-E	In	PXV-22 W104	Insert > Equation… (Ctrl+Alt+E)	same	screen	-	Seen on 17 December: the action insert-equation is on
 PS-2417	Menu state with a page template being edited: Insert	EndNote Citation (off)	Option-Shift-Cmd-E	Out	EST-24 W103	-	out	rule	-	The row of the menu says why
 PS-2418	Menu state with a page template being edited: Insert	Mail Merge Field (submenu, on)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Full Name	same	screen	-	Seen on 17 December: the action insert-merge-field is on
@@ -2510,7 +2510,7 @@ PS-2481	Menu state with nothing selected in a page layout document: Insert	Image
 PS-2482	Menu state with nothing selected in a page layout document: Insert	Web Video… (on)	-	Out	W118	-	out	rule	-	The row of the menu says why
 PS-2483	Menu state with nothing selected in a page layout document: Insert	Insert from iPhone (submenu, on)	-	NA	W108	-	n/a	rule	-	The row of the menu says why
 PS-2484	Menu state with nothing selected in a page layout document: Insert	Record Audio (on)	-	In	OBJ-18 W118	Insert > Record Audio…	same	screen	-	Seen on 17 December: the action record-audio is on
-PS-2485	Menu state with nothing selected in a page layout document: Insert	Formula (submenu, on)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk for it
+PS-2485	Menu state with nothing selected in a page layout document: Insert	Formula (submenu, on)	-	In	TAB-32 W133	Insert menu > Formula	same	test	-	T105-quick-formulas AC-1
 PS-2486	Menu state with nothing selected in a page layout document: Insert	Equation… (on)	Option-Cmd-E	In	PXV-22 W104	Insert > Equation… (Ctrl+Alt+E)	same	screen	-	Seen on 17 December: the action insert-equation is on
 PS-2487	Menu state with nothing selected in a page layout document: Insert	EndNote Citation (off)	Option-Shift-Cmd-E	Out	EST-24 W103	-	out	rule	-	The row of the menu says why
 PS-2488	Menu state with nothing selected in a page layout document: Insert	Mail Merge Field (submenu, on)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Full Name	same	screen	-	Seen on 17 December: the action insert-merge-field is on
@@ -2671,7 +2671,7 @@ PS-2642	Menu state with a shape and a chart selected: Edit	Cut (on)	Cmd-X	In	TXT
 PS-2643	Menu state with a shape and a chart selected: Edit	Copy (on)	Cmd-C	In	TXT-04 W049	Context menu > Copy (Ctrl+C)	same	screen	-	Seen on 17 December: the action copy is on
 PS-2644	Menu state with a shape and a chart selected: Edit	Paste (off)	Cmd-V	In	TXT-04 W049 PXV-62	Context menu > Paste (Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2645	Menu state with a shape and a chart selected: Edit	Paste and Match Style (off)	Option-Shift-Cmd-V	In	TXT-04 W049 PXV-62	Context menu and Search Commands > Paste and Match Style (Shift+Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2646	Menu state with a shape and a chart selected: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk for it
+PS-2646	Menu state with a shape and a chart selected: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	Search Commands > Paste Formula Results	same	test	-	The rule of the command turns it off as Pages does (T079-copy-of-cells AC-7)
 PS-2647	Menu state with a shape and a chart selected: Edit	Delete (on)	-	In	TXT-04 W049	Delete key	same	test	-	Desk has no menu item for it, so there is no state to show
 PS-2648	Menu state with a shape and a chart selected: Edit	Clear All (off)	-	In	TAB-16 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-2649	Menu state with a shape and a chart selected: Edit	Duplicate Selection (on)	Cmd-D	In	OBJ-22 W125	Context menu and Search Commands > Duplicate (Ctrl+D)	same	screen	-	Seen on 17 December: the action duplicate-objects is on
@@ -3005,7 +3005,7 @@ PS-2976	Menu state with a table, a chart, a shape and an image gallery selected 
 PS-2977	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Copy (on)	Cmd-C	In	TXT-04 W049	Context menu > Copy (Ctrl+C)	same	screen	-	Seen on 17 December: the action copy is on
 PS-2978	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Paste (off)	Cmd-V	In	TXT-04 W049 PXV-62	Context menu > Paste (Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2979	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Paste and Match Style (off)	Option-Shift-Cmd-V	In	TXT-04 W049 PXV-62	Context menu and Search Commands > Paste and Match Style (Shift+Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2980	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk for it
+PS-2980	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Paste Formula Results (off)	-	In	TAB-32 W133	Search Commands > Paste Formula Results	same	test	-	The rule of the command turns it off as Pages does (T079-copy-of-cells AC-7)
 PS-2981	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Delete (on)	-	In	TXT-04 W049	Delete key	same	test	-	Desk has no menu item for it, so there is no state to show
 PS-2982	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Clear All (off)	-	In	TAB-16 W128	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-2983	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Duplicate Selection (on)	Cmd-D	In	OBJ-22 W125	Context menu and Search Commands > Duplicate (Ctrl+D)	same	screen	-	Seen on 17 December: the action duplicate-objects is on
@@ -3051,7 +3051,7 @@ PS-3022	Menu state with a table, a chart, a shape and an image gallery selected 
 PS-3023	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Insert	Web Video… (on)	-	Out	W118	-	out	rule	-	The row of the menu says why
 PS-3024	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Insert	Insert from iPhone (submenu, on)	-	NA	W108	-	n/a	rule	-	The row of the menu says why
 PS-3025	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Insert	Record Audio (on)	-	In	OBJ-18 W118	Insert > Record Audio…	same	screen	-	Seen on 17 December: the action record-audio is on
-PS-3026	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Insert	Formula (submenu, on)	-	In	TAB-32 W133	-	absent	screen	B-122	No command of Desk for it
+PS-3026	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Insert	Formula (submenu, on)	-	In	TAB-32 W133	Insert menu > Formula	same	test	-	T105-quick-formulas AC-1
 PS-3027	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Insert	Equation… (on)	Option-Cmd-E	In	PXV-22 W104	Insert > Equation… (Ctrl+Alt+E)	same	screen	-	Seen on 17 December: the action insert-equation is on
 PS-3028	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Insert	EndNote Citation (off)	Option-Shift-Cmd-E	Out	EST-24 W103	-	out	rule	-	The row of the menu says why
 PS-3029	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Insert	Mail Merge Field (submenu, on)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Full Name	same	screen	-	Seen on 17 December: the action insert-merge-field is on

@@ -82,6 +82,10 @@ pub struct State {
     pub locked: usize,
     /// The clipboard holds something to paste.
     pub clipboard: bool,
+    /// Cells were copied, and whether some of them have a formula.
+    pub copied_cells: Option<bool>,
+    /// Cells are marked to move.
+    pub marked_cells: bool,
     /// The document has comments or tracked changes.
     pub comments: bool,
     /// A tracked change is at the selection.
@@ -274,6 +278,14 @@ pub enum When {
     Anchor,
     /// The clipboard holds something: Paste.
     Clipboard,
+    /// Cells were copied and some of them have a formula: Paste Formula
+    /// Results.
+    CopiedFormulas,
+    /// Cells were copied and cells are selected: Copied Rows and Copied
+    /// Columns.
+    CopiedCells,
+    /// Cells are marked to move and others are selected: Move.
+    MarkedCells,
     /// An object is selected.
     Object,
     /// A text box is selected, or the text of a box or a shape is being
@@ -585,6 +597,9 @@ impl When {
             When::CopiedGuides => state.copied_guides,
             When::Look => state.in_text || (state.objects == 1 && state.styled == 1),
             When::CopiedLook => state.copied_look,
+            When::CopiedFormulas => state.copied_cells == Some(true),
+            When::CopiedCells => state.copied_cells.is_some() && state.rows > 0,
+            When::MarkedCells => state.marked_cells && state.rows > 0,
             When::Equation => {
                 let table = state.tables == 1 && (state.rows == 0 || !state.writes);
                 state.objects != 1 || !(table || state.charts == 1)
@@ -1073,6 +1088,14 @@ pub const SHARED: &[Command] = &[
     )
     .label(n_("Paste and _Match Style"))
     .when(When::Clipboard),
+    // Its key in iWork is that of Paste and Match Style in GNOME.
+    Command::menu("win.paste-formula-results", n_("Paste _Formula Results"))
+        .when(When::CopiedFormulas),
+    Command::menu("win.insert-copied-rows", n_("Insert Copied Rows")).when(When::CopiedCells),
+    Command::menu("win.insert-copied-columns", n_("Insert Copied Columns")).when(When::CopiedCells),
+    // Of iWork '09, to move cells to a place that is out of sight.
+    Command::menu("win.mark-for-move", n_("Mark for Move")).when(When::OneRange),
+    Command::menu("win.move-marked", n_("Move Marked Cells")).when(When::MarkedCells),
     Command::run(
         "win.select-all",
         n_("Select all"),
@@ -3033,6 +3056,7 @@ mod tests {
             "Copy" => "copy",
             "Paste" => "paste",
             "Paste and Match Style" => "paste-match-style",
+            "Paste Formula Results" => "paste-formula-results",
             "Duplicate Selection" => "duplicate-objects",
             "Accept Change" => "accept-change",
             "Reject Change" => "reject-change",

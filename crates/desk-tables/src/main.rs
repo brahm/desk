@@ -106,9 +106,6 @@ const COMMANDS: &[Command] = &[
         Needs::Nothing,
     ),
     // The commands of the menus with no key.
-    // The item after Paste in the menu of cells, as mockup tables/66
-    // draws it (B-249).
-    Command::menu("win.paste-formula-results", n_("Paste _Formula Results")),
     Command::menu(
         "win.show-highlighting-rules",
         n_("Show _Highlighting Rules…"),
