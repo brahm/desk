@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Copy, paste and move cells with their formulas and look (T079, T080) (#682)
 * Show the functions beside a formula, with their help and arguments (T104, T115) (#681)
 * Put quick formulas beside the cells, and compute them at the foot (T105, T008) (#680)
 * Say why a formula has an error, and show its result while typed (T109) (#679)
