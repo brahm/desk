@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Say why a formula has an error, and show its result while typed (T109) (#679)
+
+##### What this changes
+
+A formula says why it has no result, and shows its result while it is typed.
+
+- A cell whose formula has an error shows a red triangle in place of a code. A click on it opens a message that says why: the operator or the function that fails, a name that nothing has, the cell that brings the error, or the cells that must be empty for an array. The name of that cell is a link that goes to it.
+- A cell that adds a number to a duration shows a blue triangle at its corner, since the result lost its units.
+- Show Formula Message, in Search Commands, opens the message from the keyboard. The screen reader says the message with the cell.
+- The bar at the foot of Desk Tables shows the result of the formula that is being typed, or its error. With a reference selected it shows the values of that reference. The editor is a calculator this way.
+- For a cell that an array fills, the formula bar shows the formula of the array and a button with the name of its cell.
+
+The triangles and the messages are on a page, a sheet and a slide. They also print, and a PDF has the code as their description. A copy as text and the files keep the code.
+
+##### Inventory rows and decisions
+
+- T109 and T114 are done. T103 stays started: names that complete themselves and the placeholders of the arguments come with the browser of functions.
+- B-338 is closed.
+
+##### Decisions assumed
+
+- D-234: the words of the messages are ours, the triangle stands in the middle of the cell whatever its alignment, a list at the foot stops after fifty values, and Show Formula Message is in Search Commands alone. No approved mockup draws the error of a cell, so its look goes in the next set of pictures for the maker.
+
+##### How it was tested
+
+- Tests of the engine name the part that fails for fifteen formulas, and those of a book cover other tables, cycles and arrays.
+- Tests of the layout and of the PDF check the marks. Tests of the editor press them on a page, a sheet and a slide.
+- The interface test of Desk Tables reads the result at the foot, the message and the formula of an array.
+- Desk Tables was looked at on the screen, beside the mockups of the formula editor.
+- The unit and widget tests of the workspace pass, the fuzz targets build, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. The values of the formulas do not change. A cell with an error shows a triangle where it showed a code.
+
+##### Left undone
+
+- The browser of functions in the place of the Inspector, the quick formulas, the calculations of the bottom bar, the names of functions in other languages and the rules that look at another table are the next pieces of part 8 of phase C4.
+- The warning of a formula that reads an empty cell stays in phase T2 (T110).
+- The words and the look of Numbers were read in part. The rest waits for a reading on the Mac, in phase W7 (B-391).
+- The result of a formula being typed computes its whole table at each change. In a table of tens of thousands of rows that is slow, and phase W7 takes it (B-390).
+
+##### Records updated
+
+- The specification T109-formula-errors, the inventory, the backlog, the survey of Numbers, the shared functions, D-234 and the 39 languages.
+
 #### Edit formulas over their cell, with tokens and colors (T103) (#678)
 
 ##### What this changes
