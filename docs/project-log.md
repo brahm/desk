@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Put quick formulas beside the cells, and compute them at the foot (T105, T008) (#680)
+
+##### What this changes
+
+One command puts a sum or another common formula beside the selected cells, and the bar at the foot of Desk Tables computes them.
+
+- Insert > Formula has Sum, Average, Minimum, Maximum, Count, Product and New Formula in the three apps. Desk Tables has them in a button of the header bar too, in place of the Function button of the formula bar, which did nothing.
+- The result goes under a column or after a row, in the first empty place or in a new one. Whole columns put it in a footer, and whole rows in a new column.
+- With two cells or more selected, the bar at the foot shows their sum, average, least and largest values and how many have content. A menu beside them chooses among 17 functions, and the choice stays for the next documents.
+- One of these results dragged to a cell writes its formula there, also in another table.
+- The formula bar and the bar at the foot go across the whole width of the window beside the sidebar, over and under the Inspector. A window narrower than 720 px has no calculations.
+
+##### Inventory rows and decisions
+
+- T004, T008, T105 and T108 are done. T004 and T008 were of phase T2 and came to C4 with B-031.
+- B-031, B-137, B-236 and B-273 are closed.
+
+##### Decisions assumed
+
+- D-235: what a formula does with one empty cell, with several columns and with a footer in use; no result for a function that cannot compute the cells; the 17 functions of the approved picture, where Numbers has 31; the count of the selected cells leaves the bar.
+
+##### How it was tested
+
+- Tests of the tables check where each result goes and what it reads.
+- Tests of the editor run the formulas, the calculations and the drop on a page, a sheet and a slide.
+- The interface test of Desk Tables chooses a function in the menu, puts a sum under the cells and looks at the places of the two bars, also in a narrow window.
+- Desk Tables was looked at on the screen beside the mockups, and one result was dragged to a cell there.
+- The unit and widget tests of the workspace pass, the fuzz targets build, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. The new formulas are changes of a table like the others, each with one step of Undo. The two bars moved in the window of Desk Tables.
+
+##### Left undone
+
+- The kind and the real value of a single selected cell stay in phase T2 (T094).
+- A rule of highlighting that compares with a cell of another table waits in phase C4 for a reading of Numbers on the Mac (B-348).
+- The browser of functions in the place of the Inspector and the names of functions in other languages are the next pieces of part 8 of phase C4.
+
+##### Records updated
+
+- The specification T105-quick-formulas, the inventory, the backlog, the surveys of the three apps, the shared functions, D-235 and the 39 languages.
+
 #### Say why a formula has an error, and show its result while typed (T109) (#679)
 
 ##### What this changes
