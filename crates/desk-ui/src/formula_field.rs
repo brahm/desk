@@ -733,15 +733,15 @@ pub(crate) fn css() -> String {
 .formula-token.blank { font-weight: normal; padding-right: 7px; }
 .formula-token.blank label { min-height: 26px; }
 .formula-token.blank.optional label { opacity: var(--dim-opacity); }
-.formula-suggestions {
+.suggestions {
   padding: 3px;
   border-radius: 9px;
   background-color: var(--popover-bg-color);
   color: var(--popover-fg-color);
   box-shadow: 0 1px 5px 1px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
 }
-.formula-suggestions button { padding: 3px 9px; min-height: 0; }
-.formula-suggestions button.marked {
+.suggestions button { padding: 3px 9px; min-height: 0; }
+.suggestions button.marked {
   background-color: var(--accent-bg-color);
   color: var(--accent-fg-color);
 }

@@ -5263,6 +5263,9 @@ fn pxv_15_pxv_16_a_table_keeps_its_title_and_its_lock() {
             table.options.name_outline = true;
             table.options.freeze_rows = true;
             table.options.freeze_columns = true;
+            table.options.return_moves = Some(true);
+            table.options.last_cell_tab = Some(desk_model::table::LastCellTab::Wrap);
+            table.options.autocomplete = false;
             let id = edit.new_id();
             let mut object = desk_model::Object::new(
                 id,
@@ -5293,6 +5296,12 @@ fn pxv_15_pxv_16_a_table_keeps_its_title_and_its_lock() {
     assert!(table.options.show_name && table.options.name_centered && table.options.name_outline);
     // T055 (AC-17): so do the headers that stay in sight on a sheet.
     assert!(table.options.freeze_rows && table.options.freeze_columns);
+    // T075 and T076 (T074 AC-11): what Return and Tab do, and whether
+    // the values of the column are listed.
+    let last = Some(desk_model::table::LastCellTab::Wrap);
+    assert_eq!(table.options.return_moves, Some(true));
+    assert_eq!(table.options.last_cell_tab, last);
+    assert!(!table.options.autocomplete);
 }
 
 /// An ODT file with one of its streams changed by `edit`.

@@ -201,17 +201,36 @@ impl Default for TableStyle {
 }
 
 /// What Tab does in the last cell (TAB-08).
-#[derive(
-    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
-)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub enum LastCellTab {
-    /// Adds a row.
-    #[default]
+    /// Adds a row. An older file says `AddRow` also when nobody chose it.
+    #[serde(rename = "NewRow")]
     AddRow,
     /// Adds a column.
     AddColumn,
     /// Goes back to the first cell.
     Wrap,
+}
+
+/// Reads what Tab does in the last cell: nothing chosen when it is the
+/// `AddRow` of an older file.
+fn last_cell_tab<'de, D: serde::Deserializer<'de>>(
+    from: D,
+) -> Result<Option<LastCellTab>, D::Error> {
+    #[derive(serde::Deserialize)]
+    enum Kept {
+        AddRow,
+        NewRow,
+        AddColumn,
+        Wrap,
+    }
+    let kept: Option<Kept> = serde::Deserialize::deserialize(from)?;
+    Ok(match kept {
+        None | Some(Kept::AddRow) => None,
+        Some(Kept::NewRow) => Some(LastCellTab::AddRow),
+        Some(Kept::AddColumn) => Some(LastCellTab::AddColumn),
+        Some(Kept::Wrap) => Some(LastCellTab::Wrap),
+    })
 }
 
 /// The options of a table (TAB-08, TAB-12, TAB-17).
@@ -233,8 +252,11 @@ pub struct TableOptions {
     /// in the cell (TAB-08). None goes on a sheet and not elsewhere, as
     /// Numbers, Pages and Keynote 16.0 do.
     pub return_moves: Option<bool>,
-    /// What Tab does in the last cell.
-    pub last_cell_tab: LastCellTab,
+    /// What Tab does in the last cell of the table, or of a row for a new
+    /// column (TAB-08). None adds a column on a sheet and a row elsewhere, as
+    /// Numbers, Pages and Keynote 16.0 do.
+    #[serde(deserialize_with = "last_cell_tab")]
+    pub last_cell_tab: Option<LastCellTab>,
     /// Whether typing suggests values of the same column (TAB-17).
     pub autocomplete: bool,
     /// Whether the columns go from right to left: the first on the
@@ -260,7 +282,7 @@ impl Default for TableOptions {
             name_outline: false,
             repeat_headers: true,
             return_moves: None,
-            last_cell_tab: LastCellTab::AddRow,
+            last_cell_tab: None,
             autocomplete: true,
             right_to_left: false,
             fixed_rows: false,
@@ -1223,26 +1245,12 @@ impl<T: CellText> Table<T> {
         }
     }
 
-    /// All the values typed in a column of the body, for the suggestions
-    /// of typing (TAB-17), in order, without repeats.
-    pub fn column_texts(&self, col: u32) -> Vec<String> {
-        let mut out: Vec<String> = Vec::new();
-        for r in self.body_start()..self.body_end() {
-            if let Content::Text(t) = &self.cell(r, col).content {
-                let p = t.plain();
-                if !p.is_empty() && !out.contains(&p) {
-                    out.push(p);
-                }
-            }
-        }
-        out
-    }
-
-    /// The suggestion of typing for a cell: the one value of its column
-    /// that starts with what is typed, in any case (TAB-17).
-    pub fn suggestion(&self, row: u32, col: u32, typed: &str) -> Option<String> {
+    /// What is suggested while a cell is typed in: the texts of the body of
+    /// its column that start with what is typed, in any case, `most` of them at
+    /// most (TAB-17).
+    pub fn suggestions(&self, row: u32, col: u32, typed: &str, most: usize) -> Vec<String> {
         if !self.options.autocomplete || typed.is_empty() {
-            return None;
+            return Vec::new();
         }
         let lower = typed.to_lowercase();
         // The texts of the other cells of the column, by row: the list of
@@ -1257,16 +1265,17 @@ impl<T: CellText> Table<T> {
                 let t = t.plain();
                 if t.to_lowercase().starts_with(&lower)
                     && t.len() > typed.len()
+                    && !t.contains('\n')
                     && !found.contains(&t)
                 {
                     found.push(t);
+                    if found.len() == most {
+                        break;
+                    }
                 }
             }
         }
-        match found.as_slice() {
-            [one] => Some(one.clone()),
-            _ => None,
-        }
+        found
     }
 
     /// The objects in the lines of the cells, by cell, row by row, each
@@ -1379,6 +1388,33 @@ mod tests {
 
     fn t(rows: u32, cols: u32) -> Table<String> {
         Table::new(rows, cols)
+    }
+
+    #[test]
+    fn t074_an_older_file_says_nothing_of_the_last_tab() {
+        // T074 AC-11: older files name a row, chosen or not. The other two
+        // were chosen.
+        let read = |text: &str| {
+            let options: TableOptions = serde_json::from_str(text).unwrap();
+            options.last_cell_tab
+        };
+        assert_eq!(read(r#"{"last_cell_tab":"AddRow"}"#), None);
+        let column = read(r#"{"last_cell_tab":"AddColumn"}"#);
+        assert_eq!(column, Some(LastCellTab::AddColumn));
+        let first = read(r#"{"last_cell_tab":"Wrap"}"#);
+        assert_eq!(first, Some(LastCellTab::Wrap));
+        for chosen in [
+            None,
+            Some(LastCellTab::AddRow),
+            Some(LastCellTab::AddColumn),
+            Some(LastCellTab::Wrap),
+        ] {
+            let options = TableOptions {
+                last_cell_tab: chosen,
+                ..TableOptions::default()
+            };
+            assert_eq!(read(&serde_json::to_string(&options).unwrap()), chosen);
+        }
     }
 
     #[test]
@@ -1603,16 +1639,30 @@ mod tests {
         let mut table = t(4, 2);
         table.type_text(1, 1, "Maçã", &en);
         table.type_text(2, 1, "Banana", &en);
-        assert_eq!(table.suggestion(3, 1, "ma"), Some("Maçã".into()));
-        assert_eq!(table.suggestion(3, 1, "x"), None);
+        let found = |t: &Table<String>, row, typed| t.suggestions(row, 1, typed, 2).join(", ");
+        assert_eq!(found(&table, 3, "ma"), "Maçã");
+        assert_eq!(found(&table, 3, "x"), "");
         // An empty cell above: the suggestion still comes, from the row
         // below (review RV, batch 2). The cell typed in is not its own
         // suggestion.
         let mut other = t(4, 2);
         other.type_text(2, 1, "Maçã", &en);
-        assert_eq!(other.suggestion(1, 1, "ma"), Some("Maçã".into()));
-        assert_eq!(other.suggestion(2, 1, "ma"), None);
+        assert_eq!(found(&other, 1, "ma"), "Maçã");
+        assert_eq!(found(&other, 2, "ma"), "");
         table.options.autocomplete = false;
-        assert_eq!(table.suggestion(3, 1, "ma"), None);
+        assert_eq!(found(&table, 3, "ma"), "");
+        // Several, each once, and no more than what is asked for. A header
+        // and a text of several lines are none of them.
+        let mut long = t(9, 2);
+        for (row, text) in ["Li", "Lisbon", "Lima", "Lisbon", "Lille"]
+            .iter()
+            .enumerate()
+        {
+            long.type_text(row as u32, 1, text, &en);
+        }
+        assert_eq!(found(&long, 7, "li"), "Lisbon, Lima");
+        assert_eq!(long.suggestions(7, 1, "li", 9).len(), 3);
+        long.type_text(5, 1, "Lines\nof text", &en);
+        assert_eq!(found(&long, 7, "lin"), "");
     }
 }

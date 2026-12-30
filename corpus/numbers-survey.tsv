@@ -81,7 +81,7 @@ NS-0047	Edit	Paste Formula Results	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	Context
 NS-0048	Edit	Delete	-	In	NCEL-01 T080	mapped	C4	Delete with cells selected	same	test	-	T079-copy-of-cells AC-16
 NS-0049	Edit	Clear All	-	In	NCEL-01 T080	mapped	C4	Context menu of cells > Clear	moved	test	-	T079-copy-of-cells AC-16
 NS-0050	Edit	Duplicate Selection	Cmd-D	In	NOBJ-12 T172	mapped	C2	Context menu and Search Commands > Duplicate (Ctrl+D)	same	test	-	editing/copies.rs and tests/ui/tables.py
-NS-0051	Edit	Select All	Cmd-A	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
+NS-0051	Edit	Select All	Cmd-A	In	NTAB-13 T074	mapped	C4	Select All (Ctrl+A) with a cell selected, or with objects	same	test	-	T074-keys-of-cells AC-2
 NS-0052	Edit	Deselect All	Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Deselect All (Shift+Ctrl+A), in Search Commands	same	screen	-	-
 NS-0053	Edit	Select Parent	Cmd-Return	In	NTAB-13 T074	mapped	C4	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
 NS-0054	Edit	Remove Highlights and Comments	-	In	NCEL-11 T174	mapped	C3	Search Commands > Remove Highlights and Comments	by decision	test	-	The approved Edit actions draw no such item (D-151)
@@ -457,7 +457,7 @@ NS-0422	Format: Text (cell)	Horizontal alignment: automatic for the cell (text l
 NS-1747	Format: Text (cell)	Text direction: a button at the end of the row of the alignments	-	In	NGNM-08 T148	mapped	C4	Right to Left in the menu and in Search Commands	moved	test	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows once Numbers is reopened, in the Text tab of a cell. A click on it left the style of the cell marked as changed, with Update. The mockup draws no button for it (D-210)
 NS-0423	Format: Text (cell)	Indent: two buttons	-	In	NOBJ-04 T140	mapped	C4	Format pane > Text, with a table or cells selected > Alignment > Indent	same	test	-	B-317-text-of-cells AC-13 (D-210)
 NS-0424	Format: Text (cell)	Vertical alignment: top, middle, bottom	-	In	NCEL-02 T140	mapped	C3	Format pane > Text > Cell Text > Vertical Alignment	same	test	-	B-125 AC-27
-NS-0425	Format: Text (cell)	Wrap text in cell checkbox	-	In	NCEL-05 T083	mapped	C4	Format pane > Cell > Cells > Wrap Text in Cell, which does nothing yet	planned	rule	-	Numbers has it in the Text tab; Desk in the Cell tab
+NS-0425	Format: Text (cell)	Wrap text in cell checkbox	-	In	NCEL-05 T083	mapped	C4	Cell tab > Wrap Text in Cell	moved	test	-	B-317-text-of-cells AC-8: the row grows with the text, and with the switch off a text goes over the empty cells beside it. Numbers has it in the Text tab
 NS-0426	Format: Text (cell)	Spacing: the menu (1.0 Single, 1.2, 1.5, 2.0 Double) and Lines, Before Paragraph, After Paragraph	-	In	NOBJ-03 T140	mapped	C4	Format pane > Text, with a table or cells selected > Spacing	same	test	-	B-317-text-of-cells AC-13 (D-210)
 NS-0427	Format: Text (cell)	Layout: Text Inset	-	In	NOBJ-03 T140	mapped	C4	Format pane > Text, with a table or cells selected > Layout > Inside Margin	same	test	-	B-317-text-of-cells AC-13
 NS-0428	Format: Text (cell)	Layout: Indents; Tabs	-	In	NOBJ-03 T140	mapped	C4	Format pane > Text, with a table or cells selected > Indents, and Tab Stops	same	test	-	B-317-text-of-cells AC-13 (D-210)
@@ -694,7 +694,7 @@ NS-0638	Settings: General	The window has three tabs: General, Rulers, Auto-Corre
 NS-0639	Settings: General	For New Spreadsheets: Show Template Chooser or Use template, with Change Template…	-	In	NDOC-01 T021	mapped	C1	-	absent	screen	B-140	No such choice in the Preferences; it comes with the chooser (T020, T021)
 NS-0640	Settings: General	Default Zoom menu: 25%, 50%, 75%, 100%, 125%, 150%, 200%, 300%, 400%	-	In	NINT-04 T014 T018	mapped	B1	Preferences > Rulers > Default Zoom, 125%	same	test	-	Desk adds Automatic, which Pages has. A new window of Desk Tables opened at 100% with the setting at 125%: see the next row
 NS-0641	Settings: General	A new window opens at the Default Zoom	-	In	NINT-04 T014	mapped	B1	A new window opens at the Default Zoom	same	test	-	Automatic, which has no width of a page to fit, opens it at 100%
-NS-0642	Settings: General	Editing: Show suggestions when editing table cells	-	In	NCEL-02 T076	mapped	C4	Preferences > Editing > Show suggestions when editing cells	same	test	-	T103-formula-editor the suggestions of the earlier cells of a column follow the switch
+NS-0642	Settings: General	Editing: Show suggestions when editing table cells	-	In	NCEL-02 T076	mapped	C4	Preferences > Editing > Show suggestions when editing cells	same	test	-	T074-keys-of-cells AC-7 and AC-10
 NS-0643	Settings: General	Editing: Curves default to Bézier	-	In	NXVI-74 T161	added	C2	Preferences > General > Curves Default to Bézier	same	test	-	B-124-shapes-and-lines AC-37, AC-40
 NS-0644	Settings: General	Cell Reference: Use header names as labels	-	In	NFOR-10 T108	mapped	C4	Preferences > Editing > Use header names as labels	same	test	-	T103-formula-editor AC-13
 NS-0645	Settings: General	Adding Media: Paste YouTube and Vimeo links as web videos	-	Out	T165	-	-	-	out	rule	-	Online
@@ -1174,7 +1174,7 @@ NS-1118	Context menu: cell	Merge Cells, Unmerge Cells	-	In	NCEL-08 T062	mapped	C
 NS-1119	Context menu: cell	Magic Fill	-	Out	T077	-	-	-	out	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1120	Context menu: cell	Cut, Copy, Paste, Paste and Match Style, Clear All	-	In	NCEL-10 NCEL-01 T079 T080	mapped	C4	Context menu of cells > Cut, Copy, Paste, Paste Formula Results, Clear	by decision	test	-	T079-copy-of-cells AC-2, AC-7, AC-13 and AC-16. Paste and Match Style is in Search Commands. The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1121	Context menu: cell	Copy Snapshot	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
-NS-1122	Context menu: cell	Wrap Text	-	In	NCEL-05 T083	mapped	C4	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
+NS-1122	Context menu: cell	Wrap Text	-	In	NCEL-05 T083	mapped	C4	Cell tab > Wrap Text in Cell	by decision	test	-	The context menu of cells is that of mockup tables/66 (D-094)
 NS-1123	Context menu: cell	Add to Playground…	-	Out	T159	-	-	-	out	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1124	Context menu: cell	Take Photo, Scan Documents, Add Sketch from an iPhone; Services	-	NA	-	-	-	-	n/a	rule	-	Continuity Camera and the Services of macOS (D-005)
 NS-1125	Context menu: cell	A cell with a comment has no comment item in its context menu	-	In	NCEL-11 T092	mapped	C3	Add Comment, in the menu of cells	by decision	test	-	The menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
@@ -1360,7 +1360,7 @@ NS-1286	Guide: tables	Format dates, currency, and more	-	In	NCEL-12 NCEL-14 NCEL
 NS-1287	Guide: tables	Create a custom cell format	-	In	NCEL-19 NCEL-20 NCEL-21 T086	mapped	C4	Create Custom Format	same	test	-	B-122-cell-formats AC-13 to AC-16
 NS-1288	Guide: tables	Add checkboxes and other controls to cells	-	In	NCEL-18 NXVI-24 T088 T089	added	C4	Cell tab > Data Format, a click on the control and the keys	same	test	-	B-122-cell-formats AC-19 to AC-22 (D-225)
 NS-1289	Guide: tables	Format tables for bidirectional text	-	In	NGNM-08 NXVI-13 T071	added	C4	Table direction, and the direction of the text of a cell in the Text tab	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
-NS-1290	Guide: tables	Wrap text to fit in a cell	-	In	NCEL-05 T083	mapped	C4	-	planned	rule	-	-
+NS-1290	Guide: tables	Wrap text to fit in a cell	-	In	NCEL-05 T083	mapped	C4	Cell tab > Wrap Text in Cell	same	test	-	B-317-text-of-cells AC-8
 NS-1291	Guide: tables	Highlight cells	-	In	NCEL-06 NXVI-26 T090	added	C4	Cell tab > Conditional Highlighting	same	test	-	B-122-look-of-tables AC-1 to AC-9 (D-226)
 NS-1292	Guide: tables	Filter data	-	In	NTAB-25 NXVI-30 T097 T098 T099	added	T3	-	planned	rule	-	-
 NS-1293	Guide: tables	Alphabetize or sort data in a table	-	In	NTAB-24 T095 T096	mapped	C4 T3	-	planned	rule	-	-
@@ -1655,8 +1655,8 @@ NS-1581	Keys: Tables	Add a column to the left of the selected cells	Option-Left 
 NS-1582	Keys: Tables	Add or remove rows and columns with content	Option-drag in the bottom-right corner of the table	In	NTAB-07 NTAB-16 T057	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-11 (D-215)
 NS-1583	Keys: Tables	Delete selected rows	Option-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
 NS-1584	Keys: Tables	Delete selected columns	Ctrl-Cmd-Delete	In	NTAB-18 T057	mapped	C4	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
-NS-1585	Keys: Tables	Insert a row at the bottom of the table	Select a cell in the bottom row, then press Return	In	NTAB-14 NTAB-16 T075	mapped	C4	-	planned	rule	-	Return in the last row adds a row
-NS-1586	Keys: Tables	Insert a column on the right of the table	Select a cell in the right-most column, then press Tab	In	NTAB-14 NTAB-16 T075	mapped	C4	-	planned	rule	-	Tab in the last column adds a column
+NS-1585	Keys: Tables	Insert a row at the bottom of the table	Select a cell in the bottom row, then press Return	In	NTAB-14 NTAB-16 T075	mapped	C4	Return in the last row	same	test	-	T074-keys-of-cells AC-4
+NS-1586	Keys: Tables	Insert a column on the right of the table	Select a cell in the right-most column, then press Tab	In	NTAB-14 NTAB-16 T075	mapped	C4	Tab in the last column	same	test	-	T074-keys-of-cells AC-3
 NS-1587	Keys: Tables	Select an entire row or column	Click the table, then click the letter for the column or the number for the row	In	NTAB-07 NTAB-13 T074	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 NS-1588	Keys: Tables	Select all rows that intersect the current selection	Option-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Alt+Enter (D-214)
 NS-1589	Keys: Tables	Select all columns that intersect the current selection	Ctrl-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Shift+Alt+Enter (D-214)
@@ -1666,8 +1666,8 @@ NS-1592	Keys: Tables	Select additional cells	Shift-click	In	NTAB-13 NGNM-11 T074
 NS-1593	Keys: Tables	Select only body cells in a row or column	Double-click the letter for the column or the number for the row	In	NTAB-13 NGNM-11 T074	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 NS-1594	Keys: Tables	Stop the reordering of rows or columns	Press Esc while dragging	In	NTAB-17 T058	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
 NS-1595	Keys: Tables	Select a table from a cell selection	Cmd-Return	In	NTAB-13 T074	mapped	C4	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
-NS-1596	Keys: Tables	Select the first cell in a selected table	Option-Return	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
-NS-1597	Keys: Tables	Select all content in a table	Cmd-A	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
+NS-1596	Keys: Tables	Select the first cell in a selected table	Option-Return	In	NTAB-13 NGNM-11 T074	mapped	C4	Return with the table selected	by decision	test	-	T074-keys-of-cells AC-1. Alt+Return is Document Info in GNOME (D-214, D-233)
+NS-1597	Keys: Tables	Select all content in a table	Cmd-A	In	NTAB-13 NGNM-11 T074	mapped	C4	Ctrl+A with a cell selected	same	test	-	T074-keys-of-cells AC-2
 NS-1598	Keys: Tables	Delete the selected table, or the contents of selected cells	Delete	In	NCEL-01 NTAB-05 T051 T080	mapped	C4	Delete removes the table selected	same	test	-	The content of cells comes with phase T2
 NS-1599	Keys: Tables	Constrain the movement of the table and snap to guides	Shift-drag the table	In	NTAB-08 T171	mapped	C2	Shift+drag	same	test	-	Every object moves the same way (TAB-03)
 NS-1600	Keys: Tables	Replace the contents of the selected cell with the contents of the destination cell	Drag the selected cell to another cell	In	NCEL-10 T079	mapped	C4	A drag of the selected cells	same	test	-	T079-copy-of-cells AC-14 and AC-15
@@ -1675,8 +1675,8 @@ NS-1601	Keys: Tables	Copy the contents of the selected cell into the destination
 NS-1602	Keys: Tables	Copy cell style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	Ctrl+Alt+C	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 NS-1603	Keys: Tables	Paste cell style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	Ctrl+Alt+V	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 NS-1604	Keys: Tables	Paste and preserve the style of the destination cell	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	C4	Shift+Ctrl+V	same	test	-	T079-copy-of-cells AC-6
-NS-1605	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
-NS-1606	Keys: Tables	Edit a cell	Option-Return	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
+NS-1605	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	NTAB-13 NGNM-11 T074	mapped	C4	A click on a cell of the table selected, or a double click	same	test	-	A test on a page, a sheet and a slide
+NS-1606	Keys: Tables	Edit a cell	Option-Return	In	NCEL-01 T074	mapped	C4	F2, or a double click	by decision	test	-	T074-keys-of-cells AC-6. Alt+Return is Document Info in GNOME (D-214, D-233)
 NS-1607	Keys: Tables	Highlight the row and column for a cell	Press Option as you move over a cell	In	NXVI-19 T081	added	C4	Alt held as the pointer goes over a cell	same	test	-	B-122-rows-columns-bars AC-21
 NS-1608	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	NCEL-18 T088	mapped	C4	Space	same	test	-	B-122-cell-formats AC-22
 NS-1609	Keys: Tables	Select a value in a pop-up menu in a selected cell	Return or Space bar	In	NCEL-18 T088	mapped	C4	Return or Space, in the menu	same	screen	-	B-122-cell-formats AC-22: the menu of GTK
@@ -1715,7 +1715,7 @@ NS-1641	Keys: Tables	Select the first populated cell in the current row	Option-C
 NS-1642	Keys: Tables	Select the last populated cell in the current row	Option-Cmd-Right Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 NS-1643	Keys: Tables	Select the first populated cell in the current column	Option-Cmd-Up Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 NS-1644	Keys: Tables	Select the last populated cell in the current column	Option-Cmd-Down Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
-NS-1645	Keys: Tables	Select the table name	Shift-Tab	In	NTAB-09 T064	mapped	done	-	absent	code	B-136	With the table selected, Shift+Tab leaves the canvas; no key goes to the name of the table
+NS-1645	Keys: Tables	Select the table name	Shift-Tab	In	NTAB-09 T064	mapped	done	-	absent	code	B-136	With the table selected, Shift+Tab goes to the object before; no key goes to the name of the table
 NS-1646	Keys: Tables	Paste a formula result	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	Context menu of cells and Search Commands > Paste Formula Results	by decision	test	-	T079-copy-of-cells AC-7. It has no key of its own, as Shift+Ctrl+V is Paste and Match Style in GNOME (D-055). The guide lists this key twice
 NS-1647	Keys: Tables	Expand the current selection to include the first populated cell in the current row	Option-Shift-Cmd-Left Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 NS-1648	Keys: Tables	Expand the current selection to include the last populated cell in the current row	Option-Shift-Cmd-Right Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
@@ -1758,7 +1758,7 @@ NS-1677	Only in Numbers '09	Format > Advanced > Capture Table…: Name, and whet
 NS-1678	Only in Numbers '09	Format > Advanced > Manage Tables…: the list of the tables (Headers, Basic, Sums, Plain, Checklist, Sums Checklist and the captured ones), up, down and remove, and a double click to rename	-	In	NTAB-11 NMOD-02 T052	mapped	T2	-	planned	rule	-	Not in Numbers 16.0; read in Numbers '09 on the Lion VM and kept (D-002)
 NS-1679	Only in Numbers '09	Table > Split into Rows, Split into Columns: the cell alone is split in two halves, and the other cells span both; Split into Rows is inactive in a row too short	-	In	NCEL-08 T063	mapped	C4	Search Commands > Split into Rows, Split into Columns	moved	test	-	B-122-rows-columns-bars AC-20 (D-218)
 NS-1680	Only in Numbers '09	Preferences > General > Editing: Automatically move objects when tables resize, on at first	-	In	NTAB-15 T072	mapped	C4	-	planned	rule	-	Not in Numbers 16.0; read in Numbers '09 on the Lion VM and kept (D-002)
-NS-1681	Only in Numbers '09	Table inspector > Table Options: Return key moves to next cell, for each table, on at first	-	In	NTAB-14 NTAB-06 T075	mapped	C4	-	planned	rule	-	In Numbers 16.0 Return always goes to the cell below; in '09 it is a checkbox of the table and not a preference
+NS-1681	Only in Numbers '09	Table inspector > Table Options: Return key moves to next cell, for each table, on at first	-	In	NTAB-14 NTAB-06 T075	mapped	C4	Table tab > Typing > Return Moves to Next Cell, for each table	same	test	-	T074-keys-of-cells AC-6 and AC-11
 NS-1682	Only in Numbers '09	Preferences > General > Formulas: Show warnings when formulas reference empty cells, off at first	-	In	NFOR-08 T110	mapped	T2	-	planned	rule	-	Not in Numbers 16.0; read in Numbers '09 on the Lion VM and kept (D-002)
 NS-1683	Only in Numbers '09	Preferences > General > Currencies: Show complete list of currencies in Cells inspector	-	In	NCEL-14 T087	mapped	C4	Cell tab > Data Format > Currency, which always has the complete list	moved	test	-	B-122-cell-formats AC-4 (D-221)
 NS-1684	Only in Numbers '09	Preferences > General > Saving: Back up previous version when saving; Include preview in document by default; Save new documents as packages	-	In	NDOC-10 NDOC-07 T022 T024	mapped	C1	Every save keeps the version before it, and the file has its preview; there is no switch	by decision	test	-	Numbers 16.0 has none of the three switches: it saves by itself and keeps versions, as Desk does (NDOC-10). An ODF file is always one file (D-005)

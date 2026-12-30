@@ -46,7 +46,7 @@ impl Default for Suggestions {
     fn default() -> Self {
         let strip = gtk::Box::builder()
             .spacing(2)
-            .css_classes(["formula-suggestions"])
+            .css_classes(["suggestions"])
             .accessible_role(gtk::AccessibleRole::Toolbar)
             .visible(false)
             .build();

@@ -23,6 +23,15 @@ use gtk::{gdk, glib};
 use super::TextEditor;
 use super::objects::find;
 
+/// Where Tab started, while Tab alone moves the cell in focus.
+#[derive(Clone, Copy)]
+pub(super) struct Tabbed {
+    /// The table and the cell that Tab reached.
+    at: (NodeId, (u32, u32)),
+    /// The column where it started.
+    start: u32,
+}
+
 /// The cells selected in a table: the cell where the selection started
 /// and the one it reaches.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1134,14 +1143,17 @@ impl TextEditor {
             gdk::Key::Return | gdk::Key::KP_Enter => {
                 if shift {
                     Step::Up
-                } else if self.is_spreadsheet() {
-                    // On a sheet Return goes down, as in Numbers.
-                    Step::Down
+                } else if self.return_moves() {
+                    Step::Below
                 } else {
-                    // Return edits the cell; in the field it goes down.
                     self.edit_cell(None);
                     return true;
                 }
+            }
+            // As the spreadsheets of GNOME, where iWork has Option+Return.
+            gdk::Key::F2 if !shift => {
+                self.edit_cell(None);
+                return true;
             }
             gdk::Key::Escape => {
                 // Back to the table as an object.
@@ -1162,23 +1174,73 @@ impl TextEditor {
         true
     }
 
+    /// Whether Return goes to the next cell in the table selected.
+    fn return_moves(&self) -> bool {
+        let table = self.table_selection();
+        table.is_some_and(|(table, _)| table.return_moves(self.is_spreadsheet()))
+    }
+
+    /// Forgets where Tab started when another cell is selected or edited.
+    pub(super) fn forget_tabs(&self) {
+        let at = self.shown_cells().map(|cells| (cells.id, cells.focus));
+        let mut state = self.state.borrow_mut();
+        state.tabbed = state.tabbed.filter(|tabbed| Some(tabbed.at) == at);
+    }
+
     /// Moves the selected cell, or extends the selection, by the rules of
-    /// [`Table::step`] (TAB-08), adding a row or a column when Tab leaves
-    /// the last cell of a table that says so.
+    /// [`Table::step`] (TAB-08), adding a row or a column where they say so.
+    /// Return after Tab goes back to the column where Tab started, as in
+    /// Numbers (T074-keys-of-cells AC-5).
     pub(super) fn move_cells(&self, cells: CellSelection, step: Step, extend: bool) {
         let Some((table, _)) = self.table_selection() else {
             return;
         };
+        let on_sheet = self.is_spreadsheet();
+        let step = match step {
+            Step::Below if !table.return_moves(on_sheet) => Step::Down,
+            step => step,
+        };
         let cols = table.cols();
-        let at = match table.step(cells.focus, step) {
+        let tabbed = self.state.borrow().tabbed;
+        let start = match tabbed {
+            Some(tabbed) if tabbed.at == (cells.id, cells.focus) => tabbed.start.min(cols - 1),
+            _ => cells.focus.1,
+        };
+        let from = match step {
+            Step::Below => {
+                let span = table.span(cells.focus.0, cells.focus.1);
+                (span.row_end() - 1, start)
+            }
+            _ => cells.focus,
+        };
+        self.step_cells(&table, cells, step, from, extend);
+        if matches!(step, Step::Next | Step::Previous)
+            && let Some(cells) = self.selected_cells()
+        {
+            let at = (cells.id, cells.focus);
+            self.state.borrow_mut().tabbed = Some(Tabbed { at, start });
+        }
+    }
+
+    fn step_cells(
+        &self,
+        table: &Table,
+        cells: CellSelection,
+        step: Step,
+        from: (u32, u32),
+        extend: bool,
+    ) {
+        let cols = table.cols();
+        let at = match table.step(from, step, self.is_spreadsheet()) {
             Landing::Cell(r, c) => (r, c),
             Landing::AddRow => {
+                let col = if step == Step::Below { from.1 } else { 0 };
                 // A new row of the body, before the footer if there is one.
                 self.rearrange_table("Add Row", |table, cells| {
                     let at = table.body_end();
                     if table.insert_rows(at, 1).is_ok() {
-                        cells.anchor = (at, 0);
-                        cells.focus = (at, 0);
+                        cells.anchor = (at, col);
+                        cells.focus = (at, col);
                     }
                 });
                 return;

@@ -407,9 +407,9 @@ impl TableGroups {
         {
             let f = on_table(self, "Table Options", |this, t| {
                 t.options.last_cell_tab = match this.last_tab.selected() {
-                    1 => LastCellTab::AddColumn,
-                    2 => LastCellTab::Wrap,
-                    _ => LastCellTab::AddRow,
+                    1 => Some(LastCellTab::AddColumn),
+                    2 => Some(LastCellTab::Wrap),
+                    _ => Some(LastCellTab::AddRow),
                 };
             });
             self.last_tab.connect_selected_notify(move |_| f());
@@ -542,14 +542,11 @@ impl TableGroups {
             set_switch(row, on);
         }
         set_switch(&self.repeat_headers, table.options.repeat_headers);
-        let returns = table.options.return_moves;
-        set_switch(
-            &self.return_moves,
-            returns.unwrap_or(editor.is_spreadsheet()),
-        );
+        let on_sheet = editor.is_spreadsheet();
+        set_switch(&self.return_moves, table.return_moves(on_sheet));
         set_switch(&self.autocomplete, table.options.autocomplete);
         self.last_tab
-            .set_selected(match table.options.last_cell_tab {
+            .set_selected(match table.last_cell_tab(on_sheet) {
                 LastCellTab::AddRow => 0,
                 LastCellTab::AddColumn => 1,
                 LastCellTab::Wrap => 2,

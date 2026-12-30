@@ -28,10 +28,12 @@ pub(super) const TYPING: &str = "Typing";
 /// The cell whose text is being edited.
 pub(super) struct CellVisit {
     /// The cell before anything was typed in it.
-    was: Cell<RichText>,
+    pub(super) was: Cell<RichText>,
     /// Whether what is typed takes the place of what it held: the arrows
     /// then leave the cell.
     over: bool,
+    /// The text for which the values of the column were sent away.
+    pub(super) refused: Option<String>,
     /// What the layout shows of it.
     shown: Arc<EditedCell>,
 }
@@ -52,6 +54,7 @@ impl CellVisit {
         Some(Self {
             was,
             over: false,
+            refused: None,
             shown: Arc::new(EditedCell {
                 table: id,
                 cell: (row, col),
@@ -144,7 +147,7 @@ impl CellVisit {
     }
 }
 
-fn table_in(document: &Document, id: NodeId) -> Option<&Arc<Table>> {
+pub(super) fn table_in(document: &Document, id: NodeId) -> Option<&Arc<Table>> {
     match &document.objects().get(id)?.kind {
         ObjectKind::Table(table) => Some(table),
         _ => None,
@@ -216,7 +219,7 @@ pub(super) fn step_of(key: gdk::Key, shift: bool, rtl: bool) -> Option<Step> {
         gdk::Key::Left | gdk::Key::KP_Left => left,
         gdk::Key::Right | gdk::Key::KP_Right => right,
         gdk::Key::Return | gdk::Key::KP_Enter if shift => Step::Up,
-        gdk::Key::Return | gdk::Key::KP_Enter => Step::Down,
+        gdk::Key::Return | gdk::Key::KP_Enter => Step::Below,
         gdk::Key::Tab | gdk::Key::KP_Tab if shift => Step::Previous,
         gdk::Key::Tab | gdk::Key::KP_Tab => Step::Next,
         gdk::Key::ISO_Left_Tab => Step::Previous,
@@ -311,25 +314,16 @@ impl TextEditor {
     }
 
     /// Types in the text of the cell being edited, or of the document. The
-    /// first letter of a formula takes the cell to the field of formulas, and
-    /// at the end of the text the value of the column that starts with it
-    /// completes it (TAB-17).
+    /// first letter of a formula takes the cell to the field of formulas.
     pub(super) fn type_in_text(&self, text: &str) {
-        let (all, cell) = {
+        let all = {
             let state = self.state.borrow();
             let document = state.editor.document();
             let whole = (
                 text_nav::document_edge(document, false),
                 text_nav::document_edge(document, true),
             );
-            (
-                state.selection.ordered() == whole,
-                state.typed_cell().map(|visit| visit.shown.clone()),
-            )
-        };
-        let Some(cell) = cell else {
-            self.replace_selection("Typing", text);
-            return;
+            state.typed_cell().is_some() && state.selection.ordered() == whole
         };
         if all && text.starts_with('=') {
             self.leave_story(None);
@@ -337,33 +331,6 @@ impl TextEditor {
             return;
         }
         self.replace_selection("Typing", text);
-        let rest = {
-            let state = self.state.borrow();
-            let document = state.editor.document();
-            let end = text_nav::document_edge(document, true);
-            let one = document.body().len() == 1 && state.selection == Selection::cursor(end);
-            let main = Self::main_document(&state);
-            table_in(main, cell.table)
-                .zip(document.body().get(0))
-                .filter(|_| one)
-                .and_then(|(table, paragraph)| {
-                    let typed = paragraph.text();
-                    let (row, col) = cell.cell;
-                    let suggests = crate::preferences::get().cell_suggestions;
-                    let whole = suggests.then(|| table.suggestion(row, col, &typed))??;
-                    let rest = whole.chars().skip(typed.chars().count());
-                    Some((end, rest.collect::<String>()))
-                })
-                .filter(|(_, rest)| !rest.is_empty() && !rest.contains('\n'))
-        };
-        if let Some((from, rest)) = rest {
-            self.replace_selection("Typing", &rest);
-            let focus = self.selection().focus;
-            self.select(Selection {
-                anchor: from,
-                focus,
-            });
-        }
     }
 
     /// Answers a key while the text of a cell is edited: those that leave the
@@ -376,18 +343,29 @@ impl TextEditor {
                 return false;
             };
             let document = Self::main_document(&state);
-            let options = table_in(document, visit.shown.table).map(|table| &table.options);
-            let returns = options.and_then(|options| options.return_moves);
+            let on_sheet = document.is_spreadsheet();
+            let table = table_in(document, visit.shown.table);
             (
                 visit.over,
-                options.is_some_and(|options| options.right_to_left),
-                returns.unwrap_or(document.sheets().is_some()),
+                table.is_some_and(|table| table.options.right_to_left),
+                table.map_or(on_sheet, |table| table.return_moves(on_sheet)),
             )
         };
         let shift = modifiers.contains(gdk::ModifierType::SHIFT_MASK);
         let control = modifiers.contains(gdk::ModifierType::CONTROL_MASK);
         let alt = modifiers.contains(gdk::ModifierType::ALT_MASK);
         let free = !shift && !control && !alt;
+        if !control && !alt {
+            if self.value_key(key, shift) {
+                return true;
+            }
+            // Return then goes on where it leaves the cell.
+            let taken =
+                matches!(key, gdk::Key::Return | gdk::Key::KP_Enter) && self.take_marked_value();
+            if taken && !returns {
+                return true;
+            }
+        }
         match key {
             gdk::Key::Escape => self.close_cell_editor(false),
             gdk::Key::Return | gdk::Key::KP_Enter if alt && shift => {
@@ -413,9 +391,6 @@ impl TextEditor {
             {
                 self.leave_cell(step_of(key, shift, rtl));
             }
-            // Right accepts the word that completes the text, and the other
-            // arrows leave with it.
-            gdk::Key::Right | gdk::Key::KP_Right if !self.selection().is_empty() => return false,
             gdk::Key::Up
             | gdk::Key::KP_Up
             | gdk::Key::Down
@@ -539,7 +514,7 @@ pub(super) mod tests {
     use crate::preferences::{Preferences, with_changed};
 
     pub(in crate::editing) const NONE: gdk::ModifierType = gdk::ModifierType::empty();
-    const SHIFT: gdk::ModifierType = gdk::ModifierType::SHIFT_MASK;
+    pub(in crate::editing) const SHIFT: gdk::ModifierType = gdk::ModifierType::SHIFT_MASK;
     pub(in crate::editing) const CONTROL: gdk::ModifierType = gdk::ModifierType::CONTROL_MASK;
 
     /// Presses a key as the keyboard of the document does.
@@ -860,34 +835,6 @@ pub(super) mod tests {
             write(editor, "Feb");
             enter(editor, gdk::Key::Down);
             assert_eq!(cell(editor, id, 0, 1).content, Content::Text("Feb".into()));
-        });
-    }
-
-    #[test]
-    fn tab_17_the_value_of_the_column_completes_what_is_typed() {
-        with_table(|editor, id| {
-            write(editor, "Lisbon");
-            enter(editor, gdk::Key::Down);
-            write(editor, "li");
-            assert_eq!(editor.selected_text(), "sbon");
-            // Delete takes the rest away, and typing goes on.
-            editor.delete(false, false);
-            write(editor, "v");
-            enter(editor, gdk::Key::Down);
-            assert_eq!(cell(editor, id, 2, 1).content, Content::Text("liv".into()));
-            write(editor, "Lis");
-            assert_eq!(editor.selected_text(), "bon");
-            enter(editor, gdk::Key::Down);
-            assert_eq!(
-                cell(editor, id, 3, 1).content,
-                Content::Text("Lisbon".into())
-            );
-            // The Preferences may turn it off (NS-0642).
-            let off = |p: &mut crate::preferences::Preferences| p.cell_suggestions = false;
-            crate::preferences::with_changed(off, || {
-                write(editor, "Lis");
-                assert_eq!(editor.selected_text(), "");
-            });
         });
     }
 

@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Copy, paste and move cells with their formulas and look (T079, T080) (#682)
+
+##### What this changes
+
+Cells are copied with all they have, in the three apps. Before, a copy took only the values that they show.
+
+- Copy, Cut and Paste take the formulas, the data format, the rules, the fill, the lines, the comment, the link and the objects in the lines of a cell. The references of a formula move along, but not those with a $.
+- One cell copied goes in every cell selected. A table copied alone goes in the selected cells, and cells pasted with none selected make a table.
+- Paste and Match Style keeps the look of the cells pasted over. Paste Formula Results pastes the results in place of the formulas.
+- Insert Copied Rows and Insert Copied Columns make room for the cells copied.
+- Mark for Move and Move Marked Cells move cells to a place that is out of sight, as in iWork '09.
+- A drag moves the lines of the cells too, and a drag with Alt is now the same copy as Paste.
+- Text pasted in cells goes from the first one selected, also when they were selected from the last to the first.
+- An object pasted in a cell or in the text of a box did nothing on a sheet. That is fixed, with tests that failed first.
+
+##### Inventory rows and decisions
+
+- T079 and T080 are done.
+- 48 rows of the surveys have their result.
+
+##### Decisions assumed
+
+- D-237: several cells are not repeated over a larger selection. Paste over whole rows replaces them. Paste Formula Results has no key, as its key in iWork is Paste and Match Style in GNOME. Delete leaves the comment, and Cut takes it. A table made of pasted cells has no comments.
+
+##### How it was tested
+
+- Tests copy, paste, cut, clear, mark and move cells on a page, a sheet and a slide, each with Undo and Redo.
+- Tests of the engine check the references, the merged cells, the lines and the rows that a paste adds.
+- A comment pasted in another document is checked against one with the same identifier there.
+- The unit and widget tests of the workspace pass, the fuzz targets build, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. The other programs get the same text as before. What was copied stays in memory until the next copy.
+
+##### Left undone
+
+- The copy of cells between the three apps that keeps the formulas stays in phase X1, as B-014. Between them the cells go as values.
+- An object pasted in a cell as its picture (T082) and the keys of the cells (T074, T076) come next in phase C4.
+
+##### Records updated
+
+- The specification T079-copy-of-cells, the inventory, the surveys of the three apps, the shared functions, D-237 and the 39 languages.
+
 #### Show the functions beside a formula, with their help and arguments (T104, T115) (#681)
 
 ##### What this changes
