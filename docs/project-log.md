@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Go through the cells of a table by the keys of each app (T074, T076) (#683)
+
+##### What this changes
+
+The keys go through the cells of a table as in each app of iWork.
+
+- Return with a table selected selects its first cell in the three apps. Before, it did so on a sheet only.
+- Select All with cells selected takes all cells of the table.
+- Tab in the last column adds a column in Desk Tables. In Desk Writer and Desk Slides it goes to the next row, and in the last cell it adds a row.
+- Return in the last row adds a row, over the footer when there is one. After Tab it goes back to the column where Tab started.
+- While a cell is typed in, a list under it shows the values of its column that start in the same way. Tab, Shift+Tab and the arrows mark one, and Return or a click puts it in the cell. It takes the place of the one value that completed the text in the cell.
+- F2 edits a cell. The specification and the surveys said so since the formula editor, and no code answered the key.
+- The Table button and the samples of table styles wait for a page to be laid out before they turn to it, as the samples of shapes do.
+
+##### Inventory rows and decisions
+
+- T074, T075, T076 and S123 are done.
+- 42 rows of the surveys have their result.
+
+##### Decisions assumed
+
+- D-238: the guides give Tab in the last column two uses in Keynote, and Desk takes that of Pages. The row Tab in the Last Cell says Adds a Column for a new table of Desk Tables, where the approved picture has Adds a Row. No guide says that Return goes back to the column where Tab started. The list has eight values at most.
+
+##### How it was tested
+
+- Tests press each key on a page, a sheet and a slide, with a cell selected and with its text being edited.
+- Tests of the engine check the merged cells, the footer and the options of the table.
+- A test saves the three options of a table and opens the file again.
+- Another reads what Tab does from a file from before this change, which names a new row also when nobody chose it. The other two choices stay. The automatic review asked for it.
+- The unit and widget tests of the workspace pass, the fuzz targets build, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. Tab at the end of a row adds a column in Desk Tables, which who used it before may not expect. The Table tab changes that for a table.
+
+##### Left undone
+
+- Shift+Tab to the name of a table stays in phase T1, as B-136.
+- What Numbers does with one value alone in the list, and in the cells of a header, waits for a reading on the Mac.
+
+##### Records updated
+
+- The specification T074-keys-of-cells, the inventory, the surveys of the three apps, the shared functions, D-238 and the 39 languages.
+
 #### Copy, paste and move cells with their formulas and look (T079, T080) (#682)
 
 ##### What this changes

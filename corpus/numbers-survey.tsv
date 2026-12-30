@@ -1350,7 +1350,7 @@ NS-1276	Guide: tables	Change table grid colors	-	In	NCEL-09 NXVI-17 T065 T066	ad
 NS-1277	Guide: tables	Use table styles	-	In	NEST-01 NEST-02 NEST-03 NEST-06 T068	mapped	C4	Table Styles in the Table tab, with the menu of the style and of each sample	same	test	-	B-122-look-of-tables AC-25 to AC-31 (D-229)
 NS-1278	Guide: tables	Resize, move, or lock a table	-	In	NTAB-08 T061 T070	mapped	C4	The handles of the table, its bars, and Lock	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked; B-122-rows-columns-bars AC-10 and AC-11
 NS-1279	Guide: tables	Add text to tables	-	In	NCEL-01 NCEL-02 T074 T076	mapped	C4	-	planned	rule	-	-
-NS-1280	Guide: tables	Add objects to cells	-	In	NXVI-27 T082	added	C4	-	planned	rule	-	An image, a shape, a line, a chart or an equation pasted in a cell becomes its image fill; a shape with text pastes its text alone
+NS-1280	Guide: tables	Add objects to cells	-	In	NXVI-27 T082	added	C4	Edit > Paste with a cell selected	same	test	-	T082-objects-in-cells AC-1 to AC-5, on a sheet and on a slide
 NS-1281	Guide: tables	Add stock information	-	Out	T091	-	-	-	out	rule	-	-
 NS-1282	Guide: tables	Autofill cells	-	In	NCEL-04 T078	mapped	C4	On the page, around the table; Autofill Cells > Autofill With the Arrows, Ctrl+\	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 NS-1283	Guide: tables	Use Magic Fill	-	Out	T077	-	-	-	out	rule	-	-

@@ -148,7 +148,7 @@ pub(super) fn connection_marks(
 
 /// The size that a new picture takes, in points: a pixel to a point, or a
 /// PDF at its size, kept in proportion to fit `room`.
-fn picture_size(picture: &desk_model::Picture, room: (f64, f64)) -> (f64, f64) {
+pub(super) fn picture_size(picture: &desk_model::Picture, room: (f64, f64)) -> (f64, f64) {
     let (w, h) = (f64::from(picture.width()), f64::from(picture.height()));
     let fit = (room.0 / w).min(room.1 / h).min(1.0);
     (w * fit, h * fit)
