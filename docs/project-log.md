@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Edit formulas over their cell, with tokens and colors (T103) (#678)
+
+##### What this changes
+
+A formula is typed and changed in an editor over its cell, in the three apps, as in the approved mockups `tables/520` and `tables/524`.
+
+- The functions and the references of the formula are tokens with an arrow. The arrow of a reference preserves its row or its column, and the one of a function shows its help.
+- Each reference has a color, and the cells that it names have the same color in their table. They keep it while the cell of the formula is selected.
+- A click on a cell of any table puts it in the formula, and a drag puts a range. A letter or a number of the bars puts a whole column or row. Two dots change a range that is there.
+- Alt with the arrows does the same from the keyboard. Ctrl+K and Alt+K go through the ways to preserve a reference.
+- The formula bar of Desk Tables works: it shows and changes the content of the cell, with Cancel and Accept, and its first button goes to a cell or to a table.
+- A formula can be turned into text and a text into a formula.
+- Use Header Names as Labels and Show Suggestions When Editing Cells work in the Preferences of Desk Tables.
+- Save, Print and Export put the formula that is being typed in its cell first.
+
+It also corrects two faults that were there before. Text typed in an empty cell lost the bold and the color of the cell, since the text of a cell is typed in place. After Revert, what the document before had laid over the canvas stayed on it.
+
+##### Inventory rows and decisions
+
+- T103 and T108 stay started: the result while a formula is typed, the messages of its errors, and the rules of highlighting that look at another table come with the next piece.
+- B-240 is closed. B-137 keeps the count of the bottom bar and the quick formulas.
+
+##### Decisions assumed
+
+- D-233: a header that is typed is kept as its cells and shows as its name, a click adds with a plus or with the separator of a function, a press outside the tables saves, Undo goes back in the formula while it is edited, and Edit Cell as Formula has no key, as Ctrl+= is the zoom of GNOME.
+
+##### How it was tested
+
+- Tests in the engine and in the document, and tests of the editor on a page, a sheet and a slide: typing, the pointer, the keyboard, the formula bar, text to formula and back, and a formula of three thousand names.
+- The interface test of Desk Tables types in the formula bar and uses Go to Cell.
+- The editor was looked at on the screen in the three apps, beside its mockups.
+- The unit and widget tests of the workspace pass, the fuzz targets build, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Medium. The field that edited a formula is gone, and every press on the canvas asks first whether a formula is being edited.
+
+##### Left undone
+
+- The result at the foot, the messages of errors, the calculator, the browser of functions in the place of the Inspector, the quick formulas and the names of functions in other languages are the next pieces of part 8 of phase C4.
+- A formula shows 300 tokens at most. The names after them stay as text.
+
+##### Records updated
+
+- The specifications T103-formula-editor and T108-references, the inventory, the backlog, the three surveys, the table of components, D-233 and the 39 languages.
+
 #### Read other tables, whole columns and headers in formulas (T108) (#677)
 
 ##### What this changes
