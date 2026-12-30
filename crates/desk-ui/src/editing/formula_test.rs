@@ -78,7 +78,7 @@ fn middle(editor: &TextEditor, id: NodeId, (row, col): (u32, u32)) -> (usize, f3
     (page, placed.x + x + w / 2.0, placed.y + y + h / 2.0)
 }
 
-fn press(editor: &TextEditor, id: NodeId, cell: (u32, u32), shift: bool) {
+pub(super) fn press(editor: &TextEditor, id: NodeId, cell: (u32, u32), shift: bool) {
     let (page, x, y) = middle(editor, id, cell);
     assert!(editor.press_for_formula(page, x, y, shift));
 }
@@ -108,6 +108,7 @@ fn formula(editor: &TextEditor, id: NodeId, (row, col): (u32, u32)) -> String {
     }
 }
 
+// T103 AC-1, T103 AC-2, T103 AC-3, T103 AC-8, T103 AC-17.
 #[test]
 fn t103_a_formula_is_typed_with_tokens_on_every_surface() {
     on_two_tables(|editor, surface, prices, total| {
@@ -130,7 +131,7 @@ fn t103_a_formula_is_typed_with_tokens_on_every_surface() {
         let colors: Vec<usize> = (editing.field.tokens().iter())
             .filter_map(|token| match token.stands {
                 Stands::Reference(_, color) => Some(color),
-                Stands::Function(_) => None,
+                _ => None,
             })
             .collect();
         assert_eq!(colors, [0, 1, 0], "{surface}");
@@ -168,6 +169,7 @@ fn t103_a_formula_is_typed_with_tokens_on_every_surface() {
     });
 }
 
+// T103 AC-12.
 #[test]
 fn t103_nfor_12_the_pointer_puts_cells_in_the_formula() {
     on_two_tables(|editor, surface, prices, total| {
@@ -256,6 +258,7 @@ fn t103_nfor_12_the_pointer_puts_cells_in_the_formula() {
     });
 }
 
+// T103 AC-14, T103 AC-15, T103 AC-16.
 #[test]
 fn t103_the_keyboard_puts_cells_in_the_formula() {
     on_two_tables(|editor, surface, _, total| {
@@ -319,6 +322,38 @@ fn t103_the_keyboard_puts_cells_in_the_formula() {
     });
 }
 
+// T103 AC-9, T103 AC-10.
+#[test]
+fn t103_the_arrow_of_a_token_opens_its_menu() {
+    on_two_tables(|editor, surface, _, _| {
+        editor.edit_cell(Some("=SUM(B3:B4)+C3"));
+        editor.type_in_formula("+1");
+        let menu = |place: usize| {
+            let token = editor.formula_editor().unwrap().field.tokens()[place].clone();
+            editor.token_menu(&token).unwrap()
+        };
+        let sections = |place: usize| {
+            let menu = menu(place).downcast::<gtk::PopoverMenu>().unwrap();
+            menu.menu_model().unwrap().n_items()
+        };
+        assert_eq!((sections(1), sections(2)), (2, 1), "{surface}");
+        let choose = |place: usize, action: &str| {
+            menu(place).activate_action(action, None).unwrap();
+            while gtk::glib::MainContext::default().iteration(false) {}
+            text(editor)
+        };
+        let now = choose(2, "token.row0");
+        assert_eq!(now, "=SUM(B3:B4)+C$3+1", "{surface}");
+        let now = choose(1, "token.column1");
+        assert_eq!(now, "=SUM(B3:$B4)+C$3+1", "{surface}");
+        // That of a function is its help.
+        let help = menu(0).child().unwrap();
+        assert!(!help.is::<gtk::PopoverMenu>(), "{surface}");
+        editor.cancel_formula();
+    });
+}
+
+// T103 AC-4, T103 AC-5, T103 AC-6, T103 AC-18.
 #[test]
 fn t103_a_formula_becomes_text_and_text_a_formula() {
     on_two_tables(|editor, surface, _, total| {
@@ -356,6 +391,11 @@ fn t103_a_formula_becomes_text_and_text_a_formula() {
         assert_eq!(shown((1, 1)), Value::Number(5.0), "{surface}");
         editor.enter_in_cell("Rent");
         assert_eq!(shown((1, 1)), Value::Text("Rent".into()), "{surface}");
+        // What takes the document puts the formula in its cell first.
+        editor.edit_cell(Some("=7"));
+        editor.leave_cell_for_change();
+        assert_eq!(shown((1, 1)), Value::Number(7.0), "{surface}");
+        editor.enter_in_cell("Rent");
         // One with nothing in it leaves the cell as it was.
         editor.edit_cell(Some("="));
         editor.accept_formula();

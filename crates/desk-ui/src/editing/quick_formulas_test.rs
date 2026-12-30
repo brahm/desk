@@ -5,7 +5,7 @@
 //! slide (T105-quick-formulas).
 
 use desk_model::NodeId;
-use desk_model::table::Area;
+use desk_model::table::{Area, blanks, filled};
 
 use super::formula_test::{fill, on_two_tables};
 use super::surfaces_test::select_cells;
@@ -77,11 +77,9 @@ fn t105_a_quick_formula_goes_beside_the_cells() {
         select_cells(editor, total, (2, 2), (2, 2));
         editor.quick_formula("SUM");
         let field = editor.formula_editor().unwrap().field.clone();
-        assert_eq!(
-            (field.text(), field.selected()),
-            ("SUM()".into(), 4..4),
-            "{surface}"
-        );
+        let blank = blanks(&field.text()).remove(0);
+        assert_eq!(filled(&field.text()), "SUM()", "{surface}");
+        assert_eq!(field.selected(), blank.range, "{surface}");
         editor.cancel_formula();
         // A new formula, and a function that is not one of them.
         editor.new_formula();

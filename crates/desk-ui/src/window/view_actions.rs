@@ -292,9 +292,10 @@ impl DocumentWindow {
             }
         });
         let weak = Rc::downgrade(self);
-        self.nav_split.connect_show_sidebar_notify(move |_| {
+        self.nav_split.connect_show_sidebar_notify(move |split| {
             if let Some(this) = weak.upgrade() {
                 this.sync_nav();
+                this.focus_after(split);
             }
         });
 
@@ -311,9 +312,10 @@ impl DocumentWindow {
 
         // The sidebar also closes by itself on a narrow window.
         let weak = Rc::downgrade(self);
-        self.split.connect_show_sidebar_notify(move |_| {
+        self.split.connect_show_sidebar_notify(move |split| {
             if let Some(this) = weak.upgrade() {
                 this.sync_side();
+                this.focus_after(split);
             }
         });
         // The Inspector takes the width of what it shows, and the

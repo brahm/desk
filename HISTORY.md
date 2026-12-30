@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Put quick formulas beside the cells, and compute them at the foot (T105, T008) (#680)
 * Say why a formula has an error, and show its result while typed (T109) (#679)
 * Edit formulas over their cell, with tokens and colors (T103) (#678)
 * Read other tables, whole columns and headers in formulas (T108) (#677)

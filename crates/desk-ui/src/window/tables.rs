@@ -281,12 +281,13 @@ impl DocumentWindow {
         action.connect_activate(move |_, _| {
             let Some(this) = weak.upgrade() else { return };
             let Some(editor) = this.editor() else { return };
-            let window = this.window().clone().upcast::<gtk::Window>();
-            crate::function_browser::open(Some(&window), move |text| {
-                if !editor.type_in_formula(text) && editor.shown_cells().is_some() {
-                    editor.edit_cell(Some(&format!("={text}")));
-                }
-            });
+            if !editor.formula_open() {
+                editor.open_formula();
+            }
+            if editor.formula_open() {
+                this.show_side(true);
+                this.functions.focus();
+            }
         });
         self.actions.add_action(&action);
     }

@@ -11,13 +11,15 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_layout::PlacedObject;
 use desk_model::table::{
-    Area, Axis, CellRef, CellText, Content, Expr, FUNCTIONS, Formula, PieceKind, pieces,
+    Area, Axis, Blank, CellRef, CellText, Content, Expr, Formula, FunctionInfo, PieceKind, filled,
+    function, functions_of, masked, pieces,
 };
 use desk_model::{FormulaNames, NodeId, Table};
 use gtk::{gdk, gio, glib};
 
 use super::TextEditor;
 use super::cell_typing::step_of;
+use super::formula_functions::Suggestions;
 use super::keyboard::{NONBREAKING_SPACE, is_nonbreaking_space};
 use super::objects::find;
 use super::tables::{CellSelection, cells_rect, shows_cells, typed_link};
@@ -37,6 +39,9 @@ const MOST_TOKENS: usize = 300;
 
 /// The least width of the formula, in pixels.
 const LEAST: i32 = 60;
+
+/// How many frames GTK takes to lay out the formula in its new width.
+const LAID_OUT: u32 = 3;
 
 /// Cells that were put in the formula and can still change with the pointer or
 /// the keyboard.
@@ -63,8 +68,10 @@ impl Picked {
 
 /// The editor of formulas, over its cell.
 pub(crate) struct FormulaEditor {
-    layer: Layer,
+    pub(super) layer: Layer,
     pub(super) bar: gtk::Box,
+    /// The functions whose name starts with the one being typed.
+    pub(super) suggestions: Suggestions,
     pub(super) field: Rc<FormulaField>,
     cancel: gtk::Button,
     accept: gtk::Button,
@@ -74,6 +81,8 @@ pub(crate) struct FormulaEditor {
     was: RefCell<String>,
     /// How far the handle took it from its place, in pixels.
     moved: Cell<(f64, f64)>,
+    /// Whether its height is looked at once the text is laid out.
+    sizing: Cell<bool>,
     picked: RefCell<Option<Picked>>,
 }
 
@@ -146,7 +155,8 @@ fn next_way((row, column): (bool, bool), back: bool) -> (bool, bool) {
 /// operator, a comma or a parenthesis, and else a comma inside the parentheses
 /// of a function and a `+` elsewhere (AC-12).
 fn sign_before(text: &str, at: usize) -> &'static str {
-    let pieces = pieces(&text[..at]);
+    let text = masked(&text[..at]);
+    let pieces = pieces(&text);
     let mut functions = Vec::new();
     let mut ends = false;
     for piece in &pieces {
@@ -349,6 +359,7 @@ impl TextEditor {
         bar.append(&accept);
         let editor = Rc::new(FormulaEditor {
             layer: Layer::default(),
+            suggestions: Suggestions::default(),
             bar,
             field,
             cancel,
@@ -356,9 +367,11 @@ impl TextEditor {
             cell: Cell::default(),
             was: RefCell::default(),
             moved: Cell::default(),
+            sizing: Cell::default(),
             picked: RefCell::default(),
         });
         editor.layer.put(&editor.bar, 0.0, 0.0);
+        editor.layer.put(editor.suggestions.widget(), 0.0, 0.0);
         self.lay_over(editor.layer.clone());
         self.connect_formula(&editor, &handle);
         self.state.borrow_mut().formula_editor = Some(editor.clone());
@@ -367,6 +380,7 @@ impl TextEditor {
 
     fn connect_formula(&self, editor: &Rc<FormulaEditor>, handle: &gtk::Image) {
         let (read, menu, changed) = (self.downgrade(), self.downgrade(), self.downgrade());
+        let settled = self.downgrade();
         editor.field.connect(Answers {
             read: Box::new(move |text| {
                 read.upgrade()
@@ -377,6 +391,16 @@ impl TextEditor {
                 if let Some(this) = changed.upgrade() {
                     this.show_formula();
                     this.formula_changed();
+                }
+            }),
+            settled: Box::new(move |moved| {
+                if let Some(this) = settled.upgrade() {
+                    // The tokens take another room than what was typed.
+                    this.show_formula();
+                    // What is selected has a result and a help of its own.
+                    if moved && this.formula_open() {
+                        this.formula_changed();
+                    }
                 }
             }),
         });
@@ -462,7 +486,7 @@ impl TextEditor {
             let range = piece.range;
             Some(match piece.kind {
                 PieceKind::Function(name) => {
-                    FUNCTIONS.iter().find(|function| function.name == name)?;
+                    function(&name)?;
                     let written = text.get(range.clone())?.trim_end_matches('(').trim_end();
                     Token {
                         range: range.start..range.start + written.len(),
@@ -486,8 +510,21 @@ impl TextEditor {
                 _ => return None,
             })
         };
-        let tokens = pieces(text).into_iter().filter_map(token);
-        tokens.take(MOST_TOKENS).collect()
+        let mut tokens: Vec<Token> = (pieces(&masked(text)).into_iter())
+            .filter_map(token)
+            .take(MOST_TOKENS)
+            .collect();
+        let blank = |(blank, of): (Blank, Option<&'static FunctionInfo>)| Token {
+            range: blank.range,
+            label: blank.name,
+            stands: Stands::Blank {
+                function: of.map_or("", |of| of.name),
+                optional: blank.optional,
+            },
+        };
+        tokens.extend(functions_of(text).into_iter().map(blank).take(MOST_TOKENS));
+        tokens.sort_by_key(|token| token.range.start);
+        tokens
     }
 
     /// The references of a formula of a table, with the cells that they name
@@ -561,6 +598,7 @@ impl TextEditor {
         let Some((id, row, col)) = editor.cell.get() else {
             return;
         };
+        self.suggest_functions();
         let at = {
             let state = self.state.borrow();
             let cells = CellSelection {
@@ -579,6 +617,7 @@ impl TextEditor {
         });
         let Some((x, y, _, h)) = place else {
             editor.bar.set_visible(false);
+            editor.suggestions.widget().set_visible(false);
             return;
         };
         editor.bar.set_visible(true);
@@ -602,6 +641,47 @@ impl TextEditor {
         let x = inside(x + dx, wide, left, width);
         let y = inside(y + (h - tall) / 2.0 + dy, tall, top, height);
         editor.layer.move_(&editor.bar, x, y);
+        // Under the editor, or over it with no room there.
+        let strip = editor.suggestions.widget();
+        strip.set_visible(editor.suggestions.any());
+        let size = |side| f64::from(strip.measure(side, -1).1);
+        let high = size(gtk::Orientation::Vertical);
+        let under = y + tall + MARGIN;
+        let under = if under + high <= top + height {
+            under
+        } else {
+            y - high - MARGIN
+        };
+        let across = inside(x, size(gtk::Orientation::Horizontal), left, width);
+        editor.layer.move_(strip, across, under);
+        self.show_whole_formula(&editor);
+    }
+
+    /// Puts the editor again when its text took another height: GTK knows
+    /// that of a text only once it has laid it out in its new width.
+    fn show_whole_formula(&self, editor: &Rc<FormulaEditor>) {
+        if editor.sizing.replace(true) {
+            return;
+        }
+        let (this, held) = (self.downgrade(), Rc::downgrade(editor));
+        let frames = Cell::new(0);
+        editor.bar.add_tick_callback(move |bar, _| {
+            let Some((this, editor)) = this.upgrade().zip(held.upgrade()) else {
+                return glib::ControlFlow::Break;
+            };
+            frames.set(frames.get() + 1);
+            if frames.get() < LAID_OUT {
+                return glib::ControlFlow::Continue;
+            }
+            editor.sizing.set(false);
+            editor.field.widget().queue_resize();
+            let wide = bar.measure(gtk::Orientation::Horizontal, -1).1;
+            let tall = bar.measure(gtk::Orientation::Vertical, wide).1;
+            if tall != bar.height() {
+                this.show_formula();
+            }
+            glib::ControlFlow::Break
+        });
     }
 
     /// Takes the editor away, with what it shows on the cells.
@@ -609,6 +689,7 @@ impl TextEditor {
         editor.cell.set(None);
         *editor.picked.borrow_mut() = None;
         editor.bar.set_visible(false);
+        editor.suggestions.hide();
         self.show_read_cells();
     }
 
@@ -620,7 +701,7 @@ impl TextEditor {
         let Some((id, row, col)) = editor.cell.get() else {
             return;
         };
-        let text = editor.field.text();
+        let text = filled(&editor.field.text());
         let same = *editor.was.borrow() == text;
         self.hide_formula(&editor);
         if !same && self.selected_objects() == [id] {
@@ -668,7 +749,7 @@ impl TextEditor {
         let Some((id, row, col)) = editor.cell.get() else {
             return;
         };
-        let text = editor.field.text();
+        let text = filled(&editor.field.text());
         self.hide_formula(&editor);
         if self.selected_objects() == [id] {
             self.change_table("Convert Formula to Text", |table, _| {
@@ -777,8 +858,14 @@ impl TextEditor {
         editor.is_some()
     }
 
-    /// Types in the formula being edited, as the Function Browser does. Whether
-    /// one is.
+    /// Gives the keyboard to the formula being edited.
+    pub fn focus_formula(&self) {
+        if let Some(editor) = self.formula_editor() {
+            editor.field.widget().grab_focus();
+        }
+    }
+
+    /// Types in the formula being edited. Whether one is.
     pub fn type_in_formula(&self, text: &str) -> bool {
         let editor = self.formula_editor();
         if let Some(editor) = &editor {
@@ -829,12 +916,7 @@ impl TextEditor {
             Some(last) => editor.field.splice(last.range, &reference),
             None if !selected.is_empty() => editor.field.splice(selected, &reference),
             None => {
-                let sign = match sign_before(&editor.field.text(), selected.start) {
-                    // A decimal comma leaves the semicolon for the arguments
-                    // (PS-2597).
-                    "," if self.locale().decimal == ',' => ";",
-                    sign => sign,
-                };
+                let sign = self.sign_at(&editor.field.text(), selected.start);
                 let put = editor.field.splice(selected, &format!("{sign}{reference}"));
                 put.start + sign.len()..put.end
             }
@@ -847,6 +929,16 @@ impl TextEditor {
             ways,
         });
         editor.field.widget().grab_focus();
+    }
+
+    /// What a reference or a function needs before it at a place of a formula.
+    pub(super) fn sign_at(&self, text: &str, at: usize) -> &'static str {
+        match sign_before(text, at) {
+            // A decimal comma leaves the semicolon for the arguments
+            // (PS-2597).
+            "," if self.locale().decimal == ',' => ";",
+            sign => sign,
+        }
     }
 
     /// The cells that the keyboard and Shift go on from: those just put, or
@@ -997,6 +1089,9 @@ impl TextEditor {
             .get()
             .and_then(|(id, ..)| self.table_of(id))
             .is_some_and(|table| table.options.right_to_left);
+        if !control && !alt && self.function_key(&editor, key) {
+            return true;
+        }
         match key {
             gdk::Key::Escape => self.cancel_formula(),
             gdk::Key::Return | gdk::Key::KP_Enter if alt => {
@@ -1131,7 +1226,7 @@ impl TextEditor {
         })?;
         match token.stands.clone() {
             Stands::Reference(part, _) => Some((token, part)),
-            Stands::Function(_) => None,
+            Stands::Function(_) | Stands::Blank { .. } => None,
         }
     }
 
@@ -1203,14 +1298,19 @@ impl TextEditor {
         self.rewrite(editor, &token, &part);
     }
 
-    /// What the arrow of a token opens: the ways to preserve a reference, or
-    /// the help of a function (AC-9, AC-10).
-    fn token_menu(&self, token: &Token) -> Option<gtk::Popover> {
-        let (part, _) = match &token.stands {
-            Stands::Reference(part, color) => (part, color),
+    /// What the arrow of a token opens: the ways to preserve a reference, the
+    /// help of a function (AC-9, AC-10), or the values of an argument.
+    pub(super) fn token_menu(&self, token: &Token) -> Option<gtk::Popover> {
+        let part = match &token.stands {
+            Stands::Reference(part, _) => part,
             Stands::Function(name) => {
-                let function = FUNCTIONS.iter().find(|function| function.name == name)?;
-                return Some(help(function));
+                return Some(crate::functions_pane::popover(
+                    function(name)?,
+                    &self.locale(),
+                ));
+            }
+            Stands::Blank { function: of, .. } => {
+                return self.choices_menu(token, function(of)?);
             }
         };
         let mut part = part.clone();
@@ -1324,29 +1424,4 @@ fn cell_by_key(
     };
     let to = table.span(to.0.min(table.rows() - 1), to.1);
     Some((to.row, to.col))
-}
-
-/// The help of a function: how it is written and what it gives.
-fn help(function: &desk_model::table::FunctionInfo) -> gtk::Popover {
-    let line = |text: &str, class: &str| {
-        gtk::Label::builder()
-            .label(text)
-            .xalign(0.0)
-            .wrap(true)
-            .max_width_chars(40)
-            .css_classes([class])
-            .build()
-    };
-    let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(6)
-        .margin_start(6)
-        .margin_end(6)
-        .margin_top(6)
-        .margin_bottom(6)
-        .build();
-    content.append(&line(function.name, "heading"));
-    content.append(&line(&tr(function.summary), "body"));
-    content.append(&line(function.syntax, "monospace"));
-    gtk::Popover::builder().child(&content).build()
 }
