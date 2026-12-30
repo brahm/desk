@@ -858,6 +858,7 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
             tab_bar if tabs else None]
     if not narrow:
         kit.find('head.insert.shape').set_popover(objects.shapes_popover())
+        kit.find('head.insert.table').set_popover(cells.table_popover(app))
     if find:
         tops.append(find_bar(replace=find == 'replace'))
     if app == 'tables':

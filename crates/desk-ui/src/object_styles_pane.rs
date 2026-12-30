@@ -176,27 +176,8 @@ impl<S: Sampled> StylePicker<S> {
             // A drag moves a sample.
             .allow_mouse_drag(false)
             .build();
-        let dots = adw::CarouselIndicatorDots::builder()
-            .carousel(&pages)
-            .halign(gtk::Align::Center)
-            .visible(matches!(samples, Samples::Pages(_)))
-            .build();
-        let click = gtk::GestureClick::new();
-        let shown = pages.clone();
-        click.connect_released(move |click, _, x, _| {
-            let width = click.widget().map_or(1, |w| w.width()).max(1);
-            let part = (x / f64::from(width)).clamp(0.0, 0.999);
-            let part = if shown.direction() == gtk::TextDirection::Rtl {
-                0.999 - part
-            } else {
-                part
-            };
-            let page = (part * f64::from(shown.n_pages())) as u32;
-            if page < shown.n_pages() {
-                shown.scroll_to(&shown.nth_page(page), true);
-            }
-        });
-        dots.add_controller(click);
+        let dots = page_dots(&pages);
+        dots.set_visible(matches!(samples, Samples::Pages(_)));
         let root = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .spacing(6)
@@ -388,17 +369,46 @@ impl<S: Sampled> StylePicker<S> {
                 None => page.attach(&gtk::Label::new(None), column, line, 1, 1),
             }
         }
-        // The keyboard brings the page of what it reaches.
-        let focus = gtk::EventControllerFocus::new();
-        let pages = self.pages.downgrade();
-        focus.connect_enter(move |focus| {
-            if let (Some(pages), Some(page)) = (pages.upgrade(), focus.widget()) {
-                pages.scroll_to(&page, true);
-            }
-        });
-        page.add_controller(focus);
+        show_when_reached(&self.pages, &page);
         self.pages.append(&page);
     }
+}
+
+/// The dots of some pages, where a click shows the page of a dot.
+pub(crate) fn page_dots(pages: &adw::Carousel) -> adw::CarouselIndicatorDots {
+    let dots = adw::CarouselIndicatorDots::builder()
+        .carousel(pages)
+        .halign(gtk::Align::Center)
+        .build();
+    let click = gtk::GestureClick::new();
+    let shown = pages.clone();
+    click.connect_released(move |click, _, x, _| {
+        let width = click.widget().map_or(1, |w| w.width()).max(1);
+        let part = (x / f64::from(width)).clamp(0.0, 0.999);
+        let part = if shown.direction() == gtk::TextDirection::Rtl {
+            0.999 - part
+        } else {
+            part
+        };
+        let page = (part * f64::from(shown.n_pages())) as u32;
+        if page < shown.n_pages() {
+            shown.scroll_to(&shown.nth_page(page), true);
+        }
+    });
+    dots.add_controller(click);
+    dots
+}
+
+/// Brings a page to sight when the keyboard reaches something in it.
+pub(crate) fn show_when_reached(pages: &adw::Carousel, page: &impl IsA<gtk::Widget>) {
+    let focus = gtk::EventControllerFocus::new();
+    let pages = pages.downgrade();
+    focus.connect_enter(move |focus| {
+        if let (Some(pages), Some(page)) = (pages.upgrade(), focus.widget()) {
+            pages.scroll_to(&page, true);
+        }
+    });
+    page.add_controller(focus);
 }
 
 /// The button that makes a style of the selection.

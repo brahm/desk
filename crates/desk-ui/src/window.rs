@@ -4472,9 +4472,9 @@ impl DocumentWindow {
         });
         self.actions.add_action(&in_menu);
 
-        // The table styles of the document, drawn again each time the
-        // popover of the Table button opens; a click inserts a table of
-        // the style (PXV-14).
+        // The kinds of a new table in the styles of the document, drawn
+        // again each time the popover of the Table button opens; a click
+        // inserts one (PXV-14, T051).
         let holder = gtk::Box::new(gtk::Orientation::Vertical, 0);
         holder.set_margin_top(6);
         holder.set_margin_bottom(6);
@@ -4492,13 +4492,18 @@ impl DocumentWindow {
             }
             let weak_popover = popover.downgrade();
             let target = editor.clone();
-            let grid = crate::table_styles::grid(&editor.table_styles(), None, move |style| {
-                if let Some(popover) = weak_popover.upgrade() {
-                    popover.popdown();
-                }
-                target.insert_table_of(Some(style), None);
-            });
-            holder.append(&grid);
+            let document = editor.document();
+            let (styles, spreadsheet) = (document.table_styles(), document.is_spreadsheet());
+            holder.append(&crate::table_styles::new_tables(
+                styles,
+                spreadsheet,
+                move |style, kind| {
+                    if let Some(popover) = weak_popover.upgrade() {
+                        popover.popdown();
+                    }
+                    target.insert_table_of(Some(style), Some(kind));
+                },
+            ));
         });
 
         // The chart styles of the document, in the same way: a click

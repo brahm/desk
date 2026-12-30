@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Follow table styles, with their samples and menus (T068, T007) (#675)
 * Fill cells with gradients and pictures (TAB-22) (#674)
 * Set the lines of a table and of its cells (T065, T066, T067) (#673)
 * Highlight cells by rules (T090) (#672)
