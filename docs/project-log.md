@@ -4350,6 +4350,53 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Fill cells with gradients and pictures (TAB-22) (#674)
+
+##### What this changes
+
+The cells of a table take each kind of fill of iWork 16.0 in the three apps.
+
+- The group Fill of the Cell tab has No Fill, Color, Gradient, Advanced Gradient, Image and Tinted Image, with the same rows as the fill of an object.
+- No Fill now leaves nothing in a cell that the look of its table fills. Before, the fill of the table came back.
+- Cells whose fills differ show Different Values.
+- A gradient goes across its cell, and a picture is cut at the borders of the cell.
+- The gradients and the pictures of the cells in files of Pages, Numbers and Keynote now open whole. They were a gradient of two colors, or nothing.
+- A file of ODF keeps the fills. LibreOffice Writer shows the picture, and the first color of a gradient.
+- The Comment field leaves the Cell tab, as the approved mockup has it. The Comment command does the same.
+
+##### Inventory rows and decisions
+
+- The row TAB-22 of the matrix, with NTAB-10, NCEL-07 and KTAB-06, now has its tests (B-122).
+
+##### Decisions assumed
+
+- D-228: what No Fill does over the fill of the table, the color that a new fill starts with, and what other programs get.
+
+##### How it was tested
+
+- New tests give the cells each fill on a page, a sheet and a slide, with one step of Undo for each change.
+- A test draws a gradient and a large picture in two cells and reads the colors inside and around them.
+- A test saves the fills and reads them back, with what Desk keeps of the table and without it, and a tracked change gives back the picture that a cell had.
+- The files pass the schema of ODF 1.3, and LibreOffice drew one of them.
+- The Cell tab was compared on the screen with its mockup.
+- A test writes a book with a cell that has no fill, which came out black before.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. Tables of older files look the same. An older Desk opens a table with the new fills from the parts of the standard.
+
+##### Left undone
+
+- An object pasted in a cell, which becomes its picture in Numbers (T082, NXVI-27), goes from part 4 to part 9 of the same phase, C4.
+- LibreOffice Calc and Impress show no picture in a cell, whatever the file says.
+- The menu of table styles is the last piece of part 7 of C4 (T068, B-032, B-035, B-297).
+- The points of D-228 are still to be read on the Mac.
+
+##### Records updated
+
+- The specification, the extensions of ODF, the plan of the phase, the surveys of the three apps, and D-228.
+
 #### Set the lines of a table and of its cells (T065, T066, T067) (#673)
 
 ##### What this changes
