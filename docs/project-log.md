@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Show the functions beside a formula, with their help and arguments (T104, T115) (#681)
+
+##### What this changes
+
+While a formula is edited, the functions take the place of the Inspector in the three apps.
+
+- The pane has the categories, the last ten functions, a search and the help of each of the 348 functions: its arguments, their values, notes and an example that Desk computes there.
+- Insert Function puts a function in the formula with its arguments as places to fill. What is typed or a cell that is clicked takes the place of the one selected, and a comma goes to the next. An argument with few values lists them.
+- With two letters of a name typed, a strip under the editor suggests the functions that start with them, and Tab takes the one marked.
+- Function Browser, with Ctrl+Shift+F3, goes to the search of the pane. Search Commands finds it as Formulas and Functions Help too. The old dialog is gone.
+- The formula editor always has the size of its text. It could hide a line of a long formula, or stay too tall.
+- Typing over a selected name of a formula stopped the app. That is fixed, with a test that failed first.
+- The result at the foot showed an error for a formula that names the headers of another table. That is fixed too.
+- When a sidebar over the document closes in a narrow window, the keyboard goes back to the document.
+
+##### Inventory rows and decisions
+
+- T010, T103, T104, T115, S126 and W133 are done.
+- B-035 is closed, and B-349 is new.
+
+##### Decisions assumed
+
+- D-236: the help is in our own words, and an example that reads cells shows no result. A parenthesis after the name of a function puts its arguments, and what is left to fill does not go in the cell. The suggestions are five at most, in alphabetical order. A sidebar that is hidden stays hidden.
+
+##### How it was tested
+
+- Every example of the help is read by the engine, and those that need no cells are computed.
+- Tests of the editor put functions, go from an argument to the next and take a suggestion on a page, a sheet and a slide.
+- The interface test of Desk Tables finds a function in the pane, fills its argument and takes a suggestion.
+- The three apps were looked at on the screen beside the mockup, and Desk Tables in a narrow window too.
+- The unit and widget tests of the workspace pass, the fuzz targets build, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. The pane shows only while a formula is edited. A formula goes in its cell as before, without the places left to fill.
+
+##### Left undone
+
+- The names of the functions and their help in the language of the interface stay in phase C4 as B-349. They wait for the answer of the maker about the texts of LibreOffice.
+
+##### Records updated
+
+- The specification T104-functions-browser, the inventory, the backlog, the surveys of the three apps, the shared functions, the two manuals, D-236 and the 39 languages.
+
 #### Put quick formulas beside the cells, and compute them at the foot (T105, T008) (#680)
 
 ##### What this changes
