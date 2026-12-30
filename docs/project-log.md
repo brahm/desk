@@ -4348,6 +4348,54 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-30
+
+#### Highlight cells by rules (T090) (#672)
+
+##### What this changes
+
+The cells of a table can change their look by their value, in the three apps, with all the rules of iWork 16.0.
+
+- The Cell tab lists the rules of the selected cells. Add Rule opens Choose a Rule, with the tests of numbers, text, dates, lengths of time and of the cell itself.
+- A rule opens to its test, its values and its style: twelve ready looks, or letters and colors of its own.
+- A value can be typed or be that of a cell, which is clicked. The address moves along with each cell, and `$` keeps it.
+- Dates count from today: in this week, in the last 7 days, before 2 months from now.
+- A drag, or Alt with an arrow, puts the rules in order. Combine Rules, Select Cells with Matching Rules and Clear All Rules work on several cells.
+- Search Commands has Conditional Highlighting…, and the menu of the cells of Desk Tables has Show Highlighting Rules….
+- ODS files have each rule as a condition of the standard, and the conditions of LibreOffice open as rules.
+- The new texts are in the 39 languages.
+
+##### Inventory rows and decisions
+
+- T090 is done. S127 has its rules, and waits for the styles of tables.
+
+##### Decisions assumed
+
+- D-226: where the rules stand, which rule wins, what the times from today count, what a rule does with a value of another kind, and what ODF has no words for.
+
+##### How it was tested
+
+- New tests check each test of each kind, the dates around the end of a month and of a year, the pane on a page, a sheet and a slide, and one step of Undo for each change.
+- A new test adds a rule to several cells and checks that each keeps the rules it had. The automatic review found that a rule could lose the cell it names there, and the test failed before the fix.
+- LibreOffice drew a file with every rule and one with the same looks set by hand. The 16 pages are equal.
+- The files pass the schema of ODF 1.3, and the rules of files saved by older versions of Desk still open.
+- The pane was compared on the screen with the mockups 508 and 512.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. A table without rules is as before. An older Desk opens a table with the new rules from the parts of the standard.
+
+##### Left undone
+
+- Rules that name cells of another table, or cells by their headers, come with the formulas of part 8 of C4 (T108).
+- The ready looks of the rules on the slides of iWork '09 stay in part 9 of C4 (B-141).
+- The points of D-226 are still to be read on the Mac.
+
+##### Records updated
+
+- The specification, the extensions of ODF, the plan of C4, the inventory, the shared functions, the surveys of the three apps, and D-226.
+
 ### 2026-12-28
 
 #### Put checkboxes, stars, sliders and menus in cells (T088, T089) (#671)
