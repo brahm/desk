@@ -94,6 +94,9 @@ mod pointers;
 mod points;
 mod printing;
 mod proxies;
+mod quick_formulas;
+#[cfg(test)]
+mod quick_formulas_test;
 #[cfg(feature = "testing")]
 pub mod random;
 mod screen;
@@ -138,6 +141,7 @@ pub(crate) use page_setup::text_of;
 use pointer::Unit;
 pub use points::PointChange;
 pub(crate) use printing::pdf_target;
+pub use quick_formulas::DraggedCalculation;
 pub use sections::has_sections_clip;
 pub(crate) use speech::say;
 pub use table_looks::TableStylesInfo;
@@ -668,6 +672,7 @@ impl TextEditor {
         this.connect_keyboard();
         this.connect_pointer();
         this.connect_drop();
+        this.connect_calculation_drop();
         this.connect_input_method();
         this.start_blinking();
         this.show_link_addresses();

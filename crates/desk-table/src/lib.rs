@@ -31,6 +31,7 @@ mod nav;
 mod ops;
 mod pattern;
 mod picture;
+mod quick;
 mod results;
 mod stored;
 mod table;
@@ -57,6 +58,7 @@ pub use nav::{Landing, Step};
 pub use ops::{FillDirection, Split, TableKind};
 pub use pattern::{Fill, Pattern, PatternKind, Piece, Scale, Section, Space, Test};
 pub use picture::{Picture, PictureFormat, file_name, is_heif, is_svg};
+pub use quick::{CALCULATIONS, QUICK_FUNCTIONS, QuickPlaces, calculation, cells_text};
 pub use table::{
     Area, LastCellTab, LineChange, MAX_CELLS, MAX_HEADERS, MAX_INSET, Region, Table, TableError,
     TableOptions, TableStyle,

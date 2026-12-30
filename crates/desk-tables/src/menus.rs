@@ -76,7 +76,7 @@ pub(crate) fn insert_section() -> gio::Menu {
     let text = gio::Menu::new();
     text.append_submenu(
         Some(&trc("insert menu", "_Formula")),
-        &crate::bars::function_menu(),
+        &desk_ui::formula_menu(),
     );
     let objects = gio::Menu::new();
     objects.append_submenu(Some(&trc("insert menu", "Li_ne")), &desk_ui::line_menu());
@@ -207,7 +207,6 @@ mod tests {
             let menu = desk_ui::bar_menu(&crate::PROFILE, bar, "Total", false);
             add(&format!("{bar:?}"), menu);
         }
-        add("functions", crate::bars::function_menu());
         out
     }
 

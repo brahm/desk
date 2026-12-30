@@ -137,8 +137,8 @@ KS-0100	Insert	Web Video…	-	Out	S119	-	-	-	out	rule	-	-
 KS-0101	Insert	Live Video	-	In	KXVI-48 S120	added	S2	-	planned	rule	-	-
 KS-0102	Insert	Insert from iPhone or iPad > Take Photo, Scan Documents, Add Sketch	-	NA	S095	-	-	-	n/a	rule	-	Continuity Camera of Apple (D-005); the header of the submenu names the device
 KS-0103	Insert	Record Audio	-	In	KXVI-47 S118	added	C2	Insert > Record Audio…	same	test	-	B-124-media AC-15 to AC-19
-KS-0104	Insert	Formula > Sum, Average, Minimum, Maximum, Count, Product	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	Active with a cell of a table selected
-KS-0105	Insert	Formula > New Formula	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
+KS-0104	Insert	Formula > Sum, Average, Minimum, Maximum, Count, Product	-	In	KTAB-10 S126	mapped	C4	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1 to AC-7
+KS-0105	Insert	Formula > New Formula	-	In	KTAB-10 S126	mapped	C4	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1
 KS-0106	Insert	Equation…	Option-Cmd-E	In	KXVI-45 S113	added	C2	Insert > Equation… (Ctrl+Alt+E)	same	test	-	editing/equations.rs runs it on the three surfaces
 KS-0107	Insert	Choose…	Shift-Cmd-V	In	KOBJ-01 KOBJ-09 S095 S114	mapped	C2	Insert > Choose… (Ctrl+Alt+P)	same	test	-	The key follows GNOME, where Shift+Ctrl+V pastes with the style of the place (D-022)
 KS-0108	Slide	New Slide	Shift-Cmd-N	In	KSLD-01 S048	mapped	S1	Insert > New Slide and the + of the sidebar > Blank Slide (Ctrl+M)	same	screen	-	The key follows GNOME, where Shift+Ctrl+N opens a window (D-022); the slide is blank until the layouts come (S054)
@@ -301,7 +301,7 @@ KS-0264	Help	What's New in Keynote	-	In	KINT-18 S001	mapped	B1	-	absent	code	B-1
 KS-0265	Help	About Premium Features	-	Out	S187	-	-	-	out	rule	-	-
 KS-0266	Help	Service and Support	-	NA	-	-	-	-	n/a	rule	-	Opens Apple's support page
 KS-0267	Menus: by selection	Nothing selected: Undo, Redo, Cut, Copy, Delete, Clear All, Select Parent and Remove Highlights and Comments are inactive; Paste, Paste and Match Style, Duplicate Selection, Select All and Deselect All are active	-	In	KGNM-10 S001 S048	mapped	B1 S1	-	planned	rule	-	Desk hides or turns off a command where it does not apply (PXV-62 in Desk Writer)
-KS-0268	Menus: by selection	Nothing selected: Line Break, Column Break, Highlight and the seven items of Insert > Formula are inactive	-	In	KGNM-10 S001 S126	mapped	B1 C4	-	planned	rule	-	-
+KS-0268	Menus: by selection	Nothing selected: Line Break, Column Break, Highlight and the seven items of Insert > Formula are inactive	-	In	KGNM-10 S001 S126	mapped	B1 C4	The commands follow the selection	same	test	-	T105-quick-formulas AC-1; the breaks and Highlight are for text being written
 KS-0269	Menus: by selection	Nothing selected: Expand, Expand All, Collapse, Collapse All, Copy Guides and Paste Guides are inactive; the five items of Go To are inactive with one slide	-	In	KGNM-10 KSLD-04 S048	mapped	S1	-	planned	rule	-	-
 KS-0270	Menus: by selection	Nothing selected: in Format, the submenus open with their items inactive; Remove Watermarks, Copy Style, Paste Style, Copy Animation, Paste Animation, Conditional Highlighting…, Remove Link and Reapply Slide Layout to Slide are inactive	-	In	KGNM-10 S001 S085	mapped	C3	The commands of the text, Copy Style, Paste Style and Remove Link are off with nothing selected	same	test	-	b261_the_menus_of_a_sheet_and_a_slide_turn_on_and_off_as_iwork_does. Copy Animation and Paste Animation come in S3, Conditional Highlighting in C4 and Reapply Slide Layout in S1, with their rows; watermarks are out of scope
 KS-0271	Menus: by selection	Nothing selected: every item of Arrange is inactive; Align Objects and Distribute Objects open	-	In	KGNM-10 S001 S111	mapped	B1 C2	The same rules of the commands	same	test	-	B-168 AC-11

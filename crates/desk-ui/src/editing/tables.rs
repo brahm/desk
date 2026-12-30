@@ -584,7 +584,7 @@ impl TextEditor {
     /// history: tracked when `arrange` is given, which first rearranges
     /// the table without being tracked, as a paste adds the rows and
     /// columns it needs before it writes the cells (REV-05).
-    fn edit_table(
+    pub(super) fn edit_table(
         &self,
         name: &str,
         arrange: Option<impl FnOnce(&mut Table)>,

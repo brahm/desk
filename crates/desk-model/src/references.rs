@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use desk_table::{
     Area, Axis, Book, BookTable, CellRef, Content, Expr, Formula, LineChange, Locale, Names,
-    Reason, TableName, Values, now,
+    Reason, TableName, Values, calculation, cells_text, now,
 };
 
 use crate::sheets::same_name;
@@ -184,6 +184,23 @@ impl Document {
         let part = part.map(|part| self.typed_formula(id, part));
         let (book, at) = self.book_with(&table, Some(id));
         Some(book.result((at, row, col), part.as_deref(), now(), locale))
+    }
+
+    /// What the instant calculations named give for some cells of a table; none
+    /// for one that cannot compute them (T008, T105-quick-formulas AC-8).
+    pub fn calculations(
+        &self,
+        id: NodeId,
+        cells: &[Area],
+        names: &[String],
+    ) -> Vec<Option<String>> {
+        let tables = Tables::of(self);
+        let Some(at) = tables.place_of(id) else {
+            return vec![None; names.len()];
+        };
+        let cells: Vec<String> = cells.iter().map(cells_text).collect();
+        let formulas: Vec<String> = names.iter().map(|name| calculation(name, &cells)).collect();
+        (tables.book).calculations(at, &formulas, now(), &self.locale())
     }
 
     /// A formula typed in a table as the document keeps it: with the cells that

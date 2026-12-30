@@ -10,6 +10,7 @@ mod area;
 mod bars;
 mod inspector;
 mod menus;
+mod results;
 mod view;
 
 use std::path::Path;
@@ -159,9 +160,6 @@ const COMMANDS: &[Command] = &[
     ),
     Command::menu("win.move-item('next-sheet')", n_("Move to the _Next Sheet")),
     Command::menu("win.delete-item", n_("_Delete")),
-    // The commands of an action with a parameter, whose values name the
-    // items of the menus.
-    Command::menu("cell.function", n_("_Function")),
 ];
 
 /// The files of Desk Tables: OpenDocument spreadsheets (SF-13).

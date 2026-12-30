@@ -19,13 +19,15 @@ use crate::editing::TextEditor;
 use crate::object_styles_pane::{style_of_target, style_target};
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 60] = [
+pub(super) const TABLE_ACTIONS: [&str; 62] = [
     "insert-table",
     "insert-table-kind",
     "insert-chart",
     "insert-chart-kind",
     "edit-cell-as-formula",
     "formula-message",
+    "quick-formula",
+    "new-formula",
     "table-add-row-above",
     "table-add-row-below",
     "table-add-column-before",
@@ -114,7 +116,7 @@ type EditorAction = fn(&TextEditor);
 impl DocumentWindow {
     pub(super) fn add_table_actions(self: &Rc<Self>) {
         self.add_table_style_actions();
-        let simple: [(&str, EditorAction); 36] = [
+        let simple: [(&str, EditorAction); 37] = [
             ("copy-table-style", TextEditor::copy_table_style),
             ("paste-table-style", TextEditor::paste_table_style),
             ("create-table-style", TextEditor::create_table_style),
@@ -123,6 +125,7 @@ impl DocumentWindow {
             ("insert-chart", |e| e.insert_chart(ChartKind::Column)),
             ("edit-cell-as-formula", TextEditor::edit_as_formula),
             ("formula-message", TextEditor::show_formula_message),
+            ("new-formula", TextEditor::new_formula),
             ("table-add-row-above", |e| e.add_rows(false)),
             ("table-add-row-below", |e| e.add_rows(true)),
             ("table-autofill", |e| e.start_autofill()),
@@ -234,6 +237,15 @@ impl DocumentWindow {
             };
             if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
                 editor.insert_table_of(None, Some(kind));
+            }
+        });
+        self.actions.add_action(&action);
+        let weak = Rc::downgrade(self);
+        let action = gio::SimpleAction::new("quick-formula", Some(glib::VariantTy::STRING));
+        action.connect_activate(move |_, parameter| {
+            let editor = weak.upgrade().and_then(|this| this.editor());
+            if let Some((function, editor)) = parameter.and_then(|p| p.str()).zip(editor) {
+                editor.quick_formula(function);
             }
         });
         self.actions.add_action(&action);

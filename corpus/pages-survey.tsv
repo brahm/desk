@@ -191,12 +191,12 @@ PS-0162	Insert	Image Gallery	-	In	PXV-23 W111	Insert > Image Gallery	same	test	-
 PS-0163	Insert	Web Video…	-	Out	W118	-	out	rule	-	Online (YouTube, Vimeo)
 PS-0164	Insert	Insert from iPhone > Take Photo, Scan Documents, Add Sketch	-	NA	W108	-	n/a	rule	-	Continuity Camera (D-005)
 PS-0165	Insert	Record Audio	-	In	OBJ-18 W118	Insert > Record Audio…	same	test	-	-
-PS-0166	Insert	Formula > Sum	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
-PS-0167	Insert	Formula > Average	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
-PS-0168	Insert	Formula > Minimum	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
-PS-0169	Insert	Formula > Maximum	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
-PS-0170	Insert	Formula > Count	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
-PS-0171	Insert	Formula > Product	-	In	TAB-32 W133	-	absent	screen	B-122	No quick formula commands in Writer; formulas in its tables are Partial (W133, T2)
+PS-0166	Insert	Formula > Sum	-	In	TAB-32 W133	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1 to AC-7
+PS-0167	Insert	Formula > Average	-	In	TAB-32 W133	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1 to AC-7
+PS-0168	Insert	Formula > Minimum	-	In	TAB-32 W133	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1 to AC-7
+PS-0169	Insert	Formula > Maximum	-	In	TAB-32 W133	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1 to AC-7
+PS-0170	Insert	Formula > Count	-	In	TAB-32 W133	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1 to AC-7
+PS-0171	Insert	Formula > Product	-	In	TAB-32 W133	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1 to AC-7
 PS-0172	Insert	Formula > New Formula	-	In	TAB-32 W133	"=" typed in a cell	moved	test	-	Planned with formulas and functions (W133, T2)
 PS-0173	Insert	Equation…	Option-Cmd-E	In	PXV-22 W104	Insert > Equation… (Ctrl+Alt+E)	same	test	-	-
 PS-0174	Insert	EndNote Citation	Option-Shift-Cmd-E	Out	EST-24 W103	-	out	rule	-	-

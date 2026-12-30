@@ -232,7 +232,7 @@ fn shown(names: &mut FormulaNames<'_>, text: &str) -> String {
 }
 
 /// The table under a point of a page, unless something else covers it.
-fn table_at(objects: &[PlacedObject], x: f32, y: f32) -> Option<PlacedObject> {
+pub(super) fn table_at(objects: &[PlacedObject], x: f32, y: f32) -> Option<PlacedObject> {
     let on_top = objects
         .iter()
         .rev()

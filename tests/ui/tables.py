@@ -37,7 +37,7 @@ TIMEOUT = 20
 TITLE = "Untitled"
 # The buttons of the header bar of interface B, by their names (NINT-07).
 HEADER = ("Sidebar", "Insert", "Find", "Inspector", "Open Documents", "Main Menu")
-OBJECTS = ("Table", "Chart", "Text Box", "Shape", "Media", "Comment")
+OBJECTS = ("Insert Formula", "Table", "Chart", "Text Box", "Shape", "Media", "Comment")
 # The key symbols of the function keys the test presses.
 FUNCTION_KEYS = {"shift+F4": 0xFFC1, "F9": 0xFFC6, "F10": 0xFFC7, "shift+F10": 0xFFC7, "F11": 0xFFC8}
 # The switcher of the pages of the sidebar, named after the page shown.
@@ -184,16 +184,20 @@ def open_menus(app):
     return [n for n in walk(app) if n.get_role() == Atspi.Role.MENU and showing(n)]
 
 
-def open_sheet_menu(app, name):
-    """Opens the menu of a sheet with a secondary click on its toggle."""
+def click(node, button="1"):
+    """Clicks a widget of the window in its middle."""
     window = subprocess.run(
         ["xdotool", "search", "--name", TITLE], check=True, capture_output=True, text=True
     ).stdout.split()[0]
-    toggle = next(n for n in walk(app) if n.get_role() == Atspi.Role.RADIO_BUTTON and n.get_name() == name)
-    box = extents(toggle)
+    box = extents(node)
     # GTK counts from inside the borders of the window.
     x, y = box.x + box.width // 2 + 14, box.y + box.height // 2 + 14
-    subprocess.run(["xdotool", "mousemove", "--window", window, str(x), str(y), "click", "3"], check=True)
+    subprocess.run(["xdotool", "mousemove", "--window", window, str(x), str(y), "click", button], check=True)
+
+
+def open_sheet_menu(app, name):
+    """Opens the menu of a sheet with a secondary click on its toggle."""
+    click(next(n for n in walk(app) if n.get_role() == Atspi.Role.RADIO_BUTTON and n.get_name() == name), "3")
     wait_for("the menu of the sheet", lambda: open_menus(app))
 
 
@@ -281,7 +285,7 @@ def main():
         # The window of interface B (NINT-02, NINT-07).
         missing = [b for b in HEADER + OBJECTS if showing_named(app, b) is None]
         check(
-            "the header bar has Sidebar, Insert, the six objects, Find, the Inspector and the menu (T002, NINT-07)",
+            "the header bar has Sidebar, Insert, the seven objects, Find, the Inspector and the menu (T002, NINT-07)",
             not missing,
         )
         check(
@@ -323,10 +327,9 @@ def main():
         wait_for("the cell in focus in the formula bar", lambda: showing_named(app, "A1"))
         check("a new document starts in the first cell of its table", True)
         check("the switcher shows the sheet in view (NGNM-13)", sheet_in_view(app) == "Sheet 1 (1 of 1)")
-        check("the bottom bar counts the cells selected (NGNM-13)", showing_named(app, "1 cell"))
         check(
-            "and has the instant calculations for them (NINT-13)",
-            showing_named(app, "Instant Calculations"),
+            "the bottom bar has no calculations of one cell (NINT-13)",
+            showing_named(app, "Instant Calculations") is None,
         )
         press("Right")
         wait_for("B1 in the formula bar", lambda: showing_named(app, "B1"))
@@ -409,12 +412,42 @@ def main():
         check("Show Formula Message says why a formula has an error (T109)", True)
         press("Escape", "ctrl+z")
         wait_for("C4 once more", lambda: typed_in_bar() == "")
+
+        # The bar at the foot computes the selected cells, its menu chooses
+        # the functions, and Insert Formula puts one in the table.
+        press("Up", "Up", "Up", "Left", "shift+Down")
+        chips = lambda: showing_named(app, "Instant Calculations")
+        wait_for("the sum at the foot", lambda: chips() and showing_named(showing_named(chips(), "Sum"), "90"))
+        check("no median before it is chosen", showing_named(chips(), "Median") is None)
+        click(showing_named(app, "Choose the Functions"))
+        wait_for("the menu of the functions", lambda: open_menus(app))
+        press(*["Down"] * 7, "Return")
+        wait_for("the median at the foot", lambda: showing_named(chips(), "Median"))
+        check("the bar at the foot shows the functions chosen (T008, NS-0616)", True)
+        # T105 AC-12.
+        pane, bar = extents(showing_named(app, "Arrange")), extents(showing_named(app, "Formula Bar"))
+        check(
+            "the two bars go over and under the Inspector too (B-273)",
+            bar.x + bar.width > pane.x + pane.width
+            and bar.y + bar.height <= pane.y
+            and extents(showing_named(app, "Choose the Functions")).x > pane.x,
+        )
+        activate("quick-formula", "SUM")
+        # B1 is a header, which stays out of it.
+        wait_for("the sum under the cells", lambda: selected(app, "Sheet 1") == "Table 1, B3: 60")
+        check("a quick formula goes under the selected cells (T105)", True)
+        press("ctrl+z")
+        activate("go-to-cell")
+        wait_for("the dialog once more", lambda: showing_named(app, "Go to Cell"))
+        type_text("c4")
+        press("Return")
+        wait_for("C4 at last", lambda: selected(app, "Sheet 1") == "Table 1, C4: ")
         press("Up", "Up", "Up", "Left")
         press("ctrl+z", "ctrl+z")
         wait_for("the cells empty again", lambda: selected(app, "Sheet 1") == "Table 1, B1: ")
         press("shift+Down", "shift+Down")
         wait_for("a range in the formula bar", lambda: showing_named(app, "B1:B3"))
-        check("Shift and the arrows select a range of cells (NTAB-07)", showing_named(app, "3 cells"))
+        check("Shift and the arrows select a range of cells (NTAB-07)", True)
 
         # Alt and the arrows add as many rows and columns as are selected,
         # as in the other apps, and Ctrl+Z takes them back (TAB-10, NTAB-06,
@@ -482,7 +515,7 @@ def main():
 
         press("ctrl+shift+a")
         wait_for("nothing selected", lambda: showing_named(app, "B1:B3") is None)
-        check("Ctrl+Shift+A selects nothing (B-165 AC-11)", showing_named(app, "3 cells") is None)
+        check("Ctrl+Shift+A selects nothing (B-165 AC-11)", True)
         type_text("x")
         check("a key typed with nothing selected changes nothing (B-170)", not enabled("undo"))
 
@@ -703,8 +736,20 @@ def main():
         check("F10 opens the main menu (B-165 AC-11)", True)
 
         # A narrow window (NGNM-01).
+        activate("go-to-cell")
+        wait_for("the dialog Go to Cell", lambda: showing_named(app, "Go to Cell"))
+        type_text("b2")
+        press("Return")
+        wait_for("B2 in the formula bar", lambda: showing_named(app, "B2"))
+        press("shift+Down")
+        wait_for("the calculations of two cells", lambda: showing_named(app, "Choose the Functions"))
         resize(640, 600)
         wait_for("the objects to leave the header bar", lambda: showing_named(app, "Chart") is None)
+        # T105 AC-11.
+        check(
+            "and the calculations leave the bar at the foot (B-273)",
+            showing_named(app, "Choose the Functions") is None,
+        )
         # The breakpoint rebuilds the Insert button, so its buttons come
         # back a moment after the objects leave.
         # Open Documents leaves too, as in the shared window (D-070).

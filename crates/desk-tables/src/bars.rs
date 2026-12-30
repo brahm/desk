@@ -3,50 +3,22 @@
 
 //! The bars of Desk Tables around the canvas: the formula bar under the
 //! header bar, and the bottom bar with the sheet switcher, the button that
-//! adds a sheet and the instant calculations (NINT-04, NGNM-13, step 4 of
-//! window M+), and the zoom over the canvas.
-//!
-//! The results of the instant calculations stay off until the last piece of
-//! part 8 of phase C4 (NINT-13).
+//! adds a sheet and the results (NINT-04, NGNM-13, step 4 of window M+), and
+//! the zoom over the canvas.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use gtk::{gdk, gio, glib};
+use gtk::{gdk, glib};
 
 use desk_ui::TextEditor;
-use desk_ui::i18n::{tr, trn};
+use desk_ui::i18n::tr;
 
-use crate::PROFILE;
+use crate::results::Results;
 
-/// The functions of the Function button of the formula bar, and of the
-/// Insert menu.
-pub(crate) fn function_menu() -> gio::Menu {
-    let menu = gio::Menu::new();
-    let common = gio::Menu::new();
-    for (label, value) in [
-        (tr("_Sum"), "sum"),
-        (tr("_Average"), "average"),
-        (tr("_Minimum"), "min"),
-        (tr("Ma_ximum"), "max"),
-        (tr("_Count"), "count"),
-        (tr("_Product"), "product"),
-    ] {
-        let item = gio::MenuItem::new(Some(&label), None);
-        item.set_action_and_target_value(Some("cell.function"), Some(&value.to_variant()));
-        common.append_item(&item);
-    }
-    menu.append_section(None, &common);
-    let more = gio::Menu::new();
-    more.append_item(&PROFILE.item_as("win.function-browser", &tr("More _Functions…")));
-    menu.append_section(None, &more);
-    menu
-}
-
-/// The formula bar, under the header bar: the cell in focus, the Function
-/// button and the content of the cell, with Cancel and Accept while it is
-/// being changed (NFOR-06).
+/// The formula bar, under the header bar: the cell in focus and its content,
+/// with Cancel and Accept while it is being changed (NFOR-06).
 pub(super) struct FormulaBar {
     pub bar: gtk::Box,
     /// The cell in focus, such as "B2", or the table, with a menu that goes to
@@ -88,13 +60,6 @@ impl FormulaBar {
             .css_classes(["flat"])
             .build();
         bar.append(&reference);
-        let function = gtk::MenuButton::builder()
-            .icon_name("desk-function-symbolic")
-            .menu_model(&function_menu())
-            .tooltip_text(tr("Function"))
-            .build();
-        desk_ui::labelled(&function, &tr("Function"));
-        bar.append(&function);
         let source = gtk::Button::builder()
             .tooltip_text(tr("Go to the Cell of the Formula"))
             .css_classes(["desk-formula-source"])
@@ -277,15 +242,10 @@ impl FormulaBar {
     }
 }
 
-/// The names of the instant calculations, in their order (NINT-13).
-fn calculation_names() -> [String; 5] {
-    [tr("SUM"), tr("AVERAGE"), tr("MIN"), tr("MAX"), tr("COUNT")]
-}
-
 /// The bar at the bottom of window M+ (NGNM-13, step 4 of M+): the +
 /// button and the switcher of the sheets at the start, and at the end the
-/// instant calculations and the count of the cells selected (NINT-13). The
-/// zoom floats over the sheet, as in Desk Writer (NINT-04).
+/// results (NINT-13). The zoom floats over the sheet, as in Desk Writer
+/// (NINT-04).
 pub(super) struct BottomBar {
     pub bar: gtk::ActionBar,
     /// The zoom, in its pill over the sheet.
@@ -293,49 +253,9 @@ pub(super) struct BottomBar {
     pub zoom_pill: gtk::Box,
     /// The sheets, one toggle each, named by their index.
     pub sheets: adw::ToggleGroup,
-    /// The instant calculations of the cells selected.
-    pub calculations: gtk::Box,
-    pub count: gtk::Label,
-    result: Rc<FormulaResult>,
-}
-
-/// The result of the formula being edited, in the place of the calculations
-/// and of the count.
-struct FormulaResult {
-    chip: gtk::Box,
-    value: gtk::Label,
-    /// Whether it is about to be computed.
-    waits: Cell<bool>,
-}
-
-impl FormulaResult {
-    fn new() -> Rc<Self> {
-        let chip = gtk::Box::builder()
-            .spacing(5)
-            .css_classes(["desk-calc-chip"])
-            .visible(false)
-            .accessible_role(gtk::AccessibleRole::Group)
-            .build();
-        let name = tr("Formula Result");
-        desk_ui::labelled(&chip, &name);
-        chip.append(
-            &gtk::Label::builder()
-                .label(name.to_uppercase())
-                .css_classes(["caption", "dim-label"])
-                .build(),
-        );
-        let value = gtk::Label::builder()
-            .css_classes(["caption", "numeric"])
-            .ellipsize(gtk::pango::EllipsizeMode::End)
-            .max_width_chars(60)
-            .build();
-        chip.append(&value);
-        Rc::new(Self {
-            chip,
-            value,
-            waits: Cell::default(),
-        })
-    }
+    /// The instant calculations of the selected cells, or the result of the
+    /// formula being edited.
+    pub results: Rc<Results>,
 }
 
 impl BottomBar {
@@ -366,77 +286,15 @@ impl BottomBar {
             .hexpand(true)
             .build();
         bar.pack_start(&scroller);
-        let calculations = gtk::Box::builder()
-            .spacing(6)
-            .sensitive(false)
-            .accessible_role(gtk::AccessibleRole::Group)
-            .build();
-        desk_ui::labelled(&calculations, &tr("Instant Calculations"));
-        for name in calculation_names() {
-            let chip = gtk::Box::builder()
-                .spacing(5)
-                .css_classes(["desk-calc-chip"])
-                .build();
-            chip.append(
-                &gtk::Label::builder()
-                    .label(&name)
-                    .css_classes(["caption", "dim-label"])
-                    .build(),
-            );
-            chip.append(
-                &gtk::Label::builder()
-                    .label("–")
-                    .css_classes(["caption", "numeric"])
-                    .build(),
-            );
-            calculations.append(&chip);
-        }
-        let count = gtk::Label::builder()
-            .css_classes(["numeric", "caption", "dim-label"])
-            .margin_start(6)
-            .margin_end(6)
-            .build();
-        let result = FormulaResult::new();
-        let end = gtk::Box::builder().spacing(6).build();
-        end.append(&result.chip);
-        end.append(&calculations);
-        end.append(&count);
-        bar.pack_end(&end);
+        let results = Results::new();
+        bar.pack_end(&results.widget);
         Self {
             bar,
             zoom,
             zoom_pill,
             sheets,
-            calculations,
-            count,
-            result,
+            results,
         }
-    }
-
-    /// Shows the result of the formula being edited in the place of the
-    /// calculations, and those again when none is edited (NS-0620, NS-0733).
-    /// The changes that come together are computed once.
-    pub fn show_result(&self, editor: &TextEditor) {
-        let open = editor.formula_open();
-        self.result.chip.set_visible(open);
-        if !open {
-            return;
-        }
-        self.calculations.set_visible(false);
-        self.count.set_visible(false);
-        if self.result.waits.replace(true) {
-            return;
-        }
-        let (result, editor) = (self.result.clone(), editor.clone());
-        glib::idle_add_local_once(move || {
-            result.waits.set(false);
-            let text = match editor.formula_result() {
-                Some(Ok(text) | Err(text)) => text,
-                None => return,
-            };
-            result.value.set_label(&text);
-            result.value.set_tooltip_text(Some(&text));
-        });
     }
 
     /// Shows the sheets in the switcher, with the one in sight chosen. The
@@ -463,15 +321,6 @@ impl BottomBar {
             self.sheets.set_active_name(Some(&current));
         }
     }
-
-    /// Shows how many cells are selected, or nothing.
-    pub fn show_count(&self, cells: Option<u64>) {
-        let text = cells.map(cells_label).unwrap_or_default();
-        self.count.set_label(&text);
-        self.count.set_visible(cells.is_some());
-        // The calculations show with a selection of cells (NINT-13).
-        self.calculations.set_visible(cells.is_some());
-    }
 }
 
 /// "Despesas (2 de 4)": the sheet in sight and its place.
@@ -482,19 +331,12 @@ pub(super) fn position_label(name: &str, index: usize, count: usize) -> String {
         .replace("{count}", &count.to_string())
 }
 
-/// "6 células".
-pub(super) fn cells_label(cells: u64) -> String {
-    trn("{n} cell", "{n} cells", cells).replace("{n}", &desk_ui::grouped(cells as usize))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn ngnm_13_the_switcher_places_the_sheet_and_the_bar_counts_the_cells() {
+    fn ngnm_13_the_switcher_places_the_sheet() {
         assert_eq!(position_label("Despesas", 1, 4), "Despesas (2 of 4)");
-        assert_eq!(cells_label(1), "1 cell");
-        assert_eq!(cells_label(6), "6 cells");
     }
 }
