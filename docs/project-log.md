@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Offer the kinds of table in the Table button (T051) (#676)
+
+##### What this changes
+
+The Table button offers the kinds of table of iWork, in place of one picture for each style.
+
+- Each page of the popover is a table style, with a dot. Its pictures are a table with headers, a basic one, a plain one and one with sums.
+- Desk Tables has two more, with checkboxes in the first column.
+- A click puts a table of that kind in that style.
+- The three pictures 62 of the mockups are the ones that Brahm approved on 26 December.
+
+##### Inventory rows and decisions
+
+- T051 is done. S122 stays open for B-346, which is new.
+- D-230 is the approval of the picture.
+
+##### Decisions assumed
+
+- D-231: the pages are the first six styles of the document, and the style of new tables when it is another, whose page shows first.
+
+##### How it was tested
+
+- A new test counts the pages and the kinds, in a document and in a spreadsheet, and checks what a click on one inserts.
+- The commands that put each kind on a page, a sheet and a slide had their test already.
+- The popover was compared on the screen with its mockup in Desk Writer and Desk Tables, and a table inserted from it with the keyboard.
+- The tests of the workspace pass.
+
+##### Risk of merging
+
+- Low. Only the content of one popover changes.
+
+##### Left undone
+
+- Drawing a table with Alt and the Table button, of Keynote '09, goes to part 9 of the same phase C4 (B-346).
+
+##### Records updated
+
+- The specifications, the inventory, the backlog, the surveys of the three apps, the mockups, and D-230 and D-231.
+
 #### Follow table styles, with their samples and menus (T068, T007) (#675)
 
 ##### What this changes
