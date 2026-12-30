@@ -5191,6 +5191,11 @@ fn pxv_14_table_styles_are_kept_as_table_templates() {
             table.style.alternating = Some(desk_table::Rgba::rgb(0xee, 0xf4, 0xfa));
             table.style.font = "Noto Sans".into();
             table.style.font_size = 12_000;
+            // Each part has lines of its own (T065, AC-19).
+            for (line, width) in table.style.lines.each_mut().into_iter().zip(1..) {
+                line.border.width = 1_000 * width;
+            }
+            table.style.lines.outline.border.style = desk_table::LineStyle::Dashed;
             let id = edit.new_id();
             edit.add_object(desk_model::Object::new(
                 id,
@@ -5217,7 +5222,7 @@ fn pxv_14_table_styles_are_kept_as_table_templates() {
     let read = read_odt(&bytes).unwrap();
     // The styles of the library keep their identifiers; the others get
     // new ones.
-    let looks = |d: &Document| -> Vec<(String, desk_model::TableLook)> {
+    let looks = |d: &Document| -> Vec<(String, desk_model::table::TableStyle)> {
         d.table_styles()
             .iter()
             .map(|s| (s.name.to_string(), s.look.clone()))

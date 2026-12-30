@@ -5,7 +5,7 @@
 //! style, and Create Table Style. Copy and Paste Table Style are in
 //! `copied_looks.rs`.
 
-use desk_model::{StyleId, TableLook, TableStyleEntry};
+use desk_model::{StyleId, TableStyleEntry};
 
 use super::TextEditor;
 
@@ -18,8 +18,8 @@ impl TextEditor {
     /// The table style that the selected table looks like, if any.
     pub fn current_table_style(&self) -> Option<StyleId> {
         let (table, _) = self.table_shown(true)?;
-        let look = TableLook::of(&table);
-        self.document().table_styles().matching(&look).map(|s| s.id)
+        let document = self.document();
+        document.table_styles().matching(&table.style).map(|s| s.id)
     }
 
     /// Gives the selected table the look of a table style.
@@ -27,7 +27,7 @@ impl TextEditor {
         let Some(entry) = self.document().table_styles().get(style).cloned() else {
             return;
         };
-        self.rearrange_table("Table Style", |table, _| entry.look.apply_to(table));
+        self.rearrange_table("Table Style", |table, _| table.style = entry.look);
     }
 
     /// Adds a table style with the look of the selected table, after the

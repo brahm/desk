@@ -540,11 +540,11 @@ PS-0511	Table > Table	Table Options: Title checkbox	-	In	PXV-15	Title switch	sam
 PS-0512	Table > Table	Table Options: Caption checkbox	-	In	PXV-24	Table tab > Table: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 PS-0513	Table > Table	Headers & Footer: three menus (header rows, header columns, footer rows; 0 to 5)	-	In	TAB-12	Header Rows, Header Columns, Footer Rows	same	test	-	-
 PS-0514	Table > Table	Rows and Columns fields	-	In	TAB-10 TAB-11	Rows, Columns	same	test	-	-
-PS-0515	Table > Table	Table Font Size: smaller and bigger buttons	-	In	TAB-17	Table Font Size (pt)	same	test	-	A field in place of the two buttons
-PS-0516	Table > Table	Table Outline: line style, color, thickness	-	In	TAB-25	-	absent	screen	B-122	No control of the outline of the table; the Cell tab sets the borders of the selected cells
+PS-0515	Table > Table	Table Font Size: smaller and bigger buttons	-	In	TAB-17	Table tab > Appearance > Table Font Size	same	test	-	B-122-look-of-tables AC-14: a field with two buttons (D-227)
+PS-0516	Table > Table	Table Outline: line style, color, thickness	-	In	TAB-25	Table tab > Appearance > Outline, Outline Color and Outline Width	same	test	-	B-122-look-of-tables AC-14
 PS-0517	Table > Table	Outline Table Title checkbox	-	In	PXV-15	Outline Table Title switch	same	test	-	-
-PS-0518	Table > Table	Gridlines: five buttons (horizontal and vertical of the body, of the header column, of the header row, of the footer row)	-	In	TAB-04 TAB-25	-	absent	screen	B-122	-
-PS-0519	Table > Table	Alternating Row Color: checkbox and color	-	In	TAB-14	Alternating Row Color switch	differs	screen	B-122	A switch with no color of its own: the color comes from the table style
+PS-0518	Table > Table	Gridlines: five buttons (horizontal and vertical of the body, of the header column, of the header row, of the footer row)	-	In	TAB-04 TAB-25	Table tab > Appearance > Body, Header and Footer Gridlines, five buttons	same	test	-	B-122-look-of-tables AC-14
+PS-0519	Table > Table	Alternating Row Color: checkbox and color	-	In	TAB-14	Table tab > Appearance > Alternating Row Color and Alternate Color	same	test	-	B-122-look-of-tables AC-14
 PS-0520	Table > Table	Row & Column Size: Height with a Fit button	-	In	TAB-13	Table tab > Rows and Columns > Row Height, with Fit	same	test	-	B-122-rows-columns-bars AC-14
 PS-0521	Table > Table	Row & Column Size: Width with a Fit button	-	In	TAB-13	Table tab > Rows and Columns > Column Width, with Fit	same	test	-	B-122-rows-columns-bars AC-14
 PS-0522	Table > Table	Resize rows to fit cell contents checkbox	-	In	TAB-13	Table tab > Rows and Columns > Resize Rows to Fit Cell Contents	same	test	-	B-122-rows-columns-bars AC-15 (D-216)
@@ -557,9 +557,9 @@ PS-0528	Table > Table (Desk only)	Merge, Sort, Fill buttons	-	In	TAB-23 TAB-15 T
 PS-0529	Table > Cell	Data Format menu: Automatic, Number, Currency, Percentage, Fraction, Numeral System, Scientific, Text, Date & Time, Duration, Create Custom Format…	-	In	TAB-28 PXV-18	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
 PS-0530	Table > Cell	Data Format: the controls of each format (decimals, negative numbers, thousands separator, currency symbol, accounting style; date and time forms; units of the duration; accuracy of the fraction)	-	In	TAB-28	Cell tab > Data Format and the rows under it	same	test	-	B-122-cell-formats AC-2 to AC-8
 PS-0531	Table > Cell	Fill	-	In	TAB-22	Cell tab: Fill switch with its colour	same	code	-	Code (table_pane.rs) and the dump of the pane
-PS-0532	Table > Cell	Border: grid of 9 buttons to choose which borders	-	In	TAB-25	Borders menu: No Borders, All Borders, Outside Borders, Inside Borders, Top, Bottom, Left, Right Border	same	test	-	A menu in place of the grid
-PS-0533	Table > Cell	Border: Border Styles menu	-	In	TAB-25	-	absent	screen	B-122	-
-PS-0534	Table > Cell	Border: line style, color, thickness	-	In	TAB-25	Border Width	differs	screen	B-122	With All Borders chosen the pane still shows only the width: no line style and no color
+PS-0532	Table > Cell	Border: grid of 9 buttons to choose which borders	-	In	TAB-25	Cell tab > Border > Sides, nine buttons	same	test	-	B-122-look-of-tables AC-15
+PS-0533	Table > Cell	Border: Border Styles menu	-	In	TAB-25	Cell tab > Border > Border Style > Border Styles	same	test	-	B-122-look-of-tables AC-17: the borders selected are in the rows beside it (D-227)
+PS-0534	Table > Cell	Border: line style, color, thickness	-	In	TAB-25	Cell tab > Border > Border Style, Border Color and Border Width	same	test	-	B-122-look-of-tables AC-16
 PS-0535	Table > Cell	Conditional Highlighting… button	-	In	TAB-21	Cell tab > Conditional Highlighting, with Add Rule	moved	test	-	B-122-look-of-tables AC-1: the rules stand in the tab, with no pane and no Done, as mockup tables/508 draws them (D-205)
 PS-0536	Table > Cell (Desk only)	Wrap Text in Cell	-	In	TAB-20	Cell tab	moved	test	-	Pages has Wrap Text in the context menu and in Format > Table
 PS-0537	Table > Cell (Desk only)	Comment	-	In	TAB-27	Cell tab	same	test	-	-
@@ -1018,10 +1018,10 @@ PS-0989	Keys: Tables	Extend the selection to the first filled cell of the column
 PS-0990	Keys: Tables	Extend the selection to the last filled cell of the column	Option-Shift-Cmd-Down	In	TAB-07	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 PS-0991	Keys: Tables	Merge cells	Ctrl-Cmd-M	In	TAB-23	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
 PS-0992	Keys: Tables	Unmerge cells	Ctrl-Shift-Cmd-M	In	TAB-24	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
-PS-0993	Keys: Tables	Put or take the top border	Ctrl-Option-Cmd-Up	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
-PS-0994	Keys: Tables	Put or take the bottom border	Ctrl-Option-Cmd-Down	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
-PS-0995	Keys: Tables	Put or take the right border	Ctrl-Option-Cmd-Right	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
-PS-0996	Keys: Tables	Put or take the left border	Ctrl-Option-Cmd-Left	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
+PS-0993	Keys: Tables	Put or take the top border	Ctrl-Option-Cmd-Up	In	TAB-25	Alt+Shift+Up	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
+PS-0994	Keys: Tables	Put or take the bottom border	Ctrl-Option-Cmd-Down	In	TAB-25	Alt+Shift+Down	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
+PS-0995	Keys: Tables	Put or take the right border	Ctrl-Option-Cmd-Right	In	TAB-25	Alt+Shift+Right	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
+PS-0996	Keys: Tables	Put or take the left border	Ctrl-Option-Cmd-Left	In	TAB-25	Alt+Shift+Left	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
 PS-0997	Keys: Tables	Turn autofill on	Cmd-backslash	In	TAB-19	Autofill Cells > Autofill With the Arrows, Ctrl+\	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 PS-0998	Keys: Tables	Fill from the column before	Ctrl-Cmd-backslash	In	TAB-19	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Ctrl+Alt+\ (D-214)
 PS-0999	Keys: Tables	Fill from the row above	Option-Cmd-backslash	In	TAB-19	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Alt+\ (D-214)
@@ -1466,7 +1466,7 @@ PS-1437	Table > Cell > Data Format	Date & Time: Date, None and 21 forms	-	In	TAB
 PS-1438	Table > Cell > Data Format	Date & Time: Time, None and five forms (7 PM to 19:08:09)	-	In	TAB-28	Cell tab > Data Format > Date and Time	same	test	-	B-122-cell-formats AC-7 (D-221)
 PS-1439	Table > Cell > Data Format	Duration: Automatic or Custom; Style (0, 0w, 0 weeks)	-	In	TAB-28	Cell tab > Data Format > Units, Largest Unit, Smallest Unit and Style	same	test	-	B-122-cell-formats AC-8 (D-221)
 PS-1440	Table > Cell > Data Format	Duration, Custom: six unit buttons (wk, day, hr, min, s, ms) that choose the range	-	In	TAB-28	Cell tab > Data Format > Largest Unit and Smallest Unit	same	test	-	B-122-cell-formats AC-8 (D-221): two lists name the range, as mockup 505 draws (D-205)
-PS-1441	Table > Cell > Border	Border Styles menu: Recents, Selected Styles, Table Styles (six of the table style), Default Style, No Border	-	In	TAB-25	-	absent	screen	B-122	See the row of the Border Styles menu
+PS-1441	Table > Cell > Border	Border Styles menu: Recents, Selected Styles, Table Styles (six of the table style), Default Style, No Border	-	In	TAB-25	Cell tab > Border > Border Style > Border Styles	same	test	-	B-122-look-of-tables AC-17: the borders selected are in the rows beside it (D-227)
 PS-1442	Table > Cell > Conditional Highlighting	The pane changes to Conditional Highlighting, with Add Rule and Done	-	In	TAB-21	Cell tab > Conditional Highlighting, with Add Rule	moved	test	-	B-122-look-of-tables AC-1: the rules stand in the tab, with no pane and no Done, as mockup tables/508 draws them (D-205)
 PS-1443	Table > Cell > Conditional Highlighting	Choose a Rule, Number: equal, not equal, greater, greater or equal, less, less or equal, positive, negative, between, not between	-	In	TAB-21	Cell tab > Conditional Highlighting > Add Rule > Number	same	test	-	B-122-look-of-tables AC-3
 PS-1444	Table > Cell > Conditional Highlighting	Choose a Rule, Text: is, is not, starts with, does not start with, ends with, does not end with, contains, does not contain	-	In	TAB-21	Cell tab > Conditional Highlighting > Add Rule > Text	same	test	-	B-122-look-of-tables AC-3

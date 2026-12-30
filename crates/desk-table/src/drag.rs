@@ -26,7 +26,7 @@ fn carried<T: CellText>(cell: &Cell<T>, rows: i64, cols: i64) -> Cell<T> {
 impl<T: CellText> Table<T> {
     /// A new table with only the cells of `area`, in the style of this
     /// one, with the widths of their columns, the heights of their rows
-    /// and their lines, and the headers of this table that fall in it
+    /// and the lines of their own, and the headers of this table that fall in it
     /// (PXV-17).
     pub fn sub_table(&self, area: Area) -> Self {
         let area = self.clamped(area);
@@ -40,15 +40,8 @@ impl<T: CellText> Table<T> {
             // Taken out of the table, a cell is in none of its tracked
             // changes (REV-05).
             out.cell_mut(nr, nc).tracked = None;
-            out.set_h_border(nr, nc, self.h_border(r, c));
-            out.set_v_border(nr, nc, self.v_border(r, c));
-            if r + 1 == area.row_end() {
-                out.set_h_border(nr + 1, nc, self.h_border(r + 1, c));
-            }
-            if c + 1 == area.col_end() {
-                out.set_v_border(nr, nc + 1, self.v_border(r, c + 1));
-            }
         }
+        out.take_own_lines(self, area);
         for c in 0..area.cols {
             out.set_width(c, self.width(area.col + c));
         }
@@ -178,7 +171,7 @@ impl<T: CellText> Table<T> {
     }
 
     /// The part of `area` inside the table.
-    fn clamped(&self, area: Area) -> Area {
+    pub(crate) fn clamped(&self, area: Area) -> Area {
         let row = area.row.min(self.rows() - 1);
         let col = area.col.min(self.cols() - 1);
         Area {

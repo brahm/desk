@@ -425,16 +425,16 @@ KS-0388	Format: table	Table: Table Styles, six a page on two pages	-	In	KXVI-30 
 KS-0389	Format: table	Table: Table Options, with Title and Caption	-	In	KXVI-50 KXVI-43 S128 S108	added	C2	Table tab > Table: Title and Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0390	Format: table	Table: Headers & Footer, with header rows, header columns and footer rows	-	In	KTAB-04 S123	mapped	C4	Table tab > Headers and Footer > three fields	same	test	-	B-122-rows-columns-bars AC-16
 KS-0391	Format: table	Table: Rows and Columns, two counters	-	In	KTAB-05 S123	mapped	C4	Table tab > Rows and Columns > Rows, Columns	same	test	-	B-122-rows-columns-bars AC-14
-KS-0392	Format: table	Table: Table Font Size, smaller and larger	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
+KS-0392	Format: table	Table: Table Font Size, smaller and larger	-	In	KTAB-06 S125	mapped	C4	Table tab > Appearance > Table Font Size	same	test	-	B-122-look-of-tables AC-14: a field with two buttons (D-227)
 KS-0393	Format: table	Table: Table Outline, with a stroke, a colour and a width, and Outline Table Title	-	In	KTAB-06 KXVI-50 S128	added	C4	-	planned	rule	-	-
-KS-0394	Format: table	Table: Gridlines, five buttons	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
-KS-0395	Format: table	Table: Alternating Row Color	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
+KS-0394	Format: table	Table: Gridlines, five buttons	-	In	KTAB-06 S123	mapped	C4	Table tab > Appearance > Body, Header and Footer Gridlines, five buttons	same	test	-	B-122-look-of-tables AC-14
+KS-0395	Format: table	Table: Alternating Row Color	-	In	KTAB-06 S123	mapped	C4	Table tab > Appearance > Alternating Row Color and Alternate Color	same	test	-	B-122-look-of-tables AC-14
 KS-0396	Format: table	Table: Row & Column Size, with Height, Width and Fit	-	In	KTAB-06 S123	mapped	C4	Table tab > Rows and Columns > Row Height and Column Width, each with Fit	same	test	-	B-122-rows-columns-bars AC-14
 KS-0397	Format: table	Table: Resize rows to fit cell contents	-	In	KTAB-06 S123	mapped	C4	Table tab > Rows and Columns > Resize Rows to Fit Cell Contents	same	test	-	B-122-rows-columns-bars AC-15 (D-216)
 KS-0398	Format: table	Cell: Data Format, with Automatic, Number, Currency, Percentage, Fraction, Numeral System, Scientific, Text, Date & Time, Duration and Create Custom Format…	-	In	KTAB-09 S125	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
 KS-0399	Format: table	Cell: none of the control formats of Numbers (checkbox, star rating, slider, stepper, pop-up menu)	-	In	KTAB-09 S125	mapped	C4	Cell tab > Data Format, which has no controls on a slide	same	test	-	B-122-cell-formats AC-23 (D-225)
 KS-0400	Format: table	Cell: Fill	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
-KS-0401	Format: table	Cell: Border, with nine positions, Border Styles, a stroke, a colour and a width	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
+KS-0401	Format: table	Cell: Border, with nine positions, Border Styles, a stroke, a colour and a width	-	In	KTAB-06 S125	mapped	C4	Cell tab > Border > Sides, Border Style with Border Styles, Border Color and Border Width	same	test	-	B-122-look-of-tables AC-15 to AC-17
 KS-0402	Format: table	Cell: Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	Cell tab > Conditional Highlighting, with Add Rule	moved	test	-	B-122-look-of-tables AC-1: the rules stand in the tab, with no pane and no Done, as mockup tables/508 draws them (D-205)
 KS-0403	Format: table	Text: the paragraph style, Style and Layout, Font, the character style, Text Color, five alignment buttons with the automatic one of the cell, indent, vertical alignment, Wrap Text in Cell and Spacing	-	In	KTAB-06 KTXT-07 S125	mapped	C4	Format pane > Text, with a table or cells selected	same	test	-	B-317-text-of-cells AC-13 (D-210)
 KS-0404	Format: table	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 S110 S122	mapped	C2 C4	The Arrange tab, with Rotate, Flip and Constrain Proportions off	same	test	-	B-124 AC-7
@@ -994,7 +994,7 @@ KS-0957	Guide: tables	Add or remove rows and columns; Move rows and columns; Res
 KS-0958	Guide: tables	Merge or unmerge cells	-	In	KTAB-05 S124	mapped	C4	Context menu of the cells; Table tab > Rows and Columns > Cells	same	test	-	B-122-rows-columns-bars AC-1
 KS-0959	Guide: tables	Change the look of table text	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0960	Guide: tables	Show, hide, or edit a table title	-	In	KXVI-50 S128	added	C4	Table tab > Title and Name	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
-KS-0961	Guide: tables	Change table gridlines and colors	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
+KS-0961	Guide: tables	Change table gridlines and colors	-	In	KTAB-06 S123	mapped	C4	Table tab > Appearance > the gridlines and Alternating Row Color	same	test	-	B-122-look-of-tables AC-14
 KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C4	Table Styles: six on one page; Copy Style, Paste Style and Create Style	differs	test	B-122	The pages of the styles and the commands of a sample come with the tables, in C4
 KS-0963	Guide: tables	Resize, move, or lock a table	-	In	KTAB-06 S128	mapped	C4	The handles of the table, its bars, and Lock	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4	-	planned	rule	-	-
@@ -1305,10 +1305,10 @@ KS-1268	Keys: Tables	Expand the current selection to include the first populated
 KS-1269	Keys: Tables	Expand the current selection to include the last populated cell in the current column	Option-Shift-Cmd-Down Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 KS-1270	Keys: Tables	Merge selected cells	Ctrl-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
 KS-1271	Keys: Tables	Unmerge selected cells	Ctrl-Shift-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
-KS-1272	Keys: Tables	Add or remove the top border	Ctrl-Option-Cmd-Up Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
-KS-1273	Keys: Tables	Add or remove the bottom border	Ctrl-Option-Cmd-Down Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
-KS-1274	Keys: Tables	Add or remove the right border	Ctrl-Option-Cmd-Right Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
-KS-1275	Keys: Tables	Add or remove the left border	Ctrl-Option-Cmd-Left Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
+KS-1272	Keys: Tables	Add or remove the top border	Ctrl-Option-Cmd-Up Arrow	In	KTAB-06 S125	mapped	C4	Alt+Shift+Up	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
+KS-1273	Keys: Tables	Add or remove the bottom border	Ctrl-Option-Cmd-Down Arrow	In	KTAB-06 S125	mapped	C4	Alt+Shift+Down	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
+KS-1274	Keys: Tables	Add or remove the right border	Ctrl-Option-Cmd-Right Arrow	In	KTAB-06 S125	mapped	C4	Alt+Shift+Right	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
+KS-1275	Keys: Tables	Add or remove the left border	Ctrl-Option-Cmd-Left Arrow	In	KTAB-06 S125	mapped	C4	Alt+Shift+Left	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
 KS-1276	Keys: Tables	Turn on autofill mode	Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	On the page, around the table; Ctrl+\	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 KS-1277	Keys: Tables	Autofill from the column before	Ctrl-Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Ctrl+Alt+\ (D-214)
 KS-1278	Keys: Tables	Autofill from the row above	Option-Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Alt+\ (D-214)

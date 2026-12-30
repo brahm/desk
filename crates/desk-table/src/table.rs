@@ -9,6 +9,7 @@ use std::sync::Arc;
 use desk_formula::{Axis, Formula, Reorder};
 
 use crate::cell::{Cell, CellFill, CellText, Content, Rgba};
+use crate::lines::{Edge, Lines};
 use crate::merges::Merges;
 
 /// The most header rows, header columns or footer rows a table has
@@ -133,42 +134,6 @@ pub enum Region {
     Footer,
 }
 
-/// How a border line is drawn.
-#[derive(
-    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
-)]
-pub enum LineStyle {
-    /// Solid.
-    #[default]
-    Solid,
-    /// Dashed.
-    Dashed,
-    /// Dotted.
-    Dotted,
-}
-
-/// A border of a cell (TAB-25).
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
-pub struct Border {
-    /// The width, in thousandths of a point.
-    pub width: u32,
-    /// The color.
-    pub color: Rgba,
-    /// The style.
-    pub style: LineStyle,
-}
-
-impl Border {
-    /// A solid line.
-    pub const fn solid(width: u32, color: Rgba) -> Self {
-        Self {
-            width,
-            color,
-            style: LineStyle::Solid,
-        }
-    }
-}
-
 /// The look of the parts of a table (TAB-04, TAB-14).
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct TableStyle {
@@ -189,6 +154,24 @@ pub struct TableStyle {
     /// The room between the borders and the text, in thousandths of a
     /// point.
     pub padding: u32,
+    /// The lines. A file saved before they were here has those of each cell,
+    /// and [`Table::settle_lines`] finds these.
+    #[serde(default)]
+    pub lines: Lines,
+}
+
+impl TableStyle {
+    /// Whether tables with the two looks are drawn the same: lines that do
+    /// not show can be of other colors.
+    pub fn looks_like(&self, other: &Self) -> bool {
+        let lines = self.lines;
+        let drawn = |of: &Self| of.lines.each().map(crate::lines::Line::drawn);
+        let other_lines = Self {
+            lines,
+            ..other.clone()
+        };
+        drawn(self) == drawn(other) && *self == other_lines
+    }
 }
 
 /// The most room between the borders of a cell and its text.
@@ -205,6 +188,7 @@ impl Default for TableStyle {
             font: "Helvetica Neue".to_owned(),
             font_size: 10_000,
             padding: 4_000,
+            lines: Lines::default(),
         }
     }
 }
@@ -314,10 +298,10 @@ pub(crate) struct Row<T: CellText> {
     pub(crate) height: u32,
     /// The cells.
     pub(crate) cells: Vec<Cell<T>>,
-    /// The line above each cell.
-    pub(crate) above: Vec<Option<Border>>,
-    /// The line left of each cell, and right of the last.
-    pub(crate) left: Vec<Option<Border>>,
+    /// The side above each cell.
+    pub(crate) above: Vec<Edge>,
+    /// The side left of each cell, and right of the last.
+    pub(crate) left: Vec<Edge>,
 }
 
 /// A table. A copy shares the rows with the table it copies until one of
@@ -331,8 +315,8 @@ pub struct Table<T: CellText> {
     pub(crate) widths: Vec<u32>,
     /// The rows, each with a cell for each column.
     pub(crate) rows: Vec<Arc<Row<T>>>,
-    /// The line below each cell of the last row.
-    pub(crate) below: Vec<Option<Border>>,
+    /// The side below each cell of the last row.
+    pub(crate) below: Vec<Edge>,
     pub(crate) header_rows: u32,
     pub(crate) header_cols: u32,
     pub(crate) footer_rows: u32,
@@ -343,9 +327,6 @@ pub struct Table<T: CellText> {
     /// The options.
     pub options: TableOptions,
 }
-
-/// The default border of new tables: a thin gray line.
-pub const DEFAULT_BORDER: Border = Border::solid(1_000, Rgba::rgb(0xa6, 0xa6, 0xa6));
 
 impl<T: CellText> Table<T> {
     /// A table of empty cells, with one header row and one header column
@@ -358,14 +339,14 @@ impl<T: CellText> Table<T> {
         let row = Arc::new(Row {
             height: 20_000,
             cells: vec![Cell::default(); c],
-            above: vec![Some(DEFAULT_BORDER); c],
-            left: vec![Some(DEFAULT_BORDER); c + 1],
+            above: vec![Edge::Look; c],
+            left: vec![Edge::Look; c + 1],
         });
         Self {
             name: String::new(),
             widths: vec![72_000; c],
             rows: vec![row; rows as usize],
-            below: vec![Some(DEFAULT_BORDER); c],
+            below: vec![Edge::Look; c],
             header_rows: u32::from(rows > 1),
             header_cols: u32::from(cols > 1),
             footer_rows: 0,
@@ -663,67 +644,6 @@ impl<T: CellText> Table<T> {
         self.merges = Arc::new(Merges::new(&moved).unwrap_or_default());
     }
 
-    /// The line above a row (or below the last, for `row == rows`) over a
-    /// column.
-    pub fn h_border(&self, row: u32, col: u32) -> Option<Border> {
-        let lines = match self.rows.get(row as usize) {
-            Some(r) => &r.above,
-            None if row == self.rows() => &self.below,
-            None => return None,
-        };
-        lines.get(col as usize).copied().flatten()
-    }
-
-    /// The line left of a column (or right of the last) beside a row.
-    pub fn v_border(&self, row: u32, col: u32) -> Option<Border> {
-        let lines = &self.rows.get(row as usize)?.left;
-        lines.get(col as usize).copied().flatten()
-    }
-
-    /// Sets the line above a row over a column (TAB-25).
-    pub fn set_h_border(&mut self, row: u32, col: u32, border: Option<Border>) {
-        if col >= self.cols() || row > self.rows() || self.h_border(row, col) == border {
-            return;
-        }
-        let lines = if row == self.rows() {
-            &mut self.below
-        } else {
-            &mut self.row_mut(row).above
-        };
-        lines[col as usize] = border;
-    }
-
-    /// Sets the line left of a column beside a row (TAB-25).
-    pub fn set_v_border(&mut self, row: u32, col: u32, border: Option<Border>) {
-        if row < self.rows() && col <= self.cols() && self.v_border(row, col) != border {
-            self.row_mut(row).left[col as usize] = border;
-        }
-    }
-
-    /// Which borders of an area to set.
-    pub fn set_borders(&mut self, area: Area, which: BorderSet, border: Option<Border>) {
-        for (r, c) in area.cells().collect::<Vec<_>>() {
-            let top = r == area.row;
-            let bottom = r + 1 == area.row_end();
-            let left = c == area.col;
-            let right = c + 1 == area.col_end();
-            let outer = matches!(which, BorderSet::All | BorderSet::Outside);
-            let inner = matches!(which, BorderSet::All | BorderSet::Inside);
-            if (top && (outer || which == BorderSet::Top)) || (!top && inner) {
-                self.set_h_border(r, c, border);
-            }
-            if bottom && (outer || which == BorderSet::Bottom) {
-                self.set_h_border(r + 1, c, border);
-            }
-            if (left && (outer || which == BorderSet::Left)) || (!left && inner) {
-                self.set_v_border(r, c, border);
-            }
-            if right && (outer || which == BorderSet::Right) {
-                self.set_v_border(r, c + 1, border);
-            }
-        }
-    }
-
     /// Adds `count` rows before row `at` (`at == rows` adds them at the
     /// end), looking like the row before them, and moves the references
     /// of formulas (TAB-10). A body column whose cells above all hold the
@@ -742,9 +662,8 @@ impl<T: CellText> Table<T> {
             .collect();
         self.shift_formulas(Axis::Rows, at, i64::from(count));
         // The new rows take the lines and the height of the row they copy.
-        let above: Vec<Option<Border>> = (0..cols)
-            .map(|c| self.h_border(at.max(1).min(self.rows()), c))
-            .collect();
+        let lines = self.rows.get(at.max(1) as usize);
+        let above = lines.map_or(&self.below, |row| &row.above).clone();
         let left = self.rows[model_row as usize].left.clone();
         let height = self.height(model_row);
         let mut new_rows = Vec::with_capacity(count as usize);
@@ -1273,25 +1192,6 @@ impl<T: CellText> Table<T> {
     }
 }
 
-/// Which borders of an area a change sets (TAB-25).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum BorderSet {
-    /// Every line, outside and between the cells.
-    All,
-    /// The outline.
-    Outside,
-    /// The lines between the cells.
-    Inside,
-    /// The top line.
-    Top,
-    /// The bottom line.
-    Bottom,
-    /// The left line.
-    Left,
-    /// The right line.
-    Right,
-}
-
 /// Where merged cells that start at `start` and go over `len` rows or
 /// columns are once `count` are deleted from `at`: none when all of theirs
 /// are.
@@ -1307,8 +1207,8 @@ fn shrunk(start: u32, len: u32, at: u32, count: u32) -> Option<(u32, u32)> {
 }
 
 /// Repeats the line of a column `count` times before column `at`.
-fn repeat_line(lines: &mut Vec<Option<Border>>, model: u32, at: u32, count: u32) {
-    let line = lines.get(model as usize).copied().flatten();
+fn repeat_line(lines: &mut Vec<Edge>, model: u32, at: u32, count: u32) {
+    let line = lines.get(model as usize).copied().unwrap_or_default();
     let at = at as usize;
     lines.splice(at..at, std::iter::repeat_n(line, count as usize));
 }
@@ -1343,6 +1243,7 @@ fn copied_ref(
 mod tests {
     use super::*;
     use crate::Locale;
+    use crate::lines::{Border, BorderSet, DEFAULT_BORDER};
 
     fn t(rows: u32, cols: u32) -> Table<String> {
         Table::new(rows, cols)

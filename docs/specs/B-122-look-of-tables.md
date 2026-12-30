@@ -3,13 +3,17 @@
 
 # The look of tables
 
-Part 7 of [phase C4](../phases/C4.md): the rules that highlight cells, in the
-three apps. References: the surveys of the corpus read on the Mac (NS-0397 to
+Part 7 of [phase C4](../phases/C4.md): the rules that highlight cells, and the
+lines, the colors of the rows and the size of the text of a table, in the three
+apps. References for the rules: the surveys of the corpus read on the Mac (NS-0397 to
 NS-0413, NS-1291, PS-1442 to PS-1453, KS-0402, KS-0966), the guide of Numbers
 for Mac ("Use cell conditions"), the matrices of iWork '09 (NCEL-06, TAB-21,
 KTAB-08, NXVI-26), and the mockups [tables/508 and 512](../mockups/README.md)
-(D-205). Rows of the inventory: T090 and the rules of S127; of the backlog,
-B-122.
+(D-205). References for the lines: the surveys NS-0347 to NS-0351, NS-0394 to
+NS-0396, NS-1653 to NS-1656, PS-0515 to PS-0519, PS-0532 to PS-0534 and KS-0392 to
+KS-0401, the rows NXVI-15 to NXVI-21, NCEL-09 and NTAB-13 of the matrix, and the
+mockups of the Table and the Cell tab and tables/511. Rows of the inventory: T065,
+T066, T067, T090 and the rules of S127; of the backlog, B-122.
 
 ## Acceptance criteria
 
@@ -58,9 +62,43 @@ B-122.
   extension of the table. The cells of a file of another program take at most
   1,048,576 rules that name cells, so that a short file cannot fill the memory.
 
+### The lines, the colors of the rows and the size of the text
+
+- AC-13. The look of a table has its lines: the outline, those between the headers
+  or the footer and the body, the horizontal and the vertical ones of the body, and
+  those between the cells of the header rows, of the header columns and of the
+  footer rows. A cell shows them, or a border of its own in their
+  place. Added rows and columns, other headers and another table style leave the
+  cells the borders of their own.
+- AC-14. Appearance, in the Table tab, sets the font size, the outline with its
+  style, color and width, the outline of the title, the five kinds of gridlines
+  and the color of every other row. The outline is none, solid, dashed or dotted,
+  and takes the place of the borders that cells had there. A gridline that is
+  turned off comes back as it was. The text with a size of its own grows or
+  shrinks as much as the other.
+- AC-15. Sides, in the group Border of the Cell tab, has the nine buttons of
+  iWork: all, inside, outside, left, vertical inside, right, top, horizontal inside
+  and bottom. One of them is pressed. Those inside are off with one cell. In a
+  table with the columns from the right, left and right are as they are seen.
+- AC-16. Border Style, Border Color and Border Width change the borders that the
+  pressed button chooses, and nothing else. They say Different Values where these
+  borders differ. The color and the width are not there with No Border.
+- AC-17. Border Styles, the button beside Border Style, has the four borders used
+  last, those of the look of the table, Default Style, which takes away what the
+  cells have of their own, and No Border.
+- AC-18. Alt+Shift and an arrow, and four commands in Search Commands, take away
+  the border on that side when all the selected cells show it, and else draw it
+  as the one used last.
+- AC-19. The lines stay in a file of ODF. In a file that has the lines of each cell
+  alone, of another program or of an older Desk, the look takes the line that most
+  cells of each part have, and the other cells have theirs.
+- AC-20. All of it works in a table of a page, of a sheet and of a slide, and
+  each change is one step of Undo.
+
 ## Decided on the record
 
-D-226 has what no reading, guide or standard says.
+D-226 has what no reading, guide or standard says about the rules, and D-227
+about the lines.
 
 ## Not here
 

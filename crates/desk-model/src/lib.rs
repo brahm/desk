@@ -191,7 +191,7 @@ pub use style::{
     CharacterStyle, ParagraphStyle, Style, StyleFamily, StyleId, Styles, screen_font_size,
 };
 pub use styling::{CopiedStyle, Fragment, FragmentParagraph, Overrides};
-pub use table_style::{TableLook, TableStyleEntry, TableStyles};
+pub use table_style::{TableStyleEntry, TableStyles, set_table_font_size};
 pub use text::{LINE_BREAK, NO_BREAK_SPACE, Paragraph, Position, Run, TextFlow};
 pub use toc::{TocEntry, TocLevel, TocScope, TocSettings, tables_of_contents};
 pub use transaction::{Edit, Editor, MAX_UNDO, Signer, Tracker, Transaction, now};

@@ -65,9 +65,9 @@ T061	3.4 Tables: structure	Resize rows and columns	Equal	Equal in both	-	In	Done
 T062	3.4 Tables: structure	Merge cells	Equal	Equal in both	-	In	Done	-	C4	Merge Cells and Unmerge Cells, with their keys, in the three apps (B-122)
 T063	3.4 Tables: structure	Split cells	Only '09	'09, in the form of the 15	D-002	In	Done	-	C4	Split into Rows and Split into Columns, in Search Commands of the three apps (B-122)
 T064	3.4 Tables: structure	Table name	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found the name hidden in a new table and no key that goes to it (B-136)	done	Table name (NTAB-09)
-T065	3.4 Tables: structure	Table outline, grid and cell borders	Different	15.4	D-001	In	Started	-	C4	Borders per segment in the engine; the ready-made border styles of the 15 are missing
-T066	3.4 Tables: structure	Alternating colors	Equal	Equal in both	-	In	Started	-	C4	Alternating colors in the engine and in Writer
-T067	3.4 Tables: structure	Font size of the whole table	Only 15	15.4	D-001	In	Missing	-	C4	Increase and decrease the font of the whole table
+T065	3.4 Tables: structure	Table outline, grid and cell borders	Different	15.4	D-001	In	Done	-	C4	The outline and the gridlines are of the look of the table, and a cell can have borders of its own in their place, set by side in the Cell tab, with Border Styles and keys, in the three apps (B-122-look-of-tables AC-13 to AC-20, D-227)
+T066	3.4 Tables: structure	Alternating colors	Equal	Equal in both	-	In	Done	-	C4	Alternating Row Color with its color, in the Table tab of the three apps (B-122-look-of-tables AC-14)
+T067	3.4 Tables: structure	Font size of the whole table	Only 15	15.4	D-001	In	Done	-	C4	Table Font Size in the Table tab, which keeps the text with a size of its own as much larger or smaller (B-122-look-of-tables AC-14, D-227)
 T068	3.4 Tables: structure	Table styles	Different	15.4	D-001	In	Missing	-	C4	Table styles (phase 5)
 T069	3.4 Tables: structure	Copy and paste style	Equal	Equal in both	-	In	Done	-	done	One Copy Style and one Paste Style for the text, the objects, the cells and the charts, done with S085 (B-126)
 T070	3.4 Tables: structure	Lock table	Equal	Equal in both	-	In	Done	-	C4	A table is locked and unlocked as any object, and takes no change meanwhile (PXV-16)

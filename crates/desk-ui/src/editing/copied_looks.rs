@@ -8,10 +8,10 @@
 
 use std::cell::RefCell;
 
-use desk_model::table::{Area, Border, BorderSet};
+use desk_model::table::{Area, Border, BorderSet, TableStyle};
 use desk_model::{
     CellStyle, ChartStyle, CopiedStyle, GraphicStyle, Length, Object, ObjectKind, ObjectStyleKind,
-    Position, Story, StyleId, Table, TableLook, VerticalAlignment,
+    Position, Story, StyleId, Table, VerticalAlignment,
 };
 
 use super::TextEditor;
@@ -22,7 +22,7 @@ enum Copied {
     Text(Box<CopiedStyle>),
     Object(Box<ObjectLook>),
     Cell(Box<CellLook>),
-    Table(Box<TableLook>),
+    Table(Box<TableStyle>),
     Chart(Box<ChartStyle>),
 }
 
@@ -268,7 +268,7 @@ impl TextEditor {
     /// Takes the look of the whole table selected, for Paste Table Style.
     pub fn copy_table_style(&self) {
         if let Some((table, _)) = self.table_selection() {
-            self.keep_look(Copied::Table(Box::new(TableLook::of(&table))));
+            self.keep_look(Copied::Table(Box::new(table.style.clone())));
         }
     }
 
@@ -280,7 +280,7 @@ impl TextEditor {
     /// Gives the selected table the look copied from another.
     pub fn paste_table_style(&self) {
         if let Some(Copied::Table(look)) = COPIED.with(|c| c.borrow().clone()) {
-            self.rearrange_table("Paste Table Style", |table, _| look.apply_to(table));
+            self.rearrange_table("Paste Table Style", |table, _| table.style = *look);
         }
     }
 

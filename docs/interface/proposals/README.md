@@ -88,6 +88,7 @@ the generator, their id starts with `proprio.`.
 | Bars of a table: the letters of the columns and the numbers of the rows around a table whose cells are selected, with a round button at each corner and three dots on the cells, drawn on the page; what they do is also in a menu, in the Inspector or in the command search for the keyboard and for screen readers, but for moving rows and columns (`crate::reference_tabs`, B-122) | No | Yes | They belong to Desk in any case |
 | Field of a format: a line of text with the pieces of a custom format in it, as buttons with a menu of their forms, and free text between them; a piece enters by a click or a drag and goes away with Backspace (`crate::pattern_field`, T086, mockups tables/514 to 516 and 523) | No | Yes | When Libadwaita has an entry with buttons in its text |
 | Control of a cell: a dark bar beside the selected cell of a spreadsheet, with the slider, the − and + of the stepper or the button that opens the pop-up menu of the cell (`crate::editing::cell_controls`, T088, D-225) | No | Yes | When Libadwaita has controls over a canvas |
+| Buttons of lines: toggle buttons with a small square, whose thick sides are the borders or the gridlines that they choose, in a grid of nine for the cells and in a row for a paragraph (`crate::line_button`) | Yes | Yes | Whether a chooser of borders appears |
 
 The rest is native: `AdwHeaderBar`, `AdwTabView` and `AdwTabBar`,
 `AdwOverlaySplitView`, `AdwToolbarView`, `AdwSidebar`, `AdwToggleGroup`,

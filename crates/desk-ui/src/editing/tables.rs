@@ -16,7 +16,7 @@ use std::sync::Arc;
 
 use desk_model::chart::{Chart, ChartKind};
 use desk_model::table::{
-    Area, BorderSet, CellRef, Format, Landing, Locale, Region, Step, TableKind,
+    Area, Border, BorderSet, CellRef, Format, Landing, Locale, Region, Step, TableKind,
 };
 use desk_model::{CellStyle, Document, NodeId, Object, ObjectKind, Table, Wrap};
 use gtk::prelude::*;
@@ -448,7 +448,7 @@ impl TextEditor {
         }
         let mut table = new_table(room);
         if let Some(entry) = style.and_then(|s| self.document().table_styles().get(s).cloned()) {
-            entry.look.apply_to(&mut table);
+            table.style = entry.look;
         }
         if let Some(kind) = kind {
             table.set_kind(kind);
@@ -771,14 +771,42 @@ impl TextEditor {
         });
     }
 
-    /// Sets the borders of the selected cells (TAB-25).
-    pub fn set_cell_borders(&self, which: BorderSet, border: Option<desk_model::table::Border>) {
+    /// Changes some of the borders of the selected cells, or of all those of
+    /// the selected table (TAB-25).
+    pub fn change_cell_borders(
+        &self,
+        which: BorderSet,
+        change: impl Fn(Option<Border>) -> Option<Border>,
+    ) {
         let areas = self.areas_to_change();
         self.rearrange_table("Borders", |table, _| {
             for area in areas {
-                table.set_borders(area, which, border);
+                table.change_borders(area, which, &change);
             }
         });
+    }
+
+    /// Gives some of the borders of the selected cells the lines of the look
+    /// of the table again, as Default Style does (NS-0395).
+    pub fn reset_cell_borders(&self, which: BorderSet) {
+        let areas = self.areas_to_change();
+        self.rearrange_table("Borders", |table, _| {
+            for area in areas {
+                table.reset_borders(area, which);
+            }
+        });
+    }
+
+    /// Takes away a border that all the selected cells show, or draws it
+    /// (NS-1653 to NS-1656).
+    pub fn toggle_cell_border(&self, which: BorderSet) {
+        let Some((table, areas)) = self.table_areas(true) else {
+            return;
+        };
+        let which = which.seen_in(&table);
+        let mut borders = areas.iter().flat_map(|area| table.borders(*area, which));
+        let line = (borders.any(|border| border.is_none())).then(crate::table_lines::last_border);
+        self.change_cell_borders(which, |_| line);
     }
 
     /// Adds rows above or below the selected ones (TAB-10).

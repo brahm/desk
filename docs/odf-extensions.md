@@ -716,6 +716,13 @@ document.
   takes the whole look from the first that holds, and dates, lengths of time
   and true or false for numbers. Desk reads the same conditions back from a
   file with no JSON, and leaves out those that are none of its tests.
+  The lines of the look of a table (T065, D-227) are under `lines` of its
+  `style`: seven of them, each with its `border` and whether it is `shown`.
+  The rows keep the lines `above`, `left` and `below` of their cells: `true`
+  for that of the look, `null` for none, or a border of their own, and an empty
+  list when all are of the look. `lines_in_look` says that a file has them so.
+  In a file without it each cell has its lines, and Desk finds those of the
+  look. Other programs have the borders of each cell in its standard style.
 - Versioning: as for `desk:chart`.
 
 #### `desk:paragraph-style-name`, `desk:text-style-name`

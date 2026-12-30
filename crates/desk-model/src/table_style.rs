@@ -14,65 +14,17 @@
 
 use std::sync::Arc;
 
+use crate::Table;
+use crate::cell_text;
 use crate::error::ModelError;
+use crate::format::CharAttrs;
 use crate::id::NodeId;
 use crate::object::ObjectKind;
 use crate::op::Op;
 use crate::style::StyleId;
 use crate::transaction::Edit;
-use desk_table::{Area, Border, BorderSet, DEFAULT_BORDER, Rgba, TableStyle};
-
-/// The look of a table, as a table style keeps it and Copy Table Style
-/// takes it.
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub struct TableLook {
-    /// The fills, the font and the room in the cells.
-    pub style: TableStyle,
-    /// The lines of the cells, all alike, or none.
-    pub border: Option<Border>,
-}
-
-impl Default for TableLook {
-    fn default() -> Self {
-        Self {
-            style: TableStyle::default(),
-            border: Some(DEFAULT_BORDER),
-        }
-    }
-}
-
-impl TableLook {
-    /// The look of a table: its style, and the line above its first body
-    /// cell, or the first line it has, as the lines of all its cells.
-    pub fn of(table: &crate::Table) -> Self {
-        let (rows, cols) = (table.rows(), table.cols());
-        let body = (
-            table.header_rows().min(rows.saturating_sub(1)),
-            table.header_cols().min(cols.saturating_sub(1)),
-        );
-        let border = table.h_border(body.0, body.1).or_else(|| {
-            (0..=rows)
-                .flat_map(|r| (0..cols).map(move |c| (r, c)))
-                .find_map(|(r, c)| table.h_border(r, c))
-        });
-        Self {
-            style: table.style.clone(),
-            border,
-        }
-    }
-
-    /// Gives a table this look, keeping its cells.
-    pub fn apply_to(&self, table: &mut crate::Table) {
-        table.style = self.style.clone();
-        let area = Area {
-            row: 0,
-            col: 0,
-            rows: table.rows(),
-            cols: table.cols(),
-        };
-        table.set_borders(area, BorderSet::All, self.border);
-    }
-}
+use crate::units::Length;
+use desk_table::{Border, Line, Lines, Rgba, TableStyle};
 
 /// A table style of the document.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -82,7 +34,7 @@ pub struct TableStyleEntry {
     /// The name, which the user may change.
     pub name: Arc<str>,
     /// The look.
-    pub look: TableLook,
+    pub look: TableStyle,
 }
 
 /// The table styles of a document, in their order on the pages of the
@@ -96,29 +48,27 @@ fn library_look(
     header_row: Option<Rgba>,
     header_column: Option<Rgba>,
     alternating: Option<Rgba>,
-    line: Option<Rgba>,
-) -> TableLook {
-    TableLook {
-        style: TableStyle {
-            header_row_fill: header_row,
-            header_column_fill: header_column,
-            footer_fill: header_column,
-            alternating,
-            ..TableStyle::default()
-        },
-        border: line.map(|color| Border::solid(1_000, color)),
+    line: Rgba,
+) -> TableStyle {
+    TableStyle {
+        header_row_fill: header_row,
+        header_column_fill: header_column,
+        footer_fill: header_column,
+        alternating,
+        lines: Lines::all(Line::new(Border::solid(1_000, line))),
+        ..TableStyle::default()
     }
 }
 
 /// The six table styles of a new document, by name: the look of new
 /// tables first, then plain, blue, green, orange and striped.
-pub fn library() -> [(&'static str, TableLook); 6] {
+pub fn library() -> [(&'static str, TableStyle); 6] {
     let rgb = Rgba::rgb;
     [
-        ("Basic", TableLook::default()),
+        ("Basic", TableStyle::default()),
         (
             "Plain",
-            library_look(None, None, None, Some(rgb(0xd0, 0xd0, 0xd0))),
+            library_look(None, None, None, rgb(0xd0, 0xd0, 0xd0)),
         ),
         (
             "Blue",
@@ -126,7 +76,7 @@ pub fn library() -> [(&'static str, TableLook); 6] {
                 Some(rgb(0xc6, 0xdb, 0xf3)),
                 Some(rgb(0xdd, 0xe9, 0xf7)),
                 None,
-                Some(rgb(0x8f, 0xb3, 0xdd)),
+                rgb(0x8f, 0xb3, 0xdd),
             ),
         ),
         (
@@ -135,7 +85,7 @@ pub fn library() -> [(&'static str, TableLook); 6] {
                 Some(rgb(0xcf, 0xe8, 0xd2)),
                 Some(rgb(0xe3, 0xf2, 0xe4)),
                 None,
-                Some(rgb(0x8c, 0xc5, 0x96)),
+                rgb(0x8c, 0xc5, 0x96),
             ),
         ),
         (
@@ -144,7 +94,7 @@ pub fn library() -> [(&'static str, TableLook); 6] {
                 Some(rgb(0xfb, 0xdc, 0xc0)),
                 Some(rgb(0xfd, 0xe9, 0xd7)),
                 None,
-                Some(rgb(0xe8, 0xa7, 0x6d)),
+                rgb(0xe8, 0xa7, 0x6d),
             ),
         ),
         (
@@ -153,10 +103,29 @@ pub fn library() -> [(&'static str, TableLook); 6] {
                 Some(rgb(0xd9, 0xd9, 0xd9)),
                 None,
                 Some(rgb(0xf2, 0xf2, 0xf2)),
-                Some(rgb(0xbf, 0xbf, 0xbf)),
+                rgb(0xbf, 0xbf, 0xbf),
             ),
         ),
     ]
+}
+
+/// Sets the size of the text of a table, in thousandths of a point. The text
+/// that has a size of its own changes by as much, so that it stays as much
+/// larger or smaller than the other (NXVI-15).
+pub fn set_table_font_size(table: &mut Table, size: u32) {
+    let step = i64::from(size) - i64::from(table.style.font_size);
+    table.style.font_size = size;
+    let stepped = |attrs: &mut CharAttrs| {
+        if let Some(own) = attrs.font_size {
+            let size = (i64::from(own.millipoints()) + step).clamp(1_000, 1_638_000);
+            attrs.font_size = Some(Length::from_millipoints(size as i32));
+        }
+    };
+    let mut shared = Arc::new(table.clone());
+    cell_text::map_paragraphs(&mut shared, &|paragraph| {
+        cell_text::with_letters(std::slice::from_ref(paragraph), stepped).remove(0)
+    });
+    *table = Arc::unwrap_or_clone(shared);
 }
 
 impl TableStyles {
@@ -201,8 +170,8 @@ impl TableStyles {
 
     /// The first style with the look of a table, which the Table tab
     /// shows as chosen.
-    pub fn matching(&self, look: &TableLook) -> Option<&TableStyleEntry> {
-        self.0.iter().find(|s| s.look == *look)
+    pub fn matching(&self, look: &TableStyle) -> Option<&TableStyleEntry> {
+        self.0.iter().find(|s| s.look.looks_like(look))
     }
 }
 
@@ -224,7 +193,11 @@ impl Edit {
 
     /// Gives tables a look, keeping their cells. Locked tables and other
     /// objects stay as they are.
-    pub fn apply_table_look(&mut self, ids: &[NodeId], look: &TableLook) -> Result<(), ModelError> {
+    pub fn apply_table_look(
+        &mut self,
+        ids: &[NodeId],
+        look: &TableStyle,
+    ) -> Result<(), ModelError> {
         for id in ids {
             let Some(mut object) = self.document().objects().get(*id).cloned() else {
                 continue;
@@ -236,7 +209,7 @@ impl Edit {
                 continue;
             }
             let mut table = (**table).clone();
-            look.apply_to(&mut table);
+            table.style = look.clone();
             object.kind = ObjectKind::Table(Arc::new(table));
             self.replace_object(object)?;
         }
@@ -278,7 +251,7 @@ impl Edit {
         styles.0.push(TableStyleEntry {
             id: style,
             name: name.into(),
-            look: TableLook::of(&table),
+            look: table.style.clone(),
         });
         self.set_table_styles(styles)?;
         Ok(Some(style))
@@ -339,7 +312,7 @@ mod tests {
         };
         let (a, b) = (add(&mut editor), add(&mut editor));
         let look = |editor: &Editor, id| match &editor.document().objects().get(id).unwrap().kind {
-            ObjectKind::Table(t) => TableLook::of(t),
+            ObjectKind::Table(t) => t.style.clone(),
             _ => unreachable!(),
         };
         // A new table has the look of the first style.
@@ -372,7 +345,7 @@ mod tests {
         // Create Table Style adds one with the look of a table, named
         // with the first free number.
         let mut striped = look(&editor, b);
-        striped.style.alternating = Some(Rgba::rgb(1, 2, 3));
+        striped.alternating = Some(Rgba::rgb(1, 2, 3));
         editor
             .edit("Look", |e| e.apply_table_look(&[b], &striped))
             .unwrap();
@@ -395,5 +368,47 @@ mod tests {
         // Undo brings the style back.
         editor.undo().unwrap();
         assert_eq!(editor.document().table_styles().len(), 7);
+    }
+
+    /// T067 (B-122-look-of-tables AC-14, NXVI-15): the text with a size of
+    /// its own stays as much larger than the other.
+    #[test]
+    fn b122_t067_the_size_of_a_table_keeps_the_differences() {
+        let sized = |size: f64| CharAttrs {
+            font_size: Some(Length::from_pt(size)),
+            ..CharAttrs::default()
+        };
+        let mut table = Table::new(3, 2);
+        let own = |table: &Table| table.cell(0, 0).style.text.letters().font_size;
+        let look = &mut table.cell_mut(0, 0).style.text;
+        look.change_letters(|letters| *letters = sized(18.0));
+        let runs = ["a", "b"].map(|text| crate::Run::with_attrs(text, None, sized(1.5)));
+        let words = crate::Paragraph::from_runs(table_id(), table_id(), Default::default(), runs);
+        table.cell_mut(1, 1).content =
+            desk_table::Content::Text(crate::RichText::from_paragraphs([words.unwrap()]));
+        let size = table.style.font_size;
+        set_table_font_size(&mut table, size + 4_000);
+        assert_eq!(table.style.font_size, size + 4_000);
+        assert_eq!(own(&table), Some(Length::from_pt(22.0)));
+        assert_eq!(table.cell(2, 0).style.text.letters().font_size, None);
+        let desk_table::Content::Text(text) = &table.cell(1, 1).content else {
+            unreachable!()
+        };
+        let read = |text: &crate::RichText| {
+            let paragraphs = text.paragraphs();
+            let run = paragraphs[0].runs().next().unwrap();
+            run.attrs.font_size.unwrap().to_pt()
+        };
+        assert_eq!(read(text), 5.5);
+        // No text is smaller than a point.
+        set_table_font_size(&mut table, 1_000);
+        let desk_table::Content::Text(text) = &table.cell(1, 1).content else {
+            unreachable!()
+        };
+        assert_eq!(read(text), 1.0);
+    }
+
+    fn table_id() -> NodeId {
+        NodeId::from_nonzero(std::num::NonZeroU64::MIN)
     }
 }

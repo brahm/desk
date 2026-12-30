@@ -12,27 +12,15 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::Length;
-use desk_model::table::{
-    Border, BorderSet, CellFill, LastCellTab, LineStyle, MAX_HEADERS, MAX_INSET, Rgba, VAlign,
-};
+use desk_model::table::{CellFill, LastCellTab, MAX_HEADERS, MAX_INSET, VAlign};
 
 use crate::cell_format_pane::FormatRows;
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::{n_, tr, trc};
 use crate::preferences::Units;
 use crate::rules_pane::RuleRows;
+use crate::table_lines::{BorderRows, LookRows};
 use crate::{rows, tab_stops};
-
-/// The borders of the menu, after none.
-const BORDERS: [(BorderSet, &str); 7] = [
-    (BorderSet::All, n_("All Borders")),
-    (BorderSet::Outside, n_("Outside Borders")),
-    (BorderSet::Inside, n_("Inside Borders")),
-    (BorderSet::Top, n_("Top Border")),
-    (BorderSet::Bottom, n_("Bottom Border")),
-    (BorderSet::Left, n_("Left Border")),
-    (BorderSet::Right, n_("Right Border")),
-];
 
 /// The least and the most height of a row and width of a column, in points.
 const LEAST_SIZE: f64 = 6.0;
@@ -98,27 +86,23 @@ pub struct TableGroups {
     table: rows::Group,
     headers: rows::Group,
     rows_cols: rows::Group,
-    appearance: rows::Group,
+    appearance: Rc<LookRows>,
     typing: rows::Group,
     cell: rows::Group,
+    borders: Rc<BorderRows>,
     rules: Rc<RuleRows>,
     text: rows::Group,
     name: rows::EntryRow,
     show_name: rows::SwitchRow,
     pub(crate) caption: rows::SwitchRow,
-    outline_name: rows::SwitchRow,
     header_rows: rows::SpinRow,
     /// Freeze Header Rows and Freeze Header Columns, on sheets (T055).
     freeze: [rows::SwitchRow; 2],
     header_cols: rows::SpinRow,
     footer_rows: rows::SpinRow,
     repeat_headers: rows::SwitchRow,
-    alternating: rows::SwitchRow,
-    font_size: rows::SpinRow,
     return_moves: rows::SwitchRow,
     autocomplete: rows::SwitchRow,
-    /// Reverse Table Direction of Pages 15.4 (W139).
-    right_to_left: rows::SwitchRow,
     last_tab: rows::ComboRow,
     rows: rows::SpinRow,
     cols: rows::SpinRow,
@@ -133,8 +117,6 @@ pub struct TableGroups {
     fill_on: rows::SwitchRow,
     fill: gtk::ColorDialogButton,
     wrap: rows::SwitchRow,
-    border_width: rows::SpinRow,
-    border_color: gtk::ColorDialogButton,
     comment: rows::EntryRow,
     /// The buttons of [`V_ALIGNMENTS`].
     v_align: [gtk::ToggleButton; 3],
@@ -168,18 +150,12 @@ impl TableGroups {
         let show_name = switch(n_("Title"));
         // A line of text below the table (PXV-24).
         let caption = switch(n_("Caption"));
-        let outline_name = switch(n_("Outline Table Title"));
         let header_rows = spin(n_("Header Rows"), 0.0, 5.0);
         let header_cols = spin(n_("Header Columns"), 0.0, 5.0);
         let footer_rows = spin(n_("Footer Rows"), 0.0, 5.0);
         let repeat_headers = switch(n_("Repeat Header Rows on Each Page"));
-        let alternating = switch(n_("Alternating Row Color"));
-        let font_size = spin(n_("Table Font Size"), 6.0, 96.0);
-        font_size.set_unit(rows::Unit::Points, &tr("Points"));
         let return_moves = switch(n_("Return Moves to Next Cell"));
         let autocomplete = switch(n_("Suggest Values of the Column"));
-        // The first column on the right (W139).
-        let right_to_left = switch(n_("Right to Left"));
         let last_tab = combo(
             n_("Tab in the Last Cell"),
             &[
@@ -202,11 +178,7 @@ impl TableGroups {
         headers.add(&freeze[1]);
         headers.add(&footer_rows);
         headers.add(&repeat_headers);
-        let appearance = rows::Group::builder().title(tr("Appearance")).build();
-        appearance.add(&font_size);
-        appearance.add(&outline_name);
-        appearance.add(&alternating);
-        appearance.add(&right_to_left);
+        let appearance = LookRows::new(editor.clone());
         let typing = rows::Group::builder().title(tr("Typing")).build();
         typing.add(&return_moves);
         typing.add(&autocomplete);
@@ -258,22 +230,12 @@ impl TableGroups {
         let fill = color_button();
         fill_on.add_suffix(&fill);
         let wrap = switch(n_("Wrap Text in Cell"));
-        let border_names: Vec<&str> = std::iter::once(n_("No Borders"))
-            .chain(BORDERS.iter().map(|(_, n)| *n))
-            .collect();
-        let borders = combo(n_("Borders"), &border_names);
-        let border_width = spin(n_("Border Width"), 0.0, 20.0);
-        border_width.set_unit(rows::Unit::Points, &tr("Points"));
-        border_width.set_digits(1);
-        let border_color = color_button();
-        border_width.add_suffix(&border_color);
         let comment = rows::EntryRow::builder().title(tr("Comment")).build();
         let cell = rows::Group::builder().title(tr("Cell")).build();
         cell.add(&fill_on);
-        cell.add(&borders);
-        cell.add(&border_width);
         cell.add(&comment);
 
+        let borders = BorderRows::new(editor.clone());
         let rules = RuleRows::new(editor.clone());
 
         let text = rows::Group::builder().title(tr("Alignment")).build();
@@ -365,22 +327,19 @@ impl TableGroups {
             appearance,
             typing,
             cell,
+            borders,
             rules,
             text,
             name,
             show_name,
             caption,
-            outline_name,
             header_rows,
             freeze,
             header_cols,
             footer_rows,
             repeat_headers,
-            alternating,
-            font_size,
             return_moves,
             autocomplete,
-            right_to_left,
             last_tab,
             rows,
             cols,
@@ -391,8 +350,6 @@ impl TableGroups {
             fill_on,
             fill,
             wrap,
-            border_width,
-            border_color,
             comment,
             v_align,
             layout,
@@ -401,31 +358,32 @@ impl TableGroups {
             updating: Cell::new(false),
         });
         this.set_units(Units::Points);
-        this.connect(&editor, &borders);
+        this.connect(&editor);
         this
     }
 
     /// The groups: Table Styles, Table, Headers and Footer, Rows and Columns,
-    /// Appearance and Typing for the Table tab, Data Format, Cell and
-    /// Conditional Highlighting for the Cell tab, and Alignment and Layout for the Text
+    /// Appearance and Typing for the Table tab, Data Format, Cell,
+    /// Border and Conditional Highlighting for the Cell tab, and Alignment and Layout for the Text
     /// tab.
-    pub fn groups(&self) -> [&rows::Group; 11] {
+    pub fn groups(&self) -> [&rows::Group; 12] {
         [
             &self.styles,
             &self.table,
             &self.headers,
             &self.rows_cols,
-            &self.appearance,
+            self.appearance.group(),
             &self.typing,
             self.formats.group(),
             &self.cell,
+            self.borders.group(),
             self.rules.group(),
             &self.text,
             &self.layout,
         ]
     }
 
-    fn connect(self: &Rc<Self>, editor: &EditorOf, borders: &rows::ComboRow) {
+    fn connect(self: &Rc<Self>, editor: &EditorOf) {
         // Runs `f` with the editor, unless the rows are being filled.
         let run = |this: &Rc<Self>, f: Run| {
             let weak = Rc::downgrade(this);
@@ -475,18 +433,9 @@ impl TableGroups {
             );
             self.caption.connect_active_notify(move |_| f());
         }
-        let switches: [(&rows::SwitchRow, &'static str, TableChange); 8] = [
-            (&self.outline_name, "Outline Table Title", |this, t| {
-                t.options.name_outline = this.outline_name.is_active();
-            }),
+        let switches: [(&rows::SwitchRow, &'static str, TableChange); 5] = [
             (&self.repeat_headers, "Header Rows", |this, t| {
                 t.options.repeat_headers = this.repeat_headers.is_active();
-            }),
-            (&self.alternating, "Alternating Rows", |this, t| {
-                t.style.alternating = this
-                    .alternating
-                    .is_active()
-                    .then_some(Rgba::rgb(0xf2, 0xf2, 0xf2));
             }),
             (&self.return_moves, "Table Options", |this, t| {
                 t.options.return_moves = Some(this.return_moves.is_active());
@@ -500,15 +449,12 @@ impl TableGroups {
             (&self.freeze[1], "Freeze Header Columns", |this, t| {
                 t.options.freeze_columns = this.freeze[1].is_active();
             }),
-            (&self.right_to_left, "Table Direction", |this, t| {
-                t.options.right_to_left = this.right_to_left.is_active();
-            }),
         ];
         for (row, name, f) in switches {
             let f = on_table(self, name, f);
             row.connect_active_notify(move |_| f());
         }
-        let spins: [(&rows::SpinRow, &'static str, TableChange); 6] = [
+        let spins: [(&rows::SpinRow, &'static str, TableChange); 5] = [
             (&self.header_rows, "Header Rows", |this, t| {
                 let _ = t.set_header_rows(this.header_rows.value() as u32);
             }),
@@ -517,9 +463,6 @@ impl TableGroups {
             }),
             (&self.footer_rows, "Footer Rows", |this, t| {
                 let _ = t.set_footer_rows(this.footer_rows.value() as u32);
-            }),
-            (&self.font_size, "Table Font Size", |this, t| {
-                t.style.font_size = (this.font_size.value() * 1000.0) as u32;
             }),
             (&self.rows, "Rows", |this, t| {
                 let _ = t.set_rows(this.rows.value() as u32);
@@ -573,36 +516,6 @@ impl TableGroups {
             );
             self.wrap.connect_active_notify(move |_| f());
         }
-        // The borders: which, as wide and of the color shown.
-        {
-            let weak = Rc::downgrade(self);
-            let editor = editor.clone();
-            borders.connect_selected_notify(move |combo| {
-                let Some(this) = weak.upgrade() else { return };
-                if this.updating.get() {
-                    return;
-                }
-                let Some(editor) = editor() else { return };
-                let index = combo.selected();
-                if index == 0 {
-                    editor.set_cell_borders(BorderSet::All, None);
-                } else if let Some((which, _)) = BORDERS.get(index as usize - 1) {
-                    let border = Border {
-                        width: (this.border_width.value().max(0.25) * 1000.0) as u32,
-                        color: from_gdk(&this.border_color.rgba()),
-                        style: LineStyle::Solid,
-                    };
-                    editor.set_cell_borders(*which, Some(border));
-                }
-                // The menu is a command: it shows none chosen after.
-                this.updating.set(true);
-                combo.set_selected(gtk::INVALID_LIST_POSITION);
-                this.updating.set(false);
-            });
-        }
-        self.border_width.set_value(1.0);
-        self.border_color
-            .set_rgba(&gtk::gdk::RGBA::new(0.0, 0.0, 0.0, 1.0));
         {
             let f = run(
                 self,
@@ -711,6 +624,8 @@ impl TableGroups {
             group.set_sensitive(editable);
         }
         self.show_styles(editor);
+        self.appearance.show(&table);
+        self.borders.show(editor);
         let set_spin = |row: &rows::SpinRow, v: f64| {
             if (row.value() - v).abs() > 0.001 {
                 row.set_value(v);
@@ -726,8 +641,6 @@ impl TableGroups {
         }
         set_switch(&self.show_name, table.options.show_name);
         set_switch(&self.caption, editor.caption_shown());
-        set_switch(&self.outline_name, table.options.name_outline);
-        self.outline_name.set_sensitive(table.options.show_name);
         // As many as leave a row and a column of the body.
         let (top, left, foot) = (
             table.header_rows(),
@@ -753,15 +666,12 @@ impl TableGroups {
             set_switch(row, on);
         }
         set_switch(&self.repeat_headers, table.options.repeat_headers);
-        set_switch(&self.alternating, table.style.alternating.is_some());
-        set_spin(&self.font_size, f64::from(table.style.font_size) / 1000.0);
         let returns = table.options.return_moves;
         set_switch(
             &self.return_moves,
             returns.unwrap_or(editor.is_spreadsheet()),
         );
         set_switch(&self.autocomplete, table.options.autocomplete);
-        set_switch(&self.right_to_left, table.options.right_to_left);
         self.last_tab
             .set_selected(match table.options.last_cell_tab {
                 LastCellTab::AddRow => 0,

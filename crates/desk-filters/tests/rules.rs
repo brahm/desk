@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The rules of Conditional Highlighting as the conditions of ODF, which
-//! LibreOffice follows (T090, B-122-look-of-tables AC-12).
+//! LibreOffice follows (T090, B-122-look-of-tables AC-12), and the lines of
+//! a table (T065, AC-19).
 
 use std::sync::Arc;
 
@@ -10,8 +11,8 @@ use desk_filters::write_ods_with_thumbnail;
 use desk_model::{Document, Editor, Object, ObjectKind, Table};
 use desk_odf as odf;
 use desk_table::{
-    CellFill, CellRef, Condition, Content, DateUnit, Format, FromToday, Num, Operand, Rgba, Rule,
-    RuleKind, RuleStyle, now,
+    Border, BorderSet, CellFill, CellRef, Condition, Content, DateUnit, Format, FromToday,
+    LineStyle, Num, Operand, Rgba, Rule, RuleKind, RuleStyle, now,
 };
 
 const RED: Rgba = Rgba::rgb(0xf6, 0x61, 0x51);
@@ -354,4 +355,63 @@ fn b122_ac12_t090_cells_share_the_style_of_their_rules() {
     let conditions = came.cell(4, 0).rules.iter().map(|r| r.condition.clone());
     let expected = cases.into_iter().filter_map(|(_, condition)| condition);
     assert_eq!(conditions.collect::<Vec<_>>(), expected.collect::<Vec<_>>());
+}
+
+/// T065 (AC-19): a file that has the lines of each cell alone, as that of
+/// another program, opens with those of its look and those of its cells.
+#[test]
+fn b122_ac19_t065_the_lines_of_a_table_come_back() {
+    let mut table = Table::new(6, 5);
+    for (row, col) in [(0, 0), (5, 4)] {
+        table.set_content(row, col, Content::Text("a".into()));
+    }
+    // A spreadsheet of another program has no headers.
+    table.set_header_rows(0).unwrap();
+    table.set_header_cols(0).unwrap();
+    for (line, width) in table.style.lines.each_mut().into_iter().zip(1..) {
+        line.border = Border::solid(1_000 * width, RED);
+    }
+    table.style.lines.outline.border.style = LineStyle::Dashed;
+    table.style.lines.body_columns.shown = false;
+    let cell = table.span(2, 2);
+    let own = Border::solid(500, Rgba::BLACK);
+    table.set_borders(cell, BorderSet::Outside, Some(own));
+    table.set_borders(table.span(3, 3), BorderSet::Bottom, None);
+    let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+    let mut object = editor.document().objects().iter().next().unwrap().clone();
+    object.kind = ObjectKind::Table(Arc::new(table.clone()));
+    let alone = editor.edit("Test", |edit| edit.replace_object(object));
+    alone.unwrap();
+    let bytes = save("lines", editor.document());
+    let back = read(&bytes);
+    let drawn = |table: &Table| {
+        let lines = table.style.lines;
+        [lines.outline, lines.body_rows, lines.body_columns].map(desk_table::Line::drawn)
+    };
+    assert_eq!(drawn(&back), drawn(&table));
+    assert_eq!((back.rows(), back.cols()), (6, 5));
+    let mut plain = back.clone();
+    for row in 0..6 {
+        for col in 0..5 {
+            assert_eq!(
+                back.h_border(row, col),
+                table.h_border(row, col),
+                "{row} {col}"
+            );
+            assert_eq!(
+                back.v_border(row, col),
+                table.v_border(row, col),
+                "{row} {col}"
+            );
+        }
+    }
+    // Only the cells with a line of their own keep it when the look changes.
+    for line in plain.style.lines.each_mut() {
+        line.shown = false;
+    }
+    assert_eq!(plain.h_border(2, 2), Some(own));
+    assert_eq!(plain.h_border(2, 1), None);
+    let whole = table.span(0, 0).union(&table.span(5, 4));
+    let left = plain.borders(whole, BorderSet::All).flatten().count();
+    assert_eq!(left, 4);
 }
