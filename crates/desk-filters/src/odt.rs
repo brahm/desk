@@ -9,7 +9,7 @@
 //! default paragraph style of the model is written as the ODF style named
 //! `Standard`, which is what other programs use for it.
 
-use std::cell::{OnceCell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 use std::sync::Arc;
@@ -39,6 +39,7 @@ mod comments;
 mod data_styles;
 mod links;
 pub(crate) mod objects;
+mod rules;
 mod sheets;
 mod slides;
 pub(crate) mod tables;
@@ -1398,6 +1399,8 @@ struct Source<'a> {
     menus: RefCell<HashMap<&'a str, Option<Arc<desk_table::Choices>>>>,
     /// The forms of the date of Desk, for those data styles.
     date_forms: OnceCell<data_styles::DateForms>,
+    /// How many more rules that name cells the cells take.
+    rules_left: Cell<usize>,
 }
 
 /// The path of a file of a package, which may be written from the folder
@@ -1458,6 +1461,7 @@ impl<'a> Source<'a> {
             validations_by_name: named(document.validations.iter().map(|v| (v.name.as_str(), v))),
             menus: RefCell::default(),
             date_forms: OnceCell::new(),
+            rules_left: Cell::new(rules::MOST_OWN_RULES),
         }
     }
 

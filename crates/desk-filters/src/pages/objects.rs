@@ -1150,7 +1150,7 @@ fn duration_units(
 /// (TAB-21): none for a kind of condition whose code the project's files
 /// do not show (B-050).
 fn cell_rule(rule: &iwork::CellRule) -> Option<desk_model::table::Rule> {
-    use desk_model::table::{Condition, Num, Operand, Rule, RuleStyle};
+    use desk_model::table::{Condition, Num, Operand, Rule, RuleKind, RuleStyle};
     let operand = |i: usize| match rule.operands.get(i)? {
         iwork::RuleOperand::Number(n) => Some(Operand::Number(Num(*n))),
         iwork::RuleOperand::Text(t) => Some(Operand::Text(t.clone())),
@@ -1161,6 +1161,7 @@ fn cell_rule(rule: &iwork::CellRule) -> Option<desk_model::table::Rule> {
         _ => return None,
     };
     Some(Rule {
+        kind: RuleKind::Number,
         condition,
         style: RuleStyle {
             text_color: rule.font_color.map(rgba),

@@ -13,16 +13,14 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::Length;
 use desk_model::table::{
-    Border, BorderSet, CellFill, Condition, LastCellTab, LineStyle, MAX_HEADERS, MAX_INSET, Num,
-    Operand, Rgba, Rule, RuleStyle, VAlign,
+    Border, BorderSet, CellFill, LastCellTab, LineStyle, MAX_HEADERS, MAX_INSET, Rgba, VAlign,
 };
-
-use std::sync::Arc;
 
 use crate::cell_format_pane::FormatRows;
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::{n_, tr, trc};
 use crate::preferences::Units;
+use crate::rules_pane::RuleRows;
 use crate::{rows, tab_stops};
 
 /// The borders of the menu, after none.
@@ -34,16 +32,6 @@ const BORDERS: [(BorderSet, &str); 7] = [
     (BorderSet::Bottom, n_("Bottom Border")),
     (BorderSet::Left, n_("Left Border")),
     (BorderSet::Right, n_("Right Border")),
-];
-
-/// The conditions of the menu of conditional highlighting, after none.
-const CONDITIONS: [&str; 6] = [
-    n_("Greater Than"),
-    n_("Less Than"),
-    n_("Equal To"),
-    n_("Text Contains"),
-    n_("Date Is Before Today"),
-    n_("Cell Is Empty"),
 ];
 
 /// The least and the most height of a row and width of a column, in points.
@@ -113,7 +101,7 @@ pub struct TableGroups {
     appearance: rows::Group,
     typing: rows::Group,
     cell: rows::Group,
-    highlight: rows::Group,
+    rules: Rc<RuleRows>,
     text: rows::Group,
     name: rows::EntryRow,
     show_name: rows::SwitchRow,
@@ -148,9 +136,6 @@ pub struct TableGroups {
     border_width: rows::SpinRow,
     border_color: gtk::ColorDialogButton,
     comment: rows::EntryRow,
-    condition: rows::ComboRow,
-    operand: rows::EntryRow,
-    highlight_color: gtk::ColorDialogButton,
     /// The buttons of [`V_ALIGNMENTS`].
     v_align: [gtk::ToggleButton; 3],
     /// Layout, of the Text tab.
@@ -289,19 +274,7 @@ impl TableGroups {
         cell.add(&border_width);
         cell.add(&comment);
 
-        let condition_names: Vec<&str> = std::iter::once(n_("None"))
-            .chain(CONDITIONS.iter().copied())
-            .collect();
-        let condition = combo(n_("Highlight When"), &condition_names);
-        let operand = rows::EntryRow::builder().title(tr("Value")).build();
-        let highlight_color = color_button();
-        highlight_color.set_rgba(&gtk::gdk::RGBA::new(1.0, 0.8, 0.8, 1.0));
-        condition.add_suffix(&highlight_color);
-        let highlight = rows::Group::builder()
-            .title(tr("Conditional Highlighting"))
-            .build();
-        highlight.add(&condition);
-        highlight.add(&operand);
+        let rules = RuleRows::new(editor.clone());
 
         let text = rows::Group::builder().title(tr("Alignment")).build();
         let across = rows::ActionRow::builder().title(tr("Horizontal")).build();
@@ -392,7 +365,7 @@ impl TableGroups {
             appearance,
             typing,
             cell,
-            highlight,
+            rules,
             text,
             name,
             show_name,
@@ -421,9 +394,6 @@ impl TableGroups {
             border_width,
             border_color,
             comment,
-            condition,
-            operand,
-            highlight_color,
             v_align,
             layout,
             inset,
@@ -449,7 +419,7 @@ impl TableGroups {
             &self.typing,
             self.formats.group(),
             &self.cell,
-            &self.highlight,
+            self.rules.group(),
             &self.text,
             &self.layout,
         ]
@@ -643,45 +613,6 @@ impl TableGroups {
             );
             self.comment.connect_apply(move |_| f());
         }
-        // Conditional highlighting: one rule of the cells.
-        let rule = run(
-            self,
-            Box::new(|this, editor| {
-                let text = this.operand.text().to_string();
-                let number = desk_model::table::parse_number(&text, &editor.locale())
-                    .map(|(n, _)| Operand::Number(Num(n)))
-                    .unwrap_or_else(|| Operand::Text(text.clone()));
-                let condition = match this.condition.selected() {
-                    1 => Some(Condition::Greater(number)),
-                    2 => Some(Condition::Less(number)),
-                    3 => Some(Condition::Equal(number)),
-                    4 => Some(Condition::Contains(text)),
-                    5 => Some(Condition::BeforeToday),
-                    6 => Some(Condition::Empty),
-                    _ => None,
-                };
-                let rules: Arc<[Rule]> = match condition {
-                    Some(condition) => Arc::from([Rule {
-                        condition,
-                        style: RuleStyle {
-                            fill: Some(from_gdk(&this.highlight_color.rgba())),
-                            ..RuleStyle::default()
-                        },
-                    }]),
-                    None => Arc::from([]),
-                };
-                editor.change_cells("Conditional Highlighting", |c| c.rules = rules.clone());
-            }),
-        );
-        {
-            let f = rule.clone();
-            self.condition.connect_selected_notify(move |_| f());
-        }
-        {
-            let f = rule.clone();
-            self.operand.connect_apply(move |_| f());
-        }
-        self.highlight_color.connect_rgba_notify(move |_| rule());
         for (button, (_, align, _)) in self.v_align.iter().zip(V_ALIGNMENTS) {
             let f = run(
                 self,
@@ -727,6 +658,11 @@ impl TableGroups {
     #[cfg(test)]
     pub(crate) fn inset(&self) -> &rows::SpinRow {
         &self.inset
+    }
+
+    /// Puts the keyboard on the rules of the cells.
+    pub fn show_rules(&self) {
+        self.rules.focus();
     }
 
     /// Measures the rows in other units.
@@ -864,28 +800,7 @@ impl TableGroups {
         if self.comment.text() != comment {
             self.comment.set_text(&comment);
         }
-        let (index, operand) = match cell.rules.first().map(|r| &r.condition) {
-            Some(Condition::Greater(o)) => (1, Some(o)),
-            Some(Condition::Less(o)) => (2, Some(o)),
-            Some(Condition::Equal(o)) => (3, Some(o)),
-            Some(Condition::Contains(_)) => (4, None),
-            Some(Condition::BeforeToday) => (5, None),
-            Some(Condition::Empty) => (6, None),
-            _ => (0, None),
-        };
-        self.condition.set_selected(index);
-        let operand = match (operand, cell.rules.first().map(|r| &r.condition)) {
-            (Some(Operand::Number(n)), _) => n.0.to_string(),
-            (Some(Operand::Text(t)), _) => t.clone(),
-            (_, Some(Condition::Contains(t))) => t.clone(),
-            _ => String::new(),
-        };
-        if self.operand.text() != operand {
-            self.operand.set_text(&operand);
-        }
-        if let Some(fill) = cell.rules.first().and_then(|r| r.style.fill) {
-            self.highlight_color.set_rgba(&to_gdk(fill));
-        }
+        self.rules.show(editor);
         let v_align = editor.shared_by_cells(|s| s.v_align);
         for (button, (_, align, _)) in self.v_align.iter().zip(V_ALIGNMENTS) {
             button.set_active(v_align == Some(align));
@@ -899,7 +814,7 @@ impl TableGroups {
         let cells = editor.shown_cells().is_some();
         self.formats.group().set_sensitive(cells && editable);
         self.cell.set_sensitive(cells);
-        self.highlight.set_sensitive(cells);
+        self.rules.group().set_sensitive(editable);
         self.updating.set(false);
     }
 }

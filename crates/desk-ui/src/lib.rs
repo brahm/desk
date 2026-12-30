@@ -112,6 +112,7 @@ mod replace_file;
 mod review_bar;
 mod rows;
 mod ruler;
+mod rules_pane;
 mod saved_fills;
 mod shape_library;
 mod shape_pane;
@@ -838,6 +839,7 @@ fn load_css() {
          .desk-shapes { background: none; }\n\
          .desk-shapes > row { padding: 0; background: none; }\n\
          .desk-guesses > row:selected { background: none; color: inherit; }\n\
+         .desk-rule-look { border-radius: 6px; }\n\
          .desk-osd-pill { border-radius: 999px; padding: 2px 6px; }\n\
          .desk-object-bar { border-radius: 12px; padding: 6px 10px; }\n\
          .desk-histogram { border-radius: 8px; \

@@ -534,6 +534,7 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
         }
     }
     let mut merges = Vec::new();
+    let mut rules = super::rules::ReadRules::default();
     // The cells that the formula of another fills, which their values here
     // would keep it from filling.
     let mut filled = vec![false; rows as usize * cols as usize];
@@ -688,6 +689,9 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
                     target.content = Content::Date(length);
                 }
                 target.format = format;
+            }
+            if let Some(rules) = rules.of(source, style, (r, c)) {
+                target.rules = rules;
             }
             let p = &style.properties;
             let t = &p.text;

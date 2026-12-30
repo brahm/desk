@@ -605,6 +605,7 @@ fn write_style(w: &mut Writer, style: &Style) {
         )
         .attr_opt("style:master-page-name", style.master_page.as_deref());
     write_properties(w, &style.properties);
+    crate::table::write_maps(w, &style.properties.table.maps);
     w.end();
 }
 

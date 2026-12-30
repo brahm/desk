@@ -17,7 +17,7 @@ use super::DocumentWindow;
 use crate::editing::TextEditor;
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 38] = [
+pub(super) const TABLE_ACTIONS: [&str; 40] = [
     "insert-table",
     "insert-table-kind",
     "insert-chart",
@@ -54,6 +54,8 @@ pub(super) const TABLE_ACTIONS: [&str; 38] = [
     "table-auto-align",
     "table-distribute-rows",
     "table-distribute-columns",
+    "conditional-highlighting",
+    "show-highlighting-rules",
     "edit-chart-data",
     "function-browser",
 ];
@@ -142,6 +144,19 @@ impl DocumentWindow {
             }
         });
         self.actions.add_action(&action);
+        // Format > Conditional Highlighting of iWork, and the item of the
+        // menu of cells of Numbers: the rules are in the Cell tab.
+        for name in ["conditional-highlighting", "show-highlighting-rules"] {
+            let weak = Rc::downgrade(self);
+            let action = gio::SimpleAction::new(name, None);
+            action.connect_activate(move |_, _| {
+                if let Some(this) = weak.upgrade() {
+                    this.reveal_format("cell");
+                    this.inspector.show_rules();
+                }
+            });
+            self.actions.add_action(&action);
+        }
         let weak = Rc::downgrade(self);
         let action = gio::SimpleAction::new_stateful("table-wrap", None, &false.to_variant());
         action.connect_activate(move |_, _| {
@@ -318,5 +333,52 @@ mod tests {
         assert_eq!(chart_kind("pie-3d"), (ChartKind::Pie, true));
         assert_eq!(chart_kind("scatter-3d"), (ChartKind::Scatter, false));
         assert_eq!(chart_kind("donut-3d"), (ChartKind::Donut, false));
+    }
+
+    /// B-122, T090, S127 (AC-10; NS-0217, KS-0177, PS-0276): the commands of
+    /// the three apps show the rules of the cells selected.
+    #[test]
+    fn b122_t090_s127_the_commands_open_the_rules_of_the_cells() {
+        const TABLES: crate::Profile =
+            crate::profile::tests::profile("Tables", crate::ContainerKind::Sheets);
+        const PAGES: crate::Profile =
+            crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        const SLIDES: crate::Profile =
+            crate::profile::tests::profile("Slides", crate::ContainerKind::Slides);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.RulesTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            for (app_name, profile) in
+                [("Tables", &TABLES), ("Writer", &PAGES), ("Slides", &SLIDES)]
+            {
+                let document = DocumentWindow::new_window(&app, profile);
+                document.new_from_blank();
+                let editor = document.editor().unwrap();
+                let on = |name: &str| document.actions.is_action_enabled(name);
+                let name = "conditional-highlighting";
+                assert!(!on(name), "{app_name} with nothing selected");
+                editor.insert_table();
+                editor.edit_cell(None);
+                assert!(on(name), "{app_name}");
+                for name in [name, "show-highlighting-rules"] {
+                    document
+                        .actions
+                        .change_action_state("inspector", &false.to_variant());
+                    ActionGroupExt::activate_action(&document.actions, name, None);
+                    let state = document.actions.action_state("inspector");
+                    assert_eq!(state.and_then(|state| state.get()), Some(true), "{name}");
+                    assert!(document.inspector.shows_format(), "{name}");
+                }
+                document.window().destroy();
+            }
+        });
+        assert!(
+            found.is_some() || std::env::var_os("CI").is_none(),
+            "no display in CI"
+        );
     }
 }

@@ -99,6 +99,14 @@ pub(super) fn export_object(
     }
     let rows = written.rows.len().max(1);
     place_formulas(&mut written.rows, 0, top as i64);
+    super::rules::export(
+        exporter,
+        &mut out.styles,
+        table,
+        &mut written.rows,
+        &name,
+        top as u32,
+    );
     grid.rows.append(&mut written.rows);
     while grid.rows.len() < top + rows {
         grid.rows.push(empty_row());

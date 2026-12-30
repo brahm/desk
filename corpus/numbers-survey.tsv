@@ -247,7 +247,7 @@ NS-0213	Format	Movie > Optimize for iPhone and iPad	-	In	NOBJ-11 T165	mapped	C2	
 NS-0214	Format	Remove Watermarks	-	Out	T199	-	-	-	out	rule	-	New in 16.0: the watermark of premium content
 NS-0215	Format	Copy Style	Option-Cmd-C	In	NTAB-10 NEST-04 T069	mapped	C4	Copy Style (Ctrl+Alt+C), in the context menu and in Search Commands	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 NS-0216	Format	Paste Style	Option-Cmd-V	In	NTAB-10 NEST-04 T069	mapped	C4	Paste Style (Ctrl+Alt+V), in the context menu and in Search Commands	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
-NS-0217	Format	Conditional Highlighting…	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
+NS-0217	Format	Conditional Highlighting…	-	In	NCEL-06 T090	mapped	C4	Search Commands > Conditional Highlighting…, which opens the Cell tab at the rules	moved	test	-	B-122-look-of-tables AC-10 (D-226)
 NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, with Ctrl+K, and the kinds in Link To of the popover (B-169 AC-13). In a cell it links the text selected while the cell is edited (B-317-text-of-cells AC-16, D-211)
 NS-0219	Format	Edit Link	Cmd-K	In	NOBJ-06 T154	mapped	C3	Context menu > Edit Link…	same	test	-	B-169 AC-13
 NS-0220	Format	Remove Link	-	In	NOBJ-06 T154	mapped	C3	Context menu > Remove Link	same	test	-	B-169 AC-13
@@ -428,23 +428,23 @@ NS-0393	Format: Cell	Fill: No Fill, Color Fill, Gradient Fill, Advanced Gradient
 NS-0394	Format: Cell	Border: the grid of nine buttons that choose the borders	-	In	NCEL-09 NTAB-13 T065	differs	C4	Format pane > Cell > Cell Borders, inactive	planned	rule	B-141	NTAB-13 chooses the borders with the Borders button or in a mode of the table; 16.0 has a grid of nine buttons
 NS-0395	Format: Cell	Border: Border Styles menu (Recents; Selected Styles, those of the borders selected; Table Styles, the seven of the style of the table; Default Style; No Border)	-	In	NXVI-21 T065	added	C4	-	planned	rule	-	-
 NS-0396	Format: Cell	Border: line style menu (solid, dashed, dotted, No Border), colour and width	-	In	NCEL-09 T065	mapped	C4	-	planned	rule	-	-
-NS-0397	Format: Cell	Conditional Highlighting… button	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
+NS-0397	Format: Cell	Conditional Highlighting… button	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting, with Add Rule	moved	test	-	B-122-look-of-tables AC-1: the rules stand in the tab, with no pane and no Done, as mockup tables/508 draws them (D-205)
 NS-0398	Format: Cell	A pivot table: Data Format and Fill alone, with no Border and no Conditional Highlighting	-	In	NXVI-42 T101	added	T3	-	planned	rule	-	-
-NS-0399	Conditional Highlighting	The pane: Add a Rule, Done and the line that says what it does	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0400	Conditional Highlighting	Choose a Rule, Number: equal to, not equal to, greater than, greater than or equal to, less than, less than or equal to	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0401	Conditional Highlighting	Choose a Rule, Number: is positive, is negative	-	In	NXVI-26 T090	added	C4	-	planned	rule	-	-
-NS-0402	Conditional Highlighting	Choose a Rule, Number: between, not between	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0403	Conditional Highlighting	Choose a Rule, Text: is, is not, starts with, doesn't start with, ends with, doesn't end with, contains, doesn't contain	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0404	Conditional Highlighting	Choose a Rule, Date: yesterday, today, tomorrow; in this, in the next, in the last (week, month or year)	-	In	NXVI-26 T090	added	C4	-	planned	rule	-	-
-NS-0405	Conditional Highlighting	Choose a Rule, Date: exactly, before, after, between; the date, before the date, after the date, in the range	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0406	Conditional Highlighting	Choose a Rule, Duration: equal to, not equal to, greater than, greater than or equal to, less than, less than or equal to, between, not between	-	In	NXVI-26 T090	added	C4	-	planned	rule	-	-
-NS-0407	Conditional Highlighting	Choose a Rule, Cell: is blank, is not blank, is checked, is not checked, is TRUE, is FALSE	-	In	NXVI-26 T090	added	C4	-	planned	rule	-	-
-NS-0408	Conditional Highlighting	A rule: the handle to reorder, the menu of the rule, the bin, the value with a button for a cell reference, the menu of the style	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0409	Conditional Highlighting	Styles: Italic, Bold, Red Text, Green Text, Blue Text, Gray Text	-	In	NCEL-06 T090	differs	C4	-	planned	rule	B-141	NCEL-06 lets each rule set colour, bold, italic, underline, strikethrough and fill apart; 16.0 has ready styles and Custom Style
-NS-0410	Conditional Highlighting	Styles: Red Fill, Orange Fill, Yellow Fill, Green Fill, Teal Fill, Blue Fill	-	In	NCEL-06 T090	differs	C4	-	planned	rule	B-141	See the styles of text
-NS-0411	Conditional Highlighting	Styles: Custom Style	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0412	Conditional Highlighting	The menu at the foot: Select Cells with Matching Rules, Clear All Rules	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0413	Conditional Highlighting	The rule takes effect as its value is typed	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
+NS-0399	Conditional Highlighting	The pane: Add a Rule, Done and the line that says what it does	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting, with Add Rule	moved	test	-	B-122-look-of-tables AC-1: the rules stand in the tab, with no pane and no Done, as mockup tables/508 draws them (D-205)
+NS-0400	Conditional Highlighting	Choose a Rule, Number: equal to, not equal to, greater than, greater than or equal to, less than, less than or equal to	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting > Add Rule > Number	same	test	-	B-122-look-of-tables AC-3
+NS-0401	Conditional Highlighting	Choose a Rule, Number: is positive, is negative	-	In	NXVI-26 T090	added	C4	Cell tab > Conditional Highlighting > Add Rule > Number	same	test	-	B-122-look-of-tables AC-3
+NS-0402	Conditional Highlighting	Choose a Rule, Number: between, not between	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting > Add Rule > Number	same	test	-	B-122-look-of-tables AC-3
+NS-0403	Conditional Highlighting	Choose a Rule, Text: is, is not, starts with, doesn't start with, ends with, doesn't end with, contains, doesn't contain	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting > Add Rule > Text	same	test	-	B-122-look-of-tables AC-3
+NS-0404	Conditional Highlighting	Choose a Rule, Date: yesterday, today, tomorrow; in this, in the next, in the last (week, month or year)	-	In	NXVI-26 T090	added	C4	Cell tab > Conditional Highlighting > Add Rule > Date	same	test	-	B-122-look-of-tables AC-4: days, weeks, months and years (D-226)
+NS-0405	Conditional Highlighting	Choose a Rule, Date: exactly, before, after, between; the date, before the date, after the date, in the range	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting > Add Rule > Date	same	test	-	B-122-look-of-tables AC-4: days, weeks, months and years (D-226)
+NS-0406	Conditional Highlighting	Choose a Rule, Duration: equal to, not equal to, greater than, greater than or equal to, less than, less than or equal to, between, not between	-	In	NXVI-26 T090	added	C4	Cell tab > Conditional Highlighting > Add Rule > Duration	same	test	-	B-122-look-of-tables AC-3
+NS-0407	Conditional Highlighting	Choose a Rule, Cell: is blank, is not blank, is checked, is not checked, is TRUE, is FALSE	-	In	NXVI-26 T090	added	C4	Cell tab > Conditional Highlighting > Add Rule > Cell	same	test	-	B-122-look-of-tables AC-3
+NS-0408	Conditional Highlighting	A rule: the handle to reorder, the menu of the rule, the bin, the value with a button for a cell reference, the menu of the style	-	In	NCEL-06 T090	mapped	C4	The rows of the rule: its handle, Test, Value with Use the Value of a Cell, Style and its bin	same	test	-	B-122-look-of-tables AC-1, AC-2, AC-6 and AC-7
+NS-0409	Conditional Highlighting	Styles: Italic, Bold, Red Text, Green Text, Blue Text, Gray Text	-	In	NCEL-06 T090	differs	C4	Cell tab > Conditional Highlighting > Style	same	test	B-141	B-122-look-of-tables AC-5, with colors of Desk (D-226)
+NS-0410	Conditional Highlighting	Styles: Red Fill, Orange Fill, Yellow Fill, Green Fill, Teal Fill, Blue Fill	-	In	NCEL-06 T090	differs	C4	Cell tab > Conditional Highlighting > Style	same	test	B-141	B-122-look-of-tables AC-5, with colors of Desk (D-226)
+NS-0411	Conditional Highlighting	Styles: Custom Style	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting > Style > Custom Style	same	test	-	B-122-look-of-tables AC-5
+NS-0412	Conditional Highlighting	The menu at the foot: Select Cells with Matching Rules, Clear All Rules	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting > Rule Commands	same	test	-	B-122-look-of-tables AC-9
+NS-0413	Conditional Highlighting	The rule takes effect as its value is typed	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting > Value	same	test	-	B-122-look-of-tables AC-2
 NS-0414	Format: Text (cell)	The button of the paragraph style, which opens the list of paragraph styles	-	In	NOBJ-03 NXVI-58 T139	added	C4	Format pane > Text, with a table or cells selected > the paragraph style at the top	same	test	-	NOBJ-03 says Numbers has no styles of text; 16.0 has them. B-317-text-of-cells AC-13 (D-210)
 NS-0415	Format: Text (cell)	Style and Layout segments	-	In	NXVI-58 T133 T139	added	C4	Format pane > Text, with a table or cells selected: one page with all the rows	moved	test	-	The mockup joins the two segments in one page (D-205)
 NS-0416	Format: Text (cell)	Font: family, typeface, size with arrows	-	In	NOBJ-03 T133	mapped	C4	Format pane > Text, with a table or cells selected > Font	same	test	-	B-317-text-of-cells AC-13 (D-210)
@@ -1361,7 +1361,7 @@ NS-1287	Guide: tables	Create a custom cell format	-	In	NCEL-19 NCEL-20 NCEL-21 T
 NS-1288	Guide: tables	Add checkboxes and other controls to cells	-	In	NCEL-18 NXVI-24 T088 T089	added	C4	Cell tab > Data Format, a click on the control and the keys	same	test	-	B-122-cell-formats AC-19 to AC-22 (D-225)
 NS-1289	Guide: tables	Format tables for bidirectional text	-	In	NGNM-08 NXVI-13 T071	added	C4	Table direction, and the direction of the text of a cell in the Text tab	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 NS-1290	Guide: tables	Wrap text to fit in a cell	-	In	NCEL-05 T083	mapped	C4	-	planned	rule	-	-
-NS-1291	Guide: tables	Highlight cells	-	In	NCEL-06 NXVI-26 T090	added	C4	-	planned	rule	-	-
+NS-1291	Guide: tables	Highlight cells	-	In	NCEL-06 NXVI-26 T090	added	C4	Cell tab > Conditional Highlighting	same	test	-	B-122-look-of-tables AC-1 to AC-9 (D-226)
 NS-1292	Guide: tables	Filter data	-	In	NTAB-25 NXVI-30 T097 T098 T099	added	T3	-	planned	rule	-	-
 NS-1293	Guide: tables	Alphabetize or sort data in a table	-	In	NTAB-24 T095 T096	mapped	C4 T3	-	planned	rule	-	-
 NS-1294	Guide: tables	Intro to categories; Add, edit, or delete categories; Change category groups	-	In	NTAB-26 NTAB-27 NTAB-28 NTAB-29 T100	mapped	T3	-	planned	rule	-	-

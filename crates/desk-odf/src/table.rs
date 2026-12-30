@@ -153,6 +153,48 @@ pub struct TableProperties {
     /// `style:data-style-name` of the style of a cell: the data style that
     /// writes its value.
     pub data_style: Option<String>,
+    /// The `style:map`s of the style of a cell: the styles that take its
+    /// place under some conditions.
+    pub maps: Vec<CellMap>,
+}
+
+/// `style:map` of the style of a cell: the style that takes its place while
+/// the cell meets a condition.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CellMap {
+    /// `style:condition`, as `cell-content()>5`.
+    pub condition: String,
+    /// `style:apply-style-name`, a common style.
+    pub style: String,
+    /// `style:base-cell-address`: the sheet, the row and the column of the
+    /// cell that the addresses of the condition are told from.
+    pub base: Option<(String, u32, u32)>,
+}
+
+/// Reads the `style:map`s of the style of a cell.
+pub(crate) fn read_maps(e: &Element) -> Vec<CellMap> {
+    let maps = e.children_named(STYLE, "map").filter_map(|map| {
+        let attr = |name| map.attr(STYLE, name);
+        Some(CellMap {
+            condition: attr("condition")?.to_owned(),
+            style: attr("apply-style-name")?.to_owned(),
+            base: attr("base-cell-address").and_then(|at| crate::sheet::cell_address(at, "")),
+        })
+    });
+    maps.collect()
+}
+
+pub(crate) fn write_maps(w: &mut Writer, maps: &[CellMap]) {
+    for map in maps {
+        w.start("style:map")
+            .attr("style:condition", &map.condition)
+            .attr("style:apply-style-name", &map.style);
+        if let Some((sheet, row, column)) = &map.base {
+            let base = crate::sheet::address(sheet, *row, *column);
+            w.attr("style:base-cell-address", &base);
+        }
+        w.end();
+    }
 }
 
 fn count(e: &Element, name: &str) -> usize {
@@ -610,6 +652,7 @@ pub(crate) fn table_properties(
             .map(str::to_owned),
         // An attribute of the style itself, which its reader takes.
         data_style: None,
+        maps: Vec::new(),
     }
 }
 
