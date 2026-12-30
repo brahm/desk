@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Set the lines of a table and of its cells (T065, T066, T067) (#673)
 * Highlight cells by rules (T090) (#672)
 * Put checkboxes, stars, sliders and menus in cells (T088, T089) (#671)
 * Show automatic cells as they were typed or computed (T084) (#670)
