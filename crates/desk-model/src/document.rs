@@ -540,6 +540,9 @@ pub struct Document {
     pub(crate) object_styles: crate::ObjectStyles,
     pub(crate) table_styles: crate::TableStyles,
     pub(crate) container: Container,
+    /// The look of the letters of the cell whose text is the body, in the copy
+    /// that edits it: what is typed where nothing is left has it.
+    pub(crate) cell_letter: Option<crate::Run>,
 }
 
 impl PartialEq for Document {
@@ -598,6 +601,7 @@ impl Document {
                 changes: crate::Changes::default(),
                 objects: Objects::default(),
             }),
+            cell_letter: None,
         }
     }
 

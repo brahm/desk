@@ -276,6 +276,12 @@ pub struct Preferences {
     /// Whether a curve drawn with the pen or added to a shape has handles
     /// of its own, and not those that the points beside it give (B-238).
     pub curves_default_to_bezier: bool,
+    /// Whether the formulas name the cells by the texts of their headers
+    /// (NFOR-10, NS-0644).
+    pub header_labels: bool,
+    /// Whether a cell being typed is completed with the values of its column
+    /// (NS-0642).
+    pub cell_suggestions: bool,
     /// Whether a table that grows moves the objects beside and under it
     /// aside, as Pages '09 did (TAB-09).
     pub move_objects_aside: bool,
@@ -382,6 +388,8 @@ impl Default for Preferences {
             guides_relative_spacing: true,
             show_size_and_position: true,
             curves_default_to_bezier: false,
+            header_labels: true,
+            cell_suggestions: true,
             move_objects_aside: true,
             open_links: None,
             author: String::new(),
@@ -594,6 +602,8 @@ impl Preferences {
         out.scale_placed_images = editing("scale-placed-images", out.scale_placed_images);
         out.curves_default_to_bezier =
             editing("curves-default-to-bezier", out.curves_default_to_bezier);
+        out.header_labels = editing("use-header-names-as-labels", out.header_labels);
+        out.cell_suggestions = editing("show-cell-suggestions", out.cell_suggestions);
         out.guides_at_center = editing("guides-at-center", out.guides_at_center);
         out.guides_at_edges = editing("guides-at-edges", out.guides_at_edges);
         out.guides_relative_sizing = editing("guides-relative-sizing", out.guides_relative_sizing);
@@ -709,6 +719,8 @@ impl Preferences {
             "curves-default-to-bezier",
             self.curves_default_to_bezier,
         );
+        file.set_boolean(EDITING, "use-header-names-as-labels", self.header_labels);
+        file.set_boolean(EDITING, "show-cell-suggestions", self.cell_suggestions);
         file.set_boolean(EDITING, "guides-at-edges", self.guides_at_edges);
         file.set_boolean(
             EDITING,
@@ -1032,12 +1044,20 @@ fn general_page(
         ));
     }
     if has(Setting::HeaderNamesAsLabels) {
-        // TODO(B-240): the formula editor of the table object.
-        editing.add(&later(&tr("Use Header Names as Labels"), true));
+        editing.add(&switch(
+            &tr("Use Header Names as Labels"),
+            "",
+            current.header_labels,
+            |p, on| p.header_labels = on,
+        ));
     }
     if has(Setting::CellSuggestions) {
-        // TODO(B-240): the editing of a cell of the table object.
-        editing.add(&later(&tr("Show Suggestions When Editing Cells"), true));
+        editing.add(&switch(
+            &tr("Show Suggestions When Editing Cells"),
+            "",
+            current.cell_suggestions,
+            |p, on| p.cell_suggestions = on,
+        ));
     }
     if has(Setting::ScaleImages) {
         editing.add(&switch(
@@ -2019,6 +2039,8 @@ mod tests {
             guides_relative_spacing: false,
             show_size_and_position: false,
             curves_default_to_bezier: true,
+            header_labels: false,
+            cell_suggestions: false,
             move_objects_aside: false,
             open_links: Some(OpenLinks::Never),
             author: "Ana Souza".into(),
@@ -2056,6 +2078,8 @@ mod tests {
         assert!(Preferences::read(&empty).guides_relative_spacing);
         assert!(Preferences::read(&empty).show_size_and_position);
         assert!(!Preferences::read(&empty).curves_default_to_bezier);
+        assert!(Preferences::read(&empty).header_labels);
+        assert!(Preferences::read(&empty).cell_suggestions);
         assert!(Preferences::read(&empty).move_objects_aside);
         assert_eq!(Preferences::read(&empty).open_links, None);
         // Second review of RV batch 5: not chosen yet, the row showed Ask

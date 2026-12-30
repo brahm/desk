@@ -293,6 +293,7 @@ const NAMES: &[&str] = &[
     n_("Align"),
     n_("Bullet"),
     n_("Conditional Highlighting"),
+    n_("Convert Formula to Text"),
     n_("Convert to Page Layout"),
     n_("Copy Pages"),
     n_("Copy Sections"),

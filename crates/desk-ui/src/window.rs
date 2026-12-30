@@ -2783,6 +2783,15 @@ impl DocumentWindow {
         Some((document, preview))
     }
 
+    /// Puts in the document what is being typed in a field, or in the editor
+    /// of formulas.
+    fn confirm_typing(&self) {
+        crate::rows::confirm_typing(&self.window());
+        if let Some(editor) = self.editor().filter(TextEditor::formula_open) {
+            editor.accept_formula();
+        }
+    }
+
     /// Saves the document to its file, or asks where when it has none
     /// that it can save over (DOC-09). Then runs `done` with whether it
     /// was saved.
@@ -2790,7 +2799,7 @@ impl DocumentWindow {
     /// A document that saves itself saves its changes now and keeps a
     /// version of what it holds, as Cmd-S of iWork does (DOC-11).
     fn save(self: &Rc<Self>, done: impl FnOnce(bool) + 'static) {
-        crate::rows::confirm_typing(&self.window());
+        self.confirm_typing();
         if self.route() == SaveRoute::AskFirst {
             self.ask_save_over(done);
             return;
@@ -2956,6 +2965,7 @@ impl DocumentWindow {
     /// Asks where to save the document, saves it there, and keeps editing
     /// that file.
     fn save_as(self: &Rc<Self>, done: impl FnOnce(bool) + 'static) {
+        self.confirm_typing();
         let weak = Rc::downgrade(self);
         self.ask_file(&tr("Save"), move |path| {
             let Some(this) = weak.upgrade() else { return };
@@ -2972,6 +2982,7 @@ impl DocumentWindow {
     /// Asks where to save a copy of the document, and saves it there,
     /// still editing the same file.
     fn save_copy(self: &Rc<Self>) {
+        self.confirm_typing();
         let weak = Rc::downgrade(self);
         self.ask_file(&tr("Save a Copy"), move |path| {
             if let (Some(this), Some(path)) = (weak.upgrade(), path)
@@ -2986,6 +2997,7 @@ impl DocumentWindow {
     /// Templates of the template chooser, or saves it as a template file,
     /// as Pages 15.4 asks.
     fn save_as_template(self: &Rc<Self>) {
+        self.confirm_typing();
         let Some(format) = self.profile.files.and_then(|o| o.template) else {
             return;
         };
@@ -3300,6 +3312,7 @@ impl DocumentWindow {
     /// tracked change accepted and no comments, and saves it there, still
     /// editing the same file with its changes and comments (REV-07).
     fn save_final(self: &Rc<Self>) {
+        self.confirm_typing();
         let weak = Rc::downgrade(self);
         let named = tr("{name} (Final)");
         self.ask_file_named(&tr("Save a Copy as Final"), Some(&named), move |path| {
@@ -3325,6 +3338,7 @@ impl DocumentWindow {
     /// `extension`, and writes the file where it was asked (SF-15): PDF in
     /// the three apps, and Word and EPUB in the app that writes them.
     fn export(self: &Rc<Self>, extension: &str) {
+        self.confirm_typing();
         use crate::export_dialog::{self, Format};
         let Some(editor) = self.editor() else { return };
         let window = self.window();
@@ -3405,6 +3419,7 @@ impl DocumentWindow {
     /// Prints the document with the print dialog of GNOME (W034,
     /// EXP-03).
     fn print(self: &Rc<Self>) {
+        self.confirm_typing();
         let Some(editor) = self.editor() else { return };
         let weak = Rc::downgrade(self);
         let name = self.name.borrow().clone();
@@ -3854,6 +3869,7 @@ impl DocumentWindow {
 
     /// Opens a copy of the document, untitled, in a new window (DOC-14).
     fn duplicate(&self) {
+        self.confirm_typing();
         let (Some(editor), Some(app)) = (
             self.editor(),
             self.window()
@@ -4222,7 +4238,7 @@ impl DocumentWindow {
     /// Asks to save the changes before the tab closes (DOC-18), and says
     /// through `done` whether it closes.
     fn ask_to_close(self: &Rc<Self>, done: Box<dyn FnOnce(bool)>) {
-        crate::rows::confirm_typing(&self.window());
+        self.confirm_typing();
         // A document that saves itself saves what is left, and closes
         // without asking (DOC-11).
         if self.autosaves() {
@@ -4407,12 +4423,12 @@ impl DocumentWindow {
             let Some(this) = weak.upgrade() else {
                 return glib::Propagation::Proceed;
             };
-            // The text of a cell takes them before the window does.
-            if this.view.area().has_focus()
-                && this
-                    .editor()
-                    .is_some_and(|e| e.breaks_cell_text(key, modifiers))
-            {
+            // The text of a cell and a formula take them before the window
+            // does.
+            let on_canvas = this.view.area().has_focus();
+            if this.editor().is_some_and(|e| {
+                (on_canvas && e.breaks_cell_text(key, modifiers)) || e.formula_key(key, modifiers)
+            }) {
                 return glib::Propagation::Stop;
             }
             let held = gdk::ModifierType::CONTROL_MASK | gdk::ModifierType::ALT_MASK;
@@ -8541,13 +8557,24 @@ mod tests {
             found.push(document.needs_saving());
             editor.undo();
             found.push(document.needs_saving());
+            // What is typed as a formula is in the document that is saved or
+            // closed (T103-formula-editor AC-18).
+            let table = editor.document().objects().iter().next().map(|o| o.id);
+            editor.select_cell(table.expect("the table of the sheet"), (1, 1));
+            editor.edit_cell(Some("=1+2"));
+            found.extend([editor.formula_open(), document.needs_saving()]);
+            document.confirm_typing();
+            found.extend([editor.formula_open(), document.needs_saving()]);
             document.load_copy(sheets(), "Copy".to_owned());
             found.push(document.needs_saving());
             document.window().destroy();
             found
         });
         match found {
-            Some(found) => assert_eq!(found, [true, false, true, false, true]),
+            Some(found) => assert_eq!(
+                found,
+                [true, false, true, false, true, false, false, true, true]
+            ),
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
     }

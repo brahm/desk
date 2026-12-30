@@ -28,7 +28,7 @@ impl TextEditor {
     /// from now on.
     pub(super) fn follow_objects(&self) {
         let objects = Rc::new(CanvasObjects::default());
-        self.view.add_over(objects.widget());
+        self.lay_over(objects.widget().clone());
         let weak = self.downgrade();
         let waiting = Rc::new(Cell::new(false));
         self.view.connect_moved(move || {

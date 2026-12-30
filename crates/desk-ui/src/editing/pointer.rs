@@ -187,7 +187,8 @@ impl TextEditor {
             };
             this.show_grabbing();
             let copying = cell_drag::copying(gesture.current_event_state());
-            if this.drag_bar(x + dx, y + dy, copying)
+            if this.drag_for_formula(x + dx, y + dy)
+                || this.drag_bar(x + dx, y + dy, copying)
                 || this.drag_cells(dx, dy, copying)
                 || this.drag_slider(x + dx, y + dy)
                 || this.drag_model(x + dx, y + dy)
@@ -240,6 +241,7 @@ impl TextEditor {
                 let copying = cell_drag::copying(gesture.current_event_state());
                 this.end_cell_drag(x + dx, y + dy, copying);
             }
+            this.end_formula_drag();
             this.end_bar_drag();
             this.end_object_drag();
             this.end_media_click();

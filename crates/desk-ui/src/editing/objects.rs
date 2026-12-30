@@ -354,6 +354,7 @@ impl TextEditor {
     pub fn select_object_at(&self, x: f64, y: f64) -> bool {
         // In the text of a box, a header or a note, the click stays in
         // that text, and in a cell when it is in that cell.
+        self.finish_formula();
         if self.types_in_cell()
             && let Some((page, px, py)) = self.view.page_at(x, y)
             && !self.in_typed_cell(page, px as f32, py as f32)

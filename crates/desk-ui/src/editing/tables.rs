@@ -8,9 +8,7 @@
 //! A click on a selected table selects the cell under it, and a double
 //! click edits it, as in iWork. With cells selected, the arrows move
 //! between them, Shift extends the selection, Tab and Return go to the
-//! next cell, and typing replaces what the cell holds. The text of a cell
-//! is edited in a field laid over it, which shows the formula of a cell
-//! that has one and suggests the values of its column.
+//! next cell, and typing replaces what the cell holds.
 
 use std::sync::Arc;
 
@@ -23,7 +21,6 @@ use gtk::prelude::*;
 use gtk::{gdk, glib};
 
 use super::TextEditor;
-use super::keyboard::{NONBREAKING_SPACE, is_nonbreaking_space};
 use super::objects::find;
 
 /// The cells selected in a table: the cell where the selection started
@@ -67,14 +64,6 @@ impl CellSelection {
 /// The name of a cell, as "B2".
 pub(super) fn cell_name(row: u32, col: u32) -> String {
     format!("{}{}", CellRef::column_name(col), row + 1)
-}
-
-/// The field that edits the formula of a cell, over it.
-pub(crate) struct CellEditor {
-    popover: gtk::Popover,
-    entry: gtk::Entry,
-    /// The cell being edited.
-    cell: Option<(NodeId, u32, u32)>,
 }
 
 /// Where a cell goes when all that was typed in it is an email or web
@@ -309,6 +298,7 @@ impl TextEditor {
             area.col_end() <= table.header_cols() && full(table.header_cols(), area.cols);
         into.merged = table.merge_at(area.row, area.col) == Some(area);
         let one = one_place && table.span(area.row, area.col) == area;
+        into.one_cell = one;
         // Each half has room for a line of its text (T063).
         let style = &table.cell(area.row, area.col).style;
         let sample = desk_model::cell_sample(style);
@@ -881,6 +871,7 @@ impl TextEditor {
     pub(super) fn show_cells(&self) {
         if let Some(rects) = self.cell_rects() {
             self.view.set_marks(rects, None);
+            self.show_read_cells();
             self.show_reference_tabs();
         } else {
             self.show_selection();
@@ -1246,164 +1237,7 @@ impl TextEditor {
         true
     }
 
-    /// Edits a formula of the selected table in the field over its cell: the
-    /// one that the cell has, or `typed` in place of what it holds.
-    // shortcut: a field of its own, with no marks on the cells that it reads, until part 8 of phase C4 brings the editor of formulas.
-    pub(super) fn edit_formula(&self, (r, c): (u32, u32), typed: Option<&str>) {
-        let Some((table, _)) = self.table_selection() else {
-            return;
-        };
-        let id = self.selected_objects()[0];
-        let rect = {
-            let state = self.state.borrow();
-            find(&state.layout, id).and_then(|(page, placed)| {
-                let (x, y, w, h) = placed.table.as_ref()?.cell_rect(r, c)?;
-                Some((page, placed.x + x, placed.y + y, w, h))
-            })
-        };
-        let Some((page, x, y, w, h)) = rect else {
-            return;
-        };
-        let Some((ax, ay)) = self.view.to_area(page, f64::from(x), f64::from(y)) else {
-            return;
-        };
-        let scale = self.view.scale();
-        let text = match typed {
-            Some(text) => text.to_owned(),
-            None => table.source_text(r, c, &self.locale()),
-        };
-        self.ensure_cell_editor();
-        let (popover, entry) = {
-            let mut state = self.state.borrow_mut();
-            let Some(editor) = state.cell_editor.as_mut() else {
-                return;
-            };
-            editor.cell = Some((id, r, c));
-            (editor.popover.clone(), editor.entry.clone())
-        };
-        entry.set_text(&text);
-        entry.set_width_request((f64::from(w) * scale).max(80.0) as i32);
-        entry.set_height_request((f64::from(h) * scale).max(24.0) as i32);
-        popover.set_pointing_to(Some(&gdk::Rectangle::new(
-            ax as i32,
-            ay as i32 - 1,
-            (f64::from(w) * scale) as i32,
-            1,
-        )));
-        popover.popup();
-        entry.grab_focus();
-        entry.set_position(-1);
-    }
-
-    /// Makes the field that edits cells, the first time.
-    fn ensure_cell_editor(&self) {
-        if self.state.borrow().cell_editor.is_some() {
-            return;
-        }
-        let entry = gtk::Entry::builder().has_frame(false).build();
-        entry.add_css_class("desk-cell-editor");
-        let popover = gtk::Popover::builder()
-            .child(&entry)
-            .has_arrow(false)
-            .position(gtk::PositionType::Bottom)
-            .autohide(true)
-            .build();
-        popover.add_css_class("desk-cell-editor");
-        popover.set_parent(self.view.area());
-        let child = popover.clone();
-        self.view.area().connect_destroy(move |_| child.unparent());
-        let weak = self.downgrade();
-        entry.connect_activate(move |_| {
-            if let Some(this) = weak.upgrade() {
-                this.finish_cell(Some(Step::Down));
-            }
-        });
-        let keys = gtk::EventControllerKey::new();
-        keys.set_propagation_phase(gtk::PropagationPhase::Capture);
-        let weak = self.downgrade();
-        keys.connect_key_pressed(move |_, key, _, modifiers| {
-            let Some(this) = weak.upgrade() else {
-                return glib::Propagation::Proceed;
-            };
-            if is_nonbreaking_space(key, modifiers) {
-                this.insert_in_cell(NONBREAKING_SPACE);
-                return glib::Propagation::Stop;
-            }
-            let step = match key {
-                gdk::Key::Tab | gdk::Key::KP_Tab => Step::Next,
-                gdk::Key::ISO_Left_Tab => Step::Previous,
-                gdk::Key::Up => Step::Up,
-                gdk::Key::Down => Step::Down,
-                gdk::Key::Return | gdk::Key::KP_Enter
-                    if modifiers.contains(gdk::ModifierType::SHIFT_MASK) =>
-                {
-                    Step::Up
-                }
-                gdk::Key::Escape => {
-                    this.close_cell_editor(false);
-                    this.focus();
-                    return glib::Propagation::Stop;
-                }
-                _ => return glib::Propagation::Proceed,
-            };
-            this.finish_cell(Some(step));
-            glib::Propagation::Stop
-        });
-        entry.add_controller(keys);
-        let weak = self.downgrade();
-        popover.connect_closed(move |_| {
-            if let Some(this) = weak.upgrade() {
-                // A click elsewhere keeps what was typed.
-                glib::idle_add_local_once(move || this.finish_cell(None));
-            }
-        });
-        self.state.borrow_mut().cell_editor = Some(CellEditor {
-            popover,
-            entry,
-            cell: None,
-        });
-    }
-
-    /// Puts the text of the field in its cell, as one step, and moves.
-    fn finish_cell(&self, step: Option<Step>) {
-        let (cell, text, popover) = {
-            let mut state = self.state.borrow_mut();
-            let Some(editor) = state.cell_editor.as_mut() else {
-                return;
-            };
-            let Some(cell) = editor.cell.take() else {
-                return;
-            };
-            (
-                cell,
-                editor.entry.text().to_string(),
-                editor.popover.clone(),
-            )
-        };
-        popover.popdown();
-        let (id, r, c) = cell;
-        if self.selected_objects() != [id] {
-            return;
-        }
-        let locale = self.locale();
-        let before = self
-            .table_selection()
-            .map(|(t, _)| t.source_text(r, c, &locale))
-            .unwrap_or_default();
-        if before != text {
-            let text = self.document().typed_formula(id, &text);
-            self.change_table("Typing", |table, _| {
-                table.type_text(r, c, &text, &locale);
-                table.cell_mut(r, c).link = typed_link(&text);
-            });
-        }
-        self.focus();
-        if let (Some(step), Some(cells)) = (step, self.selected_cells()) {
-            self.move_cells(cells, step, false);
-        }
-    }
-
-    /// Leaves the cell being edited, in its text or in the field of its
+    /// Leaves the cell being edited, in its text or in the editor of its
     /// formula, keeping what was typed or not.
     pub(super) fn close_cell_editor(&self, keep: bool) {
         if self.types_in_cell() {
@@ -1412,39 +1246,11 @@ impl TextEditor {
             }
             self.leave_story(None);
             self.describe_table_or_chart();
-            return;
+        } else if keep {
+            self.finish_formula();
+        } else {
+            self.drop_formula();
         }
-        if keep {
-            self.finish_cell(None);
-            return;
-        }
-        let popover = {
-            let mut state = self.state.borrow_mut();
-            let Some(editor) = state.cell_editor.as_mut() else {
-                return;
-            };
-            editor.cell = None;
-            editor.popover.clone()
-        };
-        popover.popdown();
-    }
-
-    /// Puts text at the cursor of the field that edits a cell, or in place
-    /// of what is selected there, as the Function Browser does; whether a
-    /// cell is being edited.
-    pub fn insert_in_cell(&self, text: &str) -> bool {
-        let entry = {
-            let state = self.state.borrow();
-            match &state.cell_editor {
-                Some(e) if e.cell.is_some() => e.entry.clone(),
-                _ => return false,
-            }
-        };
-        entry.delete_selection();
-        let mut at = entry.position();
-        entry.insert_text(text, &mut at);
-        entry.set_position(at);
-        true
     }
 
     /// Opens the Chart Data Editor of the selected chart (GRF-02).

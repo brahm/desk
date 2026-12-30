@@ -65,6 +65,9 @@ impl Document {
         paragraph: &Paragraph,
         offset: usize,
     ) -> (Option<StyleId>, CharAttrs) {
+        if let Some(letter) = self.cell_letter.as_ref().filter(|_| paragraph.is_empty()) {
+            return (letter.style, letter.attrs.clone());
+        }
         let (style, attrs) = paragraph.format_at(offset);
         let beside_link = attrs.link.is_none()
             && paragraph

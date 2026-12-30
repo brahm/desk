@@ -1286,10 +1286,10 @@ KS-1249	Keys: Tables	Select the parent of the current selection	Cmd-Return	In	KT
 KS-1250	Keys: Tables	Insert a tab when editing text or a formula	Option-Tab	In	KTAB-05 S123	mapped	C4	Ctrl+Tab in a cell; Tab in the field of a formula goes to the next cell	moved	test	-	B-317-text-of-cells AC-10 (D-211). GNOME takes Alt+Tab
 KS-1251	Keys: Tables	Insert a line break (soft return) when editing text in a cell	Shift-Return	In	KTAB-05 S123	mapped	C4	Shift+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 KS-1252	Keys: Tables	Insert a paragraph break (hard return) when editing text in a cell	Return	In	KTAB-05 S123	mapped	C4	Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
-KS-1253	Keys: Tables	Open the Formula Editor for the selected nonformula cell	Equal Sign (=)	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-1254	Keys: Tables	Open the Formula Editor for the cell containing a formula or formatted number	Double-click or Option-Return	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-1255	Keys: Tables	In the Formula Editor, save changes	Return or Tab	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-1256	Keys: Tables	In the Formula Editor, discard changes	Esc (Escape)	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
+KS-1253	Keys: Tables	Open the Formula Editor for the selected nonformula cell	Equal Sign (=)	In	KTAB-10 S126	mapped	C4	= in a selected cell	same	test	-	T103-formula-editor AC-1
+KS-1254	Keys: Tables	Open the Formula Editor for the cell containing a formula or formatted number	Double-click or Option-Return	In	KTAB-10 S126	mapped	C4	A double click on the cell, or F2	same	test	-	T103-formula-editor AC-1. Alt+Return on a cell stays Document Info, as in GNOME (D-214, D-233)
+KS-1255	Keys: Tables	In the Formula Editor, save changes	Return or Tab	In	KTAB-10 S126	mapped	C4	Return or Tab	same	test	-	T103-formula-editor AC-3
+KS-1256	Keys: Tables	In the Formula Editor, discard changes	Esc (Escape)	In	KTAB-10 S126	mapped	C4	Esc, or Cancel	same	test	-	T103-formula-editor AC-3
 KS-1257	Keys: Tables	Select the first populated cell in the current row	Option-Cmd-Left Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 KS-1258	Keys: Tables	Select the last populated cell in the current row	Option-Cmd-Right Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 KS-1259	Keys: Tables	Select the first populated cell in the current column	Option-Cmd-Up Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
@@ -1321,13 +1321,13 @@ KS-1284	Keys: Chart data	Move one character to the left or right	Press the Left 
 KS-1285	Keys: Chart data	Move to the beginning of text or to the end of text	Press the Up Arrow or Down Arrow key	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
 KS-1286	Keys: Chart data	Move the chart legend one point	Select the legend, then press an arrow key	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-1287	Keys: Chart data	Move the chart legend ten points	Select the legend, press and hold Shift, then press an arrow key	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
-KS-1288	Keys: Cell references in a formula	Navigate to and select a single cell	Press Option and an arrow key	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-1289	Keys: Cell references in a formula	Extend or shrink a selected cell reference	Press Option-Shift and an arrow key	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-1290	Keys: Cell references in a formula	Navigate to the first or last nonheader cell in a row or column	Press Option-Cmd and an arrow key	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-1291	Keys: Cell references in a formula	Insert a line break	Option-Return	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-1292	Keys: Cell references in a formula	Insert a tab	Option-Tab	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-1293	Keys: Cell references in a formula	Specify absolute and relative attributes of selected cell references	Press Cmd-K or Shift-Cmd-K to move forward or backward through options	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-1294	Keys: Cell references in a formula	Specify absolute and relative attributes of the first and last cells of selected cell references	Press Option-Cmd-K or Option-Shift-Cmd-K to move forward or backward through options	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
+KS-1288	Keys: Cell references in a formula	Navigate to and select a single cell	Press Option and an arrow key	In	KTAB-10 S126	mapped	C4	Alt and an arrow key	same	test	-	T103-formula-editor AC-14
+KS-1289	Keys: Cell references in a formula	Extend or shrink a selected cell reference	Press Option-Shift and an arrow key	In	KTAB-10 S126	mapped	C4	Alt, Shift and an arrow key	same	test	-	T103-formula-editor AC-14
+KS-1290	Keys: Cell references in a formula	Navigate to the first or last nonheader cell in a row or column	Press Option-Cmd and an arrow key	In	KTAB-10 S126	mapped	C4	Alt with Home, End, Page Up and Page Down	moved	test	-	T103-formula-editor AC-14. Ctrl+Alt with the arrows changes the workspace of GNOME (D-233)
+KS-1291	Keys: Cell references in a formula	Insert a line break	Option-Return	In	KTAB-10 S126	mapped	C4	Alt+Return	same	test	-	T103-formula-editor AC-16
+KS-1292	Keys: Cell references in a formula	Insert a tab	Option-Tab	In	KTAB-10 S126	mapped	C4	Ctrl+Tab	moved	test	-	T103-formula-editor AC-16. Alt+Tab changes the window
+KS-1293	Keys: Cell references in a formula	Specify absolute and relative attributes of selected cell references	Press Cmd-K or Shift-Cmd-K to move forward or backward through options	In	KTAB-10 S126	mapped	C4	Ctrl+K, and with Shift back	same	test	-	T103-formula-editor AC-15
+KS-1294	Keys: Cell references in a formula	Specify absolute and relative attributes of the first and last cells of selected cell references	Press Option-Cmd-K or Option-Shift-Cmd-K to move forward or backward through options	In	KTAB-10 S126	mapped	C4	Alt+K, and with Shift back	moved	test	-	T103-formula-editor AC-15. Ctrl+Alt belongs to the system
 KS-1295	Keys: Slide navigator	Create a new slide at same level as last selected slide	Return or Shift-Cmd-N	In	KSLD-01 KINT-07 S048	mapped	S1	-	planned	rule	-	-
 KS-1296	Keys: Slide navigator	Indent selected slides to the right	Tab	In	KSLD-04 S048	mapped	S1	-	planned	rule	-	-
 KS-1297	Keys: Slide navigator	Move indented slides to the left	Shift-Tab	In	KSLD-04 S048	mapped	S1	-	planned	rule	-	-

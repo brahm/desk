@@ -6,13 +6,16 @@
 //! adds a sheet and the instant calculations (NINT-04, NGNM-13, step 4 of
 //! window M+), and the zoom over the canvas.
 //!
-//! The content of the formula bar and the results of the instant
-//! calculations stay off until phase C4 gives the sheets their formulas
-//! (NINT-13).
+//! The results of the instant calculations stay off until the last piece of
+//! part 8 of phase C4 (NINT-13).
+
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 
 use adw::prelude::*;
-use gtk::gio;
+use gtk::{gdk, gio, glib};
 
+use desk_ui::TextEditor;
 use desk_ui::i18n::{tr, trn};
 
 use crate::PROFILE;
@@ -42,28 +45,46 @@ pub(crate) fn function_menu() -> gio::Menu {
 }
 
 /// The formula bar, under the header bar: the cell in focus, the Function
-/// button and the content of the cell.
+/// button and the content of the cell, with Cancel and Accept while it is
+/// being changed (NFOR-06).
 pub(super) struct FormulaBar {
     pub bar: gtk::Box,
-    /// The name of the cell in focus, such as "B2", or of the table.
-    pub reference: gtk::Label,
+    /// The cell in focus, such as "B2", or the table, with a menu that goes to
+    /// another.
+    pub reference: gtk::MenuButton,
+    name: gtk::Label,
+    content: gtk::Entry,
+    cancel: gtk::Button,
+    accept: gtk::Button,
+    /// Whether the content is being set, and not typed.
+    filling: Cell<bool>,
+    /// Whether a text that is no formula was typed and waits for Accept.
+    typed: Cell<bool>,
+    of: RefCell<Option<Of>>,
 }
 
+/// An editor and what shows its cells in the bar again.
+type Of = (TextEditor, Rc<dyn Fn()>);
+
 impl FormulaBar {
-    pub fn new() -> Self {
+    pub fn new() -> Rc<Self> {
         let bar = gtk::Box::builder()
             .spacing(4)
             .css_classes(["toolbar", "desk-formula-bar"])
             .accessible_role(gtk::AccessibleRole::Toolbar)
             .build();
         desk_ui::labelled(&bar, &tr("Formula Bar"));
-        let reference = gtk::Label::builder()
-            .width_chars(6)
+        let name = gtk::Label::builder()
+            .width_chars(5)
             .xalign(0.0)
-            .margin_start(6)
             .css_classes(["numeric", "heading"])
             .build();
-        reference.set_tooltip_text(Some(&tr("Cell in Focus")));
+        let reference = gtk::MenuButton::builder()
+            .child(&name)
+            .always_show_arrow(true)
+            .tooltip_text(tr("Cell in Focus"))
+            .css_classes(["flat"])
+            .build();
         bar.append(&reference);
         let function = gtk::MenuButton::builder()
             .icon_name("desk-function-symbolic")
@@ -72,16 +93,169 @@ impl FormulaBar {
             .build();
         desk_ui::labelled(&function, &tr("Function"));
         bar.append(&function);
-        let entry = gtk::Entry::builder().hexpand(true).sensitive(false).build();
-        desk_ui::labelled(&entry, &tr("Cell Content"));
-        bar.append(&entry);
-        Self { bar, reference }
+        let content = gtk::Entry::builder().hexpand(true).sensitive(false).build();
+        desk_ui::labelled(&content, &tr("Cell Content"));
+        bar.append(&content);
+        let button = |icon: &str, label: &str| {
+            let button = gtk::Button::builder()
+                .icon_name(icon)
+                .tooltip_text(label)
+                .visible(false)
+                .build();
+            desk_ui::labelled(&button, label);
+            bar.append(&button);
+            button
+        };
+        let cancel = button("process-stop-symbolic", &tr("Cancel"));
+        let accept = button("object-select-symbolic", &tr("Accept"));
+        let this = Rc::new(Self {
+            bar,
+            reference,
+            name,
+            content,
+            cancel,
+            accept,
+            filling: Cell::new(false),
+            typed: Cell::new(false),
+            of: RefCell::default(),
+        });
+        this.connect();
+        this
     }
 
-    /// Names the cell in focus, or nothing.
-    pub fn show_reference(&self, name: &str) {
-        self.reference.set_label(name);
+    /// Names the cell in focus, or nothing, and shows its content, unless it
+    /// is being typed here.
+    pub fn show(&self, name: &str, editor: &TextEditor) {
+        self.name.set_label(name);
         desk_ui::labelled(&self.reference, name);
+        let source = editor.cell_source();
+        self.content
+            .set_sensitive(source.is_some() && !editor.is_locked());
+        let here = self.filling.get() || self.typed.get() || self.types_formula(editor);
+        if !here {
+            let source = source.unwrap_or_default();
+            if self.content.text() != source {
+                self.filling.set(true);
+                self.content.set_text(&source);
+                self.filling.set(false);
+            }
+        }
+        let editing = self.typed.get() || editor.formula_open();
+        self.cancel.set_visible(editing);
+        self.accept.set_visible(editing);
+    }
+
+    /// Whether the formula being edited is typed in this bar.
+    fn types_formula(&self, editor: &TextEditor) -> bool {
+        editor.formula_open() && self.has_focus()
+    }
+
+    fn has_focus(&self) -> bool {
+        self.content
+            .state_flags()
+            .contains(gtk::StateFlags::FOCUS_WITHIN)
+    }
+
+    /// Makes the bar change the cells of an editor, which `refresh` shows in
+    /// it again. A document shown in the place of another has an editor of its
+    /// own, and the bar lets go of the one before.
+    pub fn follow(&self, editor: &TextEditor, refresh: impl Fn() + 'static) {
+        self.typed.set(false);
+        *self.of.borrow_mut() = Some((editor.clone(), Rc::new(refresh)));
+    }
+
+    /// The editor whose cells the bar changes, and what shows them in it
+    /// again.
+    fn of(&self) -> Option<Of> {
+        self.of.borrow().clone()
+    }
+
+    /// Puts what was typed in the cell, or forgets it, and leaves the keyboard
+    /// to the canvas if `leave`.
+    fn end(&self, keep: bool, leave: bool) {
+        let Some((editor, refresh)) = self.of() else {
+            return;
+        };
+        let typed = self.typed.replace(false);
+        match (editor.formula_open(), keep) {
+            (true, true) => editor.accept_formula(),
+            (true, false) => editor.cancel_formula(),
+            (false, true) if typed => editor.enter_in_cell(&self.content.text()),
+            _ => {}
+        }
+        refresh();
+        if leave {
+            editor.focus();
+        }
+    }
+
+    fn connect(self: &Rc<Self>) {
+        let weak = Rc::downgrade(self);
+        self.content.connect_changed(move |content| {
+            let Some(this) = weak.upgrade().filter(|this| !this.filling.get()) else {
+                return;
+            };
+            let Some((editor, refresh)) = this.of() else {
+                return;
+            };
+            let text = content.text();
+            this.typed.set(!text.starts_with('='));
+            // The editor over the cell opens and takes the keyboard, which
+            // stays here.
+            this.filling.set(true);
+            let cursor = content.position();
+            editor.type_in_bar(&text);
+            if !this.has_focus() {
+                content.grab_focus_without_selecting();
+                content.set_position(cursor);
+            }
+            this.filling.set(false);
+            refresh();
+        });
+        for (button, keep) in [(&self.cancel, false), (&self.accept, true)] {
+            let weak = Rc::downgrade(self);
+            button.connect_clicked(move |_| {
+                if let Some(this) = weak.upgrade() {
+                    this.end(keep, true);
+                }
+            });
+        }
+        let weak = Rc::downgrade(self);
+        self.content.connect_activate(move |_| {
+            if let Some(this) = weak.upgrade() {
+                this.end(true, true);
+            }
+        });
+        let keys = gtk::EventControllerKey::new();
+        let weak = Rc::downgrade(self);
+        keys.connect_key_pressed(move |_, key, _, _| {
+            if key != gdk::Key::Escape {
+                return glib::Propagation::Proceed;
+            }
+            if let Some(this) = weak.upgrade() {
+                this.end(false, true);
+            }
+            glib::Propagation::Stop
+        });
+        self.content.add_controller(keys);
+        // Another place that takes the keyboard ends the typing of a text. A
+        // formula goes on, as the cells it reads are chosen outside.
+        let focus = gtk::EventControllerFocus::new();
+        let weak = Rc::downgrade(self);
+        focus.connect_leave(move |_| {
+            let Some(this) = weak.upgrade().filter(|this| !this.filling.get()) else {
+                return;
+            };
+            let Some((editor, refresh)) = this.of() else {
+                return;
+            };
+            if editor.formula_open() {
+                refresh();
+            } else if this.typed.get() {
+                this.end(true, false);
+            }
+        });
+        self.content.add_controller(focus);
     }
 }
 

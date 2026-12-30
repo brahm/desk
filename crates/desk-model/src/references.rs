@@ -8,7 +8,8 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use desk_table::{
-    Book, BookTable, Content, Expr, Formula, LineChange, Locale, Names, TableName, Values,
+    Area, Axis, Book, BookTable, CellRef, Content, Expr, Formula, LineChange, Locale, Names,
+    TableName, Values,
 };
 
 use crate::sheets::same_name;
@@ -135,11 +136,11 @@ impl Document {
         Book::new(places).values(at, now, locale)
     }
 
-    /// A formula typed in a table as the document keeps it: with the names of
-    /// headers written out, the table of what only another one names, the sheet
-    /// of a table of another one, and no name of its own table (T108-references
-    /// AC-5, AC-7, AC-8). The text itself when it is no formula, or one with
-    /// nothing to change.
+    /// A formula typed in a table as the document keeps it: with the cells that
+    /// the names of headers stand for, the table of what only another one
+    /// names, the sheet of a table of another one, and no name of its own table
+    /// (T108-references AC-5, AC-7, AC-8). The text itself when it is no
+    /// formula, or one with nothing to change.
     pub fn typed_formula(&self, table: NodeId, text: &str) -> String {
         let formula = text
             .trim_start()
@@ -148,47 +149,168 @@ impl Document {
         let Some(Ok(formula)) = formula else {
             return text.to_owned();
         };
-        let tables = Tables::of(self);
-        let Some(at) = tables.place_of(table) else {
+        let Some(mut names) = self.formula_names(table) else {
             return text.to_owned();
         };
-        let mut names: HashMap<usize, Names> = HashMap::new();
-        let mut spelled = |at: usize, part: &Expr| {
-            let table = tables.held.get(at).map(|held| held.table)?;
-            let names = names.entry(at).or_insert_with(|| Names::of(table));
-            names.spelled(part)
-        };
-        let changed = formula.map_references(&mut |table, part| {
-            if let Some(name) = table {
-                let of = tables.book.find(at, name)?;
-                let part = spelled(of, part).unwrap_or_else(|| part.clone());
-                if of == at {
-                    return Some(part);
-                }
-                let name = tables.name_from(at, of)?;
-                return Some(Expr::Of(Box::new(name), Box::new(part)));
-            }
-            if let Some(part) = spelled(at, part) {
-                return Some(part);
-            }
-            // A header that only one other table has names that table.
-            if !matches!(part, Expr::Header(_)) {
-                return None;
-            }
-            let mut others = (0..tables.held.len())
-                .filter(|other| *other != at)
-                .filter_map(|other| Some((other, spelled(other, part)?)));
-            let ((of, part), None) = (others.next()?, others.next()) else {
-                return None;
-            };
-            let name = tables.name_from(at, of)?;
-            Some(Expr::Of(Box::new(name), Box::new(part)))
-        });
+        let changed = formula.map_references(&mut |table, part| names.kept_in(table, part));
         if changed == formula {
             text.to_owned()
         } else {
             changed.to_string()
         }
+    }
+
+    /// What the parts of the formulas of a table name, for their editor; none
+    /// when the document has no such table.
+    pub fn formula_names(&self, table: NodeId) -> Option<FormulaNames<'_>> {
+        let tables = Tables::of(self);
+        let at = tables.place_of(table)?;
+        Some(FormulaNames {
+            tables,
+            at,
+            names: HashMap::new(),
+        })
+    }
+}
+
+/// What the parts of the formulas of a table name, and how they are named
+/// (T103-formula-editor).
+pub struct FormulaNames<'a> {
+    tables: Tables<'a>,
+    /// The table of the formulas.
+    at: usize,
+    /// The headers of the tables that they name, once they do.
+    names: HashMap<usize, Names>,
+}
+
+/// The name of a table and the cells named in it.
+fn apart_of(part: &Expr) -> (Option<&TableName>, &Expr) {
+    match part {
+        Expr::Of(table, part) => (Some(table), part),
+        part => (None, part),
+    }
+}
+
+impl FormulaNames<'_> {
+    /// A table and the names of its headers.
+    fn of(&mut self, at: usize) -> Option<(&Table, &Names)> {
+        let table = self.tables.held.get(at)?.table;
+        let names = self.names.entry(at).or_insert_with(|| Names::of(table));
+        Some((table, names))
+    }
+
+    /// What a name of a header of a table stands for there.
+    fn header(&mut self, at: usize, part: &Expr) -> Option<Expr> {
+        let (_, names) = self.of(at)?;
+        names.located(part).or_else(|| names.spelled(part))
+    }
+
+    /// A reference as the document keeps it, if that is not as it is.
+    fn kept_in(&mut self, table: Option<&TableName>, part: &Expr) -> Option<Expr> {
+        if let Some(name) = table {
+            let of = self.tables.book.find(self.at, name)?;
+            let part = self.header(of, part).unwrap_or_else(|| part.clone());
+            return self.named_from(of, part);
+        }
+        if let Some(part) = self.header(self.at, part) {
+            return Some(part);
+        }
+        // A header that only one other table has names that table.
+        if !matches!(part, Expr::Header(_)) {
+            return None;
+        }
+        let at = self.at;
+        let others = (0..self.tables.held.len()).filter(|other| *other != at);
+        let mut found = others.filter_map(|other| Some((other, self.header(other, part)?)));
+        let ((of, part), None) = (found.next()?, found.next()) else {
+            return None;
+        };
+        self.named_from(of, part)
+    }
+
+    /// Cells of a table as the formulas name them: with its name when it is
+    /// another one.
+    fn named_from(&self, of: usize, part: Expr) -> Option<Expr> {
+        if of == self.at {
+            return Some(part);
+        }
+        let name = self.tables.name_from(self.at, of)?;
+        Some(Expr::Of(Box::new(name), Box::new(part)))
+    }
+
+    /// A reference as the document keeps it.
+    pub fn kept(&mut self, part: &Expr) -> Expr {
+        let (table, own) = apart_of(part);
+        self.kept_in(table, own).unwrap_or_else(|| part.clone())
+    }
+
+    /// The cells that a reference names, with their table; none for one that
+    /// names nothing.
+    pub fn cells(&mut self, part: &Expr) -> Option<(NodeId, Area)> {
+        let part = self.kept(part);
+        let (table, own) = apart_of(&part);
+        let of = match table {
+            Some(name) => self.tables.book.find(self.at, name)?,
+            None => self.at,
+        };
+        let id = self.tables.held.get(of)?.id;
+        let (table, names) = self.of(of)?;
+        let (a, b) = match table.cells_named(names, own) {
+            Expr::Cell(a) | Expr::Spilled(a) => (a, a),
+            Expr::Range(a, b) => (a, b),
+            _ => return None,
+        };
+        let area = Area::between((a.row, a.col), (b.row, b.col));
+        (area.row_end() <= table.rows() && area.col_end() <= table.cols()).then_some((id, area))
+    }
+
+    /// A reference by the texts of its headers, when they name it and nothing
+    /// else (NFOR-10); as it is kept when they do not. The name of another
+    /// table goes with them only when they do not tell which it is.
+    pub fn labelled(&mut self, part: &Expr) -> Expr {
+        let part = self.kept(part);
+        let (table, own) = apart_of(&part);
+        let of = match table {
+            Some(name) => self.tables.book.find(self.at, name),
+            None => Some(self.at),
+        };
+        let label = of
+            .and_then(|of| self.of(of)?.1.label(own))
+            .map(Expr::Header);
+        match (label, table) {
+            (Some(label), Some(name)) if self.kept_in(None, &label).as_ref() != Some(&part) => {
+                Expr::Of(Box::new(name.clone()), Box::new(label))
+            }
+            (Some(label), _) => label,
+            (None, _) => part.clone(),
+        }
+    }
+
+    /// The reference that names some cells of a table: a cell, a range, or
+    /// whole rows or columns. None for a table whose name is that of another
+    /// one before it.
+    pub fn naming(&mut self, table: NodeId, area: Area, whole: Option<Axis>) -> Option<Expr> {
+        let of = self.tables.place_of(table)?;
+        let first = CellRef::new(area.col, area.row);
+        let last = CellRef::new(area.col_end() - 1, area.row_end() - 1);
+        let part = match whole {
+            Some(Axis::Columns) => self.of(of)?.1.letters(first.col, last.col),
+            Some(Axis::Rows) => {
+                let line = |cell: CellRef| CellRef {
+                    col_abs: true,
+                    ..CellRef::new(0, cell.row)
+                };
+                Expr::Lines(Axis::Rows, line(first), line(last))
+            }
+            None if self.of(of)?.0.span(area.row, area.col) == area => Expr::Cell(first),
+            None => Expr::Range(first, last),
+        };
+        let part = self.named_from(of, part)?;
+        let found = match apart_of(&part).0 {
+            Some(name) => self.tables.book.find(self.at, name),
+            None => Some(of),
+        };
+        (found == Some(of)).then_some(part)
     }
 }
 

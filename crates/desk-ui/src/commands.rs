@@ -196,6 +196,9 @@ pub struct State {
     pub filled: bool,
     /// The cells selected are one merged cell.
     pub merged: bool,
+    /// The cells selected are one cell, or the one that others were merged
+    /// into.
+    pub one_cell: bool,
     /// The cells selected are one cell, with room to split into rows.
     pub split_rows: bool,
     /// The same into columns.
@@ -343,6 +346,8 @@ pub enum When {
     FillBefore,
     /// Merged cells are among those selected: Unmerge Cells.
     Unmerge,
+    /// One cell is selected: Edit Cell as Formula.
+    OneCell,
     /// One cell with room for two halves of a line is selected: Split into
     /// Rows.
     SplitRows,
@@ -540,6 +545,7 @@ impl When {
             When::FillAbove => state.row_above && !state.scattered,
             When::FillBefore => state.column_before && !state.scattered,
             When::Unmerge => state.merges,
+            When::OneCell => state.one_cell,
             When::SplitRows => state.split_rows,
             When::SplitColumns => state.split_columns,
             When::Filled => state.filled || state.whole_table(),

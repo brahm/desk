@@ -2300,12 +2300,15 @@ fn t108_a_formula_reads_another_table_on_every_surface() {
             write(prices, &[(0, 2, "Price"), (1, 2, "4"), (2, 2, "5")]);
             select_cells(editor, total, (1, 1), (1, 1));
             editor.edit_cell(Some("="));
+            let kept = format!("=SUM({}::C)", named(prices));
             // Only the other table has the header.
-            assert!(editor.insert_in_cell("sum(price)"), "on a {surface}");
+            assert!(editor.type_in_formula("sum(price)"), "on a {surface}");
             editor.close_cell_editor(true);
             let formula = || {
                 let table = editor.table_of(total).unwrap();
-                table.source_text(1, 1, &editor.locale())
+                assert_eq!(table.source_text(1, 1, &editor.locale()), kept);
+                select_cells(editor, total, (1, 1), (1, 1));
+                editor.cell_source().unwrap()
             };
             let shown = || {
                 let state = editor.state.borrow();
@@ -2321,14 +2324,13 @@ fn t108_a_formula_reads_another_table_on_every_surface() {
                 let values = editor.table_values(&table);
                 (table.shown(&values, 1, 1, &editor.locale()).text, drawn)
             };
-            let name = named(prices);
-            assert_eq!(formula(), format!("=SUM({name}::Price)"), "on a {surface}");
+            assert_eq!(formula(), "=SUM(Price)", "on a {surface}");
             assert_eq!(shown(), ("9".to_owned(), 1), "on a {surface}");
             write(prices, &[(1, 2, "4000"), (0, 2, "Cost")]);
             assert_eq!(shown(), ("4005".to_owned(), 4), "on a {surface}");
-            assert_eq!(formula(), format!("=SUM({name}::Cost)"), "on a {surface}");
+            assert_eq!(formula(), "=SUM(Cost)", "on a {surface}");
             editor.undo();
-            assert_eq!(formula(), format!("=SUM({name}::Price)"), "on a {surface}");
+            assert_eq!(formula(), "=SUM(Price)", "on a {surface}");
             assert_eq!(shown(), ("9".to_owned(), 1), "on a {surface}");
             window.destroy();
         });

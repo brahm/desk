@@ -136,7 +136,7 @@ impl TextEditor {
     /// Keeps the control beside the selected cell, from now on.
     pub(super) fn follow_cell_controls(&self) {
         let control = self.state.borrow().cell_control.clone();
-        self.view.add_over(&control.layer);
+        self.lay_over(control.layer.clone());
         let weak = self.downgrade();
         control.slider.connect_value_changed(move |slider| {
             if let Some(this) = weak.upgrade() {

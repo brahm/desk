@@ -204,7 +204,7 @@ impl State {
 
 /// Where a key that leaves a cell goes, in a table that goes from right to
 /// left or not.
-fn step_of(key: gdk::Key, shift: bool, rtl: bool) -> Option<Step> {
+pub(super) fn step_of(key: gdk::Key, shift: bool, rtl: bool) -> Option<Step> {
     let (left, right) = if rtl {
         (Step::Right, Step::Left)
     } else {
@@ -246,7 +246,7 @@ impl TextEditor {
     }
 
     /// Edits the text of the focused cell where it is: with the cursor at the
-    /// end of it, or with `typed` in place of it. A formula has its own field.
+    /// end of it, or with `typed` in place of it. A formula has its own editor.
     pub fn edit_cell(&self, typed: Option<&str>) {
         self.close_cell_editor(true);
         let Some(cells) = self.selected_cells() else {
@@ -349,7 +349,8 @@ impl TextEditor {
                 .and_then(|(table, paragraph)| {
                     let typed = paragraph.text();
                     let (row, col) = cell.cell;
-                    let whole = table.suggestion(row, col, &typed)?;
+                    let suggests = crate::preferences::get().cell_suggestions;
+                    let whole = suggests.then(|| table.suggestion(row, col, &typed))??;
                     let rest = whole.chars().skip(typed.chars().count());
                     Some((end, rest.collect::<String>()))
                 })
@@ -468,6 +469,7 @@ impl TextEditor {
     /// panes read the values of their rows for it first, so they show what is
     /// selected only after it.
     pub(crate) fn leave_cell_for_change(&self) {
+        self.finish_formula();
         if !self.types_in_cell() {
             return;
         }
@@ -722,7 +724,7 @@ pub(super) mod tests {
             assert!(editor.types_in_cell());
             write(editor, "=");
             assert!(!editor.types_in_cell());
-            assert!(editor.insert_in_cell("1+1"));
+            assert!(editor.type_in_formula("1+1"));
             editor.close_cell_editor(true);
             assert_eq!(
                 cell(editor, id, 2, 2).content,
@@ -838,6 +840,30 @@ pub(super) mod tests {
     }
 
     #[test]
+    fn b317_what_is_typed_in_an_empty_cell_looks_as_the_cell() {
+        with_table(|editor, id| {
+            // The look of the cell, and that of the headers of its table.
+            editor.set_character_attrs(
+                "Weight",
+                &desk_model::CharAttrs {
+                    weight: Some(desk_model::FontWeight::BOLD),
+                    ..desk_model::CharAttrs::default()
+                },
+            );
+            write(editor, "Rent");
+            enter(editor, gdk::Key::Down);
+            assert_eq!(cell(editor, id, 1, 1).content, Content::Text("Rent".into()));
+            editor.select_cell(id, (0, 1));
+            write(editor, "Jan");
+            editor.select_all();
+            editor.delete(false, false);
+            write(editor, "Feb");
+            enter(editor, gdk::Key::Down);
+            assert_eq!(cell(editor, id, 0, 1).content, Content::Text("Feb".into()));
+        });
+    }
+
+    #[test]
     fn tab_17_the_value_of_the_column_completes_what_is_typed() {
         with_table(|editor, id| {
             write(editor, "Lisbon");
@@ -856,6 +882,12 @@ pub(super) mod tests {
                 cell(editor, id, 3, 1).content,
                 Content::Text("Lisbon".into())
             );
+            // The Preferences may turn it off (NS-0642).
+            let off = |p: &mut crate::preferences::Preferences| p.cell_suggestions = false;
+            crate::preferences::with_changed(off, || {
+                write(editor, "Lis");
+                assert_eq!(editor.selected_text(), "");
+            });
         });
     }
 
@@ -869,7 +901,7 @@ pub(super) mod tests {
                         // The field of the formula has the keyboard.
                         Some(rest) => {
                             write(editor, "=");
-                            assert!(editor.insert_in_cell(rest));
+                            assert!(editor.type_in_formula(rest));
                             editor.close_cell_editor(true);
                         }
                         None => {

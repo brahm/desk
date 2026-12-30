@@ -152,6 +152,13 @@ impl TextEditor {
             }
             self.close_cell_editor(true);
         }
+        if self.formula_open() {
+            let shift = modifiers.contains(gdk::ModifierType::SHIFT_MASK);
+            if self.press_for_formula(page, px, py, shift) {
+                return true;
+            }
+            self.close_cell_editor(true);
+        }
         let scale = self.view.scale();
         let reach = (REACH / scale) as f32;
         let shift = modifiers.contains(gdk::ModifierType::SHIFT_MASK);

@@ -85,7 +85,7 @@ NS-0051	Edit	Select All	Cmd-A	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
 NS-0052	Edit	Deselect All	Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Deselect All (Shift+Ctrl+A), in Search Commands	same	screen	-	-
 NS-0053	Edit	Select Parent	Cmd-Return	In	NTAB-13 T074	mapped	C4	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
 NS-0054	Edit	Remove Highlights and Comments	-	In	NCEL-11 T174	mapped	C3	Search Commands > Remove Highlights and Comments	by decision	test	-	The approved Edit actions draw no such item (D-151)
-NS-0055	Edit	Edit Cell as Formula	Ctrl-=	In	NFOR-05 T103	differs	C4	-	planned	rule	B-141	NFOR-05 has Option-Return and the Function button; 16.0 has this command and its key
+NS-0055	Edit	Edit Cell as Formula	Ctrl-=	In	NFOR-05 T103	differs	C4	Edit Cell as Formula in Search Commands, with no key	moved	test	-	T103-formula-editor AC-5 (D-233): Ctrl+= is the zoom of GNOME
 NS-0056	Edit	Find > Find…	Cmd-F	In	NOBJ-08 T173	mapped	C3	The Find button of the header bar (Ctrl+F)	same	test	-	-
 NS-0057	Edit	Find > Find Next	Cmd-G	In	NOBJ-08 T173	mapped	C3	Ctrl+G; Search Commands > Find next	same	test	-	-
 NS-0058	Edit	Find > Find Previous	Shift-Cmd-G	In	NOBJ-08 T173	mapped	C3	Shift+Ctrl+G; Search Commands > Find previous	same	test	-	-
@@ -326,7 +326,7 @@ NS-0292	Menus: nothing selected	Window: with one sheet and one tab, the items of
 NS-0293	Menus: nothing selected	The Format sidebar shows Sheet: Sheet Name; Background Color; Tab Color; Duplicate Sheet, Hide Sheet (inactive with one sheet), Delete Sheet	-	In	NINT-09 NXVI-09 NXVI-07 NXVI-08 T005 T039 T040 T041 T042	added	B1 done T1	Inspector > Document > Sheet holds the name alone	differs	screen	B-136	No colour of the background or of the tab, and no Duplicate, Hide or Delete button in the pane; duplicate and delete are in the context menu of the sheet
 NS-0294	Menus: a range of cells	Edit: Copy Snapshot shows with cells of a table alone	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	-
 NS-0295	Menus: a range of cells	Edit: Cut, Copy, Paste, Paste and Match Style, Delete, Clear All, Duplicate Selection, Select All, Deselect All and Select Parent are active	-	In	NGNM-10 T001	mapped	C1	The same rules of the commands	same	test	-	b261_the_menus_of_a_sheet_and_a_slide_turn_on_and_off_as_iwork_does. Select Parent is NS-0053 (C4)
-NS-0296	Menus: a range of cells	Edit: Paste Formula Results is inactive with no formula copied, and Edit Cell as Formula with more than one cell	-	In	NFOR-13 NFOR-05 T079 T103	mapped	C4	-	planned	rule	-	-
+NS-0296	Menus: a range of cells	Edit: Paste Formula Results is inactive with no formula copied, and Edit Cell as Formula with more than one cell	-	In	NFOR-13 NFOR-05 T079 T103	mapped	C4	Edit Cell as Formula is off with more than one cell; Paste Formula Results is off	same	test	-	T103-formula-editor AC-5. Paste Formula Results comes with T079
 NS-0297	Menus: a range of cells	Organize, a body cell: Show Sort Options, Show Filter Options, Add Category for the column, Create Group for Row, Show Category Options and Create Pivot Table are active	-	In	NTAB-24 NTAB-25 NTAB-26 NXVI-37 T009 T100 T101	added	T3	-	planned	rule	-	-
 NS-0298	Menus: a range of cells	Organize > Create Pivot Table: For Selected Cells on New Sheet and on Current Sheet are inactive with one cell	-	In	NXVI-37 T101	added	T3	-	planned	rule	-	-
 NS-0299	Menus: a chart	Edit: Cut, Copy, Paste, Paste and Match Style, Delete, Duplicate Selection, Select All and Deselect All are active; Clear All, Select Parent and Edit Cell as Formula are not	-	In	NGNM-10 T001	mapped	C1	The same rules of the commands	same	test	-	b261_the_menus_of_a_sheet_and_a_slide_turn_on_and_off_as_iwork_does. Select Parent and Edit Cell as Formula have rows of their own (C4)
@@ -694,9 +694,9 @@ NS-0638	Settings: General	The window has three tabs: General, Rulers, Auto-Corre
 NS-0639	Settings: General	For New Spreadsheets: Show Template Chooser or Use template, with Change Template…	-	In	NDOC-01 T021	mapped	C1	-	absent	screen	B-140	No such choice in the Preferences; it comes with the chooser (T020, T021)
 NS-0640	Settings: General	Default Zoom menu: 25%, 50%, 75%, 100%, 125%, 150%, 200%, 300%, 400%	-	In	NINT-04 T014 T018	mapped	B1	Preferences > Rulers > Default Zoom, 125%	same	test	-	Desk adds Automatic, which Pages has. A new window of Desk Tables opened at 100% with the setting at 125%: see the next row
 NS-0641	Settings: General	A new window opens at the Default Zoom	-	In	NINT-04 T014	mapped	B1	A new window opens at the Default Zoom	same	test	-	Automatic, which has no width of a page to fit, opens it at 100%
-NS-0642	Settings: General	Editing: Show suggestions when editing table cells	-	In	NCEL-02 T076	mapped	C4	-	absent	screen	B-137	No such switch in the Preferences
+NS-0642	Settings: General	Editing: Show suggestions when editing table cells	-	In	NCEL-02 T076	mapped	C4	Preferences > Editing > Show suggestions when editing cells	same	test	-	T103-formula-editor the suggestions of the earlier cells of a column follow the switch
 NS-0643	Settings: General	Editing: Curves default to Bézier	-	In	NXVI-74 T161	added	C2	Preferences > General > Curves Default to Bézier	same	test	-	B-124-shapes-and-lines AC-37, AC-40
-NS-0644	Settings: General	Cell Reference: Use header names as labels	-	In	NFOR-10 T108	mapped	C4	-	absent	screen	B-137	No such switch in the Preferences
+NS-0644	Settings: General	Cell Reference: Use header names as labels	-	In	NFOR-10 T108	mapped	C4	Preferences > Editing > Use header names as labels	same	test	-	T103-formula-editor AC-13
 NS-0645	Settings: General	Adding Media: Paste YouTube and Vimeo links as web videos	-	Out	T165	-	-	-	out	rule	-	Online
 NS-0646	Settings: General	Adding Media: Optimize media for iPhone and iPad; Optimize media for older devices	-	In	NOBJ-11 T165	mapped	C2	Preferences > Objects > Optimize Movies and Sounds	moved	presence	-	One switch in Desk
 NS-0647	Settings: General	Touch ID: Use Touch ID to open spreadsheets with a password	-	NA	T028	-	-	-	n/a	rule	-	Hardware of Apple (D-005); the keyring of GNOME can keep the password (T028)
@@ -780,16 +780,16 @@ NS-0724	Pivot table	Context menu of a value cell: no Cut, Paste, Clear, Merge, n
 NS-0725	Pivot table	Context menu of a row header: Sort the field in Ascending or Descending Order; Filter the field by the value; Quick Filter the field…	-	In	NXVI-39 NXVI-30 T098 T101	added	T3	-	planned	rule	-	-
 NS-0726	Pivot table	Format sidebar of a pivot table, Table tab: Freeze Header Columns and Freeze Header Rows as checkboxes; the counts of rows and columns are read only	-	In	NTAB-20 NXVI-42 T055 T101	added	C4 T3	-	planned	rule	-	-
 NS-0727	Pivot table	A snapshot of a pivot table is a plain table of its values	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	-
-NS-0728	Formula editor	Typing = in a cell opens the editor over the cell	-	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	The formula bar of Desk Tables is there and inactive: the cells take no content yet
-NS-0729	Formula editor	The editor has a handle to move it, the fx menu, the text area, the red Cancel button and the green Accept button	-	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	The formula bar of Desk Tables is there and inactive: the cells take no content yet
-NS-0730	Formula editor	The fx menu: Show Formula as Text; Convert Formula to Text in Cell	-	In	NXVI-44 T103	added	C4	-	planned	rule	-	The formula bar of Desk Tables is there and inactive: the cells take no content yet
-NS-0731	Formula editor	A function typed becomes a token with an arrow, and a reference a coloured token; the range takes the same colour in the table	-	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	The formula bar of Desk Tables is there and inactive: the cells take no content yet
-NS-0732	Formula editor	The arrow of a reference token: Start (Preserve Row, Preserve Column) and End (Preserve Row, Preserve Column)	-	In	NFOR-12 T108	mapped	C4	-	planned	rule	-	The formula bar of Desk Tables is there and inactive: the cells take no content yet
+NS-0728	Formula editor	Typing = in a cell opens the editor over the cell	-	In	NFOR-05 T103	mapped	C4	= in a selected cell	same	test	-	T103-formula-editor AC-1
+NS-0729	Formula editor	The editor has a handle to move it, the fx menu, the text area, the red Cancel button and the green Accept button	-	In	NFOR-05 T103	mapped	C4	The editor over the cell: the handle, the button Σ, the formula, Cancel and Accept	same	test	-	T103-formula-editor AC-2, as mockup tables/520 draws it (D-205)
+NS-0730	Formula editor	The fx menu: Show Formula as Text; Convert Formula to Text in Cell	-	In	NXVI-44 T103	added	C4	The menu of Σ in the editor	same	test	-	T103-formula-editor AC-4
+NS-0731	Formula editor	A function typed becomes a token with an arrow, and a reference a coloured token; the range takes the same colour in the table	-	In	NFOR-05 T103	mapped	C4	The editor over the cell	same	test	-	T103-formula-editor AC-7 and AC-8
+NS-0732	Formula editor	The arrow of a reference token: Start (Preserve Row, Preserve Column) and End (Preserve Row, Preserve Column)	-	In	NFOR-12 T108	mapped	C4	The arrow of a reference in the editor	same	test	-	T103-formula-editor AC-9, as mockup tables/524 draws it
 NS-0733	Formula editor	The bar at the foot shows Formula Result with the live value, or the notice that the formula has a syntax error	-	In	NFOR-05 NFOR-08 T103 T109	differs	C4	-	planned	rule	B-141	NFOR-08 shows the error after the formula is accepted; 16.0 shows the result and the error while it is typed
 NS-0734	Formula editor	With a reference token selected the bar shows its values, as {80;45;95;120;60}	-	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	The formula bar of Desk Tables is there and inactive: the cells take no content yet
 NS-0735	Formula editor	The names of the functions are typed in the language of the interface (SOMA for SUM)	-	In	NFOR-16 NGNM-09 T106	mapped	C4	-	planned	rule	-	Desk has to decide the language of the function names with the translations (T106)
 NS-0736	Formula editor	Numbers has no formula bar: the formula is edited in the editor over the cell	-	In	NINT-10 NFOR-06 T004	mapped	T2	The formula bar under the header bar, with the cell in focus, the Function button and the content	by decision	rule	-	NINT-10 and NFOR-06 keep the formula bar of Numbers '09 (D-002)
-NS-0737	Formula editor	Edit > Edit Cell as Formula (Ctrl-=) opens the editor with the content of the cell	Ctrl-=	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	The formula bar of Desk Tables is there and inactive: the cells take no content yet
+NS-0737	Formula editor	Edit > Edit Cell as Formula (Ctrl-=) opens the editor with the content of the cell	Ctrl-=	In	NFOR-05 T103	mapped	C4	Edit Cell as Formula in Search Commands, with no key	moved	test	-	T103-formula-editor AC-5 (D-233): Ctrl+= is the zoom of GNOME
 NS-0738	Formula editor	A formula that returns an array spills over the cells beside it	-	In	NXVI-45 T107	added	C4	crates/desk-table/src/eval.rs, in the test t107_an_array_fills_the_cells_beside_its_formula	same	test	-	From the guide of formulas and functions; not read in Numbers (D-203)
 NS-0739	Functions sidebar	The Format sidebar becomes Functions while the editor is open	-	In	NFOR-07 NINT-11 T010 T104	differs	C4	-	planned	rule	B-141	NFOR-07 is a window of its own; in 16.0 it is the sidebar
 NS-0740	Functions sidebar	Search field	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
@@ -1371,7 +1371,7 @@ NS-1297	Guide: tables	Add and arrange pivot table data; Change how pivot table d
 NS-1298	Guide: tables	Refresh a pivot table	-	In	NXVI-40 T101	added	T3	-	planned	rule	-	-
 NS-1299	Guide: tables	View the source data for a pivot table value	-	In	NXVI-41 T101	added	T3	-	planned	rule	-	-
 NS-1300	Guide: tables	Quickly calculate a sum, average, and more	-	In	NINT-13 NFOR-03 NFOR-04 NFOR-05 T008 T105 T114	mapped	T2 C4	-	planned	rule	-	The topic also uses the formula editor as a calculator, with numbers alone (T114)
-NS-1301	Guide: tables	Calculate values using data in table cells	-	In	NFOR-01 NFOR-05 NFOR-09 NFOR-11 T103 T108	mapped	C4	-	planned	rule	-	-
+NS-1301	Guide: tables	Calculate values using data in table cells	-	In	NFOR-01 NFOR-05 NFOR-09 NFOR-11 T103 T108	mapped	C4	The editor over the cell and the formula bar	same	test	-	T103-formula-editor and T108-references: formulas of the table and of others, by their cells and by their headers
 NS-1302	Guide: tables	Use the Formulas and Functions Help	-	In	NINT-17 NFOR-07 T115	mapped	C4	-	planned	rule	-	-
 NS-1303	Guide: charts	Select data to make a chart	-	In	NGRF-03 T117	mapped	C5	-	planned	rule	-	-
 NS-1304	Guide: charts	Add column, bar, line, area, pie, donut, and radar charts	-	In	NGRF-01 NXVI-46 T116	added	C5	-	planned	rule	-	-
@@ -1700,13 +1700,13 @@ NS-1626	Keys: Tables	Select the parent of the current selection	Cmd-Return	In	NT
 NS-1627	Keys: Tables	Insert a tab when editing text or a formula	Option-Tab	In	NCEL-02 T074	mapped	C4	Ctrl+Tab in a cell; Tab in the field of a formula goes to the next cell	moved	test	-	B-317-text-of-cells AC-10 (D-211). GNOME takes Alt+Tab
 NS-1628	Keys: Tables	Insert a line break (soft return) when editing text in a cell	Shift-Option-Return	In	NCEL-02 T074	mapped	C4	Shift+Alt+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 NS-1629	Keys: Tables	Insert a paragraph break (hard return) when editing text in a cell	Option-Return	In	NCEL-02 T074	mapped	C4	Alt+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
-NS-1630	Keys: Tables	Open the Formula Editor with the contents of the selected cell	Ctrl-=	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-
-NS-1631	Keys: Tables	Convert the formula in the open Formula Editor to text	Ctrl-=	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-
-NS-1632	Keys: Tables	Open the empty Formula Editor	=	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-
-NS-1633	Keys: Tables	Open the Formula Editor for the cell containing a formula or formatted number	Double-click or Option-Return	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-
+NS-1630	Keys: Tables	Open the Formula Editor with the contents of the selected cell	Ctrl-=	In	NFOR-05 T103	mapped	C4	Edit Cell as Formula in Search Commands, with no key	moved	test	-	T103-formula-editor AC-5 (D-233)
+NS-1631	Keys: Tables	Convert the formula in the open Formula Editor to text	Ctrl-=	In	NFOR-05 T103	mapped	C4	Edit Cell as Formula, or the menu of Σ	moved	test	-	T103-formula-editor AC-4 and AC-5 (D-233)
+NS-1632	Keys: Tables	Open the empty Formula Editor	=	In	NFOR-05 T103	mapped	C4	= in a selected cell	same	test	-	T103-formula-editor AC-1
+NS-1633	Keys: Tables	Open the Formula Editor for the cell containing a formula or formatted number	Double-click or Option-Return	In	NFOR-05 T103	mapped	C4	A double click on the cell, or F2	same	test	-	T103-formula-editor AC-1. Alt+Return on a cell stays Document Info, as in GNOME (D-214, D-233)
 NS-1634	Keys: Tables	Paste formula results	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	-	planned	rule	-	-
-NS-1635	Keys: Tables	In the Formula Editor, save changes	Return or Tab	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-
-NS-1636	Keys: Tables	In the Formula Editor, discard changes	Esc	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-
+NS-1635	Keys: Tables	In the Formula Editor, save changes	Return or Tab	In	NFOR-05 T103	mapped	C4	Return or Tab	same	test	-	T103-formula-editor AC-3
+NS-1636	Keys: Tables	In the Formula Editor, discard changes	Esc	In	NFOR-05 T103	mapped	C4	Esc, or Cancel	same	test	-	T103-formula-editor AC-3
 NS-1637	Keys: Tables	Turn Filters on or off	Option-Cmd-F	In	NTAB-25 T097	mapped	T3	-	planned	rule	-	-
 NS-1638	Keys: Tables	Apply sorting rules	Shift-Cmd-R	In	NTAB-24 T096	mapped	T3	-	planned	rule	-	-
 NS-1639	Keys: Tables	Collapse selected category groups	Cmd-8	In	NTAB-30 NXVI-35 T100	added	T3	-	planned	rule	-	-
@@ -1733,13 +1733,13 @@ NS-1659	Keys: Tables	Autofill from the row above	Option-Cmd-\	In	NCEL-04 NXVI-23
 NS-1660	Keys: Charts	Edit chart data references	Shift-Cmd-D	In	NGRF-04 NGRF-05 T117	mapped	C5	-	planned	rule	-	-
 NS-1661	Keys: Charts	Move the chart legend one point	Select the legend, then press an arrow key	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	-
 NS-1662	Keys: Charts	Move the chart legend ten points	Select the legend, press and hold Shift, then press an arrow key	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	-
-NS-1663	Keys: Cell references in formulas	Navigate to and select a single cell	Press Option and an arrow key	In	NFOR-11 NFOR-12 T108	mapped	C4	-	planned	rule	-	-
-NS-1664	Keys: Cell references in formulas	Extend or shrink a selected cell reference	Press Option-Shift and an arrow key	In	NFOR-11 NFOR-12 T108	mapped	C4	-	planned	rule	-	-
-NS-1665	Keys: Cell references in formulas	Navigate to the first or last nonheader cell in a row or column	Press Option-Cmd and an arrow key	In	NFOR-11 NFOR-12 T108	mapped	C4	-	planned	rule	-	-
-NS-1666	Keys: Cell references in formulas	Insert a line break	Option-Return	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-
-NS-1667	Keys: Cell references in formulas	Insert a tab	Option-Tab	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	-
-NS-1668	Keys: Cell references in formulas	Specify absolute and relative attributes of selected cell references	Press Cmd-K or Shift-Cmd-K to move forward or backward through options	In	NFOR-11 NFOR-12 T108	mapped	C4	-	planned	rule	-	-
-NS-1669	Keys: Cell references in formulas	Specify absolute and relative attributes of the first and last cells of selected cell references	Press Option-Cmd-K or Option-Shift-Cmd-K to move forward or backward through options	In	NFOR-11 NFOR-12 T108	mapped	C4	-	planned	rule	-	-
+NS-1663	Keys: Cell references in formulas	Navigate to and select a single cell	Press Option and an arrow key	In	NFOR-11 NFOR-12 T108	mapped	C4	Alt and an arrow key	same	test	-	T103-formula-editor AC-14
+NS-1664	Keys: Cell references in formulas	Extend or shrink a selected cell reference	Press Option-Shift and an arrow key	In	NFOR-11 NFOR-12 T108	mapped	C4	Alt, Shift and an arrow key	same	test	-	T103-formula-editor AC-14
+NS-1665	Keys: Cell references in formulas	Navigate to the first or last nonheader cell in a row or column	Press Option-Cmd and an arrow key	In	NFOR-11 NFOR-12 T108	mapped	C4	Alt with Home, End, Page Up and Page Down	moved	test	-	T103-formula-editor AC-14. Ctrl+Alt with the arrows changes the workspace of GNOME (D-233)
+NS-1666	Keys: Cell references in formulas	Insert a line break	Option-Return	In	NFOR-05 T103	mapped	C4	Alt+Return	same	test	-	T103-formula-editor AC-16
+NS-1667	Keys: Cell references in formulas	Insert a tab	Option-Tab	In	NFOR-05 T103	mapped	C4	Ctrl+Tab	moved	test	-	T103-formula-editor AC-16. Alt+Tab changes the window
+NS-1668	Keys: Cell references in formulas	Specify absolute and relative attributes of selected cell references	Press Cmd-K or Shift-Cmd-K to move forward or backward through options	In	NFOR-11 NFOR-12 T108	mapped	C4	Ctrl+K, and with Shift back	same	test	-	T103-formula-editor AC-15
+NS-1669	Keys: Cell references in formulas	Specify absolute and relative attributes of the first and last cells of selected cell references	Press Option-Cmd-K or Option-Shift-Cmd-K to move forward or backward through options	In	NFOR-11 NFOR-12 T108	mapped	C4	Alt+K, and with Shift back	moved	test	-	T103-formula-editor AC-15. Ctrl+Alt belongs to the system
 NS-1670	Only in Numbers '09	The Format bar under the toolbar, with a cell: font, size, colour, alignment, Wrap, the buttons of number formats and decimals, borders, Fill, the three menus of headers and footer, Name	-	In	NINT-08 NTAB-06 T003	mapped	B1	The Cell and Text tabs of the Inspector	by decision	rule	-	Not in Numbers 16.0, where the Format sidebar took its place; in Desk the window has one Inspector (D-008)
 NS-1671	Only in Numbers '09	The Format bar with a text box or a shape: font, B I U, alignment, line spacing, columns, Stroke, Fill, Opacity, Shadow, Reflection	-	In	NINT-08 T003	mapped	B1	The Text and Style tabs of the Inspector	by decision	rule	-	Not in Numbers 16.0; one Inspector in Desk (D-008)
 NS-1672	Only in Numbers '09	The Format bar with a chart or a series: the type, Chart Options, X Axis, Y Axis, font, stroke, Fill, Chart Colors…; Series Options, Order, Stroke, Fill, Opacity, Shadow	-	In	NINT-08 T003	mapped	B1	The Chart tabs of the Inspector	by decision	rule	-	Not in Numbers 16.0; one Inspector in Desk (D-008)
@@ -1799,4 +1799,4 @@ NS-1702	Only in Numbers '09	Share > Send via Mail > Numbers, Excel, PDF	-	Out	T0
 NS-1703	Only in Numbers '09	Insert > Table > Sums Checklist, the sixth kind of table	-	In	NTAB-05 T051	mapped	C4	Search Commands > Checklist With Sums	same	test	-	B-122-cell-formats AC-24
 NS-1704	Only in Numbers '09	Edit > Find > Use Selection for Find, Jump to Selection	Cmd-E, Cmd-J	In	NOBJ-08 T173	mapped	C3	Ctrl+E; Ctrl+J	same	test	-	Not in the Find submenu of Numbers 16.0
 NS-1705	Only in Numbers '09	Format > Shape > Smooth Path, Sharpen Path	-	In	NOBJ-10 T161	mapped	C2	Smooth Path and Sharpen Path, in Search Commands	same	test	-	B-124-shapes-and-lines AC-31
-NS-1706	Only in Numbers '09	The formula editor over the cell: a dark floating field with the formula, a red cancel button and a green accept button, opened by a second click on the cell	-	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	Numbers 16.0 keeps this editor, and it is the only place where a formula is edited
+NS-1706	Only in Numbers '09	The formula editor over the cell: a dark floating field with the formula, a red cancel button and a green accept button, opened by a second click on the cell	-	In	NFOR-05 T103	mapped	C4	The editor over the cell	same	test	-	T103-formula-editor AC-1 to AC-3; the formula bar of iWork 09 edits a formula too (D-002)

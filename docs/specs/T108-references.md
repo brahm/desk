@@ -38,8 +38,12 @@ the inventory: T108; of the backlog, B-015, B-106 and B-336.
 - AC-7. A table with no sheet before it is looked for on the sheet of the
   formula and then on the others. A header that the table of the formula has not
   is looked for in the others, and names a table when only one has it.
-- AC-8. A formula typed keeps the names in full: with the table when it is
-  another one, and with the sheet when it is another sheet.
+- AC-8. A formula typed keeps the names of the table and of its sheet in full:
+  with the table when it is another one, and with the sheet when it is another
+  sheet. A header typed is kept as the cells that it names, so that a copy of
+  the formula reads other cells, and the editor shows its name again
+  (T103-formula-editor AC-13). The names of headers that a file has stay as they
+  are.
 - AC-9. A formula computes with what the cells of the other table show now, their
   formulas too, across any number of tables. Two tables may read each other. A
   cell that depends on itself through another table shows the error of a cycle.
