@@ -13,7 +13,7 @@ use desk_model::table::{
 };
 use desk_model::{
     Alignment, CellStyle, CharAttrs, Document, FontWeight, LineStyle, NodeId, ParaAttrs, Paragraph,
-    Rgba, RichText, Run, Styles, Table, cell_sample, spread,
+    Rgba, RichText, Run, Styles, Table, cell_sample, look_in, spread,
 };
 use desk_text::{Column, FieldValues, ParagraphText, TextSystem};
 
@@ -483,7 +483,7 @@ impl<'a> Cells<'a> {
         let rule = table.rule_style(self.values, r, c);
         // Its look, with the rules over it.
         let rule_attrs = rule_attrs(&rule, shown.red);
-        let mut look = cell.style.text.clone();
+        let mut look = look_in(table, table.region(r, c), &cell.style, styles);
         if !rule_attrs.is_empty() {
             look.change_letters(|letters| letters.merge(&rule_attrs));
         }

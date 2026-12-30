@@ -1576,6 +1576,19 @@ impl Edit {
             }
             object.kind = crate::ObjectKind::Group(members.into());
         }
+        if let crate::ObjectKind::Table(table) = &mut object.kind
+            && let Some(followed) = table.follows
+        {
+            let styles = from.table_styles();
+            let own = match styles.get(NodeId::from_nonzero(followed)) {
+                None => None,
+                Some(style) => match self.document().table_styles().by_name(&style.name) {
+                    Some(own) => Some(own.id),
+                    None => Some(self.add_table_style(&style.name, style.look.clone())?),
+                },
+            };
+            std::sync::Arc::make_mut(table).follows = own.map(NodeId::nonzero);
+        }
         let style = object
             .object_style
             .and_then(|id| from.object_styles().get(id));

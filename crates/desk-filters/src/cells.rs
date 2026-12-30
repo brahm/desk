@@ -10,8 +10,8 @@ use desk_model::{Alignment, CELL_STYLE, Direction, ParaAttrs, Paragraph, RichTex
 /// The look of a cell as a paragraph of one letter, for a format that knows
 /// nothing of the table where the cell is: with a paragraph style, it still
 /// runs as the cells of the table do.
-pub(crate) fn cell_look(table: &Table, row: u32, col: u32) -> Paragraph {
-    let sample = desk_model::cell_sample(&table.cell(row, col).style);
+pub(crate) fn cell_look(styles: &Styles, table: &Table, row: u32, col: u32) -> Paragraph {
+    let sample = desk_model::sample_at(table, row, col, styles);
     let turned = table.options.right_to_left && sample.attrs().direction.is_none();
     if !turned || sample.style() == CELL_STYLE {
         return sample;
@@ -32,7 +32,7 @@ pub(crate) fn cell_paragraphs(
     (row, col): (u32, u32),
     shown: &Shown,
 ) -> Vec<Paragraph> {
-    let look = cell_look(table, row, col);
+    let look = cell_look(styles, table, row, col);
     let turned = match look.attrs().direction {
         None if look.style() == CELL_STYLE => table.options.right_to_left,
         _ => {

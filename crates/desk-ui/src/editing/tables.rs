@@ -447,9 +447,7 @@ impl TextEditor {
             room *= f64::from(columns.widths[0]) / 1_000_000.0;
         }
         let mut table = new_table(room);
-        if let Some(entry) = style.and_then(|s| self.document().table_styles().get(s).cloned()) {
-            table.style = entry.look;
-        }
+        self.document().table_styles().dress(&mut table, style);
         if let Some(kind) = kind {
             table.set_kind(kind);
         }

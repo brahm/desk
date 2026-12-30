@@ -110,7 +110,7 @@ const ACTS: &[(&str, Act)] = &[
         e.copy_objects();
     }),
     ("paste", |e, _| {
-        e.paste_objects();
+        e.paste_objects(true);
     }),
     ("delete objects", |e, _| e.delete_objects()),
     ("order", |e, r| {

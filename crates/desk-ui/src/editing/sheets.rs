@@ -61,16 +61,14 @@ impl TextEditor {
             return false;
         };
         let (rows, columns) = NEW_TABLE;
-        let look = style.and_then(|s| self.document().table_styles().get(s).cloned());
         let made = self.change_document("Insert Table", |edit| {
             let id = edit.insert_table(sheet, &tr("Table"), rows, columns)?;
+            let styles = edit.document().table_styles().clone();
             if let Some(mut object) = edit.document().objects().get(id).cloned()
                 && let ObjectKind::Table(table) = &mut object.kind
             {
                 let table = std::sync::Arc::make_mut(table);
-                if let Some(entry) = look {
-                    table.style = entry.look;
-                }
+                styles.dress(table, style);
                 if let Some(kind) = kind {
                     table.set_kind(kind);
                 }
@@ -437,7 +435,7 @@ mod tests {
             editor.select_objects(Vec::new());
             view.turn_to(2);
             assert_eq!(editor.cursor_page(), Some(2));
-            assert!(editor.paste_objects());
+            assert!(editor.paste_objects(true));
             assert_eq!((on(0), on(1), on(2)), (1, 4, 2));
             // An object selected on another sheet shows its sheet.
             let table = editor.document().sheet_objects(sheets[0])[0].id;

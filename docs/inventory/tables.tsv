@@ -7,7 +7,7 @@ T003	3.1 Window, menus and panes	Format bar	Only '09	'09, in the form of the 15	
 T004	3.1 Window, menus and panes	Formula bar	Only '09	'09, in the form of the 15	D-002	In	Partial	the window changes (D-008)	T2	The formula bar is in the window, but the cells have no content yet (NINT-10, phase 4)
 T005	3.1 Window, menus and panes	Inspector	Different	15.4	D-001	In	Done	the survey of Numbers 16.0 found no key for the tabs of the Inspector, and the Sheet pane with the name alone (B-136)	B1	Inspector with Format, Data and Document (NINT-09)
 T006	3.1 Window, menus and panes	Sheets pane (sidebar)	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	B1	The tables and charts of the sheet in view in the sidebar, the sheets in the switcher of the bottom bar (NINT-03, NGNM-13, step 4 of window M+)
-T007	3.1 Window, menus and panes	Styles pane (sidebar)	Different	15.4	D-001	In	Missing	the window changes (D-008)	C4	Table styles with thumbnails (phase 5)
+T007	3.1 Window, menus and panes	Styles pane (sidebar)	Different	15.4	D-001	In	Done	the window changes (D-008)	C4	The styles of the document in a page of the sidebar, two a line, with the button that makes one (B-122, D-229)
 T008	3.1 Window, menus and panes	Instant calculations	Different	15.4	D-001	In	Partial	the window changes (D-008)	T2	Calculations in the bottom bar (NGNM-13); choosing the functions is missing and the cells have no values yet
 T009	3.1 Window, menus and panes	Reorganize	Different	15.4	D-001	In	Missing	the window changes (D-008)	T3	Organize (sort, filter) in a sidebar (phase 5)
 T010	3.1 Window, menus and panes	Function Browser	Different	15.4	D-001	In	Started	the window changes (D-008)	C4	The Function Browser exists in Writer; opening it on typing \"=\" in Tables is missing
@@ -68,7 +68,7 @@ T064	3.4 Tables: structure	Table name	Equal	Equal in both	-	In	Done	the survey o
 T065	3.4 Tables: structure	Table outline, grid and cell borders	Different	15.4	D-001	In	Done	-	C4	The outline and the gridlines are of the look of the table, and a cell can have borders of its own in their place, set by side in the Cell tab, with Border Styles and keys, in the three apps (B-122-look-of-tables AC-13 to AC-20, D-227)
 T066	3.4 Tables: structure	Alternating colors	Equal	Equal in both	-	In	Done	-	C4	Alternating Row Color with its color, in the Table tab of the three apps (B-122-look-of-tables AC-14)
 T067	3.4 Tables: structure	Font size of the whole table	Only 15	15.4	D-001	In	Done	-	C4	Table Font Size in the Table tab, which keeps the text with a size of its own as much larger or smaller (B-122-look-of-tables AC-14, D-227)
-T068	3.4 Tables: structure	Table styles	Different	15.4	D-001	In	Missing	-	C4	Table styles (phase 5)
+T068	3.4 Tables: structure	Table styles	Different	15.4	D-001	In	Done	-	C4	Styles in the Table tab and their menus: apply, clear, redefine, create, from an image, rename, move, delete and default (B-122, D-229)
 T069	3.4 Tables: structure	Copy and paste style	Equal	Equal in both	-	In	Done	-	done	One Copy Style and one Paste Style for the text, the objects, the cells and the charts, done with S085 (B-126)
 T070	3.4 Tables: structure	Lock table	Equal	Equal in both	-	In	Done	-	C4	A table is locked and unlocked as any object, and takes no change meanwhile (PXV-16)
 T071	3.4 Tables: structure	Table direction (bidi)	Only 15	15.4	D-001	In	Done	-	C4	Reverse Table Direction and the switch of the Table tab, in the three apps (B-122)

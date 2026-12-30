@@ -194,6 +194,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     add("new style", crate::styles_drawer::new_menu());
     add("styles popover", crate::styles_drawer::popover_menu());
     add("object styles", crate::object_styles_pane::commands_menu());
+    add("table styles", crate::table_styles::commands_menu());
     add("line spacing", crate::format_pane::line_spacing_menu());
     add("lists", crate::format_pane::list_menu());
     add(

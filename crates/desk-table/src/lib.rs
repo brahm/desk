@@ -24,6 +24,7 @@ mod eval;
 mod fill;
 mod format;
 mod lines;
+mod look;
 mod merges;
 mod nav;
 mod ops;
@@ -49,6 +50,7 @@ pub use format::{
     parse_number,
 };
 pub use lines::{Border, BorderSet, DEFAULT_BORDER, Line, LineStyle, Lines};
+pub use look::{PartText, PartTexts, most};
 pub use nav::{Landing, Step};
 pub use ops::{FillDirection, Split, TableKind};
 pub use pattern::{Fill, Pattern, PatternKind, Piece, Scale, Section, Space, Test};

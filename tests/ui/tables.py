@@ -586,7 +586,7 @@ def main():
         wait_for("the formula list", lambda: showing_named(app, "No Formulas"))
         check("Ctrl+Shift+F shows the formula list, as decided for Desk Tables", action_state("formula-list") == "true")
         press("ctrl+shift+t")
-        wait_for("the table styles", lambda: showing_named(app, "Basic (No Grid)"))
+        wait_for("the table styles", lambda: showing_named(app, "Blue"))
         check("Ctrl+Shift+T shows the table styles (NINT-02)", True)
         press("F9")
         wait_for("the sidebar to hide", lambda: showing_named(app, "Table Styles") is None)

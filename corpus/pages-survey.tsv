@@ -535,7 +535,7 @@ PS-0506	Image gallery > Gallery	Captions: Individual caption per image, or Same 
 PS-0507	Image gallery > Style	Title and Caption checkboxes, border, shadow, reflection, opacity	-	In	PXV-23 PXV-24	Gallery tab: Title and Caption. No border, shadow, reflection or opacity	same	test	-	Read on the Mac on 16 December: the gallery of Pages 16.0 has no Style tab, and the guide is of an older version. B-124-images AC-22
 PS-0508	Image gallery > Arrange	Arrange tab as for any object	-	In	PXV-23	Arrange tab: the same controls as a shape	same	screen	-	Seen on screen (z-gallery); the gaps of the Arrange tab of a shape apply
 PS-0509	Table: tabs	Tabs Table, Cell, Text, Arrange	-	In	INT-13	Tabs Table, Cell, Text, Arrange	same	test	-	-
-PS-0510	Table > Table	Table Styles: 6 samples a page, 2 pages	-	In	PXV-14	Table Styles: Basic, Plain, Blue, Green, Orange, Striped; Copy Style, Paste Style, Create Style	differs	screen	B-122	Six styles on one page
+PS-0510	Table > Table	Table Styles: 6 samples a page, 2 pages	-	In	PXV-14	Table tab > Table Styles: six samples a page, on two pages	same	test	-	B-122-look-of-tables AC-25 (D-229)
 PS-0511	Table > Table	Table Options: Title checkbox	-	In	PXV-15	Title switch	same	test	-	-
 PS-0512	Table > Table	Table Options: Caption checkbox	-	In	PXV-24	Table tab > Table: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 PS-0513	Table > Table	Headers & Footer: three menus (header rows, header columns, footer rows; 0 to 5)	-	In	TAB-12	Header Rows, Header Columns, Footer Rows	same	test	-	-

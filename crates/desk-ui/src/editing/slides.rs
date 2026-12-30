@@ -227,7 +227,7 @@ mod tests {
             editor.insert_shape(crate::editing::NewShape::Rectangle);
             editor.copy_objects();
             editor.go_to_page(2);
-            assert!(editor.paste_objects());
+            assert!(editor.paste_objects(true));
             assert_eq!(view.current_page(), Some(2));
             let on = |slide: u32| {
                 let objects = editor.document();

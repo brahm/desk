@@ -6,6 +6,7 @@
 //! has of its own in their place.
 
 use crate::cell::{CellText, Rgba};
+use crate::look::most;
 use crate::table::{Area, Region, Table};
 
 /// How a border line is drawn.
@@ -373,38 +374,27 @@ impl<T: CellText> Table<T> {
         merge.is_none() || merge != self.merge_at(after.0, after.1)
     }
 
+    /// Whether a cell has a border of its own.
+    pub(crate) fn has_own_lines(&self) -> bool {
+        let mut rows = self.rows.iter();
+        let own = |edge: &Edge| *edge != Edge::Look;
+        rows.any(|row| row.above.iter().chain(&row.left).any(own)) || self.below.iter().any(own)
+    }
+
     /// Gives the look of the table the lines that most of the cells have in
     /// each of its parts, which these have as their own no more, as in a file
     /// that says the lines of each cell alone.
     pub fn settle_lines(&mut self) {
-        let area = Area {
-            row: 0,
-            col: 0,
-            rows: self.rows(),
-            cols: self.cols(),
-        };
-        let mut found: [Vec<(Option<Border>, usize)>; 7] = Default::default();
+        let area = self.whole();
+        let mut found: [Vec<Option<Border>>; 7] = Default::default();
         let mut merged = Vec::new();
         for side in BorderSet::All.sides(area) {
-            if !self.shows(side) {
-                merged.push(side);
-                continue;
-            }
-            let of = &mut found[self.line_at(side)];
-            let border = self.border(side);
-            // A part has few lines that differ, and one more than these is not
-            // what most of its cells have.
-            match of.iter().position(|(known, _)| *known == border) {
-                Some(at) => of[at].1 += 1,
-                None if of.len() < 64 => of.push((border, 1)),
-                None => {}
+            match self.shows(side) {
+                true => found[self.line_at(side)].push(self.border(side)),
+                false => merged.push(side),
             }
         }
-        let most = found.map(|of| {
-            // The first of those as many.
-            let most = of.iter().rev().max_by_key(|(_, count)| *count);
-            most.map(|(border, _)| *border)
-        });
+        let most = found.map(|of| most(of.into_iter()));
         let borders: Vec<(Side, Option<Border>)> = BorderSet::All
             .sides(area)
             .map(|side| (side, self.border(side)))

@@ -199,16 +199,17 @@ impl TextEditor {
     /// Pastes the objects last copied in Desk, if the clipboard still
     /// holds them: on the page in sight, where they were on theirs, or a
     /// little lower and to the right when copies already stand there. One
-    /// that was in the line of the text goes in at the cursor (OBJ-22).
-    pub(super) fn paste_objects(&self) -> bool {
+    /// that was in the line of the text goes in at the cursor (OBJ-22). Tables
+    /// `keep` their style, or take that of new tables (NEST-04).
+    pub(super) fn paste_objects(&self, keep: bool) -> bool {
         let clipboard = self.view.area().clipboard();
         if !clipboard.is_local() {
-            return self.paste_objects_of_other_apps(&clipboard);
+            return self.paste_objects_of_other_apps(&clipboard, keep);
         }
         let Some(copied) = COPIED_OBJECTS.with(|c| c.borrow().clone()) else {
             return false;
         };
-        self.paste_copied(&copied);
+        self.paste_copied(&copied, keep);
         true
     }
 
@@ -321,7 +322,7 @@ impl TextEditor {
 
     /// Pastes the objects that another app of Desk put on the clipboard,
     /// when it holds some (IOP-27, IOP-28).
-    fn paste_objects_of_other_apps(&self, clipboard: &gdk::Clipboard) -> bool {
+    fn paste_objects_of_other_apps(&self, clipboard: &gdk::Clipboard, keep: bool) -> bool {
         let Some(format) = crate::objects_format() else {
             return false;
         };
@@ -344,7 +345,7 @@ impl TextEditor {
             };
             let Some(this) = weak.upgrade() else { return };
             let page = this.view.current_page().unwrap_or(0);
-            this.paste_copied(&CopiedObjects::of(page, document));
+            this.paste_copied(&CopiedObjects::of(page, document), keep);
         });
         true
     }
@@ -353,7 +354,7 @@ impl TextEditor {
     /// theirs, or a little lower and to the right when copies already
     /// stand there. One that was in the line of the text goes in at the
     /// cursor (OBJ-22).
-    fn paste_copied(&self, copied: &CopiedObjects) {
+    fn paste_copied(&self, copied: &CopiedObjects, keep: bool) {
         if !self.has_selected_objects()
             && matches!(self.story(), Some(Story::TextBox(_)))
             && copied.objects.iter().all(nests_in_text)
@@ -416,6 +417,12 @@ impl TextEditor {
                 Some(id) => edit.add_copies_beside(&objects, id)?,
                 None => edit.add_copies(&objects)?,
             };
+            let styles = edit.document().table_styles();
+            if let Some(style) = styles.of_new_tables().map(|s| s.id)
+                && !keep
+            {
+                edit.apply_table_style(&ids, style, true)?;
+            }
             if let Some(at) = cursor {
                 // Those from the text go back in it, one after another.
                 for (&id, _) in ids.iter().zip(&in_text).filter(|(_, t)| **t).rev() {
@@ -866,7 +873,7 @@ mod tests {
             // docs/specs/B-124-arrange.md), and no higher than what is in
             // sight.
             let beside = |of: (f64, f64, f64, f64), across: f64, down: f64| {
-                editor.paste_copied(&copied);
+                editor.paste_copied(&copied, true);
                 let (dx, dy) = (place().0 - of.0, place().1 - of.1);
                 assert!((dx - across).abs() < 0.01, "{dx}");
                 assert!((dy - down).abs() < 0.01, "{dy}");
@@ -892,7 +899,7 @@ mod tests {
             // With nothing selected it goes in the middle of what is in
             // sight, and the next one beside it.
             editor.select_objects(Vec::new());
-            editor.paste_copied(&copied);
+            editor.paste_copied(&copied, true);
             assert!(matches!(anchor(), Anchor::Paragraph(..)));
             let there = place();
             let (left, top, right, bottom) = editor.view.in_sight().unwrap();
@@ -903,7 +910,7 @@ mod tests {
             );
             assert!((there.0 + own.2 / 2.0 - middle.0).abs() < 0.01, "{there:?}");
             assert!((there.1 + own.3 / 2.0 - middle.1).abs() < 0.01, "{there:?}");
-            editor.paste_copied(&copied);
+            editor.paste_copied(&copied, true);
             let (dx, dy) = (place().0 - there.0, place().1 - there.1);
             assert!((dx - 10.0).abs() < 0.01 && (dy - 10.0).abs() < 0.01);
             // The copy of one that stays on the page stays there.
@@ -913,7 +920,7 @@ mod tests {
             editor.duplicate_objects();
             assert_eq!(anchor(), Anchor::Page(0));
             let own = place();
-            editor.paste_copied(&copied);
+            editor.paste_copied(&copied, true);
             assert_eq!(anchor(), Anchor::Page(0));
             let (dx, dy) = (place().0 - own.0, place().1 - own.1);
             assert!((dx - 10.0).abs() < 0.01 && (dy - 10.0).abs() < 0.01);
@@ -950,13 +957,14 @@ mod tests {
                 ObjectKind::Shape(Shape::Rectangle),
                 Frame::from_pt(10.0, 10.0, 20.0, 20.0),
             );
-            text.paste_copied(&CopiedObjects {
+            let copied = CopiedObjects {
                 page: 0,
                 moving: Vec::new(),
                 objects: vec![square.clone(), square],
                 nested: Vec::new(),
                 document: editor.document().clone(),
-            });
+            };
+            text.paste_copied(&copied, true);
             text.leave_story(None);
             let document = text.document();
             let marks = document.story_object_marks();

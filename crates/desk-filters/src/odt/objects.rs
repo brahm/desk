@@ -1300,6 +1300,12 @@ fn kind(
         }
         odf::DrawKind::Table(table) => {
             let mut built = super::tables::import_table(source, table);
+            let styles = document.table_styles();
+            let style = table
+                .template
+                .as_deref()
+                .and_then(|name| styles.by_name(name));
+            built.follows = style.map(|style| style.id.nonzero());
             // The other programs write the height of every row of a sheet
             // or a slide, also of those that grow.
             if table.desk.is_none() && !document.is_presentation() && !document.is_spreadsheet() {
@@ -2411,6 +2417,7 @@ fn import_cell_texts(
             let is_text = matches!(table.cell(r, c).content, Content::Text(_));
             if is_text && has_looks(&text, by_desk) {
                 let mut built = read(document, &text)?;
+                let sample = desk_model::sample_at(table, r, c, document.styles());
                 let target = table.cell_mut(r, c);
                 // The link of the whole cell is that of the table of Desk.
                 let link = target.link.take().filter(|_| by_desk);
@@ -2422,7 +2429,6 @@ fn import_cell_texts(
                 target.content = Content::Text(if target.style.text.is_of_letters() {
                     RichText::from_paragraphs(built)
                 } else {
-                    let sample = desk_model::cell_sample(&target.style);
                     desk_model::gather(&sample, &built, &base)
                 });
                 target.link = link;

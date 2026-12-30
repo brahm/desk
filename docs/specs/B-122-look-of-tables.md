@@ -4,8 +4,8 @@
 # The look of tables
 
 Part 7 of [phase C4](../phases/C4.md): the rules that highlight cells, the
-lines, the colors of the rows and the size of the text of a table, and the fill of
-its cells, in the three apps. References for the rules: the surveys of the corpus read on the Mac (NS-0397 to
+lines, the colors of the rows and the size of the text of a table, the fill of
+its cells, and the table styles, in the three apps. References for the rules: the surveys of the corpus read on the Mac (NS-0397 to
 NS-0413, NS-1291, PS-1442 to PS-1453, KS-0402, KS-0966), the guide of Numbers
 for Mac ("Use cell conditions"), the matrices of iWork '09 (NCEL-06, TAB-21,
 KTAB-08, NXVI-26), and the mockups [tables/508 and 512](../mockups/README.md)
@@ -14,8 +14,11 @@ NS-0396, NS-1653 to NS-1656, PS-0515 to PS-0519, PS-0532 to PS-0534 and KS-0392 
 KS-0401, the rows NXVI-15 to NXVI-21, NCEL-09 and NTAB-13 of the matrix, and the
 mockups of the Table and the Cell tab and tables/511. References for the fills:
 NS-0393, PS-0531, KS-0400, and the rows TAB-22, NTAB-10, NCEL-07 and KTAB-06 of the
-matrices. Rows of the inventory: T065,
-T066, T067, T090 and the rules of S127; of the backlog, B-122.
+matrices. References for the styles: NS-0342, NS-1182 to NS-1184, NS-1277,
+NS-1689 to NS-1693, NS-1728, KS-0388, KS-0962 and PS-0510, the rows NEST-01 to
+NEST-06, NINT-12, PXV-14 and KMES-16 of the matrices, and the mockups of the
+Table tab, tables/51 and tables/513. Rows of the inventory: T007, T065, T066,
+T067, T068, T090 and S127; of the backlog, B-032, B-122 and B-297.
 
 ## Acceptance criteria
 
@@ -114,13 +117,40 @@ T066, T067, T090 and the rules of S127; of the backlog, B-122.
 - AC-24. All of it works in a table of a page, of a sheet and of a slide, and
   each change is one step of Undo.
 
+### The table styles
+
+- AC-25. Table Styles, at the top of the Table tab, has the name of the style of the
+  table with a menu, and under it samples of the styles, six a page. A new
+  document has twelve styles, on two pages. An asterisk after the name says that
+  the table or its cells look otherwise. In Desk Tables a page of the sidebar has
+  the same samples, two a line. A new table has the style of new tables, the
+  first at the start.
+- AC-26. A click on a sample gives its style to the selected tables. Create Style, or
+  the button after the last sample, makes a style of the selected table, with a name
+  no other has. Create Style from Image makes one of the main color of an
+  image. The styles can be renamed, moved by a drag or with Alt and an arrow, and
+  deleted. The tables of a deleted style keep their look.
+- AC-27. A style leaves the cells the fills, the borders and the letters of their
+  own. Clear Overrides and Apply Style takes them off, but not the formats, the
+  rules nor the text. Reapply Table Style to Selection does so in the selected cells.
+- AC-28. Redefine Style from Selection gives the style the look of the table, with
+  what most cells of each part show. The other tables of the style change with
+  it, and keep what is their own.
+- AC-29. Set as Default Style for New Tables says which style new tables take.
+- AC-30. A table copied to another document takes its style along, or finds there the
+  one of the same name. Paste and Match Style gives it the style of new tables.
+- AC-31. All of it works in a table of a page, of a sheet and of a slide, stays in a
+  file of ODF, and each change is one step of Undo.
+
 ## Decided on the record
 
 D-226 has what no reading, guide or standard says about the rules, D-227
-about the lines, and D-228 about the fills.
+about the lines, D-228 about the fills, and D-229 about the styles.
 
 ## Not here
 
+- A gradient or a picture as the fill of a part of a table style (NEST-01) comes in phase W7
+  (B-345). A cell has them on its own.
 - An object pasted in a cell, which becomes the image fill of the cell in Numbers
   (NXVI-27, T082), comes in part 9.
 - Cells of other tables, and cells named by their headers, come with the formulas

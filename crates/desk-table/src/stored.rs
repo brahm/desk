@@ -181,6 +181,7 @@ fn table_of<T: CellText>(read: Read<T>) -> Option<Table<T>> {
         footer_rows: read.footer_rows,
         merges,
         style: read.style,
+        follows: None,
         options: read.options,
     };
     if !read.lines_in_look {

@@ -11,6 +11,7 @@ use desk_formula::{Axis, Formula, Reorder};
 use crate::cell::{Cell, CellText, Content, Rgba};
 use crate::fill::Fill;
 use crate::lines::{Edge, Lines};
+use crate::look::PartTexts;
 use crate::merges::Merges;
 
 /// The most header rows, header columns or footer rows a table has
@@ -152,6 +153,10 @@ pub struct TableStyle {
     pub font: String,
     /// The size of the text, in thousandths of a point.
     pub font_size: u32,
+    /// How the text of each part looks. A file saved before it was here has
+    /// black text.
+    #[serde(default)]
+    pub texts: PartTexts,
     /// The room between the borders and the text, in thousandths of a
     /// point.
     pub padding: u32,
@@ -188,6 +193,7 @@ impl Default for TableStyle {
             alternating: None,
             font: "Helvetica Neue".to_owned(),
             font_size: 10_000,
+            texts: PartTexts::default(),
             padding: 4_000,
             lines: Lines::default(),
         }
@@ -325,6 +331,9 @@ pub struct Table<T: CellText> {
     pub(crate) merges: Arc<Merges>,
     /// The look of its parts.
     pub style: TableStyle,
+    /// The table style of the document that it follows, by the number that
+    /// the app gives it. A file says its name.
+    pub follows: Option<std::num::NonZeroU64>,
     /// The options.
     pub options: TableOptions,
 }
@@ -353,6 +362,7 @@ impl<T: CellText> Table<T> {
             footer_rows: 0,
             merges: Arc::default(),
             style: TableStyle::default(),
+            follows: None,
             options: TableOptions::default(),
         }
     }

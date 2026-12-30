@@ -7,6 +7,7 @@
 //! 16.0. The buttons of the Table and Chart tabs share what was copied.
 
 use std::cell::RefCell;
+use std::sync::Arc;
 
 use desk_model::table::{Area, Border, BorderSet, TableStyle};
 use desk_model::{
@@ -22,7 +23,8 @@ enum Copied {
     Text(Box<CopiedStyle>),
     Object(Box<ObjectLook>),
     Cell(Box<CellLook>),
-    Table(Box<TableStyle>),
+    /// With the name of the style that the table follows.
+    Table(Box<TableStyle>, Option<Arc<str>>),
     Chart(Box<ChartStyle>),
 }
 
@@ -106,7 +108,7 @@ impl CellLook {
 
 impl TextEditor {
     /// Whether cells are selected.
-    fn in_cells(&self) -> bool {
+    pub(super) fn in_cells(&self) -> bool {
         self.state.borrow().cells.is_some()
     }
 
@@ -173,7 +175,7 @@ impl TextEditor {
                 self.any_selected(|o| o.holds_text() || matches!(o.kind, ObjectKind::Table(_)))
             }
             Some(Copied::Cell(_)) => self.in_cells(),
-            Some(Copied::Table(_)) => self.table_selection().is_some() && !self.in_cells(),
+            Some(Copied::Table(..)) => self.table_selection().is_some() && !self.in_cells(),
             Some(Copied::Chart(_)) => self.selected_chart().is_some(),
             Some(Copied::Object(_)) => self.any_selected(takes_object_look),
         })
@@ -218,7 +220,7 @@ impl TextEditor {
                     }
                 });
             }
-            Some(Copied::Table(_)) => self.paste_table_style(),
+            Some(Copied::Table(..)) => self.paste_table_style(),
             Some(Copied::Chart(_)) => self.paste_chart_style(),
         }
     }
@@ -268,19 +270,28 @@ impl TextEditor {
     /// Takes the look of the whole table selected, for Paste Table Style.
     pub fn copy_table_style(&self) {
         if let Some((table, _)) = self.table_selection() {
-            self.keep_look(Copied::Table(Box::new(table.style.clone())));
+            let document = self.document();
+            let style = document.table_styles().of_table(&table);
+            let name = style.map(|style| style.name.clone());
+            self.keep_look(Copied::Table(Box::new(table.style.clone()), name));
         }
     }
 
     /// Whether the look of a table was copied.
     pub fn can_paste_table_style(&self) -> bool {
-        COPIED.with(|c| matches!(&*c.borrow(), Some(Copied::Table(_))))
+        COPIED.with(|c| matches!(&*c.borrow(), Some(Copied::Table(..))))
     }
 
-    /// Gives the selected table the look copied from another.
+    /// Gives the selected tables the look copied from another.
     pub fn paste_table_style(&self) {
-        if let Some(Copied::Table(look)) = COPIED.with(|c| c.borrow().clone()) {
-            self.rearrange_table("Paste Table Style", |table, _| table.style = *look);
+        if let Some(Copied::Table(look, name)) = COPIED.with(|c| c.borrow().clone()) {
+            self.leave_cell_for_change();
+            self.arrange_objects("Paste Table Style", |edit, ids| {
+                let styles = edit.document().table_styles();
+                let style = name.and_then(|name| styles.by_name(&name)).map(|s| s.id);
+                edit.apply_table_look(ids, &look, style)?;
+                Ok(None)
+            });
         }
     }
 

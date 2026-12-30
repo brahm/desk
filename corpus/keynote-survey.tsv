@@ -421,7 +421,7 @@ KS-0384	Format: audio	Audio: Play audio across slides	-	In	KXVI-46 S115 S114	add
 KS-0385	Format: audio	Audio: Description	-	In	KXVI-33 S115 S095	added	C2	Description, a row of its own group	same	test	-	B-124-media AC-7
 KS-0386	Format: audio	On the slide: a speaker icon, which the slideshow does not show	-	In	KOBJ-06 S115	mapped	C2	A round button with a speaker on the slide	same	test	-	B-124-media AC-13. That the slideshow leaves it out comes with the slideshow, in S4
 KS-0387	Format: table	The tabs Table, Cell, Text and Arrange	-	In	KTAB-06 S122	mapped	C4	-	planned	rule	-	-
-KS-0388	Format: table	Table: Table Styles, six a page on two pages	-	In	KXVI-30 S086	added	C4	Table Styles: six on one page; Copy Style, Paste Style and Create Style	differs	test	B-122	The pages of the styles and the commands of a sample come with the tables, in C4
+KS-0388	Format: table	Table: Table Styles, six a page on two pages	-	In	KXVI-30 S086	added	C4	Table tab > Table Styles: six samples a page, on two pages	same	test	-	B-122-look-of-tables AC-25 (D-229)
 KS-0389	Format: table	Table: Table Options, with Title and Caption	-	In	KXVI-50 KXVI-43 S128 S108	added	C2	Table tab > Table: Title and Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0390	Format: table	Table: Headers & Footer, with header rows, header columns and footer rows	-	In	KTAB-04 S123	mapped	C4	Table tab > Headers and Footer > three fields	same	test	-	B-122-rows-columns-bars AC-16
 KS-0391	Format: table	Table: Rows and Columns, two counters	-	In	KTAB-05 S123	mapped	C4	Table tab > Rows and Columns > Rows, Columns	same	test	-	B-122-rows-columns-bars AC-14
@@ -995,7 +995,7 @@ KS-0958	Guide: tables	Merge or unmerge cells	-	In	KTAB-05 S124	mapped	C4	Context
 KS-0959	Guide: tables	Change the look of table text	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0960	Guide: tables	Show, hide, or edit a table title	-	In	KXVI-50 S128	added	C4	Table tab > Title and Name	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0961	Guide: tables	Change table gridlines and colors	-	In	KTAB-06 S123	mapped	C4	Table tab > Appearance > the gridlines and Alternating Row Color	same	test	-	B-122-look-of-tables AC-14
-KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C4	Table Styles: six on one page; Copy Style, Paste Style and Create Style	differs	test	B-122	The pages of the styles and the commands of a sample come with the tables, in C4
+KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C4	Table Styles in the Table tab, with the menu of the style and of each sample	same	test	-	B-122-look-of-tables AC-25 to AC-31 (D-229)
 KS-0963	Guide: tables	Resize, move, or lock a table	-	In	KTAB-06 S128	mapped	C4	The handles of the table, its bars, and Lock	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4	-	planned	rule	-	-
 KS-0965	Guide: tables	Format dates, currency, and more; Create a custom cell format	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	-

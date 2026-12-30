@@ -53,8 +53,8 @@ mod balloon;
 mod captions;
 pub use captions::{CAPTION_STYLE, Caption, Captions};
 pub use cell_text::{
-    CELL_STYLE, CellLook, CellStyle, RichText, cell_sample, gather, set_cell_sample, shared_look,
-    spread, table_look,
+    CELL_STYLE, CellLook, CellStyle, RichText, cell_sample, gather, look_in, sample_at,
+    set_cell_sample, shared_look, spread, table_look,
 };
 pub use combine::{Combine, MAX_SHAPE_PARTS};
 pub use drawing::{
@@ -189,7 +189,7 @@ pub use style::{
     CharacterStyle, ParagraphStyle, Style, StyleFamily, StyleId, Styles, screen_font_size,
 };
 pub use styling::{CopiedStyle, Fragment, FragmentParagraph, Overrides};
-pub use table_style::{TableStyleEntry, TableStyles, set_table_font_size};
+pub use table_style::{TableStyleEntry, TableStyles, look_of_color, set_table_font_size};
 pub use text::{LINE_BREAK, NO_BREAK_SPACE, Paragraph, Position, Run, TextFlow};
 pub use toc::{TocEntry, TocLevel, TocScope, TocSettings, tables_of_contents};
 pub use transaction::{Edit, Editor, MAX_UNDO, Signer, Tracker, Transaction, now};

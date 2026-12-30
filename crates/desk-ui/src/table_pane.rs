@@ -64,19 +64,8 @@ type TableChange = fn(&TableGroups, &mut desk_model::Table);
 
 /// The groups of the tabs of a selected table.
 pub struct TableGroups {
-    /// The table styles in view, with Copy, Paste and Create (PXV-14).
-    styles: rows::Group,
-    /// Where the pictures of the styles go.
-    style_holder: gtk::Box,
-    /// What the pictures show: the styles and the chosen one.
-    shown_styles: std::cell::RefCell<
-        Option<(
-            Vec<desk_model::TableStyleEntry>,
-            Option<desk_model::StyleId>,
-        )>,
-    >,
-    paste_style: gtk::Button,
-    editor: EditorOf,
+    /// The table styles, with their commands (PXV-14).
+    styles: crate::table_styles::TableStylesGroup,
     table: rows::Group,
     headers: rows::Group,
     rows_cols: rows::Group,
@@ -255,56 +244,10 @@ impl TableGroups {
         let inset = spin(n_("Inside Margin"), 0.0, 1.0);
         layout.add(&inset);
 
-        let style_holder = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        // One under the other, as the mockup of the pane draws them: side
-        // by side they made the Inspector wider than its 404 px (AC-17 of
-        // B-165).
-        let style_buttons = gtk::Box::builder()
-            .orientation(gtk::Orientation::Vertical)
-            .css_classes(["linked"])
-            .margin_top(6)
-            .build();
-        let style_button = |label: &str| {
-            let button = gtk::Button::with_label(&tr(label));
-            style_buttons.append(&button);
-            button
-        };
-        let copy_style = style_button(n_("Copy Style"));
-        let paste_style = style_button(n_("Paste Style"));
-        let create_style = style_button(n_("Create Style"));
-        copy_style.set_tooltip_text(Some(&tr("Copy Table Style")));
-        paste_style.set_tooltip_text(Some(&tr("Paste Table Style")));
-        create_style.set_tooltip_text(Some(&tr("Create Table Style")));
-        let styles_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        styles_box.append(&style_holder);
-        styles_box.append(&style_buttons);
-        let styles = rows::Group::builder().title(tr("Table Styles")).build();
-        styles.add(&styles_box);
-        for (button, run) in [
-            (
-                &copy_style,
-                crate::editing::TextEditor::copy_table_style as fn(&crate::editing::TextEditor),
-            ),
-            (&paste_style, crate::editing::TextEditor::paste_table_style),
-            (
-                &create_style,
-                crate::editing::TextEditor::create_table_style,
-            ),
-        ] {
-            let editor = editor.clone();
-            button.connect_clicked(move |_| {
-                if let Some(editor) = editor() {
-                    run(&editor);
-                }
-            });
-        }
+        let styles = crate::table_styles::TableStylesGroup::new(editor.clone());
 
         let this = Rc::new(Self {
             styles,
-            style_holder,
-            shown_styles: std::cell::RefCell::new(None),
-            paste_style,
-            editor: editor.clone(),
             table,
             headers,
             rows_cols,
@@ -349,7 +292,7 @@ impl TableGroups {
     /// tab.
     pub fn groups(&self) -> [&rows::Group; 12] {
         [
-            &self.styles,
+            self.styles.group(),
             &self.table,
             &self.headers,
             &self.rows_cols,
@@ -544,28 +487,6 @@ impl TableGroups {
         self.updating.set(false);
     }
 
-    /// The pictures of the table styles, with the one the table looks
-    /// like chosen; drawn again only when they change.
-    fn show_styles(&self, editor: &crate::editing::TextEditor) {
-        self.paste_style
-            .set_sensitive(editor.can_paste_table_style());
-        let shown = (editor.table_styles(), editor.current_table_style());
-        if self.shown_styles.borrow().as_ref() == Some(&shown) {
-            return;
-        }
-        while let Some(child) = self.style_holder.first_child() {
-            self.style_holder.remove(&child);
-        }
-        let editor_of = self.editor.clone();
-        let grid = crate::table_styles::grid(&shown.0, shown.1, move |style| {
-            if let Some(editor) = editor_of() {
-                editor.apply_table_style(style);
-            }
-        });
-        self.style_holder.append(&grid);
-        *self.shown_styles.borrow_mut() = Some(shown);
-    }
-
     /// Shows the selected table and cells.
     pub fn show(&self, editor: &crate::editing::TextEditor) {
         let Some((table, area)) = editor.table_shown(true) else {
@@ -578,7 +499,7 @@ impl TableGroups {
         for group in self.groups() {
             group.set_sensitive(editable);
         }
-        self.show_styles(editor);
+        self.styles.show(&editor.table_styles_info());
         self.appearance.show(&table);
         self.borders.show(editor);
         let set_spin = |row: &rows::SpinRow, v: f64| {

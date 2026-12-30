@@ -15,8 +15,8 @@ use desk_model::{
 };
 use desk_odf as odf;
 use desk_table::{
-    Area, Border, CellFill, Content, Format, HAlign, Line, LineStyle, Lines, Locale, Num, Rgba,
-    TableStyle, VAlign,
+    Area, Border, CellFill, Content, Format, HAlign, Line, LineStyle, Lines, Locale, Num, PartText,
+    PartTexts, Rgba, TableStyle, VAlign,
 };
 
 use super::data_styles::{self, currency_code, currency_symbol};
@@ -257,6 +257,9 @@ pub(crate) fn export_table(
     let values = table.values(desk_table::now(), locale);
     let mut track = super::Track::new(document);
     let slides = document.is_presentation();
+    let follows = (table.follows)
+        .and_then(|id| document.table_styles().get(NodeId::from_nonzero(id)))
+        .map(|style| style.name.to_string());
     let mut pictures = std::collections::HashMap::new();
     let (lines, letters) = desk_model::table_look(&table.style, table.options.right_to_left);
     let cell_styles = document.styles().with_cell_look(lines, letters);
@@ -286,6 +289,7 @@ pub(crate) fn export_table(
         // LibreOffice reads no header of a table of a slide.
         header_columns: if slides { 0 } else { table.header_cols() } as usize,
         header_rows: if slides { 0 } else { table.header_rows() } as usize,
+        template: follows,
         desk: serde_json::to_string(kept.as_ref().unwrap_or(table)).ok(),
         ..odf::Table::default()
     };
@@ -351,8 +355,11 @@ pub(crate) fn export_table(
             let cell = table.cell(r, c);
             let shown = table.shown(&values, r, c, locale);
             let value = values.get(r, c);
-            let look = &cell.style.text;
-            let sample = desk_model::cell_sample(&cell.style);
+            let own = &cell.style.text;
+            // With what the table sets for the part where it is (NEST-01).
+            let look =
+                &desk_model::look_in(table, table.region(r, c), &cell.style, document.styles());
+            let sample = desk_model::sample_at(table, r, c, document.styles());
             let letter = sample.runs().next().and_then(|run| run.style);
             // Other programs take the letters of a cell from the style of the
             // cell, and more than letters from its paragraphs alone.
@@ -377,8 +384,8 @@ pub(crate) fn export_table(
                     span.link = Some(link.to_string());
                 }
             }
-            let look_names = (!look.is_basic()).then(|| {
-                let sample = styles.cell_text(std::slice::from_ref(look.paragraph()), &mut track);
+            let look_names = (!own.is_basic()).then(|| {
+                let sample = styles.cell_text(std::slice::from_ref(own.paragraph()), &mut track);
                 let paragraph = sample.into_iter().next().unwrap_or_default();
                 let letter = paragraph.spans.into_iter().next();
                 (paragraph.style, letter.and_then(|span| span.style))
@@ -1026,11 +1033,12 @@ pub(crate) fn import_chart(
 }
 
 /// The cell style of a part of a table style: its fill, its lines above,
-/// below, left and right, the room in its cells and the font of its text.
+/// below, left and right, the room in its cells and the look of its text.
 fn template_cell_style(
     name: String,
     fill: Option<Rgba>,
     lines: [Line; 4],
+    text: PartText,
     look: &TableStyle,
 ) -> odf::Style {
     let mut properties = odf::Properties::default();
@@ -1045,6 +1053,8 @@ fn template_cell_style(
     t.padding = Some(pt(look.padding));
     properties.text.font_family = Some(look.font.clone());
     properties.text.font_size = Some(pt(look.font_size));
+    properties.text.color = Some(odf_color(text.color));
+    properties.text.font_weight = Some(if text.bold { 700 } else { 400 });
     odf::Style {
         name,
         family: odf::Family::TableCell,
@@ -1061,12 +1071,13 @@ pub(crate) fn export_table_styles(document: &Document, out: &mut odf::TextDocume
         let s = &entry.look;
         let l = &s.lines;
         let prefix = format!("Desk_Table_Style_{}", i + 1);
-        let mut part = |suffix: &str, fill: Option<Rgba>, lines| {
+        let mut part = |suffix: &str, fill: Option<Rgba>, lines, text| {
             let name = format!("{prefix}.{suffix}");
             out.styles
-                .push(template_cell_style(name.clone(), fill, lines, s));
+                .push(template_cell_style(name.clone(), fill, lines, text, s));
             Some(name)
         };
+        let t = &s.texts;
         // The sides that are between two cells of a part have its gridlines,
         // and the others the outline and the lines between the parts.
         let across = |line: Line, top, bottom| [top, bottom, line, line];
@@ -1078,15 +1089,20 @@ pub(crate) fn export_table_styles(document: &Document, out: &mut odf::TextDocume
                 "FirstRow",
                 s.header_row_fill,
                 across(l.header_rows, l.outline, l.separators),
+                t.header_row,
             ),
-            first_column: part("FirstColumn", s.header_column_fill, down),
+            first_column: part("FirstColumn", s.header_column_fill, down, t.header_column),
             last_row: part(
                 "LastRow",
                 s.footer_fill,
                 across(l.footer_rows, l.separators, l.outline),
+                t.footer,
             ),
-            even_rows: s.alternating.and_then(|c| part("EvenRows", Some(c), body)),
-            body: part("Body", s.body_fill, body),
+            even_rows: s
+                .alternating
+                .and_then(|c| part("EvenRows", Some(c), body, t.body)),
+            body: part("Body", s.body_fill, body, t.body),
+            default: document.table_styles().default_set() == Some(entry.id),
         };
         out.table_templates.push(template);
     }
@@ -1110,6 +1126,7 @@ pub(super) fn import_table_styles(
             .find(|s| s.family == odf::Family::TableCell && s.name == name)
     };
     let mut entries: Vec<desk_model::TableStyleEntry> = Vec::new();
+    let mut default = None;
     for template in &source.table_templates {
         if entries.iter().any(|e| *e.name == *template.name) {
             continue;
@@ -1142,6 +1159,19 @@ pub(super) fn import_table_styles(
             let of = cell(of).or(body)?;
             model_border(side(&of.properties.table))
         };
+        let text = |of: &Option<String>| {
+            let of = cell(of).map(|style| &style.properties.text);
+            PartText {
+                color: of.and_then(|t| t.color).map_or(Rgba::BLACK, rgba),
+                bold: of.and_then(|t| t.font_weight).is_some_and(|w| w >= 600),
+            }
+        };
+        look.texts = PartTexts {
+            header_row: text(&template.first_row),
+            header_column: text(&template.first_column),
+            footer: text(&template.last_row),
+            body: text(&template.body),
+        };
         look.lines = Lines::of([
             line(&template.first_row, |t| t.border_top),
             line(&template.first_row, |t| t.border_bottom),
@@ -1157,6 +1187,9 @@ pub(super) fn import_table_styles(
             .find(|e| *e.name == *template.name)
             .map(|e| e.id);
         let id = own.unwrap_or_else(|| document.new_id());
+        if template.default {
+            default = Some(id);
+        }
         entries.push(desk_model::TableStyleEntry {
             id,
             name: template.name.as_str().into(),
@@ -1164,7 +1197,7 @@ pub(super) fn import_table_styles(
         });
     }
     document.apply(desk_model::Op::SetTableStyles {
-        styles: desk_model::TableStyles::from_entries(entries),
+        styles: desk_model::TableStyles::from_entries(entries, default),
     })?;
     Ok(())
 }

@@ -9,7 +9,7 @@ use std::hash::{Hash, Hasher};
 use std::ops::Range;
 use std::sync::{Arc, LazyLock};
 
-use desk_table::{Area, Cell, CellText, Content, HAlign, Rgba, TableStyle};
+use desk_table::{Area, Cell, CellText, Content, HAlign, Region, Rgba, TableStyle};
 
 use crate::text::is_paragraph_separator;
 use crate::{
@@ -202,6 +202,7 @@ pub fn table_look(style: &TableStyle, right_to_left: bool) -> (ParaAttrs, CharAt
     } else {
         Direction::LeftToRight
     };
+    let body = style.texts.body;
     let paragraph = ParaAttrs {
         alignment: Some(Alignment::Auto),
         direction: Some(direction),
@@ -218,14 +219,81 @@ pub fn table_look(style: &TableStyle, right_to_left: bool) -> (ParaAttrs, CharAt
         font_size: Some(Length::from_millipoints(
             i32::try_from(style.font_size).unwrap_or(i32::MAX),
         )),
-        weight: Some(FontWeight::NORMAL),
+        weight: Some(weight(body.bold)),
         italic: Some(false),
         underline: Some(LineStyle::None),
         strikethrough: Some(LineStyle::None),
-        color: Some(Rgba::BLACK),
+        color: Some(body.color),
         ..CharAttrs::default()
     };
     (paragraph, letters)
+}
+
+fn weight(bold: bool) -> FontWeight {
+    match bold {
+        true => FontWeight::BOLD,
+        false => FontWeight::NORMAL,
+    }
+}
+
+/// What the look of a table sets for the letters of the header and the footer
+/// cells, over [`table_look`] (NEST-01).
+fn part_letters(style: &TableStyle, part: Region) -> CharAttrs {
+    let (own, body) = (style.texts.of(part), style.texts.body);
+    CharAttrs {
+        weight: (own.bold != body.bold).then_some(weight(own.bold)),
+        color: (own.color != body.color).then_some(own.color),
+        ..CharAttrs::default()
+    }
+}
+
+/// What the letters of a cell have of their own, of the look they show over
+/// what the table sets for a part and `base`, that of [`table_look`].
+pub(crate) fn without_part(
+    style: &TableStyle,
+    part: Region,
+    shown: &CharAttrs,
+    base: &CharAttrs,
+) -> CharAttrs {
+    let mut of_table = base.clone();
+    of_table.merge(&part_letters(style, part));
+    shown.without(&of_table)
+}
+
+/// The look of the text of a cell over [`table_look`]: that of `style`, over
+/// what the table sets for its part. A paragraph style leaves nothing of it,
+/// and a character style what it does not set.
+pub fn look_in(table: &Table, part: Region, style: &CellStyle, styles: &Styles) -> CellLook {
+    let look = style.text.paragraph();
+    let mut letters = part_letters(&table.style, part);
+    if letters.is_empty() || look.style() != CELL_STYLE {
+        return style.text.clone();
+    }
+    if let Some(id) = look.runs().next().and_then(|run| run.style) {
+        letters = styles.beside(id, &letters);
+    }
+    let mut look = style.text.clone();
+    look.change_letters(|own| {
+        letters.merge(own);
+        *own = letters;
+    });
+    look
+}
+
+/// The look of a cell of a table as a paragraph of one letter, as
+/// [`cell_sample`] has that of its own.
+pub fn sample_in(table: &Table, part: Region, style: &CellStyle, styles: &Styles) -> Paragraph {
+    cell_sample(&CellStyle {
+        text: look_in(table, part, style, styles),
+        h_align: style.h_align,
+        ..CellStyle::default()
+    })
+}
+
+/// The look of the cell at a place, with that of its part of the table.
+pub fn sample_at(table: &Table, row: u32, col: u32, styles: &Styles) -> Paragraph {
+    let style = &table.cell(row, col).style;
+    sample_in(table, table.region(row, col), style, styles)
 }
 
 /// The paragraphs of a cell with its look, that of `sample`, set on those
@@ -318,8 +386,8 @@ pub fn shared_look(paragraphs: &[Paragraph]) -> Option<CellLook> {
 /// looks of their own, as the body of a copy of their document.
 struct CellsCopy {
     document: Document,
-    /// The paragraph of the body that has each look.
-    looks: HashMap<(CellLook, HAlign), usize>,
+    /// The paragraph of the body that has each look, in each part.
+    looks: HashMap<(CellLook, HAlign, Region), usize>,
     /// The cells whose text has looks of its own, with their paragraphs of
     /// the body.
     rich: Vec<((u32, u32), Range<usize>)>,
@@ -362,9 +430,10 @@ impl Document {
                 continue;
             }
             let cell = table.cell(row, col);
-            let look = (cell.style.text.clone(), cell.style.h_align);
+            let part = table.region(row, col);
+            let look = (cell.style.text.clone(), cell.style.h_align, part);
             looks.entry(look).or_insert_with(|| {
-                samples.push(cell_sample(&cell.style));
+                samples.push(sample_in(table, part, &cell.style, self.styles()));
                 samples.len() - 1
             });
             let own = match &cell.content {
@@ -374,7 +443,7 @@ impl Document {
                 _ => None,
             };
             if let Some(paragraphs) = own {
-                let sample = cell_sample(&cell.style);
+                let sample = sample_in(table, part, &cell.style, self.styles());
                 let from = texts.len();
                 texts.extend(spread(&sample, &paragraphs, Some(self.styles())));
                 rich_cells.push(((row, col), from..texts.len()));
@@ -451,7 +520,8 @@ impl Document {
         let ObjectKind::Table(table) = &self.objects().get(id)?.kind else {
             return None;
         };
-        let sample = cell_sample(&table.get(row, col)?.style);
+        table.get(row, col)?;
+        let sample = sample_at(table, row, col, self.styles());
         let mut paragraphs = self.cell_paragraphs(id, row, col);
         if paragraphs.is_empty() {
             paragraphs = RichText::Plain(String::new()).paragraphs().to_vec();
@@ -527,7 +597,9 @@ impl Edit {
         let locale = self.document().locale();
         let typed = |table: &Table, paragraphs: &[Paragraph]| {
             let look = table_look(&table.style, table.options.right_to_left);
-            gather(&cell_sample(&was.style), paragraphs, &look)
+            let part = table.region(row, col);
+            let sample = sample_in(table, part, &was.style, self.document().styles());
+            gather(&sample, paragraphs, &look)
         };
         let object = self.document().objects().get(id);
         let Some(ObjectKind::Table(table)) = object.map(|object| &object.kind) else {
@@ -644,25 +716,33 @@ impl Edit {
             return Ok(value);
         };
         let body: Vec<Paragraph> = copy.body().iter().cloned().collect();
-        let look = |style: &CellStyle| {
-            let at = looks.get(&(style.text.clone(), style.h_align))?;
+        let look = |table: &Table, row, col| {
+            let (style, part) = (&table.cell(row, col).style, table.region(row, col));
+            let at = looks.get(&(style.text.clone(), style.h_align, part))?;
             let mut style = style.clone();
             set_cell_sample(&mut style, &body[*at]);
-            Some(style)
+            // What the table sets for the part is not of the cell.
+            if style.text.paragraph().style() == CELL_STYLE {
+                let of_part = part_letters(&table.style, part);
+                (style.text).change_letters(|letters| *letters = letters.without(&of_part));
+            }
+            Some((style, &body[*at]))
         };
         let base = table_look(&table.style, table.options.right_to_left);
         for ((row, col), range) in rich {
-            let Some(style) = look(&table.cell(row, col).style) else {
+            let Some((_, sample)) = look(table, row, col) else {
                 continue;
             };
-            let text = Content::Text(gather(&cell_sample(&style), &body[range], &base));
+            let text = Content::Text(gather(sample, &body[range], &base));
             if table.cell(row, col).content != text {
                 Arc::make_mut(table).cell_mut(row, col).content = text;
             }
         }
         for (row, col) in area.cells() {
             let was = &table.cell(row, col).style;
-            if let Some(style) = look(was).filter(|style| style != was) {
+            if let Some((style, _)) = look(table, row, col)
+                && style != *was
+            {
                 Arc::make_mut(table).cell_mut(row, col).style = style;
             }
         }
@@ -828,6 +908,9 @@ struct Letters {
     /// The size, in thousandths of a point; none for that of the table.
     size: Option<u32>,
     bold: bool,
+    /// Whether it is not bold where the look of the table has bold text.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    regular: bool,
     italic: bool,
     underline: bool,
     strike: bool,
@@ -845,6 +928,7 @@ impl Letters {
                 .font_size
                 .map(|size| size.millipoints().max(0) as u32),
             bold: letters.weight.is_some_and(FontWeight::is_bold),
+            regular: letters.weight == Some(FontWeight::NORMAL),
             italic: letters.italic == Some(true),
             underline: line(letters.underline),
             strike: line(letters.strikethrough),
@@ -873,7 +957,7 @@ impl From<Letters> for CellLook {
             letters.font_family = read.font.map(Into::into);
             letters.font_size = (read.size)
                 .map(|size| Length::from_millipoints(i32::try_from(size).unwrap_or(i32::MAX)));
-            letters.weight = read.bold.then_some(FontWeight::BOLD);
+            letters.weight = (read.bold || read.regular).then(|| weight(read.bold));
             letters.italic = read.italic.then_some(true);
             letters.underline = line(read.underline);
             letters.strikethrough = line(read.strike);

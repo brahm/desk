@@ -571,12 +571,12 @@ impl<'a> Book<'a> {
                 let header = r < t.header_rows() || c < t.header_cols();
                 let tag = if header { "th" } else { "td" };
                 let mut css = String::new();
-                let look = cells::cell_look(t, r, c);
+                let look = cells::cell_look(&styles, t, r, c);
                 // More than letters goes on the paragraphs of the cell.
                 let letters_only = style.text.is_of_letters();
                 if letters_only {
-                    let letters = style.text.letters();
-                    let format = styles.resolve_character(CELL_STYLE, None, letters);
+                    let text = desk_model::look_in(t, t.region(r, c), style, &styles);
+                    let format = styles.resolve_character(CELL_STYLE, None, text.letters());
                     css.push_str(&char_css(&format, &base));
                 }
                 // The text of a header can need the color under it.

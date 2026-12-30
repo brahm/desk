@@ -77,6 +77,7 @@ const NAMES: &[&str] = &[
     n_("Add Page"),
     n_("Change Page Template"),
     n_("Reapply Page Template"),
+    n_("Reapply Table Style to Selection"),
     n_("Create Page Template"),
     n_("Delete Page Template"),
     n_("Define as Placeholder"),
