@@ -4350,6 +4350,53 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Follow table styles, with their samples and menus (T068, T007) (#675)
+
+##### What this changes
+
+A table follows a table style, as in iWork, in the three apps.
+
+- The Table tab starts with the name of the style, its menu, and samples of the styles, six a page. A new document has twelve.
+- A click on a sample gives its style to every table selected. What the cells have of their own stays, and Clear Overrides and Apply Style takes it off.
+- Redefine Style from Selection changes the other tables of the style too.
+- The menus create a style from the table or from an image, and rename, delete or set it as the style of new tables. A drag moves a sample.
+- Desk Tables has the same samples in the page Table Styles of its sidebar, which showed ten names that did nothing.
+- New tables have the look of the approved mockups, with a dark blue header and white text.
+- Paste and Match Style gives a table the style of new tables. A table copied to another document takes its style along.
+- Two commands on styles, of tables and of objects, no longer turn on after an edit when they have nothing to do.
+
+##### Inventory rows and decisions
+
+- T007, T068 and S127 are done, and B-032 and B-297 are closed. B-345 is new, for phase W7.
+
+##### Decisions assumed
+
+- D-229: the names and the colors of the twelve styles, what Redefine Style and Clear Overrides take, and what becomes of the commands of Numbers '09.
+
+##### How it was tested
+
+- New tests run the commands on a page, a sheet and a slide, and in a window with its menus.
+- A test saves the styles, the table that follows one and the style of new tables, and reads them back from the three formats.
+- The files pass the schema of ODF 1.3, and LibreOffice drew a table of a page and one of a sheet.
+- The Table tab, its menu and the page of the sidebar were compared on the screen with their mockups.
+- The automatic review found that each update of the window read all the cells of the table three times. They are now read once for each change, with a test. After this fix the tests of the table styles ran here, and the CI runs the others.
+- It also found that a locked table changed when its style was redefined. A test failed first, and now passes.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Low. A document made before keeps its own table styles, and its tables look the same. A new table looks different from those made until now.
+
+##### Left undone
+
+- A gradient or a picture as the fill of a part of a style (NEST-01) goes from phase C4 to W7 (B-345). A cell has them on its own.
+- The Table button still shows its pages of styles alone, until its new mockup has an answer.
+- The points of D-229 are still to be read on the Mac.
+
+##### Records updated
+
+- The specification, the extensions of ODF, the inventory, the backlog, the surveys of the three apps, the 39 translations, and D-229.
+
 #### Fill cells with gradients and pictures (TAB-22) (#674)
 
 ##### What this changes
