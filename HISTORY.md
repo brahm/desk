@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Read other tables, whole columns and headers in formulas (T108) (#677)
 * Offer the kinds of table in the Table button (T051) (#676)
 * Follow table styles, with their samples and menus (T068, T007) (#675)
 * Fill cells with gradients and pictures (TAB-22) (#674)

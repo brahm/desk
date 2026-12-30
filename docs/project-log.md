@@ -4350,6 +4350,54 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Read other tables, whole columns and headers in formulas (T108) (#677)
+
+##### What this changes
+
+A formula reads the cells of any other table of the document, in the three apps.
+
+- `Table 2::B5` names a cell of another table, and `Sheet 2::Table 2::B5` one on another sheet. Ranges, headers and whole rows and columns go after the two colons too.
+- `C`, `B:C` and `2:6` name whole columns and rows. `2006 Revenue` names the cell where a column and a row cross, and a header merged over several columns names all of them.
+- A header that only one other table has needs no name of that table: Desk writes it.
+- The formulas follow what they read. Rows and columns added, deleted or moved, cells dragged inside their table, and new names of headers, tables and sheets change them in the same step of Undo.
+- Tables may read one another. Each is computed once for a layout, and a cell that reads itself through another table shows the error of a cycle.
+- ODF gets the cells that a formula reads, so LibreOffice computes the same values. A file of another program whose formulas read other sheets opens with them, where they were `#REF!`.
+- REFERENCE.NAME gives the sheet too.
+- A formula shows the text of a header between quotes only when it needs them.
+
+##### Inventory rows and decisions
+
+- T108 stays started: its tokens and its keys come with the formula editor.
+- B-015 and B-336 are closed. B-106 keeps the formulas of files of Pages.
+
+##### Decisions assumed
+
+- D-232: whole columns and rows are their body cells, the sheet shows only when it is another one, the first of two tables with one name is read, Writer and Slides read other tables too, and what a deleted table, header or column leaves in a formula.
+
+##### How it was tested
+
+- Tests in the engine, in the tables, in the document (on a page, a sheet and a slide), in ODS files and in the editor of the three surfaces.
+- 600 linked tables are computed in about a second.
+- Millions of random formulas are written as text and as OpenFormula, and all read back the same. The test ran once and is not kept. It found that a header of another table was `#REF!` in OpenFormula, and that `=B2:F` did not read back. Both are fixed, with a test.
+- The fuzz test of this pull request found a header, `11E`, that read back as a number before `+0.1`. It now has quotes, with a test.
+- The automatic review found that every copy of a table copied the list of all its changes. The copies now share them, and a test makes 400,000 changes.
+- The second review found two more points, both fixed. The exports to Word and EPUB compute linked tables once, and a name with a million words is refused at once.
+- LibreOffice computed the formulas of a file of Desk with no values in it, and gave the same ones.
+- The files that Desk writes pass the schema of ODF, the fuzz targets build, and the tests of the workspace pass.
+
+##### Risk of merging
+
+- Medium. The evaluator computes several tables at once, and every place that shows a table asks the document for its values.
+
+##### Left undone
+
+- Formulas do not follow cells dragged to another table. This goes to part 9 of the same phase C4 (B-347).
+- The formula editor, the functions browser, the quick formulas and the bar at the foot are the next pieces of part 8.
+
+##### Records updated
+
+- The specification T108-references, the inventory, the backlog, the survey of Numbers and D-232.
+
 #### Offer the kinds of table in the Table button (T051) (#676)
 
 ##### What this changes
