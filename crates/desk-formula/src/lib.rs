@@ -31,6 +31,7 @@ mod odf;
 mod parse;
 mod pieces;
 mod value;
+mod why;
 
 pub use eval::{Computed, Context, MAX_TEXT, Memo, TABLE_COLUMNS, evaluate, table_start};
 pub use functions::{FUNCTIONS, FunctionInfo, function};
@@ -39,3 +40,4 @@ pub use parse::{
 };
 pub use pieces::{Piece, PieceKind, pieces};
 pub use value::{ErrorKind, Value, date_from_days, days_from_date};
+pub use why::{Fault, explain};

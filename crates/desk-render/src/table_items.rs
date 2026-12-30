@@ -3,7 +3,7 @@
 
 //! The cells and the borders of a table in the display list (TAB-01).
 
-use desk_layout::{CellMark, PlacedMark};
+use desk_layout::{CellMark, PlacedMark, WARNING_SIDE};
 use desk_model::table::MOST_STARS;
 use desk_model::{Fill, Length, Rgba, Shape};
 
@@ -12,10 +12,27 @@ use crate::fills::fill_paint;
 use crate::object_items::{moved_lines, shape_path};
 use crate::tags::{self, Path};
 
-/// The colors of a checkbox: the blue of the switches of GNOME, and the
-/// gray of the line of an empty one.
-const CHECKED: Rgba = Rgba::rgb(0x35, 0x84, 0xe4);
+/// The blue of the switches of GNOME, of a checkbox and of a warning, and the
+/// gray of the line of an empty checkbox.
+const BLUE: Rgba = Rgba::rgb(0x35, 0x84, 0xe4);
 const UNCHECKED: Rgba = Rgba::rgb(0x9a, 0x99, 0x96);
+
+/// The red of errors of GNOME.
+const ERROR: Rgba = Rgba::rgb(0xe0, 0x1b, 0x24);
+
+/// A triangle filled with a color.
+fn triangle([a, b, c]: [(f32, f32); 3], color: Rgba) -> Item {
+    Item::Path {
+        path: vec![
+            PathOp::Move(a.0, a.1),
+            PathOp::Line(b.0, b.1),
+            PathOp::Line(c.0, c.1),
+            PathOp::Close,
+        ],
+        fill: Some(Paint::Color(color)),
+        stroke: None,
+    }
+}
 
 /// The checkbox or the stars of a cell whose corner is given (T088, T089).
 fn mark_items(placed: &PlacedMark, x: f32, y: f32) -> Vec<Item> {
@@ -35,7 +52,7 @@ fn mark_items(placed: &PlacedMark, x: f32, y: f32) -> Vec<Item> {
             };
             let half = line / 2.0;
             let path = shape_path(&shape, x + half, y + half, w - line, h - line);
-            let color = if on { CHECKED } else { UNCHECKED };
+            let color = if on { BLUE } else { UNCHECKED };
             let stroke = |color, width| {
                 Some(PathStroke {
                     width,
@@ -47,7 +64,7 @@ fn mark_items(placed: &PlacedMark, x: f32, y: f32) -> Vec<Item> {
             };
             let mut items = vec![Item::Path {
                 path,
-                fill: Some(Paint::Color(if on { CHECKED } else { Rgba::WHITE })),
+                fill: Some(Paint::Color(if on { BLUE } else { Rgba::WHITE })),
                 stroke: stroke(color, line),
             }];
             if on {
@@ -64,6 +81,24 @@ fn mark_items(placed: &PlacedMark, x: f32, y: f32) -> Vec<Item> {
                 });
             }
             items
+        }
+        CellMark::Error(_) => {
+            let at = |(px, py): (f32, f32)| (x + px * w, y + py * h);
+            // The line and the dot of an exclamation mark.
+            let bar = [(0.45, 0.36), (0.55, 0.36), (0.55, 0.68), (0.45, 0.68)].map(at);
+            let dot = [(0.45, 0.75), (0.55, 0.75), (0.55, 0.85), (0.45, 0.85)].map(at);
+            let block = |[a, b, c, d]: [(f32, f32); 4]| {
+                let path = vec![
+                    PathOp::Move(a.0, a.1),
+                    PathOp::Line(b.0, b.1),
+                    PathOp::Line(c.0, c.1),
+                    PathOp::Line(d.0, d.1),
+                    PathOp::Close,
+                ];
+                filled(path, Rgba::WHITE)
+            };
+            let corners = [(0.5, 0.06), (1.0, 0.94), (0.0, 0.94)].map(at);
+            vec![triangle(corners, ERROR), block(bar), block(dot)]
         }
         CellMark::Stars(stars) => {
             let star = Shape::star();
@@ -195,6 +230,11 @@ pub(crate) fn table_items(
             // An empty cell is one too, so that those after it keep their
             // columns.
             list.items.push(tagged(path.clone(), order, Vec::new()));
+        }
+        if cell.warns {
+            let (x, y) = (x + cx, y + cy);
+            let corners = [(x, y), (x + WARNING_SIDE, y), (x, y + WARNING_SIDE)];
+            list.items.push(triangle(corners, BLUE));
         }
         let path = path.map(|path| (path, order));
         let lines = lines.iter().map(|line| (line, path.clone()));

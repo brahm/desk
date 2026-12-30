@@ -368,11 +368,13 @@ fn a_picture_of_a_pdf_is_a_figure_of_a_tagged_one() {
 /// stars of a rating are figures that say their value.
 #[test]
 fn b122_ac19_t088_the_controls_of_cells_say_their_value() {
-    let mut table = Table::new(1, 3);
+    let mut table = Table::new(1, 4);
     for (col, format, text) in [
         (0, Format::Checkbox, "true"),
         (1, Format::Checkbox, "false"),
         (2, Format::Rating, "3.5"),
+        // So does an error (T109 AC-6).
+        (3, Format::Automatic, "=1/0"),
     ] {
         table.cell_mut(0, col).format = format;
         table.type_text(0, col, text, &Locale::en_us());
@@ -393,5 +395,5 @@ fn b122_ac19_t088_the_controls_of_cells_say_their_value() {
         .filter_map(|object| object.as_dict().ok()?.get(b"Alt").ok())
         .map(|alt| lopdf::decode_text_string(alt).unwrap())
         .collect();
-    assert_eq!(said, ["☑", "☐", "3.5 ★"]);
+    assert_eq!(said, ["☑", "☐", "3.5 ★", "#DIV/0!"]);
 }

@@ -9,7 +9,7 @@ use std::cell::RefCell;
 use std::sync::Arc;
 
 use desk_model::table::{
-    CellFill, CellText, Content, Format, HAlign, Locale, VAlign, Value, Values,
+    CellFill, CellText, Content, ErrorKind, Format, HAlign, Locale, VAlign, Value, Values,
 };
 use desk_model::{
     Alignment, CellStyle, CharAttrs, Document, FontWeight, LineStyle, NodeId, ParaAttrs, Paragraph,
@@ -51,15 +51,22 @@ pub struct CellLayout {
     pub objects: Vec<(desk_model::NodeId, (f32, f32, f32, f32))>,
     /// What it shows in place of its text.
     pub mark: Option<PlacedMark>,
+    /// Whether its formula warns of something, which its corner shows (T109).
+    pub warns: bool,
 }
 
-/// What a cell shows in place of its text (T088, T089).
+/// The side of the mark of a warning, in points.
+pub const WARNING_SIDE: f32 = 7.0;
+
+/// What a cell shows in place of its text (T088, T089, T109).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CellMark {
     /// A checkbox, and whether it is checked.
     Checkbox(bool),
     /// So many of the five stars.
     Stars(f32),
+    /// The error that its formula gives.
+    Error(ErrorKind),
 }
 
 /// The mark of a cell in its place.
@@ -81,7 +88,7 @@ impl CellMark {
     /// Its width for a height of one.
     fn width(self) -> f32 {
         match self {
-            Self::Checkbox(_) => 1.0,
+            Self::Checkbox(_) | Self::Error(_) => 1.0,
             Self::Stars(_) => desk_model::table::MOST_STARS as f32,
         }
     }
@@ -95,6 +102,24 @@ impl CellLayout {
         let (x, y) = (x - self.rect.0 - left, y - self.rect.1 - top);
         let on = (0.0..width).contains(&x) && (0.0..height).contains(&y);
         on.then_some(x / width)
+    }
+
+    /// Whether a point of the frame is on the mark of its error or of its
+    /// warning, which show a message.
+    pub fn on_message(&self, x: f32, y: f32) -> bool {
+        let (x0, y0) = (x - self.rect.0, y - self.rect.1);
+        let corner = x0 >= 0.0 && y0 >= 0.0 && x0 + y0 < WARNING_SIDE;
+        (self.warns && corner) || (self.has_error() && self.along_mark(x, y).is_some())
+    }
+
+    fn has_error(&self) -> bool {
+        let error = |placed: PlacedMark| matches!(placed.mark, CellMark::Error(_));
+        self.mark.is_some_and(error)
+    }
+
+    /// Whether it shows an error or a warning.
+    pub fn has_message(&self) -> bool {
+        self.warns || self.has_error()
     }
 
     /// Its lines where a page shows them, with the top left corner of the
@@ -503,6 +528,7 @@ impl<'a> Cells<'a> {
         };
         let mark = match (&cell.format, self.values.get(r, c)) {
             _ if typed.is_some() => None,
+            (_, Value::Error(error)) => Some(CellMark::Error(*error)),
             (Format::Checkbox, Value::Bool(on)) => Some(CellMark::Checkbox(*on)),
             (Format::Rating, Value::Number(n)) => Some(CellMark::Stars(*n as f32)),
             _ => None,
@@ -530,6 +556,7 @@ impl<'a> Cells<'a> {
         };
         let turned = direction == desk_model::Direction::RightToLeft;
         let alignment = match (stands.alignment, numeric != turned) {
+            _ if matches!(mark, Some((CellMark::Error(_), ..))) => Alignment::Center,
             (Alignment::Auto, _) if matches!(mark, Some((CellMark::Checkbox(_), ..))) => {
                 Alignment::Center
             }
@@ -683,7 +710,11 @@ impl<'a> Cells<'a> {
         let inner_w = (width - 2.0 * pad).max(1.0);
         let text_h = p.height();
         // Text taller than its cell shows from its first line.
-        let dy = match style.v_align {
+        let v_align = match p.mark {
+            Some((CellMark::Error(_), ..)) => VAlign::Middle,
+            _ => style.v_align,
+        };
+        let dy = match v_align {
             VAlign::Top => pad,
             VAlign::Middle => ((h - text_h) / 2.0).max(pad),
             VAlign::Bottom => (h - pad - text_h).max(pad),
@@ -768,6 +799,7 @@ impl<'a> Cells<'a> {
             overflow,
             objects,
             mark,
+            warns: self.typed(p.row, p.col).is_none() && self.values.warns(p.row, p.col),
         }
     }
 }

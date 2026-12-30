@@ -6,7 +6,7 @@
 use std::any::Any;
 use std::cell::{OnceCell, RefCell};
 use std::collections::hash_map::RandomState;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::ops::Range;
 use std::sync::{Arc, OnceLock};
 
@@ -21,6 +21,10 @@ use crate::conditional::{self, RuleStyle};
 use crate::format::{DateStyle, Format, Locale, Negative, Shown, TimeStyle};
 use crate::results::{Formats, format_of, rank};
 use crate::table::Table;
+
+mod reasons;
+
+pub use reasons::Reason;
 
 /// The values of the cells of a table, computed once.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -38,6 +42,10 @@ pub struct Values {
     /// How the results of the formulas in Automatic cells show, when they
     /// are of money or the like.
     formats: BTreeMap<(u32, u32), Format>,
+    /// The cells whose formulas depend on themselves.
+    circular: BTreeSet<(u32, u32)>,
+    /// The cells whose formulas took the units off a duration.
+    warned: BTreeSet<(u32, u32)>,
 }
 
 impl Values {
@@ -64,9 +72,14 @@ impl Values {
             let own = all.range((row, 0)..=(row, u32::MAX));
             own.map(|((_, col), one)| (*col, one.clone())).collect()
         }
+        fn warned(values: &Values, row: u32) -> impl Iterator<Item = u32> + '_ {
+            let own = values.warned.range((row, 0)..=(row, u32::MAX));
+            own.map(|(_, col)| *col)
+        }
         of(self, row) == of(other, other_row)
             && kept(&self.links, row) == kept(&other.links, other_row)
             && kept(&self.formats, row) == kept(&other.formats, other_row)
+            && warned(self, row).eq(warned(other, other_row))
     }
 
     /// The rows and columns of the cells that the formula of a cell fills;
@@ -325,7 +338,25 @@ struct Part<'a, T: CellText> {
     random: OnceCell<u64>,
 }
 
-impl<T: CellText> Part<'_, T> {
+impl<'a, T: CellText> Part<'a, T> {
+    /// A table of a book, at a place of it, with its values when they are
+    /// known. What formulas fill in one that is not is given after.
+    fn of(of: &BookTable<'a, T>, place: usize, done: Option<Arc<Values>>) -> Self {
+        let cells = of.table.rows() as usize * of.table.cols() as usize;
+        let values = if done.is_some() { 0 } else { cells };
+        Self {
+            place,
+            sheet: of.sheet,
+            table: of.table,
+            done,
+            values: vec![OnceCell::new(); values],
+            pending: RefCell::new(Pending { next: Vec::new() }),
+            names: OnceCell::new(),
+            subtotals: OnceCell::new(),
+            random: OnceCell::new(),
+        }
+    }
+
     fn index(&self, row: u32, col: u32) -> usize {
         row as usize * self.table.cols() as usize + col as usize
     }
@@ -359,6 +390,8 @@ struct Evaluator<'a, T: CellText> {
     wanted: RefCell<BTreeMap<(u32, u32), (u32, u32)>>,
     links: RefCell<BTreeMap<(u32, u32), String>>,
     formats: RefCell<BTreeMap<(u32, u32), Format>>,
+    circular: RefCell<BTreeSet<(u32, u32)>>,
+    warned: RefCell<BTreeSet<(u32, u32)>>,
     /// The formula cells that the one being computed read and that are not
     /// computed: functions such as OFFSET say only then what they read.
     needed: RefCell<Vec<(u32, u32)>>,
@@ -381,7 +414,34 @@ enum Step {
     Leave(u32, u32, Option<Formula>),
 }
 
-impl<T: CellText> Evaluator<'_, T> {
+impl<'a, T: CellText> Evaluator<'a, T> {
+    fn new(
+        book: &'a Book<'a, T>,
+        (parts, places): (&'a [Part<'a, T>], &'a HashMap<usize, u32>),
+        spills: &'a Spills,
+        (now, locale): (f64, &'a Locale),
+        work: u64,
+    ) -> Self {
+        Self {
+            book,
+            parts,
+            places,
+            spills,
+            wanted: RefCell::default(),
+            links: RefCell::default(),
+            formats: RefCell::default(),
+            circular: RefCell::default(),
+            warned: RefCell::default(),
+            needed: RefCell::default(),
+            here: std::cell::Cell::new(None),
+            memo: Memo::default(),
+            now,
+            locale,
+            randoms: std::cell::Cell::new(0),
+            work_left: std::cell::Cell::new(work),
+        }
+    }
+
     /// The part that a column is of, and the column in its table.
     fn part(&self, col: u32) -> Option<(&Part<'_, T>, u32)> {
         let part = self.parts.get((col / TABLE_COLUMNS) as usize)?;
@@ -632,6 +692,9 @@ impl<T: CellText> Evaluator<'_, T> {
 
     /// Keeps an error as what the formula of a cell gives.
     fn failed(&self, row: u32, col: u32, error: ErrorKind) {
+        if error == ErrorKind::Circular {
+            self.circular.borrow_mut().insert((row, col));
+        }
         self.computed(row, col, Computed::one(Value::Error(error)));
     }
 
@@ -880,6 +943,12 @@ impl<T: CellText> Context for Evaluator<'_, T> {
         if let Some(here) = self.here.get() {
             let at = (here.row, here.col);
             self.links.borrow_mut().insert(at, address.to_owned());
+        }
+    }
+
+    fn units_lost(&self) {
+        if let Some(here) = self.here.get() {
+            self.warned.borrow_mut().insert((here.row, here.col));
         }
     }
 
@@ -1132,42 +1201,15 @@ impl<T: CellText> Book<'_, T> {
         let mut pass = 0;
         loop {
             let part = |(at, (place, done)): (u32, &(usize, Option<Arc<Values>>))| {
-                let of = self.places().get(*place)?;
-                let cells = of.table.rows() as usize * of.table.cols() as usize;
-                let values = if done.is_some() { 0 } else { cells };
-                let pending = match done {
-                    Some(_) => Pending { next: Vec::new() },
-                    None => Pending::new(of.table, at * TABLE_COLUMNS, &spills),
-                };
-                Some(Part {
-                    place: *place,
-                    sheet: of.sheet,
-                    table: of.table,
-                    done: done.clone(),
-                    values: vec![OnceCell::new(); values],
-                    pending: RefCell::new(pending),
-                    names: OnceCell::new(),
-                    subtotals: OnceCell::new(),
-                    random: OnceCell::new(),
-                })
+                let part = Part::of(self.places().get(*place)?, *place, done.clone());
+                if done.is_none() {
+                    let pending = Pending::new(part.table, at * TABLE_COLUMNS, &spills);
+                    part.pending.replace(pending);
+                }
+                Some(part)
             };
             let parts: Vec<Part<'_, T>> = (0..).zip(tables).filter_map(part).collect();
-            let eval = Evaluator {
-                book: self,
-                parts: &parts,
-                places: &places,
-                spills: &spills,
-                wanted: RefCell::default(),
-                links: RefCell::default(),
-                formats: RefCell::default(),
-                needed: RefCell::default(),
-                here: std::cell::Cell::new(None),
-                memo: Memo::default(),
-                now,
-                locale,
-                randoms: std::cell::Cell::new(0),
-                work_left: std::cell::Cell::new(work_left),
-            };
+            let eval = Evaluator::new(self, (&parts, &places), &spills, (now, locale), work_left);
             for (at, part) in (0..).zip(&parts).filter(|(_, part)| part.done.is_none()) {
                 let start = at * TABLE_COLUMNS;
                 for r in 0..part.table.rows() {
@@ -1186,6 +1228,7 @@ impl<T: CellText> Book<'_, T> {
             circular.extend(spills.granted.keys().filter(is_circular));
             let wanted = eval.wanted.into_inner();
             let (links, formats) = (eval.links.into_inner(), eval.formats.into_inner());
+            let (cycles, warned) = (eval.circular.into_inner(), eval.warned.into_inner());
             // What does not settle depends on the cells that it fills.
             if pass >= MAX_PASSES {
                 let changed = |at: &(u32, u32), shape: &(u32, u32)| {
@@ -1239,6 +1282,16 @@ impl<T: CellText> Book<'_, T> {
             for (at, format) in formats {
                 of(at, &mut |values, at| {
                     values.formats.insert(at, format.clone());
+                });
+            }
+            for at in cycles {
+                of(at, &mut |values, at| {
+                    values.circular.insert(at);
+                });
+            }
+            for at in warned {
+                of(at, &mut |values, at| {
+                    values.warned.insert(at);
                 });
             }
             return (out, work - work_left);

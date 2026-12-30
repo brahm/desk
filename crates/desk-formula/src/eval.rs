@@ -14,6 +14,7 @@ use crate::parse::{
     Axis, BinaryOp, CellRef, Expr, Formula, NESTING_COST, OPERATOR_COST, TableName, UnaryOp,
 };
 use crate::value::{ErrorKind, Kind, Value};
+use crate::why::Fault;
 
 /// How many columns each table takes in what a [`Context`] gives: the cells
 /// of one table stand in the first ones, and those of each other table in as
@@ -180,6 +181,10 @@ pub trait Context {
 
     /// Makes the cell whose formula is computed a link to an address.
     fn link(&self, _address: &str) {}
+
+    /// Notes that the formula computed added a number to a duration, which
+    /// lost its units.
+    fn units_lost(&self) {}
 
     /// What the formulas of the table keep for each other; none by
     /// default.
@@ -697,9 +702,27 @@ pub(crate) struct Eval<'a> {
     depth: Cell<usize>,
     /// Whether an array was computed.
     arrays: Cell<bool>,
+    /// The parts that gave the errors found, each with its error, while a
+    /// formula is computed to explain it.
+    pub(crate) faults: Option<RefCell<Vec<(ErrorKind, Fault)>>>,
 }
 
 impl<'a> Eval<'a> {
+    /// One that finds which parts give the errors.
+    pub(crate) fn explaining(context: &'a dyn Context) -> Self {
+        Self {
+            faults: Some(RefCell::default()),
+            ..Self::new(context)
+        }
+    }
+
+    /// How many parts with an error were found.
+    fn found(&self) -> usize {
+        self.faults
+            .as_ref()
+            .map_or(0, |faults| faults.borrow().len())
+    }
+
     pub(crate) fn new(context: &'a dyn Context) -> Self {
         Self {
             context,
@@ -709,6 +732,7 @@ impl<'a> Eval<'a> {
             in_lambda: Cell::new(false),
             depth: Cell::new(0),
             arrays: Cell::new(false),
+            faults: None,
         }
     }
 
@@ -940,6 +964,13 @@ impl<'a> Eval<'a> {
 
     /// An argument, keeping ranges and arrays whole.
     pub(crate) fn arg(&self, expr: &Expr) -> Arg<'a> {
+        let before = self.found();
+        let out = self.computed(expr);
+        self.blame(expr, &out, before);
+        out
+    }
+
+    fn computed(&self, expr: &Expr) -> Arg<'a> {
         let error = |e: ErrorKind| Arg::Scalar(Value::Error(e));
         match expr {
             Expr::Unary(op, a) => self
@@ -1146,12 +1177,15 @@ impl<'a> Eval<'a> {
         let mut chain = Vec::new();
         let mut first = expr;
         while let Expr::Binary(op, a, b) = first {
-            chain.push((*op, a, b));
+            chain.push((first, *op, a, b));
             first = a;
         }
+        let before = self.found();
         let mut out = None;
-        while let Some((op, a, b)) = chain.pop() {
-            out = Some(self.operation(op, a, out, b));
+        while let Some((part, op, a, b)) = chain.pop() {
+            let value = self.operation(op, a, out, b);
+            self.blame(part, &value, before);
+            out = Some(value);
         }
         out.unwrap_or(Arg::Scalar(Value::Empty))
     }
@@ -1381,6 +1415,11 @@ impl<'a> Eval<'a> {
                     ) => Value::Number(n),
                     (BinaryOp::Multiply | BinaryOp::Divide, Value::Duration(_), _)
                     | (BinaryOp::Multiply, _, Value::Duration(_)) => Value::Duration(n),
+                    (BinaryOp::Add | BinaryOp::Subtract, Value::Duration(_), Value::Number(_))
+                    | (BinaryOp::Add | BinaryOp::Subtract, Value::Number(_), Value::Duration(_)) => {
+                        self.context.units_lost();
+                        Value::Number(n)
+                    }
                     _ => Value::Number(n),
                 }
             }

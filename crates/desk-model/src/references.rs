@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use desk_table::{
     Area, Axis, Book, BookTable, CellRef, Content, Expr, Formula, LineChange, Locale, Names,
-    TableName, Values,
+    Reason, TableName, Values, now,
 };
 
 use crate::sheets::same_name;
@@ -98,15 +98,30 @@ impl Document {
         if !table.has_links() {
             return Arc::new(table.values(now, locale));
         }
+        let (book, at) = self.book_with(table, None);
+        book.values(at, now, locale)
+    }
+
+    /// The tables of the document with one in its place, and that place: that
+    /// of the object given, that of the table itself, or that of one with its
+    /// name and its size.
+    fn book_with<'a>(
+        &'a self,
+        table: &'a Table,
+        id: Option<NodeId>,
+    ) -> (Book<'a, RichText>, usize) {
         let tables = Tables::of(self);
         let is = |held: &Held<'_>| std::ptr::eq(Arc::as_ptr(held.table), table);
         if let Some(at) = tables.held.iter().position(is) {
-            return tables.book.values(at, now, locale);
+            return (tables.book, at);
         }
         let size = |table: &Table| (table.rows(), table.cols());
         let named =
             |held: &Held<'_>| held.table.name == table.name && size(held.table) == size(table);
-        let at = tables.held.iter().position(named);
+        let at = match id {
+            Some(id) => tables.place_of(id),
+            None => tables.held.iter().position(named),
+        };
         let mut places: Vec<BookTable<'_, RichText>> = tables
             .held
             .iter()
@@ -133,7 +148,42 @@ impl Document {
                 places.len() - 1
             }
         };
-        Book::new(places).values(at, now, locale)
+        (Book::new(places), at)
+    }
+
+    /// Why a cell of a table of the document has an error, or what its formula
+    /// warns of (T109).
+    pub fn formula_reason(
+        &self,
+        table: &Table,
+        (row, col): (u32, u32),
+        now: f64,
+        locale: &Locale,
+    ) -> Option<Reason> {
+        let (book, at) = self.book_with(table, None);
+        book.reason((at, row, col), now, locale)
+    }
+
+    /// What a formula typed in a cell of a table gives, or a `part` of it, with
+    /// nothing changed (NS-0733, NS-0734).
+    pub fn formula_result(
+        &self,
+        id: NodeId,
+        (row, col): (u32, u32),
+        typed: &str,
+        part: Option<&str>,
+        locale: &Locale,
+    ) -> Option<Result<String, Reason>> {
+        let ObjectKind::Table(table) = &self.objects().get(id)?.kind else {
+            return None;
+        };
+        // shortcut: the whole table is computed at each change, until B-390
+        let mut table = Table::clone(table);
+        table.get(row, col)?;
+        table.cell_mut(row, col).content = Content::Formula(self.typed_formula(id, typed));
+        let part = part.map(|part| self.typed_formula(id, part));
+        let (book, at) = self.book_with(&table, Some(id));
+        Some(book.result((at, row, col), part.as_deref(), now(), locale))
     }
 
     /// A formula typed in a table as the document keeps it: with the cells that

@@ -60,7 +60,8 @@ pub use outline::{outline_document, paginate_outline, paginate_view};
 pub use screen::{SCREEN_MARGIN, paginate_screen, screen_document};
 pub use tables::{
     CellLayout, CellMark, ChartLabel, ChartLayout, EditedCell, PlacedMark, TableLayout,
-    column_need, lay_out_chart, lay_out_table, row_needs, table_size, with_edited_cell,
+    WARNING_SIDE, column_need, lay_out_chart, lay_out_table, row_needs, table_size,
+    with_edited_cell,
 };
 
 pub use pages::{

@@ -382,3 +382,154 @@ fn t103_a_formula_of_thousands_of_names_opens() {
         assert_eq!(formula(editor, total, (1, 1)), format!("{kept}+1"));
     });
 }
+
+/// The message shown over the canvas, if one is.
+fn shown_message(editor: &TextEditor) -> Option<(gtk::Popover, gtk::Label)> {
+    let mut child = editor.view.area().first_child();
+    while let Some(widget) = child {
+        if widget.has_css_class("desk-formula-message") {
+            let popover = widget.downcast::<gtk::Popover>().ok()?;
+            let label = popover.child().and_downcast::<gtk::Label>()?;
+            return Some((popover, label));
+        }
+        child = widget.next_sibling();
+    }
+    None
+}
+
+// T109 AC-2, T109 AC-13.
+#[test]
+fn t109_an_error_and_a_warning_say_why_on_every_surface() {
+    on_two_tables(|editor, surface, prices, total| {
+        let cells = [
+            (1, 1, "=1/0"),
+            (1, 2, "=B2+1"),
+            (2, 1, "=DURATION(0,1)+1"),
+            (3, 1, "=SEQUENCE(1,2)"),
+            (3, 2, "7"),
+            (4, 1, "=SEQUENCE(90,90)"),
+        ];
+        fill(editor, total, &cells);
+        select_cells(editor, prices, (1, 1), (1, 1));
+        assert!(editor.message_of(prices, (1, 1)).is_none(), "{surface}");
+        // A press on the triangle selects its cell and says why (AC-2).
+        let (page, x, y) = middle(editor, total, (1, 1));
+        assert!(!editor.press_message(prices, page, x, y));
+        assert!(editor.press_message(total, page, x, y), "{surface}");
+        let cells = editor.selected_cells().unwrap();
+        assert_eq!((cells.id, cells.focus), (total, (1, 1)), "{surface}");
+        let (popover, shown) = shown_message(editor).unwrap();
+        assert_eq!(shown.text(), "The formula divides by zero.", "{surface}");
+        popover.unparent();
+        // The name of the cell that brings the error goes to it (AC-3).
+        let cause = |at: (u32, u32)| {
+            select_cells(editor, total, at, at);
+            editor.show_formula_message();
+            let (popover, shown) = shown_message(editor).unwrap();
+            assert!(shown.emit_by_name::<bool>("activate-link", &[&"cell"]));
+            popover.unparent();
+            let cells = editor.selected_cells().unwrap();
+            (shown.text(), cells.id, cells.focus)
+        };
+        let says = "The cell B2, which the formula reads, has an error.";
+        assert_eq!(cause((1, 2)), (says.into(), total, (1, 1)), "{surface}");
+        fill(editor, prices, &[(3, 1, "=1/0")]);
+        let name = editor.table_of(prices).unwrap().name.clone();
+        fill(editor, total, &[(2, 2, &format!("={name}::B4"))]);
+        let (text, id, focus) = cause((2, 2));
+        assert!(text.contains(&format!("{name}::B4")), "{surface}: {text}");
+        assert_eq!((id, focus), (prices, (3, 1)), "{surface}");
+        let says = |cell| editor.message_of(total, cell).unwrap_or_default();
+        assert_eq!(
+            says((1, 2)),
+            "The cell B2, which the formula reads, has an error."
+        );
+        assert_eq!(
+            says((2, 1)),
+            "The result left out the units of the duration."
+        );
+        assert_eq!(
+            says((3, 1)),
+            "The formula needs these cells to be empty: C4."
+        );
+        let table = editor.table_of(total).unwrap();
+        let needed = format!(
+            "The table is too small for the values of the formula. Rows needed: {}. Columns needed: {}.",
+            94 - table.rows(),
+            91 - table.cols()
+        );
+        assert_eq!(says((4, 1)), needed);
+        // The warning is in the corner, and the middle is as in any cell.
+        let (page, x, y) = middle(editor, total, (2, 1));
+        assert!(!editor.press_message(total, page, x, y), "{surface}");
+        // The command is for a cell with a message alone.
+        let on = |cell: (u32, u32)| {
+            select_cells(editor, total, cell, cell);
+            let mut state = crate::commands::State::default();
+            editor.selected_cell_state(&mut state);
+            state.has_message
+        };
+        assert!(on((1, 1)) && on((2, 1)) && !on((3, 2)), "{surface}");
+    });
+}
+
+// T109 AC-9 to T109 AC-11, T109 AC-13.
+#[test]
+fn t114_the_result_shows_while_a_formula_is_typed() {
+    on_two_tables(|editor, surface, prices, total| {
+        let result = |text: &str| {
+            let field = editor.formula_editor().unwrap().field.clone();
+            field.set_text(text);
+            field.select(text.len()..text.len());
+            editor.formula_result().unwrap()
+        };
+        assert_eq!(editor.formula_result(), None, "{surface}");
+        editor.edit_cell(Some("="));
+        assert_eq!(result(""), Ok(String::new()));
+        // A calculator, whose cell stays as it was (AC-11).
+        assert_eq!(result("12*3"), Ok("36".into()), "{surface}");
+        assert_eq!(
+            result("SUM("),
+            Err("The formula has a syntax error.".into())
+        );
+        assert_eq!(result("1/0"), Err("The formula divides by zero.".into()));
+        assert_eq!(
+            result("B2+1"),
+            Err("The formula reads its own cell, directly or through other cells.".into())
+        );
+        // The values of the reference selected (AC-10).
+        let name = editor.table_of(prices).unwrap().name.clone();
+        let text = format!("SUM({name}::B2:B3)");
+        assert_eq!(result(&text), Ok("30".into()), "{surface}");
+        let field = editor.formula_editor().unwrap().field.clone();
+        let token = field.tokens().into_iter().nth(1).unwrap();
+        field.select(token.range);
+        assert_eq!(editor.formula_result(), Some(Ok("{10;20}".into())));
+        editor.cancel_formula();
+        assert_eq!(formula(editor, total, (1, 1)), "Empty", "{surface}");
+    });
+}
+
+// T109 AC-12.
+#[test]
+fn t103_the_bar_shows_the_formula_that_fills_a_cell() {
+    on_two_tables(|editor, surface, _, total| {
+        fill(editor, total, &[(1, 1, "=SEQUENCE(2)")]);
+        select_cells(editor, total, (1, 1), (1, 1));
+        assert_eq!(editor.filled_from(), None, "{surface}");
+        select_cells(editor, total, (2, 1), (2, 1));
+        assert_eq!(editor.filled_from(), Some(((1, 1), "B2".into())));
+        assert_eq!(text(editor), "=SEQUENCE(2)", "{surface}");
+        // What is typed goes in the cell itself (AC-12).
+        editor.enter_in_cell("77");
+        assert_eq!(formula(editor, total, (1, 1)), "=SEQUENCE(2)");
+        assert_eq!(
+            editor.message_of(total, (1, 1)).unwrap(),
+            "The formula needs these cells to be empty: B3."
+        );
+        editor.undo();
+        select_cells(editor, total, (2, 1), (2, 1));
+        editor.select_source();
+        assert_eq!(editor.selected_cells().unwrap().focus, (1, 1), "{surface}");
+    });
+}

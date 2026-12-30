@@ -266,6 +266,7 @@ impl SheetsArea {
                 .as_ref()
                 .map(|(_, (_, areas))| areas.iter().map(cells_in).sum()),
         );
+        self.bottom.show_result(&editor);
         // The cells, or the table, in the formula bar.
         let reference = match (&cells, item) {
             (Some((cells, (table, _))), _) => cells.name(table),
@@ -808,7 +809,9 @@ fn load_css() {
     provider.load_from_string(
         ".desk-calc-chip { padding: 2px 8px; border-radius: 99px; \
          background-color: color-mix(in srgb, var(--window-fg-color) 8%, transparent); }\n\
-         .desk-formula-bar entry { font-family: monospace; }",
+         .desk-formula-bar entry { font-family: monospace; }\n\
+         .desk-formula-source { padding: 0 8px; border-radius: 99px; \
+         background-color: color-mix(in srgb, var(--success-color) 25%, transparent); }",
     );
     gtk::style_context_add_provider_for_display(
         &display,
