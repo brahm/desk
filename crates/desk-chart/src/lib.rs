@@ -11,6 +11,7 @@
 mod cells;
 mod draw;
 mod model;
+mod sample;
 mod stats;
 
 pub use cells::{ChartCells, SeriesCells};

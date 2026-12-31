@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Make charts of the cells of a table, which follow them (T117) (#700)
+
+##### What this changes
+
+A chart on a sheet of Desk Tables shows the cells of a table, and follows them (T117). Until now each chart had data of its own.
+
+- With cells or a table selected, a new chart shows them and goes under the table. The rows or the columns are its series, and the headers name them. With nothing selected it has sample data, as before.
+- It changes at once with its cells, also when a formula gives them. It follows inserted and deleted rows and columns, sorts, moved cells, and new names of the table or the sheet.
+- When its table is deleted, the chart stays with no data, as the guide of Numbers says. One Undo brings back both.
+- A copy on a sheet reads the same cells. In Desk Writer or Desk Slides it has the values alone, in their formats.
+- The labels and the axis take the format of the cells. The names of the sample data are in the language of the interface, and a chart changed to Bubble gets sizes.
+
+##### Inventory rows and decisions
+
+- T117 starts: the specification has 15 criteria. The mode that edits the references waits for its picture (B-272).
+- B-017 and B-353 are done.
+- B-356 and B-357 are new, and D-251 records what the guides do not say.
+
+##### Decisions assumed
+
+- D-251: the place of a new chart, the names without headers, how dates and durations count, what a copy reads, and a limit of a million cells for a chart and four millions for a document.
+
+##### How it was tested
+
+- Tests of the model cover each way that a chart follows its cells, the copies and the limits. Tests of the interface insert, copy and undo charts of cells.
+- A file with charts of cells is written to ODF and read back.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Medium. A chart is computed from its tables each time it is shown, and a file has a new field, `cells`. An older Desk ignores it and shows the values that were saved.
+
+##### Left undone
+
+- Hidden data in charts (T118) moves from phase C5 to T2 (B-356), as Desk cannot hide rows and columns yet.
+- The names of the cells in the chart object of ODF move from phase C5 to C6 (B-357). LibreOffice shows the values that the cells had when the file was saved.
+- Edit Data is off for a chart of cells until its mode is drawn and approved. Its values are typed in the table.
+- The points of D-251 were not read in Numbers yet. They wait for the Mac.
+
+##### Records updated
+
+- The specification T117, the inventory, the survey of Numbers, the backlog, D-251, the roadmap, the plan of phase C5 and the page of the ODF extensions.
+
 #### Find the titles of a chart and of its axes (B-318) (#699)
 
 ##### What this changes
