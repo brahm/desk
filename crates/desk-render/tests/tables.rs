@@ -220,7 +220,13 @@ fn b123_the_lines_of_a_chart_are_drawn_on_every_surface() {
         line: look(Rgba::rgb(0x26, 0xa2, 0x69), LineStyle::Solid),
         ..ErrorBars::new(ErrorAmount::Fixed(Num(9.0)))
     });
-    let grids = desk_model::chart::draw(&chart, 300.0, 200.0, &|t, s| t.len() as f32 * s, '.', ',');
+    let grids = desk_model::chart::draw(
+        &chart,
+        300.0,
+        200.0,
+        &|t, s| t.len() as f32 * s,
+        &desk_model::table::Locale::default(),
+    );
     let grids = grids.marks.iter().filter(|mark| {
         matches!(
             mark,
@@ -279,6 +285,90 @@ fn b123_the_lines_of_a_chart_are_drawn_on_every_surface() {
             )
             .unwrap();
         }
+    }
+}
+
+/// B-123 AC-12, AC-13, AC-16 and AC-17 (T121, T122, T123): the formats of the
+/// numbers, the sums of the stacks and the labels of the axes, on a page, a
+/// sheet and a slide.
+#[test]
+fn b123_the_labels_of_a_chart_are_drawn_on_every_surface() {
+    use desk_model::chart::{AxisSide, ChartKind, ChartPart, PointPlace, SummaryLabels};
+    use desk_model::table::{Format, Negative};
+    let money = Format::Number {
+        decimals: Some(1),
+        thousands: true,
+        negative: Negative::Parentheses,
+    };
+    let mut stacks = Chart::new(ChartKind::StackedColumn);
+    stacks.summary = Some(SummaryLabels::default());
+    stacks.summary.as_mut().unwrap().number.format = Some(money.clone());
+    stacks.change_text(ChartPart::Summary, |text| text.bold = true);
+    stacks.value_axis.number.format = Some(money.clone());
+    for style in &mut stacks.series {
+        style.labels.show = true;
+    }
+    let mut columns = Chart::new(ChartKind::Column);
+    columns.three_d = true;
+    columns.value_axis.side = AxisSide::Right;
+    columns.category_axis.series_names = true;
+    let mut bubbles = Chart::new(ChartKind::Bubble);
+    let y = bubbles.point_series()[0].y;
+    while bubbles.series.len() <= y {
+        let next = bubbles.style(bubbles.series.len());
+        bubbles.series.push(next);
+    }
+    let labels = &mut bubbles.series[y].labels;
+    (labels.show, labels.series_name) = (true, true);
+    labels.place = Some(PointPlace::Right);
+    for (name, document) in [
+        ("page", Document::new_word_processing()),
+        ("sheet", Document::new_spreadsheet("Sheet 1", "Table 1")),
+        ("slide", Document::new_presentation()),
+    ] {
+        let on = document
+            .sheets()
+            .map_or(Anchor::Page(0), |sheets| Anchor::Sheet(sheets[0].id));
+        let mut editor = Editor::new(document);
+        editor
+            .edit("Chart", |edit| {
+                for (i, chart) in [&stacks, &columns, &bubbles].into_iter().enumerate() {
+                    let kind = ObjectKind::Chart(Arc::new(chart.clone()));
+                    let top = 20.0 + 190.0 * i as f64;
+                    let frame = Frame::from_pt(20.0, top, 340.0, 180.0);
+                    let mut object = Object::new(edit.new_id(), kind, frame);
+                    object.anchor = on;
+                    object.wrap = Wrap::Through;
+                    edit.add_object(object)?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let mut system = TextSystem::new();
+        let layout = desk_layout::paginate(editor.document(), &mut system);
+        let page = &DisplayList::pages(&layout)[0];
+        if let Ok(dir) = std::env::var("DESK_SNAPSHOTS") {
+            let png = Painter::new().unwrap().thumbnail_png(page, 1200).unwrap();
+            let name = format!("labels-{name}.png");
+            std::fs::write(std::path::Path::new(&dir).join(name), png).unwrap();
+        }
+        let locale = editor.document().locale();
+        let drawn = desk_layout::lay_out_chart(
+            editor.document(),
+            &stacks,
+            340.0,
+            180.0,
+            &mut system,
+            &locale,
+        );
+        let total: f64 = (0..stacks.series_count())
+            .filter_map(|s| stacks.value(s, 0))
+            .sum();
+        let sum = format!("{total:.1}");
+        let written = drawn.drawing.marks.iter().any(|mark| {
+            matches!(mark, desk_model::chart::Mark::Text { text, bold: true, .. } if *text == sum)
+        });
+        assert!(written, "{name}: {sum}");
     }
 }
 

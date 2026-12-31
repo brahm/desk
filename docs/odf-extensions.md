@@ -439,7 +439,8 @@ which other programs draw solid.
 - Feature: everything Desk keeps of a chart: its type, data, series,
   axes with their reference lines (W144), minor steps and the angle of
   their labels (B-087), the look of its gridlines, tick marks, error bars and
-  other lines, its background, its border and its shadows (B-123), the shape of 3D bars (B-086), labels and styles
+  other lines, its background, its border and its shadows, the format of its numbers and the sums of
+  its stacks (B-123), the shape of 3D bars (B-086), labels and styles
   (the GRF rows), the controls and the data set shown of an interactive
   chart (W141), and the text of its title, legend, axes and value labels when
   each is formatted apart (B-013).
@@ -455,6 +456,8 @@ which other programs draw solid.
   `draw:fill-image` elements `Chart_Object_N_0`, `Chart_Object_N_1` and so on, by
   the folder of the object and in the order of the JSON, which has no data of
   theirs (B-123).
+- Numbers: the format of a number is `format`. Beside it are the decimals, the
+  separator of thousands and the parentheses of before it, for an older Desk (B-123).
 - Versioning: a field added to the model is read as its default from
   an older file. A field removed or changed in meaning gets a new
   attribute name (rule 6).

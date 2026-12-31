@@ -16,10 +16,10 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::chart::{
     BarShape, Chart, ChartKind, ChartLine, ChartPart, ChartText, Collection, DataSetName,
-    ErrorAmount, ErrorBars, LabelPosition, Lighting, ReferenceKind, ReferenceLine, Scale,
-    SeriesFill, Symbol, TrendKind, Trendline, ValueAxis,
+    ErrorAmount, ErrorBars, LabelPosition, Lighting, NumberStyle, ReferenceKind, ReferenceLine,
+    Scale, SeriesFill, Symbol, TrendKind, Trendline, ValueAxis,
 };
-use desk_model::table::Num;
+use desk_model::table::{Format, Negative, Num};
 
 use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
@@ -1300,7 +1300,7 @@ impl ChartGroups {
             }),
             (&self.decimals, "Number Format", |this, c| {
                 let d = this.decimals.value();
-                this.axis_of(c).number.decimals = (d >= 0.0).then_some(d as u8);
+                set_decimals(&mut this.axis_of(c).number, (d >= 0.0).then_some(d as u8));
             }),
             (&self.minor_steps, "Gridlines", |this, c| {
                 this.axis_of(c).minor_steps =
@@ -1563,7 +1563,10 @@ impl ChartGroups {
         });
         set_switch(&self.gridlines, axis.gridlines);
         set_switch(&self.value_labels, axis.labels);
-        set_spin(&self.decimals, axis.number.decimals.map_or(-1.0, f64::from));
+        set_spin(
+            &self.decimals,
+            decimals_of(&axis.number).map_or(-1.0, f64::from),
+        );
         set_entry(&self.axis_title, axis.title.as_deref().unwrap_or_default());
         let category = &chart.category_axis;
         // A scatter or a bubble chart has no categories along x, but a
@@ -1624,7 +1627,8 @@ impl ChartGroups {
         });
         // An interactive chart shows one value of a series at a time,
         // which no trendline fits (W141).
-        let trends = chart.kind.has_trendlines() && chart.shown_data_set().is_none();
+        let trends =
+            chart.kind.has_trendlines() && !chart.three_d && chart.shown_data_set().is_none();
         self.trend.set_visible(trends);
         self.trend.set_selected(trend_index(style.trend.as_ref()));
         let order = match style.trend.as_ref().map(|t| t.kind) {
@@ -1650,7 +1654,8 @@ impl ChartGroups {
         );
         // Pages 15.4 offers no error bars on an interactive chart, which
         // shows one value of a series at a time.
-        let errors = chart.kind.has_error_bars() && chart.shown_data_set().is_none();
+        let errors =
+            chart.kind.has_error_bars() && !chart.three_d && chart.shown_data_set().is_none();
         self.errors.set_visible(errors);
         let (error, value) = error_index(style.errors.as_ref());
         self.errors.set_selected(error);
@@ -1725,6 +1730,29 @@ fn look_of(chart: &Chart, shown: usize) -> usize {
         chart.point_series().get(shown).map_or(shown, |ps| ps.y)
     } else {
         shown
+    }
+}
+
+/// How many decimals the numbers of an axis have; none for as many as they
+/// need.
+fn decimals_of(style: &NumberStyle) -> Option<u8> {
+    match style.format {
+        Some(Format::Number { decimals, .. }) => decimals,
+        _ => None,
+    }
+}
+
+/// Gives the numbers of an axis so many decimals.
+fn set_decimals(style: &mut NumberStyle, count: Option<u8>) {
+    match &mut style.format {
+        Some(Format::Number { decimals, .. }) => *decimals = count,
+        format => {
+            *format = count.map(|_| Format::Number {
+                decimals: count,
+                thousands: true,
+                negative: Negative::Minus,
+            });
+        }
     }
 }
 

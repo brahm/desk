@@ -6,7 +6,10 @@
 
 use std::sync::Arc;
 
-use desk_table::{Border, CellFill, Length, LineEnd, LineStyle, Num, Picture, Rgba, Shadow};
+use desk_table::{
+    Border, CellFill, Format, Length, LineEnd, LineStyle, Locale, Negative, Num, Picture, Rgba,
+    Shadow, Value,
+};
 
 /// What a chart draws (GRF-01).
 #[derive(
@@ -118,13 +121,14 @@ impl ChartKind {
         matches!(self, Self::Bar | Self::StackedBar)
     }
 
-    /// Whether the kind takes error bars: those of values along an axis
-    /// (GRF-13).
+    /// Whether the kind takes error bars: those of values along an axis, but
+    /// not a stack of areas (GRF-13).
     pub fn has_error_bars(self) -> bool {
-        !self.is_round() && self != Self::Radar
+        !self.is_round() && !matches!(self, Self::Radar | Self::StackedArea)
     }
 
-    /// Whether the kind takes trendlines (GRF-14).
+    /// Whether the kind takes trendlines (GRF-14): those that take error
+    /// bars and are not stacked.
     pub fn has_trendlines(self) -> bool {
         !self.is_round() && self != Self::Radar && !self.is_stacked()
     }
@@ -510,6 +514,21 @@ pub enum TickPlace {
     Outside,
 }
 
+/// Which side of the plot of a chart in 3D the labels of its value axis are
+/// on (T121).
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
+)]
+pub enum AxisSide {
+    /// The left.
+    #[default]
+    Automatic,
+    /// The left, however the chart is turned.
+    Left,
+    /// The right.
+    Right,
+}
+
 /// The mark of the points of a line or a scatter chart (GRF-17).
 #[derive(
     Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
@@ -546,71 +565,170 @@ pub enum LabelPosition {
     InsideBase,
 }
 
-/// The number format of values: on an axis, in a value label (GRF-10,
-/// GRF-12).
-#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+/// How a value is written on an axis or in a label (GRF-10, GRF-12, T122):
+/// in a format of the cells of a table, between two texts.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+#[serde(from = "StoredNumberStyle", into = "StoredNumberStyle")]
 pub struct NumberStyle {
-    /// The decimal places; none for as many as the value has.
-    pub decimals: Option<u8>,
+    /// The format; none for that of the data, a number with as many decimals
+    /// as it has.
+    pub format: Option<Format>,
     /// Text before the number, as a currency.
     pub prefix: String,
     /// Text after the number, as a unit or %.
     pub suffix: String,
-    /// Whether thousands are separated.
-    pub thousands: bool,
-    /// Whether negatives are written between parentheses, rather than
-    /// with a minus sign.
-    pub parentheses: bool,
 }
 
-impl Default for NumberStyle {
-    fn default() -> Self {
+/// [`NumberStyle`] in a file. The three fields that phase C5 made a format of
+/// a cell are still written, for a Desk of before it.
+#[derive(serde::Serialize, serde::Deserialize)]
+struct StoredNumberStyle {
+    decimals: Option<u8>,
+    prefix: String,
+    suffix: String,
+    thousands: bool,
+    parentheses: bool,
+    #[serde(default)]
+    format: Option<Format>,
+}
+
+impl From<StoredNumberStyle> for NumberStyle {
+    fn from(stored: StoredNumberStyle) -> Self {
+        let own = stored.decimals.is_some() || !stored.thousands || stored.parentheses;
+        let number = || Format::Number {
+            decimals: stored.decimals,
+            thousands: stored.thousands,
+            negative: match stored.parentheses {
+                true => Negative::Parentheses,
+                false => Negative::Minus,
+            },
+        };
         Self {
-            decimals: None,
-            prefix: String::new(),
-            suffix: String::new(),
-            thousands: true,
-            parentheses: false,
+            format: stored.format.or_else(|| own.then(number)),
+            prefix: stored.prefix,
+            suffix: stored.suffix,
+        }
+    }
+}
+
+impl From<NumberStyle> for StoredNumberStyle {
+    fn from(style: NumberStyle) -> Self {
+        let (decimals, thousands, negative) = match &style.format {
+            Some(Format::Number {
+                decimals,
+                thousands,
+                negative,
+            }) => (*decimals, *thousands, *negative),
+            _ => (None, true, Negative::Minus),
+        };
+        Self {
+            decimals,
+            prefix: style.prefix,
+            suffix: style.suffix,
+            thousands,
+            parentheses: matches!(negative, Negative::Parentheses | Negative::RedParentheses),
+            format: style.format,
         }
     }
 }
 
 impl NumberStyle {
-    /// A value written in this style, with the decimal and thousands
-    /// separators of the locale.
-    pub fn write(&self, value: f64, decimal: char, group: char) -> String {
-        let decimals = self.decimals.map_or_else(
-            || {
-                let s = format!("{:.6}", value.abs());
-                let trimmed = s.trim_end_matches('0');
-                trimmed.split_once('.').map_or(0, |(_, f)| f.len())
-            },
-            usize::from,
-        );
-        let s = format!("{:.*}", decimals, value.abs());
-        let (int_part, frac) = s.split_once('.').map_or((s.as_str(), ""), |(a, b)| (a, b));
-        let mut out = String::new();
-        for (i, c) in int_part.chars().enumerate() {
-            if self.thousands && i > 0 && (int_part.len() - i).is_multiple_of(3) {
-                out.push(group);
+    /// A value written in this style, as numbers are written in a locale.
+    pub fn write(&self, value: f64, locale: &Locale) -> String {
+        let plain = Format::Number {
+            decimals: None,
+            thousands: true,
+            negative: Negative::Minus,
+        };
+        let format = self.format.as_ref().unwrap_or(&plain);
+        let shown = |value: f64| format.show(&Value::Number(value), locale).text;
+        let (negative, decimals) = match format {
+            Format::Number {
+                negative, decimals, ..
             }
-            out.push(c);
-        }
-        if !frac.is_empty() {
-            out.push(decimal);
-            out.push_str(frac);
-        }
-        let body = format!("{}{out}{}", self.prefix, self.suffix);
-        if value < 0.0 && out.chars().any(|c| c.is_ascii_digit() && c != '0') {
-            if self.parentheses {
-                format!("({body})")
-            } else {
-                format!("-{body}")
+            | Format::Currency {
+                negative, decimals, ..
             }
-        } else {
-            body
+            | Format::Percent {
+                negative, decimals, ..
+            } => (*negative, *decimals),
+            // The others write their sign themselves.
+            _ => return format!("{}{}{}", self.prefix, shown(value), self.suffix),
+        };
+        // An axis adds steps up, which leaves digits past the sixth decimal.
+        // They go away but where a person asked for so many decimals.
+        let value = match (value * 1e6).round() / 1e6 {
+            rounded if rounded.is_finite() && decimals.is_none() => rounded,
+            _ => value,
+        };
+        // The sign goes before the text in front of the number.
+        let number = shown(value.abs());
+        let nothing = !number.chars().any(|c| c.is_ascii_digit() && c != '0');
+        let body = format!("{}{number}{}", self.prefix, self.suffix);
+        match negative {
+            _ if value >= 0.0 || nothing => body,
+            Negative::Parentheses | Negative::RedParentheses => format!("({body})"),
+            Negative::Minus | Negative::Red => format!("-{body}"),
         }
     }
+}
+
+/// Which value a label of a point shows, in a scatter or a bubble chart
+/// (T122).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+pub enum PointValue {
+    /// Its place along x.
+    X,
+    /// Its place along y.
+    Y,
+    /// The size of a bubble.
+    Size,
+}
+
+/// Where the label of a point is, from the point: up, across it or down, and
+/// to its left, in its middle or to its right (T122).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+#[expect(missing_docs, reason = "each name says the place")]
+pub enum PointPlace {
+    TopLeft,
+    Top,
+    TopRight,
+    Left,
+    Middle,
+    Right,
+    BottomLeft,
+    Bottom,
+    BottomRight,
+}
+
+impl PointPlace {
+    /// How far right and down the label is, each from -1 to 1.
+    pub(crate) fn way(self) -> (f32, f32) {
+        match self {
+            Self::TopLeft => (-1.0, -1.0),
+            Self::Top => (0.0, -1.0),
+            Self::TopRight => (1.0, -1.0),
+            Self::Left => (-1.0, 0.0),
+            Self::Middle => (0.0, 0.0),
+            Self::Right => (1.0, 0.0),
+            Self::BottomLeft => (-1.0, 1.0),
+            Self::Bottom => (0.0, 1.0),
+            Self::BottomRight => (1.0, 1.0),
+        }
+    }
+}
+
+/// The sums above the stacks of a stacked chart (T123).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+pub struct SummaryLabels {
+    /// How they are written.
+    pub number: NumberStyle,
+    /// How far from the stack they are, in points, beside where they are at
+    /// first.
+    pub offset: i16,
+    /// Their text, formatted apart from the rest of the chart; none for that
+    /// of the chart.
+    pub text: Option<ChartText>,
 }
 
 /// The value labels of a series (GRF-12).
@@ -627,6 +745,22 @@ pub struct ValueLabels {
     /// none.
     #[serde(default)]
     pub text: Option<ChartText>,
+    /// Whether the name of the series shows too, in a scatter or a bubble
+    /// chart.
+    #[serde(default)]
+    pub series_name: bool,
+    /// Which value of a point shows; none for the size of a bubble and the y
+    /// of another point.
+    #[serde(default)]
+    pub value: Option<PointValue>,
+    /// Where they are beside a point; none for the middle of a bubble and
+    /// above another point.
+    #[serde(default)]
+    pub place: Option<PointPlace>,
+    /// Whether one that would cover another is left out. A chart of an older
+    /// file shows them all.
+    #[serde(default)]
+    pub fit: bool,
 }
 
 /// Which way error bars go (GRF-13).
@@ -676,6 +810,10 @@ pub struct ErrorBars {
     /// What each end of a bar ends in.
     #[serde(default = "bar_end")]
     pub ends: LineEnd,
+    /// Whether one that would cover another is left out. A chart of an older
+    /// file shows them all.
+    #[serde(default)]
+    pub fit: bool,
 }
 
 fn bar_end() -> LineEnd {
@@ -691,6 +829,7 @@ impl ErrorBars {
             along_x: false,
             line: ChartLine::ERROR_BAR,
             ends: LineEnd::Bar,
+            fit: true,
         }
     }
 }
@@ -835,7 +974,10 @@ impl SeriesStyle {
             line_style: LineStyle::Solid,
             point_color: None,
             connect: false,
-            labels: ValueLabels::default(),
+            labels: ValueLabels {
+                fit: true,
+                ..ValueLabels::default()
+            },
             errors: None,
             x_errors: None,
             trend: None,
@@ -920,6 +1062,9 @@ pub struct ValueAxis {
     /// Where the tick marks are.
     #[serde(default)]
     pub tick_place: TickPlace,
+    /// Which side of a chart in 3D its labels are on.
+    #[serde(default)]
+    pub side: AxisSide,
     /// How many minor gridlines go between two major ones, as Minor
     /// Steps of the Axis tab of Pages 15.4 (B-087), from 1 to 9. New in
     /// W5: files written before take 1, the line halfway they had.
@@ -1007,6 +1152,7 @@ impl Default for ValueAxis {
             grid: ChartLine::GRID,
             minor_grid: ChartLine::MINOR_GRID,
             tick_place: TickPlace::Outside,
+            side: AxisSide::Automatic,
             minor_steps: 1,
             label_angle: 0,
         }
@@ -1045,6 +1191,14 @@ pub struct CategoryAxis {
     /// line of the axis.
     #[serde(default = "radial")]
     pub radial: ChartLine,
+    /// Whether only the labels that have room show, every so many
+    /// categories, in the place of `every`. A chart of an older file has
+    /// this off.
+    #[serde(default)]
+    pub fit: bool,
+    /// Whether the name of its series is at the foot of each bar.
+    #[serde(default)]
+    pub series_names: bool,
 }
 
 impl Default for CategoryAxis {
@@ -1061,6 +1215,8 @@ impl Default for CategoryAxis {
             grid: ChartLine::GRID,
             tick_place: TickPlace::Outside,
             radial: ChartLine::RADIAL,
+            fit: true,
+            series_names: false,
         }
     }
 }
@@ -1305,6 +1461,9 @@ pub struct Chart {
     /// each its own; [`PieOptions::group_shadow`] says it of a pie.
     #[serde(default)]
     pub group_shadow: bool,
+    /// The sums above the stacks of a stacked chart, if they show.
+    #[serde(default)]
+    pub summary: Option<SummaryLabels>,
 }
 
 /// A part of a chart whose text can be formatted apart from the rest
@@ -1323,6 +1482,8 @@ pub enum ChartPart {
     CategoryAxis,
     /// The value labels and the trendline of a series.
     Series(usize),
+    /// The sums above the stacks.
+    Summary,
 }
 
 /// The text of the parts of a chart formatted apart from the rest
@@ -1445,6 +1606,7 @@ impl Chart {
             background: None,
             border: None,
             group_shadow: false,
+            summary: None,
             bubble: BubbleOptions::default(),
             radar_circular: false,
             interactive: None,
@@ -1509,6 +1671,7 @@ impl Chart {
             ChartPart::ValueAxis => self.part_text.value_axis.as_ref(),
             ChartPart::CategoryAxis => self.part_text.category_axis.as_ref(),
             ChartPart::Series(s) => self.series.get(s).and_then(|st| st.labels.text.as_ref()),
+            ChartPart::Summary => self.summary.as_ref().and_then(|sums| sums.text.as_ref()),
         };
         own.unwrap_or(&self.text)
     }
@@ -1531,6 +1694,7 @@ impl Chart {
                 }
                 &mut self.series[s].labels.text
             }
+            ChartPart::Summary => &mut self.summary.get_or_insert_default().text,
         };
         own.get_or_insert(base)
     }
@@ -1557,10 +1721,16 @@ impl Chart {
         for text in parts.into_iter().flatten() {
             change(text);
         }
-        for style in &mut self.series {
-            if let Some(text) = style.labels.text.as_mut() {
-                change(text);
-            }
+        let sums = self
+            .summary
+            .iter_mut()
+            .filter_map(|sums| sums.text.as_mut());
+        let labels = self
+            .series
+            .iter_mut()
+            .filter_map(|s| s.labels.text.as_mut());
+        for text in sums.chain(labels) {
+            change(text);
         }
     }
 
@@ -1588,10 +1758,16 @@ impl Chart {
         for text in parts.into_iter().flatten() {
             scale(text);
         }
-        for style in &mut self.series {
-            if let Some(text) = style.labels.text.as_mut() {
-                scale(text);
-            }
+        let sums = self
+            .summary
+            .iter_mut()
+            .filter_map(|sums| sums.text.as_mut());
+        let labels = self
+            .series
+            .iter_mut()
+            .filter_map(|s| s.labels.text.as_mut());
+        for text in sums.chain(labels) {
+            scale(text);
         }
     }
 
@@ -1603,13 +1779,19 @@ impl Chart {
 
     /// Whether any part has text of its own (B-013).
     pub fn has_part_text(&self) -> bool {
-        self.part_text != PartText::default() || self.series.iter().any(|s| s.labels.text.is_some())
+        self.part_text != PartText::default()
+            || self.series.iter().any(|s| s.labels.text.is_some())
+            || self
+                .summary
+                .as_ref()
+                .is_some_and(|sums| sums.text.is_some())
     }
 
     /// Gives every part the text of the chart again, as a chart style
     /// does (B-013).
     pub fn clear_part_text(&mut self) {
         self.part_text = PartText::default();
+        self.clear_text(ChartPart::Summary);
         for style in &mut self.series {
             style.labels.text = None;
         }
@@ -1623,6 +1805,11 @@ impl Chart {
             ChartPart::Legend => self.part_text.legend = None,
             ChartPart::ValueAxis => self.part_text.value_axis = None,
             ChartPart::CategoryAxis => self.part_text.category_axis = None,
+            ChartPart::Summary => {
+                if let Some(sums) = &mut self.summary {
+                    sums.text = None;
+                }
+            }
             ChartPart::Series(s) => {
                 if let Some(style) = self.series.get_mut(s) {
                     style.labels.text = None;

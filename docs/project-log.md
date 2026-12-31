@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Fill the plot and the series of a chart, with shadows (B-123, B-304) (#694)
+
+##### What this changes
+
+A chart has the backgrounds, the fills and the shadows that Numbers 16.0 gives it. The panes that change them come in part 3 of phase C5.
+
+- The plot of a chart in 2D has a background and a line around it.
+- A series takes any fill of an object: a color, a gradient or a picture. In 3D its sides are darker.
+- Bars, areas and slices cast a shadow each, or one together. Lines, points and bubbles have it on or off.
+- The pictures of a chart go to its file. When one is missing, the chart opens with a color in its place.
+
+##### Inventory rows and decisions
+
+- B-123, AC-8 to AC-11 of its specification, and the shadows of B-304. T126 and T131 stay open until their panes exist.
+
+##### Decisions assumed
+
+- D-245: what the background covers, and which shadow a chart uses when its series share one.
+
+##### How it was tested
+
+- Tests of the drawing look at the background, the border, the fills and the shadows of every kind of chart.
+- A chart with pictures goes to a file and comes back with them, and one whose pictures are missing opens with colors.
+- A test draws the chart on a page, a sheet and a slide. Its pictures were looked at.
+- The unit and widget tests of the workspace pass with this change and the ones before it. So do the UI scenarios of tables, narrow windows and window menus. The fuzz targets build.
+
+##### Risk of merging
+
+- Medium. A chart now has pictures of its own in the file, read by the same code as the pictures of an object.
+
+##### Left undone
+
+- No pane changes these looks yet. That is part 3 of phase C5.
+- A style of chart does not keep a picture. Part 8 of phase C5 does it.
+- Reduce File Size does not see the pictures of charts yet. Part 3 of phase C5 does it, when a person can add one.
+
+##### Records updated
+
+- The specification B-123-drawing-of-charts, D-245 and the extensions of ODF.
+
 #### Give the lines of a chart a look of their own (B-123) (#693)
 
 ##### What this changes
