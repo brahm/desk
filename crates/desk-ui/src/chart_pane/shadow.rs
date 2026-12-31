@@ -66,11 +66,12 @@ pub(super) struct Shown {
     pub(super) differs: bool,
 }
 
-/// Puts the rows of a shadow in a group.
+/// Puts the rows of a shadow in a group. They stay as they are for a chart
+/// that has none to show.
 pub(super) fn add_rows(
     controls: &Rc<Controls>,
     group: &rows::Group,
-    get: impl Fn(&Chart) -> Shown + 'static,
+    get: impl Fn(&Chart) -> Option<Shown> + 'static,
     set: impl Fn(&mut Chart, Change) + 'static,
 ) {
     let on = rows::SwitchRow::builder().title(tr("Shadow")).build();
@@ -126,7 +127,7 @@ pub(super) fn add_rows(
     }
 
     controls.on_show(move |chart| {
-        let shown = get(chart);
+        let Some(shown) = get(chart) else { return };
         on.set_visible(!shown.together);
         cast.set_visible(shown.together);
         let casts = shown.cast != Cast::None;

@@ -441,6 +441,7 @@ Desk Writer draws column, bar, line, area, pie, donut, scatter, bubble and radar
 - *Axis*: the buttons at the top choose the axis. Each has its name, its line, the scale with the minimum and the maximum, the format and the angle of the labels, the gridlines and the tick marks. *Add Reference Line* marks the average, the median, the minimum, the maximum or a value of yours.
 - *Series*: the list at the top chooses one series, or all of them. They have value labels with their format and their place, the sums of a stack, symbols, lines that join the points, trendlines and error bars. A row says *Different Values* while the series differ, and a new value goes to all of them.
 - *Wedges* of a pie and *Segments* of a donut, in place of the last two: the names and the values of the slices, how far the labels are, the lines that lead to them, how far a wedge is pulled out, and the angle. A donut has the size of its hole too.
+- *Style*: shows while the list has one series or one slice, and changes that one alone. It has the fill, with a color, a gradient or a picture, the outline, the symbols, the line that joins the points, and the shadow.
 
 ## Mail merge
 

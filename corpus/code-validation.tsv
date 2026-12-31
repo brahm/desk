@@ -270,7 +270,7 @@ T122	numbers	Started	C5	SF-56	Chart	5	1	0	2	adjust	The app does not use it yet, 
 T123	numbers	Done	C5	SF-56	Chart	1	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Summary labels on stacked charts
 T124	numbers	Started	C5	SF-56	Chart	4	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Error bars and trendlines
 T125	numbers	Done	C5	SF-56	Chart	1	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Reference lines (average, median, min, max, value)
-T126	numbers	Started	C5	SF-56	Chart	3	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Colors, textures and images per series
+T126	numbers	Started	C5	SF-56	Chart	5	1	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Colors, textures and images per series
 T128	numbers	Started	C5	SF-56	Chart	3	1	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Pie: explode wedges, shadows, rotate
 T129	numbers	Started	C5	SF-56	Chart	1	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	3D scene (depth, light, rotate)
 T130	numbers	Done	C5	SF-56	Chart	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Rounded corners, donut hole, radar grid

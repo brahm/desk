@@ -12,7 +12,7 @@ use desk_chart::{
 };
 use desk_model::Rgba;
 use desk_odf as odf;
-use desk_table::{CellFill, Format, LineStyle, Locale, Negative};
+use desk_table::{Border, CellFill, Format, LineStyle, Locale, Negative};
 
 use super::data_styles;
 use super::objects::{odf_advanced_gradient, odf_gradient};
@@ -69,20 +69,20 @@ impl Looks<'_> {
         }
     }
 
-    /// Gives a graphic a line so many thousandths of a point wide.
-    fn line(&mut self, g: &mut odf::GraphicProperties, width: u32, color: Rgba, style: LineStyle) {
-        if width == 0 || color.a == 0 {
+    /// Gives a graphic a line, or none.
+    fn line(&mut self, g: &mut odf::GraphicProperties, line: Option<Border>) {
+        let Some(line) = line.filter(|line| line.width > 0 && line.color.a > 0) else {
             g.stroke = Some("none".into());
             return;
-        }
-        let dashes = style.dashes(1.0);
+        };
+        let dashes = line.style.dashes(1.0);
         g.stroke = Some(if dashes.is_empty() { "solid" } else { "dash" }.into());
-        g.stroke_width = Some(odf::Length(f64::from(width) / 1000.0));
-        g.stroke_color = Some(odf_color(color));
+        g.stroke_width = Some(odf::Length(f64::from(line.width) / 1000.0));
+        g.stroke_color = Some(odf_color(line.color));
         let (Some(dash), Some(gap)) = (dashes.first(), dashes.get(1)) else {
             return;
         };
-        let name = match style {
+        let name = match line.style {
             LineStyle::Dotted => "Dots",
             _ => "Dashes",
         };
@@ -100,19 +100,17 @@ impl Looks<'_> {
     /// The look of a line alone.
     fn ruled(&mut self, look: &ChartLine) -> odf::ChartLook {
         let mut out = odf::ChartLook::default();
-        let line = look.line;
-        self.line(
-            &mut out.properties.graphic,
-            line.width,
-            line.color,
-            line.style,
-        );
+        self.line(&mut out.properties.graphic, Some(look.line));
         out
     }
 
     /// Gives a graphic a fill, of an opacity in percent. A picture and a
     /// texture go as one color.
     fn fill(&mut self, g: &mut odf::GraphicProperties, fill: &SeriesFill, one: Rgba, opacity: f64) {
+        if fill.as_fill().is_none() {
+            g.fill = Some("none".into());
+            return;
+        }
         let gradient = match fill {
             SeriesFill::Gradient(from, to) => Some(odf_gradient(*from, *to, 27_000)),
             SeriesFill::Fill(CellFill::Gradient { from, to, angle }) => {
@@ -189,9 +187,7 @@ impl Looks<'_> {
             let one = one_color(&fill);
             self.fill(&mut legend, &fill, one, 100.0);
         }
-        if let Some(line) = look.stroke {
-            self.line(&mut legend, line.width, line.color, line.style);
-        }
+        self.line(&mut legend, look.stroke);
         self.out.legend.properties.graphic = legend;
         self.out.legend.properties.text = self.text(ChartPart::Legend, 1.0);
         self.out.legend_at = look
@@ -204,9 +200,7 @@ impl Looks<'_> {
                 let one = one_color(&fill);
                 self.fill(&mut wall, &fill, one, 100.0);
             }
-            if let Some(line) = chart.border {
-                self.line(&mut wall, line.width, line.color, line.style);
-            }
+            self.line(&mut wall, chart.border);
         }
         self.out.wall.properties.graphic = wall;
         self.out.plot = self.plot();
@@ -329,7 +323,7 @@ impl Looks<'_> {
             0
         };
         let g = &mut axis.properties.graphic;
-        self.line(g, width, AXIS, LineStyle::Solid);
+        self.line(g, Some(Border::solid(width, AXIS)));
         axis.properties.text = self.text(part, 1.0);
         let mut title = odf::ChartLook::default();
         title.properties.text = self.text(part, 1.0);
@@ -408,10 +402,12 @@ impl Looks<'_> {
         let mut g = odf::GraphicProperties::default();
         let own = &mut out.series.chart;
         if kind == SeriesKind::Line {
-            let joined = !chart.kind.has_x_values() || style.connect;
-            let width = if joined { style.line_width } else { 0 };
-            self.line(&mut g, width, color, style.line_style);
-            g.fill_color = Some(odf_color(style.point_color.unwrap_or(color)));
+            let line = chart.line(&style);
+            let joined = line.is_some();
+            self.line(&mut g, line);
+            let mark = style.symbol_fill.as_ref().and_then(SeriesFill::as_fill);
+            let mark = mark.and_then(|fill| fill.one_color());
+            g.fill_color = Some(odf_color(mark.unwrap_or(color)));
             if g.stroke.as_deref() == Some("none") {
                 // The mark of a point takes the color of the line.
                 g.stroke_color = g.fill_color;
@@ -423,13 +419,12 @@ impl Looks<'_> {
             let opacity = if faint { 0.35 } else { 1.0 };
             let opacity = f64::from(style.opacity) * opacity;
             self.fill(&mut g, &style.fill, color, opacity);
-            match style.stroke {
-                Some((width, color)) => self.line(&mut g, width, color, style.stroke_style),
-                None if chart.kind == ChartKind::Radar && chart.radar.style != RadarStyle::Area => {
-                    self.line(&mut g, style.line_width, color, style.line_style);
-                }
-                None => g.stroke = Some("none".into()),
-            }
+            let line = match chart.kind {
+                ChartKind::Radar if chart.radar.style == RadarStyle::Area => None,
+                ChartKind::Radar => chart.line(&style),
+                _ => chart.outline(&style),
+            };
+            self.line(&mut g, line);
         }
         out.series.properties.graphic = g;
         self.labels(&mut out.series, &style, s, kind);
@@ -466,10 +461,7 @@ impl Looks<'_> {
             };
             let g = &mut look.properties.graphic;
             self.fill(g, &style.fill, style.color(), f64::from(style.opacity));
-            match style.stroke {
-                Some((width, color)) => self.line(g, width, color, style.stroke_style),
-                None => self.line(g, 750, Rgba::WHITE, LineStyle::Solid),
-            }
+            self.line(g, chart.outline(&style));
             let number = chart.slice_number(s);
             let what = match number.format {
                 _ if !style.labels.show => "none",
@@ -557,7 +549,12 @@ impl Looks<'_> {
         let mut look = odf::ChartLook::default();
         let color = trend.color.unwrap_or_else(|| darker(style.color()));
         let g = &mut look.properties.graphic;
-        self.line(g, trend.width, color, trend.style);
+        let line = Border {
+            width: trend.width,
+            color,
+            style: trend.style,
+        };
+        self.line(g, Some(line));
         let kind = match trend.kind {
             TrendKind::Linear => "linear",
             TrendKind::Logarithmic => "logarithmic",

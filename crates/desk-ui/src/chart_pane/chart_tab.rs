@@ -9,7 +9,7 @@ use adw::prelude::*;
 use desk_model::chart::{BarShape, Chart, ChartKind, Lighting, RadarStyle};
 use desk_model::table::{Border, Rgba};
 
-use super::controls::{Controls, Numbers};
+use super::controls::{Controls, NO_FILL, Numbers};
 use super::shadow::{self, Cast, Shown};
 use crate::document_controls::grouped;
 use crate::i18n::{n_, tr};
@@ -308,9 +308,9 @@ fn background(controls: &Rc<Controls>) -> rows::Group {
     let group = controls.group(n_("Background and Border"), |chart| !chart.three_d);
     controls.fill(
         &group,
+        [n_("Background"), NO_FILL],
         n_("Background"),
-        n_("Background"),
-        |chart| chart.background.clone(),
+        |chart| Some(chart.background.clone()),
         |chart, fill| chart.background = fill,
     );
     controls.line(
@@ -332,7 +332,12 @@ fn cast(controls: &Rc<Controls>) -> rows::Group {
     let group = controls.group(n_("Shadow"), |chart| {
         !(chart.three_d && chart.kind == ChartKind::Pie)
     });
-    shadow::add_rows(controls, &group, shown_shadow, set_shadow);
+    shadow::add_rows(
+        controls,
+        &group,
+        |chart| Some(shown_shadow(chart)),
+        set_shadow,
+    );
     group
 }
 

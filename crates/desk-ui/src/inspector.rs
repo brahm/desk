@@ -41,6 +41,12 @@ pub enum Context {
     Pie,
     /// A donut chart, which has segments.
     Donut,
+    /// One series of a chart, which has a look of its own (GRF-11).
+    Series,
+    /// One wedge of a pie.
+    Wedge,
+    /// One segment of a donut.
+    Segment,
     /// An equation (W104).
     Equation,
     /// An equation in the line of a text, which is formatted with it.
@@ -120,6 +126,16 @@ impl Context {
         }
     }
 
+    /// What it is a part of: the chart of a series.
+    fn whole(self) -> Self {
+        match self {
+            Self::Series => Self::Chart,
+            Self::Wedge => Self::Pie,
+            Self::Segment => Self::Donut,
+            whole => whole,
+        }
+    }
+
     /// The title over the tabs.
     pub fn title(self) -> String {
         match self {
@@ -134,7 +150,9 @@ impl Context {
             // A noun, where the Arrange menu has the verb.
             Self::Group => trc("inspector title", "Group"),
             Self::Table => tr("Table"),
-            Self::Chart | Self::Pie | Self::Donut => tr("Chart"),
+            Self::Chart | Self::Pie | Self::Donut | Self::Series | Self::Wedge | Self::Segment => {
+                tr("Chart")
+            }
             Self::Equation | Self::EquationInText => tr("Equation"),
             Self::Gallery => tr("Image Gallery"),
             Self::Drawing => tr("Drawing"),
@@ -545,7 +563,9 @@ impl Levels {
             self.format.refresh_empty();
             return;
         }
-        self.context.set(Some(context));
+        // The tab that chooses a part of a chart stays in front.
+        let before = self.context.replace(Some(context)).map(Context::whole);
+        let stays = (before == Some(context.whole())).then(|| self.format.visible());
         self.title.set_label(&context.title());
         while let Some(child) = self.header.first_child() {
             self.header.remove(&child);
@@ -565,9 +585,24 @@ impl Levels {
             .filter(|tab| self.paged.get() || tab.name != MORE)
             .collect();
         let chosen = self.chosen.borrow().get(&context).cloned();
-        self.format.set(&tabs, chosen.as_deref());
+        let stays = stays.flatten().filter(|name| {
+            let own = tabs.iter().map(|tab| tab.name);
+            own.into_iter().any(|own| own == name)
+        });
+        self.format.set(&tabs, stays.or(chosen).as_deref());
         drop(contexts);
         self.resized();
+    }
+
+    /// The names of the tabs of Format, and of the one in front.
+    #[cfg(test)]
+    pub(crate) fn tabs_shown(&self) -> (Vec<String>, String) {
+        let pages = self.format.stack.pages();
+        let names = (0..pages.n_items()).filter_map(|i| {
+            let page = pages.item(i)?.downcast::<adw::ViewStackPage>().ok()?;
+            Some(page.name()?.to_string())
+        });
+        (names.collect(), self.format.visible().unwrap_or_default())
     }
 
     /// Whether the text of the document goes from page to page: the text of
@@ -865,6 +900,9 @@ mod tests {
             Context::Group,
             Context::Table,
             Context::Chart,
+            Context::Series,
+            Context::Wedge,
+            Context::Segment,
             Context::Equation,
             Context::EquationInText,
             Context::Gallery,

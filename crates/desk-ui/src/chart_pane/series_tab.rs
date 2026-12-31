@@ -5,18 +5,17 @@
 //! the list at its top chooses. While the series do not share a value, its row
 //! says so, and a new one goes to each of them.
 
-use std::cell::{Cell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::chart::{
     Chart, ChartKind, ErrorAmount, ErrorBars, ErrorDirection, LabelPosition, PointPlace,
-    PointValue, SeriesFill, SeriesKind, SeriesStyle, Symbol, TrendKind, Trendline,
+    PointValue, SeriesKind, SeriesStyle, Symbol, TrendKind, Trendline,
 };
 use desk_model::table::Num;
 
 use super::controls::{Controls, Numbers};
-use crate::formatting::{from_gdk, to_gdk};
 use crate::i18n::{n_, tr};
 use crate::rows;
 
@@ -168,7 +167,7 @@ fn has_bar(chart: &Chart, s: usize) -> bool {
 }
 
 /// Whether the points of a series are joined by a line of its own.
-fn has_line(chart: &Chart, s: usize) -> bool {
+pub(super) fn has_line(chart: &Chart, s: usize) -> bool {
     match chart.kind {
         ChartKind::Scatter | ChartKind::Radar => true,
         _ => chart.drawn_as(s) == SeriesKind::Line,
@@ -176,7 +175,7 @@ fn has_line(chart: &Chart, s: usize) -> bool {
 }
 
 /// Whether the points of a series can have marks.
-fn has_marks(chart: &Chart, s: usize) -> bool {
+pub(super) fn has_marks(chart: &Chart, s: usize) -> bool {
     !chart.three_d && (has_line(chart, s) || chart.drawn_as(s) == SeriesKind::Area)
 }
 
@@ -214,11 +213,30 @@ impl Differs for rows::SpinRow {
 /// What changes a chart by the value of a row.
 type Set<T> = Box<dyn Fn(&mut Chart, T)>;
 
-/// The series that the rows show; none for all.
+/// The series that the rows show, none for all, and what follows another
+/// choice.
 #[derive(Clone, Default)]
-pub(super) struct Chosen(Rc<Cell<Option<usize>>>);
+pub(super) struct Chosen(Rc<Cell<Option<usize>>>, Rc<OnceCell<Follow>>);
+
+/// What a choice calls after it.
+type Follow = Box<dyn Fn()>;
 
 impl Chosen {
+    /// Calls `follow` when a series is chosen, or all of them.
+    pub(super) fn connect_changed(&self, follow: impl Fn() + 'static) {
+        // The panel that shows the tabs is the one to ask.
+        self.1.set(Box::new(follow)).ok();
+    }
+
+    /// Chooses a series, or all of them.
+    pub(super) fn choose(&self, one: Option<usize>) {
+        if self.0.replace(one) != one
+            && let Some(follow) = self.1.get()
+        {
+            follow();
+        }
+    }
+
     pub(super) fn of(&self, chart: &Chart) -> Vec<usize> {
         let mut all = drawn(chart);
         if let Some(own) = self.one(chart) {
@@ -412,14 +430,8 @@ pub(super) fn choice(series: &Series) -> rows::Group {
     let which = rows::ComboRow::builder()
         .model(&gtk::StringList::new(&[]))
         .build();
-    let color = gtk::ColorDialogButton::builder()
-        .dialog(&gtk::ColorDialog::new())
-        .valign(gtk::Align::Center)
-        .tooltip_text(tr("Color"))
-        .build();
-    which.add_suffix(&color);
     let names = RefCell::new(Vec::new());
-    let (own, shown, tint) = (series.chosen.clone(), which.clone(), color.clone());
+    let (own, shown) = (series.chosen.clone(), which.clone());
     controls.on_show(move |chart| {
         let all = drawn(chart);
         let [name, every, _] = called(chart.kind);
@@ -434,26 +446,13 @@ pub(super) fn choice(series: &Series) -> rows::Group {
         let one = own.one(chart);
         let place = all.iter().position(|s| Some(*s) == one);
         shown.set_selected(place.map_or(0, |place| place as u32 + 1));
-        tint.set_visible(one.is_some());
-        if let Some(own) = one {
-            tint.set_rgba(&to_gdk(chart.style(own).color()));
-        }
     });
     let chosen = series.chosen.clone();
     let choose = controls.looks(move |chart, place: u32| {
         let before = (place as usize).checked_sub(1);
-        chosen
-            .0
-            .set(before.and_then(|place| drawn(chart).get(place).copied()));
+        chosen.choose(before.and_then(|place| drawn(chart).get(place).copied()));
     });
     which.connect_selected_notify(move |row| choose(row.selected()));
-    let own = series.chosen.clone();
-    let paint = controls.changes("Series Color", move |chart, color| {
-        if let Some(s) = own.one(chart) {
-            style_of(chart, s).fill = SeriesFill::Color(color);
-        }
-    });
-    color.connect_rgba_notify(move |button| paint(from_gdk(&button.rgba())));
 
     let group = rows::Group::new();
     let widget = group.widget().clone();
@@ -713,8 +712,14 @@ fn any(
 }
 
 fn data_symbols(series: &Series) -> rows::Group {
-    const NAME: &str = n_("Data Symbol");
     let group = (series.controls).group(n_("Data Symbols"), any(series, has_marks));
+    symbol_rows(series, &group);
+    group
+}
+
+/// The mark of the points of the series, and its size.
+pub(super) fn symbol_rows(series: &Series, group: &rows::Group) {
+    const NAME: &str = n_("Data Symbol");
     group.add(&series.combo(
         NAME,
         &SYMBOLS.map(|(_, name)| name),
@@ -744,21 +749,34 @@ fn data_symbols(series: &Series) -> rows::Group {
         n_("Symbol Size"),
         &points,
         NAME,
-        |chart, s, style| {
-            let marked = has_marks(chart, s) && mark_of(chart, style, s) != Symbol::None;
-            marked.then_some(f64::from(style.symbol_size))
-        },
+        |chart, s, style| is_marked(chart, s, style).then_some(f64::from(style.symbol_size)),
         |style, size| style.symbol_size = size.round() as u8,
     );
     size.set_nothing(&tr("Auto"));
     group.add(&size);
-    group
+}
+
+/// Whether the points of a series have marks.
+pub(super) fn is_marked(chart: &Chart, s: usize, style: &SeriesStyle) -> bool {
+    has_marks(chart, s) && mark_of(chart, style, s) != Symbol::None
+}
+
+/// Whether a line of a series can join its points.
+pub(super) fn is_joined(chart: &Chart, s: usize) -> bool {
+    is_plain(chart) && has_line(chart, s)
 }
 
 fn connection_lines(series: &Series) -> rows::Group {
-    const NAME: &str = n_("Connection Lines");
-    let has = |chart: &Chart, s: usize| is_plain(chart) && has_line(chart, s);
-    let group = series.controls.group(NAME, any(series, has));
+    let group = (series.controls).group(LINES, any(series, is_joined));
+    line_rows(series, &group);
+    group
+}
+
+const LINES: &str = n_("Connection Lines");
+
+/// How the points of the series are joined.
+pub(super) fn line_rows(series: &Series, group: &rows::Group) {
+    const NAME: &str = LINES;
     group.add(&series.combo(
         NAME,
         &[n_("No Line"), n_("Straight"), n_("Curved")],
@@ -777,12 +795,11 @@ fn connection_lines(series: &Series) -> rows::Group {
         &[n_("Straight"), n_("Curved")],
         NAME,
         move |chart, s, style| {
-            let own = chart.kind != ChartKind::Scatter && has(chart, s);
+            let own = chart.kind != ChartKind::Scatter && is_joined(chart, s);
             own.then_some(usize::from(style.curved))
         },
         |chart, s, at| style_of(chart, s).curved = at == 1,
     ));
-    group
 }
 
 fn trendlines(series: &Series) -> rows::Group {

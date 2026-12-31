@@ -467,6 +467,10 @@ which other programs draw solid.
   programs. The standard names of those cells in the chart object come with B-357.
 - Symbols: a series has the symbol of its line or its points, and `area_symbol` for that of
   an area, which is None in an older file. A size of 0 is the automatic one (T126, D-254).
+- One series: `symbol_fill` is the fill of its symbol, that of the series when it is
+  absent. `no_line` hides the line that joins its points. An outline of width 0 is none.
+  No Fill is a transparent color. The
+  `point_color` of an older file is not read, as no row ever set it (T126, D-256).
 - Slices: each has the name and the format of its own label. `pie.series_names` and
   `pie.percentages` say it for all of them, in a new chart and in an older file, until the
   label of one changes (T128, D-255).

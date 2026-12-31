@@ -131,3 +131,22 @@ history and shows at once, on a page, a sheet and a slide.
 - AC-35. Wedge Position has Distance from Center, of all the wedges or of one, and
   Rotation Angle, of the whole pie. Segment Position has the angle alone.
 - AC-36. Inner Radius, a slider, is first in the Segments tab.
+
+## The Style tab
+
+- AC-37. While one series or slice is chosen, the tabs are Chart, then Series, Wedges or
+  Segments, and Style. The tab in front stays when another one is chosen, and the keyboard
+  stays on the list. All Series brings back the tabs of the whole chart, and so does the
+  selection of another object.
+- AC-38. Fill is there for bars, areas, slices, bubbles and what is drawn in 3D. It has No
+  Fill, Color, Gradient, Advanced Gradient, Image and Tinted Image, as an object has.
+- AC-39. Stroke has a kind, a color and a width. It is None at first, except for slices and
+  bubbles, whose white line shows as it is drawn. A radar has its line in place of it. A
+  chart in 3D has the group only to take away an outline that it has.
+- AC-40. Data Symbol has the symbol, its size, its fill and its stroke. The fill is Color of
+  the Series at first. A series without symbols has the first row alone.
+- AC-41. Connection Line has No Line for points, Straight or Curved, and the kind, the color
+  and the width of the line. None hides the line and leaves the symbols. The line that comes
+  back looks as it did. The line of a radar has a color apart from its area.
+- AC-42. Shadow is of the series alone, with the rows of an object. A change of it ends the
+  shadow that the series cast together. A pie in 3D has none.
