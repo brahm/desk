@@ -21,6 +21,7 @@ from gi.repository import Adw, GLib, Gtk  # noqa: E402
 
 import canvas
 import cells
+import charts
 import kit
 import objects
 import panes
@@ -231,7 +232,8 @@ def context_popover(kind, x, y):
     command register gives each kind its own menu (B-168); today one menu
     serves every selection."""
     def after(win):
-        menu = {'thread': objects.THREAD_MENU, 'corrected': texts.CONTEXT_MENU, **cells.MENUS}.get(kind) or CONTEXT_MENUS[kind]
+        menu = {'thread': objects.THREAD_MENU, 'corrected': texts.CONTEXT_MENU, 'chart': charts.MENU, 'data-row': charts.ROW_MENU,
+                'chart-series': charts.SERIES_MENU, **cells.MENUS}.get(kind) or CONTEXT_MENUS[kind]
         pop = Gtk.PopoverMenu.new_from_model(menu_model(*menu))
         pop.set_parent(win.get_content())
         pop.set_has_arrow(False)
@@ -584,8 +586,9 @@ def app_pane(key, app, prefix=None):
              if key.endswith(end) and not (key == 'sound.arrange' and row[0] == 'Group')]
     locked = key == 'locked.arrange'
     groups = []
-    for n, (title, flag, rows) in enumerate(objects.PANES.get(key) or texts.pane(key, app) or cells.pane(key) or panes.PANES[key]):
-        if flag == 'header' or (flag == 'paged' and app != 'writer') or (flag == 'slides' and app != 'slides'):
+    for n, (title, flag, rows) in enumerate(objects.PANES.get(key) or texts.pane(key, app) or cells.pane(key) or
+                                              charts.pane(key) or panes.PANES[key]):
+        if flag == 'header' or (flag == 'paged' and app != 'writer') or (flag in ('slides', 'tables') and app != flag):
             continue
         # every app locks an object, and only Desk Writer has the group of the wrap
         rows = [r for r in rows if title != 'Wrap' or r[0] != 'Locked']
@@ -656,7 +659,7 @@ def format_pages(app, context):
     def tabs(*names):
         titles = {'style': 'Style', 'layout': 'Layout', 'more': 'More', 'text': 'Text', 'arrange': 'Arrange',
                   'image': 'Image', 'table': 'Table', 'cell': 'Cell', 'chart': 'Chart', 'axis': 'Axis',
-                  'series': 'Series'}
+                  'series': 'Series', **charts.TITLES}
         return [(n, titles[n], None, app_pane(f'{context}.{n}', app)) for n in names], names[0]
     if context == 'text':    # More (pagination, hyphenation, language) is of the paged body
         return tabs('style', 'layout', 'more') if app == 'writer' else tabs('style', 'layout')
@@ -667,7 +670,7 @@ def format_pages(app, context):
     if context == 'table':
         return tabs('table', 'cell', 'text', 'arrange')
     if context == 'chart':
-        return tabs('chart', 'axis', 'series', 'arrange')
+        return tabs(*charts.tabs())
     if context == 'slide':
         return [('slide', 'Slide', None, slide_page())], 'slide'
     if context in objects.KINDS:
@@ -782,7 +785,7 @@ def document_area(app, context, narrow=None, view=None, shows=None, mode=None):
         else:
             over.append(proposals.pill(p['count'], 'osd.count', halign=Gtk.Align.CENTER,
                                        valign=Gtk.Align.END, margin_bottom=12))
-    shows = shows or (context if context in canvas.OBJECTS else None)
+    shows = shows or (charts.picture_shown() if context == 'chart' else context if context in canvas.OBJECTS else None)
     if mode == 'comment':
         box = objects.comment_box()
         over.append(box)
@@ -813,7 +816,6 @@ def document_area(app, context, narrow=None, view=None, shows=None, mode=None):
         if mode == 'values':
             over.append(cells.values_list())
         kind = mode if mode in ('bars', 'formula', *canvas.ONE_CELL) else 'range'
-        kind = {'chart': 'chart'}.get(context, kind)
         return tables.sheet_view(kind, overlays=over)
     if view == 'light-table':
         table = Gtk.ScrolledWindow(child=canvas.light_table(12, 3, 196), vexpand=True, hexpand=True,
@@ -851,7 +853,9 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     small = narrow in ('small', 'small-insp', 'tiny')
     side_shown = side and (not narrow or narrow == 'half-side')
     insp_shown = insp and (not small or narrow == 'small-insp')
-    doc = document_area(app, context, narrow, view, shows, mode_bar)
+    doc = document_area(app, context, narrow, view, shows, None if mode_bar == 'data' else mode_bar)
+    if mode_bar == 'data':
+        doc = vbox(doc, charts.data_editor())
     width = min(inspector_width(app, level, context), 332) if narrow else inspector_width(app, level, context)
     old, shell.INSPECTOR_W = shell.INSPECTOR_W, width
     try:
@@ -867,6 +871,7 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     if not narrow:
         kit.find('head.insert.shape').set_popover(objects.shapes_popover())
         kit.find('head.insert.table').set_popover(cells.table_popover(app))
+        kit.find('head.insert.chart').set_popover(charts.chart_popover())
     if find:
         tops.append(find_bar(replace=find == 'replace'))
     if app == 'tables':
@@ -875,6 +880,8 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
         title, button, cid = BANNERS[b]
         tops.append(tag(Adw.Banner(title=title, button_label=button, revealed=True), cid))
     bottom = [sheets_bar(bool(narrow), cells.RESULT.get(mode_bar))] if app == 'tables' else []
+    if shows == 'chart-references':
+        bottom = [charts.references_bar()]
     content = shell.toolbar_view(view_, top=tops, bottom=bottom)
     win.set_content(shell.split(sidebar(app, mode), content, shell.SIDEBAR_W, collapsed=bool(narrow),
                                 show=side_shown))
@@ -1448,6 +1455,31 @@ def _scenes():
                      (1280, 860)),
                     (529, 'cell-values', 'the values of the column', w(app, mode_bar='values'), None, (1280, 860))):
                 add(app, n, slug, f'{nm} P · {title}', build, after, size=size)
+        # the charts of phase C5 (B-272), which are the same in the three apps
+        if app == 'tables':
+            for n, slug, title, shows, tab in charts.SCENES:
+                add(app, n, slug, f'{nm} P · {title}', charts.showing(shows, w(app, context='chart', tab=tab)), tall=True)
+            chart = w(app, context='chart')
+            cell_mode = w(app, context='chart', shows='chart-references')
+            for n, slug, title, build, after, size in (
+                    (560, 'popover-chart-type', 'the kinds of chart', chart, popup('insp.chart-type'), (1280, 1100)),
+                    (561, 'popover-chart-colors', 'the colors of a chart', chart, popup('insp.chart-colors'), (1280, 1700)),
+                    (562, 'menu-chart-style', 'commands of a chart style', chart, popup('insp.chart-style'), (1280, 720)),
+                    (563, 'menu-context-chart', 'context menu of a chart', chart, context_popover('chart', 480, 330),
+                     (1280, 860)),
+                    (564, 'chart-references', 'the cells of a chart', cell_mode, None, (1280, 720)),
+                    (565, 'menu-chart-series', 'menu of a series in its cells', cell_mode,
+                     context_popover('chart-series', 226, 228), (1280, 720)),
+                    (568, 'dialog-chart-style', 'a new chart style', chart, charts.style_dialog, (1280, 720))):
+                add(app, n, slug, f'{nm} P · {title}', build, after, size=size)
+        else:
+            data = w(app, context='chart', mode_bar='data')
+            add(app, 566, 'chart-data', f'{nm} P · the data of a chart', data, size=(1280, 860))
+            if app == 'writer':
+                add(app, 567, 'menu-chart-data-row', f'{nm} P · menu of a row of the data', data,
+                    context_popover('data-row', 226, 700), size=(1280, 960))
+                add(app, 569, 'format-chart-linked', f'{nm} P · a chart linked to a spreadsheet',
+                    charts.showing('linked', w(app, context='chart')), tall=True)
         add(app, 522, 'table-bars', f'{nm} P · a table with its bars',
             w(app, context='table', **({'mode_bar': 'bars'} if app == 'tables' else {'shows': 'table-bars'})))
         # narrower windows

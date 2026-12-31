@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Let tables of Desk Tables grow without moving objects (T072) (#691)
 * Keep a turned object turned while its text is typed in (B-339) (#690)
 * Say what Numbers 16.0 does in the matrix of tables (B-141) (#689)
 * Draw a table with the pointer (B-346) (#688)
