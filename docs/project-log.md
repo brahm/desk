@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Offer the types of chart as pictures, and draw a chart with the pointer (T116) (#708)
+
+##### What this changes
+
+The Chart button and the row Chart Type show the 26 types of chart of iWork: 14 in 2D, 8 in 3D and 4 interactive ones. It is the same in the three apps.
+
+- Each type is a picture that Desk draws. The button has six pages of colors, and the row has the colors of the chart.
+- Insert > Chart has the same types in three submenus.
+- The switches 3D and Interactive Chart leave the pane, as Chart Type now does their work.
+- With Alt on the button or on a type, the next drag draws the frame of the chart, as in iWork '09. A table drawn with the pointer goes through the same code.
+- clippy now refuses a list that is filled again outside `ComboRow::set_names`. That was the cause of the lists that stopped the app.
+
+##### Inventory rows and decisions
+
+- T116, S129 and S130 are done, with tests that cite them.
+- 21 rows of the surveys of Pages, Numbers and Keynote now say same or moved, with a test.
+- KS-0432 stays unchecked, as the data editor is part 6 of phase C5 (B-217) and its reading waits for the Mac (B-161).
+
+##### Decisions assumed
+
+- D-258: the order of the types, the form that opens first, the name of a type in the row, and Alt for the drag.
+
+##### How it was tested
+
+- Tests on a page, a sheet and a slide change a chart into each of the other types, insert charts from the popover and draw one with the pointer.
+- A test compares the pictures of the 22 types in 2D and 3D, which must all differ.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+- After those runs a comment and one test changed. That test passed alone.
+
+##### Risk of merging
+
+- Low. The file of a document does not change.
+
+##### Left undone
+
+- The click on a series or a slice is part 5 of phase C5 (B-123).
+
+##### Records updated
+
+- The decisions, the lesson L-015, the specification of the panes, the surveys, the inventory, the table of components, both manuals, the translations in 39 languages and the list of the validated code.
+
 #### Give Chart Colors its sets of colors, gradients and textures (T126) (#707)
 
 ##### What this changes
