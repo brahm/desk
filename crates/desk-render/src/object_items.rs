@@ -6,7 +6,7 @@
 
 use desk_layout::{PlacedLine, PlacedObject};
 use desk_model::chart::PathOp;
-use desk_model::{ObjectKind, Rgba, ShadowKind, Shape};
+use desk_model::{LineEnd, ObjectKind, Rgba, ShadowKind, Shape};
 
 use crate::display::{DisplayList, Item, Paint, PathStroke, tagged, untagged};
 use crate::fills::{faded, fill_paint};
@@ -718,6 +718,7 @@ fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
                 stroke,
                 opacity,
                 shadow,
+                ends,
             } => {
                 let ops: Vec<PathOp> = path
                     .iter()
@@ -737,36 +738,42 @@ fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
                     .fold((f32::MAX, f32::MAX, f32::MIN, f32::MIN), |b, p| {
                         (b.0.min(p.0), b.1.min(p.1), b.2.max(p.0), b.3.max(p.1))
                     });
-                let item = Item::Path {
-                    path: ops,
-                    fill: fill.as_ref().map(|f| chart_paint(f, bounds)),
-                    stroke: stroke.as_ref().map(|(w, c, d)| PathStroke {
-                        width: *w,
-                        color: *c,
-                        dashes: d.clone(),
-                        brush: None,
-                        round: false,
-                    }),
+                let stroke = stroke.as_ref().map(|(w, c, d)| PathStroke {
+                    width: *w,
+                    color: *c,
+                    dashes: d.clone(),
+                    brush: None,
+                    round: false,
+                });
+                let drawn = match stroke {
+                    Some(stroke) if *ends != (LineEnd::None, LineEnd::None) => {
+                        line_items(ops, stroke, ends.0, ends.1)
+                    }
+                    stroke => vec![Item::Path {
+                        path: ops,
+                        fill: fill.as_ref().map(|f| chart_paint(f, bounds)),
+                        stroke,
+                    }],
                 };
-                if *shadow {
+                if let Some(shadow) = shadow {
+                    let (dx, dy) = shadow.displacement();
+                    let mut color = shadow.color;
+                    color.a = (u16::from(color.a) * u16::from(shadow.opacity.min(100)) / 100) as u8;
                     items.push(Item::CastShadow {
-                        items: vec![item.clone()],
-                        offset: (2.0, 2.0),
-                        blur: 3.0,
-                        color: Rgba {
-                            a: 96,
-                            ..Rgba::BLACK
-                        },
+                        items: drawn.clone(),
+                        offset: (dx as f32, dy as f32),
+                        blur: shadow.blur.to_pt() as f32,
+                        color,
                     });
                 }
                 if *opacity < 1.0 {
                     items.push(Item::Group {
                         transform: [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
                         opacity: *opacity,
-                        items: vec![item],
+                        items: drawn,
                     });
                 } else {
-                    items.push(item);
+                    items.extend(drawn);
                 }
             }
             Mark::Text { .. } => {

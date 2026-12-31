@@ -14,6 +14,7 @@
 
 use std::sync::Arc;
 
+use crate::Length;
 use crate::Table;
 use crate::cell_text::{self, CELL_STYLE};
 use crate::error::ModelError;
@@ -23,7 +24,6 @@ use crate::object::{Object, ObjectKind};
 use crate::op::Op;
 use crate::style::{StyleId, Styles};
 use crate::transaction::Edit;
-use crate::units::Length;
 use desk_table::{Border, Line, Lines, PartText, PartTexts, Region, Rgba, TableStyle, most};
 
 /// A table style of the document.

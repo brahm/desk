@@ -16,10 +16,10 @@ pub use draw::{
     Align, Controls, Drawing, Hit, Mark, Measure, PathOp, draw, rough_width, value_axis_values,
 };
 pub use model::{
-    BarShape, CategoryAxis, Chart, ChartData, ChartKind, ChartPart, ChartText, Collection,
-    DataLink, DataSetName, ErrorAmount, ErrorBars, ErrorDirection, Interactive, LabelPosition,
-    Lighting, NumberStyle, PieOptions, ReferenceKind, ReferenceLine, Scale, Scene, SeriesFill,
-    SeriesKind, SeriesStyle, Symbol, Texture, TrendKind, Trendline, ValueAxis, ValueLabels, darker,
-    lighter,
+    BarShape, CategoryAxis, Chart, ChartData, ChartKind, ChartLine, ChartPart, ChartText,
+    Collection, DEFAULT_SHADOW, DataLink, DataSetName, ErrorAmount, ErrorBars, ErrorDirection,
+    Interactive, LabelPosition, Lighting, NumberStyle, PieOptions, ReferenceKind, ReferenceLine,
+    Scale, Scene, SeriesFill, SeriesKind, SeriesStyle, Symbol, Texture, TickPlace, TrendKind,
+    Trendline, ValueAxis, ValueLabels, darker, lighter,
 };
 pub use stats::{Fit, error_lengths, fit, moving_average};

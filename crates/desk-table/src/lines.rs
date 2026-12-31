@@ -23,6 +23,66 @@ pub enum LineStyle {
     Dotted,
 }
 
+impl LineStyle {
+    /// The lengths of the dashes and gaps of a line `width` wide, empty for
+    /// a solid one.
+    pub fn dashes(self, width: f32) -> Vec<f32> {
+        let width = width.max(0.5);
+        match self {
+            Self::Solid => Vec::new(),
+            Self::Dashed => vec![2.0 * width, 2.0 * width],
+            Self::Dotted => vec![width, width],
+        }
+    }
+}
+
+/// What an end of a line ends in, as the endpoints of Pages (OBJ-10).
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
+)]
+pub enum LineEnd {
+    /// Nothing: the line stops there.
+    #[default]
+    None,
+    /// A filled arrowhead.
+    Arrow,
+    /// A filled circle.
+    Circle,
+    /// A filled square that stands on a corner.
+    Diamond,
+    /// An arrowhead of two strokes.
+    OpenArrow,
+    /// A filled arrowhead cut in at its back.
+    NotchedArrow,
+    /// A filled square.
+    Square,
+    /// The outline of a square.
+    OpenSquare,
+    /// The outline of a circle.
+    OpenCircle,
+    /// A filled arrowhead that points back along the line.
+    ReversedArrow,
+    /// A short bar across the line.
+    Bar,
+}
+
+impl LineEnd {
+    /// Every end, in the order of their menus.
+    pub const ALL: [Self; 11] = [
+        Self::None,
+        Self::Arrow,
+        Self::Circle,
+        Self::Diamond,
+        Self::OpenArrow,
+        Self::NotchedArrow,
+        Self::Square,
+        Self::OpenSquare,
+        Self::OpenCircle,
+        Self::ReversedArrow,
+        Self::Bar,
+    ];
+}
+
 /// A border of a cell (TAB-25).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct Border {

@@ -12,12 +12,13 @@
 use std::sync::Arc;
 
 use crate::Fill;
+use crate::Length;
 use crate::Rgba;
+use crate::Shadow;
 use crate::header::Field;
 use crate::list::ListLevel;
 use crate::section::Start;
 use crate::style::StyleId;
-use crate::units::Length;
 
 /// Declares an attribute set with optional fields and its resolved format,
 /// with the same fields always set.
@@ -274,44 +275,6 @@ pub enum Ligatures {
     None,
     /// Every ligature of the font, the rare ones included.
     All,
-}
-
-/// A shadow under text (FMT-03).
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub struct Shadow {
-    /// The direction the shadow falls in, in degrees counterclockwise
-    /// from the right, as Pages measures it: 315 falls down and right.
-    pub angle: i32,
-    /// How far the shadow falls from the text.
-    pub offset: Length,
-    /// The radius of the blur.
-    pub blur: Length,
-    /// The opacity, in percent.
-    pub opacity: u8,
-    /// The color.
-    pub color: Rgba,
-}
-
-impl Shadow {
-    /// How far the shadow moves right and down, in points.
-    pub fn displacement(&self) -> (f64, f64) {
-        let angle = f64::from(self.angle).to_radians();
-        let offset = self.offset.to_pt();
-        (offset * angle.cos(), -offset * angle.sin())
-    }
-}
-
-impl Default for Shadow {
-    /// The shadow that the Fonts window turns on in Pages.
-    fn default() -> Self {
-        Self {
-            angle: 315,
-            offset: Length::from_points(4),
-            blur: Length::from_points(4),
-            opacity: 75,
-            color: Rgba::BLACK,
-        }
-    }
 }
 
 /// The line around the letters of outlined text (FMT-04, PS-1398).

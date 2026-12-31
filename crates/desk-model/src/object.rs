@@ -13,12 +13,12 @@
 use std::collections::HashMap;
 use std::sync::{Arc, OnceLock};
 
+use crate::Length;
 use crate::format::BorderStyle;
 use crate::id::NodeId;
 use crate::section::Columns;
 use crate::text::Paragraph;
-use crate::units::Length;
-use crate::{Fill, Picture, Rgba};
+use crate::{Fill, LineEnd, Picture, Rgba};
 
 /// The parts of a ten thousand that the points of a polygon are measured
 /// in, across the width and down the height of its frame.
@@ -1672,51 +1672,6 @@ impl Stroke {
             end: LineEnd::None,
         }
     }
-}
-
-/// What an end of a line ends in, as the endpoints of Pages (OBJ-10).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
-pub enum LineEnd {
-    /// Nothing: the line stops there.
-    #[default]
-    None,
-    /// A filled arrowhead.
-    Arrow,
-    /// A filled circle.
-    Circle,
-    /// A filled square that stands on a corner.
-    Diamond,
-    /// An arrowhead of two strokes.
-    OpenArrow,
-    /// A filled arrowhead cut in at its back.
-    NotchedArrow,
-    /// A filled square.
-    Square,
-    /// The outline of a square.
-    OpenSquare,
-    /// The outline of a circle.
-    OpenCircle,
-    /// A filled arrowhead that points back along the line.
-    ReversedArrow,
-    /// A short bar across the line.
-    Bar,
-}
-
-impl LineEnd {
-    /// Every end, in the order of their menus.
-    pub const ALL: [Self; 11] = [
-        Self::None,
-        Self::Arrow,
-        Self::Circle,
-        Self::Diamond,
-        Self::OpenArrow,
-        Self::NotchedArrow,
-        Self::Square,
-        Self::OpenSquare,
-        Self::OpenCircle,
-        Self::ReversedArrow,
-        Self::Bar,
-    ];
 }
 
 /// The shadow an object casts, as the Graphic inspector of Pages sets it

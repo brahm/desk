@@ -15,8 +15,8 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::chart::{
-    BarShape, Chart, ChartKind, ChartPart, ChartText, Collection, DataSetName, ErrorAmount,
-    ErrorBars, ErrorDirection, LabelPosition, Lighting, ReferenceKind, ReferenceLine, Scale,
+    BarShape, Chart, ChartKind, ChartLine, ChartPart, ChartText, Collection, DataSetName,
+    ErrorAmount, ErrorBars, LabelPosition, Lighting, ReferenceKind, ReferenceLine, Scale,
     SeriesFill, Symbol, TrendKind, Trendline, ValueAxis,
 };
 use desk_model::table::Num;
@@ -578,6 +578,7 @@ impl ChartGroups {
                 n_("None"),
                 n_("Circle"),
                 n_("Triangle"),
+                n_("Inverted Triangle"),
                 n_("Square"),
                 n_("Diamond"),
             ],
@@ -786,6 +787,7 @@ impl ChartGroups {
                 name: tr("Average"),
                 show_name: true,
                 show_value: true,
+                line: ChartLine::REFERENCE,
             });
         });
         add.connect_clicked(move |_| f());
@@ -1160,8 +1162,9 @@ impl ChartGroups {
                 series_style(c, s).symbol = match this.symbol.selected() {
                     1 => Symbol::Circle,
                     2 => Symbol::Triangle,
-                    3 => Symbol::Square,
-                    4 => Symbol::Diamond,
+                    3 => Symbol::InvertedTriangle,
+                    4 => Symbol::Square,
+                    5 => Symbol::Diamond,
                     _ => Symbol::None,
                 };
             }),
@@ -1615,8 +1618,9 @@ impl ChartGroups {
             Symbol::None => 0,
             Symbol::Circle => 1,
             Symbol::Triangle => 2,
-            Symbol::Square => 3,
-            Symbol::Diamond => 4,
+            Symbol::InvertedTriangle => 3,
+            Symbol::Square => 4,
+            Symbol::Diamond => 5,
         });
         // An interactive chart shows one value of a series at a time,
         // which no trendline fits (W141).
@@ -1745,8 +1749,7 @@ fn set_trend(this: &ChartGroups, chart: &mut Chart) {
         kind,
         show_equation: equation,
         show_r_squared: r_squared,
-        label: String::new(),
-        color: None,
+        ..style.trend.take().unwrap_or_else(|| Trendline::new(kind))
     });
 }
 
@@ -1754,10 +1757,9 @@ fn set_errors(this: &ChartGroups, chart: &mut Chart) {
     let s = this.series_index();
     let amount = error_amount(this.errors.selected(), this.error_value.value());
     let style = series_style(chart, s);
-    style.errors = amount.map(|amount| ErrorBars {
-        direction: ErrorDirection::Both,
-        amount,
-        along_x: false,
+    style.errors = amount.map(|amount| match style.errors.take() {
+        Some(errors) => ErrorBars { amount, ..errors },
+        None => ErrorBars::new(amount),
     });
 }
 
@@ -1769,21 +1771,11 @@ mod tests {
     fn grf_13_grf_14_the_menus_come_back_to_their_place() {
         for i in 0..TRENDS.len() as u32 {
             let kind = trend_kind(i, 3);
-            let line = kind.map(|kind| Trendline {
-                kind,
-                show_equation: false,
-                show_r_squared: false,
-                label: String::new(),
-                color: None,
-            });
+            let line = kind.map(Trendline::new);
             assert_eq!(trend_index(line.as_ref()), i);
         }
         for i in 0..ERRORS.len() as u32 {
-            let bars = error_amount(i, 2.0).map(|amount| ErrorBars {
-                direction: ErrorDirection::Both,
-                amount,
-                along_x: false,
-            });
+            let bars = error_amount(i, 2.0).map(ErrorBars::new);
             assert_eq!(error_index(bars.as_ref()).0, i);
         }
         assert_eq!(KINDS.len(), ChartKind::ALL.len());

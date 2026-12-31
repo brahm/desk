@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use desk_table::{Num, Rgba};
+use desk_table::{Border, Length, LineEnd, LineStyle, Num, Rgba, Shadow};
 
 /// What a chart draws (GRF-01).
 #[derive(
@@ -118,10 +118,10 @@ impl ChartKind {
         matches!(self, Self::Bar | Self::StackedBar)
     }
 
-    /// Whether the kind has error bars and trendlines: the 2D charts
-    /// other than pie; trendlines only when not stacked (GRF-13, GRF-14).
+    /// Whether the kind takes error bars: those of values along an axis
+    /// (GRF-13).
     pub fn has_error_bars(self) -> bool {
-        !self.is_round() && !matches!(self, Self::Radar | Self::Bubble)
+        !self.is_round() && self != Self::Radar
     }
 
     /// Whether the kind takes trendlines (GRF-14).
@@ -427,6 +427,86 @@ pub fn darker(c: Rgba) -> Rgba {
     }
 }
 
+/// The shadow of new lines, bars and points.
+pub const DEFAULT_SHADOW: Shadow = Shadow {
+    angle: 315,
+    offset: Length::from_millipoints(2_830),
+    blur: Length::from_points(3),
+    opacity: 38,
+    color: Rgba::BLACK,
+};
+
+fn default_shadow() -> Shadow {
+    DEFAULT_SHADOW
+}
+
+/// A line of a chart that is not of a series: a gridline, an error bar or a
+/// reference line (T121, T124, T125).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+pub struct ChartLine {
+    /// Its kind, color and width.
+    pub line: Border,
+    /// The shadow it casts, if any.
+    pub shadow: Option<Shadow>,
+}
+
+impl ChartLine {
+    /// A line with no shadow.
+    const fn new(width: u32, color: Rgba, style: LineStyle) -> Self {
+        let line = Border {
+            width,
+            color,
+            style,
+        };
+        Self { line, shadow: None }
+    }
+
+    /// The major gridlines and the radial lines of a new chart.
+    pub const GRID: Self = Self::new(500, Rgba::rgb(0xd0, 0xd0, 0xd0), LineStyle::Solid);
+    /// Its minor gridlines.
+    pub const MINOR_GRID: Self = Self::new(500, Rgba::rgb(0xd0, 0xd0, 0xd0), LineStyle::Dashed);
+    /// The radial lines of a new radar chart.
+    pub const RADIAL: Self = Self::new(500, Rgba::rgb(0x77, 0x76, 0x7b), LineStyle::Solid);
+    /// Its error bars.
+    pub const ERROR_BAR: Self = Self::new(750, Rgba::rgb(0x24, 0x1f, 0x31), LineStyle::Solid);
+    /// Its reference lines.
+    pub const REFERENCE: Self = Self::new(1_000, Rgba::rgb(0x5e, 0x5c, 0x64), LineStyle::Dashed);
+}
+
+fn grid() -> ChartLine {
+    ChartLine::GRID
+}
+
+fn minor_grid() -> ChartLine {
+    ChartLine::MINOR_GRID
+}
+
+fn radial() -> ChartLine {
+    ChartLine::RADIAL
+}
+
+fn error_bar() -> ChartLine {
+    ChartLine::ERROR_BAR
+}
+
+fn reference() -> ChartLine {
+    ChartLine::REFERENCE
+}
+
+/// Where the tick marks of an axis are (T121).
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
+)]
+pub enum TickPlace {
+    /// From the edge of the plot into it.
+    Inside,
+    /// Half in the plot and half out of it.
+    Centered,
+    /// From the edge of the plot outward.
+    #[default]
+    Outside,
+}
+
 /// The mark of the points of a line or a scatter chart (GRF-17).
 #[derive(
     Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
@@ -443,6 +523,8 @@ pub enum Symbol {
     Square,
     /// A diamond.
     Diamond,
+    /// A triangle that points down.
+    InvertedTriangle,
 }
 
 /// Where the value labels of a series sit (GRF-12).
@@ -580,8 +662,34 @@ pub struct ErrorBars {
     pub direction: ErrorDirection,
     /// How long they are.
     pub amount: ErrorAmount,
-    /// For a scatter chart: whether they go along x rather than y.
+    /// Always false: `x_errors` of a series has the ones along x. No Desk
+    /// wrote it true, so there is nothing to read from it, but an older one
+    /// does not read a chart without it.
+    #[serde(default)]
     pub along_x: bool,
+    /// Their line.
+    #[serde(default = "error_bar")]
+    pub line: ChartLine,
+    /// What each end of a bar ends in.
+    #[serde(default = "bar_end")]
+    pub ends: LineEnd,
+}
+
+fn bar_end() -> LineEnd {
+    LineEnd::Bar
+}
+
+impl ErrorBars {
+    /// Error bars both ways, as long as an amount, with the look of new ones.
+    pub fn new(amount: ErrorAmount) -> Self {
+        Self {
+            direction: ErrorDirection::Both,
+            amount,
+            along_x: false,
+            line: ChartLine::ERROR_BAR,
+            ends: LineEnd::Bar,
+        }
+    }
 }
 
 /// The kind of a trendline (GRF-14).
@@ -614,6 +722,39 @@ pub struct Trendline {
     pub label: String,
     /// Its color; none for that of the series.
     pub color: Option<Rgba>,
+    /// Its width, in thousandths of a point.
+    #[serde(default = "trend_width")]
+    pub width: u32,
+    /// How it is drawn.
+    #[serde(default = "trend_style")]
+    pub style: LineStyle,
+    /// The shadow it casts, if any.
+    #[serde(default)]
+    pub shadow: Option<Shadow>,
+}
+
+fn trend_width() -> u32 {
+    1_000
+}
+
+fn trend_style() -> LineStyle {
+    LineStyle::Dashed
+}
+
+impl Trendline {
+    /// A trendline with nothing written beside it, with the look of new ones.
+    pub fn new(kind: TrendKind) -> Self {
+        Self {
+            kind,
+            show_equation: false,
+            show_r_squared: false,
+            label: String::new(),
+            color: None,
+            width: trend_width(),
+            style: trend_style(),
+            shadow: None,
+        }
+    }
 }
 
 /// The look of a series (GRF-11, GRF-12, GRF-16, GRF-17).
@@ -626,16 +767,28 @@ pub struct SeriesStyle {
     /// The outline: width in thousandths of a point and color; none for
     /// no outline.
     pub stroke: Option<(u32, Rgba)>,
+    /// How the outline is drawn.
+    #[serde(default)]
+    pub stroke_style: LineStyle,
     /// Whether it casts a shadow.
     pub shadow: bool,
+    /// The shadow it casts.
+    #[serde(default = "default_shadow")]
+    pub shadow_look: Shadow,
     /// The mark of its points.
     pub symbol: Symbol,
     /// The size of the mark, in points.
     pub symbol_size: u8,
+    /// The outline of the mark, if it has one.
+    #[serde(default = "symbol_stroke")]
+    pub symbol_stroke: Option<Border>,
     /// Whether the line between points is a curve.
     pub curved: bool,
     /// The width of its line, in thousandths of a point.
     pub line_width: u32,
+    /// How its line is drawn.
+    #[serde(default)]
+    pub line_style: LineStyle,
     /// For a scatter chart: the color of the points, apart from the line
     /// (GRF-18); none for that of the fill.
     pub point_color: Option<Rgba>,
@@ -643,8 +796,11 @@ pub struct SeriesStyle {
     pub connect: bool,
     /// The value labels.
     pub labels: ValueLabels,
-    /// The error bars.
+    /// The error bars, along the values.
     pub errors: Option<ErrorBars>,
+    /// For a scatter or a bubble chart: the error bars along x.
+    #[serde(default)]
+    pub x_errors: Option<ErrorBars>,
     /// The trendline.
     pub trend: Option<Trendline>,
     /// What it draws in a mixed or 2-axis chart.
@@ -654,6 +810,10 @@ pub struct SeriesStyle {
     pub explode: u8,
 }
 
+fn symbol_stroke() -> Option<Border> {
+    Some(Border::solid(750, Rgba::WHITE))
+}
+
 impl SeriesStyle {
     /// The look of the nth series of a new chart.
     pub fn nth(n: usize) -> Self {
@@ -661,15 +821,20 @@ impl SeriesStyle {
             fill: Collection::Default.fill(n),
             opacity: 100,
             stroke: None,
+            stroke_style: LineStyle::Solid,
             shadow: false,
+            shadow_look: DEFAULT_SHADOW,
             symbol: Symbol::Circle,
             symbol_size: 6,
+            symbol_stroke: symbol_stroke(),
             curved: false,
             line_width: 2_000,
+            line_style: LineStyle::Solid,
             point_color: None,
             connect: false,
             labels: ValueLabels::default(),
             errors: None,
+            x_errors: None,
             trend: None,
             kind: if n == 0 {
                 SeriesKind::Column
@@ -678,6 +843,11 @@ impl SeriesStyle {
             },
             explode: 0,
         }
+    }
+
+    /// The shadow it casts, if any.
+    pub fn cast(&self) -> Option<Shadow> {
+        self.shadow.then_some(self.shadow_look)
     }
 
     /// The main color of the fill.
@@ -736,6 +906,15 @@ pub struct ValueAxis {
     /// New in W4: files written before take none.
     #[serde(default)]
     pub reference_lines: Vec<ReferenceLine>,
+    /// The look of the major gridlines.
+    #[serde(default = "grid")]
+    pub grid: ChartLine,
+    /// The look of the minor gridlines.
+    #[serde(default = "minor_grid")]
+    pub minor_grid: ChartLine,
+    /// Where the tick marks are.
+    #[serde(default)]
+    pub tick_place: TickPlace,
     /// How many minor gridlines go between two major ones, as Minor
     /// Steps of the Axis tab of Pages 15.4 (B-087), from 1 to 9. New in
     /// W5: files written before take 1, the line halfway they had.
@@ -799,6 +978,9 @@ pub struct ReferenceLine {
     pub show_name: bool,
     /// Whether the value shows, as the labels of the axis write it.
     pub show_value: bool,
+    /// Its line.
+    #[serde(default = "reference")]
+    pub line: ChartLine,
 }
 
 impl Default for ValueAxis {
@@ -817,6 +999,9 @@ impl Default for ValueAxis {
             scale: Scale::Linear,
             number: NumberStyle::default(),
             reference_lines: Vec::new(),
+            grid: ChartLine::GRID,
+            minor_grid: ChartLine::MINOR_GRID,
+            tick_place: TickPlace::Outside,
             minor_steps: 1,
             label_angle: 0,
         }
@@ -845,6 +1030,16 @@ pub struct CategoryAxis {
     /// files written before take 0.
     #[serde(default)]
     pub label_angle: i16,
+    /// The look of the gridlines.
+    #[serde(default = "grid")]
+    pub grid: ChartLine,
+    /// Where the tick marks are.
+    #[serde(default)]
+    pub tick_place: TickPlace,
+    /// The look of the radial lines of a radar chart, which show with the
+    /// line of the axis.
+    #[serde(default = "radial")]
+    pub radial: ChartLine,
 }
 
 impl Default for CategoryAxis {
@@ -858,6 +1053,9 @@ impl Default for CategoryAxis {
             line: true,
             title: None,
             label_angle: 0,
+            grid: ChartLine::GRID,
+            tick_place: TickPlace::Outside,
+            radial: ChartLine::RADIAL,
         }
     }
 }
@@ -1533,9 +1731,17 @@ impl Chart {
             s.labels = fresh.labels;
             s.labels.text = text;
             s.stroke = fresh.stroke;
+            s.stroke_style = fresh.stroke_style;
             s.shadow = fresh.shadow;
+            s.shadow_look = fresh.shadow_look;
             s.symbol = fresh.symbol;
             s.symbol_size = fresh.symbol_size;
+            s.symbol_stroke = fresh.symbol_stroke;
+            s.line_style = fresh.line_style;
+            // Only a scatter and a bubble chart have error bars along x.
+            if !kind.has_x_values() {
+                s.x_errors = None;
+            }
             if !kind.has_trendlines() {
                 s.trend = None;
             }
@@ -1643,8 +1849,21 @@ mod tests {
     fn w141_the_new_kinds_are_flat_and_keep_what_they_draw() {
         for kind in [ChartKind::Donut, ChartKind::Radar, ChartKind::Bubble] {
             assert!(!kind.has_3d(), "{kind:?}");
-            assert!(!kind.has_error_bars(), "{kind:?}");
+            let bubble = kind == ChartKind::Bubble;
+            assert_eq!(kind.has_error_bars(), bubble, "{kind:?}");
         }
+        // The error bars that a bubble chart keeps from a scatter chart are
+        // those that its pane shows (GRF-13).
+        let mut points = Chart::new(ChartKind::Scatter);
+        let bars = ErrorBars::new(ErrorAmount::Fixed(Num(5.0)));
+        points.series[0].errors = Some(bars.clone());
+        points.series[0].x_errors = Some(bars);
+        points.set_kind(ChartKind::Bubble);
+        let kept = &points.series[0];
+        assert!(kept.errors.is_some() && kept.x_errors.is_some());
+        points.set_kind(ChartKind::Radar);
+        let kept = &points.series[0];
+        assert!(kept.errors.is_none() && kept.x_errors.is_none());
         assert!(ChartKind::Bubble.has_trendlines());
         assert!(!ChartKind::Donut.has_trendlines());
         let mut chart = Chart::new(ChartKind::Pie);
@@ -1672,6 +1891,7 @@ mod tests {
             name: "Goal".into(),
             show_name: true,
             show_value: false,
+            line: ChartLine::REFERENCE,
         });
         let json = serde_json::to_value(&chart).unwrap();
         let back: Chart = serde_json::from_value(json.clone()).unwrap();
@@ -1821,5 +2041,72 @@ mod tests {
                 ChartKind::Bubble
             ]
         );
+    }
+
+    /// Every key of a tree of JSON named so, taken out.
+    fn without(value: &mut serde_json::Value, keys: &[&str]) {
+        if let Some(map) = value.as_object_mut() {
+            map.retain(|key, _| !keys.contains(&key.as_str()));
+            map.values_mut().for_each(|value| without(value, keys));
+        }
+        if let Some(list) = value.as_array_mut() {
+            list.iter_mut().for_each(|value| without(value, keys));
+        }
+    }
+
+    #[test]
+    fn t121_the_lines_are_kept_and_an_older_chart_takes_those_it_had() {
+        // B-123 AC-7. T121, T124.
+        let mut chart = Chart::new(ChartKind::Scatter);
+        let look = &mut chart.series[0];
+        look.errors = Some(ErrorBars::new(ErrorAmount::StandardError));
+        look.trend = Some(Trendline::new(TrendKind::Linear));
+        chart.value_axis.reference_lines.push(ReferenceLine {
+            kind: ReferenceKind::Median,
+            name: "Middle".into(),
+            show_name: true,
+            show_value: true,
+            line: ChartLine::REFERENCE,
+        });
+        let mut old = serde_json::to_value(&chart).unwrap();
+        without(
+            &mut old,
+            &[
+                "grid",
+                "minor_grid",
+                "radial",
+                "tick_place",
+                "line_style",
+                "stroke_style",
+                "shadow_look",
+                "symbol_stroke",
+                "x_errors",
+                "ends",
+                "width",
+            ],
+        );
+        let errors = &mut old["series"][0]["errors"];
+        errors.as_object_mut().unwrap().remove("line");
+        let trend = old["series"][0]["trend"].as_object_mut().unwrap();
+        trend.remove("style");
+        trend.remove("shadow");
+        let line = &mut old["value_axis"]["reference_lines"][0];
+        line.as_object_mut().unwrap().remove("line");
+        let back: Chart = serde_json::from_value(old).unwrap();
+        assert_eq!(back, chart);
+
+        // Changed, they come back the same.
+        let look = &mut chart.series[0];
+        look.x_errors = look.errors.take();
+        look.stroke_style = LineStyle::Dashed;
+        look.symbol = Symbol::InvertedTriangle;
+        look.symbol_stroke = None;
+        let axis = &mut chart.value_axis;
+        axis.grid.shadow = Some(DEFAULT_SHADOW);
+        axis.grid.line.style = LineStyle::Dotted;
+        axis.tick_place = TickPlace::Inside;
+        axis.reference_lines[0].line.line.width = 4_000;
+        let json = serde_json::to_string(&chart).unwrap();
+        assert_eq!(serde_json::from_str::<Chart>(&json).unwrap(), chart);
     }
 }

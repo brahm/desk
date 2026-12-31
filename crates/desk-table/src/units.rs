@@ -1,17 +1,21 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Lengths and colors.
+//! Lengths.
 
 use std::fmt;
 use std::ops::{Add, Neg, Sub};
+
+use serde::{Deserialize, Serialize};
 
 /// A length, stored as a whole number of thousandths of a point.
 ///
 /// Whole numbers keep the model comparable and hashable, so two documents
 /// with the same content are equal. A thousandth of a point is finer than
 /// any unit that the ODF or iWork files use in practice.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize,
+)]
 pub struct Length(i32);
 
 impl Length {

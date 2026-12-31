@@ -198,6 +198,90 @@ fn grf_01_grf_20_every_kind_of_chart_draws_in_2d_and_3d() {
     }
 }
 
+/// B-123 (B-123-drawing-of-charts AC-1, AC-3 and AC-4), T121, T124, T125 and
+/// S132. The lines of a chart, with their ends and their shadows, on a page,
+/// a sheet and a slide.
+#[test]
+fn b123_the_lines_of_a_chart_are_drawn_on_every_surface() {
+    use desk_model::chart::{ChartKind, ChartLine, DEFAULT_SHADOW, ErrorAmount, ErrorBars};
+    use desk_model::table::{LineStyle, Num};
+    use desk_render::Item;
+    let look = |color, style| ChartLine {
+        line: Border {
+            width: 1_500,
+            color,
+            style,
+        },
+        shadow: Some(DEFAULT_SHADOW),
+    };
+    let mut chart = Chart::new(ChartKind::Column);
+    chart.value_axis.grid = look(Rgba::rgb(0xc0, 0x1c, 0x28), LineStyle::Dotted);
+    chart.series[0].errors = Some(ErrorBars {
+        line: look(Rgba::rgb(0x26, 0xa2, 0x69), LineStyle::Solid),
+        ..ErrorBars::new(ErrorAmount::Fixed(Num(9.0)))
+    });
+    let grids = desk_model::chart::draw(&chart, 300.0, 200.0, &|t, s| t.len() as f32 * s, '.', ',');
+    let grids = grids.marks.iter().filter(|mark| {
+        matches!(
+            mark,
+            desk_model::chart::Mark::Shape {
+                shadow: Some(_),
+                ..
+            }
+        )
+    });
+    let grids = grids.count();
+    for (name, document) in [
+        ("page", Document::new_word_processing()),
+        ("sheet", Document::new_spreadsheet("Sheet 1", "Table 1")),
+        ("slide", Document::new_presentation()),
+    ] {
+        let on = document
+            .sheets()
+            .map_or(Anchor::Page(0), |sheets| Anchor::Sheet(sheets[0].id));
+        let mut editor = Editor::new(document);
+        editor
+            .edit("Chart", |edit| {
+                let mut object = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Chart(Arc::new(chart.clone())),
+                    Frame::from_pt(20.0, 20.0, 300.0, 200.0),
+                );
+                object.anchor = on;
+                object.wrap = Wrap::Through;
+                edit.add_object(object)
+            })
+            .unwrap();
+        let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
+        let page = &DisplayList::pages(&layout)[0];
+        let mut shadows = Vec::new();
+        let mut groups = vec![&page.items];
+        while let Some(items) = groups.pop() {
+            for item in items {
+                match item {
+                    Item::Group { items, .. } | Item::Tagged { items, .. } => groups.push(items),
+                    Item::CastShadow { items, offset, .. } => shadows.push((items.len(), *offset)),
+                    _ => {}
+                }
+            }
+        }
+        assert_eq!(shadows.len(), grids, "{name}");
+        // An error bar is a line and the bars at its two ends.
+        let bars = shadows.iter().filter(|(pieces, _)| *pieces == 3).count();
+        assert_eq!(bars, chart.category_count(), "{name}");
+        let (_, (right, down)) = shadows[0];
+        assert!((right - 2.0).abs() < 0.01 && (down - 2.0).abs() < 0.01);
+        if let Ok(dir) = std::env::var("DESK_SNAPSHOTS") {
+            let png = Painter::new().unwrap().thumbnail_png(page, 1200).unwrap();
+            std::fs::write(
+                std::path::Path::new(&dir).join(format!("lines-{name}.png")),
+                png,
+            )
+            .unwrap();
+        }
+    }
+}
+
 /// B-317 (B-317-text-of-cells AC-7), T093. A link over part of the text of
 /// a cell is over its letters alone, and that of the cell over all of them.
 #[test]

@@ -11,12 +11,12 @@
 //! slides, themes, transitions and builds come in later phases of Desk
 //! Slides.
 
+use crate::Length;
 use crate::document::{Container, Document, PageSetup, PagedFlow};
 use crate::error::ModelError;
 use crate::id::NodeId;
 use crate::op::Op;
 use crate::transaction::Edit;
-use crate::units::Length;
 
 /// What a slide has besides the objects on it.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]

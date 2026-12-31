@@ -19,13 +19,13 @@
 use std::cmp::Ordering;
 use std::sync::Arc;
 
+use crate::Length;
 use crate::document::{Container, Document};
 use crate::error::ModelError;
 use crate::id::NodeId;
 use crate::object::{Anchor, Frame, Object, ObjectKind, Objects};
 use crate::op::Op;
 use crate::transaction::Edit;
-use crate::units::Length;
 
 /// The width of a column of a new table on a sheet, in points, as in
 /// Numbers 16.0 (B-274).
