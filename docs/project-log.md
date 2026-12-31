@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Say what Numbers 16.0 does in the matrix of tables (B-141) (#689)
+
+##### What this changes
+
+The records of the tables now say what Numbers 16.0 does.
+
+- The matrix of tables had 20 rows that described Numbers '09 or an older plan. They now say what the readings of December and the guide of Numbers 16.0 show.
+- A comment in the code cited a row of the backlog that closed. It cites the new one.
+- Nothing changes in the apps.
+
+##### Inventory rows and decisions
+
+- B-141 closes, as the 20 rows are written.
+- B-143 closes, as the keys of the cells have tests. The Formula List that it named is T111, in phase T2.
+- B-122 closes. Its last two readings go to B-161.
+- B-351 is new: SUBTOTAL with the functions 101 to 111 leaves out the hidden rows. It goes from phase C4 to phase T2, where rows can hide.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- The checks of the project's records pass. No code changes but a comment.
+
+##### Risk of merging
+
+- None for users: records and a comment.
+
+##### Left undone
+
+- B-351 waits for phase T2, and the two readings of B-161 wait for the Mac.
+
+##### Records updated
+
+- The matrix of tables, the surveys of Numbers and Pages, the specification T074-keys-of-cells and the backlog.
+
 #### Draw a table with the pointer (B-346) (#688)
 
 ##### What this changes
