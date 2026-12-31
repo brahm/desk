@@ -1198,7 +1198,7 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
         for (s, look, name, w) in line {
             let style = chart.style(*look);
             let sy = y - swatch;
-            if drawn_as(chart, *look) == SeriesKind::Line {
+            if chart.drawn_as(*look) == SeriesKind::Line {
                 let mid = sy + swatch / 2.0;
                 let ends = [(x, mid), (x + swatch, mid)];
                 cx.shape(
@@ -1270,16 +1270,6 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
 
 /// How far the edges of the legend are from its names.
 const LEGEND_PAD: f32 = 6.0;
-
-/// What a series of a chart with axes, or of a radar, draws.
-fn drawn_as(chart: &Chart, s: usize) -> SeriesKind {
-    match chart.kind {
-        ChartKind::Mixed | ChartKind::TwoAxis => chart.style(s).kind,
-        ChartKind::Line => SeriesKind::Line,
-        ChartKind::Area | ChartKind::StackedArea => SeriesKind::Area,
-        _ => SeriesKind::Column,
-    }
-}
 
 /// The error bars of a series, if its chart shows them: one in 3D has none.
 fn shown_errors<'a>(chart: &Chart, style: &'a SeriesStyle) -> Option<&'a ErrorBars> {
@@ -1890,7 +1880,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let two_axes = chart.kind == ChartKind::TwoAxis;
     let values = series_values(chart);
     let on_y2 = |s: usize| chart.on_second_axis(s);
-    let kind_of = |s: usize| drawn_as(chart, s);
+    let kind_of = |s: usize| chart.drawn_as(s);
     let zero = !matches!(chart.kind, ChartKind::Line) || chart.value_axis.min.is_none();
     // The axes span the values of every data set (W141).
     let all = series_values(cx.full);
@@ -1995,11 +1985,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let column_series: Vec<usize> = (0..ns)
         .filter(|s| kind_of(*s) == SeriesKind::Column)
         .collect();
-    let bars = if stacked {
-        1
-    } else {
-        column_series.len().max(1)
-    };
+    let bars = chart.bars_side_by_side();
     let gap = f32::from(chart.bar_gap) / 100.0;
     let set_gap = f32::from(chart.set_gap) / 100.0;
     let bar_in = |along: f32| along / (bars as f32 + gap * (bars as f32 - 1.0) + set_gap);
@@ -5414,7 +5400,7 @@ mod tests {
             assert_eq!(chart.casts_one_shadow(), one, "{kind:?}");
             // The line of a mixed chart keeps its own, as it has no fill.
             let lines = (0..chart.series_count())
-                .filter(|s| one && drawn_as(&chart, *s) == SeriesKind::Line)
+                .filter(|s| one && chart.drawn_as(*s) == SeriesKind::Line)
                 .count();
             let expected = match one {
                 true => (lines, vec![each - lines]),

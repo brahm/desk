@@ -1765,14 +1765,21 @@ impl Chart {
         }
     }
 
-    /// Whether its series cast one shadow together (B-123): only bars, areas
-    /// and the slices of a pie can.
+    /// Whether its series can cast one shadow together (B-123): bars, areas
+    /// and the slices of a pie, in 2D.
+    pub fn can_cast_one_shadow(&self) -> bool {
+        let areas = matches!(self.kind, ChartKind::Area | ChartKind::StackedArea);
+        !self.three_d && (areas || self.kind.is_round() || self.kind.has_bars())
+    }
+
+    /// Whether its series cast one shadow together.
     pub fn casts_one_shadow(&self) -> bool {
-        match self.kind {
-            ChartKind::Pie | ChartKind::Donut => self.pie.group_shadow,
-            ChartKind::Area | ChartKind::StackedArea => self.group_shadow,
-            kind => kind.has_bars() && self.group_shadow,
-        }
+        let together = if self.kind.is_round() {
+            self.pie.group_shadow
+        } else {
+            self.group_shadow
+        };
+        together && self.can_cast_one_shadow()
     }
 
     /// Whether a series goes by the second value axis of a 2-axis chart.
@@ -2131,6 +2138,34 @@ impl Chart {
             .get(s)
             .cloned()
             .unwrap_or_else(|| SeriesStyle::nth(s))
+    }
+
+    /// The looks of all its series, to change them.
+    pub fn styles_mut(&mut self) -> &mut [SeriesStyle] {
+        let count = self.series_count();
+        for s in self.series.len()..count {
+            self.series.push(SeriesStyle::nth(s));
+        }
+        &mut self.series[..count]
+    }
+
+    /// What a series is drawn as.
+    pub fn drawn_as(&self, s: usize) -> SeriesKind {
+        match self.kind {
+            ChartKind::Mixed | ChartKind::TwoAxis => self.style(s).kind,
+            ChartKind::Line => SeriesKind::Line,
+            ChartKind::Area | ChartKind::StackedArea => SeriesKind::Area,
+            _ => SeriesKind::Column,
+        }
+    }
+
+    /// How many bars each category has side by side: one for a stack.
+    pub fn bars_side_by_side(&self) -> usize {
+        if self.kind.is_stacked() {
+            return 1;
+        }
+        let bars = (0..self.series_count()).filter(|s| self.drawn_as(*s) == SeriesKind::Column);
+        bars.count().max(1)
     }
 
     /// Gives a bubble chart with too few series for one bubble its sizes:

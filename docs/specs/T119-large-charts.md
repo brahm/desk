@@ -7,7 +7,7 @@ The seventh part of [phase C5](../phases/C5.md): a chart with many points shows
 a sample of each series, so that it is drawn at once. References: "Modify chart
 data" of the guide of Numbers 16.0, and the rows NXVI-56 and PXV-50 of the
 matrices. Row of the inventory: T119. The row Large Data Set of the Chart tab,
-which tells about the sample, waits for its picture (B-272).
+which tells about the sample, is AC-2 of [C5-chart-panes.md](C5-chart-panes.md).
 
 ## Acceptance criteria
 

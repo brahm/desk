@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Draw a sample of the points of a large chart (T119) (#701)
 * Make charts of the cells of a table, which follow them (T117) (#700)
 * Find the titles of a chart and of its axes (B-318) (#699)
 * Give a chart its look in other programs, and a pie its slices (B-352) (#698)

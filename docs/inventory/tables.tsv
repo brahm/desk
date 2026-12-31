@@ -119,7 +119,7 @@ T115	3.7 Formulas and functions	Function help	Different	15.4	D-001	In	Done	-	C4	
 T116	3.8 Charts	Types	Different	15.4	D-001	In	Started	-	C5	Eleven types in the engine and in Writer; donut, radar, bubble and interactive in Writer (W4); pivot is missing
 T117	3.8 Charts	Insert and choose data	Different	15.4	D-001	In	Started	-	C5	A new chart shows the cells selected and follows them; the mode Edit Data References waits for its picture (B-272)
 T118	3.8 Charts	Hidden data	Equal	Equal in both	-	In	Missing	-	T2	Hidden data, once rows and columns hide (T060, B-356)
-T119	3.8 Charts	Many points (downsampling)	Only 15	15.4	D-001	In	Started	-	C5	Sampling of many points (D-252); the row Large Data Set of the Chart tab waits for its picture (B-272)
+T119	3.8 Charts	Many points (downsampling)	Only 15	15.4	D-001	In	Done	-	C5	Sampling of many points (D-252)
 T120	3.8 Charts	Linked chart in Pages and Keynote	Only '09	'09, in the form of the 15	D-002	In	Missing	-	X1	Linked chart in Writer and in Slides
 T121	3.8 Charts	Title, legend, axes, gridlines, tick marks	Equal	Equal in both	-	In	Started	-	C5	Title, legend and axes in the engine and in Writer
 T122	3.8 Charts	Value labels	Different	15.4	D-001	In	Started	-	C5	Value labels of the '09; the options of the 15 are missing
