@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Give the Chart tab what each kind of chart has (T119, T130, T131) (#702)
+
+##### What this changes
+
+The Chart tab of the three apps has what each kind of chart needs, as its mockups draw it. A row that a chart cannot use is not there.
+
+- 3D Scene has the seven lights, the depth, the shape of the bars, the bevels and the two angles.
+- Radar Chart has the shape of the grid, the style and the angle.
+- Bars have rounded corners and gaps: between columns or bars, and between sets. Lines and areas in 3D have a gap between series.
+- The plot has a background of any kind of fill, and a border.
+- The shadow is of each series or of all of them together, with its color, angle, offset, blur and opacity.
+- A donut has the place of its title.
+- Large Data Set tells that a chart draws a sample of its points, and how many it has.
+
+##### Inventory rows and decisions
+
+- T119 is done. T121, T126, T129, T130, T131, S132 and S134 go on with the Axis and Series tabs.
+- 42 rows of the surveys of Pages, Numbers and Keynote now have a test of the interface.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- 8 tests of the pane. Each change runs on a page, a sheet and a slide, shows at once and is one step of the history.
+- One test goes through 16 kinds of chart, in 2D and in 3D, and compares the rows with the specification.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. The file keeps its form. Charts of an earlier Desk keep their bevels and can lose them.
+
+##### Left undone
+
+- The strip of the chart colors and the menu of the style commands come with later parts of this phase (B-123).
+
+##### Records updated
+
+- The specification of the panes, the surveys, the inventory, the plan of phase C5, both manuals, the translations in 39 languages and the list of the validated code.
+
 #### Draw a sample of the points of a large chart (T119) (#701)
 
 ##### What this changes

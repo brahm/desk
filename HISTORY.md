@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Give the Chart tab what each kind of chart has (T119, T130, T131) (#702)
 * Draw a sample of the points of a large chart (T119) (#701)
 * Make charts of the cells of a table, which follow them (T117) (#700)
 * Find the titles of a chart and of its axes (B-318) (#699)
