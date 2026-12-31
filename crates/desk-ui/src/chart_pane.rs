@@ -1136,9 +1136,9 @@ impl ChartGroups {
             }),
             (&self.lighting, "Lighting", |this, c| {
                 c.scene.lighting = match this.lighting.selected() {
-                    1 => Lighting::Strong,
-                    2 => Lighting::Flat,
-                    _ => Lighting::Soft,
+                    1 => Lighting::CenterLeft,
+                    2 => Lighting::Center,
+                    _ => Lighting::Default,
                 };
             }),
             (&self.scale, "Scale", |this, c| {
@@ -1442,9 +1442,7 @@ impl ChartGroups {
         set_entry(&self.title, chart.title.as_deref().unwrap_or_default());
         set_switch(&self.caption, editor.caption_shown());
         set_switch(&self.legend, chart.legend);
-        let bars =
-            chart.kind.has_bars() || matches!(chart.kind, ChartKind::Mixed | ChartKind::TwoAxis);
-        self.gap.set_visible(bars);
+        self.gap.set_visible(chart.kind.has_bars());
         set_spin(&self.gap, f64::from(chart.bar_gap));
         let pie = chart.kind.is_round();
         self.percentages.set_visible(pie);
@@ -1474,9 +1472,9 @@ impl ChartGroups {
         set_spin(&self.rotation_x, f64::from(chart.scene.pitch));
         set_spin(&self.rotation_y, f64::from(chart.scene.yaw));
         self.lighting.set_selected(match chart.scene.lighting {
-            Lighting::Soft => 0,
-            Lighting::Strong => 1,
-            Lighting::Flat => 2,
+            Lighting::CenterLeft => 1,
+            Lighting::Center => 2,
+            _ => 0,
         });
         set_switch(&self.bevel, chart.scene.bevel);
         // Columns and bars take a shape; pies, lines and areas none.

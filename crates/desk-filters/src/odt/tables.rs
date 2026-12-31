@@ -902,7 +902,9 @@ pub(crate) fn export_chart(chart: &Chart, width: f64, height: f64) -> odf::Chart
         horizontal: chart.kind.is_horizontal(),
         stacked: chart.kind.is_stacked(),
         three_d: chart.three_d,
-        cylinder: chart.kind.has_bars() && chart.scene.bar_shape == BarShape::Cylinder,
+        cylinder: chart.three_d
+            && chart.kind.has_bars()
+            && chart.scene.bar_shape == BarShape::Cylinder,
         categories: (0..chart.category_count())
             .map(|c| chart.category_name(c).to_owned())
             .collect(),

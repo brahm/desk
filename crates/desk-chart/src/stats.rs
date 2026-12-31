@@ -237,11 +237,12 @@ pub fn moving_average(xs: &[f64], ys: &[f64], period: u8) -> Vec<(f64, f64)> {
 }
 
 /// How far an error bar reaches above and below each value (GRF-13).
-pub fn error_lengths(amount: &ErrorAmount, values: &[f64]) -> Vec<(f64, f64)> {
-    let n = values.len() as f64;
-    let mean = values.iter().sum::<f64>() / n.max(1.0);
-    let sd = if values.len() > 1 {
-        (values.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / (n - 1.0)).sqrt()
+pub fn error_lengths(amount: &ErrorAmount, values: &[Option<f64>]) -> Vec<(f64, f64)> {
+    let has = || values.iter().flatten();
+    let n = has().count() as f64;
+    let mean = has().sum::<f64>() / n.max(1.0);
+    let sd = if n > 1.0 {
+        (has().map(|v| (v - mean).powi(2)).sum::<f64>() / (n - 1.0)).sqrt()
     } else {
         0.0
     };
@@ -251,7 +252,7 @@ pub fn error_lengths(amount: &ErrorAmount, values: &[f64]) -> Vec<(f64, f64)> {
         .map(|(i, v)| match amount {
             ErrorAmount::Fixed(f) => (f.0, f.0),
             ErrorAmount::Percent(p) => {
-                let d = (v * p.0 / 100.0).abs();
+                let d = (v.unwrap_or(0.0) * p.0 / 100.0).abs();
                 (d, d)
             }
             ErrorAmount::StandardDeviation(k) => (sd * k.0, sd * k.0),
@@ -296,9 +297,9 @@ mod tests {
 
     #[test]
     fn grf_13_error_bars() {
-        let v = [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0];
+        let v = [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0].map(Some);
         assert_eq!(
-            error_lengths(&ErrorAmount::Percent(Num(50.0)), &[4.0])[0],
+            error_lengths(&ErrorAmount::Percent(Num(50.0)), &[Some(4.0)])[0],
             (2.0, 2.0)
         );
         let sd = error_lengths(&ErrorAmount::StandardDeviation(Num(1.0)), &v)[0].0;

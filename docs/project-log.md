@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Lead from the slices of a pie to their labels, and turn a radar (B-123) (#696)
+
+##### What this changes
+
+The pie, the donut and the radar have the options of Numbers 16.0. The panes that change them come in part 3 of phase C5.
+
+- Lines lead from the slices to labels outside them, straight or with an elbow. The labels stay inside the frame of the chart.
+- The title of a donut can be in its hole.
+- A radar draws areas, lines or both. It turns by an angle, its lines can be curved, and its radial lines can go past the grid.
+- Both axes of a radar have tick marks.
+
+##### Inventory rows and decisions
+
+- B-123, AC-18 to AC-20 of its specification. T128 and T130 stay open until their panes exist.
+
+##### Decisions assumed
+
+- D-247: the look of a new line, how the labels line up, and the measures of the radar.
+
+##### How it was tested
+
+- A donut with no value over zero keeps its title, over the chart. The review of this pull request found the fault.
+- Tests of the drawing look at the lines to the labels, the title in the hole and the radar with each style, an angle and longer radial lines.
+- A test draws a pie, a donut and a radar on a page, a sheet and a slide. Its pictures were looked at.
+- The unit and widget tests of the workspace pass with this change and the ones before it. So do the UI scenarios of tables, narrow windows and window menus. The fuzz targets build.
+
+##### Risk of merging
+
+- Low. A chart that does not use the options is drawn as before, but for the tick marks of a radar.
+
+##### Left undone
+
+- No pane changes these options yet. That is part 3 of phase C5.
+
+##### Records updated
+
+- The specification B-123-drawing-of-charts and D-247.
+
 #### Write the numbers of a chart in the formats of cells (B-123) (#695)
 
 ##### What this changes

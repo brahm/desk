@@ -95,7 +95,12 @@ impl ChartKind {
     pub fn has_bars(self) -> bool {
         matches!(
             self,
-            Self::Column | Self::StackedColumn | Self::Bar | Self::StackedBar
+            Self::Column
+                | Self::StackedColumn
+                | Self::Bar
+                | Self::StackedBar
+                | Self::Mixed
+                | Self::TwoAxis
         )
     }
 
@@ -931,6 +936,10 @@ pub struct SeriesStyle {
     /// How its line is drawn.
     #[serde(default)]
     pub line_style: LineStyle,
+    /// For a 2-axis chart: whether it goes by the second value axis; none
+    /// for every other series, as a new chart has them.
+    #[serde(default)]
+    pub second_axis: Option<bool>,
     /// For a scatter chart: the color of the points, apart from the line
     /// (GRF-18); none for that of the fill.
     pub point_color: Option<Rgba>,
@@ -972,6 +981,7 @@ impl SeriesStyle {
             curved: false,
             line_width: 2_000,
             line_style: LineStyle::Solid,
+            second_axis: None,
             point_color: None,
             connect: false,
             labels: ValueLabels {
@@ -1226,13 +1236,26 @@ impl Default for CategoryAxis {
     Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
 )]
 pub enum Lighting {
-    /// Soft light from above.
+    /// Light from above: the top lighter and the side darker. An older file
+    /// has the names that the first lights had.
     #[default]
-    Soft,
+    #[serde(rename = "Soft")]
+    Default,
+    /// The same, half as strong.
+    SoftLight,
+    /// Light that fills the shades: the top lighter, and the side hardly
+    /// darker.
+    SoftFill,
+    /// Light from the front, the same on every face.
+    #[serde(rename = "Flat")]
+    Center,
+    /// Light from the right.
+    CenterRight,
     /// Strong light from the left.
-    Strong,
-    /// Flat: the sides as dark as the front.
-    Flat,
+    #[serde(rename = "Strong")]
+    CenterLeft,
+    /// Light from above on faces that shine.
+    Glossy,
 }
 
 /// The scene of a 3D chart (GRF-20).
@@ -1274,7 +1297,7 @@ impl Default for Scene {
             yaw: 20,
             pitch: 15,
             depth: 100,
-            lighting: Lighting::Soft,
+            lighting: Lighting::Default,
             bevel: false,
             bar_shape: BarShape::Rectangle,
         }
@@ -1339,6 +1362,24 @@ pub enum RadarStyle {
     /// Both.
     #[default]
     AreaAndLine,
+}
+
+fn series_gap() -> u16 {
+    50
+}
+
+/// The place and the look of the legend of a chart (T121).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+pub struct LegendLook {
+    /// Its left, its top, its width and its height from the top left corner
+    /// of the chart; none for over the plot, which then has less room.
+    pub frame: Option<[Length; 4]>,
+    /// What fills it.
+    pub fill: Option<CellFill>,
+    /// The line around it.
+    pub stroke: Option<Border>,
+    /// The shadow it casts.
+    pub shadow: Option<Shadow>,
 }
 
 /// The options of a radar chart (T130), beside
@@ -1498,6 +1539,13 @@ pub struct Chart {
     /// polygons (W141).
     #[serde(default)]
     pub radar_circular: bool,
+    /// How far one series of a line or an area chart in 3D is from the next,
+    /// in percent of how deep each is.
+    #[serde(default = "series_gap")]
+    pub series_gap: u16,
+    /// The place and the look of the legend.
+    #[serde(default)]
+    pub legend_look: LegendLook,
     /// The other options of a radar chart.
     #[serde(default)]
     pub radar: RadarOptions,
@@ -1673,6 +1721,8 @@ impl Chart {
             summary: None,
             bubble: BubbleOptions::default(),
             radar_circular: false,
+            series_gap: series_gap(),
+            legend_look: LegendLook::default(),
             radar: RadarOptions::default(),
             interactive: None,
             part_text: PartText::default(),
@@ -1689,7 +1739,13 @@ impl Chart {
         }
     }
 
-    /// The pictures that fill its background and its series, in order. The
+    /// Whether a series goes by the second value axis of a 2-axis chart.
+    pub fn on_second_axis(&self, s: usize) -> bool {
+        self.kind == ChartKind::TwoAxis && self.style(s).second_axis.unwrap_or(s % 2 == 1)
+    }
+
+    /// The pictures that fill its background, its series and its legend, in
+    /// order. The
     /// chart of a file does not have them, for each is a part of the file of
     /// its own.
     pub fn pictures(&self) -> impl Iterator<Item = &Picture> {
@@ -1697,7 +1753,8 @@ impl Chart {
             SeriesFill::Fill(fill) => Some(fill),
             _ => None,
         });
-        let fills = self.background.iter().chain(series);
+        let legend = self.legend_look.fill.iter();
+        let fills = self.background.iter().chain(series).chain(legend);
         fills.filter_map(|fill| match fill {
             CellFill::Image { picture, .. } => Some(picture),
             _ => None,
@@ -1724,6 +1781,10 @@ impl Chart {
             {
                 style.fill = Collection::Default.fill(i);
             }
+        }
+        let legend = &mut self.legend_look.fill;
+        if legend.as_mut().is_some_and(|fill| !keeps(fill)) {
+            *legend = None;
         }
     }
 
@@ -2435,14 +2496,15 @@ mod tests {
         let image: CellFill = serde_json::from_str(image).unwrap();
         let mut chart = Chart::new(ChartKind::Column);
         chart.background = Some(image.clone());
-        chart.series[1].fill = SeriesFill::Fill(image);
-        assert_eq!(chart.pictures().count(), 2);
+        chart.series[1].fill = SeriesFill::Fill(image.clone());
+        chart.legend_look.fill = Some(image);
+        assert_eq!(chart.pictures().count(), 3);
         let mut asked = Vec::new();
         chart.read_pictures(|at| {
             asked.push(at);
             None
         });
-        assert_eq!(asked, [0, 1]);
+        assert_eq!(asked, [0, 1, 2]);
         assert_eq!(chart, Chart::new(ChartKind::Column));
     }
 }

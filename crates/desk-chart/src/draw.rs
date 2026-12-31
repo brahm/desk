@@ -920,7 +920,7 @@ pub fn draw(
         );
         top += tall * 0.6;
     }
-    if chart.legend && chart.series_count() > 0 {
+    if chart.legend && chart.series_count() > 0 && chart.legend_look.frame.is_none() {
         top = legend(&mut cx, left, right, top + 2.0);
     }
     let area = (left, top + 4.0, right - left, bottom - top - 4.0);
@@ -932,6 +932,13 @@ pub fn draw(
         ChartKind::Scatter | ChartKind::Bubble => scatter(&mut cx, area),
         ChartKind::Radar => radar(&mut cx, area),
         _ => cartesian(&mut cx, area),
+    }
+    if let Some([x, y, w, _]) = chart.legend_look.frame
+        && chart.legend
+        && chart.series_count() > 0
+    {
+        let [x, y, w] = [x, y, w].map(|v| v.to_pt() as f32);
+        legend(&mut cx, x, x + w, y);
     }
     // The category of a part is that of the whole chart.
     if let Some(c) = shown {
@@ -950,7 +957,7 @@ pub fn draw(
 /// value, are left out.
 fn data_set_errors(one: &mut Chart, full: &Chart, c: usize) {
     use crate::model::ErrorAmount;
-    let fixed = |amount: &ErrorAmount, values: &[f64], i: usize| {
+    let fixed = |amount: &ErrorAmount, values: &[Option<f64>], i: usize| {
         let (p, m) = stats::error_lengths(amount, values)
             .get(i)
             .copied()
@@ -970,11 +977,11 @@ fn data_set_errors(one: &mut Chart, full: &Chart, c: usize) {
             };
             let own = series_style_mut(one, ps.y);
             if let (Some(errors), Some(own)) = (&style.errors, own.errors.as_mut()) {
-                let along: Vec<f64> = pts.iter().map(|q| q.1).collect();
+                let along: Vec<_> = pts.iter().map(|q| Some(q.1)).collect();
                 own.amount = fixed(&errors.amount, &along, i);
             }
             if let (Some(errors), Some(own)) = (&style.x_errors, own.x_errors.as_mut()) {
-                let along: Vec<f64> = pts.iter().map(|q| q.0).collect();
+                let along: Vec<_> = pts.iter().map(|q| Some(q.0)).collect();
                 own.amount = fixed(&errors.amount, &along, i);
             }
         }
@@ -985,8 +992,8 @@ fn data_set_errors(one: &mut Chart, full: &Chart, c: usize) {
         let Some(errors) = &style.errors else {
             continue;
         };
-        let values: Vec<f64> = (0..full.category_count())
-            .map(|k| full.value(s, k).unwrap_or(0.0))
+        let values: Vec<_> = (0..full.category_count())
+            .map(|k| full.value(s, k))
             .collect();
         let amount = fixed(&errors.amount, &values, c);
         if let Some(e) = series_style_mut(one, s).errors.as_mut() {
@@ -1169,22 +1176,39 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
             l.push(e);
         }
     }
+    // Its own frame is as high as it says, or as its lines need.
+    let (first, count) = (cx.out.marks.len(), lines.len() as f32);
+    let mut edges = (f32::MAX, f32::MIN);
     let mut y = top;
     for line in lines {
         let total: f32 =
             line.iter().map(|e| e.3).sum::<f32>() + gap * line.len().saturating_sub(1) as f32;
         let mut x = (left + right - total) / 2.0;
+        edges = (edges.0.min(x), edges.1.max(x + total));
         y += tall * 1.2;
         for (s, look, name, w) in line {
             let style = chart.style(*look);
             let sy = y - swatch;
-            cx.shape(
-                rect(x, sy, swatch, swatch),
-                Some(style.fill.clone()),
-                None,
-                1.0,
-                None,
-            );
+            if drawn_as(chart, *look) == SeriesKind::Line {
+                let mid = sy + swatch / 2.0;
+                let ends = [(x, mid), (x + swatch, mid)];
+                cx.shape(
+                    polyline(&ends, false),
+                    None,
+                    Some(line_of(&style)),
+                    1.0,
+                    None,
+                );
+                if !chart.three_d {
+                    let mut mark = style.clone();
+                    mark.symbol_size = mark.symbol_size.min(swatch as u8);
+                    mark.shadow = false;
+                    symbol(cx, &mark, style.symbol, x + swatch / 2.0, mid);
+                }
+            } else {
+                let fill = Some(style.fill.clone());
+                cx.shape(rect(x, sy, swatch, swatch), fill, None, 1.0, None);
+            }
             cx.out.hits.push(Hit {
                 series: *s,
                 category: None,
@@ -1203,7 +1227,55 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
             x += w + gap;
         }
     }
-    y + tall * 0.4
+    let end = y + tall * 0.4;
+    let look = &chart.legend_look;
+    let (x, y, w, h) = match look.frame {
+        Some([_, _, _, h]) => {
+            let own = count * tall * 1.2 + tall * 0.4;
+            (left, top, right - left, own.max(h.to_pt() as f32))
+        }
+        None => (
+            edges.0 - LEGEND_PAD,
+            top,
+            edges.1 - edges.0 + 2.0 * LEGEND_PAD,
+            end - top,
+        ),
+    };
+    let stroke = look.stroke.map(|line| {
+        let width = line.width as f32 / 1000.0;
+        (width, line.color, line.style.dashes(width))
+    });
+    if look.fill.is_some() || stroke.is_some() {
+        let behind = Mark::Shape {
+            path: rect(x, y, w, h),
+            fill: look.fill.clone().map(SeriesFill::Fill),
+            stroke,
+            opacity: 1.0,
+            shadow: look.shadow,
+            ends: NO_ENDS,
+        };
+        cx.out.marks.insert(first, behind);
+    }
+    end
+}
+
+/// How far the edges of the legend are from its names.
+const LEGEND_PAD: f32 = 6.0;
+
+/// What a series of a chart with axes, or of a radar, draws.
+fn drawn_as(chart: &Chart, s: usize) -> SeriesKind {
+    match chart.kind {
+        ChartKind::Mixed | ChartKind::TwoAxis => chart.style(s).kind,
+        ChartKind::Line => SeriesKind::Line,
+        ChartKind::Area | ChartKind::StackedArea => SeriesKind::Area,
+        _ => SeriesKind::Column,
+    }
+}
+
+/// The error bars of a series, if its chart shows them: one in 3D has none.
+fn shown_errors<'a>(chart: &Chart, style: &'a SeriesStyle) -> Option<&'a ErrorBars> {
+    let shows = chart.kind.has_error_bars() && !chart.three_d;
+    style.errors.as_ref().filter(|_| shows)
 }
 
 /// The values of each series in each category, stacked or as they are;
@@ -1267,12 +1339,11 @@ fn axis_extent(
             }
             // Room for error bars.
             let style = chart.style(s);
-            if let Some(e) = &style.errors {
-                let vals: Vec<f64> = row.iter().map(|v| v.unwrap_or(0.0)).collect();
-                for (i, (p, m)) in stats::error_lengths(&e.amount, &vals).iter().enumerate() {
-                    if row[i].is_some() {
-                        hi = hi.max(vals[i] + p);
-                        lo = lo.min(vals[i] - m);
+            if let Some(e) = shown_errors(chart, &style) {
+                for (v, (p, m)) in row.iter().zip(stats::error_lengths(&e.amount, row)) {
+                    if let Some(v) = v {
+                        hi = hi.max(v + p);
+                        lo = lo.min(v - m);
                     }
                 }
             }
@@ -1299,10 +1370,54 @@ fn depth_offset(chart: &Chart, bar: f32) -> (f32, f32) {
     )
 }
 
-/// A box with its depth, as the bars of 3D charts: the front, the top
-/// and the side, lit as the scene says.
+/// How the top and the side of what a chart in 3D draws change its color.
 type Shades = (fn(Rgba) -> Rgba, fn(Rgba) -> Rgba);
 
+/// The faces of a chart in 3D in the light of its scene (T129).
+fn faces(chart: &Chart) -> Shades {
+    /// A color halfway to a changed one.
+    fn half(c: Rgba, changed: Rgba) -> Rgba {
+        let mix = |a: u8, b: u8| ((u16::from(a) + u16::from(b)) / 2) as u8;
+        Rgba {
+            a: c.a,
+            ..Rgba::rgb(
+                mix(c.r, changed.r),
+                mix(c.g, changed.g),
+                mix(c.b, changed.b),
+            )
+        }
+    }
+    match chart.scene.lighting {
+        Lighting::Default => (lighter, darker),
+        Lighting::SoftLight => (|c| half(c, lighter(c)), |c| half(c, darker(c))),
+        Lighting::SoftFill => (lighter, |c| half(c, half(c, darker(c)))),
+        Lighting::Center => (|c| c, |c| c),
+        Lighting::CenterRight => (|c| half(c, lighter(c)), lighter),
+        Lighting::CenterLeft => (lighter, |c| darker(darker(c))),
+        Lighting::Glossy => (|c| lighter(lighter(c)), darker),
+    }
+}
+
+/// The light on the front of a bar that shines, along it.
+fn shine(cx: &mut Ctx<'_>, (x, y, w, h): (f32, f32, f32, f32)) {
+    if cx.chart.scene.lighting == Lighting::Glossy {
+        let band = if cx.chart.kind.is_horizontal() {
+            rect(x, y + h * 0.15, w, h * 0.25)
+        } else {
+            rect(x + w * 0.15, y, w * 0.25, h)
+        };
+        cx.shape(band, Some(SeriesFill::Color(SHINE)), None, 1.0, None);
+    }
+}
+
+/// The light on what shines.
+const SHINE: Rgba = Rgba {
+    a: 90,
+    ..Rgba::WHITE
+};
+
+/// A box with its depth, as the bars of 3D charts: the front, the top
+/// and the side, lit as the scene says.
 #[allow(clippy::too_many_arguments)]
 fn prism(
     cx: &mut Ctx<'_>,
@@ -1317,11 +1432,7 @@ fn prism(
 ) {
     let fill = &style.fill;
     let opacity = f32::from(style.opacity) / 100.0;
-    let (top_shade, side_shade): Shades = match cx.chart.scene.lighting {
-        Lighting::Soft => (lighter, darker),
-        Lighting::Strong => (lighter, |c| darker(darker(c))),
-        Lighting::Flat => (|c| c, |c| c),
-    };
+    let (top_shade, side_shade) = faces(cx.chart);
     cx.shape(
         polygon(&[
             (x, y),
@@ -1353,6 +1464,7 @@ fn prism(
         opacity,
         style.cast(),
     );
+    shine(cx, (x, y, w, h));
     // Beveled edges: the front catches the light on its top and left and
     // falls in shadow on its bottom and right (W145).
     if cx.chart.scene.bevel && w > 2.0 && h > 2.0 {
@@ -1460,11 +1572,7 @@ fn cylinder(
 ) {
     let fill = &style.fill;
     let opacity = f32::from(style.opacity) / 100.0;
-    let (end_shade, side_shade): Shades = match cx.chart.scene.lighting {
-        Lighting::Soft => (lighter, darker),
-        Lighting::Strong => (lighter, |c| darker(darker(c))),
-        Lighting::Flat => (|c| c, |c| c),
-    };
+    let (end_shade, side_shade) = faces(cx.chart);
     // The ends are ellipses across the length, as wide as the bar and
     // its depth together.
     let (body, shaded, end) = if horizontal {
@@ -1520,6 +1628,8 @@ fn cylinder(
         opacity * 0.6,
         None,
     );
+    // On the round of the body, which is behind the front of a box.
+    shine(cx, (x + d.0 / 2.0, y + d.1 / 2.0, w, h));
     cx.shape(
         end,
         Some(shade(fill, end_shade)),
@@ -1756,20 +1866,9 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let nc = chart.category_count().max(1);
     let horizontal = chart.kind.is_horizontal();
     let two_axes = chart.kind == ChartKind::TwoAxis;
-    let mixed = matches!(chart.kind, ChartKind::Mixed | ChartKind::TwoAxis);
     let values = series_values(chart);
-    let on_y2 = |s: usize| two_axes && s % 2 == 1;
-    let kind_of = |s: usize| -> SeriesKind {
-        if mixed {
-            chart.style(s).kind
-        } else {
-            match chart.kind {
-                ChartKind::Line => SeriesKind::Line,
-                ChartKind::Area | ChartKind::StackedArea => SeriesKind::Area,
-                _ => SeriesKind::Column,
-            }
-        }
-    };
+    let on_y2 = |s: usize| chart.on_second_axis(s);
+    let kind_of = |s: usize| drawn_as(chart, s);
     let zero = !matches!(chart.kind, ChartKind::Line) || chart.value_axis.min.is_none();
     // The axes span the values of every data set (W141).
     let all = series_values(cx.full);
@@ -2149,7 +2248,27 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             axis_label(cx, part, at, cat_side, name.clone(), foot_angle);
         }
     }
-    let d = depth_offset(chart, bar);
+    // The ribbons and the areas of a chart in 3D are one behind the other,
+    // the last series at the front.
+    let ribbons = chart.three_d && matches!(chart.kind, ChartKind::Line | ChartKind::Area);
+    let series_gap = f32::from(chart.series_gap) / 100.0;
+    let d = if ribbons {
+        let deep = ns.max(1) as f32;
+        let whole = deep + series_gap * (deep - 1.0);
+        (d.0 / whole, d.1 / whole)
+    } else if chart.kind == ChartKind::StackedArea {
+        d
+    } else {
+        depth_offset(chart, bar)
+    };
+    let lane = |s: usize| {
+        let behind = if ribbons {
+            (ns - 1 - s) as f32 * (1.0 + series_gap)
+        } else {
+            0.0
+        };
+        (d.0 * behind, d.1 * behind)
+    };
     let mut pos_stack = vec![0.0f64; nc];
     let mut neg_stack = vec![0.0f64; nc];
     // The series at the outer end of each stack, above and below the axis,
@@ -2190,6 +2309,9 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 &r1
             };
             let opacity = f32::from(style.opacity) / 100.0;
+            let errors = shown_errors(chart, &style).map_or(Vec::new(), |errors| {
+                stats::error_lengths(&errors.amount, &values[s])
+            });
             match pass {
                 SeriesKind::Column => {
                     let k = column_series.iter().position(|x| *x == s).unwrap_or(0);
@@ -2253,8 +2375,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         error_bar(
                             cx,
                             &style,
-                            &values[s],
-                            c,
+                            (to, errors.get(c)),
                             r,
                             &pos,
                             if horizontal {
@@ -2300,11 +2421,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         continue;
                     }
                     let to_xy = |c: usize, v: f64| -> (f32, f32) {
-                        if horizontal {
-                            (pos(r, v), cat_center(c))
-                        } else {
-                            (cat_center(c), pos(r, v))
-                        }
+                        // Lines and areas are never drawn sideways.
+                        (cat_center(c) + lane(s).0, pos(r, v) + lane(s).1)
                     };
                     if pass == SeriesKind::Area {
                         let stacked_area = chart.kind == ChartKind::StackedArea;
@@ -2335,7 +2453,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                 poly.iter().map(|p| (p.0 + d.0, p.1 + d.1)).collect();
                             cx.shape(
                                 polygon(&back),
-                                Some(shade(&style.fill, darker)),
+                                Some(shade(&style.fill, faces(chart).1)),
                                 None,
                                 opacity,
                                 None,
@@ -2349,7 +2467,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                 ];
                                 cx.shape(
                                     polygon(&quad),
-                                    Some(shade(&style.fill, lighter)),
+                                    Some(shade(&style.fill, faces(chart).0)),
                                     None,
                                     opacity,
                                     None,
@@ -2378,9 +2496,9 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             category: None,
                             rect: (minx, miny, maxx - minx, maxy - miny),
                         });
-                        for (c, _) in &pts {
-                            let across = cat_center(*c);
-                            error_bar(cx, &style, &values[s], *c, r, &pos, across, horizontal);
+                        for (c, v) in &pts {
+                            let end = (*v, errors.get(*c));
+                            error_bar(cx, &style, end, r, &pos, cat_center(*c), horizontal);
                         }
                         if style.labels.show {
                             for (i, (_, v)) in pts.iter().enumerate() {
@@ -2412,9 +2530,13 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                     (win[1].0 + d.0, win[1].1 + d.1),
                                     (win[0].0 + d.0, win[0].1 + d.1),
                                 ];
+                                // Where it goes down it faces the right, as
+                                // the side of a bar.
+                                let (top, side) = faces(chart);
+                                let face = if win[1].1 > win[0].1 { side } else { top };
                                 cx.shape(
                                     polygon(&quad),
-                                    Some(shade(&style.fill, lighter)),
+                                    Some(shade(&style.fill, face)),
                                     None,
                                     opacity,
                                     None,
@@ -2441,8 +2563,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             error_bar(
                                 cx,
                                 &style,
-                                &values[s],
-                                *c,
+                                (*v, errors.get(*c)),
                                 r,
                                 &pos,
                                 if horizontal { xy[i].1 } else { xy[i].0 },
@@ -2613,8 +2734,7 @@ pub fn value_axis_values(chart: &Chart) -> Vec<f64> {
         return chart_points(chart).iter().flatten().map(|p| p.1).collect();
     }
     let values = series_values(chart);
-    let two_axes = chart.kind == ChartKind::TwoAxis;
-    shown_values(chart, &values, |s| !(two_axes && s % 2 == 1))
+    shown_values(chart, &values, |s| !chart.on_second_axis(s))
 }
 
 /// The reference lines of an axis across the plot (W144): dashed, from
@@ -2729,22 +2849,16 @@ fn reach(errors: &ErrorBars, v: f64, (up, down): (f64, f64)) -> (f64, f64) {
 fn error_bar(
     cx: &mut Ctx<'_>,
     style: &SeriesStyle,
-    row: &[Option<f64>],
-    c: usize,
+    (v, length): (f64, Option<&(f64, f64)>),
     r: &Range,
     pos: &dyn Fn(&Range, f64) -> f32,
     across: f32,
     horizontal: bool,
 ) {
-    let Some(errors) = &style.errors else { return };
-    // A chart in 3D has none.
-    if !cx.chart.kind.has_error_bars() || cx.chart.three_d {
+    let (Some(errors), Some(length)) = (&style.errors, length) else {
         return;
-    }
-    let vals: Vec<f64> = row.iter().map(|v| v.unwrap_or(0.0)).collect();
-    let lengths = stats::error_lengths(&errors.amount, &vals);
-    let Some(v) = row[c] else { return };
-    let (lo, hi) = reach(errors, v, lengths[c]);
+    };
+    let (lo, hi) = reach(errors, v, *length);
     let (a, b) = (pos(r, lo), pos(r, hi));
     let (a, b) = if horizontal {
         ((a, across), (b, across))
@@ -3073,6 +3187,18 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 r(*b).total_cmp(&r(*a))
             });
         }
+        let errors: Vec<_> = [(&style.x_errors, true), (&style.errors, false)]
+            .into_iter()
+            .filter_map(|(errors, along_x)| {
+                let errors: &ErrorBars = errors.as_ref()?;
+                let along: Vec<_> = pts
+                    .iter()
+                    .map(|q| Some(if along_x { q.0 } else { q.1 }))
+                    .collect();
+                let lengths = stats::error_lengths(&errors.amount, &along);
+                Some((errors, lengths, along_x))
+            })
+            .collect();
         for i in order {
             let (x, y) = xy[i];
             let color = style.point_color.unwrap_or(style.color());
@@ -3104,20 +3230,15 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     rect: (x - 4.0, y - 4.0, 8.0, 8.0),
                 });
             }
-            for (errors, along_x) in [(&style.x_errors, true), (&style.errors, false)] {
-                let Some(errors) = errors else { continue };
-                let along: Vec<f64> = pts
-                    .iter()
-                    .map(|q| if along_x { q.0 } else { q.1 })
-                    .collect();
-                let length = stats::error_lengths(&errors.amount, &along)[i];
-                let (lo, hi) = reach(errors, along[i], length);
-                let (a, b) = if along_x {
+            for (errors, lengths, along_x) in &errors {
+                let v = if *along_x { pts[i].0 } else { pts[i].1 };
+                let (lo, hi) = reach(errors, v, lengths[i]);
+                let (a, b) = if *along_x {
                     ((px(lo), y), (px(hi), y))
                 } else {
                     ((x, py(lo)), (x, py(hi)))
                 };
-                cx.error_line(errors, a, b, along_x);
+                cx.error_line(errors, a, b, *along_x);
             }
             let mut own = style.labels.clone();
             let mut lines = Vec::new();
@@ -3465,7 +3586,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 side.extend(front.iter().rev().map(|p| (p.0, p.1 + thickness)));
                 cx.shape(
                     polygon(&side),
-                    Some(shade(&style.fill, darker)),
+                    Some(shade(&style.fill, faces(chart).1)),
                     None,
                     f32::from(style.opacity) / 100.0,
                     None,
@@ -3516,6 +3637,19 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
     }
     cx.one_shadow(first);
+    if three_d && chart.scene.lighting == Lighting::Glossy {
+        let (at, round) = (
+            (ccx - r * 0.25, ccy - r * tilt * 0.3),
+            (r * 0.5, r * tilt * 0.4),
+        );
+        cx.shape(
+            ellipse(at, round),
+            Some(SeriesFill::Color(SHINE)),
+            None,
+            0.7,
+            None,
+        );
+    }
     slice_labels(cx, &labels, &label_lines, leader, (ccx, r, reach, tilt));
     if chart.kind == ChartKind::Donut
         && chart.pie.title_in_middle
@@ -4188,7 +4322,7 @@ mod tests {
         );
         let sd = stats::error_lengths(
             &ErrorAmount::StandardDeviation(Num(1.0)),
-            &[55.0, 43.0, 70.0, 58.0],
+            &[55.0, 43.0, 70.0, 58.0].map(Some),
         )[0];
         assert!(sd.0 > 1.0);
         assert_eq!(
@@ -5112,6 +5246,7 @@ mod tests {
     fn t126_the_lines_of_a_series_are_dashed_and_its_symbols_outlined() {
         // B-123 AC-5. T126.
         let mut chart = Chart::new(ChartKind::Line);
+        chart.legend = false;
         let look = &mut chart.series[0];
         look.fill = SeriesFill::Color(RED);
         look.line_style = LineStyle::Dashed;
@@ -5210,21 +5345,21 @@ mod tests {
             for style in &mut chart.series {
                 style.fill = fill.clone();
             }
-            let line = matches!(kind, ChartKind::Line | ChartKind::Scatter);
             let shapes = filled(&chart)
                 .iter()
                 .filter(|(own, _)| *own == fill)
                 .count();
             // The legend has it, and so do the shapes, but for a point, which
-            // has its color.
-            assert!(
-                shapes > if line { 0 } else { chart.series.len() },
-                "{kind:?}"
-            );
+            // has its color, and a line, which has it in the legend too.
+            match kind {
+                ChartKind::Line => assert_eq!(shapes, 0),
+                ChartKind::Scatter => assert!(shapes > 0),
+                _ => assert!(shapes > chart.series.len(), "{kind:?}"),
+            }
             chart.three_d = kind.has_3d();
             let side = shade(&fill, darker);
             let sides = filled(&chart).iter().any(|(own, _)| *own == side);
-            assert_eq!(sides, kind.has_3d() && !line, "{kind:?}");
+            assert_eq!(sides, kind.has_3d(), "{kind:?}");
         }
     }
 
@@ -5264,7 +5399,14 @@ mod tests {
                 ChartKind::Pie | ChartKind::Donut | ChartKind::Area | ChartKind::StackedArea
             ) || kind.has_bars();
             assert_eq!(chart.casts_one_shadow(), one, "{kind:?}");
-            let expected = if one { (0, vec![each]) } else { (each, vec![]) };
+            // The line of a mixed chart keeps its own, as it has no fill.
+            let lines = (0..chart.series_count())
+                .filter(|s| one && drawn_as(&chart, *s) == SeriesKind::Line)
+                .count();
+            let expected = match one {
+                true => (lines, vec![each - lines]),
+                false => (each, vec![]),
+            };
             assert_eq!(own(&chart), expected, "{kind:?}");
             // An error bar has a shadow of its own all the same.
             if one && kind.has_error_bars() {
@@ -5276,7 +5418,7 @@ mod tests {
                     },
                     ..ErrorBars::new(ErrorAmount::Fixed(Num(5.0)))
                 });
-                assert_eq!(own(&chart), (count, vec![each]), "{kind:?}");
+                assert_eq!(own(&chart), (lines + count, vec![each - lines]), "{kind:?}");
             }
         }
     }
@@ -5495,6 +5637,23 @@ mod tests {
     }
 
     #[test]
+    fn t124_the_error_bars_of_a_stack_are_at_the_ends_of_its_parts() {
+        // B-123 AC-3. T124.
+        let mut chart = Chart::new(ChartKind::StackedColumn);
+        chart.series[1].errors = Some(ErrorBars {
+            line: look(RED),
+            ..ErrorBars::new(ErrorAmount::Fixed(Num(4.0)))
+        });
+        let bars = ruled(&chart, RED);
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
+        for (c, bar) in bars.iter().enumerate() {
+            let ys = points(&bar.0);
+            let middle = (ys[0].1 + ys[1].1) / 2.0;
+            assert!((middle - hit(&d, 1, c).1).abs() < 0.01, "{c}");
+        }
+    }
+
+    #[test]
     fn t124_error_bars_and_trendlines_are_of_charts_in_2d() {
         // B-123 AC-15. T124: an area has them too, and a stack of areas has
         // not.
@@ -5520,6 +5679,13 @@ mod tests {
             if kind.has_3d() {
                 chart.three_d = true;
                 assert_eq!(count(&chart), (0, 0), "{kind:?}");
+                // They take no room of the axis either.
+                let tall = |chart: &Chart| draw(chart, 300.0, 200.0, &rough_width, &comma()).hits;
+                let mut plain = chart.clone();
+                let far = ErrorBars::new(ErrorAmount::Fixed(Num(5000.0)));
+                chart.series[y].errors = Some(far);
+                plain.series[y].errors = None;
+                assert_eq!(tall(&chart), tall(&plain), "{kind:?}");
                 // Nor are there marks at its points.
                 chart.series[y].symbol = Symbol::Diamond;
                 chart.series[y].point_color = Some(TEAL);
@@ -5788,5 +5954,161 @@ mod tests {
         assert_eq!(ticks(&chart), none + chart.category_count());
         chart.value_axis.ticks = true;
         assert!(ticks(&chart) > none + chart.category_count());
+    }
+
+    #[test]
+    fn t116_a_series_of_a_2_axis_chart_goes_by_either_axis() {
+        // B-123 AC-21. T116: at first every other one, as in an older file.
+        let mut chart = Chart::new(ChartKind::TwoAxis);
+        let sides = |chart: &Chart| {
+            (0..chart.series_count())
+                .map(|s| chart.on_second_axis(s))
+                .collect::<Vec<_>>()
+        };
+        assert!(sides(&chart).starts_with(&[false, true]));
+        let top = |chart: &Chart, s: usize| {
+            hit(&draw(chart, 400.0, 300.0, &rough_width, &comma()), s, 0).1
+        };
+        chart.series[0].kind = SeriesKind::Column;
+        chart.data.set(0, 0, Some(10.0));
+        chart.data.set(1, 0, Some(1000.0));
+        let before = top(&chart, 0);
+        chart.series[0].second_axis = Some(true);
+        assert!(sides(&chart).starts_with(&[true, true]));
+        // Beside a thousand, ten is next to nothing.
+        assert!(top(&chart, 0) > before + 5.0);
+        chart.series[1].second_axis = Some(false);
+        assert!(sides(&chart).starts_with(&[true, false]));
+        chart.kind = ChartKind::Mixed;
+        assert!(sides(&chart).iter().all(|second| !second));
+    }
+
+    #[test]
+    fn t130_the_bars_of_mixed_and_2_axis_charts_have_round_corners() {
+        // B-123 AC-21. T130.
+        for kind in ChartKind::ALL {
+            let mut chart = Chart::new(kind);
+            chart.corner_radius = 40;
+            chart.legend = false;
+            for style in &mut chart.series {
+                (style.kind, style.symbol) = (SeriesKind::Column, Symbol::None);
+            }
+            let curved = draw(&chart, 300.0, 200.0, &rough_width, &comma())
+                .marks
+                .iter()
+                .any(|m| {
+                    matches!(m, Mark::Shape { path, fill: Some(_), .. }
+                        if path.iter().any(|op| matches!(op, PathOp::Curve(..))))
+                });
+            let points = matches!(kind, ChartKind::Scatter | ChartKind::Bubble);
+            assert_eq!(curved, kind.has_bars() || points, "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn t129_the_scene_of_a_chart_in_3d_has_seven_lights() {
+        // B-123 AC-22. T129, S134.
+        let lights = [
+            Lighting::Default,
+            Lighting::SoftLight,
+            Lighting::SoftFill,
+            Lighting::Center,
+            Lighting::CenterRight,
+            Lighting::CenterLeft,
+            Lighting::Glossy,
+        ];
+        for kind in ChartKind::ALL.into_iter().filter(|kind| kind.has_3d()) {
+            let mut seen: Vec<Vec<SeriesFill>> = Vec::new();
+            for light in lights {
+                let mut chart = Chart::new(kind);
+                chart.three_d = true;
+                chart.legend = false;
+                chart.scene.lighting = light;
+                let fills: Vec<_> = filled(&chart).into_iter().map(|(fill, _)| fill).collect();
+                assert!(!seen.contains(&fills), "{kind:?} {light:?}");
+                seen.push(fills);
+            }
+        }
+        // An older file has the first three names.
+        for (old, light) in [
+            ("Soft", Lighting::Default),
+            ("Strong", Lighting::CenterLeft),
+            ("Flat", Lighting::Center),
+        ] {
+            let read: Lighting = serde_json::from_str(&format!("\"{old}\"")).unwrap();
+            assert_eq!(read, light);
+        }
+    }
+
+    #[test]
+    fn t129_the_series_of_lines_and_areas_in_3d_are_apart() {
+        // B-123 AC-22. T129, S134.
+        for kind in [ChartKind::Line, ChartKind::Area] {
+            let mut chart = Chart::new(kind);
+            chart.three_d = true;
+            // The same values, so that only the depth sets them apart.
+            for c in 0..chart.category_count() {
+                chart.data.set(1, c, chart.value(0, c));
+            }
+            let apart = |chart: &Chart| {
+                let d = draw(chart, 300.0, 200.0, &rough_width, &comma());
+                let at = |s: usize| {
+                    let mut own = d.hits.iter().filter(|h| h.series == s);
+                    own.next_back().map(|h| (h.rect.0, h.rect.1)).unwrap()
+                };
+                (at(0).0 - at(1).0, at(1).1 - at(0).1)
+            };
+            let near = apart(&chart);
+            assert!(near.0 > 0.0 && near.1 > 0.0, "{kind:?} {near:?}");
+            chart.series_gap = 0;
+            let next = apart(&chart);
+            assert!(next.0 < near.0 && next.0 > 0.0, "{kind:?} {next:?}");
+        }
+    }
+
+    #[test]
+    fn t121_the_legend_has_a_place_and_a_look() {
+        // B-123 AC-23. T121.
+        let mut chart = Chart::new(ChartKind::Column);
+        let name = chart.series_name(0).to_owned();
+        let over = find(&chart, &name);
+        let plot = |chart: &Chart| hit(&draw(chart, 400.0, 300.0, &rough_width, &comma()), 0, 3).1;
+        let under = plot(&chart);
+        chart.legend_look.frame = Some([20, 240, 200, 50].map(desk_table::Length::from_points));
+        chart.legend_look.fill = Some(CellFill::Color(TEAL));
+        chart.legend_look.stroke = Some(look(RED).line);
+        chart.legend_look.shadow = Some(DEFAULT_SHADOW);
+        let placed = find(&chart, &name);
+        assert!(over.1 < 40.0 && placed.1 > 240.0 && placed.0 < 220.0);
+        // The plot takes the room it had.
+        assert!(plot(&chart) < under - 5.0);
+        let d = drawn(&chart);
+        let behind = d.iter().find_map(|m| match m {
+            Mark::Shape {
+                path,
+                fill: Some(SeriesFill::Fill(CellFill::Color(TEAL))),
+                stroke: Some((_, RED, _)),
+                shadow: Some(_),
+                ..
+            } => Some(points(path)),
+            _ => None,
+        });
+        let corners = behind.unwrap();
+        assert_eq!(corners[0], (20.0, 240.0));
+        assert_eq!(corners[2], (220.0, 290.0));
+        // Over the plot, its look goes around its names.
+        chart.legend_look.frame = None;
+        assert!(find(&chart, &name) == over);
+        assert_eq!(
+            filled(&chart).iter().filter(|(_, s)| s.is_some()).count(),
+            1
+        );
+        // The name of a line has the line and its mark.
+        let mut chart = Chart::new(ChartKind::Line);
+        chart.series[0].fill = SeriesFill::Color(TEAL);
+        let line = chart.style(0).line_width;
+        let with = ruled(&chart, TEAL);
+        assert_eq!(with.len(), 2);
+        assert!(with.iter().all(|l| l.1.0 == line as f32 / 1000.0));
     }
 }
