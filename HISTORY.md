@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Sort the rows of a table by a column (T095) (#685)
 * Paste objects in the cells of a table (T082) (#684)
 * Go through the cells of a table by the keys of each app (T074, T076) (#683)
 * Copy, paste and move cells with their formulas and look (T079, T080) (#682)

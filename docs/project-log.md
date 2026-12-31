@@ -4348,6 +4348,48 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-31
+
+#### Sort the rows of a table by a column (T095) (#685)
+
+##### What this changes
+
+Sort Ascending and Sort Descending work on a sheet, a slide and a page as the guides of Numbers and Keynote say.
+
+- The rows go by the column of the cell selected. With cells of several rows selected, only those rows change.
+- Numbers come first, then texts, then true and false, and empty cells at the end. A letter with an accent comes with the one without it: before, "Água" went after "Zebra".
+- Cells merged in one row go along with it. Before, the merge stayed behind and joined other cells.
+- Both commands are off where merged cells cross the rows to order, as in iWork.
+- SORT, SORTBY, the signs of comparison and the rules of highlighting put texts in the same order.
+
+##### Inventory rows and decisions
+
+- T095 is done.
+- NS-1293 stays planned: the rules of sorting by several columns are T096, in phase T3.
+
+##### Decisions assumed
+
+- D-240: the guides do not say where a letter with an accent goes. The order is one for every language. The lines of the table stay where they are, and a formula takes its relative references along with its row.
+
+##### How it was tested
+
+- A test sorts a table on a page, a sheet and a slide, with Undo and Redo, and looks at where the commands are off.
+- Four tests cover the order of the guide, the accents, the merged cells, the functions and the rules of highlighting.
+- The unit and widget tests of the workspace pass, the fuzz targets build, and so do the UI scenarios of tables, narrow windows and window menus.
+
+##### Risk of merging
+
+- Low. A formula that compares texts with accents by "<" or ">" can give another result than before. Whether two texts are equal changes only for the same letter written with one character or with two.
+
+##### Left undone
+
+- What Numbers does with a formula that points to another row waits for a reading on the Mac.
+- Languages that give a letter with an accent a place of its own, as Swedish does, get the common order. A comment in the code names the limit.
+
+##### Records updated
+
+- The specification T095-sort-by-a-column, the inventory, the surveys of the three apps and D-240. The crate icu_normalizer, which the workspace had already, enters desk-formula.
+
 ### 2026-12-30
 
 #### Paste objects in the cells of a table (T082) (#684)
