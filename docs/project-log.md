@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Set the series of a chart in 3D apart, and place its legend (B-123) (#697)
+
+##### What this changes
+
+Mixed charts, charts in 3D and the legend have the options of Numbers 16.0. This ends part 2 of phase C5, the drawing. The panes come in part 3.
+
+- Each series of a 2-axis chart goes by either value axis. The bars of mixed and 2-axis charts can have round corners.
+- A scene in 3D has seven lights in place of three.
+- The series of lines and areas in 3D stand one behind the other.
+- The legend can have a frame of its own anywhere in the chart, with a fill, a line and a shadow. The name of a line has the line and its mark beside it.
+- Error bars by standard deviation no longer count an empty cell as zero, and a large chart with them draws faster.
+
+##### Inventory rows and decisions
+
+- B-123, AC-21 to AC-23 of its specification. T116, T121, T129, T130 and S134 stay open until their panes exist.
+- T123, T125 and T130 go from missing to started, as the changes of this part draw them.
+
+##### Decisions assumed
+
+- D-248: how strong each light is, the order of the series in depth and how the frame of the legend behaves.
+
+##### How it was tested
+
+- Tests of the drawing look at the two axes, the corners, the seven lights, the depth of lines and areas, and the legend in a place of its own.
+- A test draws three charts on a page, a sheet and a slide. Its pictures were looked at.
+- A test checks that error bars take no room in a chart in 3D.
+- The unit and widget tests of the workspace pass with this change and the ones before it. So do the UI scenarios of tables, narrow windows and window menus. The fuzz targets build.
+- Clippy of Rust 1.101 passes on the tree of this change.
+
+##### Risk of merging
+
+- Medium. Lines and areas in 3D look different, as they were all in one place before. The three lights of an older file keep their look.
+
+##### Left undone
+
+- No pane changes these options yet. That is part 3 of phase C5, which also names the seven lights in every language.
+- Moving the legend with the pointer and the keys is part 5 of phase C5.
+
+##### Records updated
+
+- The specification B-123-drawing-of-charts, the inventory and D-248.
+
 #### Lead from the slices of a pie to their labels, and turn a radar (B-123) (#696)
 
 ##### What this changes
