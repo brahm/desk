@@ -53,6 +53,12 @@ pub enum Context {
     Legend,
     /// Labels of a chart.
     ChartLabels,
+    /// The error bars of a series of a chart.
+    ErrorBars,
+    /// The trendline of a series of a chart.
+    Trendline,
+    /// A reference line of a chart.
+    ReferenceLine,
     /// An equation (W104).
     Equation,
     /// An equation in the line of a text, which is formatted with it.
@@ -164,7 +170,10 @@ impl Context {
             | Self::Segment
             | Self::ChartTitle
             | Self::Legend
-            | Self::ChartLabels => tr("Chart"),
+            | Self::ChartLabels
+            | Self::ErrorBars
+            | Self::Trendline
+            | Self::ReferenceLine => tr("Chart"),
             Self::Equation | Self::EquationInText => tr("Equation"),
             Self::Gallery => tr("Image Gallery"),
             Self::Drawing => tr("Drawing"),
@@ -923,6 +932,9 @@ mod tests {
             Context::ChartTitle,
             Context::Legend,
             Context::ChartLabels,
+            Context::ErrorBars,
+            Context::Trendline,
+            Context::ReferenceLine,
             Context::Equation,
             Context::EquationInText,
             Context::Gallery,

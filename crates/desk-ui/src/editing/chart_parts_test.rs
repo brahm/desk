@@ -5,7 +5,9 @@
 //! sheet and on a slide (T121, C5-chart-panes AC-57 and AC-58).
 
 use desk_model::chart::{AxisId, Chart, ChartKind, ChartLine, ChartPart, Element};
-use desk_model::chart::{ReferenceKind, ReferenceLine};
+use desk_model::chart::{
+    ErrorAmount, ErrorBars, ReferenceKind, ReferenceLine, TrendKind, Trendline,
+};
 use desk_model::{Length, NodeId};
 use gtk::gdk::{Key, ModifierType};
 
@@ -223,6 +225,88 @@ fn t121_a_click_chooses_the_labels_of_a_part() {
                 }
                 editor.select_objects(vec![id]);
                 editor.delete_objects();
+            }
+        });
+    });
+}
+
+/// A column chart whose first series has error bars and a trendline, with two
+/// reference lines.
+fn rule(chart: &mut Chart) {
+    let line = |kind| ReferenceLine {
+        kind,
+        name: String::new(),
+        show_name: false,
+        show_value: false,
+        line: ChartLine::REFERENCE,
+        text: None,
+    };
+    let lines = [ReferenceKind::Minimum, ReferenceKind::Average];
+    chart.value_axis.reference_lines = lines.map(line).to_vec();
+    let style = &mut chart.styles_mut()[0];
+    style.errors = Some(ErrorBars::new(ErrorAmount::Percent(
+        desk_model::table::Num(20.0),
+    )));
+    style.trend = Some(Trendline::new(TrendKind::Linear));
+}
+
+/// C5-chart-panes AC-64. T124, T125.
+#[test]
+fn t124_t125_a_click_chooses_a_line_over_the_series() {
+    let parts = [
+        Element::ErrorBars(0, false),
+        Element::Trendline(0),
+        Element::Reference(AxisId::Value, 0),
+    ];
+    crate::with_gtk(move || {
+        on_every_surface(|editor, surface| {
+            let id = put(editor, ChartKind::Column);
+            editor.change_chart("Lines", rule);
+            let outlines = |part| {
+                let state = editor.state.borrow();
+                let (page, placed) = find(&state.layout, id).unwrap();
+                let all = placed.chart.as_ref().unwrap().outlines(part);
+                let on_page = |(x, y): &(f32, f32)| placed.to_page(*x, *y);
+                let all = all.iter().map(|(points, _)| points.iter().map(on_page));
+                (page, all.map(Iterator::collect).collect::<Vec<Vec<_>>>())
+            };
+            for part in parts {
+                let said = format!("{surface}: {part:?}");
+                let (page, lines) = outlines(part);
+                // A press near the end of a line, where nothing covers it.
+                let end = *lines[0].last().unwrap();
+                let press = |presses| {
+                    click(editor, in_window(editor, page, end), presses, NONE);
+                };
+                editor.select_objects(vec![id]);
+                press(1);
+                assert_eq!(editor.chosen_elements(), [part], "{said}");
+                editor.select_objects(Vec::new());
+                press(2);
+                assert_eq!(editor.chosen_elements(), [part], "{said}");
+
+                // Two round handles stand on the ends of each.
+                let own = editor.view.object_marks();
+                let own: Vec<_> = own.into_iter().filter(|mark| mark.round).collect();
+                assert_eq!(own.len(), lines.len(), "{said}");
+                for (mark, line) in own.iter().zip(&lines) {
+                    let ends = [line[0], line[line.len() - 1]];
+                    let ends = ends.map(|(x, y)| (f64::from(x), f64::from(y)));
+                    assert_eq!(mark.handles, ends, "{said}");
+                }
+
+                // Delete takes it away, and does not choose the next one.
+                let before = editor.document();
+                assert!(editor.object_key(Key::Delete, NONE), "{said}");
+                assert!(editor.chosen_elements().is_empty(), "{said}");
+                assert!(outlines(part) != (page, lines), "{said}");
+                editor.undo();
+                assert_eq!(editor.document(), before, "{said}");
+                // Escape goes back to the whole chart.
+                editor.choose_elements(&[part]);
+                assert!(editor.object_key(Key::Escape, NONE), "{said}");
+                assert!(editor.chosen_elements().is_empty(), "{said}");
+                assert_eq!(editor.selected_objects(), [id], "{said}");
             }
         });
     });

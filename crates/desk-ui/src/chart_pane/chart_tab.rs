@@ -382,12 +382,8 @@ fn background(controls: &Rc<Controls>) -> rows::Group {
     );
     controls.line(
         &group,
-        [
-            n_("Border Line"),
-            n_("Border Color"),
-            n_("Border Width"),
-            n_("None"),
-        ],
+        [n_("Border Line"), n_("Border Color"), n_("Border Width")],
+        Some(n_("None")),
         n_("Borders"),
         |chart| has_border(chart).then_some(chart.border),
         |chart, change| chart.border = change.of(chart.border, BORDER),

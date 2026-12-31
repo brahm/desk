@@ -844,7 +844,7 @@ mod tests {
             assert!(!pane.ready_strokes.button().get_visible());
             pane.line_styles.choose("Long Dashes");
             pane.end.choose("Open Circle");
-            pane.start.choose("Bar");
+            pane.start.choose("Crossbar");
             let stroke = look().stroke.unwrap();
             assert_eq!(stroke.style, BorderStyle::LongDashed);
             assert_eq!(

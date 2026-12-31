@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-27 05:12+0000\n"
+"POT-Creation-Date: 2026-12-27 06:07+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Latvian\n"
@@ -49,7 +49,7 @@ msgstr "Balts"
 #: crates/desk-tables/src/inspector.rs:132
 #: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:189
 #: crates/desk-tables/src/main.rs:199 crates/desk-ui/src/formatting.rs:479
-#: crates/desk-ui/src/inspector.rs:173 crates/desk-ui/src/inspector.rs:212
+#: crates/desk-ui/src/inspector.rs:185 crates/desk-ui/src/inspector.rs:224
 #: crates/desk-ui/src/links.rs:105 crates/desk-writer/src/main.rs:234
 msgid "Sheet"
 msgstr "Lapa"
@@ -58,7 +58,7 @@ msgstr "Lapa"
 #: crates/desk-tables/src/main.rs:189 crates/desk-tables/src/main.rs:199
 #: crates/desk-ui/src/editing/sheets.rs:65
 #: crates/desk-ui/src/editing/tables.rs:499
-#: crates/desk-ui/src/formatting.rs:509 crates/desk-ui/src/inspector.rs:156
+#: crates/desk-ui/src/formatting.rs:509 crates/desk-ui/src/inspector.rs:164
 #: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:148
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
 msgid "Table"
@@ -125,9 +125,9 @@ msgid "Rename Sheet"
 msgstr "Pārdēvēt lapu"
 
 #: crates/desk-tables/src/area.rs:506 crates/desk-tables/src/inspector.rs:129
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:341
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:726
-#: crates/desk-ui/src/chart_pane/series_tab.rs:848
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:350
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:739
+#: crates/desk-ui/src/chart_pane/series_tab.rs:866
 #: crates/desk-ui/src/custom_format.rs:446 crates/desk-ui/src/properties.rs:63
 #: crates/desk-ui/src/styles_drawer.rs:589
 #: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:128
@@ -249,7 +249,7 @@ msgid "Show only the rows that match rules."
 msgstr "Rādīt tikai rindas, kas atbilst noteikumiem."
 
 #: crates/desk-tables/src/inspector.rs:104
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:567
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:579
 #: crates/desk-ui/src/export_dialog.rs:361
 #: crates/desk-ui/src/functions_pane.rs:110
 #: crates/desk-ui/src/shape_popover.rs:121
@@ -271,7 +271,7 @@ msgstr "Diagrammas"
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
 #: crates/desk-ui/src/formatting.rs:339 crates/desk-ui/src/formatting.rs:556
-#: crates/desk-ui/src/inspector.rs:213 crates/desk-ui/src/links.rs:102
+#: crates/desk-ui/src/inspector.rs:225 crates/desk-ui/src/links.rs:102
 #: crates/desk-ui/src/links_pane.rs:711 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
@@ -591,21 +591,21 @@ msgstr "Summa"
 
 #: crates/desk-tables/src/results.rs:26
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:32
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:622
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:634
 msgid "Average"
 msgstr "Vidējais"
 
 #: crates/desk-tables/src/results.rs:27
 #: crates/desk-ui/src/cell_format_pane.rs:488
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:34
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:395
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:404
 msgid "Minimum"
 msgstr "Minimums"
 
 #: crates/desk-tables/src/results.rs:28
 #: crates/desk-ui/src/cell_format_pane.rs:489
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:35
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:398
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:407
 msgid "Maximum"
 msgstr "Maksimums"
 
@@ -678,20 +678,21 @@ msgstr "Ātrie aprēķini"
 msgid "Choose the Functions"
 msgstr "Izvēlēties funkcijas"
 
-#: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:135
-#: crates/desk-ui/src/editing/chart_parts.rs:193
+#: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:148
+#: crates/desk-ui/src/editing/chart_parts.rs:301
 #: crates/desk-ui/src/formatting.rs:979 crates/desk-ui/src/formatting.rs:1014
-#: crates/desk-ui/src/inspector.rs:164 crates/desk-ui/src/window/header.rs:99
+#: crates/desk-ui/src/formatting.rs:1041 crates/desk-ui/src/formatting.rs:1062
+#: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "Diagramma"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/arrange_pane.rs:286
-#: crates/desk-ui/src/inspector.rs:155
+#: crates/desk-ui/src/inspector.rs:163
 msgctxt "inspector title"
 msgid "Group"
 msgstr "Grupa"
 
-#: crates/desk-ui/src/access.rs:41 crates/desk-ui/src/inspector.rs:151
+#: crates/desk-ui/src/access.rs:41 crates/desk-ui/src/inspector.rs:159
 #: crates/desk-ui/src/objects_pane.rs:64
 #: crates/desk-ui/src/window/header.rs:112
 msgid "Text Box"
@@ -794,16 +795,16 @@ msgstr "Dažādas vērtības"
 
 #: crates/desk-ui/src/arrange_pane.rs:116
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:257
-#: crates/desk-ui/src/chart_pane/series_tab.rs:772
-#: crates/desk-ui/src/chart_pane/series_tab.rs:785
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:113
+#: crates/desk-ui/src/chart_pane/series_tab.rs:790
+#: crates/desk-ui/src/chart_pane/series_tab.rs:803
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:114
 msgid "Straight"
 msgstr "Taisna"
 
 #: crates/desk-ui/src/arrange_pane.rs:117
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:258
-#: crates/desk-ui/src/chart_pane/series_tab.rs:772
-#: crates/desk-ui/src/chart_pane/series_tab.rs:785
+#: crates/desk-ui/src/chart_pane/series_tab.rs:790
+#: crates/desk-ui/src/chart_pane/series_tab.rs:803
 msgid "Curved"
 msgstr "Izliekta"
 
@@ -812,13 +813,13 @@ msgid "Corner"
 msgstr "Stūraina"
 
 #: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:37
-#: crates/desk-ui/src/formatting.rs:1023 crates/desk-ui/src/inspector.rs:170
+#: crates/desk-ui/src/formatting.rs:1023 crates/desk-ui/src/inspector.rs:182
 #: crates/desk-ui/src/window.rs:4650
 msgid "Arrange"
 msgstr "Izkārtot"
 
 #: crates/desk-ui/src/arrange_pane.rs:265
-#: crates/desk-ui/src/chart_pane/series_tab.rs:827
+#: crates/desk-ui/src/chart_pane/series_tab.rs:845
 msgid "Order"
 msgstr "Secība"
 
@@ -859,17 +860,17 @@ msgid "Metrics"
 msgstr "Izmēri"
 
 #: crates/desk-ui/src/arrange_pane.rs:326
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:215
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:217
 msgid "X"
 msgstr "X"
 
 #: crates/desk-ui/src/arrange_pane.rs:327
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:216
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:218
 msgid "Y"
 msgstr "Y"
 
 #: crates/desk-ui/src/arrange_pane.rs:328
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:214
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:216
 #: crates/desk-ui/src/drawing_bar.rs:89
 msgid "Width"
 msgstr "Platums"
@@ -922,7 +923,7 @@ msgstr "Izmērs, kādā tas tika izveidots"
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:237
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:244
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:282
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:194
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:196
 #: crates/desk-ui/src/undo_names.rs:356
 msgid "Rotate"
 msgstr "Pagriezt"
@@ -959,7 +960,7 @@ msgstr "Pārvietojas kopā ar tekstu kā rakstzīme"
 #: crates/desk-ui/src/arrange_pane.rs:371
 #: crates/desk-ui/src/cell_format_pane.rs:261
 #: crates/desk-ui/src/cell_format_pane.rs:514
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:497
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:509
 #: crates/desk-ui/src/format_pane.rs:50 crates/desk-ui/src/preferences.rs:1206
 #: crates/desk-ui/src/spelling_page.rs:371
 msgid "Automatic"
@@ -1032,11 +1033,10 @@ msgstr "Kurp ved klikšķis uz objekta"
 msgid "Title and Caption"
 msgstr "Virsraksts un paraksts"
 
-#: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:118
-#: crates/desk-ui/src/chart_pane.rs:380
+#: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:131
+#: crates/desk-ui/src/chart_pane.rs:428
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:21
-#: crates/desk-ui/src/chart_pane/text_rows.rs:39
-#: crates/desk-ui/src/editing/chart_parts.rs:189
+#: crates/desk-ui/src/chart_pane/text_rows.rs:36
 #: crates/desk-ui/src/formatting.rs:1015 crates/desk-ui/src/gallery_pane.rs:62
 #: crates/desk-ui/src/graphic_pane.rs:240 crates/desk-ui/src/properties.rs:100
 #: crates/desk-ui/src/style_looks.rs:29 crates/desk-ui/src/table_pane.rs:131
@@ -1066,7 +1066,7 @@ msgstr "Virsraksta novietojums"
 msgid "Top"
 msgstr "Augšā"
 
-#: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:121
+#: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:134
 #: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/graphic_pane.rs:242
 #: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:133
 msgid "Caption"
@@ -1074,8 +1074,8 @@ msgstr "Paraksts"
 
 #: crates/desk-ui/src/arrange_pane.rs:773
 #: crates/desk-ui/src/cell_format_pane.rs:491
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:212
-#: crates/desk-ui/src/chart_pane/series_tab.rs:571
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:214
+#: crates/desk-ui/src/chart_pane/series_tab.rs:587
 #: crates/desk-ui/src/tab_stops.rs:285 crates/desk-ui/src/waveform.rs:56
 msgid "Position"
 msgstr "Novietojums"
@@ -1114,7 +1114,7 @@ msgid "_Alignment"
 msgstr "Lī_dzinājums"
 
 #: crates/desk-ui/src/auto_numbers.rs:57
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:497
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:509
 #: crates/desk-ui/src/chart_pane/series_tab.rs:35
 #: crates/desk-ui/src/formatting.rs:267
 #: crates/desk-ui/src/paragraph_borders.rs:45
@@ -1133,7 +1133,7 @@ msgstr "Centrā"
 
 #: crates/desk-ui/src/auto_numbers.rs:59
 #: crates/desk-ui/src/cell_format_pane.rs:491
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:497
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:509
 #: crates/desk-ui/src/chart_pane/series_tab.rs:37
 #: crates/desk-ui/src/fill_rows.rs:212 crates/desk-ui/src/formatting.rs:268
 #: crates/desk-ui/src/paragraph_borders.rs:46
@@ -1142,12 +1142,12 @@ msgid "Right"
 msgstr "Pa labi"
 
 #: crates/desk-ui/src/auto_numbers.rs:60
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:853
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:866
 msgid "Inside"
 msgstr "Iekšpusē"
 
 #: crates/desk-ui/src/auto_numbers.rs:61
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:853
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:866
 #: crates/desk-ui/src/chart_pane/series_tab.rs:25
 msgid "Outside"
 msgstr "Ārpusē"
@@ -1357,9 +1357,9 @@ msgid "No Fill"
 msgstr "Bez aizpildījuma"
 
 #: crates/desk-ui/src/cell_fill.rs:36
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:121
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:168
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:171
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:122
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:174
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:177
 #: crates/desk-ui/src/chart_pane/style_tab.rs:95
 #: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/undo_names.rs:114
 msgid "Fill"
@@ -1378,7 +1378,7 @@ msgid "Currency"
 msgstr "Valūta"
 
 #: crates/desk-ui/src/cell_format_pane.rs:31
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:374
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:383
 #: crates/desk-ui/src/chart_pane/series_tab.rs:79
 msgid "Percentage"
 msgstr "Procenti"
@@ -1407,7 +1407,7 @@ msgstr "Zinātnisks"
 #: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:540
 #: crates/desk-ui/src/formatting.rs:416 crates/desk-ui/src/formatting.rs:527
 #: crates/desk-ui/src/formatting.rs:550 crates/desk-ui/src/functions_pane.rs:29
-#: crates/desk-ui/src/inspector.rs:146 crates/desk-ui/src/outline_view.rs:491
+#: crates/desk-ui/src/inspector.rs:154 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
 #: crates/desk-ui/src/rules_pane.rs:54 crates/desk-ui/src/shortcuts.rs:17
 #: crates/desk-ui/src/undo_names.rs:203
@@ -1538,8 +1538,8 @@ msgid "Decimals"
 msgstr "Decimāldaļas"
 
 #: crates/desk-ui/src/cell_format_pane.rs:469
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:449
-#: crates/desk-ui/src/chart_pane/series_tab.rs:745
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:458
+#: crates/desk-ui/src/chart_pane/series_tab.rs:763
 msgid "Auto"
 msgstr "Automātiski"
 
@@ -1562,7 +1562,7 @@ msgid "Increment"
 msgstr "Solis"
 
 #: crates/desk-ui/src/cell_format_pane.rs:491
-#: crates/desk-ui/src/chart_pane.rs:153
+#: crates/desk-ui/src/chart_pane.rs:166
 #: crates/desk-ui/src/paragraph_borders.rs:44
 msgid "Below"
 msgstr "Zem"
@@ -1635,7 +1635,7 @@ msgstr "Mazākā vienība"
 
 #: crates/desk-ui/src/cell_format_pane.rs:517
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:265
-#: crates/desk-ui/src/chart_pane/text_rows.rs:248
+#: crates/desk-ui/src/chart_pane/text_rows.rs:295
 #: crates/desk-ui/src/editing/object_looks.rs:156
 #: crates/desk-ui/src/editing/object_looks.rs:186
 #: crates/desk-ui/src/formatting.rs:371 crates/desk-ui/src/formatting.rs:378
@@ -1658,18 +1658,18 @@ msgstr "Paraugs"
 
 #: crates/desk-ui/src/cell_format_pane.rs:970
 #: crates/desk-ui/src/cell_format_pane.rs:982
-#: crates/desk-ui/src/chart_pane.rs:153
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:536
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:853
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:389
-#: crates/desk-ui/src/chart_pane/controls.rs:468
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:188
+#: crates/desk-ui/src/chart_pane.rs:166
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:548
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:866
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:386
+#: crates/desk-ui/src/chart_pane/controls.rs:469
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:191
 #: crates/desk-ui/src/chart_pane/series_tab.rs:51
 #: crates/desk-ui/src/chart_pane/series_tab.rs:61
-#: crates/desk-ui/src/chart_pane/series_tab.rs:912
+#: crates/desk-ui/src/chart_pane/series_tab.rs:930
 #: crates/desk-ui/src/chart_pane/style_tab.rs:24
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:113
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:114
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:130
 #: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:86
 #: crates/desk-ui/src/effects.rs:110 crates/desk-ui/src/export_dialog.rs:240
 #: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:220
@@ -1677,7 +1677,7 @@ msgstr "Paraugs"
 #: crates/desk-ui/src/format_pane.rs:177 crates/desk-ui/src/format_pane.rs:188
 #: crates/desk-ui/src/format_pane.rs:302 crates/desk-ui/src/format_pane.rs:338
 #: crates/desk-ui/src/format_pane.rs:344 crates/desk-ui/src/format_pane.rs:442
-#: crates/desk-ui/src/formatting.rs:1739 crates/desk-ui/src/graphic_pane.rs:192
+#: crates/desk-ui/src/formatting.rs:1845 crates/desk-ui/src/graphic_pane.rs:192
 #: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
@@ -1687,7 +1687,7 @@ msgstr "Paraugs"
 #: crates/desk-ui/src/styles_drawer.rs:1010
 #: crates/desk-ui/src/styles_drawer.rs:1015
 #: crates/desk-ui/src/styles_drawer.rs:1130 crates/desk-ui/src/tab_stops.rs:50
-#: crates/desk-ui/src/table_lines.rs:286
+#: crates/desk-ui/src/table_lines.rs:287
 #: crates/desk-ui/src/window/slides.rs:415
 msgid "None"
 msgstr "Nav"
@@ -1794,7 +1794,7 @@ msgstr "Sērijas rindās"
 msgid "Series in Columns"
 msgstr "Sērijas kolonnās"
 
-#: crates/desk-ui/src/chart_data.rs:217 crates/desk-ui/src/chart_pane.rs:124
+#: crates/desk-ui/src/chart_data.rs:217 crates/desk-ui/src/chart_pane.rs:137
 #: crates/desk-ui/src/undo_names.rs:50
 msgid "Share X Values"
 msgstr "Kopīgas X vērtības"
@@ -1811,80 +1811,80 @@ msgstr "Kolonna"
 msgid "Done"
 msgstr "Gatavs"
 
-#: crates/desk-ui/src/chart_data.rs:260 crates/desk-ui/src/chart_pane.rs:131
+#: crates/desk-ui/src/chart_data.rs:260 crates/desk-ui/src/chart_pane.rs:144
 msgid "Chart Data"
 msgstr "Diagrammas dati"
 
-#: crates/desk-ui/src/chart_pane.rs:119
+#: crates/desk-ui/src/chart_pane.rs:132
 msgid "Title Text"
 msgstr "Virsraksta teksts"
 
-#: crates/desk-ui/src/chart_pane.rs:122
+#: crates/desk-ui/src/chart_pane.rs:135
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:22
-#: crates/desk-ui/src/chart_pane/text_rows.rs:40
-#: crates/desk-ui/src/editing/chart_parts.rs:190
+#: crates/desk-ui/src/chart_pane/text_rows.rs:37
+#: crates/desk-ui/src/editing/chart_parts.rs:289
 #: crates/desk-ui/src/undo_names.rs:49
 msgid "Legend"
 msgstr "Leģenda"
 
-#: crates/desk-ui/src/chart_pane.rs:126
+#: crates/desk-ui/src/chart_pane.rs:139
 msgid "Edit Data"
 msgstr "Rediģēt datus"
 
-#: crates/desk-ui/src/chart_pane.rs:150 crates/desk-ui/src/media_pane.rs:121
+#: crates/desk-ui/src/chart_pane.rs:163 crates/desk-ui/src/media_pane.rs:121
 msgid "Controls"
 msgstr "Vadīklas"
 
-#: crates/desk-ui/src/chart_pane.rs:151
+#: crates/desk-ui/src/chart_pane.rs:164
 msgid "Buttons Only"
 msgstr "Tikai pogas"
 
-#: crates/desk-ui/src/chart_pane.rs:151
+#: crates/desk-ui/src/chart_pane.rs:164
 msgid "Slider and Buttons"
 msgstr "Slīdnis un pogas"
 
-#: crates/desk-ui/src/chart_pane.rs:153
+#: crates/desk-ui/src/chart_pane.rs:166
 #: crates/desk-ui/src/paragraph_borders.rs:43
 msgid "Above"
 msgstr "Virs"
 
-#: crates/desk-ui/src/chart_pane.rs:153
+#: crates/desk-ui/src/chart_pane.rs:166
 msgid "Data Set Name"
 msgstr "Datu kopas nosaukums"
 
-#: crates/desk-ui/src/chart_pane.rs:155 crates/desk-ui/src/undo_names.rs:42
+#: crates/desk-ui/src/chart_pane.rs:168 crates/desk-ui/src/undo_names.rs:42
 msgid "Data Set"
 msgstr "Datu kopa"
 
-#: crates/desk-ui/src/chart_pane.rs:159 crates/desk-ui/src/undo_names.rs:44
+#: crates/desk-ui/src/chart_pane.rs:172 crates/desk-ui/src/undo_names.rs:44
 msgid "Interactive Chart"
 msgstr "Interaktīva diagramma"
 
-#: crates/desk-ui/src/chart_pane.rs:179
+#: crates/desk-ui/src/chart_pane.rs:192
 msgid "Copy Style"
 msgstr "Kopēt stilu"
 
-#: crates/desk-ui/src/chart_pane.rs:180 crates/desk-ui/src/undo_names.rs:186
+#: crates/desk-ui/src/chart_pane.rs:193 crates/desk-ui/src/undo_names.rs:186
 msgid "Paste Style"
 msgstr "Ielīmēt stilu"
 
-#: crates/desk-ui/src/chart_pane.rs:181 crates/desk-ui/src/table_styles.rs:222
+#: crates/desk-ui/src/chart_pane.rs:194 crates/desk-ui/src/table_styles.rs:222
 msgid "Create Style"
 msgstr "Izveidot stilu"
 
-#: crates/desk-ui/src/chart_pane.rs:182
+#: crates/desk-ui/src/chart_pane.rs:195
 msgid "Copy Chart Style"
 msgstr "Kopēt diagrammas stilu"
 
-#: crates/desk-ui/src/chart_pane.rs:183 crates/desk-ui/src/undo_names.rs:84
+#: crates/desk-ui/src/chart_pane.rs:196 crates/desk-ui/src/undo_names.rs:84
 msgid "Paste Chart Style"
 msgstr "Ielīmēt diagrammas stilu"
 
-#: crates/desk-ui/src/chart_pane.rs:184 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/chart_pane.rs:197 crates/desk-ui/src/undo_names.rs:39
 msgid "Create Chart Style"
 msgstr "Izveidot diagrammas stilu"
 
-#: crates/desk-ui/src/chart_pane.rs:188 crates/desk-ui/src/chart_styles.rs:106
+#: crates/desk-ui/src/chart_pane.rs:201 crates/desk-ui/src/chart_styles.rs:106
 msgid "Chart Styles"
 msgstr "Diagrammu stili"
 
@@ -1911,7 +1911,8 @@ msgid "Right Vertical"
 msgstr "Vertikāli pa labi"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:42
-#: crates/desk-ui/src/undo_names.rs:63
+#: crates/desk-ui/src/chart_pane/text_rows.rs:54
+#: crates/desk-ui/src/formatting.rs:1059 crates/desk-ui/src/undo_names.rs:63
 msgid "Reference Line"
 msgstr "Atskaites līnija"
 
@@ -1920,7 +1921,7 @@ msgid "Category"
 msgstr "Kategorija"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:73
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:710
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:723
 #: crates/desk-ui/src/custom_format.rs:334
 #: crates/desk-ui/src/editing/cell_controls.rs:74
 #: crates/desk-ui/src/rules_pane.rs:835
@@ -1963,54 +1964,53 @@ msgstr "Etiķešu leņķis"
 msgid "Angle"
 msgstr "Leņķis"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:317
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:326
+#: crates/desk-ui/src/chart_pane/text_rows.rs:46
 #: crates/desk-ui/src/undo_names.rs:265
 msgid "Axis Name"
 msgstr "Ass nosaukums"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:322
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:331
 msgid "Axis Options"
 msgstr "Ass opcijas"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:333
-#: crates/desk-ui/src/chart_pane/text_rows.rs:42
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:342
 msgid "Category Axis"
 msgstr "Kategoriju ass"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:334
-#: crates/desk-ui/src/chart_pane/text_rows.rs:41
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:343
 msgid "Value Axis"
 msgstr "Vērtību ass"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:347
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:348
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:356
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:357
 #: crates/desk-ui/src/undo_names.rs:264
 msgid "Axis Line"
 msgstr "Ass līnija"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:353
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:354
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:362
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:363
 #: crates/desk-ui/src/undo_names.rs:270
 msgid "Series Names"
 msgstr "Sēriju nosaukumi"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:368
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:377
 #: crates/desk-ui/src/undo_names.rs:266
 msgid "Axis Scale"
 msgstr "Ass skala"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:372
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:381
 #: crates/desk-ui/src/chart_pane/series_tab.rs:62
 #: crates/desk-ui/src/fill_rows.rs:228
 msgid "Linear"
 msgstr "Lineāra"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:373
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:382
 #: crates/desk-ui/src/chart_pane/series_tab.rs:63
 msgid "Logarithmic"
 msgstr "Logaritmiska"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:381
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:390
 #: crates/desk-ui/src/fill_rows.rs:199 crates/desk-ui/src/pattern_field.rs:86
 #: crates/desk-ui/src/pattern_field.rs:167
 #: crates/desk-ui/src/pattern_field.rs:170
@@ -2018,71 +2018,73 @@ msgstr "Logaritmiska"
 msgid "Scale"
 msgstr "Mērogs"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:395
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:404
 msgid "Fixed Minimum"
 msgstr "Fiksēts minimums"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:398
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:407
 msgid "Fixed Maximum"
 msgstr "Fiksēts maksimums"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:441
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:450
 msgid "Major Steps"
 msgstr "Galvenie soļi"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:452
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:461
 msgid "Minor Steps"
 msgstr "Palīgsoļi"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:464
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:474
 #: crates/desk-ui/src/chart_pane/series_tab.rs:392
-#: crates/desk-ui/src/chart_pane/series_tab.rs:493
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:54
+#: crates/desk-ui/src/chart_pane/series_tab.rs:495
+#: crates/desk-ui/src/chart_pane/series_tab.rs:507
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:55
+#: crates/desk-ui/src/editing/chart_parts.rs:291
 #: crates/desk-ui/src/undo_names.rs:272
 msgid "Value Labels"
 msgstr "Vērtību etiķetes"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:484
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:496
 msgid "Show Minimum Value"
 msgstr "Rādīt minimālo vērtību"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:496
-#: crates/desk-ui/src/chart_pane/series_tab.rs:572
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:93
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:508
+#: crates/desk-ui/src/chart_pane/series_tab.rs:588
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:94
 #: crates/desk-ui/src/undo_names.rs:345
 msgid "Label Position"
 msgstr "Etiķešu novietojums"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:530
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:542
 #: crates/desk-ui/src/undo_names.rs:267
 msgid "Category Labels"
 msgstr "Kategoriju etiķetes"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:537
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:549
 msgid "Auto-Fit"
 msgstr "Automātiska pielāgošana"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:538
-#: crates/desk-ui/src/formatting.rs:1176
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:550
+#: crates/desk-ui/src/formatting.rs:1218
 msgid "Show All"
 msgstr "Rādīt visu"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:539
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:551
 msgid "Custom Intervals"
 msgstr "Pielāgoti intervāli"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:559
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:571
 msgid "Show Every"
 msgstr "Rādīt katru"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:570
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:582
 msgid "Show Last Category"
 msgstr "Rādīt pēdējo kategoriju"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:585
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:597
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:37
-#: crates/desk-ui/src/chart_pane/series_tab.rs:641
-#: crates/desk-ui/src/chart_pane/series_tab.rs:970
+#: crates/desk-ui/src/chart_pane/series_tab.rs:657
+#: crates/desk-ui/src/chart_pane/series_tab.rs:988
 #: crates/desk-ui/src/chart_pane/shadow.rs:88
 #: crates/desk-ui/src/drop_cap_pane.rs:96 crates/desk-ui/src/effects.rs:335
 #: crates/desk-ui/src/effects.rs:406 crates/desk-ui/src/fill_rows.rs:259
@@ -2093,120 +2095,120 @@ msgstr "Rādīt pēdējo kategoriju"
 msgid "Percent"
 msgstr "Procenti"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:588
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:600
 msgid "Distance from Edge"
 msgstr "Attālums no malas"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:607
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:619
 msgid "Reference Lines"
 msgstr "Atskaites līnijas"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:614
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:626
 msgid "Add Reference Line"
 msgstr "Pievienot atskaites līniju"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:645
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:649
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:658
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:662
 msgid "Delete Reference Line"
 msgstr "Dzēst atskaites līniju"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:670
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:683
 msgid "Line {number}"
 msgstr "{number}. līnija"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:687
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:700
 #: crates/desk-ui/src/lists_pane.rs:432
 msgid "Kind"
 msgstr "Veids"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:738
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:751
 msgid "Show Name"
 msgstr "Rādīt nosaukumu"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:739
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:752
 msgid "Show Value"
 msgstr "Rādīt vērtību"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:759
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:772
 #: crates/desk-ui/src/undo_names.rs:263
 msgid "Gridlines"
 msgstr "Režģa līnijas"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:772
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:785
 msgid "Major Gridlines"
 msgstr "Galvenās režģa līnijas"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:773
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:786
 msgid "Major Gridlines Color"
 msgstr "Galvenās režģa līnijas: krāsa"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:774
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:787
 msgid "Major Gridlines Width"
 msgstr "Galvenās režģa līnijas: platums"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:775
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:788
 msgid "Major Gridlines Shadow"
 msgstr "Galvenās režģa līnijas: ēna"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:785
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:798
 msgid "Gridlines Color"
 msgstr "Režģa līnijas: krāsa"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:786
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:799
 msgid "Gridlines Width"
 msgstr "Režģa līnijas: platums"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:787
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:800
 msgid "Gridlines Shadow"
 msgstr "Režģa līnijas: ēna"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:796
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:809
 msgid "Minor Gridlines"
 msgstr "Palīgrežģa līnijas"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:797
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:810
 msgid "Minor Gridlines Color"
 msgstr "Palīgrežģa līnijas: krāsa"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:798
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:811
 msgid "Minor Gridlines Width"
 msgstr "Palīgrežģa līnijas: platums"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:799
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:812
 msgid "Minor Gridlines Shadow"
 msgstr "Palīgrežģa līnijas: ēna"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:816
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:829
 #: crates/desk-ui/src/undo_names.rs:269
 msgid "Radial Lines"
 msgstr "Radiālās līnijas"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:825
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:838
 msgid "Radial Lines Color"
 msgstr "Radiālās līnijas: krāsa"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:826
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:839
 msgid "Radial Lines Width"
 msgstr "Radiālās līnijas: platums"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:827
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:840
 msgid "Radial Lines Shadow"
 msgstr "Radiālās līnijas: ēna"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:839
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:852
 msgid "Extend Radial Lines"
 msgstr "Pagarināt radiālās līnijas"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:848
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:861
 #: crates/desk-ui/src/undo_names.rs:271
 msgid "Tick Marks"
 msgstr "Iedaļas"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:853
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:866
 msgid "Centered"
 msgstr "Centrā"
 
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:868
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:881
 msgid "Minor Tick Marks"
 msgstr "Palīgiedaļas"
 
@@ -2254,12 +2256,12 @@ msgstr "Diagramma rāda izlasi no saviem {count} punktiem"
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:155
 #: crates/desk-ui/src/drop_cap_pane.rs:85
 #: crates/desk-ui/src/paragraph_borders.rs:124
-#: crates/desk-ui/src/table_lines.rs:486
+#: crates/desk-ui/src/table_lines.rs:487
 msgid "Border"
 msgstr "Apmale"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:156
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:391
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:387
 #: crates/desk-ui/src/undo_names.rs:241
 msgid "Borders"
 msgstr "Apmales"
@@ -2333,9 +2335,10 @@ msgid "Filled Area"
 msgstr "Aizpildīts laukums"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:268
-#: crates/desk-ui/src/chart_pane/style_tab.rs:191
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
-#: crates/desk-ui/src/chart_types.rs:33 crates/desk-ui/src/inspector.rs:149
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:38
+#: crates/desk-ui/src/chart_pane/style_tab.rs:192
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:129
+#: crates/desk-ui/src/chart_types.rs:33 crates/desk-ui/src/inspector.rs:157
 #: crates/desk-ui/src/tab_stops.rs:53
 msgid "Line"
 msgstr "Līnija"
@@ -2349,12 +2352,12 @@ msgid "Both"
 msgstr "Abi"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:280
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:192
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:194
 msgid "Rotation Angle"
 msgstr "Pagrieziena leņķis"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:281
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:189
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:191
 msgid "Degrees, clockwise"
 msgstr "Grādi, pulksteņrādītāja virzienā"
 
@@ -2403,26 +2406,27 @@ msgstr "Fons un apmale"
 msgid "Background"
 msgstr "Fons"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:386
-msgid "Border Line"
-msgstr "Apmales līnija"
-
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:387
-#: crates/desk-ui/src/table_lines.rs:481
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:385
+#: crates/desk-ui/src/table_lines.rs:482
 msgid "Border Color"
 msgstr "Apmales krāsa"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:388
-#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_lines.rs:481
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:385
+msgid "Border Line"
+msgstr "Apmales līnija"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:385
+#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_lines.rs:482
 msgid "Border Width"
 msgstr "Apmales platums"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:399
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:155
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:200
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:395
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:45
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:158
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:202
 #: crates/desk-ui/src/chart_pane/shadow.rs:77
 #: crates/desk-ui/src/chart_pane/shadow.rs:79
-#: crates/desk-ui/src/chart_pane/style_tab.rs:207
+#: crates/desk-ui/src/chart_pane/style_tab.rs:209
 #: crates/desk-ui/src/fonts.rs:561 crates/desk-ui/src/graphic_pane.rs:215
 #: crates/desk-ui/src/object_styles_pane.rs:49
 #: crates/desk-ui/src/undo_names.rs:314
@@ -2483,7 +2487,7 @@ msgstr "Kā avota datos"
 
 #: crates/desk-ui/src/chart_pane/controls.rs:430
 #: crates/desk-ui/src/custom_format.rs:250
-#: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:209
+#: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:221
 #: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4649
 msgid "Format"
 msgstr "Formāts"
@@ -2495,6 +2499,61 @@ msgstr "Prefikss"
 #: crates/desk-ui/src/chart_pane/controls.rs:439
 msgid "Suffix"
 msgstr "Sufikss"
+
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:26
+msgid "Bar Style"
+msgstr "Joslu stils"
+
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:29
+msgid "Ends"
+msgstr "Gali"
+
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:31
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:39
+#: crates/desk-ui/src/chart_pane/series_tab.rs:399
+#: crates/desk-ui/src/chart_pane/series_tab.rs:912
+#: crates/desk-ui/src/editing/chart_parts.rs:295
+#: crates/desk-ui/src/formatting.rs:1057 crates/desk-ui/src/undo_names.rs:61
+msgid "Error Bars"
+msgstr "Kļūdu joslas"
+
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:38
+#: crates/desk-ui/src/chart_pane/style_tab.rs:192
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:129
+#: crates/desk-ui/src/paragraph_borders.rs:139
+msgid "Line Color"
+msgstr "Līnijas krāsa"
+
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:38
+#: crates/desk-ui/src/chart_pane/style_tab.rs:192
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:129
+#: crates/desk-ui/src/paragraph_borders.rs:141
+msgid "Line Width"
+msgstr "Līnijas biezums"
+
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:41
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:42
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:43
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:186
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:190
+#: crates/desk-ui/src/chart_pane/style_tab.rs:125
+#: crates/desk-ui/src/graphic_pane.rs:196 crates/desk-ui/src/undo_names.rs:315
+msgid "Stroke"
+msgstr "Vilkums"
+
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:42
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:190
+#: crates/desk-ui/src/chart_pane/style_tab.rs:129
+#: crates/desk-ui/src/graphic_pane.rs:205
+msgid "Stroke Color"
+msgstr "Vilkuma krāsa"
+
+#: crates/desk-ui/src/chart_pane/line_tabs.rs:42
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:190
+#: crates/desk-ui/src/chart_pane/style_tab.rs:129
+#: crates/desk-ui/src/graphic_pane.rs:206
+msgid "Stroke Width"
+msgstr "Vilkuma platums"
 
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:29
 #: crates/desk-ui/src/format_pane.rs:62
@@ -2532,25 +2591,6 @@ msgstr "Fonts"
 msgid "Text Background"
 msgstr "Teksta fons"
 
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:180
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:185
-#: crates/desk-ui/src/chart_pane/style_tab.rs:125
-#: crates/desk-ui/src/graphic_pane.rs:196 crates/desk-ui/src/undo_names.rs:315
-msgid "Stroke"
-msgstr "Vilkums"
-
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:186
-#: crates/desk-ui/src/chart_pane/style_tab.rs:129
-#: crates/desk-ui/src/graphic_pane.rs:205
-msgid "Stroke Color"
-msgstr "Vilkuma krāsa"
-
-#: crates/desk-ui/src/chart_pane/part_tabs.rs:187
-#: crates/desk-ui/src/chart_pane/style_tab.rs:129
-#: crates/desk-ui/src/graphic_pane.rs:206
-msgid "Stroke Width"
-msgstr "Vilkuma platums"
-
 #: crates/desk-ui/src/chart_pane/series_tab.rs:26
 msgid "Inside End"
 msgstr "Iekšpusē, galā"
@@ -2582,7 +2622,7 @@ msgid "Bottom Right"
 msgstr "Apakšā pa labi"
 
 #: crates/desk-ui/src/chart_pane/series_tab.rs:47
-#: crates/desk-ui/src/chart_pane/text_rows.rs:124
+#: crates/desk-ui/src/chart_pane/text_rows.rs:134
 #: crates/desk-ui/src/chart_types.rs:152 crates/desk-ui/src/equation_pane.rs:37
 #: crates/desk-ui/src/fonts.rs:457 crates/desk-ui/src/fonts.rs:516
 #: crates/desk-ui/src/lists_pane.rs:503
@@ -2630,6 +2670,7 @@ msgid "Standard Error"
 msgstr "Standartkļūda"
 
 #: crates/desk-ui/src/chart_pane/series_tab.rs:390
+#: crates/desk-ui/src/chart_pane/series_tab.rs:494
 msgid "Bubble Labels"
 msgstr "Burbuļu etiķetes"
 
@@ -2640,12 +2681,6 @@ msgstr "X ass kļūdu joslas"
 #: crates/desk-ui/src/chart_pane/series_tab.rs:398
 msgid "Y Axis Error Bars"
 msgstr "Y ass kļūdu joslas"
-
-#: crates/desk-ui/src/chart_pane/series_tab.rs:399
-#: crates/desk-ui/src/chart_pane/series_tab.rs:894
-#: crates/desk-ui/src/undo_names.rs:61
-msgid "Error Bars"
-msgstr "Kļūdu joslas"
 
 #: crates/desk-ui/src/chart_pane/series_tab.rs:406
 msgid "All Wedges"
@@ -2707,60 +2742,60 @@ msgstr "Rindas"
 msgid "Plot On"
 msgstr "Attēlot uz"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:499
+#: crates/desk-ui/src/chart_pane/series_tab.rs:513
 msgid "Show Series Names"
 msgstr "Rādīt sēriju nosaukumus"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:518
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:66
+#: crates/desk-ui/src/chart_pane/series_tab.rs:532
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:67
 msgid "Values"
 msgstr "Vērtības"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:522
+#: crates/desk-ui/src/chart_pane/series_tab.rs:538
 msgid "Value Shown"
 msgstr "Rādītā vērtība"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:556
-#: crates/desk-ui/src/chart_pane/series_tab.rs:994
+#: crates/desk-ui/src/chart_pane/series_tab.rs:572
+#: crates/desk-ui/src/chart_pane/series_tab.rs:1012
 msgid "Fit Automatically"
 msgstr "Automātiska pielāgošana"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:623
+#: crates/desk-ui/src/chart_pane/series_tab.rs:639
 #: crates/desk-ui/src/undo_names.rs:56
 msgid "Bubble Data"
 msgstr "Burbuļu dati"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:626
+#: crates/desk-ui/src/chart_pane/series_tab.rs:642
 msgid "Size Values As"
 msgstr "Izmēra vērtības kā"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:627
+#: crates/desk-ui/src/chart_pane/series_tab.rs:643
 msgid "Bubble Area"
 msgstr "Burbuļa laukums"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:627
+#: crates/desk-ui/src/chart_pane/series_tab.rs:643
 msgid "Bubble Diameter"
 msgstr "Burbuļa diametrs"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:633
+#: crates/desk-ui/src/chart_pane/series_tab.rs:649
 msgid "Show Negative Bubbles"
 msgstr "Rādīt negatīvos burbuļus"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:644
+#: crates/desk-ui/src/chart_pane/series_tab.rs:660
 msgid "Bubble Size"
 msgstr "Burbuļu izmērs"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:655
-#: crates/desk-ui/src/chart_pane/text_rows.rs:43
+#: crates/desk-ui/src/chart_pane/series_tab.rs:671
+#: crates/desk-ui/src/chart_pane/text_rows.rs:56
 #: crates/desk-ui/src/undo_names.rs:57
 msgid "Summary Labels"
 msgstr "Summu etiķetes"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:679
-#: crates/desk-ui/src/chart_pane/series_tab.rs:736
+#: crates/desk-ui/src/chart_pane/series_tab.rs:697
+#: crates/desk-ui/src/chart_pane/series_tab.rs:754
 #: crates/desk-ui/src/chart_pane/shadow.rs:84
 #: crates/desk-ui/src/chart_pane/shadow.rs:86
-#: crates/desk-ui/src/chart_pane/text_rows.rs:128
+#: crates/desk-ui/src/chart_pane/text_rows.rs:138
 #: crates/desk-ui/src/drop_cap_pane.rs:82
 #: crates/desk-ui/src/drop_cap_pane.rs:87 crates/desk-ui/src/effects.rs:346
 #: crates/desk-ui/src/effects.rs:362 crates/desk-ui/src/effects.rs:400
@@ -2774,79 +2809,80 @@ msgstr "Summu etiķetes"
 #: crates/desk-ui/src/paragraph_borders.rs:142
 #: crates/desk-ui/src/preferences.rs:71 crates/desk-ui/src/shape_pane.rs:128
 #: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
-#: crates/desk-ui/src/table_lines.rs:159 crates/desk-ui/src/table_lines.rs:283
+#: crates/desk-ui/src/table_lines.rs:160 crates/desk-ui/src/table_lines.rs:284
 msgid "Points"
 msgstr "Punkti"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:682
+#: crates/desk-ui/src/chart_pane/series_tab.rs:700
 #: crates/desk-ui/src/paragraph_borders.rs:145
 #: crates/desk-ui/src/undo_names.rs:128
 msgid "Offset"
 msgstr "Nobīde"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:705
+#: crates/desk-ui/src/chart_pane/series_tab.rs:723
 msgid "Data Symbols"
 msgstr "Datu simboli"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:712
-#: crates/desk-ui/src/chart_pane/style_tab.rs:141
+#: crates/desk-ui/src/chart_pane/series_tab.rs:730
+#: crates/desk-ui/src/chart_pane/style_tab.rs:142
 #: crates/desk-ui/src/undo_names.rs:58
 msgid "Data Symbol"
 msgstr "Datu simbols"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:739
+#: crates/desk-ui/src/chart_pane/series_tab.rs:757
 msgid "Symbol Size"
 msgstr "Simbola izmērs"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:765
-#: crates/desk-ui/src/chart_pane/style_tab.rs:181
+#: crates/desk-ui/src/chart_pane/series_tab.rs:783
+#: crates/desk-ui/src/chart_pane/style_tab.rs:182
 #: crates/desk-ui/src/undo_names.rs:59
 msgid "Connection Lines"
 msgstr "Savienojuma līnijas"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:772
+#: crates/desk-ui/src/chart_pane/series_tab.rs:790
 msgid "No Line"
 msgstr "Bez līnijas"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:796
-#: crates/desk-ui/src/undo_names.rs:60
+#: crates/desk-ui/src/chart_pane/series_tab.rs:814
+#: crates/desk-ui/src/editing/chart_parts.rs:297
+#: crates/desk-ui/src/formatting.rs:1058 crates/desk-ui/src/undo_names.rs:60
 msgid "Trendline"
 msgstr "Tendences līnija"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:799
+#: crates/desk-ui/src/chart_pane/series_tab.rs:817
 msgid "Trendlines"
 msgstr "Tendences līnijas"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:837
+#: crates/desk-ui/src/chart_pane/series_tab.rs:855
 msgid "Period"
 msgstr "Periods"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:859
+#: crates/desk-ui/src/chart_pane/series_tab.rs:877
 msgid "Show Equation"
 msgstr "Rādīt vienādojumu"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:860
+#: crates/desk-ui/src/chart_pane/series_tab.rs:878
 msgid "Show R² Value"
 msgstr "Rādīt R² vērtību"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:913
+#: crates/desk-ui/src/chart_pane/series_tab.rs:931
 msgid "Positive and Negative"
 msgstr "Pozitīvas un negatīvas"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:914
+#: crates/desk-ui/src/chart_pane/series_tab.rs:932
 msgid "Positive Only"
 msgstr "Tikai pozitīvas"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:915
+#: crates/desk-ui/src/chart_pane/series_tab.rs:933
 msgid "Negative Only"
 msgstr "Tikai negatīvas"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:941
+#: crates/desk-ui/src/chart_pane/series_tab.rs:959
 msgid "Use"
 msgstr "Izmantot"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:973
-#: crates/desk-ui/src/chart_pane/series_tab.rs:986
+#: crates/desk-ui/src/chart_pane/series_tab.rs:991
+#: crates/desk-ui/src/chart_pane/series_tab.rs:1004
 #: crates/desk-ui/src/links_pane.rs:742
 msgid "Range"
 msgstr "Diapazons"
@@ -2894,67 +2930,49 @@ msgstr "Ēnas necaurredzamība"
 msgid "Opacity"
 msgstr "Necaurredzamība"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:152
+#: crates/desk-ui/src/chart_pane/style_tab.rs:153
 msgid "Color of the Series"
 msgstr "Sērijas krāsa"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:152
+#: crates/desk-ui/src/chart_pane/style_tab.rs:153
 msgid "Symbol Fill"
 msgstr "Simbola aizpildījums"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:165
+#: crates/desk-ui/src/chart_pane/style_tab.rs:166
 msgid "Symbol Stroke"
 msgstr "Simbola vilkums"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:166
+#: crates/desk-ui/src/chart_pane/style_tab.rs:167
 msgid "Symbol Stroke Color"
 msgstr "Simbola vilkuma krāsa"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:167
+#: crates/desk-ui/src/chart_pane/style_tab.rs:168
 msgid "Symbol Stroke Width"
 msgstr "Simbola vilkuma platums"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:182
-#: crates/desk-ui/src/inspector.rs:150
+#: crates/desk-ui/src/chart_pane/style_tab.rs:183
+#: crates/desk-ui/src/inspector.rs:158
 msgid "Connection Line"
 msgstr "Savienojuma līnija"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:191
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
-#: crates/desk-ui/src/paragraph_borders.rs:139
-msgid "Line Color"
-msgstr "Līnijas krāsa"
-
-#: crates/desk-ui/src/chart_pane/style_tab.rs:191
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
-#: crates/desk-ui/src/paragraph_borders.rs:141
-msgid "Line Width"
-msgstr "Līnijas biezums"
-
-#: crates/desk-ui/src/chart_pane/text_rows.rs:23
+#: crates/desk-ui/src/chart_pane/text_rows.rs:24
 #: crates/desk-ui/src/undo_names.rs:37
 msgid "Chart Font"
 msgstr "Diagrammas fonts"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:38
+#: crates/desk-ui/src/chart_pane/text_rows.rs:35
 msgid "Whole Chart"
 msgstr "Visa diagramma"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:56
+#: crates/desk-ui/src/chart_pane/text_rows.rs:91
 msgid "Text Of"
 msgstr "Teksts elementam"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:81
+#: crates/desk-ui/src/chart_pane/text_rows.rs:116
 msgid "Use Chart Font"
 msgstr "Izmantot diagrammas fontu"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:101
-#: crates/desk-ui/src/fonts.rs:345 crates/desk-ui/src/fonts.rs:511
-#: crates/desk-ui/src/object_text_pane.rs:137
-msgid "Family"
-msgstr "Saime"
-
-#: crates/desk-ui/src/chart_pane/text_rows.rs:141
+#: crates/desk-ui/src/chart_pane/text_rows.rs:151
 #: crates/desk-ui/src/fonts.rs:532 crates/desk-ui/src/fonts.rs:533
 #: crates/desk-ui/src/fonts.rs:535 crates/desk-ui/src/object_text_pane.rs:174
 #: crates/desk-ui/src/object_text_pane.rs:180
@@ -2964,20 +2982,27 @@ msgstr "Saime"
 msgid "Text Color"
 msgstr "Teksta krāsa"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:182
+#: crates/desk-ui/src/chart_pane/text_rows.rs:167
+#: crates/desk-ui/src/chart_pane/text_rows.rs:180
+#: crates/desk-ui/src/fonts.rs:345 crates/desk-ui/src/fonts.rs:511
+#: crates/desk-ui/src/object_text_pane.rs:137
+msgid "Family"
+msgstr "Saime"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:229
 #: crates/desk-ui/src/custom_format.rs:142
 #: crates/desk-ui/src/object_text_pane.rs:144
 msgid "Type"
 msgstr "Tips"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:225
+#: crates/desk-ui/src/chart_pane/text_rows.rs:272
 #: crates/desk-ui/src/commands.rs:1182 crates/desk-ui/src/fonts.rs:209
 #: crates/desk-ui/src/object_text_pane.rs:44
 #: crates/desk-ui/src/rules_pane.rs:125 crates/desk-ui/src/rules_pane.rs:439
 msgid "Bold"
 msgstr "Treknraksts"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:231
+#: crates/desk-ui/src/chart_pane/text_rows.rs:278
 #: crates/desk-ui/src/commands.rs:1185 crates/desk-ui/src/fonts.rs:204
 #: crates/desk-ui/src/object_text_pane.rs:45
 #: crates/desk-ui/src/rules_pane.rs:124 crates/desk-ui/src/rules_pane.rs:440
@@ -2985,7 +3010,7 @@ msgstr "Treknraksts"
 msgid "Italic"
 msgstr "Slīpraksts"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:237
+#: crates/desk-ui/src/chart_pane/text_rows.rs:284
 #: crates/desk-ui/src/commands.rs:1190 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/fonts.rs:524 crates/desk-ui/src/fonts.rs:538
 #: crates/desk-ui/src/object_text_pane.rs:49
@@ -2993,7 +3018,7 @@ msgstr "Slīpraksts"
 msgid "Underline"
 msgstr "Pasvītrojums"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:243
+#: crates/desk-ui/src/chart_pane/text_rows.rs:290
 #: crates/desk-ui/src/fonts.rs:529 crates/desk-ui/src/fonts.rs:530
 #: crates/desk-ui/src/fonts.rs:539 crates/desk-ui/src/object_text_pane.rs:54
 #: crates/desk-ui/src/rules_pane.rs:448 crates/desk-ui/src/style_looks.rs:51
@@ -3001,7 +3026,7 @@ msgid "Strikethrough"
 msgstr "Pārsvītrojums"
 
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:26
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:179
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:181
 #: crates/desk-ui/src/undo_names.rs:53
 msgid "Wedge Position"
 msgstr "Sektora novietojums"
@@ -3015,39 +3040,40 @@ msgstr "Segmenta novietojums"
 msgid "Inner Radius"
 msgstr "Iekšējais rādiuss"
 
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:55
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:56
+#: crates/desk-ui/src/formatting.rs:1042
 msgid "Labels"
 msgstr "Etiķetes"
 
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:57
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:58
 msgid "Data Point Names"
 msgstr "Datu punktu nosaukumi"
 
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:89
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:90
 msgid "Label Options"
 msgstr "Etiķešu opcijas"
 
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:91
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:177
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:92
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:179
 msgid "Distance from Center"
 msgstr "Attālums no centra"
 
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:108
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:109
 #: crates/desk-ui/src/undo_names.rs:52
 msgid "Leader Lines"
 msgstr "Norādes līnijas"
 
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:113
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:114
 msgid "Angled"
 msgstr "Lauzta"
 
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:140
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:142
 #: crates/desk-ui/src/editing/formula.rs:1369
 #: crates/desk-ui/src/media_pane.rs:127 crates/desk-ui/src/waveform.rs:55
 msgid "Start"
 msgstr "Sākums"
 
-#: crates/desk-ui/src/chart_pane/wedges_tab.rs:141
+#: crates/desk-ui/src/chart_pane/wedges_tab.rs:143
 #: crates/desk-ui/src/editing/formula.rs:1370
 msgid "End"
 msgstr "Beigas"
@@ -3060,7 +3086,7 @@ msgstr "{number}. diagrammas stils"
 msgid "Stacked Column"
 msgstr "Sakrautas kolonnas"
 
-#: crates/desk-ui/src/chart_types.rs:31 crates/desk-ui/src/ready.rs:703
+#: crates/desk-ui/src/chart_types.rs:31
 msgid "Bar"
 msgstr "Joslas"
 
@@ -5548,7 +5574,7 @@ msgstr[1] "{n} lappuses"
 msgstr[2] "{n} lappušu"
 
 #: crates/desk-ui/src/document_controls.rs:151
-#: crates/desk-ui/src/formatting.rs:486 crates/desk-ui/src/inspector.rs:172
+#: crates/desk-ui/src/formatting.rs:486 crates/desk-ui/src/inspector.rs:184
 #: crates/desk-ui/src/layout_pane.rs:245 crates/desk-ui/src/layout_pane.rs:602
 #: crates/desk-ui/src/links.rs:104
 msgid "Page"
@@ -5716,7 +5742,7 @@ msgid "Draw with the pointer or a stylus"
 msgstr "Zīmējiet ar rādītāju vai irbuli"
 
 #: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:453
-#: crates/desk-ui/src/inspector.rs:167
+#: crates/desk-ui/src/inspector.rs:179
 msgid "Drawing"
 msgstr "Zīmējums"
 
@@ -5779,7 +5805,7 @@ msgid "The first letters as tall as several lines"
 msgstr "Pirmie burti vairāku rindu augstumā"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/effects.rs:368
-#: crates/desk-ui/src/formatting.rs:1183 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/formatting.rs:1225 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "Rakstzīmes"
 
@@ -5815,7 +5841,7 @@ msgstr "Atstatums"
 msgid "Background Shape"
 msgstr "Fona figūra"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:89 crates/desk-ui/src/table_lines.rs:481
+#: crates/desk-ui/src/drop_cap_pane.rs:89 crates/desk-ui/src/table_lines.rs:482
 msgid "Border Style"
 msgstr "Apmales stils"
 
@@ -5901,7 +5927,7 @@ msgid "Page {n}"
 msgstr "{n}. lappuse"
 
 #: crates/desk-ui/src/editing/comments.rs:1711
-#: crates/desk-ui/src/inspector.rs:148 crates/desk-ui/src/shape_library.rs:1256
+#: crates/desk-ui/src/inspector.rs:156 crates/desk-ui/src/shape_library.rs:1256
 #: crates/desk-ui/src/shape_library.rs:1641
 #: crates/desk-ui/src/shape_pane.rs:197 crates/desk-ui/src/undo_names.rs:197
 #: crates/desk-ui/src/window/header.rs:101
@@ -6340,7 +6366,7 @@ msgstr "Burtu reģistrs"
 
 #: crates/desk-ui/src/effects.rs:352
 #: crates/desk-ui/src/object_styles_pane.rs:44
-#: crates/desk-ui/src/table_lines.rs:285 crates/desk-ui/src/undo_names.rs:301
+#: crates/desk-ui/src/table_lines.rs:286 crates/desk-ui/src/undo_names.rs:301
 msgid "Outline"
 msgstr "Kontūra"
 
@@ -6348,11 +6374,11 @@ msgstr "Kontūra"
 msgid "Outline Style"
 msgstr "Kontūras stils"
 
-#: crates/desk-ui/src/effects.rs:359 crates/desk-ui/src/table_lines.rs:285
+#: crates/desk-ui/src/effects.rs:359 crates/desk-ui/src/table_lines.rs:286
 msgid "Outline Color"
 msgstr "Kontūras krāsa"
 
-#: crates/desk-ui/src/effects.rs:361 crates/desk-ui/src/table_lines.rs:285
+#: crates/desk-ui/src/effects.rs:361 crates/desk-ui/src/table_lines.rs:286
 msgid "Outline Width"
 msgstr "Kontūras biezums"
 
@@ -6417,7 +6443,7 @@ msgid "Write the equation in LaTeX or MathML."
 msgstr "Uzrakstiet vienādojumu LaTeX vai MathML valodā."
 
 #: crates/desk-ui/src/equation_editor.rs:97
-#: crates/desk-ui/src/equation_pane.rs:51 crates/desk-ui/src/inspector.rs:165
+#: crates/desk-ui/src/equation_pane.rs:51 crates/desk-ui/src/inspector.rs:177
 msgid "Equation"
 msgstr "Vienādojums"
 
@@ -6793,7 +6819,7 @@ msgid "Advanced Gradient Fill"
 msgstr "Paplašināts krāsu pārejas aizpildījums"
 
 #: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:405
-#: crates/desk-ui/src/inspector.rs:147 crates/desk-ui/src/lists_pane.rs:484
+#: crates/desk-ui/src/inspector.rs:155 crates/desk-ui/src/lists_pane.rs:484
 #: crates/desk-ui/src/picture_pane.rs:126 crates/desk-ui/src/style_looks.rs:41
 msgid "Image"
 msgstr "Attēls"
@@ -7363,12 +7389,12 @@ msgstr "Izkārtojums"
 msgid "More"
 msgstr "Vairāk"
 
-#: crates/desk-ui/src/formatting.rs:427 crates/desk-ui/src/inspector.rs:152
+#: crates/desk-ui/src/formatting.rs:427 crates/desk-ui/src/inspector.rs:160
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Movie"
 msgstr "Filma"
 
-#: crates/desk-ui/src/formatting.rs:435 crates/desk-ui/src/inspector.rs:153
+#: crates/desk-ui/src/formatting.rs:435 crates/desk-ui/src/inspector.rs:161
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Sound"
 msgstr "Skaņa"
@@ -7387,24 +7413,24 @@ msgstr "Grāmatzīmes"
 msgid "Axis"
 msgstr "Ass"
 
-#: crates/desk-ui/src/formatting.rs:1174
+#: crates/desk-ui/src/formatting.rs:1216
 #: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "Statistika"
 
-#: crates/desk-ui/src/formatting.rs:1182 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1224 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "Vārdi"
 
-#: crates/desk-ui/src/formatting.rs:1184 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1226 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "Rindkopas"
 
-#: crates/desk-ui/src/formatting.rs:1185 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1227 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "Sadaļas"
 
-#: crates/desk-ui/src/formatting.rs:1186 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1228 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "Grafika"
 
@@ -7413,7 +7439,7 @@ msgid "All"
 msgstr "Visas"
 
 #: crates/desk-ui/src/functions_pane.rs:20
-#: crates/desk-ui/src/table_lines.rs:611
+#: crates/desk-ui/src/table_lines.rs:612
 msgid "Recent"
 msgstr "Nesenās"
 
@@ -7513,7 +7539,7 @@ msgstr "Attēla apraksts"
 msgid "Describes the image shown for those who cannot see it"
 msgstr "Apraksta parādīto attēlu tiem, kas to neredz"
 
-#: crates/desk-ui/src/gallery_pane.rs:109 crates/desk-ui/src/table_lines.rs:302
+#: crates/desk-ui/src/gallery_pane.rs:109 crates/desk-ui/src/table_lines.rs:303
 msgid "Appearance"
 msgstr "Izskats"
 
@@ -7777,35 +7803,35 @@ msgstr[0] "Izlaists: {what}, {n} rindkopā."
 msgstr[1] "Izlaists: {what}, {n} rindkopās."
 msgstr[2] "Izlaists: {what}, {n} rindkopās."
 
-#: crates/desk-ui/src/inspector.rs:166
+#: crates/desk-ui/src/inspector.rs:178
 msgid "Image Gallery"
 msgstr "Attēlu galerija"
 
-#: crates/desk-ui/src/inspector.rs:168 crates/desk-ui/src/model_pane.rs:44
+#: crates/desk-ui/src/inspector.rs:180 crates/desk-ui/src/model_pane.rs:44
 msgid "3D Object"
 msgstr "Trīsdimensiju objekts"
 
-#: crates/desk-ui/src/inspector.rs:169 crates/desk-ui/src/outline_view.rs:741
+#: crates/desk-ui/src/inspector.rs:181 crates/desk-ui/src/outline_view.rs:741
 #: crates/desk-ui/src/shape_library.rs:77 crates/desk-ui/src/shortcuts.rs:18
 #: crates/desk-ui/src/window.rs:4656
 msgid "Objects"
 msgstr "Objekti"
 
-#: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links.rs:106
+#: crates/desk-ui/src/inspector.rs:183 crates/desk-ui/src/links.rs:106
 #: crates/desk-ui/src/window.rs:898 crates/desk-ui/src/window.rs:4622
 #: crates/desk-ui/src/window/slides.rs:412
 msgid "Slide"
 msgstr "Slaids"
 
-#: crates/desk-ui/src/inspector.rs:210
+#: crates/desk-ui/src/inspector.rs:222
 msgid "Animate"
 msgstr "Animācija"
 
-#: crates/desk-ui/src/inspector.rs:211
+#: crates/desk-ui/src/inspector.rs:223
 msgid "Data"
 msgstr "Dati"
 
-#: crates/desk-ui/src/inspector.rs:320
+#: crates/desk-ui/src/inspector.rs:332
 msgid "Nothing that this tab sets is selected."
 msgstr "Nekas no tā, ko iestata šī cilne, nav atlasīts."
 
@@ -9342,7 +9368,7 @@ msgstr "Krāsu pāreja stiepjas pāri visai lappusei"
 
 #: crates/desk-ui/src/object_text_pane.rs:232
 #: crates/desk-ui/src/object_text_pane.rs:234
-#: crates/desk-ui/src/table_lines.rs:301
+#: crates/desk-ui/src/table_lines.rs:302
 msgid "Right to Left"
 msgstr "No labās uz kreiso"
 
@@ -9488,7 +9514,7 @@ msgid ""
 msgstr "Pārnes saturu uz citas veidnes vietturi ar tādu pašu birku"
 
 #: crates/desk-ui/src/paragraph_borders.rs:137
-#: crates/desk-ui/src/shape_pane.rs:145 crates/desk-ui/src/table_lines.rs:478
+#: crates/desk-ui/src/shape_pane.rs:145 crates/desk-ui/src/table_lines.rs:479
 msgid "Sides"
 msgstr "Malu skaits"
 
@@ -9875,7 +9901,7 @@ msgid "in"
 msgstr "in"
 
 #: crates/desk-ui/src/preferences.rs:81 crates/desk-ui/src/preferences.rs:1229
-#: crates/desk-ui/src/rows/pane.rs:61 crates/desk-ui/src/table_lines.rs:665
+#: crates/desk-ui/src/rows/pane.rs:61 crates/desk-ui/src/table_lines.rs:666
 msgid "pt"
 msgstr "pt"
 
@@ -10391,6 +10417,10 @@ msgstr "Tukšs aplis"
 #: crates/desk-ui/src/ready.rs:702
 msgid "Reversed Arrow"
 msgstr "Apgriezta bultiņa"
+
+#: crates/desk-ui/src/ready.rs:703
+msgid "Crossbar"
+msgstr "Šķērssvītra"
 
 #: crates/desk-ui/src/ready_fills.rs:44
 msgid "Wood"
@@ -12044,67 +12074,67 @@ msgstr "Horizontālās iekšējās apmales"
 msgid "Bottom Border"
 msgstr "Apakšējā apmale"
 
-#: crates/desk-ui/src/table_lines.rs:282 crates/desk-ui/src/undo_names.rs:261
+#: crates/desk-ui/src/table_lines.rs:283 crates/desk-ui/src/undo_names.rs:261
 msgid "Table Font Size"
 msgstr "Tabulas fonta izmērs"
 
-#: crates/desk-ui/src/table_lines.rs:288 crates/desk-ui/src/undo_names.rs:73
+#: crates/desk-ui/src/table_lines.rs:289 crates/desk-ui/src/undo_names.rs:73
 msgid "Outline Table Title"
 msgstr "Apvilkt tabulas virsrakstu ar kontūru"
 
-#: crates/desk-ui/src/table_lines.rs:291
+#: crates/desk-ui/src/table_lines.rs:292
 msgid "Horizontal Gridlines"
 msgstr "Horizontālās režģa līnijas"
 
-#: crates/desk-ui/src/table_lines.rs:292
+#: crates/desk-ui/src/table_lines.rs:293
 msgid "Vertical Gridlines"
 msgstr "Vertikālās režģa līnijas"
 
-#: crates/desk-ui/src/table_lines.rs:293
+#: crates/desk-ui/src/table_lines.rs:294
 msgid "Vertical Gridlines of the Header Rows"
 msgstr "Galvenes rindu vertikālās režģa līnijas"
 
-#: crates/desk-ui/src/table_lines.rs:294
+#: crates/desk-ui/src/table_lines.rs:295
 msgid "Horizontal Gridlines of the Header Columns"
 msgstr "Galvenes kolonnu horizontālās režģa līnijas"
 
-#: crates/desk-ui/src/table_lines.rs:295
+#: crates/desk-ui/src/table_lines.rs:296
 msgid "Vertical Gridlines of the Footer Rows"
 msgstr "Kājenes rindu vertikālās režģa līnijas"
 
-#: crates/desk-ui/src/table_lines.rs:298 crates/desk-ui/src/undo_names.rs:260
+#: crates/desk-ui/src/table_lines.rs:299 crates/desk-ui/src/undo_names.rs:260
 msgid "Alternating Row Color"
 msgstr "Mainīga rindu krāsa"
 
-#: crates/desk-ui/src/table_lines.rs:299
+#: crates/desk-ui/src/table_lines.rs:300
 msgid "Alternate Color"
 msgstr "Mainīgā krāsa"
 
-#: crates/desk-ui/src/table_lines.rs:309
+#: crates/desk-ui/src/table_lines.rs:310
 msgid "Body Gridlines"
 msgstr "Pamatdaļas režģis"
 
-#: crates/desk-ui/src/table_lines.rs:310
+#: crates/desk-ui/src/table_lines.rs:311
 msgid "Header Gridlines"
 msgstr "Galvenes režģis"
 
-#: crates/desk-ui/src/table_lines.rs:311
+#: crates/desk-ui/src/table_lines.rs:312
 msgid "Footer Gridlines"
 msgstr "Kājenes režģis"
 
-#: crates/desk-ui/src/table_lines.rs:482 crates/desk-ui/src/table_lines.rs:645
+#: crates/desk-ui/src/table_lines.rs:483 crates/desk-ui/src/table_lines.rs:646
 msgid "No Border"
 msgstr "Bez apmales"
 
-#: crates/desk-ui/src/table_lines.rs:484
+#: crates/desk-ui/src/table_lines.rs:485
 msgid "Border Styles"
 msgstr "Apmaļu stili"
 
-#: crates/desk-ui/src/table_lines.rs:612 crates/desk-ui/src/undo_names.rs:89
+#: crates/desk-ui/src/table_lines.rs:613 crates/desk-ui/src/undo_names.rs:89
 msgid "Table Style"
 msgstr "Tabulas stils"
 
-#: crates/desk-ui/src/table_lines.rs:637
+#: crates/desk-ui/src/table_lines.rs:638
 msgid "Default Style"
 msgstr "Noklusējuma stils"
 

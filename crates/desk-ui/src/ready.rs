@@ -17,7 +17,7 @@ use desk_model::{
 use gtk::cairo;
 
 use crate::formatting::labelled;
-use crate::i18n::tr;
+use crate::i18n::{n_, tr};
 use crate::rows;
 
 thread_local! {
@@ -687,19 +687,23 @@ fn frame_style_name(style: FrameStyle) -> String {
     }
 }
 
-/// The name of an end of a line.
-fn line_end_name(end: LineEnd) -> String {
+/// The name of an end of a line, to translate.
+pub(crate) fn line_end_title(end: LineEnd) -> &'static str {
     match end {
-        LineEnd::None => tr("None"),
-        LineEnd::Arrow => tr("Arrow"),
-        LineEnd::Circle => tr("Circle"),
-        LineEnd::Diamond => tr("Diamond"),
-        LineEnd::OpenArrow => tr("Open Arrow"),
-        LineEnd::NotchedArrow => tr("Notched Arrow"),
-        LineEnd::Square => tr("Square"),
-        LineEnd::OpenSquare => tr("Open Square"),
-        LineEnd::OpenCircle => tr("Open Circle"),
-        LineEnd::ReversedArrow => tr("Reversed Arrow"),
-        LineEnd::Bar => tr("Bar"),
+        LineEnd::None => n_("None"),
+        LineEnd::Arrow => n_("Arrow"),
+        LineEnd::Circle => n_("Circle"),
+        LineEnd::Diamond => n_("Diamond"),
+        LineEnd::OpenArrow => n_("Open Arrow"),
+        LineEnd::NotchedArrow => n_("Notched Arrow"),
+        LineEnd::Square => n_("Square"),
+        LineEnd::OpenSquare => n_("Open Square"),
+        LineEnd::OpenCircle => n_("Open Circle"),
+        LineEnd::ReversedArrow => n_("Reversed Arrow"),
+        LineEnd::Bar => n_("Crossbar"),
     }
+}
+
+fn line_end_name(end: LineEnd) -> String {
+    tr(line_end_title(end))
 }

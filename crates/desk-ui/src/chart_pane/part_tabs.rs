@@ -78,7 +78,7 @@ impl PartTabs {
     }
 }
 
-fn group(title: &str) -> rows::Group {
+pub(super) fn group(title: &str) -> rows::Group {
     rows::Group::builder().title(tr(title)).build()
 }
 
@@ -132,7 +132,7 @@ pub(super) fn background(controls: &Rc<Controls>, name: &'static str, part: &Par
 }
 
 /// What the rows show of a shadow that is there or not.
-fn shown(shadow: Option<Shadow>) -> Option<Shown> {
+pub(super) fn shown(shadow: Option<Shadow>) -> Option<Shown> {
     Some(Shown {
         cast: shadow.map_or(Cast::None, |_| Cast::Each),
         together: false,
@@ -142,7 +142,7 @@ fn shown(shadow: Option<Shadow>) -> Option<Shown> {
 }
 
 /// Changes a shadow that is there or not.
-fn cast(shadow: &mut Option<Shadow>, change: Change) {
+pub(super) fn cast(shadow: &mut Option<Shadow>, change: Change) {
     match change {
         Change::Cast(Cast::None) => *shadow = None,
         Change::Cast(_) => *shadow = Some(shadow.unwrap_or(DEFAULT_SHADOW)),
@@ -187,12 +187,8 @@ fn stroke(controls: &Rc<Controls>) -> rows::Group {
     let first = Border::solid(1_000, Rgba::BLACK);
     controls.line(
         &own,
-        [
-            n_("Stroke"),
-            n_("Stroke Color"),
-            n_("Stroke Width"),
-            n_("None"),
-        ],
+        [n_("Stroke"), n_("Stroke Color"), n_("Stroke Width")],
+        Some(n_("None")),
         LEGEND,
         |chart| Some(chart.legend_look.stroke),
         move |chart, change| {

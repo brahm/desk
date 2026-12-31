@@ -126,7 +126,8 @@ fn outline(series: &Series) -> rows::Group {
     let group = of_each(series, NAME, is_outlined);
     series.controls.line(
         &group,
-        [NAME, n_("Stroke Color"), n_("Stroke Width"), NONE],
+        [NAME, n_("Stroke Color"), n_("Stroke Width")],
+        Some(NONE),
         NAME,
         get(series, |chart, s| chart.outline(&chart.style(s))),
         set(series, |chart, s, change: crate::table_lines::Change| {
@@ -165,8 +166,8 @@ fn symbol(series: &Series) -> rows::Group {
             n_("Symbol Stroke"),
             n_("Symbol Stroke Color"),
             n_("Symbol Stroke Width"),
-            NONE,
         ],
+        Some(NONE),
         NAME,
         move |chart| own(chart)?,
         set(series, |chart, s, change: crate::table_lines::Change| {
@@ -188,7 +189,8 @@ fn connection(series: &Series) -> rows::Group {
     });
     series.controls.line(
         &group,
-        [n_("Line"), n_("Line Color"), n_("Line Width"), NONE],
+        [n_("Line"), n_("Line Color"), n_("Line Width")],
+        Some(NONE),
         NAME,
         move |chart| own(chart)?,
         set(series, |chart, s, change: crate::table_lines::Change| {

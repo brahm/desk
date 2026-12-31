@@ -4,7 +4,7 @@
 //! The series and the slices of a chart chosen with a click, on a page, on a
 //! sheet and on a slide (GRF-15, C5-chart-panes AC-49 to AC-53).
 
-use desk_model::chart::{Chart, ChartKind, SeriesKind};
+use desk_model::chart::{Chart, ChartKind, Element, SeriesKind};
 use desk_model::{Length, NodeId};
 use gtk::gdk::{Key, ModifierType};
 
@@ -152,7 +152,7 @@ fn t116_s129_each_kind_of_chart_has_series_to_click() {
                     let at = {
                         let state = editor.state.borrow();
                         let (_, placed) = find(&state.layout, id).unwrap();
-                        let outlines = placed.chart.as_ref().unwrap().outlines(s);
+                        let outlines = placed.chart.as_ref().unwrap().outlines(Element::Series(s));
                         let (x, y) = outlines.last().unwrap().0[0];
                         placed.to_page(x, y)
                     };

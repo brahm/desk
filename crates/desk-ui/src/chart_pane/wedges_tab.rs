@@ -126,7 +126,8 @@ fn leader_lines(series: &Series) -> rows::Group {
     ));
     controls.line(
         &group,
-        [n_("Line"), n_("Line Color"), n_("Line Width"), n_("None")],
+        [n_("Line"), n_("Line Color"), n_("Line Width")],
+        Some(n_("None")),
         NAME,
         |chart| Some(Some(chart.pie.leader.as_ref()?.line)),
         |chart, change| {
