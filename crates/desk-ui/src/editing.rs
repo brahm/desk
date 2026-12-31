@@ -125,6 +125,7 @@ mod surface_comments;
 pub(crate) mod surfaces_test;
 mod table_bars;
 mod table_commands;
+mod table_drawing;
 mod table_looks;
 mod table_text;
 mod tables;
@@ -283,6 +284,8 @@ struct State {
     alpha_pick: Option<(desk_model::NodeId, bool)>,
     /// The shape being drawn while the pen is on (OBJ-09).
     pen: Option<pen::Pen>,
+    /// The table that the next drag draws, or that is being drawn (B-346).
+    table_drawing: Option<table_drawing::TableDrawing>,
     /// Drawing, while it is on (W117).
     drawn: Option<drawing::Drawn>,
     /// The tool, the colour and the width of the next line of a drawing.
@@ -629,6 +632,7 @@ impl TextEditor {
                 marked_cells: None,
                 alpha_pick: None,
                 pen: None,
+                table_drawing: None,
                 drawn: None,
                 drawing_tools: drawing::DrawingTools::default(),
                 playing: None,

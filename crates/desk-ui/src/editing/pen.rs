@@ -34,6 +34,7 @@ impl TextEditor {
     pub fn start_pen(&self) {
         // The key pressed again keeps what is drawn.
         self.finish_pen(false);
+        self.stop_table_drawing();
         self.finish_drawing();
         self.stop_instant_alpha();
         self.leave_story(None);

@@ -51,7 +51,7 @@ T047	3.3 Sheets and pages	Page numbering	Equal	Equal in both	-	In	Missing	-	T1	P
 T048	3.3 Sheets and pages	Margins	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	T1	Print margins
 T049	3.3 Sheets and pages	Paper size	Equal	Equal in both	-	In	Missing	-	T1	Paper size (NIMP-03)
 T050	3.4 Tables: structure	Several free tables on a sheet	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found no circle at the corner of the table to select and move it (B-136)	done	Several free tables on the sheet (NTAB-05)
-T051	3.4 Tables: structure	Insert table	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	the target changed	C4	The kinds of table are in the popover of the Table button, in each table style, and in Search Commands, by their headers, their footer and their checkboxes (B-122, D-218, D-225, D-230)
+T051	3.4 Tables: structure	Insert table	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	the target changed	C4	The kinds of table are in the popover of the Table button, in each table style, and in Search Commands, by their headers, their footer and their checkboxes; Draw a Table makes one of the size drawn (B-122-rows-columns-bars AC-24 and AC-25, D-218, D-225, D-230, D-242)
 T052	3.4 Tables: structure	Reusable tables (Capture Table)	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T2	Reusable tables (phase 5)
 T053	3.4 Tables: structure	Create a table from cells	Only 15	15.4	D-001	In	Done	-	C4	Cells dragged out of a table make a new one, on a page, a sheet and a slide (TAB-01)
 T054	3.4 Tables: structure	Header and footer rows and columns	Equal	Equal in both	-	In	Done	-	C4	Up to 5 header rows, header columns and footer rows on a page, a sheet and a slide, and one added next to a header is a header (B-122)

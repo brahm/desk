@@ -278,6 +278,8 @@ pub struct Marquee {
     pub from: (f64, f64),
     /// Where the pointer is.
     pub to: (f64, f64),
+    /// The rows and the columns drawn in it, for a table.
+    pub cells: (u32, u32),
 }
 
 /// A selected object, drawn over the pages: its outline and its handles,
@@ -2896,6 +2898,17 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
         cr.rectangle(x, y, w, h);
         cr.set_source_rgba(0.21, 0.52, 0.89, 0.15);
         cr.fill_preserve().ok();
+        let (rows, columns) = marquee.cells;
+        for row in 1..rows {
+            let y = (y + h * f64::from(row) / f64::from(rows)).floor() + 0.5;
+            cr.move_to(x, y);
+            cr.line_to(x + w, y);
+        }
+        for column in 1..columns {
+            let x = (x + w * f64::from(column) / f64::from(columns)).floor() + 0.5;
+            cr.move_to(x, y);
+            cr.line_to(x, y + h);
+        }
         cr.set_source_rgb(0.21, 0.52, 0.89);
         cr.stroke().ok();
     }

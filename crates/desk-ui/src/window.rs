@@ -4548,6 +4548,21 @@ impl DocumentWindow {
         holder.set_margin_end(6);
         let popover = gtk::Popover::builder().child(&holder).build();
         self.table_button.set_popover(Some(&popover));
+        // With Alt, the button draws a table instead (B-346).
+        let click = gtk::GestureClick::builder()
+            .propagation_phase(gtk::PropagationPhase::Capture)
+            .build();
+        let weak = Rc::downgrade(self);
+        click.connect_pressed(move |click, _, _, _| {
+            let alt = click.current_event_state();
+            if alt.contains(gdk::ModifierType::ALT_MASK)
+                && let Some(this) = weak.upgrade()
+            {
+                click.set_state(gtk::EventSequenceState::Claimed);
+                this.actions.activate_action("draw-table", None);
+            }
+        });
+        self.table_button.add_controller(click);
         let weak = Rc::downgrade(self);
         popover.connect_show(move |popover| {
             let Some(editor) = weak.upgrade().and_then(|this| this.editor()) else {

@@ -72,6 +72,7 @@ impl TextEditor {
             if this.press_alpha(x, y)
                 || this.press_drawing(x, y)
                 || this.press_pen(presses, x, y)
+                || this.press_table_drawing(x, y)
                 || this.press_mask(presses, x, y)
                 || this.press_placing(presses, x, y)
                 || (this.editing_points()
@@ -186,7 +187,9 @@ impl TextEditor {
                 return;
             };
             this.show_grabbing();
-            let copying = cell_drag::copying(gesture.current_event_state());
+            let state = gesture.current_event_state();
+            let copying = cell_drag::copying(state);
+            let outward = state.contains(gdk::ModifierType::ALT_MASK);
             if this.drag_for_formula(x + dx, y + dy)
                 || this.drag_bar(x + dx, y + dy, copying)
                 || this.drag_cells(dx, dy, copying)
@@ -196,6 +199,7 @@ impl TextEditor {
                 || this.drag_alpha(dx, dy)
                 || this.drag_drawing(dx, dy)
                 || this.drag_pen(dx, dy)
+                || this.drag_table_drawing(x + dx, y + dy, outward)
                 || this.drag_points(x + dx, y + dy)
                 || this.drag_mask(x + dx, y + dy, gesture.current_event_state())
                 || this.drag_placing(x + dx, y + dy)
@@ -207,8 +211,6 @@ impl TextEditor {
                 this.state.borrow_mut().drag_from = None;
                 return;
             }
-            let state = gesture.current_event_state();
-            let outward = state.contains(gdk::ModifierType::ALT_MASK);
             if this.drag_marquee(x + dx, y + dy, outward) {
                 this.state.borrow_mut().drag_from = None;
                 return;
@@ -252,6 +254,7 @@ impl TextEditor {
             this.end_guide_drag();
             this.end_alpha_drag();
             this.end_pen_drag();
+            this.end_table_drawing();
             this.end_drawing_drag();
             this.end_points_drag();
             this.end_mask_drag();
@@ -351,7 +354,8 @@ impl TextEditor {
 
     /// Sets the pointer for a point of the area: see `follow_pointer`.
     fn show_pointer(&self, x: f64, y: f64, state: gdk::ModifierType) {
-        if self.drawing_on() || self.pen_on() || self.instant_alpha_on() {
+        let crosses = self.drawing_on() || self.pen_on() || self.draws_table();
+        if crosses || self.instant_alpha_on() {
             return;
         }
         self.view.hover_bars(self.view.page_at(x, y));
