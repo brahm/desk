@@ -6,13 +6,14 @@
 //! AC-57 to AC-60).
 
 use desk_layout::PlacedObject;
-use desk_model::chart::{Chart, Element};
+use desk_model::NodeId;
+use desk_model::chart::{AxisId, Chart, ChartPart, Element};
 use desk_model::table::Num;
-use desk_model::{NodeId, ObjectKind};
 
-use super::chart_series::drawn_series;
+use super::chart_series::{MOST_HANDLES, drawn_series};
 use super::objects::{REACH, find};
 use super::{State, TextEditor};
+use crate::chart_pane::part_name;
 use crate::i18n::tr;
 use crate::view::ObjectMark;
 
@@ -53,7 +54,7 @@ pub(crate) struct Legend {
 impl Legend {
     fn of(placed: &PlacedObject) -> Option<Self> {
         Some(Self {
-            frame: placed.chart.as_ref()?.element_frame(Element::Legend)?,
+            frame: placed.chart.as_ref()?.drawing.legend?,
             chart: (placed.width, placed.height),
         })
     }
@@ -95,44 +96,80 @@ impl Legend {
     }
 }
 
-/// The parts that a chart draws, and a click can choose.
-fn drawn(chart: &Chart) -> Vec<Element> {
-    let series = drawn_series(chart).into_iter().map(Element::Series);
-    let title = chart.title.is_some().then_some(Element::Title);
-    let legend = chart.legend && chart.series_count() > 0;
-    series
-        .chain(title)
-        .chain(legend.then_some(Element::Legend))
-        .collect()
-}
-
-/// What shows that the title or the legend is chosen: a line around it, with a
-/// handle on each side.
-pub(super) fn part_mark(
-    page: usize,
-    placed: &PlacedObject,
-    element: Element,
-) -> Option<ObjectMark> {
-    if !matches!(placed.object.kind, ObjectKind::Chart(_)) {
-        return None;
-    }
-    let (left, top, width, height) = placed.chart.as_ref()?.element_frame(element)?;
+/// What shows that the legend, the title or labels are chosen: a line around
+/// each, with a handle on each side.
+pub(super) fn part_marks(page: usize, placed: &PlacedObject, element: Element) -> Vec<ObjectMark> {
+    let Some(laid) = &placed.chart else {
+        return Vec::new();
+    };
     let on_page = |(x, y): (f32, f32)| {
         let (x, y) = placed.to_page(x, y);
         (f64::from(x), f64::from(y))
     };
-    let (right, bottom, middle) = (left + width, top + height, top + height / 2.0);
-    Some(ObjectMark {
-        page,
-        outline: [(left, top), (right, top), (right, bottom), (left, bottom)]
-            .map(on_page)
-            .to_vec(),
-        closed: true,
-        handles: [(left, middle), (right, middle)].map(on_page).to_vec(),
-        // Those of the title are round, as they pull nothing (PS-1570).
-        round: element != Element::Legend,
-        ..ObjectMark::default()
-    })
+    let boxes = laid.boxes(element);
+    let handles = 2 * boxes.len() <= MOST_HANDLES;
+    let mark = |corners: [(f32, f32); 4]| {
+        let half = |a: usize, b: usize| {
+            let (a, b) = (corners[a], corners[b]);
+            ((a.0 + b.0) / 2.0, (a.1 + b.1) / 2.0)
+        };
+        let sides = [half(0, 3), half(1, 2)].map(on_page);
+        ObjectMark {
+            page,
+            outline: corners.map(on_page).to_vec(),
+            closed: true,
+            handles: sides.into_iter().filter(|_| handles).collect(),
+            // Those of a label are round, as they pull nothing (PS-1570).
+            round: element != Element::Legend,
+            ..ObjectMark::default()
+        }
+    };
+    boxes.into_iter().map(mark).collect()
+}
+
+/// What a change to labels, or to a title, is called in the history.
+fn change_name(part: ChartPart) -> &'static str {
+    match part {
+        ChartPart::Title | ChartPart::Chart => "Title",
+        ChartPart::Legend => "Legend",
+        ChartPart::Axis(AxisId::Category) => "Category Labels",
+        ChartPart::Axis(_) | ChartPart::Series(_) => "Value Labels",
+        ChartPart::AxisName(_) => "Axis Name",
+        ChartPart::Reference(..) => "Reference Line",
+        ChartPart::Summary => "Summary Labels",
+    }
+}
+
+/// Has a chart not show some of its labels, or a title.
+fn take_away(chart: &mut Chart, part: ChartPart) {
+    match part {
+        ChartPart::Chart | ChartPart::Legend => {}
+        ChartPart::Title => chart.title = None,
+        ChartPart::Summary => chart.summary = None,
+        ChartPart::Axis(axis) => match chart.values_on_mut(axis) {
+            Some(axis) => axis.labels = false,
+            None => chart.category_axis.labels = false,
+        },
+        ChartPart::AxisName(axis) => match chart.values_on_mut(axis) {
+            Some(axis) => axis.title = None,
+            None => chart.category_axis.title = None,
+        },
+        ChartPart::Reference(axis, i) => {
+            let lines = chart.values_on_mut(axis);
+            let line = lines.and_then(|axis| axis.reference_lines.get_mut(i));
+            if let Some(line) = line {
+                (line.show_name, line.show_value) = (false, false);
+            }
+        }
+        ChartPart::Series(s) => {
+            if chart.kind.is_round() {
+                chart.split_slice_labels();
+            }
+            if let Some(style) = chart.styles_mut().get_mut(s) {
+                (style.labels.show, style.labels.series_name) = (false, false);
+            }
+        }
+    }
 }
 
 impl State {
@@ -152,10 +189,21 @@ impl TextEditor {
         let Some(chart) = self.selected_chart() else {
             return Vec::new();
         };
-        let mut chosen = drawn(&chart);
-        let state = self.state.borrow();
-        chosen.retain(|element| state.chosen_elements().contains(element));
+        let mut chosen = self.state.borrow().chosen_elements().to_vec();
+        self.keep_drawn(&chart, &mut chosen);
         chosen
+    }
+
+    /// Leaves out the parts that the selected chart does not draw.
+    fn keep_drawn(&self, chart: &Chart, parts: &mut Vec<Element>) {
+        let state = self.state.borrow();
+        let found = (self.selected_objects().first()).and_then(|id| find(&state.layout, *id));
+        let laid = found.and_then(|(_, placed)| placed.chart.clone());
+        let series = drawn_series(chart);
+        parts.retain(|part| match part {
+            Element::Series(s) => series.contains(s),
+            _ => (laid.as_ref()).is_some_and(|laid| !laid.boxes(*part).is_empty()),
+        });
     }
 
     /// The series chosen of the selected chart.
@@ -179,15 +227,24 @@ impl TextEditor {
         let Some(chart) = self.selected_chart().filter(|_| !self.selection_locked()) else {
             return;
         };
-        let mut chosen = drawn(&chart);
-        chosen.retain(|element| elements.contains(element));
+        let mut chosen = elements.to_vec();
+        self.keep_drawn(&chart, &mut chosen);
+        // The series are in the order of the chart, each once.
+        chosen.sort_by_key(|part| match part {
+            Element::Series(s) => *s,
+            _ => usize::MAX,
+        });
+        chosen.dedup();
         if self.chosen_elements() == chosen {
             return;
         }
         let name = |element: &Element| match element {
             Element::Series(s) => chart.series_name(*s).to_owned(),
-            Element::Title => tr("Title"),
             Element::Legend => tr("Legend"),
+            Element::Text(ChartPart::Series(s)) => {
+                format!("{}: {}", tr("Value Labels"), chart.series_name(*s))
+            }
+            Element::Text(part) => part_name(&chart, *part),
         };
         let said = match chosen.is_empty() {
             true => tr("Chart"),
@@ -208,16 +265,19 @@ impl TextEditor {
         one
     }
 
-    /// Takes away the title or the legend chosen. A series goes with its data,
-    /// and not with this. Whether a part is chosen.
+    /// Takes away the title, the legend or the labels chosen. A series goes
+    /// with its data, and not with this. Whether a part is chosen.
     pub(super) fn delete_element(&self) -> bool {
         match self.chosen_elements().first() {
             None => return false,
             Some(Element::Series(_)) => {
                 gtk::prelude::WidgetExt::error_bell(self.view.area());
             }
-            Some(Element::Title) => self.change_chart("Title", |chart| chart.title = None),
             Some(Element::Legend) => self.change_chart("Legend", |chart| chart.legend = false),
+            Some(Element::Text(part)) => {
+                let (name, part) = (change_name(*part), *part);
+                self.change_chart(name, |chart| take_away(chart, part));
+            }
         }
         self.selection_changed();
         true

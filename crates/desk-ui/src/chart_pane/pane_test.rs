@@ -34,6 +34,9 @@ pub(super) const TITLE: usize = 10;
 pub(super) const LEGEND: usize = TITLE + 1;
 pub(super) const LEGEND_PLACE: usize = TITLE + 2;
 
+/// The place of the Labels tab.
+pub(super) const LABELS: usize = LEGEND_PLACE + 1;
+
 /// A tab of a new chart.
 pub(super) struct Pane {
     groups: Rc<ChartGroups>,
@@ -58,8 +61,10 @@ impl Pane {
         editor.change_chart("Chart Type", set);
         let of = editor.clone();
         let groups = ChartGroups::new(Rc::new(move || Some(of.clone())));
-        if tab >= TITLE {
-            groups.part_tabs();
+        match tab {
+            LABELS => drop(groups.labels_tab()),
+            TITLE.. => drop(groups.part_tabs()),
+            _ => {}
         }
         groups.show(editor);
         Self { groups, tab }
@@ -115,6 +120,7 @@ impl Pane {
             }
             FONT => vec![&self.groups.font_group],
             TITLE | LEGEND | LEGEND_PLACE => self.groups.part_tabs()[self.tab - TITLE].clone(),
+            LABELS => self.groups.labels_tab(),
             tab => self.groups.tabs()[tab].clone(),
         };
         groups
@@ -213,4 +219,16 @@ pub(super) fn button(row: &impl IsA<gtk::Widget>, tip: &str) {
             (button.tooltip_text().as_deref() == Some(tip)).then_some(button)
         });
     button.unwrap().emit_clicked();
+}
+
+/// Turns one of the buttons of the row Style.
+pub(super) fn turn(pane: &Pane, name: &str) {
+    let row = find(pane, "Style").unwrap();
+    let mut all = descendants(row.upcast_ref()).into_iter();
+    let button = all.find_map(|part| {
+        let button = part.downcast::<gtk::ToggleButton>().ok()?;
+        (button.tooltip_text().as_deref() == Some(name)).then_some(button)
+    });
+    let button = button.unwrap();
+    button.set_active(!button.is_active());
 }

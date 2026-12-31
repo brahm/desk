@@ -13,7 +13,7 @@ use super::objects::find;
 use crate::view::ObjectMark;
 
 /// How many bars get handles: more of them would hide the chart.
-const MOST_HANDLES: usize = 100;
+pub(super) const MOST_HANDLES: usize = 100;
 
 /// Slices being dragged out of a pie.
 #[derive(Clone, Copy, Debug)]

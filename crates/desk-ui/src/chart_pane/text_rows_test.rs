@@ -4,23 +4,12 @@
 //! Chart Font, on the three surfaces (C5-chart-panes AC-54 to AC-56).
 
 use adw::prelude::*;
-use desk_model::chart::{Chart, ChartKind, ChartPart};
+use desk_model::chart::{AxisId, Chart, ChartKind, ChartPart};
 use desk_model::table::Rgba;
 
-use super::pane_test::{FONT, Pane, chart, choose, control, descendants, find, spin, titles};
+use super::pane_test::{FONT, Pane, chart, choose, control, descendants, spin, titles, turn};
+use super::text_rows::part_name;
 use crate::editing::surfaces_test::{changes, on_every_surface};
-
-/// Turns one of the buttons of the row Style.
-fn turn(pane: &Pane, name: &str) {
-    let row = find(pane, "Style").unwrap();
-    let mut all = descendants(row.upcast_ref()).into_iter();
-    let button = all.find_map(|part| {
-        let button = part.downcast::<gtk::ToggleButton>().ok()?;
-        (button.tooltip_text().as_deref() == Some(name)).then_some(button)
-    });
-    let button = button.unwrap();
-    button.set_active(!button.is_active());
-}
 
 /// The names that a list has.
 fn listed(pane: &Pane, title: &str) -> Vec<String> {
@@ -89,8 +78,8 @@ fn t121_the_faces_of_a_family_and_the_parts_with_text() {
                 "Whole Chart",
                 "Title",
                 "Legend",
-                "Value Axis",
-                "Category Axis",
+                "Value (Y)",
+                "Category (X)",
                 "Summary Labels",
             ];
             assert_eq!(names[..6], parts, "{surface}");
@@ -108,4 +97,16 @@ fn t121_the_faces_of_a_family_and_the_parts_with_text() {
             assert_eq!(face.selected(), bold, "{surface}: the face stays");
         });
     });
+}
+
+/// C5-chart-panes AC-56. T121.
+#[test]
+fn t121_a_part_with_no_name_of_its_own_is_called_by_its_sort() {
+    let mut chart = Chart::new(ChartKind::Column);
+    let name = ChartPart::AxisName(AxisId::Value);
+    assert_eq!(part_name(&chart, name), "Axis Name");
+    chart.value_axis.title = Some("Money".into());
+    assert_eq!(part_name(&chart, name), "Axis Name: Money");
+    let line = ChartPart::Reference(AxisId::Value, 0);
+    assert_eq!(part_name(&chart, line), "Reference Line");
 }

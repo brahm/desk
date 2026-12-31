@@ -24,7 +24,7 @@ use std::borrow::Cow;
 use desk_layout::{DocumentLayout, PlacedObject, object_at};
 use desk_model::{Anchor, Frame, Length, NodeId, Object, ObjectKind, Wrap};
 
-use super::chart_parts::part_mark;
+use super::chart_parts::part_marks;
 use super::chart_series::series_marks;
 use super::handles::{
     Handle, Placement, connection_spots, handles, is_equation_in_text, line, line_ends,
@@ -507,7 +507,7 @@ impl TextEditor {
                             let chosen = state.chosen_elements();
                             marks.extend(series_marks(page, &placed, chosen));
                             let parts = chosen.iter();
-                            marks.extend(parts.filter_map(|p| part_mark(page, &placed, *p)));
+                            marks.extend(parts.flat_map(|p| part_marks(page, &placed, *p)));
                         }
                     }
                     if state.connection_lines {

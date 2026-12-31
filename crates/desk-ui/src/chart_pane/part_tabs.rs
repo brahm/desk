@@ -63,12 +63,12 @@ impl PartTabs {
             title: [
                 alignment(controls),
                 letters(controls, &title),
-                background(controls, TITLE, ChartPart::Title),
-                text_shadow(controls),
+                background(controls, TITLE, &title),
+                text_shadow(controls, &title),
             ],
             legend: [
                 letters(controls, &legend),
-                background(controls, LEGEND, ChartPart::Legend),
+                background(controls, LEGEND, &legend),
                 fill(controls),
                 stroke(controls),
                 legend_shadow(controls),
@@ -107,22 +107,25 @@ fn alignment(controls: &Rc<Controls>) -> rows::Group {
     own
 }
 
-fn letters(controls: &Rc<Controls>, part: &Part) -> rows::Group {
+pub(super) fn letters(controls: &Rc<Controls>, part: &Part) -> rows::Group {
     let own = group(n_("Font"));
     font(controls, &own, part);
     own
 }
 
 /// What is behind the letters of a part.
-fn background(controls: &Rc<Controls>, name: &'static str, part: ChartPart) -> rows::Group {
+pub(super) fn background(controls: &Rc<Controls>, name: &'static str, part: &Part) -> rows::Group {
     let own = group(n_("Text Background"));
+    let (of, to) = (part.clone(), part.clone());
     controls.fill(
         &own,
         [n_("Fill"), NO_FILL],
         name,
-        move |chart| Some(chart.text_of(part).background.clone()),
+        move |chart| Some(chart.text_of(of(chart)?).background.clone()),
         move |chart, fill: Option<Fill>| {
-            chart.change_text(part, |text| text.background = fill.clone());
+            if let Some(part) = to(chart) {
+                chart.change_text(part, |text| text.background = fill.clone());
+            }
         },
     );
     own
@@ -151,14 +154,17 @@ fn cast(shadow: &mut Option<Shadow>, change: Change) {
     }
 }
 
-fn text_shadow(controls: &Rc<Controls>) -> rows::Group {
+pub(super) fn text_shadow(controls: &Rc<Controls>, part: &Part) -> rows::Group {
     let own = group(n_("Shadow"));
+    let (of, to) = (part.clone(), part.clone());
     shadow::add_rows(
         controls,
         &own,
-        |chart| shown(chart.text_of(ChartPart::Title).shadow),
-        |chart, change| {
-            chart.change_text(ChartPart::Title, |text| cast(&mut text.shadow, change));
+        move |chart| shown(chart.text_of(of(chart)?).shadow),
+        move |chart, change| {
+            if let Some(part) = to(chart) {
+                chart.change_text(part, |text| cast(&mut text.shadow, change));
+            }
         },
     );
     own

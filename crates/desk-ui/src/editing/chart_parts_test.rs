@@ -4,7 +4,8 @@
 //! The title and the legend of a chart chosen with a click, on a page, on a
 //! sheet and on a slide (T121, C5-chart-panes AC-57 and AC-58).
 
-use desk_model::chart::{ChartKind, Element};
+use desk_model::chart::{AxisId, Chart, ChartKind, ChartLine, ChartPart, Element};
+use desk_model::chart::{ReferenceKind, ReferenceLine};
 use desk_model::{Length, NodeId};
 use gtk::gdk::{Key, ModifierType};
 
@@ -15,14 +16,17 @@ use super::surfaces_test::on_every_surface;
 
 const SHIFT: ModifierType = ModifierType::SHIFT_MASK;
 
-/// A point of the page in the frame of a part: at a share of its width, half
-/// down it.
+/// A point of the page in the first box of a part: at a share of its width,
+/// half down it.
 fn on(editor: &TextEditor, id: NodeId, part: Element, across: f32) -> (usize, (f32, f32)) {
     let state = editor.state.borrow();
     let (page, placed) = find(&state.layout, id).unwrap();
-    let frame = placed.chart.as_ref().unwrap().element_frame(part);
-    let (x, y, w, h) = frame.unwrap();
-    (page, placed.to_page(x + w * across, y + h / 2.0))
+    let [a, b, c, d] = placed.chart.as_ref().unwrap().boxes(part)[0];
+    let left = ((a.0 + d.0) / 2.0, (a.1 + d.1) / 2.0);
+    let right = ((b.0 + c.0) / 2.0, (b.1 + c.1) / 2.0);
+    let along = |from: f32, to: f32| from + (to - from) * across;
+    let (x, y) = (along(left.0, right.0), along(left.1, right.1));
+    (page, placed.to_page(x, y))
 }
 
 fn click_part(editor: &TextEditor, id: NodeId, part: Element, presses: i32) {
@@ -58,7 +62,7 @@ fn t121_a_click_chooses_the_title_or_the_legend() {
             let id = put(editor, ChartKind::Column);
             editor.change_chart("Title", |chart| chart.title = Some("Sales".into()));
             editor.select_objects(Vec::new());
-            for part in [Element::Title, Element::Legend] {
+            for part in [Element::Text(ChartPart::Title), Element::Legend] {
                 click_part(editor, id, part, 1);
                 click_part(editor, id, part, 1);
                 assert_eq!(editor.chosen_elements(), [part], "{surface}");
@@ -66,7 +70,11 @@ fn t121_a_click_chooses_the_title_or_the_legend() {
                 assert_eq!(marks(editor), 1, "{surface}: {part:?}");
                 let mark = editor.view.object_marks().pop().unwrap();
                 assert_eq!((mark.outline.len(), mark.handles.len()), (4, 2));
-                assert_eq!(mark.round, part == Element::Title, "{surface}");
+                assert_eq!(
+                    mark.round,
+                    part == Element::Text(ChartPart::Title),
+                    "{surface}"
+                );
                 assert!(editor.object_key(Key::Escape, NONE), "{surface}");
                 assert!(editor.chosen_elements().is_empty(), "{surface}");
                 assert_eq!(editor.selected_objects(), [id], "{surface}");
@@ -81,7 +89,7 @@ fn t121_a_click_chooses_the_title_or_the_legend() {
                 assert!(editor.object_key(Key::Delete, NONE), "{surface}");
                 let now = chart(editor);
                 let gone = match part {
-                    Element::Title => now.title.is_none(),
+                    Element::Text(ChartPart::Title) => now.title.is_none(),
                     _ => !now.legend,
                 };
                 assert!(gone, "{surface}: {part:?}");
@@ -137,6 +145,85 @@ fn t121_the_legend_chosen_moves_and_gets_wider() {
                 legend(editor),
                 [left / 2.0, legend(editor)[1], width / 2.0]
             ));
+        });
+    });
+}
+
+/// Has a chart show labels of every sort that its kind has.
+fn label_all(chart: &mut Chart) {
+    chart.title = None;
+    chart.value_axis.title = Some("Money".into());
+    chart.value_axis2.title = Some("People".into());
+    chart.category_axis.title = Some("Years".into());
+    // Turned names are chosen where they are drawn.
+    chart.category_axis.label_angle = 45;
+    chart.styles_mut()[0].labels.show = true;
+    if chart.takes_reference_lines() {
+        chart.value_axis.reference_lines = vec![ReferenceLine {
+            kind: ReferenceKind::Average,
+            name: "Middle".into(),
+            show_name: true,
+            show_value: true,
+            line: ChartLine::REFERENCE,
+            text: None,
+        }];
+    }
+    if chart.kind.is_stacked() {
+        chart.summary = Some(Default::default());
+    }
+}
+
+/// C5-chart-panes AC-62. T121, T122, T123.
+#[test]
+fn t121_a_click_chooses_the_labels_of_a_part() {
+    use AxisId::{Category, Second, Value};
+    use ChartPart::{Axis, AxisName, Reference, Series, Summary};
+    let kinds: [(ChartKind, &[ChartPart]); 4] = [
+        (
+            ChartKind::Column,
+            &[
+                Axis(Value),
+                AxisName(Value),
+                Axis(Category),
+                AxisName(Category),
+                Reference(Value, 0),
+                Series(0),
+            ],
+        ),
+        (ChartKind::TwoAxis, &[Axis(Second), AxisName(Second)]),
+        (ChartKind::StackedBar, &[Summary, Axis(Category)]),
+        (ChartKind::Pie, &[Series(0)]),
+    ];
+    crate::with_gtk(move || {
+        on_every_surface(|editor, surface| {
+            for (kind, parts) in kinds {
+                let id = put(editor, kind);
+                editor.change_chart("Labels", label_all);
+                for part in parts {
+                    let own = Element::Text(*part);
+                    let said = format!("{surface}: {kind:?}, {part:?}");
+                    editor.select_objects(vec![id]);
+                    click_part(editor, id, own, 1);
+                    assert_eq!(editor.chosen_elements(), [own], "{said}");
+                    let boxes = {
+                        let state = editor.state.borrow();
+                        let (_, placed) = find(&state.layout, id).unwrap();
+                        placed.chart.as_ref().unwrap().boxes(own).len()
+                    };
+                    assert_eq!(marks(editor), boxes, "{said}");
+                    assert!(editor.view.object_marks().pop().unwrap().round, "{said}");
+
+                    // Delete hides them, in one step.
+                    let before = editor.document();
+                    assert!(editor.object_key(Key::Delete, NONE), "{said}");
+                    assert!(editor.chosen_elements().is_empty(), "{said}");
+                    assert_ne!(editor.document(), before, "{said}");
+                    editor.undo();
+                    assert_eq!(editor.document(), before, "{said}");
+                }
+                editor.select_objects(vec![id]);
+                editor.delete_objects();
+            }
         });
     });
 }

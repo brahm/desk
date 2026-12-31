@@ -1030,6 +1030,21 @@ impl Inspector {
         chart.show(editor);
     }
 
+    /// Adds the tabs of the labels of a chart, once.
+    fn add_labels_tab(&self, editor: &TextEditor) {
+        if self.levels.has_context(Context::ChartLabels) {
+            return;
+        }
+        let chart = self.chart();
+        let [whole, ..] = chart.tabs();
+        let tabs = vec![
+            Tab::new("chart", n_("Chart"), &whole),
+            Tab::new("labels", n_("Labels"), &chart.labels_tab()),
+        ];
+        self.levels.add_context(Context::ChartLabels, tabs);
+        chart.show(editor);
+    }
+
     /// Shows the formatting at the selection.
     pub fn show(&self, format: &Format) {
         *self.shown.borrow_mut() = Some(format.clone());
@@ -1062,8 +1077,10 @@ impl Inspector {
                     if !editor.selection_locked() {
                         tabs = self.chart().context(&editor);
                     }
-                    if matches!(tabs, Some(Context::ChartTitle | Context::Legend)) {
-                        self.add_part_tabs(&editor);
+                    match tabs {
+                        Some(Context::ChartTitle | Context::Legend) => self.add_part_tabs(&editor),
+                        Some(Context::ChartLabels) => self.add_labels_tab(&editor),
+                        _ => {}
                     }
                 }
                 _ => {}
@@ -1509,7 +1526,7 @@ mod tests {
     /// C5-chart-panes AC-59 and AC-60. T121.
     #[test]
     fn t121_the_title_and_the_legend_have_tabs_of_their_own() {
-        use desk_model::chart::{ChartKind, Element};
+        use desk_model::chart::{ChartKind, ChartPart, Element};
         crate::with_gtk(|| {
             crate::editing::surfaces_test::on_every_surface(|editor, surface| {
                 let held = editor.clone();
@@ -1518,9 +1535,15 @@ mod tests {
                 editor.insert_chart(ChartKind::Pie);
                 editor.change_chart("Title", |chart| chart.title = Some("Sales".into()));
                 for (part, tabs) in [
-                    (Element::Title, &["chart", "title", "arrange"][..]),
+                    (
+                        Element::Text(ChartPart::Title),
+                        &["chart", "title", "arrange"][..],
+                    ),
                     (Element::Legend, &["style", "arrange"]),
-                    (Element::Title, &["chart", "title", "arrange"]),
+                    (
+                        Element::Text(ChartPart::Title),
+                        &["chart", "title", "arrange"],
+                    ),
                     (Element::Series(0), &["chart", "wedges", "style"]),
                 ] {
                     editor.choose_elements(&[part]);

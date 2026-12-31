@@ -211,8 +211,9 @@ history and shows at once, on a page, a sheet and a slide.
 - AC-55. Chart Font has Text Of, Family, Type, Size, Style and Text Color. Type lists the
   faces of the family, and Style has Bold, Italic, Underline and Strikethrough. Use Chart
   Font shows for a part with a text of its own, and gives it that of the chart again.
-- AC-56. Text Of lists the whole chart, the title and the legend. A chart with axes adds them,
-  and a stack that shows its sums adds Summary Labels. The series come last.
+- AC-56. Text Of lists the whole chart, the title and the legend. A chart with axes adds the
+  labels of each one, its name and its reference lines, and a stack that shows its sums adds
+  Summary Labels. The series come last.
 
 ## The title and the legend chosen with a click
 
@@ -231,3 +232,19 @@ history and shows at once, on a page, a sheet and a slide.
 - AC-60. The legend has the tabs Style and Arrange. Style has Font, Text Background, Fill,
   Stroke and Shadow. The shadow is that of the box, and of the names and the samples when
   nothing fills it. Arrange has the width, X and Y, in the units of the preferences.
+
+## The labels chosen with a click
+
+- AC-61. The labels of each axis, the name of each axis and the words of each reference line
+  have a text of their own (T121). In a file of an older Desk, the name of an axis, the second
+  value axis and the reference lines are in the text of the labels. They keep it when those
+  labels change.
+- AC-62. A click on labels of the selected chart chooses all those of the same part, and a double
+  click chooses them at once. They are the labels of an axis, its name, the words of a
+  reference line, the value labels of a series or of a slice, and the sums of the stacks. Each
+  label has a line around it and a round handle on each side, that pulls nothing. A label is
+  over the series that it covers. Escape and Delete are as for the title: Delete hides the
+  labels chosen, in one step.
+- AC-63. They have the tabs Chart and Labels. Labels has the rows of the Axis, the Series or the
+  Wedges tab about them, but the switch that hides them. Then come Font, Text Background and
+  Shadow, that change these labels alone.

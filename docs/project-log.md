@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Choose the title or the legend of a chart with a click (T121, GRF-07) (#711)
+
+##### What this changes
+
+A click on the title or the legend of the selected chart chooses it, and the Inspector shows its tabs. It is the same in the three apps.
+
+- The title has an alignment, a font, a background and a shadow.
+- The legend has a font, a background behind its text, a fill, a stroke, a shadow, a width and a place.
+- A drag moves the legend, its handles change its width, and the arrows nudge it. It stays inside the chart and scales with it.
+- Delete takes the title or the legend away, and Escape goes back to the whole chart.
+- The row of the family names the font of the text, also one that is not installed.
+
+##### Inventory rows and decisions
+
+- T121, GRF-07 and GRF-08 gain tests that cite them. PS-1562 and PS-1563 of the survey of Pages now say same.
+- PS-3288 is a new row: the text of a title typed in where it stands. It differs for now.
+
+##### Decisions assumed
+
+- D-261: the place of a legend is a share of the size of the chart, and its height is that of its names. It also says what Justify and Delete do.
+
+##### How it was tested
+
+- Tests on a page, a sheet and a slide click the title and the legend, use the keys, drag the legend and use each row of their tabs.
+- A test gives a place out of the chart, as a wrong file could, and its corner comes back into the chart.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. The file gains the alignment of the title and the place of the legend. An older file reads as before.
+
+##### Left undone
+
+- The labels and the lines of a chart are not selected with a click yet. A title is not typed in where it stands. They are the next pieces of part 5 of phase C5 (B-123).
+
+##### Records updated
+
+- The decisions, the specification of the panes, the plan of phase C5, the survey of Pages, both manuals, the translations and the lists of the shared and the validated code.
+
 #### Give the text of each part of a chart its own look (T121, GRF-08) (#710)
 
 ##### What this changes
