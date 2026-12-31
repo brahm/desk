@@ -5,7 +5,7 @@
 //! the list at its top chooses. While the series do not share a value, its row
 //! says so, and a new one goes to each of them.
 
-use std::cell::{Cell, OnceCell, RefCell};
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -16,6 +16,7 @@ use desk_model::chart::{
 use desk_model::table::Num;
 
 use super::controls::{Controls, Numbers};
+use crate::editing::chart_series::drawn_series;
 use crate::i18n::{n_, tr};
 use crate::rows;
 
@@ -141,15 +142,6 @@ fn range(amount: &ErrorAmount) -> Option<f64> {
     }
 }
 
-/// Of the series of a chart, those that it draws, by the look that each has: a
-/// chart of points draws the ones of its y values (W142).
-pub(super) fn drawn(chart: &Chart) -> Vec<usize> {
-    match chart.kind.has_x_values() {
-        true => chart.point_series().iter().map(|own| own.y).collect(),
-        false => (0..chart.series_count()).collect(),
-    }
-}
-
 /// Whether trendlines, error bars and lines that join the points can be: an
 /// interactive chart shows one value of a series at a time (W141).
 fn is_plain(chart: &Chart) -> bool {
@@ -213,41 +205,35 @@ impl Differs for rows::SpinRow {
 /// What changes a chart by the value of a row.
 type Set<T> = Box<dyn Fn(&mut Chart, T)>;
 
-/// The series that the rows show, none for all, and what follows another
-/// choice.
+/// The series that the rows show, none for all: those chosen in the document.
 #[derive(Clone, Default)]
-pub(super) struct Chosen(Rc<Cell<Option<usize>>>, Rc<OnceCell<Follow>>);
-
-/// What a choice calls after it.
-type Follow = Box<dyn Fn()>;
+pub(super) struct Chosen(Rc<RefCell<Vec<usize>>>);
 
 impl Chosen {
-    /// Calls `follow` when a series is chosen, or all of them.
-    pub(super) fn connect_changed(&self, follow: impl Fn() + 'static) {
-        // The panel that shows the tabs is the one to ask.
-        self.1.set(Box::new(follow)).ok();
+    /// Shows the series chosen now.
+    pub(super) fn follow(&self, series: Vec<usize>) {
+        self.0.replace(series);
     }
 
-    /// Chooses a series, or all of them.
-    pub(super) fn choose(&self, one: Option<usize>) {
-        if self.0.replace(one) != one
-            && let Some(follow) = self.1.get()
-        {
-            follow();
-        }
+    /// The series chosen, of those that the chart draws; none for all.
+    pub(super) fn own(&self, chart: &Chart) -> Vec<usize> {
+        let mut own = drawn_series(chart);
+        own.retain(|s| self.0.borrow().contains(s));
+        own
     }
 
+    /// The series that the rows show.
     pub(super) fn of(&self, chart: &Chart) -> Vec<usize> {
-        let mut all = drawn(chart);
-        if let Some(own) = self.one(chart) {
-            all.retain(|s| *s == own);
+        let own = self.own(chart);
+        match own.is_empty() {
+            true => drawn_series(chart),
+            false => own,
         }
-        all
     }
 
-    /// The one series chosen, if the chart has it.
-    pub(super) fn one(&self, chart: &Chart) -> Option<usize> {
-        self.0.get().filter(|own| drawn(chart).contains(own))
+    /// Whether all the series are chosen, as the whole chart.
+    pub(super) fn is_all(&self, chart: &Chart) -> bool {
+        self.own(chart).is_empty()
     }
 }
 
@@ -433,7 +419,7 @@ pub(super) fn choice(series: &Series) -> rows::Group {
     let names = RefCell::new(Vec::new());
     let (own, shown) = (series.chosen.clone(), which.clone());
     controls.on_show(move |chart| {
-        let all = drawn(chart);
+        let all = drawn_series(chart);
         let [name, every, _] = called(chart.kind);
         shown.set_title(&tr(name));
         let mut new = vec![tr(every)];
@@ -442,14 +428,19 @@ pub(super) fn choice(series: &Series) -> rows::Group {
             shown.set_names(&new);
             names.replace(new);
         }
-        let one = own.one(chart);
-        let place = all.iter().position(|s| Some(*s) == one);
+        let own = own.own(chart);
+        let place = all.iter().position(|s| Some(s) == own.first());
         shown.set_selected(place.map_or(0, |place| place as u32 + 1));
+        shown.set_different(own.len() > 1);
     });
     let chosen = series.chosen.clone();
+    let editor = controls.editor();
     let choose = controls.looks(move |chart, place: u32| {
+        let Some(editor) = editor() else { return };
         let before = (place as usize).checked_sub(1);
-        chosen.choose(before.and_then(|place| drawn(chart).get(place).copied()));
+        let own = before.and_then(|place| drawn_series(chart).get(place).copied());
+        editor.choose_series(own.into_iter().collect());
+        chosen.follow(editor.chosen_series());
     });
     which.connect_selected_notify(move |row| choose(row.selected()));
 
@@ -460,7 +451,7 @@ pub(super) fn choice(series: &Series) -> rows::Group {
     const KINDS: [SeriesKind; 3] = [SeriesKind::Column, SeriesKind::Line, SeriesKind::Area];
     let one = |has: fn(&Chart) -> bool| {
         let own = series.chosen.clone();
-        move |chart: &Chart| own.one(chart).filter(|_| has(chart))
+        move |chart: &Chart| own.own(chart).first().copied().filter(|_| has(chart))
     };
     let (kind, own) = (one(has_kinds), one(has_kinds));
     group.add(&controls.buttons(

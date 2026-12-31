@@ -994,15 +994,6 @@ impl Inspector {
             ] {
                 self.levels.add_context(context, tabs);
             }
-            let (groups, editor) = (Rc::downgrade(&chart), self.editor.clone());
-            let levels = Rc::downgrade(&self.levels);
-            chart.connect_chosen(move || {
-                if let (Some(groups), Some(levels)) = (groups.upgrade(), levels.upgrade())
-                    && let Some(context) = editor().and_then(|editor| groups.context(&editor))
-                {
-                    levels.show(context);
-                }
-            });
             chart
         })
     }
@@ -1040,11 +1031,7 @@ impl Inspector {
                         tabs = self.chart().context(&editor);
                     }
                 }
-                _ => {
-                    if let Some(chart) = self.chart.get() {
-                        chart.choose_all();
-                    }
-                }
+                _ => {}
             }
         }
         let object = format.object.as_ref();
@@ -1495,6 +1482,13 @@ mod tests {
             let inspector = Inspector::new(Rc::new(move || Some(held.clone())));
             editor.insert_chart(desk_model::chart::ChartKind::Line);
             inspector.show(&editor.format());
+            // As the window does.
+            let (of, shown) = (editor.clone(), Rc::downgrade(&inspector));
+            editor.connect_selection_changed(move || {
+                if let Some(inspector) = shown.upgrade() {
+                    inspector.show(&of.format());
+                }
+            });
             inspector.levels.show_tab("series");
             let window = gtk::Window::builder().child(&inspector.root).build();
             window.present();

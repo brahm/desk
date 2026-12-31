@@ -31,9 +31,9 @@ pub(super) fn groups(series: &Series) -> [rows::Group; 6] {
 /// A group of what all the slices share, which goes while one is chosen.
 fn of_all(series: &Series, title: &str, has: impl Fn(&Chart) -> bool + 'static) -> rows::Group {
     let chosen = series.chosen.clone();
-    series.controls.group(title, move |chart| {
-        chosen.one(chart).is_none() && has(chart)
-    })
+    series
+        .controls
+        .group(title, move |chart| chosen.is_all(chart) && has(chart))
 }
 
 fn inner_radius(series: &Series) -> rows::Group {
@@ -170,7 +170,7 @@ fn leader_lines(series: &Series) -> rows::Group {
 fn position(series: &Series, title: &str, kind: ChartKind) -> rows::Group {
     let chosen = series.chosen.clone();
     let group = series.controls.group(title, move |chart| {
-        chart.kind == kind && (kind == ChartKind::Pie || chosen.one(chart).is_none())
+        chart.kind == kind && (kind == ChartKind::Pie || chosen.is_all(chart))
     });
     if kind == ChartKind::Pie {
         let distance = series.slider(
@@ -193,7 +193,7 @@ fn position(series: &Series, title: &str, kind: ChartKind) -> rows::Group {
         &degrees,
         n_("Rotate"),
         move |chart| {
-            let all = chosen.one(chart).is_none();
+            let all = chosen.is_all(chart);
             all.then_some(f64::from(chart.pie.rotation))
         },
         |chart, angle| chart.pie.rotation = angle.round() as u16,

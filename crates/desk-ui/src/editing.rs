@@ -42,6 +42,10 @@ mod changes;
 #[cfg(test)]
 mod chart_cells_test;
 mod chart_looks;
+pub(crate) mod chart_series;
+#[cfg(test)]
+mod chart_series_test;
+mod clicks;
 mod clipboard;
 mod comments;
 pub use changes::ChangeBubble;
@@ -296,8 +300,12 @@ struct State {
     playing: Option<drawing::Playing>,
     /// The player of the selected movie or sound (B-124-media).
     player: Option<Rc<player::Player>>,
-    /// The movie or the sound that a click is on, which was selected.
-    media_click: Option<desk_model::NodeId>,
+    /// A press on what was selected, until the pointer moves away.
+    click: Option<clicks::Click>,
+    /// The series chosen of a chart, while it alone is selected (GRF-15).
+    chosen_series: Option<(desk_model::NodeId, Vec<usize>)>,
+    /// Slices of a pie being pulled out.
+    slice_drag: Option<chart_series::SliceDrag>,
     /// A drag of an end or the middle of a connection line (OBJ-31).
     connection_drag: Option<connections::ConnectionDrag>,
     /// The shape whose points show to be edited (OBJ-10).
@@ -639,7 +647,9 @@ impl TextEditor {
                 drawing_tools: drawing::DrawingTools::default(),
                 playing: None,
                 player: None,
-                media_click: None,
+                click: None,
+                chosen_series: None,
+                slice_drag: None,
                 spoken: speech::Spoken::default(),
                 connection_drag: None,
                 points_edit: None,
@@ -952,6 +962,10 @@ impl TextEditor {
 
     /// Selects the whole document.
     pub fn select_all(&self) {
+        // With a series of a chart chosen, all of them.
+        if self.choose_every_series(true) {
+            return;
+        }
         // With cells selected, those of their table (NS-1597).
         if self.selected_cells().is_some() {
             self.select_table_cells();

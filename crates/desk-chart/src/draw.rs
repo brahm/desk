@@ -79,6 +79,8 @@ pub enum Mark {
         shadow: Option<Shadow>,
         /// What the start and the end of a line end in.
         ends: (LineEnd, LineEnd),
+        /// The series that a click on it chooses, if it shows one.
+        series: Option<usize>,
     },
     /// The one shadow that several shapes cast together, without the shapes
     /// themselves.
@@ -568,6 +570,8 @@ struct Ctx<'a> {
     /// The frames of the error bars drawn so far, and whether each goes
     /// along x.
     error_bars: Vec<(bool, (f32, f32, f32, f32))>,
+    /// The series whose marks are drawn now.
+    series: Option<usize>,
     out: Drawing,
 }
 
@@ -655,6 +659,7 @@ impl Ctx<'_> {
             opacity,
             shadow,
             ends: NO_ENDS,
+            series: self.series,
         });
     }
 
@@ -669,6 +674,7 @@ impl Ctx<'_> {
                 opacity: 1.0,
                 shadow: look.shadow,
                 ends,
+                series: None,
             });
         }
     }
@@ -926,6 +932,7 @@ pub fn draw(
         size,
         locale,
         error_bars: Vec::new(),
+        series: None,
         out: Drawing::default(),
     };
     let pad = 6.0;
@@ -969,6 +976,7 @@ pub fn draw(
         ChartKind::Radar => radar(&mut cx, area),
         _ => cartesian(&mut cx, area),
     }
+    cx.series = None;
     if let Some([x, y, w, _]) = chart.legend_look.frame
         && chart.legend
         && chart.series_count() > 0
@@ -1296,6 +1304,7 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
             opacity: 1.0,
             shadow: look.shadow,
             ends: NO_ENDS,
+            series: None,
         };
         cx.out.marks.insert(first, behind);
     }
@@ -2384,6 +2393,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             if kind_of(s) != pass {
                 continue;
             }
+            cx.series = Some(s);
             let style = chart.style(s);
             let r = if on_y2(s) {
                 r2.as_ref().unwrap_or(&r1)
@@ -3237,6 +3247,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let radii = bubble_radii(chart, &points, &every, largest);
     let mut labels = Vec::new();
     for (p, pts) in points.iter().enumerate() {
+        cx.series = Some(plotted[p].y);
         // A plotted series takes the look of its series of y values, as
         // the inspector and ODT do.
         let style = chart.style(plotted[p].y);
@@ -3527,6 +3538,7 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
     }
     for s in 0..ns {
+        cx.series = Some(s);
         let style = chart.style(s);
         let opacity = f32::from(style.opacity) / 100.0;
         let pts: Vec<(f32, f32)> = (0..nc)
@@ -3679,6 +3691,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     if three_d {
         // The sides of the slices that face the viewer, from back to front.
         for &(s, a0, a1) in &slices {
+            cx.series = Some(s);
             let style = chart.style(s);
             let (sx, sy) = center(s, a0, a1);
             let front: Vec<(f32, f32)> = arc_points(sx, sy, r, r * tilt, a0, a1)
@@ -3699,6 +3712,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
     }
     for &(s, a0, a1) in &slices {
+        cx.series = Some(s);
         let style = chart.style(s);
         let (sx, sy) = center(s, a0, a1);
         let mut pts = if hole > 0.0 {
@@ -3740,6 +3754,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             labels.push((s, (a0 + a1) / 2.0, (sx, sy)));
         }
     }
+    cx.series = None;
     cx.one_shadow(first);
     if three_d && chart.scene.lighting == Lighting::Glossy {
         let (at, round) = (

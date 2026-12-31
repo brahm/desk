@@ -13,8 +13,8 @@ use desk_model::chart::{Chart, ChartKind, Collection, SeriesFill, lighter};
 use desk_model::{Fill, Frame, GraphicStyle, Shape};
 
 use super::controls::Controls;
-use super::series_tab::drawn;
 use crate::color_popover::shade;
+use crate::editing::chart_series::drawn_series;
 use crate::i18n::{n_, tr};
 use crate::object_styles_pane::{PageToShow, page_dots, show_when_reached};
 use crate::ready::{draw, popover_button};
@@ -45,7 +45,7 @@ pub(super) fn group(controls: &Rc<Controls>) -> rows::Group {
     group.add(&row);
     let shown = own.clone();
     controls.on_show(move |chart| {
-        let fills = drawn(chart).into_iter().map(|s| chart.style(s).fill);
+        let fills = drawn_series(chart).into_iter().map(|s| chart.style(s).fill);
         shown.replace(fills.take(SHOWN).collect());
         picture.queue_draw();
     });

@@ -304,16 +304,12 @@ impl ChartGroups {
         this
     }
 
-    /// Calls `follow` when one series is chosen, or all of them.
-    pub fn connect_chosen(&self, follow: impl Fn() + 'static) {
-        self.chosen.connect_changed(follow);
-    }
-
     /// The tabs to show for a chart that is not locked, by what is chosen of
     /// it.
     pub fn context(&self, editor: &TextEditor) -> Option<Context> {
         let chart = editor.selected_chart()?;
-        let one = self.chosen.one(&chart).is_some();
+        self.chosen.follow(editor.chosen_series());
+        let one = !self.chosen.is_all(&chart);
         Some(match chart.kind {
             ChartKind::Pie if one => Context::Wedge,
             ChartKind::Pie => Context::Pie,
@@ -330,11 +326,6 @@ impl ChartGroups {
         let rows = pane_test::descendants(self.choice.widget().upcast_ref());
         let mut lists = rows.into_iter().filter_map(|row| row.downcast().ok());
         lists.next().unwrap()
-    }
-
-    /// Leaves the series that was chosen, for all of them.
-    pub fn choose_all(&self) {
-        self.chosen.choose(None);
     }
 
     /// The groups of the Chart tab, of the Axis tab, of the Series tab, of the
@@ -633,11 +624,7 @@ impl ChartGroups {
         let Some(chart) = editor.selected_chart() else {
             return;
         };
-        // Another chart starts with all of its series.
-        let own = editor.selected_objects();
-        if own.len() != 1 || own.first() != self.rows.chart().get().as_ref() {
-            self.choose_all();
-        }
+        self.chosen.follow(editor.chosen_series());
         self.updating.set(true);
         // A locked chart is not edited either (PXV-16).
         let editable = !editor.selection_locked();

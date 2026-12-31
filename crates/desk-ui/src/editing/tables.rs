@@ -1080,6 +1080,9 @@ impl TextEditor {
                 }
                 return true;
             }
+            if !shift && self.press_series(id, (x, y), presses, control) {
+                return true;
+            }
             if presses > 1 {
                 self.select_objects(vec![id]);
                 self.edit_chart_data();

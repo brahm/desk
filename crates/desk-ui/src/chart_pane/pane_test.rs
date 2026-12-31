@@ -54,9 +54,9 @@ impl Pane {
         Self { groups, tab }
     }
 
-    /// Chooses one series, as the list of the Series tab does.
+    /// Chooses one series, as a click on it does.
     pub(super) fn choose_one(&self, editor: &TextEditor, s: usize) {
-        self.groups.chosen.choose(Some(s));
+        editor.choose_series(vec![s]);
         self.show(editor);
     }
 

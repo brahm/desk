@@ -178,3 +178,24 @@ history and shows at once, on a page, a sheet and a slide.
   next drag draws the frame of the chart, as in iWork '09 (GRF-03, KGRF-01). Alt during
   the drag grows it both ways, and a click or Escape draws none. On a sheet the chart
   shows the cells that were selected. Draw a Chart in Search Commands draws columns.
+
+## A series and a slice chosen with a click
+
+- AC-49. A click on a chart selects the chart. The next click on one of its series, or of
+  its slices, chooses that series, and the tabs of the Inspector follow it as they follow
+  the list of the Series tab. The one in front is chosen, and a line can be a few pixels
+  away. A click on the chart where no series is chooses the whole chart again. The series
+  chosen has a line around each of its shapes. Its bars have handles on their corners too,
+  while there are 100 of them at most.
+- AC-50. A click with Ctrl adds a series to the ones chosen, or takes it out. With a series
+  chosen, Select All chooses them all, and Escape goes back to the whole chart. Delete
+  only rings the bell, since the data of a series go in the editor of the data. None of
+  this changes the document. A locked chart has no series to choose.
+- AC-51. A double click on a slice of a pie or of a donut chooses it at once. On the other
+  charts it opens the data.
+- AC-52. A drag of a chosen slice of a pie moves all the chosen ones out, or back in, along
+  the direction of the one dragged. It goes from none to the length of the radius. The
+  chart shows it during the drag, and the drag is one step of the history.
+- AC-53. With several series chosen, the rows of the Series tab show Different Values where
+  they differ. Those of the Style tab show the look of the first. A change goes to each of
+  the chosen ones, and the others keep their look.

@@ -435,13 +435,13 @@ Charts from your data, in two and three dimensions.
 [<img src="clips/en/writer/chart.webp" width="640" alt="A chart added from the header bar, then given other chart styles." />](clips/en/writer/chart.mp4)  
 *A chart added from the header bar, then given other chart styles.*
 
-Desk Writer draws column, bar, line, area, pie, donut, scatter, bubble and radar charts, stacked or not, in 2D and 3D, and interactive charts that step through their data with a slider. The tabs of the Inspector set the rest:
+Desk Writer draws column, bar, line, area, pie, donut, scatter, bubble and radar charts, stacked or not, in 2D and 3D, and interactive charts that step through their data with a slider. The tabs of the Inspector set the rest. Click a series or a slice of the selected chart to change it alone. Hold *Ctrl* and click to take more of them, press *Ctrl+A* for all, and *Esc* to go back to the whole chart. Drag a chosen slice of a pie to pull it out.
 
 - *Chart*: the style, title, legend, the background, the border and the shadow. Bars have gaps and rounded corners, a radar has the shape of its grid, and a 3D chart has its light, its depth and its angle. *Chart Colors* has sets of colours, gradients and textures for all the series, and the chart shows each while the pointer is over it.
 - *Axis*: the buttons at the top choose the axis. Each has its name, its line, the scale with the minimum and the maximum, the format and the angle of the labels, the gridlines and the tick marks. *Add Reference Line* marks the average, the median, the minimum, the maximum or a value of yours.
 - *Series*: the list at the top chooses one series, or all of them. They have value labels with their format and their place, the sums of a stack, symbols, lines that join the points, trendlines and error bars. A row says *Different Values* while the series differ, and a new value goes to all of them.
 - *Wedges* of a pie and *Segments* of a donut, in place of the last two: the names and the values of the slices, how far the labels are, the lines that lead to them, how far a wedge is pulled out, and the angle. A donut has the size of its hole too.
-- *Style*: shows while the list has one series or one slice, and changes that one alone. It has the fill, with a color, a gradient or a picture, the outline, the symbols, the line that joins the points, and the shadow.
+- *Style*: shows while you have series or slices chosen, with the list or with a click, and changes only those. It has the fill, with a color, a gradient or a picture, the outline, the symbols, the line that joins the points, and the shadow.
 
 ## Mail merge
 

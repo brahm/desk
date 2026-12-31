@@ -476,25 +476,9 @@ impl TextEditor {
             && !handles(&placed).iter().any(|(_, at)| near(*at, REACH))
     }
 
-    /// Whether a press on a selected movie or sound has moved so little that
-    /// it is a click still, and drags nothing.
-    pub(super) fn holds_media_click(&self, (dx, dy): (f64, f64)) -> bool {
-        if self.state.borrow().media_click.is_none() {
-            return false;
-        }
-        let dragged = (self.view.area()).drag_check_threshold(0, 0, dx as i32, dy as i32);
-        if dragged {
-            self.state.borrow_mut().media_click = None;
-        }
-        !dragged
-    }
-
     /// Ends a click on a movie or a sound that was selected: a sound plays
     /// or pauses, and a movie that plays pauses.
-    pub(super) fn end_media_click(&self) {
-        let Some(id) = self.state.borrow_mut().media_click.take() else {
-            return;
-        };
+    pub(super) fn click_media(&self, id: NodeId) {
         let sound = is_sound(&self.object_by_id(id));
         if self.selected_objects() == [id] && (sound || self.media_playing() == Some(true)) {
             self.toggle_media();
@@ -569,9 +553,9 @@ mod tests {
             .to_area(page, f64::from(at.0), f64::from(at.1))
             .unwrap();
         assert!(editor.press_object(1, x, y, ModifierType::empty()));
-        editor.holds_media_click(moved);
+        editor.holds_click(moved);
         editor.end_object_drag();
-        editor.end_media_click();
+        editor.end_click();
     }
 
     fn at(editor: &TextEditor) -> i64 {
