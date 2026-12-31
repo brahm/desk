@@ -91,7 +91,12 @@ fn t121_t131_the_chart_tab_has_what_the_kind_of_chart_has() {
         ];
         for (kind, three_d, rows) in has {
             let panes = panes(&editor, kind, move |chart| chart.three_d = three_d);
-            assert_eq!(titles(&panes), rows, "{kind:?}, in 3D: {three_d}");
+            let mut shown = titles(&panes);
+            // Lines take their colors one by one, as in iWork.
+            if three_d || kind != ChartKind::Line {
+                assert_eq!(shown.remove(0), "Colors", "{kind:?}, in 3D: {three_d}");
+            }
+            assert_eq!(shown, rows, "{kind:?}, in 3D: {three_d}");
         }
         // A chart of an earlier Desk with bevels can lose them, and cylinders
         // have no edges.

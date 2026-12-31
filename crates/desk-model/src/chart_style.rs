@@ -90,12 +90,7 @@ impl ChartStyle {
 
     /// Gives a chart this look, keeping the rest.
     pub fn apply_to(&self, chart: &mut Chart) {
-        for n in 0..Self::series_of(chart) {
-            if n >= chart.series.len() {
-                chart.series.push(SeriesStyle::nth(n));
-            }
-            chart.series[n].fill = self.fill(n);
-        }
+        chart.set_fills(&self.fills);
         chart.text = self.text.clone();
         // A style sets the text of every part (B-013).
         chart.clear_part_text();

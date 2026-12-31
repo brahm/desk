@@ -435,7 +435,7 @@ Gráficos a partir dos seus dados, em duas e três dimensões.
 
 O Desk Writer desenha gráficos de colunas, barras, linhas, áreas, pizza, rosca, dispersão, bolhas e radar, empilhados ou não, em 2D e 3D, e gráficos interativos que passam pelos seus dados com um controle deslizante. As abas do Inspetor definem o resto:
 
-- *Gráfico*: o estilo, o título, a legenda e as cores, o fundo, a borda e a sombra. As barras têm espaços e cantos arredondados, o radar tem a forma da grade, e um gráfico 3D tem a luz, a profundidade e o ângulo.
+- *Gráfico*: o estilo, o título, a legenda, o fundo, a borda e a sombra. As barras têm espaços e cantos arredondados, o radar tem a forma da grade, e um gráfico 3D tem a luz, a profundidade e o ângulo. *Cores do gráfico* tem conjuntos de cores, degradês e texturas para todas as séries, e o gráfico mostra cada um enquanto o ponteiro está em cima.
 - *Eixo*: os botões do topo escolhem o eixo. Cada um tem o nome, a linha, a escala com o mínimo e o máximo, o formato e o ângulo dos rótulos, as linhas de grade e as marcas. *Adicionar linha de referência* marca a média, a mediana, o mínimo, o máximo ou um valor seu.
 - *Séries*: a lista do topo escolhe uma série, ou todas. Elas têm rótulos dos valores com o formato e o lugar, as somas de uma pilha, símbolos, linhas que unem os pontos, linhas de tendência e barras de erro. Uma linha diz *Valores diferentes* enquanto as séries diferem, e um valor novo vale para todas.
 - *Fatias* da pizza e *Segmentos* da rosca, no lugar das duas últimas: os nomes e os valores das fatias, a distância dos rótulos, as linhas que levam até eles, a distância da fatia ao centro e o ângulo. A rosca tem também o tamanho do furo.

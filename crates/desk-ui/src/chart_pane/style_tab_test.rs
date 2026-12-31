@@ -51,7 +51,7 @@ fn t126_a_series_has_a_fill_an_outline_and_a_shadow_of_its_own() {
             for kind in [&[ChartKind::Column], more].concat() {
                 // A gradient, which the rows show as one of an object.
                 let pane = panes(editor, kind, |chart| {
-                    chart.apply_collection(Collection::Gradients);
+                    chart.set_fills(&[0, 1].map(|n| Collection::Gradients.fill(n)));
                 });
                 let (s, what) = (
                     first(kind),
@@ -78,6 +78,10 @@ fn t126_a_series_has_a_fill_an_outline_and_a_shadow_of_its_own() {
                 ));
                 changes(editor, &what, || choose(&pane, "Fill", 1));
                 assert_eq!(fill(), SeriesFill::Color(PICKED), "{what}");
+                changes(editor, &what, || {
+                    control::<gtk::Scale>(&pane, "Opacity").set_value(40.0);
+                });
+                assert_eq!(chart(editor).style(s).opacity, 40, "{what}");
                 changes(editor, &what, || choose(&pane, "Fill", 0));
                 assert_eq!(fill().as_fill(), None, "{what}");
 
@@ -174,7 +178,7 @@ fn t126_s132_a_line_has_symbols_and_a_line_of_its_own() {
 #[test]
 fn t126_each_kind_has_the_rows_of_what_it_draws() {
     crate::with_gtk(|| {
-        const FILL: [&str; 2] = ["Fill", "Fill Color"];
+        const FILL: [&str; 3] = ["Fill", "Fill Color", "Opacity"];
         const SYMBOL: [&str; 7] = [
             "Data Symbol",
             "Symbol Size",
@@ -216,7 +220,7 @@ fn t126_each_kind_has_the_rows_of_what_it_draws() {
                 assert_eq!(rows(kind, deep), all(&[&FILL, &["Shadow"]]), "{kind:?}");
             }
             assert_eq!(
-                rows(ChartKind::Pie, |chart| chart.three_d = true)[..2],
+                rows(ChartKind::Pie, |chart| chart.three_d = true)[..3],
                 FILL
             );
             // The points of an interactive chart are not joined.

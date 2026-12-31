@@ -143,7 +143,7 @@ fn range(amount: &ErrorAmount) -> Option<f64> {
 
 /// Of the series of a chart, those that it draws, by the look that each has: a
 /// chart of points draws the ones of its y values (W142).
-fn drawn(chart: &Chart) -> Vec<usize> {
+pub(super) fn drawn(chart: &Chart) -> Vec<usize> {
     match chart.kind.has_x_values() {
         true => chart.point_series().iter().map(|own| own.y).collect(),
         false => (0..chart.series_count()).collect(),

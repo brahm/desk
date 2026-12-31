@@ -27,7 +27,7 @@ thread_local! {
 }
 
 /// Draws a shape with a look, as the page draws it.
-fn draw(cr: &cairo::Context, shape: Shape, frame: Frame, style: GraphicStyle) {
+pub(crate) fn draw(cr: &cairo::Context, shape: Shape, frame: Frame, style: GraphicStyle) {
     let mut object = Object::new(
         NodeId::from_nonzero(NonZeroU64::MIN),
         ObjectKind::Shape(shape),
