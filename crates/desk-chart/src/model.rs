@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use desk_table::{Border, Length, LineEnd, LineStyle, Num, Rgba, Shadow};
+use desk_table::{Border, CellFill, Length, LineEnd, LineStyle, Num, Picture, Rgba, Shadow};
 
 /// What a chart draws (GRF-01).
 #[derive(
@@ -295,6 +295,9 @@ pub enum SeriesFill {
     Gradient(Rgba, Rgba),
     /// A texture, by name, drawn in its main color with its grain.
     Texture(Texture),
+    /// A fill of a cell or an object: a gradient at an angle, one of several
+    /// colors or a picture (T126).
+    Fill(CellFill),
 }
 
 /// The textures of the fill collections (GRF-11).
@@ -856,6 +859,8 @@ impl SeriesStyle {
             SeriesFill::Color(c) => *c,
             SeriesFill::Gradient(_, c) => *c,
             SeriesFill::Texture(t) => t.base(),
+            // A picture has no color: the line of its series is gray.
+            SeriesFill::Fill(fill) => fill.one_color().unwrap_or(Rgba::rgb(0x77, 0x76, 0x7b)),
         }
     }
 }
@@ -1290,6 +1295,16 @@ pub struct Chart {
     /// lines whatever they said, and [`Chart::upgrade`] keeps it so.
     #[serde(default)]
     pub own_axis_lines: bool,
+    /// What fills the plot behind the series, if anything (T131).
+    #[serde(default)]
+    pub background: Option<CellFill>,
+    /// The line around the plot, if there is one (T131).
+    #[serde(default)]
+    pub border: Option<Border>,
+    /// Whether the bars or the areas cast one shadow together, rather than
+    /// each its own; [`PieOptions::group_shadow`] says it of a pie.
+    #[serde(default)]
+    pub group_shadow: bool,
 }
 
 /// A part of a chart whose text can be formatted apart from the rest
@@ -1427,10 +1442,61 @@ impl Chart {
             outside_corners_only: false,
             share_x: false,
             own_axis_lines: true,
+            background: None,
+            border: None,
+            group_shadow: false,
             bubble: BubbleOptions::default(),
             radar_circular: false,
             interactive: None,
             part_text: PartText::default(),
+        }
+    }
+
+    /// Whether its series cast one shadow together (B-123): only bars, areas
+    /// and the slices of a pie can.
+    pub fn casts_one_shadow(&self) -> bool {
+        match self.kind {
+            ChartKind::Pie | ChartKind::Donut => self.pie.group_shadow,
+            ChartKind::Area | ChartKind::StackedArea => self.group_shadow,
+            kind => kind.has_bars() && self.group_shadow,
+        }
+    }
+
+    /// The pictures that fill its background and its series, in order. The
+    /// chart of a file does not have them, for each is a part of the file of
+    /// its own.
+    pub fn pictures(&self) -> impl Iterator<Item = &Picture> {
+        let series = self.series.iter().filter_map(|style| match &style.fill {
+            SeriesFill::Fill(fill) => Some(fill),
+            _ => None,
+        });
+        let fills = self.background.iter().chain(series);
+        fills.filter_map(|fill| match fill {
+            CellFill::Image { picture, .. } => Some(picture),
+            _ => None,
+        })
+    }
+
+    /// Gives the chart of a file its pictures, each by its place in
+    /// [`Self::pictures`]. A fill whose picture cannot be read goes away.
+    pub fn read_pictures(&mut self, mut read: impl FnMut(usize) -> Option<Picture>) {
+        let mut at = 0;
+        let mut keeps = |fill: &mut CellFill| {
+            let CellFill::Image { picture, .. } = fill else {
+                return true;
+            };
+            at += 1;
+            read(at - 1).map(|read| *picture = read).is_some()
+        };
+        if self.background.as_mut().is_some_and(|fill| !keeps(fill)) {
+            self.background = None;
+        }
+        for (i, style) in self.series.iter_mut().enumerate() {
+            if let SeriesFill::Fill(fill) = &mut style.fill
+                && !keeps(fill)
+            {
+                style.fill = Collection::Default.fill(i);
+            }
         }
     }
 
@@ -2108,5 +2174,23 @@ mod tests {
         axis.reference_lines[0].line.line.width = 4_000;
         let json = serde_json::to_string(&chart).unwrap();
         assert_eq!(serde_json::from_str::<Chart>(&json).unwrap(), chart);
+    }
+
+    #[test]
+    fn t131_a_picture_that_cannot_be_read_leaves_no_fill() {
+        // B-123 AC-11. T131.
+        let image = r#"{"Image": {"mode": "Stretch", "tint": null}}"#;
+        let image: CellFill = serde_json::from_str(image).unwrap();
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.background = Some(image.clone());
+        chart.series[1].fill = SeriesFill::Fill(image);
+        assert_eq!(chart.pictures().count(), 2);
+        let mut asked = Vec::new();
+        chart.read_pictures(|at| {
+            asked.push(at);
+            None
+        });
+        assert_eq!(asked, [0, 1]);
+        assert_eq!(chart, Chart::new(ChartKind::Column));
     }
 }

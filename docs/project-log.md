@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Give the lines of a chart a look of their own (B-123) (#693)
+
+##### What this changes
+
+The lines of a chart have the looks that Numbers 16.0 gives them. The panes that change them come in part 3 of phase C5.
+
+- Gridlines, radial lines, error bars, trendlines and reference lines each have a kind, a color, a width and a shadow.
+- The tick marks of an axis are inside the plot, on its edge or outside.
+- The outline of a series and of its symbols can be dashed or dotted. A new symbol is a triangle that points down.
+- A moving average shows its name in place of an equation.
+- A bubble chart has error bars in its pane, as a scatter chart has.
+- The lengths and the shadow of an object are now types of `desk-table`, so that charts, tables and objects share them.
+
+##### Inventory rows and decisions
+
+- B-123, AC-1 to AC-7 of its new specification. T121, T124, T125 and T126 stay open until their panes exist.
+- B-352 is new, for phase C5: the look of a chart in the object that LibreOffice reads.
+- B-353 is new, for phase C5: the sample data of a new chart in the language of the interface.
+
+##### Decisions assumed
+
+- D-244: the measures that the guides do not give. The dashes of a chart are those of tables and objects.
+
+##### How it was tested
+
+- Seven tests of the drawing, one for each acceptance criterion, look at the lines of every kind of chart.
+- A test draws the chart on a page, a sheet and a slide. Its pictures were looked at.
+- A chart of an older file has the lines that it had.
+- The unit and widget tests of the workspace pass with this change and the ones before it. So do the UI scenarios of tables, narrow windows and window menus. The fuzz targets build.
+- Clippy of Rust 1.101 ran on this change with all its tests, and passed.
+
+##### Risk of merging
+
+- Medium. The code that draws every chart changed. The dashes of reference lines, trendlines and minor gridlines look a little different, and the error bars of a scatter chart now end in a bar.
+
+##### Left undone
+
+- No pane changes these looks yet. That is part 3 of phase C5.
+- LibreOffice shows a chart of Desk without them until B-352, in phase C5.
+
+##### Records updated
+
+- The specification B-123-drawing-of-charts, the backlog, D-244, the extensions of ODF and the translations of the name of the symbol in 39 languages.
+
 #### Plan phase C5 and draw its charts (#692)
 
 ##### What this changes

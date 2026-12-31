@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Give the lines of a chart a look of their own (B-123) (#693)
 * Plan phase C5 and draw its charts (#692)
 * Let tables of Desk Tables grow without moving objects (T072) (#691)
 * Keep a turned object turned while its text is typed in (B-339) (#690)
