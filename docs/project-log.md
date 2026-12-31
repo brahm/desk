@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Write the numbers of a chart in the formats of cells (B-123) (#695)
+
+##### What this changes
+
+The numbers and the labels of a chart are those of Numbers 16.0. The panes that change them come in part 3 of phase C5.
+
+- A number on an axis or in a label takes the formats of the cells, with a text before and after it.
+- A stacked chart can show the sum of each stack past its end.
+- The label of a point has nine places. In a scatter or a bubble chart it shows the x, the y or the size, and the name of the series.
+- In a new chart, a label or an error bar that would cover another is left out. An older chart shows them all, as before.
+- The labels of the categories show as many as have room.
+- Bubble and area charts have error bars, and areas have labels. A chart in 3D no longer draws error bars, trendlines and marks, as in Numbers.
+
+##### Inventory rows and decisions
+
+- B-123, AC-12 to AC-17 of its specification. T121 to T124 stay open until their panes exist.
+
+##### Decisions assumed
+
+- D-246: where each label goes when the guide does not say, and which ones are left out.
+
+##### How it was tested
+
+- Tests of the drawing look at the formats, the sums, the nine places of a label and what is left out for want of room, for every kind of chart that has them.
+- The numbers of an older file show as they did.
+- A test draws three charts on a page, a sheet and a slide. Its pictures were looked at.
+- The unit and widget tests of the workspace pass with this change and the ones before it. So do the UI scenarios of tables, narrow windows and window menus. The fuzz targets build.
+
+##### Risk of merging
+
+- Medium. The labels of every chart go by new code. The number formats of an older file are read as formats of cells, and an older Desk reads those of now.
+
+##### Left undone
+
+- No pane changes these looks yet. That is part 3 of phase C5, where the Offset row of the sums also gets its place.
+- A label for one point alone is part 5 of phase C5.
+
+##### Records updated
+
+- The specification B-123-drawing-of-charts, D-246, the extensions of ODF and the scene of the stacked series, with an Offset row.
+
 #### Fill the plot and the series of a chart, with shadows (B-123, B-304) (#694)
 
 ##### What this changes
