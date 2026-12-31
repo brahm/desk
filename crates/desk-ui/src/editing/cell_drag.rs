@@ -177,6 +177,12 @@ impl TextEditor {
         };
         let mut table = (*table).clone();
         let landed = table.put_cells(to, &source, area);
+        // Those that found no place are nowhere.
+        let went = Area {
+            rows: landed.rows,
+            cols: landed.cols,
+            ..area
+        };
         let (w, h) = self.table_size(&table);
         let mut left = (*source).clone();
         left.clear_cells(area);
@@ -199,6 +205,7 @@ impl TextEditor {
             }
             out.kind = ObjectKind::Table(Arc::new(left));
             edit.untracked(|edit| edit.replace_object(out))?;
+            edit.carry_formulas(from, went, id, (landed.row, landed.col));
             Ok(Some(vec![id]))
         });
         self.state.borrow_mut().cells = Some(selection_of(id, landed));

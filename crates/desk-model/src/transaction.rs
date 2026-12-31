@@ -57,6 +57,8 @@ pub struct Edit {
     pub(crate) pages: Option<crate::SectionPages>,
     /// The table that each copy of one is of, for its formulas (T108).
     pub(crate) copied: std::collections::HashMap<NodeId, NodeId>,
+    /// The cells taken from a table to another, for the formulas (T108).
+    pub(crate) carried: Option<crate::references::Carried>,
 }
 
 /// The author and date of the changes that an edit tracks, with the
@@ -1879,6 +1881,7 @@ impl Document {
             tracker,
             pages: None,
             copied: std::collections::HashMap::new(),
+            carried: None,
         };
         let value = edits(&mut edit)?;
         edit.follow_paragraphs(self)?;

@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Convert text to a table and a table to text (W129) (#686)
+
+##### What this changes
+
+Desk Writer converts text to a table and a table to text, as Pages '09 did. The engine had both, and no command called it.
+
+- Convert Text to Table makes a row of each paragraph selected and starts a column at each tab. A text that reads as a number, a date or a formula makes its cell one.
+- Convert Table to Text leaves a paragraph for each row, with a tab between the cells. Formulas leave their results.
+- Bold, colors, links and pictures in the line go along both ways.
+- Both are in Search Commands, and the second is also in the menu of the table.
+- A menu of the table bars no longer offers a command that its app does not have.
+- A formula that joins the cells of another table to others with a colon, as `(T::A1):B2`, keeps its parentheses. The fuzz test of the CI found that it named other cells after a save.
+
+##### Inventory rows and decisions
+
+- W129 had only its engine. Now it has its commands, and B-264 closes.
+
+##### Decisions assumed
+
+- D-241: the matrix of Pages '09 gives the rows and the columns, and no more. Paragraphs selected in part go whole. The new table has no headers. A table that stays on its page becomes a text box. Text with a note, a table, a movie or a group is refused with the bell.
+
+##### How it was tested
+
+- Tests convert a text of rows and tabs, one with looks, links and pictures, and one with tracked changes, and take it back.
+- Two tests use the commands in the app, one with a table in the line and one with a table fixed on its page.
+- A test looks for the command in the menu of a table in Desk Tables, where it must not be.
+- A test saves and reads six formulas with such a colon, and a random test of 480,000 formulas found no other that changes.
+- The unit and widget tests of the workspace pass with this change and the four that were made with it, before the fix of the formula. So do the UI scenarios of tables, narrow windows and window menus. The fuzz targets build. This change alone passes clippy with its tests compiled.
+
+##### Risk of merging
+
+- Low. The commands are new, and each is one step to undo.
+
+##### Left undone
+
+- What Pages '09 does with paragraphs selected in part, with headers and with tables that stay on the page waits for a reading on the Lion virtual machine.
+- The comments of cells go away with the table. D-241 says so.
+
+##### Records updated
+
+- The specification W129-text-and-table, the inventory, the backlog, D-241 and the translations of the two labels in 39 languages.
+
 #### Sort the rows of a table by a column (T095) (#685)
 
 ##### What this changes

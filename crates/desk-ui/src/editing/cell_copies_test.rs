@@ -211,6 +211,79 @@ fn t079_t080_a_comment_goes_with_its_cell() {
     });
 }
 
+/// T079 AC-14, T108 (T108-references AC-13): cells moved to another table keep
+/// reading what they read, and what reads them names the table where they are.
+#[test]
+fn t079_t108_formulas_follow_cells_to_another_table() {
+    on_two_tables(|editor, surface, prices, total| {
+        let name = |id| editor.table_of(id).unwrap().name.clone();
+        let (from, to) = (name(prices), name(total));
+        let read = |row, col| format!("={from}::B2+{to}::{}{}", ["B", "C"][col], row + 1);
+        // One that reads outside the cells that go, one that reads beside it,
+        // and one that reads the other table.
+        let formulas = [
+            (3, 1, "=C2+B4".to_owned()),
+            (3, 2, format!("=SUM(B2:B3)+{to}::A5")),
+            (4, 1, "=B3*2+B2".to_owned()),
+        ];
+        let set = |id, cells: &[(u32, u32, String)]| {
+            let cells: Vec<_> = (cells.iter())
+                .map(|(row, col, text)| (*row, *col, text.as_str()))
+                .collect();
+            fill(editor, id, &cells);
+        };
+        set(prices, &formulas);
+        fill(editor, prices, &[(3, 1, "=C2+1")]);
+        set(
+            total,
+            &[
+                (1, 2, read(1, 0)),
+                (2, 2, format!("={from}::B4+{from}::C2")),
+            ],
+        );
+        let was = editor.document();
+        // B3 and B4 of the first table go to B4 and B5 of the second.
+        editor.select_cell(prices, (2, 1));
+        let area = desk_model::table::Area::between((2, 1), (3, 1));
+        changes(editor, surface, || {
+            editor.move_cells_to(prices, area, total, (3, 1));
+        });
+        assert_eq!(source(editor, prices, 2, 1), "", "{surface}");
+        assert_eq!(source(editor, total, 3, 1), "20", "{surface}");
+        assert_eq!(
+            source(editor, total, 4, 1),
+            format!("={from}::C2+1"),
+            "{surface}"
+        );
+        // A range that went in part stays.
+        let part = format!("=SUM(B2:B3)+{to}::A5");
+        assert_eq!(source(editor, prices, 3, 2), part, "{surface}");
+        assert_eq!(
+            source(editor, prices, 4, 1),
+            format!("={to}::B4*2+B2"),
+            "{surface}"
+        );
+        assert_eq!(source(editor, total, 1, 2), read(1, 0), "{surface}");
+        assert_eq!(
+            source(editor, total, 2, 2),
+            format!("=B5+{from}::C2"),
+            "{surface}"
+        );
+        assert_ne!(editor.document(), was);
+        // To rows that the table gets for them.
+        let rows = editor.table_of(total).unwrap().rows();
+        let area = desk_model::table::Area::between((4, 1), (4, 1));
+        editor.move_cells_to(prices, area, total, (rows, 1));
+        let now = source(editor, total, rows, 1);
+        assert_eq!(now, format!("=B4*2+{from}::B2"), "{surface}");
+        assert_eq!(
+            source(editor, total, 2, 2),
+            format!("=B5+{from}::C2"),
+            "{surface}"
+        );
+    });
+}
+
 /// T079 AC-16, T080: Delete leaves all but the content, and Clear leaves
 /// nothing.
 #[test]
