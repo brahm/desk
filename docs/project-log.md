@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Draw a sample of the points of a large chart (T119) (#701)
+
+##### What this changes
+
+A large chart is drawn from a sample of its points, as in Numbers (T119).
+
+- A column, bar, line or area chart draws 2,000 categories at most. A chart of 50,000 rows and two series took 490 milliseconds to draw, and now takes 34.
+- The sample keeps the lowest and the highest value of each series in every part of the chart, so no peak is lost. With 100 series or more, it keeps those of all of them together.
+- The axis, the trendlines, the error bars and the reference lines come from all the values. The data, the table and the file stay whole.
+- A click finds the category that the part of the chart shows, and custom intervals of the labels count the rows of the whole chart.
+
+##### Inventory rows and decisions
+
+- T119 starts: its specification has 6 criteria. It is done when the Chart tab tells about the sample, in the next change.
+- D-252 records the numbers that the guide does not give.
+
+##### Decisions assumed
+
+- D-252: from how many points a sample is drawn, and which points it keeps.
+
+##### How it was tested
+
+- Tests cover the size of the sample, its peaks, what is computed from all the values, the labels, and the click on a part.
+- The time was measured in release, before and after.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. Charts under these limits are drawn as before, and no file changes.
+
+##### Left undone
+
+- The row Large Data Set of the Chart tab waits for its picture (B-272), in this phase.
+- The numbers of D-252 were not read in Numbers yet. They wait for the Mac.
+
+##### Records updated
+
+- The specification T119, the inventory, D-252, the plan of phase C5 and the list of the validated code.
+
 #### Make charts of the cells of a table, which follow them (T117) (#700)
 
 ##### What this changes
