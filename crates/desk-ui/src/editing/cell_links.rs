@@ -111,7 +111,7 @@ impl TextEditor {
             y0: y,
             x1: x + f64::from(w),
             y1: y + f64::from(h),
-            turned: false,
+            laid_out: None,
         })
     }
 

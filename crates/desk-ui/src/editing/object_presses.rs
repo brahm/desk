@@ -375,10 +375,8 @@ impl TextEditor {
     }
 
     /// Puts the cursor in the text of a text box: where a point of the
-    /// view is, or at its end (OBJ-13). In a turned one the point is that
-    /// of its text, which then stands upright (B-169 AC-4).
+    /// view is, or at its end (OBJ-13).
     pub(crate) fn edit_text_box(&self, id: NodeId, page: usize, at: Option<(f64, f64)>) {
-        let at = at.map(|at| self.stood_upright(id, page, at).unwrap_or(at));
         {
             let mut state = self.state.borrow_mut();
             state.objects.clear();
@@ -396,19 +394,6 @@ impl TextEditor {
         {
             self.select(super::Selection::cursor(spot));
         }
-    }
-
-    /// Where a point of the view goes when the object under it stands
-    /// upright.
-    fn stood_upright(&self, id: NodeId, page: usize, (x, y): (f64, f64)) -> Option<(f64, f64)> {
-        let (_, px, py) = self.view.page_at(x, y)?;
-        let (x, y) = {
-            let state = self.state.borrow();
-            let (_, placed) = find(&state.layout, id)?;
-            let (fx, fy) = placed.to_frame(px as f32, py as f32);
-            (placed.x + fx, placed.y + fy)
-        };
-        self.view.to_area(page, x.into(), y.into())
     }
 }
 

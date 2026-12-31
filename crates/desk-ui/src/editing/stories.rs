@@ -278,8 +278,10 @@ fn story_layout_on(
                         desk_layout::text_box_lines(copy, inner, &paragraphs, system)
                     });
                 }
-                if let Some(member) = super::objects::member(&holder, id) {
-                    layout.pages[p].lines = member.lines;
+                if let Some(mut member) = super::objects::member(&holder, id) {
+                    let mut lines = std::mem::take(&mut member.lines);
+                    member.turn_lines(&mut lines);
+                    layout.pages[p].lines = lines;
                 }
                 return layout;
             }
@@ -299,7 +301,8 @@ fn story_layout_on(
             let flowed = crate::with_text_system(|system| {
                 desk_layout::flow_text_boxes(copy, &refs, &paragraphs, system)
             });
-            for ((page, _), lines) in boxes.iter().zip(flowed) {
+            for ((page, placed), mut lines) in boxes.iter().zip(flowed) {
+                placed.turn_lines(&mut lines);
                 layout.pages[*page].lines.extend(lines);
             }
         }
@@ -370,31 +373,6 @@ fn text_box_page(layout: &DocumentLayout, id: NodeId) -> Option<usize> {
     })
 }
 
-/// Stands upright, in the document laid out, each object whose text is
-/// being edited, so that the cursor and the selection are where the text
-/// shows: the page turns it again when the cursor leaves (D-172). Returns
-/// whether there was one to stand.
-fn stand_upright(document: &Document, layout: &mut DocumentLayout, story: Story) -> bool {
-    let Story::TextBox(head) = story else {
-        return false;
-    };
-    let mut stood = false;
-    for id in document.text_box_chain(head) {
-        let shown = document.objects().shown(id);
-        if shown.is_none_or(|o| o.rotation == 0) {
-            continue;
-        }
-        let upright = document.objects().upright(id).unwrap_or_default();
-        for page in &mut layout.pages {
-            for placed in page.objects.iter_mut().filter_map(|o| o.inner_mut(id)) {
-                placed.object.rotation = upright;
-                stood = true;
-            }
-        }
-    }
-    stood
-}
-
 /// The marks under the mistakes of the headers, footers and notes other
 /// than the one being edited, which show as those of the body do
 /// (TXT-10, TXT-11).
@@ -410,8 +388,7 @@ pub(super) fn story_squiggles(
         return out;
     }
     for (story, _) in story_pages(layout) {
-        // Of a turned object, the lines are not where its text shows.
-        if Some(story) == editing || is_turned(document, story) {
+        if Some(story) == editing {
             continue;
         }
         let paragraphs = document.story_paragraphs(story);
@@ -446,17 +423,6 @@ pub(super) fn story_squiggles(
         }
     }
     out
-}
-
-/// Whether the text of a story is that of a turned object, or goes on in
-/// one.
-fn is_turned(document: &Document, story: Story) -> bool {
-    let Story::TextBox(head) = story else {
-        return false;
-    };
-    let shown = |id| document.objects().shown(id);
-    let mut chain = document.text_box_chain(head).into_iter();
-    chain.any(|id| shown(id).is_some_and(|o| o.rotation != 0))
 }
 
 /// The headers, footers and notes that the pages show, each with the
@@ -601,9 +567,10 @@ impl TextEditor {
                     Some(RulerText::Box((o.x + x + inset).into(), width.into()))
                 })
                 .unwrap_or(RulerText::None),
-            // The rulers do not measure along vertical text in a box.
+            // The rulers do not measure along vertical text in a box, nor
+            // in one turned.
             Some(Story::TextBox(id)) => placed(id)
-                .filter(|o| !o.is_turned())
+                .filter(|o| !o.is_turned() && o.object.rotation == 0)
                 .and_then(|o| {
                     let caret = self.view.caret().map_or(0.0, |c| c.x as f32);
                     let columns = desk_layout::text_columns(&o);
@@ -625,15 +592,25 @@ impl TextEditor {
         }
     }
 
-    /// The layout of the whole document as it is saved and printed, with
-    /// the turned object whose text is edited turned (B-169 AC-4).
+    /// The layout of the whole document as it is saved and printed.
     pub(super) fn saved_layout(state: &State) -> Cow<'_, DocumentLayout> {
         match &state.story {
-            Some(mode) if mode.cell.is_some() || is_turned(mode.main.document(), mode.story) => {
+            Some(mode) if mode.cell.is_some() => {
                 Cow::Owned(super::lay_out_in(state.screen, mode.main.document()))
             }
             _ => Cow::Borrowed(Self::main_layout(state)),
         }
+    }
+
+    /// Whether the text being edited is the vertical one of an object
+    /// (PXV-41).
+    pub(super) fn types_downwards(&self) -> bool {
+        let state = self.state.borrow();
+        let Some(Story::TextBox(id)) = state.story.as_ref().map(|mode| mode.story) else {
+            return false;
+        };
+        let object = Self::main_document(&state).objects().get(id);
+        (object.and_then(|o| o.text_box())).is_some_and(|text| text.top_to_bottom)
     }
 
     /// Whether a story is still in the document.
@@ -751,7 +728,6 @@ impl TextEditor {
             let state = &mut *guard;
             if story_copy_ok(state.editor.document(), story) {
                 let copy = story_copy(state.editor.document(), story);
-                stand_upright(state.editor.document(), &mut state.layout, story);
                 let cell = match story {
                     Story::Cell { table, row, col } => {
                         CellVisit::new(state.editor.document(), table, (row, col))
@@ -835,8 +811,6 @@ impl TextEditor {
             let id = cell.cells().id;
             state.objects = vec![id];
             cell_typing::settle(state.screen, &mut mode.main, mode.depth, id)
-        } else if is_turned(mode.main.document(), mode.story) {
-            super::lay_out_in(state.screen, mode.main.document())
         } else {
             mode.main_layout
         };
@@ -918,7 +892,6 @@ impl TextEditor {
         if super::growing::grow(&mut mode.main, &before, &mode.main_layout) {
             mode.main_layout = super::lay_out_in(screen, mode.main.document());
         }
-        stand_upright(mode.main.document(), &mut mode.main_layout, story);
         state.layout = story_layout(&mode.main_layout, story, mode.page, &copy);
         true
     }

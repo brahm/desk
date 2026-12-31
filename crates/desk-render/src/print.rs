@@ -15,7 +15,7 @@
 
 use std::sync::Arc;
 
-use desk_layout::DocumentLayout;
+use desk_layout::{DocumentLayout, Turn};
 use desk_model::{CharFormat, FontWeight, Length, PageSetup, ParaFormat, Rgba};
 use desk_text::{ParagraphText, TextSystem};
 
@@ -59,13 +59,36 @@ pub enum MarkKind {
     Cell,
 }
 
+/// A piece of a page that a mark is on.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PrintedPlace {
+    /// The page, from 0.
+    pub page: usize,
+    /// Its left, top, right and bottom, in points, as its line is laid out.
+    pub rect: (f32, f32, f32, f32),
+    /// How that line is turned on the page (D-243).
+    pub turn: Option<Turn>,
+}
+
+impl PrintedPlace {
+    /// What is drawn over it, turned as its line is.
+    fn turned(&self, item: Item) -> Item {
+        match self.turn {
+            Some(turn) => Item::Group {
+                transform: turn.matrix(),
+                opacity: 1.0,
+                items: vec![item],
+            },
+            None => item,
+        }
+    }
+}
+
 /// The mark of a tracked change on a page.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PrintedMark {
-    /// The page, from 0.
-    pub page: usize,
-    /// The left, top, right and bottom of what it marks, in points.
-    pub rect: (f32, f32, f32, f32),
+    /// What it marks.
+    pub place: PrintedPlace,
     /// What the change did.
     pub kind: MarkKind,
     /// The colour of its author.
@@ -91,10 +114,9 @@ pub struct PrintedBar {
 pub struct PrintedComment {
     /// The page its text starts on, from 0, where the column lists it.
     pub page: usize,
-    /// The text under it, tinted in the colour of its author: for each
-    /// piece its page, and its left, top, right and bottom in points. The
-    /// first is where its text starts.
-    pub rects: Vec<(usize, (f32, f32, f32, f32))>,
+    /// The text under it, tinted in the colour of its author. The first is
+    /// where its text starts.
+    pub places: Vec<PrintedPlace>,
     /// The colour of its author: its ink, for the number and the line
     /// under the heading.
     pub color: Rgba,
@@ -285,11 +307,9 @@ fn add_links(list: &mut DisplayList, page: usize, printed: &Printed, tagging: Op
 /// text under its comments, over what it draws.
 fn add_marks(list: &mut DisplayList, page: usize, printed: &Printed) {
     for comment in printed.comments.iter() {
-        for &(on, (x0, y0, x1, y1)) in &comment.rects {
-            if on != page {
-                continue;
-            }
-            list.items.push(Item::Rect {
+        for place in comment.places.iter().filter(|place| place.page == page) {
+            let (x0, y0, x1, y1) = place.rect;
+            list.items.push(place.turned(Item::Rect {
                 x: x0,
                 y: y0,
                 width: x1 - x0,
@@ -298,7 +318,7 @@ fn add_marks(list: &mut DisplayList, page: usize, printed: &Printed) {
                     a: 110,
                     ..comment.highlight
                 },
-            });
+            }));
         }
     }
     for bar in printed.bars.iter().filter(|b| b.page == page) {
@@ -316,8 +336,8 @@ fn add_marks(list: &mut DisplayList, page: usize, printed: &Printed) {
             dashes: Vec::new(),
         });
     }
-    for mark in printed.marks.iter().filter(|m| m.page == page) {
-        let (x0, y0, x1, y1) = mark.rect;
+    for mark in printed.marks.iter().filter(|m| m.place.page == page) {
+        let (x0, y0, x1, y1) = mark.place.rect;
         let line = |y: f32, dashes: Vec<f32>| Item::Stroke {
             points: vec![(x0, y), (x1, y)],
             closed: false,
@@ -355,7 +375,7 @@ fn add_marks(list: &mut DisplayList, page: usize, printed: &Printed) {
                 }
             }
         };
-        list.items.push(item);
+        list.items.push(mark.place.turned(item));
     }
 }
 
@@ -418,15 +438,17 @@ fn beside_comments(
     // page of vertical text, over its start (W071).
     let mut placed: Vec<f32> = Vec::new();
     for (n, comment) in comments.iter().enumerate() {
-        let Some(&(_, (x0, y0, _, y1))) = comment.rects.first() else {
+        let Some(&PrintedPlace { rect, turn, .. }) = comment.places.first() else {
             continue;
         };
+        let (x0, y0, _, y1) = rect;
         let label = (first + n).to_string();
         let (x, y) = if page.vertical {
             let (x, y) = (width - y0, x0);
             (left + x * scale, top + y * scale)
         } else {
             let middle = (y0 + y1) / 2.0;
+            let middle = turn.map_or(middle, |turn| turn.on_page(x0, middle).1);
             let before = placed.iter().filter(|y| (*y - middle).abs() < 4.0).count();
             placed.push(middle);
             // Inside the page, however narrow its margin.
@@ -702,7 +724,11 @@ mod tests {
     fn comment(page: usize, text: &str) -> PrintedComment {
         PrintedComment {
             page,
-            rects: vec![(page, (72.0, 72.0, 120.0, 84.0))],
+            places: vec![PrintedPlace {
+                page,
+                rect: (72.0, 72.0, 120.0, 84.0),
+                turn: None,
+            }],
             color: Rgba {
                 r: 28,
                 g: 113,
@@ -882,8 +908,11 @@ mod tests {
         let laid = layout(&["One page"]);
         let printed = Printed {
             marks: vec![PrintedMark {
-                page: 0,
-                rect: (72.0, 72.0, 120.0, 84.0),
+                place: PrintedPlace {
+                    page: 0,
+                    rect: (72.0, 72.0, 120.0, 84.0),
+                    turn: None,
+                },
                 kind: MarkKind::Deleted,
                 color: Rgba {
                     r: 224,

@@ -55,6 +55,6 @@ pub use links::{Links, cell_links};
 pub use object_items::{SOUND_BUTTON, drawing_items, shape_path};
 pub use print::{
     MarkKind, OutlineEntry, PrintOptions, Printed, PrintedBar, PrintedComment, PrintedDestination,
-    PrintedLink, PrintedMark, paged_sheets, sheets,
+    PrintedLink, PrintedMark, PrintedPlace, paged_sheets, sheets,
 };
 pub use tags::{Element, Tagging};

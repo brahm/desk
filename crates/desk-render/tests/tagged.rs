@@ -14,7 +14,8 @@ use desk_model::{
     Position, Shape, StyleId, Table, TextBox,
 };
 use desk_render::{
-    LinkTarget, Painter, PrintOptions, Printed, PrintedComment, PrintedLink, Tagging, cairo,
+    LinkTarget, Painter, PrintOptions, Printed, PrintedComment, PrintedLink, PrintedPlace, Tagging,
+    cairo,
 };
 use desk_text::TextSystem;
 
@@ -284,7 +285,11 @@ fn ps_1966_links_are_in_their_paragraphs_and_comments_after_the_page() {
         }],
         comments: vec![PrintedComment {
             page: 0,
-            rects: vec![(0, rect)],
+            places: vec![PrintedPlace {
+                page: 0,
+                rect,
+                turn: None,
+            }],
             color: desk_model::Rgba::BLACK,
             highlight: desk_model::Rgba::BLACK,
             heading: "Ana".into(),

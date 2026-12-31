@@ -51,7 +51,7 @@ pub struct CellSelection {
 }
 
 /// Whether the cells of a placed table can be selected.
-// shortcut: not those of a table in a turned group, whose field and frame would show upright over it, until iWork is read on it (D-172).
+// shortcut: not those of a table in a turned group, whose field and frame would show upright over it, until iWork is read on it (D-243).
 pub(super) fn shows_cells(placed: &desk_layout::PlacedObject) -> bool {
     placed.table.is_some() && placed.object.rotation == 0
 }
@@ -256,7 +256,7 @@ pub(super) fn cells_rect(
         y0: y0 + f64::from(first.1),
         x1: x0 + f64::from(right),
         y1: y0 + f64::from(last.1 + last.3),
-        turned: false,
+        laid_out: None,
     })
 }
 

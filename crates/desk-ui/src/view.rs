@@ -20,7 +20,7 @@ use crate::frozen::{FrozenTable, Strip, shift_of, shift_under};
 use crate::geometry::{self, PIXELS_PER_POINT, PageRect};
 use crate::i18n::tr;
 use crate::reference_tabs::{self, Part, ReferenceTabs};
-use crate::text_nav::{CaretRect, Invisible, InvisibleMark, SpanRect};
+use crate::text_nav::{CaretRect, Invisible, InvisibleMark, LaidOut, SpanRect};
 
 /// Four-sided parts of a page, by its index and their corners in points.
 pub(crate) type Cross = (usize, Vec<[(f64, f64); 4]>);
@@ -2311,12 +2311,7 @@ fn draw_marks(
     draw_reference_marks(cr, state, page, rect, scale);
     cr.set_source_rgba(0.21, 0.52, 0.89, alpha);
     for span in state.shown_selection(page) {
-        cr.rectangle(
-            rect.x + span.x0 * scale,
-            rect.y + span.y0 * scale,
-            (span.x1 - span.x0) * scale,
-            (span.y1 - span.y0) * scale,
-        );
+        span_path(cr, rect, scale, span);
     }
     cr.fill().ok();
     draw_objects(cr, state, page, rect, scale);
@@ -2333,19 +2328,58 @@ fn draw_marks(
         return;
     }
     cr.set_source_rgb(0.0, 0.0, 0.0);
-    let (left, top) = (rect.x + caret.x * scale, rect.y + caret.top * scale);
     cr.set_line_width(1.0);
-    if caret.width > 0.0 {
-        // In the vertical text of an object it lies across the line.
-        let y = top.round() + 0.5;
-        cr.move_to(left, y);
-        cr.line_to(left + caret.width * scale, y);
-    } else {
-        let x = left.round() + 0.5;
-        cr.move_to(x, top);
-        cr.line_to(x, rect.y + caret.bottom * scale);
-    }
-    cr.stroke().ok();
+    on_span(cr, rect, scale, &caret.span(), |at| {
+        let x = (rect.x + at.x0 * scale).round() + 0.5;
+        cr.move_to(x, rect.y + at.y0 * scale);
+        cr.line_to(x, rect.y + at.y1 * scale);
+        cr.stroke().ok();
+    });
+}
+
+/// Draws a rectangle of a page as its line is laid out: `draw` takes it so,
+/// and what it draws is turned with the line.
+fn on_span(
+    cr: &gtk::cairo::Context,
+    rect: &PageRect,
+    scale: f64,
+    span: &SpanRect,
+    draw: impl FnOnce(&SpanRect),
+) {
+    let Some(LaidOut {
+        turn,
+        x0,
+        y0,
+        x1,
+        y1,
+    }) = span.laid_out
+    else {
+        return draw(span);
+    };
+    cr.save().ok();
+    turn_marks(cr, rect, scale, Some(turn));
+    let (page, laid_out) = (span.page, None);
+    draw(&SpanRect {
+        page,
+        x0,
+        y0,
+        x1,
+        y1,
+        laid_out,
+    });
+    cr.restore().ok();
+}
+
+/// Adds a rectangle of a page to the path, turned as its line is.
+fn span_path(cr: &gtk::cairo::Context, rect: &PageRect, scale: f64, span: &SpanRect) {
+    on_span(cr, rect, scale, span, |at| {
+        cr.rectangle(
+            rect.x + at.x0 * scale,
+            rect.y + at.y0 * scale,
+            (at.x1 - at.x0) * scale,
+            (at.y1 - at.y0) * scale,
+        );
+    });
 }
 
 /// Draws the cells that the formula being edited reads, in the colors of
@@ -2388,14 +2422,14 @@ fn draw_reference_marks(
 }
 
 /// Turns what is drawn next, at the places of the lines of a page as they
-/// are laid out, as the vertical text of an object is (PXV-41).
+/// are laid out, as those lines are.
 fn turn_marks(cr: &gtk::cairo::Context, rect: &PageRect, scale: f64, turn: Option<Turn>) {
     let Some(turn) = turn else { return };
     let (right, down) = turn.on_page(0.0, 0.0);
     let right = rect.x + f64::from(right) * scale;
     let down = rect.y + f64::from(down) * scale;
     cr.translate(right, down);
-    cr.rotate(std::f64::consts::FRAC_PI_2);
+    cr.rotate(turn.angle().into());
     cr.translate(-rect.x, -rect.y);
 }
 
@@ -3127,18 +3161,12 @@ fn draw_squiggles(
         cr.set_line_width(1.5);
         cr.set_dash(&[2.0, 2.0], 0.0);
         for line in lines {
-            let span = &line.span;
-            if span.turned {
-                // The bottom of a vertical line is at its left.
-                let x = (rect.x + span.x0 * scale + 1.5).round() - 0.25;
-                cr.move_to(x, rect.y + span.y0 * scale);
-                cr.line_to(x, rect.y + span.y1 * scale);
-                continue;
-            }
-            // A little above the bottom of the line, under the descenders.
-            let y = (rect.y + span.y1 * scale - 1.5).round() + 0.25;
-            cr.move_to(rect.x + span.x0 * scale, y);
-            cr.line_to(rect.x + span.x1 * scale, y);
+            on_span(cr, rect, scale, &line.span, |at| {
+                // A little above the bottom of the line, under the descenders.
+                let y = (rect.y + at.y1 * scale - 1.5).round() + 0.25;
+                cr.move_to(rect.x + at.x0 * scale, y);
+                cr.line_to(rect.x + at.x1 * scale, y);
+            });
         }
         cr.stroke().ok();
         cr.set_dash(&[], 0.0);
@@ -3187,12 +3215,7 @@ fn draw_comments(
             .iter()
             .filter(|(s, c)| s.page == page && *c == color)
         {
-            cr.rectangle(
-                rect.x + span.x0 * scale,
-                rect.y + span.y0 * scale,
-                (span.x1 - span.x0) * scale,
-                (span.y1 - span.y0) * scale,
-            );
+            span_path(cr, rect, scale, span);
             any = true;
         }
         if any {
@@ -3296,51 +3319,64 @@ fn draw_changes(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
             f64::from(ink.g) / 255.0,
             f64::from(ink.b) / 255.0,
         );
-        if *kind == desk_model::ChangeKind::Cell {
-            // A cell changed: a triangle in its top right corner, as
-            // Pages '09 marked it.
-            let side = (span.x1 - span.x0).min(span.y1 - span.y0).min(8.0);
-            let (x, y) = (rect.x + span.x1 * scale, rect.y + span.y0 * scale);
-            cr.move_to(x - side * scale, y);
-            cr.line_to(x, y);
-            cr.line_to(x, y + side * scale);
-            cr.close_path();
-            cr.fill().ok();
-            continue;
-        }
-        if *kind == desk_model::ChangeKind::Placement {
-            // An object moved or resized: a dashed frame around it.
-            let dash = (3.0 * scale).max(2.0);
-            cr.set_dash(&[dash, dash], 0.0);
-            let pad = 2.0;
-            cr.rectangle(
-                rect.x + (span.x0 - pad) * scale,
-                rect.y + (span.y0 - pad) * scale,
-                (span.x1 - span.x0 + 2.0 * pad) * scale,
-                (span.y1 - span.y0 + 2.0 * pad) * scale,
-            );
-            cr.stroke().ok();
-            cr.set_dash(&[], 0.0);
-            continue;
-        }
-        let y = match kind {
-            desk_model::ChangeKind::Insertion | desk_model::ChangeKind::Format => {
-                span.y1 - (span.y1 - span.y0) * 0.12
-            }
-            // Framed or marked in the corner of the cell above.
-            desk_model::ChangeKind::Placement | desk_model::ChangeKind::Cell => continue,
-            desk_model::ChangeKind::Deletion => (span.y0 + span.y1) / 2.0,
-        };
-        let y = rect.y + y * scale;
-        if *kind == desk_model::ChangeKind::Format {
-            let dash = (3.0 * scale).max(2.0);
-            cr.set_dash(&[dash, dash], 0.0);
-        }
-        cr.move_to(rect.x + span.x0 * scale, y);
-        cr.line_to(rect.x + span.x1 * scale, y);
+        on_span(cr, rect, scale, span, |at| {
+            draw_change(cr, at, *kind, rect, scale)
+        });
+    }
+}
+
+/// The mark of a tracked change over what it changed.
+fn draw_change(
+    cr: &gtk::cairo::Context,
+    span: &SpanRect,
+    kind: desk_model::ChangeKind,
+    rect: &PageRect,
+    scale: f64,
+) {
+    if kind == desk_model::ChangeKind::Cell {
+        // A cell changed: a triangle in its top right corner, as
+        // Pages '09 marked it.
+        let side = (span.x1 - span.x0).min(span.y1 - span.y0).min(8.0);
+        let (x, y) = (rect.x + span.x1 * scale, rect.y + span.y0 * scale);
+        cr.move_to(x - side * scale, y);
+        cr.line_to(x, y);
+        cr.line_to(x, y + side * scale);
+        cr.close_path();
+        cr.fill().ok();
+        return;
+    }
+    if kind == desk_model::ChangeKind::Placement {
+        // An object moved or resized: a dashed frame around it.
+        let dash = (3.0 * scale).max(2.0);
+        cr.set_dash(&[dash, dash], 0.0);
+        let pad = 2.0;
+        cr.rectangle(
+            rect.x + (span.x0 - pad) * scale,
+            rect.y + (span.y0 - pad) * scale,
+            (span.x1 - span.x0 + 2.0 * pad) * scale,
+            (span.y1 - span.y0 + 2.0 * pad) * scale,
+        );
         cr.stroke().ok();
         cr.set_dash(&[], 0.0);
+        return;
     }
+    let y = match kind {
+        desk_model::ChangeKind::Insertion | desk_model::ChangeKind::Format => {
+            span.y1 - (span.y1 - span.y0) * 0.12
+        }
+        // Framed or marked in the corner of the cell above.
+        desk_model::ChangeKind::Placement | desk_model::ChangeKind::Cell => return,
+        desk_model::ChangeKind::Deletion => (span.y0 + span.y1) / 2.0,
+    };
+    let y = rect.y + y * scale;
+    if kind == desk_model::ChangeKind::Format {
+        let dash = (3.0 * scale).max(2.0);
+        cr.set_dash(&[dash, dash], 0.0);
+    }
+    cr.move_to(rect.x + span.x0 * scale, y);
+    cr.line_to(rect.x + span.x1 * scale, y);
+    cr.stroke().ok();
+    cr.set_dash(&[], 0.0);
 }
 
 /// The marks of the invisible characters of a page, in the blue of Pages.

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Say what Numbers 16.0 does in the matrix of tables (B-141) (#689)
 * Draw a table with the pointer (B-346) (#688)
 * Take formulas along with cells moved to another table (B-347) (#687)
 * Convert text to a table and a table to text (W129) (#686)

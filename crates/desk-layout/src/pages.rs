@@ -42,51 +42,83 @@ pub struct PlacedLine {
     /// for a line of the body, whose page has [`Page::blocks`].
     pub around: Option<Around>,
     /// How a line of the vertical text of a box or a shape is turned onto
-    /// the page; none for a line across it (PXV-41).
+    /// the page (PXV-41), or in the text being edited of an object turned
+    /// (D-243); none for a line across the page.
     pub turn: Option<Turn>,
 }
 
-/// The quarter turn, clockwise, that puts on the page the lines of the
-/// vertical text of an object. They are laid out across, in the frame of
-/// the object on its side: at its top left corner, as wide as it is high
-/// (PXV-41).
+/// The turn that puts lines laid out across on the page.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Turn {
-    /// The left on the page of what is laid out at the top.
-    right: f32,
-    /// The top on the page of what is laid out at the left.
-    down: f32,
+    /// The cosine of the angle, clockwise.
+    cos: f32,
+    /// Its sine.
+    sin: f32,
+    /// Where the corner that the lines are laid out from falls on the page.
+    corner: (f32, f32),
 }
 
 impl Turn {
-    /// The turn of the text of an object from its frame on the page.
+    /// The quarter turn, clockwise, of the vertical text of an object, from
+    /// its frame on the page. Its lines are laid out in the frame on its side:
+    /// at its top left corner, as wide as it is high (PXV-41).
     pub(crate) const fn of(x: f32, y: f32, width: f32) -> Self {
         Self {
-            right: x + width + y,
-            down: y - x,
+            cos: 0.0,
+            sin: 1.0,
+            corner: (x + width + y, y - x),
         }
+    }
+
+    /// The turn by an angle, clockwise, around a point of the page.
+    pub(crate) fn around(angle: f32, (x, y): (f32, f32)) -> Self {
+        let (sin, cos) = angle.sin_cos();
+        let corner = (x - x * cos + y * sin, y - x * sin - y * cos);
+        Self { cos, sin, corner }
+    }
+
+    /// The turn of lines that have one already.
+    pub(crate) fn after(self, first: Self) -> Self {
+        Self {
+            cos: self.cos * first.cos - self.sin * first.sin,
+            sin: self.sin * first.cos + self.cos * first.sin,
+            corner: self.on_page(first.corner.0, first.corner.1),
+        }
+    }
+
+    /// The angle, clockwise, in radians.
+    pub fn angle(self) -> f32 {
+        self.sin.atan2(self.cos)
     }
 
     /// Where a point of the lines falls on the page.
     pub fn on_page(self, x: f32, y: f32) -> (f32, f32) {
-        (self.right - y, self.down + x)
+        (
+            self.corner.0 + x * self.cos - y * self.sin,
+            self.corner.1 + x * self.sin + y * self.cos,
+        )
     }
 
     /// The point of the lines that falls on one of the page.
     pub fn laid_out(self, x: f32, y: f32) -> (f32, f32) {
-        (y - self.down, self.right - x)
+        let (x, y) = (x - self.corner.0, y - self.corner.1);
+        (x * self.cos + y * self.sin, y * self.cos - x * self.sin)
     }
 
     /// The matrix that draws the lines on the page.
     pub const fn matrix(self) -> [f32; 6] {
-        [0.0, 1.0, -1.0, 0.0, self.right, self.down]
+        let (x, y) = self.corner;
+        [self.cos, self.sin, -self.sin, self.cos, x, y]
     }
 
     /// The turn of lines moved, as they are laid out and with their object.
     pub(crate) fn moved(self, dx: f32, dy: f32) -> Self {
         Self {
-            right: self.right + dx + dy,
-            down: self.down + dy - dx,
+            corner: (
+                self.corner.0 + dx - dx * self.cos + dy * self.sin,
+                self.corner.1 + dy - dx * self.sin - dy * self.cos,
+            ),
+            ..self
         }
     }
 }
@@ -149,14 +181,17 @@ pub(crate) fn rule_space(border: &ParaBorder) -> (f32, f32) {
 }
 
 impl PlacedLine {
-    /// The rectangle of the page that one of the line covers, both as left,
+    /// The rectangle of the page that holds one of the line, both as left,
     /// top, right and bottom.
     pub fn on_page(&self, (x0, y0, x1, y1): (f32, f32, f32, f32)) -> (f32, f32, f32, f32) {
         let Some(turn) = self.turn else {
             return (x0, y0, x1, y1);
         };
-        let ((right, top), (left, bottom)) = (turn.on_page(x0, y0), turn.on_page(x1, y1));
-        (left, top, right, bottom)
+        let corners = [(x0, y0), (x1, y0), (x0, y1), (x1, y1)].map(|(x, y)| turn.on_page(x, y));
+        let start = (f32::MAX, f32::MAX, f32::MIN, f32::MIN);
+        (corners.iter()).fold(start, |(left, top, right, bottom), &(x, y)| {
+            (left.min(x), top.min(y), right.max(x), bottom.max(y))
+        })
     }
 
     /// The point of the line, as it is laid out, at a point of the page.

@@ -139,6 +139,7 @@ pub(super) fn find(layout: &DocumentLayout, id: NodeId) -> Option<(usize, Cow<'_
 pub(super) fn on_text(layout: &DocumentLayout, page: usize, x: f32, y: f32) -> bool {
     layout.pages.get(page).is_some_and(|page| {
         page.lines.iter().any(|l| {
+            let (x, y) = l.laid_out(x, y);
             let left = l.origin.0 + l.line.x;
             y >= l.top() && y <= l.bottom() && x >= left && x <= left + l.line.width
         })
