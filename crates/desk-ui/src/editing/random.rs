@@ -70,7 +70,8 @@ impl Drop for Done {
 
 type Act = fn(&TextEditor, &mut Random);
 
-/// The actions, by the name that a failure tells.
+/// The actions, by the name that a failure tells. One that is here twice is
+/// drawn twice as often.
 const ACTS: &[(&str, Act)] = &[
     ("insert a shape", insert_shape),
     ("insert a shape", insert_shape),

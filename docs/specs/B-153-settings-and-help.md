@@ -64,8 +64,8 @@ The Preferences dialog:
   Pages and Emails. A row of today that the mockup leaves out stays, in
   the group of its kind (D-082):
   - For New Documents: Default Font, in Desk Writer.
-  - Editing: Move Objects Aside as Tables Grow, in Desk Writer, and
-    Optimize Movies and Sounds.
+  - Editing: Move Objects Aside as Tables Grow, in Desk Writer and in Desk
+    Tables, and Optimize Movies and Sounds.
   - View: Open New Documents in Screen View, in Desk Writer, Show
     Document Warnings, Links to the Web and Include Preview in Document.
   - Formatting: Single Quotes after Double Quotes, and Format Fractions

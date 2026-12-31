@@ -229,7 +229,7 @@ T068	numbers	Done	C4	SF-46	Table	11	0	0	0	reusable	Every row of the survey that 
 T069	numbers	Done	done	SF-39	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Copy and paste style
 T070	numbers	Done	C4	SF-46	Table	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Lock table
 T071	numbers	Done	C4	SF-46	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Table direction (bidi)
-T072	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. The table styles, the lines and the fills are one code for the three apps (B-122). The pane and the engine know nothing of the page. The Table popover and the last commands of tables come in parts 8 and 9 of C4.	B-122	Move objects when the table grows
+T072	numbers	Done	C4	SF-46	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Move objects when the table grows
 T073	numbers	Done	C4	SF-46	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Copy a table between apps
 T074	numbers	Done	C4	SF-48	Table	73	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Type and edit in cells
 T075	numbers	Done	C4	SF-48	Table	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Return key moves to the next cell

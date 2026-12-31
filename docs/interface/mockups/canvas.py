@@ -331,6 +331,9 @@ def page_thumb(n, selected=False, kind='text'):
 
 # What the bars of a table show around it, set by cells.py.
 TABLE_MARKS = FORMULA_MARKS = None
+# The scenes with one cell selected: its column and row, counted from 0, what
+# is drawn over it, and the rows of the table when they are not its own.
+ONE_CELL = {}
 
 
 def tables_canvas(selection='cell', editing=False):
@@ -350,6 +353,8 @@ def tables_canvas(selection='cell', editing=False):
                 ('Supplies', '860', '412', '590', '733', '2,595'),
                 ('Transport', '540', '575', '498', '610', '2,223'),
                 ('Marketing', '1,200', '900', '1,450', '1,100', '4,650'))
+        col, at, marks, own = ONE_CELL.get(selection, (5, 1, None, None))
+        cols, rows, total = own or (cols, rows, ('Total', '5,439', '4,711', '5,409', '5,290', '20,849'))
         cw = (104, 72, 72, 72, 72, 82)
         rh = 24
         tw = sum(cw)
@@ -360,8 +365,8 @@ def tables_canvas(selection='cell', editing=False):
         cr.rectangle(ox - 26, oy, 24, nrows * rh)
         cr.fill()
         cr.set_source_rgba(*ACCENT, 0.28)
-        cr.rectangle(ox + sum(cw[:5]), oy - 20, cw[5], 18)
-        cr.rectangle(ox - 26, oy + rh, 24, 6 * rh)
+        cr.rectangle(ox + sum(cw[:col]), oy - 20, cw[col], 18)
+        cr.rectangle(ox - 26, oy + at * rh, 24, (1 if marks else 6) * rh)
         cr.fill()
         x = ox
         for i, c in enumerate(cw):
@@ -402,7 +407,7 @@ def tables_canvas(selection='cell', editing=False):
         cr.rectangle(ox, fy, tw, rh)
         cr.fill()
         x = ox
-        for i, t in enumerate(('Total', '5,439', '4,711', '5,409', '5,290', '20,849')):
+        for i, t in enumerate(total):
             _text(cr, x + 8, fy + 5, t, SANS + ' Bold', 9, width=cw[i] - 16,
                   align=Pango.Alignment.RIGHT if i else Pango.Alignment.LEFT)
             x += cw[i]
@@ -419,7 +424,14 @@ def tables_canvas(selection='cell', editing=False):
         cr.stroke()
         # the selection: F2:F7, with F2 as the active cell
         sx, sy = ox + sum(cw[:5]), oy + rh
-        if selection != 'chart' and selection not in OBJECTS:
+        if marks:
+            cell = (ox + sum(cw[:col]), oy + at * rh, cw[col], rh)
+            marks(cr, *cell)
+            cr.set_source_rgb(*ACCENT)
+            cr.set_line_width(2)
+            cr.rectangle(*cell)
+            cr.stroke()
+        elif selection != 'chart' and selection not in OBJECTS:
             cr.set_source_rgba(*ACCENT, 0.13)
             cr.rectangle(sx, sy + rh, cw[5], 5 * rh)
             cr.fill()

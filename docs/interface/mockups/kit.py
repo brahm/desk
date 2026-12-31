@@ -50,6 +50,14 @@ CSS = """
 .palette-cell { min-width: 24px; min-height: 24px; border-radius: 5px; border: 1px solid alpha(black, 0.12); }
 .sheet-handle-bar { padding: 8px 14px; }
 .formula-entry { font-family: 'Adwaita Mono', monospace; }
+.pill-source { border-radius: 99px; padding: 0 8px; min-height: 26px; background: color-mix(in srgb, var(--success-color) 25%, transparent); }
+.formula-blank { font-weight: normal; padding: 0 7px; margin: 1px 2px; border-radius: 9px; min-height: 28px;
+    background-color: color-mix(in srgb, currentColor 10%, transparent); }
+.formula-blank.chosen { box-shadow: inset 0 0 0 2px var(--accent-color); }
+.suggestions { padding: 3px; border-radius: 9px; background-color: var(--popover-bg-color);
+    box-shadow: 0 1px 5px 1px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05); }
+.suggestions button { padding: 3px 9px; min-height: 0; }
+.suggestions button.marked { background-color: var(--accent-bg-color); color: var(--accent-fg-color); }
 .cellref { min-width: 54px; }
 .notes { background-color: var(--view-bg-color); padding: 10px 14px; }
 .osd-pill { border-radius: 999px; padding: 2px 6px; }

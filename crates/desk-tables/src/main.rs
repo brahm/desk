@@ -237,6 +237,7 @@ static PROFILE: Profile = Profile {
         Setting::NewSpreadsheets,
         Setting::HeaderNamesAsLabels,
         Setting::CellSuggestions,
+        Setting::MoveObjectsAside,
     ],
     exports: &["win.export-pdf", "win.export-excel", "win.export-csv"],
     cells: CellsMenu {

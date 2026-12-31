@@ -221,8 +221,8 @@ STYLE_MENU = (['Copy Style', 'Paste Style'], ['Clear Overrides and Apply Style',
 
 
 def table_pane():
-    """The Table tab. What Numbers alone has, the headers that freeze, is
-    drawn in Desk Tables alone."""
+    """The Table tab. What Numbers alone has, the headers that freeze and the
+    column that Tab adds, is drawn in Desk Tables alone."""
     return [
         ('Table Styles', '', [style_row, style_pages]),
         ('Table', '', [('Name', [('entry', 'Name', '')], []), switch('Title'), switch('Caption')]),
@@ -249,7 +249,8 @@ def table_pane():
             switch('Alternating Row Color', True),
             ('Alternate Color', [('icon', 'Alternate Color', 'color', False)], []), switch('Right to Left')]),
         ('Typing', '', [switch('Return Moves to Next Cell', True), switch('Suggest Values of the Column', True),
-                        combo('Tab in the Last Cell', 'Adds a Row')]),
+                        (*combo('Tab in the Last Cell', 'Adds a Column'), 'tables'),
+                        (*combo('Tab in the Last Cell', 'Adds a Row'), 'others')]),
     ]
 
 
@@ -642,34 +643,131 @@ def functions_pane():
     return tag(box, 'insp.functions')
 
 
-def formula_editor():
+def formula_editor(shows='tokens'):
     """The editor over the cell: its handle, the fx menu, the formula with
-    its pieces, Cancel and Accept."""
+    its pieces, Cancel and Accept. `shows` can be the arguments to fill of a
+    function, or the functions suggested for the name being typed."""
     def piece(text, color, cid=None):
         b = menu_button(text=text, menu=menu_model(*REFERENCE_MENU), arrow=True, cid=cid)
         provider = Gtk.CssProvider()
         provider.load_from_string(f'button {{ background: {color}; padding: 0 6px; min-height: 24px; }}')
         b.get_first_child().get_style_context().add_provider(provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
         return b
+    def argument(name, *css):
+        return label(name, 'formula-blank', *css)
+    formula = {
+        'arguments': lambda: [piece('ROUND', '#e6e6e6'), label('('), argument('number', 'chosen'), label(','),
+                              argument('decimals'), label(')')],
+        'suggestions': lambda: [hbox(label('SU'), label('M', 'dim-label'), spacing=0)],
+        'tokens': lambda: [piece('SUM', '#e6e6e6'), label('('), piece('B2:E2', '#cfe2f9', 'editor.range'),
+                           label(')  ×'), piece('Adjustment 2027', '#d5f0dd')]}[shows]()
     box = hbox(Gtk.Image(icon_name='list-drag-handle-symbolic', tooltip_text='Move the Editor'),
                menu_button(icon='desk-function', tip='Formula', cid='editor.menu', menu=menu_model(
                    ['Show Formula as Text', 'Convert Formula to Text in Cell'])),
-               label('=', 'numeric'), piece('SUM', '#e6e6e6'), label('('), piece('B2:E2', '#cfe2f9', 'editor.range'),
-               label(')  ×'), piece('Adjustment 2027', '#d5f0dd'), icon_button('process-stop', 'Cancel'),
+               label('=', 'numeric'), *formula, icon_button('process-stop', 'Cancel'),
                classes(icon_button('object-select', 'Accept'), 'suggested-action'), spacing=4)
     classes(box, 'card', 'toolbar', 'background')
     box.set_halign(Gtk.Align.START)
     box.set_valign(Gtk.Align.START)
+    if shows == 'suggestions':
+        strip = _suggestions(['SUM', 'SUMIF', 'SUMIFS', 'SUMPRODUCT', 'SUMSQ'], 0)
+        box = vbox(box, strip, spacing=4)
+        box.set_halign(Gtk.Align.START)
+        box.set_valign(Gtk.Align.START)
     box.set_margin_top(74)
     box.set_margin_start(100)
     return tag(box, 'editor')
 
 
+def _blank(cr, x, y, w, h):
+    """Takes the text of a cell away."""
+    cr.set_source_rgb(1, 1, 1)
+    cr.rectangle(x, y, w, h)
+    cr.fill()
+
+
+def error_mark(cr, x, y, w, h):
+    """The red triangle of a formula with an error."""
+    _blank(cr, x, y, w, h)
+    cx, cy, r = x + w / 2, y + h / 2, 7
+    cr.move_to(cx, cy - r)
+    cr.line_to(cx + r * 1.1, cy + r * 0.8)
+    cr.line_to(cx - r * 1.1, cy + r * 0.8)
+    cr.close_path()
+    cr.set_source_rgb(0.88, 0.11, 0.14)
+    cr.fill()
+    canvas._text(cr, cx - 1.6, cy - 5.5, '!', canvas.SANS + ' Bold', 8, color=(1, 1, 1))
+
+
+def typed_mark(text):
+    """A cell with a text being typed, and the cursor after it."""
+    def draw(cr, x, y, w, h):
+        _blank(cr, x, y, w, h)
+        canvas._text(cr, x + 8, y + 5, text, canvas.SANS, 9)
+        cr.set_source_rgb(0, 0, 0)
+        cr.rectangle(x + 9 + 6.5 * len(text), y + 4, 1, h - 8)
+        cr.fill()
+    return draw
+
+
+# A table with words in a column, for the list of its values.
+PAYMENTS = (('', 'Account', 'Paid by', 'Feb', 'Mar', 'Total'),
+            (('Rent', 'Home', 'Transfer', '2,400', '2,400', '4,800'),
+             ('Power', 'Home', 'Card', '295', '342', '637'),
+             ('Internet', 'Home', 'Card', '129', '129', '258'),
+             ('Supplies', 'Office', 'Cash', '412', '590', '1,002'),
+             ('Transport', 'Office', 'Ca', '575', '498', '1,073'),
+             ('Marketing', 'Office', 'Transfer', '900', '1,450', '2,350')),
+            ('Total', '', '', '4,711', '5,409', '10,120'))
+canvas.ONE_CELL.update({'error': (5, 2, error_mark, None), 'source': (5, 4, lambda *_: None, None),
+                        'values': (2, 5, typed_mark('Ca'), PAYMENTS)})
+
+
+def _suggestions(names, marked, vertical=False):
+    """The suggestions beside what is typed, with one marked."""
+    buttons = []
+    for n, name in enumerate(names):
+        b = classes(Gtk.Button(child=label(name, xalign=0)), 'flat')
+        if n == marked:
+            classes(b, 'marked')
+        buttons.append(b)
+    box = (vbox if vertical else hbox)(*buttons, spacing=2)
+    classes(box, 'suggestions')
+    box.set_halign(Gtk.Align.START)
+    box.set_valign(Gtk.Align.START)
+    return box
+
+
+def values_list():
+    """The values of the column that start with what is typed, under the
+    cell."""
+    box = _suggestions(['Card', 'Cash'], 0, vertical=True)
+    box.set_margin_top(56 + 6 * 24 + 4)
+    box.set_margin_start(46 + 104 + 72)
+    box.set_size_request(110, -1)
+    return tag(box, 'cell.values')
+
+
+def error_message(win):
+    """The message of the formula, beside its triangle."""
+    pop = Gtk.Popover(child=label('The cell <a href="cell">Rates::B4</a>, which the formula reads, has an error.',
+                                  use_markup=True, wrap=True, max_width_chars=36, margin_top=6, margin_bottom=6,
+                                  margin_start=6, margin_end=6), autohide=False)
+    texts._point(tag(pop, 'formula.message'), win, 654, 238)
+
+
 REFERENCE_MENU = ([{'title': 'Start'}, 'Preserve Row', 'Preserve Column'],
                   [{'title': 'End'}, 'Preserve Row', 'Preserve Column'])
-# What the bar at the foot shows while a formula is typed.
-FORMULA = '=SUM(B2:E2)×Adjustment 2027'
-RESULT = [('FORMULA RESULT', '432.00')]
+# What the editor, the formula bar and the bar at the foot show in the scenes
+# of a formula.
+EDITOR = {'formula': 'tokens', 'arguments': 'arguments', 'suggestions': 'suggestions'}
+BAR = {'formula': {'editing': True, 'text': '=SUM(B2:E2)×Adjustment 2027'},
+       'arguments': {'editing': True, 'text': '=ROUND(number,decimals)'},
+       'suggestions': {'editing': True, 'text': '=SU'},
+       'error': {'cell': 'F3', 'text': '=SUM(B3:E3)×Rates::B4'},
+       'source': {'cell': 'F5', 'source': 'F2', 'text': '=B2:B7+C2:C7+D2:D7+E2:E7'},
+       'values': {'editing': True, 'cell': 'C6', 'text': 'Ca'}}
+RESULT = {'formula': [('FORMULA RESULT', '432.00')]}
 CALCULATIONS = (['Sum', 'Average', 'Minimum', 'Maximum', 'Count of Values'],
                 ['Count', 'Count Blank', 'Median', 'Mode', 'Product', 'Range', 'Standard Deviation', 'Variance'],
                 ['All True', 'Any True', 'Greatest Common Divisor', 'Least Common Multiple'])
