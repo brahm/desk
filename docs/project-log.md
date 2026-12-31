@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Give a pie its Wedges tab and a donut its Segments tab (T122, T128, T130) (#705)
+
+##### What this changes
+
+A pie has the tabs Chart, Wedges and Arrange, and a donut has Chart, Segments and Arrange, in the three apps. Before, both had an empty Axis tab and one switch for the labels of all the slices.
+
+- The list at the top chooses all the slices or one of them.
+- A label has the name of the slice, its value, or both. Its format is one of the formats of the cells, with a prefix and a suffix. Percent shows the part of the whole.
+- A label stands nearer to the center or farther from it, and a line leads to it. The line has a kind, a color, a width and an end at each side.
+- The wedges of a pie stand apart, all of them or one, and turn. The segments of a donut turn too.
+- Inner Radius is first in the Segments tab.
+- Other programs get the format of the label of each slice.
+
+##### Inventory rows and decisions
+
+- T130 is done. T122, T128 and S132 go on with the parts of a chart that a click selects.
+- 20 rows of the surveys of Pages and Numbers changed. All have a test now, and one of them (NS-0509) still differs, by the group Data.
+
+##### Decisions assumed
+
+- D-255: what the two tabs do where the guides of iWork do not say. The switch Values as Percentages leaves the Chart tab, as percent is one of the formats of a label. A chart that had it on keeps its look.
+
+##### How it was tested
+
+- Tests of the two tabs on a page, a sheet and a slide. They check that a change shows at once and is one step of the history.
+- Tests of the drawing, with a chart as an earlier Desk saved it, and of the file.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass. After them only a comment and two rows of a survey changed.
+- The scenario of the tables and charts of the Writer now expects the tabs of a pie. It passes on the top of the stack, and the CI runs it on this change.
+
+##### Risk of merging
+
+- Low. The file gains no field. The two switches of a whole pie, which files of an earlier Desk have, are still read.
+
+##### Left undone
+
+- The group Data of the Segments tab comes with Edit Data References, in part 7 of phase C5 (B-123).
+- A wedge dragged on the page, and a label changed alone, are part 5 of phase C5 (B-123).
+
+##### Records updated
+
+- The decisions, the specification of the panes, the surveys, the inventory, both manuals, the page of the extensions of ODF, the translations in 39 languages and the list of the validated code.
+
 #### Give the Series tab all the series of a chart or one of them (T122, T123, T124) (#704)
 
 ##### What this changes
