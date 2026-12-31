@@ -39,7 +39,7 @@ pub use blanks::{
     Blank, after_comma, before_close, blanks, call, filled, function_at, functions_of, masked,
     typed_name,
 };
-pub use eval::{Computed, Context, MAX_TEXT, Memo, TABLE_COLUMNS, evaluate, table_start};
+pub use eval::{Computed, Context, MAX_TEXT, Memo, TABLE_COLUMNS, evaluate, table_start, text_key};
 pub use functions::{FUNCTIONS, FunctionInfo, function};
 pub use help::Choice;
 pub use parse::{

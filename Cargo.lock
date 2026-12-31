@@ -491,6 +491,7 @@ name = "desk-formula"
 version = "0.1.0"
 dependencies = [
  "fancy-regex",
+ "icu_normalizer",
  "libm",
  "unicode-segmentation",
 ]

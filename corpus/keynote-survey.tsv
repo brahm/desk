@@ -1001,7 +1001,7 @@ KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4
 KS-0965	Guide: tables	Format dates, currency, and more; Create a custom cell format	-	In	KTAB-09 S125	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats, on a page, a sheet and a slide
 KS-0966	Guide: tables	Highlight cells conditionally	-	In	KTAB-08 S127	mapped	C4	Cell tab > Conditional Highlighting	same	test	-	B-122-look-of-tables AC-1 to AC-9 (D-226)
 KS-0967	Guide: tables	Format tables for bidirectional text	-	In	KGNM-08 S128	mapped	C4	Table tab > Right to Left, and the direction of the text of a cell	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
-KS-0968	Guide: tables	Alphabetize or sort table data	-	In	KTAB-07 S127	mapped	C4	-	planned	rule	-	-
+KS-0968	Guide: tables	Alphabetize or sort table data	-	In	KTAB-07 S127	mapped	C4	The menu of the letter of the column, and Table tab > Sort	same	test	-	T095-sort-by-a-column AC-1 to AC-5, on a slide
 KS-0969	Guide: tables	Calculate values using data in table cells; Use the Formulas and Functions Help	-	In	KTAB-10 S126	mapped	C4	The formula editor, the pane of the functions and the quick formulas	same	test	-	T103-formula-editor, T104-functions-browser and T105-quick-formulas, on a page, a sheet and a slide
 KS-0970	Guide: charts	Add or delete a chart	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	-	planned	rule	-	-
 KS-0971	Guide: charts	Change a chart from one type to another	-	In	KGRF-01 S129	mapped	C5	-	planned	rule	-	-

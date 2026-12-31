@@ -23,6 +23,12 @@ use gtk::{gdk, glib};
 use super::TextEditor;
 use super::objects::find;
 
+/// The rows that Sort takes: those of the cells selected, or all with cells of
+/// one row.
+pub(super) fn rows_to_sort(area: Area) -> Option<(u32, u32)> {
+    (area.rows > 1).then(|| (area.row, area.row_end()))
+}
+
 /// Where Tab started, while Tab alone moves the cell in focus.
 #[derive(Clone, Copy)]
 pub(super) struct Tabbed {
@@ -308,6 +314,7 @@ impl TextEditor {
         into.merged = table.merge_at(area.row, area.col) == Some(area);
         let one = one_place && table.span(area.row, area.col) == area;
         into.one_cell = one;
+        into.sorts = table.sorted_rows(rows_to_sort(area)).is_some();
         into.has_message = one && Self::has_message(&state, cells.id, (area.row, area.col));
         // Each half has room for a line of its text (T063).
         let style = &table.cell(area.row, area.col).style;

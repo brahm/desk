@@ -730,7 +730,7 @@ NS-0674	Organize: Sort	The menu Sort Entire Table or Sort Selected Rows	-	In	NTA
 NS-0675	Organize: Sort	Add a Column… lists the columns of the table	-	In	NTAB-24 T096	mapped	T3	-	planned	rule	-	Inspector > Data > Sort is there and inactive
 NS-0676	Organize: Sort	A rule: the menu of the column, the menu Ascending (1, 2, 3…) or Descending (3, 2, 1…), the bin	-	In	NTAB-24 T096	mapped	T3	-	planned	rule	-	Inspector > Data > Sort is there and inactive
 NS-0677	Organize: Sort	The whole table is sorted as the rule goes in, and a chart of the table follows	-	In	NTAB-24 T096	differs	T3	-	planned	rule	B-141	NTAB-24 sorts with Sort Now alone; 16.0 sorts when a rule is added and keeps Sort Now for later edits
-NS-0678	Organize: Sort	The menu of a column tab: Sort Ascending, Sort Descending	-	In	NTAB-24 T095	mapped	C4	-	planned	rule	-	Inspector > Data > Sort is there and inactive
+NS-0678	Organize: Sort	The menu of a column tab: Sort Ascending, Sort Descending	-	In	NTAB-24 T095	mapped	C4	The menu of the letter of the column, and Table tab > Sort	same	test	-	T095-sort-by-a-column AC-1 to AC-5
 NS-0679	Organize: Filter	The Filters switch, which turns the rules off and on and keeps them	-	In	NTAB-25 T097	mapped	T3	-	planned	rule	-	Inspector > Data > Filter is there and inactive
 NS-0680	Organize: Filter	The menu Match All Filters or Match Any Filter	-	In	NTAB-25 T097	differs	T3	-	planned	rule	B-141	NTAB-25 says the rules add up; 16.0 lets the user choose all or any
 NS-0681	Organize: Filter	Add a Filter… lists the columns by header name, or Column D with no header	-	In	NTAB-25 T097	mapped	T3	-	planned	rule	-	Inspector > Data > Filter is there and inactive

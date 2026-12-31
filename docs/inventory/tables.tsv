@@ -95,7 +95,7 @@ T091	3.5 Cells: content, formats and controls	Stock quotes 🌐	Only 15	15.4	D-0
 T092	3.5 Cells: content, formats and controls	Comments on cells	Different	15.4	D-001	In	Done	-	C3	Comments on cells, with replies, a corner in the color of the author, and kept in ODS (B-169)
 T093	3.5 Cells: content, formats and controls	Links in cells	Different	15.4	D-001	In	Done	-	C3	Links in cells, of the whole text and in files of part of it, made on the text selected while the cell is edited (B-317, D-211)
 T094	3.5 Cells: content, formats and controls	Smart Cell View (the actual value of the cell)	Only 15	15.4	D-001	In	Missing	-	T2	Actual value of the cell in the bottom bar; today the formula bar plays that role
-T095	3.6 Sort, filter, categories and pivot tables	Sort by the column	Equal	Equal in both	-	In	Started	-	C4	Sort in the engine and in Writer
+T095	3.6 Sort, filter, categories and pivot tables	Sort by the column	Equal	Equal in both	-	In	Done	-	C4	The rows go by the column of the cell selected, or those selected alone, on a page, a sheet and a slide, with accents beside their letters and merged cells kept whole (T095-sort-by-a-column, D-240)
 T096	3.6 Sort, filter, categories and pivot tables	Sort rules with several columns	Equal	Equal in both	-	In	Started	-	T3	Sort by several columns in the engine
 T097	3.6 Sort, filter, categories and pivot tables	Filters by rule	Different	15.4	D-001	In	Missing	-	T3	Filters (phase 5)
 T098	3.6 Sort, filter, categories and pivot tables	Quick Filter (tick the values to show)	Only 15	15.4	D-001	In	Missing	-	T3	Quick filter

@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-30
 
+#### Paste objects in the cells of a table (T082) (#684)
+
+##### What this changes
+
+An object pasted with cells selected goes in the cells, as in each app of iWork.
+
+- In Desk Tables and Desk Slides it fills every selected cell as a picture that shows whole, behind the text. An image goes as it is. A shape, a line, a chart, an equation or a turned image goes as it is drawn.
+- An object with text leaves its text alone in the cell, in the look of the cell. The text stays in edit.
+- Several objects copied make one picture, as they stand to each other.
+- In Desk Writer a picture, a shape or an equation goes under the text of the cell, as before. A shape with text leaves its text alone, unless the cursor is in the cell.
+- A picture that another program copied goes in the cells too. Before, it did nothing with a cell selected.
+- What a cell of Desk Writer does not take, such as a chart, rings the bell.
+
+##### Inventory rows and decisions
+
+- T082 is done.
+- PS-3287 is a new row of the survey of Pages. It says what Desk Writer still does another way, with B-350.
+
+##### Decisions assumed
+
+- D-239: the guides speak of one object and one cell. Every cell selected takes the picture, and several objects make one. A movie, a gallery or a 3D object goes as it is drawn.
+
+##### How it was tested
+
+- Four new tests paste objects on a page, a sheet and a slide, and look at the pixels of the picture.
+- The pictures of a chart, of a star with a shadow and of a slide with filled cells were looked at by eye.
+- The unit and widget tests of the workspace pass, the fuzz targets build, and so do the UI scenarios of tables, narrow windows and window menus.
+
+##### Risk of merging
+
+- Low. Paste with a cell selected on a sheet or a slide changes the fill of the cell. Before, the object went in its lines.
+
+##### Left undone
+
+- In Desk Writer an object at the cursor among the words of a cell, and charts, movies and text boxes there, move from phase C4 to W7 as B-350.
+- What Numbers does with several objects or several cells waits for a reading on the Mac.
+
+##### Records updated
+
+- The specification T082-objects-in-cells, the inventory, the surveys of the three apps, the shared functions, the backlog and D-239.
+
 #### Go through the cells of a table by the keys of each app (T074, T076) (#683)
 
 ##### What this changes

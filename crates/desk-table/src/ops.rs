@@ -4,8 +4,6 @@
 //! What the commands of tables do to them: sorting, filling, merging and
 //! splitting cells, clearing, sizes and converting text.
 
-use std::cmp::Ordering;
-
 use desk_formula::{CellRef, Formula, Value};
 
 use crate::cell::{Cell, CellText, Content, Num};
@@ -56,28 +54,22 @@ pub enum Split {
     Columns,
 }
 
-/// The order of values in a sort: numbers first, then text, then true
-/// and false, and empty cells last (TAB-15).
-fn sort_order(a: &Value, b: &Value) -> Ordering {
-    fn rank(v: &Value) -> u8 {
-        match v {
-            Value::Number(_) | Value::Date(_) | Value::Duration(_) => 0,
-            Value::Text(_) => 1,
-            Value::Bool(_) => 2,
-            Value::Error(_) => 3,
-            Value::Empty => 4,
-        }
-    }
-    match (a, b) {
-        (Value::Text(x), Value::Text(y)) => x.to_lowercase().cmp(&y.to_lowercase()),
-        (Value::Bool(x), Value::Bool(y)) => x.cmp(y),
-        _ if rank(a) == 0 && rank(b) == 0 => {
-            let x = a.to_number().unwrap_or(0.0);
-            let y = b.to_number().unwrap_or(0.0);
-            x.partial_cmp(&y).unwrap_or(Ordering::Equal)
-        }
-        _ => rank(a).cmp(&rank(b)),
-    }
+/// What a value is sorted by: numbers first, then text, then true and false,
+/// and empty cells last (TAB-15).
+fn sort_key(value: &Value) -> (u8, f64, (String, String)) {
+    let (rank, text) = match value {
+        Value::Number(_) | Value::Date(_) | Value::Duration(_) => (0, None),
+        Value::Text(text) => (1, Some(desk_formula::text_key(text))),
+        Value::Bool(_) => (2, None),
+        Value::Error(_) => (3, None),
+        Value::Empty => (4, None),
+    };
+    let number = match value {
+        Value::Bool(value) => f64::from(u8::from(*value)),
+        _ if rank == 0 => value.to_number().unwrap_or(0.0),
+        _ => 0.0,
+    };
+    (rank, number, text.unwrap_or_default())
 }
 
 /// A series of names that a fill continues: months or weekdays of a
@@ -167,6 +159,22 @@ fn in_case_of(name: &str, example: &str) -> String {
 }
 
 impl<T: CellText> Table<T> {
+    /// The body rows that a sort of `rows`, or of the whole body, orders. None
+    /// when there are fewer than two, or when merged cells cross some of them,
+    /// which no order keeps whole (T095).
+    pub fn sorted_rows(&self, rows: Option<(u32, u32)>) -> Option<(u32, u32)> {
+        let (first, last) = rows.unwrap_or((0, self.rows()));
+        let (start, end) = (first.max(self.body_start()), last.min(self.body_end()));
+        let area = Area {
+            row: start,
+            col: 0,
+            rows: end.checked_sub(start).filter(|rows| *rows > 1)?,
+            cols: self.cols(),
+        };
+        let crossed = self.merges.over(&area).iter().any(|merge| merge.rows > 1);
+        (!crossed).then_some((start, end))
+    }
+
     /// Sorts the body rows of an area by the values of a column, in the
     /// order of TAB-15; `rows` none sorts the whole body. Header and
     /// footer rows stay. `values` are those of its cells.
@@ -180,22 +188,35 @@ impl<T: CellText> Table<T> {
         if col >= self.cols() {
             return;
         }
-        let (start, end) = rows.map_or((self.body_start(), self.body_end()), |(a, b)| {
-            (a.max(self.body_start()), b.min(self.body_end()))
-        });
-        if end <= start + 1 {
+        let Some((start, end)) = self.sorted_rows(rows) else {
             return;
-        }
+        };
         let mut order: Vec<u32> = (start..end).collect();
+        let keys: Vec<_> = (start..end)
+            .map(|row| sort_key(values.get(row, col)))
+            .collect();
         order.sort_by(|a, b| {
-            let (x, y) = (values.get(*a, col), values.get(*b, col));
-            let o = sort_order(x, y);
+            let (x, y) = (&keys[(*a - start) as usize], &keys[(*b - start) as usize]);
+            let o = (x.0.cmp(&y.0))
+                .then(x.1.total_cmp(&y.1))
+                .then_with(|| x.2.cmp(&y.2));
             // Empty cells stay last either way.
-            if !ascending && !matches!(x, Value::Empty) && !matches!(y, Value::Empty) {
+            if !ascending && x.0 != 4 && y.0 != 4 {
                 o.reverse()
             } else {
                 o
             }
+        });
+        // The cells merged in a row go along with it.
+        let mut places: Vec<u32> = (0..self.rows()).collect();
+        for (to, from) in (start..).zip(&order) {
+            places[*from as usize] = to;
+        }
+        self.move_merges(|merge| {
+            Some(Area {
+                row: places[merge.row as usize],
+                ..*merge
+            })
         });
         let old = self.rows.clone();
         for (to, from) in (start..).zip(order) {
@@ -786,6 +807,45 @@ mod tests {
         let values = t.values(0.0, &Locale::en_us());
         t.sort(0, false, None, &values);
         assert_eq!(texts(&t, 0), ["Nome", "TRUE", "b", "a", "10", "2", ""]);
+    }
+
+    /// T095 AC-2: the order of the guide of Numbers, and accents, which come
+    /// with their letters.
+    #[test]
+    fn tab_15_a_sort_puts_accents_with_their_letters() {
+        let words = [
+            "Zebra", "b1", "água", "2a", "Azul", "agua", "1b", "a1", "1a",
+        ];
+        let cells = words.map(|word| [word]);
+        let mut t = table(&cells.each_ref().map(|row| &row[..]));
+        let values = t.values(0.0, &Locale::en_us());
+        t.sort(0, true, None, &values);
+        let sorted = [
+            "1a", "1b", "2a", "a1", "agua", "água", "Azul", "b1", "Zebra",
+        ];
+        assert_eq!(texts(&t, 0), sorted);
+    }
+
+    /// T095 AC-4: cells merged in a row go with it, and none sorts where
+    /// they cross rows.
+    #[test]
+    fn t095_a_sort_keeps_merged_cells_whole() {
+        let mut t = table(&[&["c", "", "1"], &["b", "x", "2"], &["a", "y", "3"]]);
+        t.merge(Area::between((0, 0), (0, 1)), &Locale::en_us())
+            .unwrap();
+        let values = t.values(0.0, &Locale::en_us());
+        t.sort(0, true, None, &values);
+        assert_eq!(texts(&t, 2), ["3", "2", "1"]);
+        assert_eq!(t.merges(), [Area::between((2, 0), (2, 1))]);
+        t.merge(Area::between((0, 2), (1, 2)), &Locale::en_us())
+            .unwrap();
+        assert_eq!(t.sorted_rows(None), None);
+        assert_eq!(t.sorted_rows(Some((1, 3))), None);
+        let was = t.clone();
+        t.sort(0, false, None, &values);
+        assert!(t == was);
+        t.set_header_rows(1).unwrap();
+        assert_eq!(t.sorted_rows(None), None);
     }
 
     #[test]

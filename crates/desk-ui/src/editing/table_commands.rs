@@ -104,8 +104,7 @@ impl TextEditor {
         };
         let values = self.table_values(&table);
         self.rearrange_table("Sort", |table, cells| {
-            let area = cells.area(table);
-            let rows = (area.rows > 1).then(|| (area.row, area.row_end()));
+            let rows = super::tables::rows_to_sort(cells.area(table));
             table.sort(cells.focus.1, ascending, rows, &values);
         });
     }
@@ -455,10 +454,11 @@ impl TextEditor {
 
 #[cfg(test)]
 mod tests {
-    use desk_model::table::{Content, Step, TableKind, Value};
+    use desk_model::table::{Content, Locale, Step, TableKind, Value};
     use gtk::gdk;
 
     use super::super::cell_typing::tests::{CONTROL, press, with_table};
+    use super::super::formula_test::fill;
     use super::super::surfaces_test::{changes, select_cells};
     use super::*;
 
@@ -765,6 +765,46 @@ mod tests {
             select_cells(editor, id, (1, 0), (3, 3));
             changes(editor, "unmerge", || editor.unmerge_cells());
             assert!(editor.table_of(id).unwrap().merges().is_empty());
+        });
+    }
+
+    /// T095 AC-1, T095 AC-3, T095 AC-4 and T095 AC-5: a sort on a page, a sheet
+    /// and a slide, and where it is off.
+    #[test]
+    fn t095_the_rows_are_sorted_by_a_column() {
+        with_table(|editor, id| {
+            let words = ["lime", "Água", "fig", "apple"];
+            for (row, word) in (1..).zip(words) {
+                fill(editor, id, &[(row, 1, word), (row, 2, &row.to_string())]);
+            }
+            let order = || {
+                let table = editor.table_of(id).unwrap();
+                let numbers = (1..5).map(|row| table.source_text(row, 2, &Locale::en_us()));
+                numbers.collect::<String>()
+            };
+            let sorts = || {
+                let mut state = crate::commands::State::default();
+                editor.selected_cell_state(&mut state);
+                state.sorts
+            };
+            editor.select_cell(id, (2, 1));
+            assert!(sorts());
+            changes(editor, "sort", || editor.sort_rows(true));
+            assert_eq!(order(), "2431");
+            editor.sort_rows(false);
+            assert_eq!(order(), "1342");
+            // The rows of the cells selected alone.
+            select_cells(editor, id, (3, 1), (4, 1));
+            editor.sort_rows(true);
+            assert_eq!(order(), "1324");
+            // Off while merged cells cross them.
+            select_cells(editor, id, (1, 3), (2, 3));
+            editor.merge_cells();
+            assert!(!sorts());
+            editor.select_cell(id, (3, 1));
+            assert!(!sorts());
+            select_cells(editor, id, (3, 1), (4, 1));
+            assert!(sorts());
         });
     }
 }
