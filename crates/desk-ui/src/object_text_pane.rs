@@ -434,7 +434,7 @@ impl ObjectTextGroups {
             let names: Vec<String> = faces.iter().copied().map(face_name).collect();
             let names: Vec<&str> = names.iter().map(String::as_str).collect();
             *self.faces.borrow_mut() = (family.to_owned(), faces);
-            self.typeface.set_model(Some(&gtk::StringList::new(&names)));
+            self.typeface.set_names(&names);
         }
         let index = nearest_face(&self.faces.borrow().1, (character.weight, character.italic));
         if self.typeface.selected() != index as u32 {

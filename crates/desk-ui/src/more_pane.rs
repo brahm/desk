@@ -183,8 +183,7 @@ impl MoreGroups {
             let (choices, names, place) = following(&editor.styles(), id);
             *self.choices.borrow_mut() = choices;
             if *self.names.borrow() != names {
-                let items: Vec<&str> = names.iter().map(String::as_str).collect();
-                self.next.set_model(Some(&gtk::StringList::new(&items)));
+                self.next.set_names(&names);
                 *self.names.borrow_mut() = names;
             }
             self.next.set_selected(place);

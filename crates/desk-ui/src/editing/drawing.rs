@@ -119,7 +119,7 @@ impl TextEditor {
     fn start_drawing_on(&self, target: Option<NodeId>) {
         self.stop_drawing_animation();
         self.stop_instant_alpha();
-        self.stop_table_drawing();
+        self.stop_frame_drawing();
         self.leave_story(None);
         {
             let mut state = self.state.borrow_mut();

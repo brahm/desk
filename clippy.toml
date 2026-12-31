@@ -6,6 +6,7 @@ disallowed-methods = [
     { path = "libadwaita::SpinRow::with_range", reason = "a screen reader does not find it: use desk_ui::spin_row (L-011)" },
     { path = "libadwaita::SpinRow::builder", reason = "a screen reader does not find it: use desk_ui::spin_row (L-011)" },
     { path = "gtk4::prelude::AccessibleExt::announce", reason = "it crashes with no accessibility bus: use crate::editing::say (B-307)" },
+    { path = "gtk4::DropDown::set_model", reason = "a list filled again when a choice is made never ends: use ComboRow::set_names of desk_ui::rows (L-015)" },
 ]
 
 disallowed-types = [

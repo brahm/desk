@@ -262,7 +262,7 @@ impl TextEditor {
             if this.bar_key(key)
                 || this.drawing_key(key)
                 || this.pen_key(key)
-                || this.table_drawing_key(key)
+                || this.frame_drawing_key(key)
                 || this.points_key(key, modifiers)
                 || this.mask_key(key, modifiers)
                 || this.placing_key(key, modifiers)

@@ -785,8 +785,8 @@ impl Effects {
         let tag = character.language.tag();
         if !self.languages.borrow().iter().any(|t| t == tag) {
             let tags = language_tags(Some(tag));
-            self.language
-                .set_model(Some(&string_list(tags.iter().map(|t| language_name(t)))));
+            let names: Vec<_> = tags.iter().map(|t| language_name(t)).collect();
+            self.language.set_names(&names);
             *self.languages.borrow_mut() = tags;
         }
         self.language

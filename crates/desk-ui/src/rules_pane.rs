@@ -1137,7 +1137,7 @@ impl RuleRow {
         if self.kind.replace(Some(kind)) != Some(kind) {
             let names: Vec<String> = tests_of(kind).iter().map(|test| tr(test)).collect();
             let names: Vec<&str> = names.iter().map(String::as_str).collect();
-            self.test.set_model(Some(&gtk::StringList::new(&names)));
+            self.test.set_names(&names);
         }
         let at = tests_of(kind).iter().position(|of| *of == test);
         self.test
@@ -1204,7 +1204,7 @@ impl RuleRow {
             if row.unit.model().map(|m| m.n_items()) != Some(units.len() as u32) {
                 let names: Vec<String> = units.iter().map(|(_, name)| tr(name)).collect();
                 let names: Vec<&str> = names.iter().map(String::as_str).collect();
-                row.unit.set_model(Some(&gtk::StringList::new(&names)));
+                row.unit.set_names(&names);
             }
             let at = units.iter().position(|(unit, _)| *unit == day.unit);
             row.unit.set_selected(at.unwrap_or(0) as u32);

@@ -325,7 +325,6 @@ const NAMES: &[&str] = &[
     n_("Vertical Text"),
     n_("Wrap Text"),
     // Objects, lists, pages and sections (DOC-12).
-    n_("3D"),
     n_("Align"),
     n_("Bullet"),
     n_("Conditional Highlighting"),

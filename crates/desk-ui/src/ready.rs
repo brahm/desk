@@ -26,21 +26,25 @@ thread_local! {
         RefCell::new(desk_render::Painter::new().ok());
 }
 
+/// The id of an object that is only drawn, and of no document.
+pub(crate) const ID: NodeId = NodeId::from_nonzero(NonZeroU64::MIN);
+
+/// Draws what a page draws.
+pub(crate) fn paint(cr: &cairo::Context, list: &desk_render::DisplayList) {
+    PAINTER.with_borrow_mut(|painter| {
+        if let Some(painter) = painter {
+            let _ = painter.paint(cr, list);
+        }
+    });
+}
+
 /// Draws a shape with a look, as the page draws it.
 pub(crate) fn draw(cr: &cairo::Context, shape: Shape, frame: Frame, style: GraphicStyle) {
-    let mut object = Object::new(
-        NodeId::from_nonzero(NonZeroU64::MIN),
-        ObjectKind::Shape(shape),
-        frame,
-    );
+    let mut object = Object::new(ID, ObjectKind::Shape(shape), frame);
     object.style = style;
     let list = desk_render::DisplayList::of_object(&desk_layout::PlacedObject::alone(&object));
     cr.translate(frame.x.to_pt(), frame.y.to_pt());
-    PAINTER.with_borrow_mut(|painter| {
-        if let Some(painter) = painter {
-            let _ = painter.paint(cr, &list);
-        }
-    });
+    paint(cr, &list);
 }
 
 /// A picture of a line across `width` points, in the color of the text.

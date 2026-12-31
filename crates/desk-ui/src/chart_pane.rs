@@ -30,6 +30,8 @@ mod shadow;
 mod style_tab;
 #[cfg(test)]
 mod style_tab_test;
+#[cfg(test)]
+mod types_test;
 mod wedges_tab;
 #[cfg(test)]
 mod wedges_tab_test;
@@ -49,24 +51,6 @@ use crate::rows;
 use crate::table_pane::toggle;
 use controls::Controls;
 use series_tab::{Chosen, Series};
-
-/// The kinds of the menu, in the order of [`ChartKind::ALL`].
-pub(crate) const KINDS: [&str; 14] = [
-    n_("Column"),
-    n_("Stacked Column"),
-    n_("Bar"),
-    n_("Stacked Bar"),
-    n_("Line"),
-    n_("Area"),
-    n_("Stacked Area"),
-    n_("Pie"),
-    n_("Donut"),
-    n_("Scatter"),
-    n_("Bubble"),
-    n_("Radar"),
-    n_("Mixed"),
-    n_("2-Axis"),
-];
 
 /// The parts of Chart Font before the series, in the order of
 /// [`ChartGroups::text_part`] (B-013).
@@ -118,12 +102,9 @@ pub struct ChartGroups {
     text_parts: std::cell::RefCell<Vec<ChartPart>>,
     /// Interactive Chart of the Chart tab (W141).
     interactive: rows::Group,
-    interactive_on: rows::SwitchRow,
     controls: rows::ComboRow,
     data_set_name: rows::ComboRow,
     data_set: rows::ComboRow,
-    kind: rows::ComboRow,
-    three_d: rows::SwitchRow,
     title_on: rows::SwitchRow,
     title: rows::EntryRow,
     pub(crate) caption: rows::SwitchRow,
@@ -151,8 +132,6 @@ impl ChartGroups {
                 .build()
         };
         let controls_of = Controls::new(editor.clone());
-        let kind = combo(n_("Chart Type"), &KINDS);
-        let three_d = switch(n_("3D"));
         let title_on = switch(n_("Title"));
         let title = rows::EntryRow::builder().title(tr("Title Text")).build();
         // A line of text below the chart (PXV-24).
@@ -171,7 +150,7 @@ impl ChartGroups {
             .build();
         data.add_suffix(&edit);
         let chart = rows::Group::builder().title(tr("Chart")).build();
-        chart.add(&kind);
+        chart.add(&chart_tab::chart_type(&controls_of));
         chart.add(&data);
         chart.add(&chart_tab::large_data_set(&controls_of));
         chart.add(&title_on);
@@ -181,7 +160,6 @@ impl ChartGroups {
         chart.add(&caption);
         chart.add(&chart_tab::border(&controls_of));
         chart.add(&share_x);
-        chart.add(&three_d);
         // Chart Font (GRF-08): the font, style, color and size of the
         // text of the whole chart, or of its title, legend, axes or the
         // labels of one series apart (B-013).
@@ -220,7 +198,6 @@ impl ChartGroups {
         // Interactive Chart of Pages 15.4 (W141): the controls, where the
         // name of the data set shows, and the data set shown, which the
         // slider on the page also chooses.
-        let interactive_on = switch(n_("Interactive Chart"));
         let controls = combo(
             n_("Controls"),
             &[n_("Slider and Buttons"), n_("Buttons Only")],
@@ -233,7 +210,6 @@ impl ChartGroups {
         let interactive = rows::Group::builder()
             .title(tr("Interactive Chart"))
             .build();
-        interactive.add(&interactive_on);
         interactive.add(&controls);
         interactive.add(&data_set_name);
         interactive.add(&data_set);
@@ -305,12 +281,9 @@ impl ChartGroups {
             text_reset,
             text_parts: std::cell::RefCell::new(vec![ChartPart::Chart]),
             interactive,
-            interactive_on,
             controls,
             data_set_name,
             data_set,
-            kind,
-            three_d,
             title_on,
             title,
             caption,
@@ -540,17 +513,9 @@ impl ChartGroups {
         self.text_reset.set_visible(chart.has_own_text(part));
     }
 
-    /// Interactive Chart: shown for the kinds that can be, in 2D (W141).
+    /// Interactive Chart, of the interactive types (W141).
     fn show_interactive(&self, chart: &Chart) {
-        self.interactive
-            .set_visible(chart.kind.can_be_interactive() && !chart.three_d);
-        let on = chart.interactive.is_some();
-        if self.interactive_on.is_active() != on {
-            self.interactive_on.set_active(on);
-        }
-        for row in [&self.controls, &self.data_set_name, &self.data_set] {
-            row.set_visible(on);
-        }
+        self.interactive.set_visible(chart.interactive.is_some());
         let interactive = chart.interactive.unwrap_or_default();
         self.controls
             .set_selected(u32::from(interactive.buttons_only));
@@ -584,7 +549,7 @@ impl ChartGroups {
                 }
             }
         };
-        let combos: [(&rows::ComboRow, &'static str, Change); 4] = [
+        let combos: [(&rows::ComboRow, &'static str, Change); 3] = [
             (&self.controls, "Interactive Chart", |this, c| {
                 if let Some(i) = c.interactive.as_mut() {
                     i.buttons_only = this.controls.selected() == 1;
@@ -607,28 +572,14 @@ impl ChartGroups {
                     i.shown = at;
                 }
             }),
-            (&self.kind, "Chart Type", |this, c| {
-                if let Some(kind) = ChartKind::ALL.get(this.kind.selected() as usize) {
-                    c.set_kind(*kind, &tr("Size"));
-                }
-            }),
         ];
         for (row, name, f) in combos {
             let f = make(self, name, f);
             row.connect_selected_notify(move |_| f());
         }
-        let switches: [(&rows::SwitchRow, &'static str, Change); 5] = [
-            (&self.interactive_on, "Interactive Chart", |this, c| {
-                c.interactive = this
-                    .interactive_on
-                    .is_active()
-                    .then(|| c.interactive.unwrap_or_default());
-            }),
+        let switches: [(&rows::SwitchRow, &'static str, Change); 3] = [
             (&self.share_x, "Share X Values", |this, c| {
                 c.share_x = this.share_x.is_active();
-            }),
-            (&self.three_d, "3D", |this, c| {
-                c.three_d = this.three_d.is_active()
             }),
             (&self.title_on, "Title", |this, c| {
                 c.title = this.title_on.is_active().then(|| {
@@ -704,13 +655,6 @@ impl ChartGroups {
                 row.set_text(text);
             }
         };
-        let kind = ChartKind::ALL
-            .iter()
-            .position(|k| *k == chart.kind)
-            .unwrap_or(0);
-        self.kind.set_selected(kind as u32);
-        set_switch(&self.three_d, chart.three_d);
-        self.three_d.set_sensitive(chart.kind.has_3d());
         self.rows.show(&chart);
         set_switch(&self.title_on, chart.title.is_some());
         set_entry(&self.title, chart.title.as_deref().unwrap_or_default());
@@ -722,15 +666,5 @@ impl ChartGroups {
         self.show_interactive(&chart);
         self.show_text(&chart);
         self.updating.set(false);
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn grf_01_each_kind_of_chart_has_its_name() {
-        assert_eq!(KINDS.len(), ChartKind::ALL.len());
     }
 }

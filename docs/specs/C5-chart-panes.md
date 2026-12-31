@@ -4,11 +4,12 @@
 # The panes of a chart
 
 The third part of [phase C5](../phases/C5.md): the tabs of the Inspector for a
-chart, by the mockups 14 to 16, 23 to 25, 114 to 116 and 530 to 549. References:
+chart, by the mockups 14 to 16, 23 to 25, 63, 114 to 116, 530 to 551, 560 and 561.
+References:
 the guides of iWork 16.0 on charts, and the rows of SF-54 to SF-57 of the
 surveys. What each option draws is in
 [B-123-drawing-of-charts.md](B-123-drawing-of-charts.md). Rows of the inventory:
-T121 to T131, S132 and S134.
+T116, T121 to T131, S129, S130, S132 and S134.
 
 A row is there only for a chart that can use it. Each change is one step of the
 history and shows at once, on a page, a sheet and a slide.
@@ -161,3 +162,19 @@ history and shows at once, on a page, a sheet and a slide.
 - AC-45. The chart shows a set while the pointer is over it, and the document stays as it
   is. A click gives the set to all the series in one step, from the first fill again after
   the last.
+
+## The types of chart
+
+- AC-46. The Chart button opens the types of iWork 16.0, each with its picture and its
+  name: 14 in 2D, 8 in 3D and 4 interactive, behind three buttons. A page has the colors
+  of one chart style, for the first six of the document. The next form opens on the same
+  page. A click puts a chart of the type in the look of the style. Insert > Chart lists
+  the same types.
+- AC-47. The row Chart Type of the Chart tab has a picture and the name of the type, and
+  a button that opens the 26 types in the colors of the chart, with its own marked. A
+  click changes the chart in one step of the history. An interactive chart has the group
+  Interactive Chart, and no other chart has it.
+- AC-48. With Alt on the Chart button or on a type, the pointer becomes a cross and the
+  next drag draws the frame of the chart, as in iWork '09 (GRF-03, KGRF-01). Alt during
+  the drag grows it both ways, and a click or Escape draws none. On a sheet the chart
+  shows the cells that were selected. Draw a Chart in Search Commands draws columns.

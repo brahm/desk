@@ -120,7 +120,7 @@ KS-0083	Edit	Emoji & Symbols	Globe	In	KTXT-12 S076	mapped	C3	Insert > Special Ch
 KS-0084	Insert	Line Break	-	In	KTXT-12 S063	mapped	C3	Shift+Return, listed in Keyboard Shortcuts	same	test	-	B-169 AC-27
 KS-0085	Insert	Column Break	-	In	KVMI-05 S094	mapped	C3	Search Commands > Column Break	moved	test	-	B-125-text-panes AC-22; the mockup of the Insert menu does not draw it. Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0086	Insert	Table > Headers, Basic, Plain, Sums	-	In	KTAB-01 S122	mapped	C4	Search Commands > Table With Headers, Basic Table, Plain Table and Table With Sums	moved	test	-	B-122-rows-columns-bars AC-22
-KS-0087	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	The Chart button opens six chart styles	planned	rule	-	-
+KS-0087	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	The Chart button: 2D, 3D and Interactive, on six pages of colors	moved	test	-	In a narrow window Insert > Chart lists the 26 types. chart_pane/types_test.rs checks both lists
 KS-0088	Insert	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box on the slide, and the Text tab of the Inspector shows	same	test	-	B-169 AC-30
 KS-0089	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	KOBJ-01 S101	mapped	C2	The Shape button and Insert > Shape list the same twelve, with Line, Pen, Drawing and Connection Line	same	test	-	The menu of the three apps (NS-0091)
 KS-0090	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	KOBJ-01 S103	mapped	C2	Insert > Line: Line, Line with Arrowhead, Line with Two Arrowheads	same	test	-	B-124-shapes-and-lines AC-8
@@ -184,7 +184,7 @@ KS-0147	Format	Table > Select (submenu)	-	In	KXVI-51 S123	added	C4	Search Comman
 KS-0148	Format	Table > Autofill Cells (submenu)	-	In	KTAB-05 S127	mapped	C4	Context menu of the cells > Autofill Cells	moved	test	-	B-122-rows-columns-bars AC-3
 KS-0149	Format	Table > Merge Cells	Ctrl-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
 KS-0150	Format	Table > Unmerge Cells	Ctrl-Shift-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
-KS-0151	Format	Chart > Chart Type (the 26 kinds)	-	In	KGRF-01 KXVI-52 S129	added	C5	-	planned	rule	-	-
+KS-0151	Format	Chart > Chart Type (the 26 kinds)	-	In	KGRF-01 KXVI-52 S129	added	C5	Chart tab > Chart Type	moved	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
 KS-0152	Format	Chart > Edit Chart Data…	Shift-Cmd-D	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
 KS-0153	Format	Chart > Show Title, Show Legend, Show Border	-	In	KGRF-03 KXVI-57 S132	added	C5	-	planned	rule	-	-
 KS-0154	Format	Chart > Show Y Axis Name, Show Y Axis Labels, Show Y2 Axis Name, Show Y2 Axis Labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
@@ -449,7 +449,7 @@ KS-0412	Format: chart	Chart: Rounded Corners, a control at 0% and Outer Corners 
 KS-0413	Format: chart	Chart: Gaps, Between Columns 10% and Between Sets 40%	-	In	KGRF-03 S132	mapped	C5	Chart tab > Gaps: Between Columns, Between Sets	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 KS-0414	Format: chart	Chart: Background & Border Style, with No Background Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill, and the stroke, colour and width of the border	-	In	KXVI-57 S132	added	C5	-	planned	rule	-	-
 KS-0415	Format: chart	Chart: Shadow, with None, Individual and Group	-	In	KGRF-03 S132	mapped	C5	Chart tab > Shadow: No Shadow, Individual, Group	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
-KS-0416	Format: chart	Chart: Chart Type, the 26 kinds	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	-	planned	rule	-	-
+KS-0416	Format: chart	Chart: Chart Type, the 26 kinds	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	Chart tab > Chart Type	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
 KS-0417	Format: chart	Axis: the subtabs Value (Y) and Category (X)	-	In	KGRF-03 S132	mapped	C5	Axis tab > the buttons at the top	same	test	-	chart_pane/axis_tab_test.rs runs it on a page, a sheet and a slide
 KS-0418	Format: chart	Axis, Value: Axis Options, with Axis Name and Axis Line	-	In	KGRF-03 S132	mapped	C5	Axis tab > Axis Options	same	test	-	chart_pane/axis_tab_test.rs runs it on a page, a sheet and a slide
 KS-0419	Format: chart	Axis, Value: Axis Scale, Linear or Logarithmic, with Max, Min and the Major (4) and Minor (1) steps	-	In	KGRF-03 S132	mapped	C5	Axis tab > Axis Scale	same	test	-	chart_pane/axis_tab_test.rs runs it on a page, a sheet and a slide
@@ -667,7 +667,7 @@ KS-0630	Toolbar	Add Slide: a popover with the 17 layouts of the theme	-	In	KSLD-
 KS-0631	Toolbar	Generate Slides, Generate Notes, Clean Up, Generate Image, Generate Shape, Super Resolution	-	Out	S019 S043 S062 S099	-	-	-	out	rule	-	AI of Apple Creator Studio (D-004)
 KS-0632	Toolbar	Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	-
 KS-0633	Toolbar	Table: a popover with four styles a page on six pages	-	In	KTAB-01 KXVI-30 S122 S086	added	C4	Table button > the kinds of table, on a page for each of six table styles	same	test	-	B-122-rows-columns-bars AC-24 (D-230)
-KS-0634	Toolbar	Chart: a popover with the tabs 2D, 3D and Interactive, on six pages of colours	-	In	KGRF-01 KXVI-58 S129 S133	added	C5	The Chart button opens Chart Style 1 to Chart Style 6	planned	rule	-	-
+KS-0634	Toolbar	Chart: a popover with the tabs 2D, 3D and Interactive, on six pages of colours	-	In	KGRF-01 KXVI-58 S129 S133	added	C5	The Chart button: 2D, 3D and Interactive, on six pages of colors	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
 KS-0635	Toolbar	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button	same	test	-	B-169 AC-30
 KS-0636	Toolbar	Shape: Text, a line, a curve, nine basic shapes (rounded square, circle, triangle, pentagon, square, diamond, capsule, parallelogram, arrow) and Draw with Pen	-	In	KOBJ-01 KXVI-37 S101	added	C2	The Shape button: Search Shapes, Categories, twelve shapes, Line, Pen, Drawing and Connection Line	same	test	-	The library of Desk (D-011), the same of the three apps (PS-1454)
 KS-0637	Toolbar	Shape: the library by category, with a search field, which 15.4 had in this popover, is in the Content Hub in 16.0	-	In	KXVI-37 S101	added	C2	The popover of the Shape button: Search Shapes, the categories, the Suggestions and My Shapes	same	test	-	B-124-shapes-and-lines AC-20 to AC-26; the drawings that are missing are in the rows of Pages (B-124)
@@ -1003,8 +1003,8 @@ KS-0966	Guide: tables	Highlight cells conditionally	-	In	KTAB-08 S127	mapped	C4	
 KS-0967	Guide: tables	Format tables for bidirectional text	-	In	KGNM-08 S128	mapped	C4	Table tab > Right to Left, and the direction of the text of a cell	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0968	Guide: tables	Alphabetize or sort table data	-	In	KTAB-07 S127	mapped	C4	The menu of the letter of the column, and Table tab > Sort	same	test	-	T095-sort-by-a-column AC-1 to AC-5, on a slide
 KS-0969	Guide: tables	Calculate values using data in table cells; Use the Formulas and Functions Help	-	In	KTAB-10 S126	mapped	C4	The formula editor, the pane of the functions and the quick formulas	same	test	-	T103-formula-editor, T104-functions-browser and T105-quick-formulas, on a page, a sheet and a slide
-KS-0970	Guide: charts	Add or delete a chart	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	-	planned	rule	-	-
-KS-0971	Guide: charts	Change a chart from one type to another	-	In	KGRF-01 S129	mapped	C5	-	planned	rule	-	-
+KS-0970	Guide: charts	Add or delete a chart	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	The Chart button: 2D, 3D and Interactive, on six pages of colors; Delete	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
+KS-0971	Guide: charts	Change a chart from one type to another	-	In	KGRF-01 S129	mapped	C5	Chart tab > Chart Type	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
 KS-0972	Guide: charts	Modify chart data	-	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
 KS-0973	Guide: charts	Move, resize, and rotate a chart	-	In	KGRF-03 S134	mapped	C5	-	planned	rule	-	-
 KS-0974	Guide: charts	Change the look of data series	-	In	KGRF-03 KXVI-55 S132	added	C5	-	planned	rule	-	-
