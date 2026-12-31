@@ -17,7 +17,7 @@ use desk_model::table::{
 };
 use gtk::gio;
 
-use crate::cell_format_pane::{sample_of, strings};
+use crate::cell_format_pane::{SaveFormat, sample_of, strings};
 use crate::editing::TextEditor;
 use crate::formatting::labelled;
 use crate::i18n::{n_, tr};
@@ -433,8 +433,13 @@ fn new_name(formats: &[CustomFormat]) -> String {
 }
 
 /// Shows the sheet over `parent`: for a new format, or for the format at
-/// `index` of the document.
-pub fn present(parent: &impl IsA<gtk::Widget>, editor: &TextEditor, index: Option<usize>) {
+/// `index` of the document. `save` keeps what it makes.
+pub(crate) fn present(
+    parent: &impl IsA<gtk::Widget>,
+    editor: &TextEditor,
+    index: Option<usize>,
+    save: SaveFormat,
+) {
     let formats = editor.custom_formats();
     let editing = index.and_then(|i| formats.get(i).cloned());
     let sheet = Sheet::new(editor.locale());
@@ -571,7 +576,7 @@ pub fn present(parent: &impl IsA<gtk::Widget>, editor: &TextEditor, index: Optio
             },
             pattern: sheet.pattern().into(),
         };
-        editor.save_custom_format(index.filter(|_| editing.is_some()), format);
+        save(&editor, index.filter(|_| editing.is_some()), format);
         sheet.dialog.close();
     });
     // Its parts hold each other: what holds the sheet goes when it closes.

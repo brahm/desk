@@ -38,3 +38,43 @@ history and shows at once, on a page, a sheet and a slide.
   in 2D, and a switch for the others. It is that of all the series: a change of the
   color, the angle, the offset, the blur or the opacity goes to each. A pie in 3D
   has none.
+
+## The Axis tab
+
+- AC-10. Buttons at the top choose the axis whose rows show. They are Value (Y) and
+  Category (X). Charts of lying bars have Value (X) and Category (Y), those of points
+  Value (X) and Value (Y), and those with two axes Value (Y1), Value (Y2) and
+  Category (X). A radar has Value and Category. Another chart keeps the axis chosen,
+  or shows its first. To choose one is no step of the history.
+- AC-11. Axis Options has Axis Name with its field, and Axis Line. The axis of the
+  categories of bars side by side adds Series Names. A radar has no names, and an
+  axis of values in 3D no line.
+- AC-12. Axis Scale has Linear and Logarithmic, and Percentage for a stack. Minimum
+  and Maximum show where the axis goes. They can be typed when Fixed Minimum or Fixed
+  Maximum is on, which starts from the value shown (B-298). Major Steps can be Auto.
+  Minor Steps is there in 2D. A logarithmic scale has no steps, and a radar no other
+  scale than Linear.
+- AC-13. Value Labels has the format of the numbers with its options, Prefix, Suffix,
+  Show Minimum Value, and Label Angle. The formats are Number, Currency, Percentage,
+  Fraction, Scientific, Date & Time and Duration. A chart in a spreadsheet can have
+  Same as Source Data, that of its cells. An axis in 3D that stands has Label
+  Position, with Automatic, Left and Right, in place of the angle.
+- AC-14. A label takes a custom format as a cell does: to create one gives it to the
+  label, to edit it changes every label and cell that has it, and to delete it leaves
+  them without it.
+- AC-15. Category Labels are None, Auto-Fit, Show All or Custom Intervals, with Show
+  Every and Show Last Category. Those of a radar have Distance from Edge.
+- AC-16. Label Angle is one of Left Vertical, Left Diagonal, Horizontal, Right Diagonal
+  and Right Vertical, or Custom with a field in degrees. A radar writes its labels at
+  their angle too.
+- AC-17. Reference Lines has a row for each line, with the value that it marks, which
+  opens to Kind, Name, Show Name and Show Value. A custom line has its Value, first
+  that of the line before. An axis has five at most. Stacks, charts with two axes,
+  radars and charts in 3D cannot add one, and list those that they already have.
+- AC-18. Gridlines has the kind, the color, the width and the shadow of the major and
+  of the minor ones. The axis of the categories has one kind, and in a radar it has
+  Radial Lines and Extend Radial Lines in its place. The second axis has none. A line
+  that shows again looks as it did.
+- AC-19. Tick Marks are None, Inside, Centered or Outside. An axis of values has Minor
+  Tick Marks too, as in iWork '09, half as long. In 3D it has none of them, and no
+  minor gridlines.

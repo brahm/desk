@@ -1,0 +1,172 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! What the tests of the tabs of a chart share: the rows in sight of a tab, by
+//! their titles.
+
+use std::rc::Rc;
+
+use adw::prelude::*;
+use desk_model::Length;
+use desk_model::chart::{Chart, ChartKind};
+
+use super::ChartGroups;
+use crate::editing::TextEditor;
+
+/// A tab of a new chart.
+pub(super) struct Pane {
+    groups: Rc<ChartGroups>,
+    tab: usize,
+}
+
+impl Pane {
+    /// The tab at a place, of a chart of a kind that is inserted and changed as
+    /// `set` says.
+    pub(super) fn new(
+        editor: &TextEditor,
+        tab: usize,
+        kind: ChartKind,
+        set: impl Fn(&mut Chart) + 'static,
+    ) -> Self {
+        editor.insert_chart(kind);
+        // With no window to say how much of the page is in sight, it is tiny.
+        editor.set_object("Resize", |chart| {
+            (chart.frame.width, chart.frame.height) =
+                (Length::from_pt(360.0), Length::from_pt(240.0));
+        });
+        editor.change_chart("Chart Type", set);
+        let of = editor.clone();
+        let groups = ChartGroups::new(Rc::new(move || Some(of.clone())));
+        groups.show(editor);
+        Self { groups, tab }
+    }
+
+    pub(super) fn show(&self, editor: &TextEditor) {
+        self.groups.show(editor);
+    }
+
+    /// The first widget of a type in sight.
+    pub(super) fn first<T: IsA<gtk::Widget>>(&self) -> T {
+        let mut all = self.in_sight().into_iter();
+        all.find_map(|widget| widget.downcast::<T>().ok()).unwrap()
+    }
+
+    /// What is in sight of the tab; of the Chart tab, only the group Chart and
+    /// those of what the kind of chart has.
+    pub(super) fn in_sight(&self) -> Vec<gtk::Widget> {
+        fn visible(widget: &gtk::Widget) -> Vec<gtk::Widget> {
+            if !widget.is_visible() && !widget.get_visible() {
+                return Vec::new();
+            }
+            let mut all = vec![widget.clone()];
+            let mut child = widget.first_child();
+            while let Some(c) = child {
+                child = c.next_sibling();
+                all.extend(visible(&c));
+            }
+            all
+        }
+        let groups = match self.tab {
+            0 => {
+                let own = self.groups.kind_groups.iter();
+                own.chain([&self.groups.chart]).collect()
+            }
+            tab => self.groups.tabs()[tab].clone(),
+        };
+        groups
+            .iter()
+            .flat_map(|group| visible(group.widget().upcast_ref()))
+            .collect()
+    }
+}
+
+fn descendants(widget: &gtk::Widget) -> Vec<gtk::Widget> {
+    let mut all = vec![widget.clone()];
+    let mut child = widget.first_child();
+    while let Some(c) = child {
+        child = c.next_sibling();
+        all.extend(descendants(&c));
+    }
+    all
+}
+
+/// The titles of the rows in sight in the groups after Interactive Chart.
+pub(super) fn titles(pane: &Pane) -> Vec<String> {
+    let chart = pane.groups.chart.widget().clone().upcast::<gtk::Widget>();
+    pane.in_sight()
+        .iter()
+        .filter(|widget| !widget.is_ancestor(&chart))
+        .filter_map(|widget| widget.downcast_ref::<adw::PreferencesRow>())
+        .map(|row| row.title().to_string())
+        .collect()
+}
+
+/// The row in sight with a title.
+pub(super) fn find(pane: &Pane, title: &str) -> Option<adw::ActionRow> {
+    pane.in_sight()
+        .into_iter()
+        .filter_map(|widget| widget.downcast::<adw::ActionRow>().ok())
+        .find(|row| row.title() == title)
+}
+
+/// The control of a type in the row with a title.
+pub(super) fn control<T: IsA<gtk::Widget>>(pane: &Pane, title: &str) -> T {
+    let row = find(pane, title).unwrap_or_else(|| panic!("no {title}: {:?}", titles(pane)));
+    let all = descendants(row.upcast_ref());
+    all.into_iter()
+        .find_map(|widget| widget.downcast::<T>().ok())
+        .unwrap()
+}
+
+pub(super) fn switch(pane: &Pane, title: &str, on: bool) {
+    control::<gtk::Switch>(pane, title).set_active(on);
+}
+
+pub(super) fn spin(pane: &Pane, title: &str, value: f64) {
+    control::<adw::SpinRow>(pane, title).set_value(value);
+}
+
+pub(super) fn choose(pane: &Pane, title: &str, at: u32) {
+    control::<gtk::DropDown>(pane, title).set_selected(at);
+}
+
+pub(super) fn toggle(pane: &Pane, title: &str, at: u32) {
+    control::<adw::ToggleGroup>(pane, title).set_active(at);
+}
+
+pub(super) fn chart(editor: &TextEditor) -> Chart {
+    (*editor.selected_chart().unwrap()).clone()
+}
+
+/// Types in the line of text with a title, and ends it with Enter.
+pub(super) fn write(pane: &Pane, title: &str, text: &str) {
+    let mut rows = pane.in_sight().into_iter();
+    let row = rows.find_map(|widget| {
+        let row = widget.downcast::<adw::EntryRow>().ok()?;
+        (row.title() == title).then_some(row)
+    });
+    let row = row.unwrap_or_else(|| panic!("no {title}: {:?}", titles(pane)));
+    row.set_text(text);
+    row.emit_by_name::<()>("entry-activated", &[]);
+}
+
+/// Presses the row that is a button with a title.
+pub(super) fn press(pane: &Pane, title: &str) {
+    let mut rows = pane.in_sight().into_iter();
+    let row = rows.find_map(|widget| {
+        let row = widget.downcast::<adw::ButtonRow>().ok()?;
+        (row.title() == title).then_some(row)
+    });
+    row.unwrap().emit_by_name::<()>("activated", &[]);
+}
+
+/// Presses the button in a row that the tooltip names.
+pub(super) fn button(row: &impl IsA<gtk::Widget>, tip: &str) {
+    let button = descendants(row.upcast_ref())
+        .into_iter()
+        .find_map(|widget| {
+            let button = widget.downcast::<gtk::Button>().ok()?;
+            (button.tooltip_text().as_deref() == Some(tip)).then_some(button)
+        });
+    button.unwrap().emit_clicked();
+}

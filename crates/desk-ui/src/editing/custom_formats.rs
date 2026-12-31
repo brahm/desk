@@ -10,9 +10,19 @@
 use std::sync::Arc;
 
 use desk_model::ObjectKind;
+use desk_model::chart::Chart;
 use desk_model::table::{Area, CustomFormat, Format};
 
 use super::TextEditor;
+
+/// What the history calls the keeping of a custom format, at a place of the menu
+/// or as a new one.
+fn saving(index: Option<usize>) -> &'static str {
+    match index {
+        Some(_) => "Edit Custom Format",
+        None => "Create Custom Format",
+    }
+}
 
 impl TextEditor {
     /// The custom formats of the document, in the order of the menu.
@@ -37,12 +47,7 @@ impl TextEditor {
         }
         let (w, h) = self.table_size(&changed);
         let custom = Format::Custom(format.clone());
-        let name = if index.is_some() {
-            "Edit Custom Format"
-        } else {
-            "Create Custom Format"
-        };
-        self.arrange_objects(name, move |edit, _| {
+        self.arrange_objects(saving(index), move |edit, _| {
             // Saving the format changes it in the other cells that have
             // it, this table's too.
             edit.save_custom_format(index, format)?;
@@ -63,6 +68,32 @@ impl TextEditor {
             Ok(None)
         });
         self.show_cells();
+        self.selection_changed();
+    }
+
+    /// Keeps a custom format as [`Self::save_custom_format`] does, and gives it
+    /// to the labels of the selected chart that `give` says.
+    pub fn save_chart_format(
+        &self,
+        index: Option<usize>,
+        format: CustomFormat,
+        give: impl Fn(&mut Chart, Format),
+    ) {
+        if self.selected_chart().is_none() || self.selection_locked() {
+            return;
+        }
+        let id = self.selected_objects()[0];
+        self.arrange_objects(saving(index), move |edit, _| {
+            edit.save_custom_format(index, format.clone())?;
+            let object = edit.document().objects().get(id).cloned();
+            if let Some(mut object) = object
+                && let ObjectKind::Chart(chart) = &mut object.kind
+            {
+                give(Arc::make_mut(chart), Format::Custom(format));
+                edit.replace_object(object)?;
+            }
+            Ok(None)
+        });
         self.selection_changed();
     }
 

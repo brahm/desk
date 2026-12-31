@@ -299,25 +299,35 @@ impl Looks<'_> {
         &mut self,
         part: ChartPart,
         (labels, line): (bool, bool),
-        ticks: Option<TickPlace>,
+        [ticks, minor]: [Option<TickPlace>; 2],
         angle: i16,
     ) -> odf::AxisLook {
-        let inside = matches!(ticks, Some(TickPlace::Inside | TickPlace::Centered));
-        let outside = matches!(ticks, Some(TickPlace::Outside | TickPlace::Centered));
+        let inside = |ticks| matches!(ticks, Some(TickPlace::Inside | TickPlace::Centered));
+        let outside = |ticks| matches!(ticks, Some(TickPlace::Outside | TickPlace::Centered));
         let mut axis = odf::ChartLook {
             chart: vec![
                 ("chart:display-label", flag(labels)),
-                ("chart:tick-marks-major-inner", flag(inside)),
-                ("chart:tick-marks-major-outer", flag(outside)),
+                ("chart:tick-marks-major-inner", flag(inside(ticks))),
+                ("chart:tick-marks-major-outer", flag(outside(ticks))),
             ],
             ..odf::ChartLook::default()
         };
+        if minor.is_some() {
+            axis.chart.extend([
+                ("chart:tick-marks-minor-inner", flag(inside(minor))),
+                ("chart:tick-marks-minor-outer", flag(outside(minor))),
+            ]);
+        }
         if angle != 0 {
             let angle = i32::from(angle).rem_euclid(360);
             (axis.chart).push(("style:rotation-angle", angle.to_string()));
         }
         // The marks go with the line in other programs.
-        let width = if line || ticks.is_some() { 750 } else { 0 };
+        let width = if line || ticks.is_some() || minor.is_some() {
+            750
+        } else {
+            0
+        };
         let g = &mut axis.properties.graphic;
         self.line(g, width, AXIS, LineStyle::Solid);
         axis.properties.text = self.text(part, 1.0);
@@ -333,7 +343,7 @@ impl Looks<'_> {
 
     /// An axis of values.
     fn values(&mut self, axis: &ValueAxis, part: ChartPart) -> odf::AxisLook {
-        let ticks = axis.ticks.then_some(axis.tick_place);
+        let ticks = [axis.ticks, axis.minor_ticks].map(|on| on.then_some(axis.tick_place));
         let shown = (axis.labels, axis.line);
         let mut out = self.axis(part, shown, ticks, axis.label_angle);
         let own = &mut out.axis.chart;
@@ -355,7 +365,7 @@ impl Looks<'_> {
                 own.push(("chart:interval-major", step.to_string()));
             }
         }
-        if axis.minor_gridlines {
+        if axis.minor_gridlines || axis.minor_ticks {
             let parts = u32::from(axis.minor_steps) + 1;
             own.push(("chart:interval-minor-divisor", parts.to_string()));
         }
@@ -371,7 +381,7 @@ impl Looks<'_> {
 
     /// The axis of the categories.
     fn categories(&mut self, axis: &CategoryAxis) -> odf::AxisLook {
-        let ticks = axis.ticks.then_some(axis.tick_place);
+        let ticks = [axis.ticks.then_some(axis.tick_place), None];
         let shown = (axis.labels, axis.line);
         let part = ChartPart::CategoryAxis;
         let mut out = self.axis(part, shown, ticks, axis.label_angle);

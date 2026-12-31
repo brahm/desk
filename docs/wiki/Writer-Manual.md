@@ -438,7 +438,7 @@ Charts from your data, in two and three dimensions.
 Desk Writer draws column, bar, line, area, pie, donut, scatter, bubble and radar charts, stacked or not, in 2D and 3D, and interactive charts that step through their data with a slider. The tabs of the Inspector set the rest:
 
 - *Chart*: the style, title, legend and colours, the background, the border and the shadow. Bars have gaps and rounded corners, a radar has the shape of its grid, and a 3D chart has its light, its depth and its angle.
-- *Axis*: the scale, the gridlines and tick marks, the number format with its prefix and suffix, and reference lines for the average, the median or a value.
+- *Axis*: the buttons at the top choose the axis. Each has its name, its line, the scale with the minimum and the maximum, the format and the angle of the labels, the gridlines and the tick marks. *Add Reference Line* marks the average, the median, the minimum, the maximum or a value of yours.
 - *Series*: the value labels, error bars and trendlines of each series.
 
 ## Mail merge

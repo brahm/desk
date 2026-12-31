@@ -16,14 +16,15 @@ mod stats;
 
 pub use cells::{ChartCells, SeriesCells};
 pub use draw::{
-    Align, Controls, Drawing, Hit, Mark, Measure, PathOp, draw, rough_width, value_axis_values,
+    Align, Controls, Drawing, Hit, Mark, Measure, PathOp, axis_limits, axis_values, draw,
+    rough_width,
 };
 pub use model::{
-    AxisSide, BarShape, CategoryAxis, Chart, ChartData, ChartKind, ChartLine, ChartPart, ChartText,
-    ChartTitle, Collection, DEFAULT_SHADOW, DataLink, DataSetName, ErrorAmount, ErrorBars,
-    ErrorDirection, Interactive, LabelPosition, LeaderLines, LegendLook, Lighting, NumberStyle,
-    PieOptions, PointPlace, PointValue, RadarOptions, RadarStyle, ReferenceKind, ReferenceLine,
-    Scale, Scene, SeriesFill, SeriesKind, SeriesStyle, SummaryLabels, Symbol, Texture, TickPlace,
-    TrendKind, Trendline, ValueAxis, ValueLabels, darker, lighter,
+    AxisId, AxisSide, BarShape, CategoryAxis, Chart, ChartData, ChartKind, ChartLine, ChartPart,
+    ChartText, ChartTitle, Collection, DEFAULT_SHADOW, DataLink, DataSetName, ErrorAmount,
+    ErrorBars, ErrorDirection, Interactive, LabelPosition, LeaderLines, LegendLook, Lighting,
+    NumberStyle, PieOptions, PointPlace, PointValue, RadarOptions, RadarStyle, ReferenceKind,
+    ReferenceLine, Scale, Scene, SeriesFill, SeriesKind, SeriesStyle, SummaryLabels, Symbol,
+    Texture, TickPlace, TrendKind, Trendline, ValueAxis, ValueLabels, darker, lighter,
 };
 pub use stats::{Fit, error_lengths, fit, moving_average};

@@ -96,6 +96,7 @@ pub struct TableGroups {
     grow: rows::SwitchRow,
     /// Data Format, of the Cell tab.
     formats: Rc<FormatRows>,
+    formats_group: rows::Group,
     fill: CellFillRows,
     wrap: rows::SwitchRow,
     /// The buttons of [`V_ALIGNMENTS`].
@@ -205,7 +206,7 @@ impl TableGroups {
             ],
         ));
 
-        let formats = FormatRows::new(editor.clone());
+        let (formats, formats_group) = FormatRows::new(editor.clone());
         let wrap = switch(n_("Wrap Text in Cell"));
         let fill = CellFillRows::new(editor.clone());
         let borders = BorderRows::new(editor.clone());
@@ -273,6 +274,7 @@ impl TableGroups {
             width,
             grow,
             formats,
+            formats_group,
             fill,
             wrap,
             v_align,
@@ -298,7 +300,7 @@ impl TableGroups {
             &self.rows_cols,
             self.appearance.group(),
             &self.typing,
-            self.formats.group(),
+            &self.formats_group,
             self.fill.group(),
             self.borders.group(),
             self.rules.group(),
@@ -585,7 +587,7 @@ impl TableGroups {
         self.inset.set_different(inset.is_none());
         // The cells' tabs say nothing while the whole table is selected.
         let cells = editor.shown_cells().is_some();
-        self.formats.group().set_sensitive(cells && editable);
+        self.formats_group.set_sensitive(cells && editable);
         self.rules.group().set_sensitive(editable);
         self.updating.set(false);
     }
