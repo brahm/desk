@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Choose the labels of a chart with a click (T121, GRF-08) (#712)
+
+##### What this changes
+
+A click on labels of the selected chart chooses all those of the same part, and the Inspector shows the tab Labels. It is the same in the three apps.
+
+- The parts are the labels of an axis, its name, the words of a reference line, the values of a series or of a slice, and the sums of the stacks.
+- The tab has the rows of that sort of label, then a font, a background and a shadow. They change these labels alone.
+- Each label has a line around it. Delete hides the labels, and Escape goes back to the whole chart.
+- The name of an axis and the words of each reference line have a text of their own. Text Of lists them.
+
+##### Inventory rows and decisions
+
+- T121, T122, T123 and GRF-08 gain tests that cite them. PS-1491 and PS-1565 to PS-1567 of the survey of Pages now say same.
+
+##### Decisions assumed
+
+- D-262: which labels are one part, what Delete does to each, and how many get handles. In an older file the names and the reference lines keep the text of the labels.
+
+##### How it was tested
+
+- Tests on a page, a sheet and a slide click labels of nine sorts, delete them, undo it and use the rows of the tab.
+- Tests read a chart of an older file, and write a chart with pictures behind the new texts in the three formats.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass. A name in a list was corrected after that run, and the tests of the chart panes ran again.
+
+##### Risk of merging
+
+- Low. The file gains the texts of the axes. An older file reads as before, and an older Desk shows the names of the axes in the text of the labels.
+
+##### Left undone
+
+- The error bars, the trendlines and the reference lines are not selected with a click yet, and a title is not typed in where it stands. They are the next pieces of part 5 of phase C5 (B-123).
+- The parts of a chart chosen with the keyboard alone wait for part 9 of phase C5 (B-358).
+
+##### Records updated
+
+- The decisions, the backlog, the specification of the panes, the plan of phase C5, the page of the ODF extensions, the survey of Pages and both manuals.
+
 #### Choose the title or the legend of a chart with a click (T121, GRF-07) (#711)
 
 ##### What this changes

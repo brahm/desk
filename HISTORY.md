@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Choose the labels of a chart with a click (T121, GRF-08) (#712)
 * Choose the title or the legend of a chart with a click (T121, GRF-07) (#711)
 * Give the text of each part of a chart its own look (T121, GRF-08) (#710)
 * Choose a series or a slice of a chart with a click (T126, T128, GRF-15) (#709)
