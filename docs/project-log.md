@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Take formulas along with cells moved to another table (B-347) (#687)
+
+##### What this changes
+
+Cells moved to another table take their formulas along, and the formulas that read them follow.
+
+- A formula that moves keeps reading the cells that it read, by the name of their table when it needs one.
+- A formula that reads a moved cell names the table where it is now.
+- A range follows when all of it moves, and stays when part of it does.
+- Before, a move to another table left the references as they were typed, so they read other cells.
+
+##### Inventory rows and decisions
+
+- B-347 closes. T108-references AC-13 and T079 AC-14 say it.
+
+##### Decisions assumed
+
+- None. T108-references AC-13 had the rule for one table.
+
+##### How it was tested
+
+- A test moves cells between two tables on a page, a sheet and a slide, with Undo and Redo. It has formulas that move, that read moved cells and that read a range moved in part.
+- The test of formulas that name headers failed with a first version of this change, which dropped the quotes of a name. It passes now.
+- The unit and widget tests of the workspace pass with this change and the four that were made with it. So do the UI scenarios of tables, narrow windows and window menus. The fuzz targets build. This change alone passes clippy with its tests compiled.
+
+##### Risk of merging
+
+- Medium. The code that follows renamed tables and moved rows does this work too. A formula that reads the same cells after a change keeps the text that was typed.
+
+##### Left undone
+
+- Nothing.
+
+##### Records updated
+
+- The specification T108-references and the backlog.
+
 #### Convert text to a table and a table to text (W129) (#686)
 
 ##### What this changes
