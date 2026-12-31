@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Show one axis of a chart at a time in the Axis tab (T121, T125) (#703)
+
+##### What this changes
+
+The Axis tab shows one axis of the chart at a time, in the three apps. The buttons at its top choose the axis, and a row that an axis cannot use is not there.
+
+- Axis Options has the name, the line and, for bars, the names of the series.
+- Axis Scale shows where an automatic minimum or maximum goes. Fixing one starts from that value.
+- The labels of the values take the formats of the cells, with their options, a prefix and a suffix. Custom formats work too, and a change of one reaches the labels that have it.
+- The angle of the labels has the five choices of iWork, or any other in degrees.
+- A reference line has a row that shows the value it marks and opens to what it has.
+- Gridlines have a kind, a color, a width and a shadow. A radar has its radial lines in their place.
+- Tick marks have their place, and the minor ones of iWork '09 are back.
+
+##### Inventory rows and decisions
+
+- T125 is done. T121, T122 and S132 go on with the Series tab and with the parts of a chart that a click selects.
+- About 50 rows of the surveys of Pages, Numbers and Keynote now have a test of the interface.
+
+##### Decisions assumed
+
+- D-253: what an axis does where the guides of iWork do not say, and which rows a chart in 3D has.
+
+##### How it was tested
+
+- 9 tests of the pane. Each change runs on a page, a sheet and a slide, shows at once and is one step of the history.
+- Tests of the drawing, of the file and of the custom formats in charts and groups.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass. After them the review changed one row, and the tests of the pane and clippy ran again.
+- The automatic review found that the reference lines past the fifth of a file had no row. Each line now has one, up to 50, and a test deletes the seventh. The 21 tests of the panes of charts and clippy ran again.
+
+##### Risk of merging
+
+- Low. The file gains one field, read as off when it is absent.
+
+##### Left undone
+
+- Label References of the categories comes with Edit Data References, in part 7 of phase C5 (B-123).
+
+##### Records updated
+
+- The decisions, the specification of the panes, the surveys, the inventory, the mockups of the tab, both manuals, the translations in 39 languages and the list of the validated code.
+
 #### Give the Chart tab what each kind of chart has (T119, T130, T131) (#702)
 
 ##### What this changes
