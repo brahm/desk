@@ -436,7 +436,7 @@ fn b123_two_axes_ribbons_and_a_placed_legend_are_drawn_on_every_surface() {
     let mut axes = Chart::new(ChartKind::TwoAxis);
     axes.corner_radius = 30;
     axes.legend_look = LegendLook {
-        frame: Some([60, 30, 110, 24].map(desk_model::Length::from_points)),
+        place: Some([0.18, 0.17, 0.32].map(desk_model::table::Num)),
         fill: Some(desk_model::Fill::Color(Rgba::rgb(0xf6, 0xf5, 0xf4))),
         stroke: Some(Border::solid(500, Rgba::BLACK)),
         shadow: Some(DEFAULT_SHADOW),

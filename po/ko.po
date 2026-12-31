@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-27 03:28+0000\n"
+"POT-Creation-Date: 2026-12-27 05:12+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Korean\n"
@@ -48,7 +48,7 @@ msgstr "흰색"
 #: crates/desk-tables/src/inspector.rs:132
 #: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:189
 #: crates/desk-tables/src/main.rs:199 crates/desk-ui/src/formatting.rs:479
-#: crates/desk-ui/src/inspector.rs:164 crates/desk-ui/src/inspector.rs:203
+#: crates/desk-ui/src/inspector.rs:173 crates/desk-ui/src/inspector.rs:212
 #: crates/desk-ui/src/links.rs:105 crates/desk-writer/src/main.rs:234
 msgid "Sheet"
 msgstr "시트"
@@ -57,7 +57,7 @@ msgstr "시트"
 #: crates/desk-tables/src/main.rs:189 crates/desk-tables/src/main.rs:199
 #: crates/desk-ui/src/editing/sheets.rs:65
 #: crates/desk-ui/src/editing/tables.rs:499
-#: crates/desk-ui/src/formatting.rs:509 crates/desk-ui/src/inspector.rs:152
+#: crates/desk-ui/src/formatting.rs:509 crates/desk-ui/src/inspector.rs:156
 #: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:148
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
 msgid "Table"
@@ -126,7 +126,7 @@ msgstr "시트 이름 바꾸기"
 #: crates/desk-tables/src/area.rs:506 crates/desk-tables/src/inspector.rs:129
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:341
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:726
-#: crates/desk-ui/src/chart_pane/series_tab.rs:858
+#: crates/desk-ui/src/chart_pane/series_tab.rs:848
 #: crates/desk-ui/src/custom_format.rs:446 crates/desk-ui/src/properties.rs:63
 #: crates/desk-ui/src/styles_drawer.rs:589
 #: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:128
@@ -270,8 +270,8 @@ msgstr "차트"
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
 #: crates/desk-ui/src/formatting.rs:339 crates/desk-ui/src/formatting.rs:556
-#: crates/desk-ui/src/inspector.rs:204 crates/desk-ui/src/links.rs:102
-#: crates/desk-ui/src/links_pane.rs:715 crates/desk-ui/src/shape_library.rs:702
+#: crates/desk-ui/src/inspector.rs:213 crates/desk-ui/src/links.rs:102
+#: crates/desk-ui/src/links_pane.rs:711 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "문서"
@@ -641,7 +641,7 @@ msgid "Range"
 msgstr "범위"
 
 #: crates/desk-tables/src/results.rs:36
-#: crates/desk-ui/src/chart_pane/series_tab.rs:79
+#: crates/desk-ui/src/chart_pane/series_tab.rs:80
 msgid "Standard Deviation"
 msgstr "표준 편차"
 
@@ -677,19 +677,20 @@ msgstr "즉석 계산"
 msgid "Choose the Functions"
 msgstr "함수 선택"
 
-#: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:150
-#: crates/desk-ui/src/formatting.rs:979 crates/desk-ui/src/inspector.rs:154
-#: crates/desk-ui/src/window/header.rs:99
+#: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:135
+#: crates/desk-ui/src/editing/chart_parts.rs:193
+#: crates/desk-ui/src/formatting.rs:979 crates/desk-ui/src/formatting.rs:1014
+#: crates/desk-ui/src/inspector.rs:164 crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "차트"
 
 #: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/arrange_pane.rs:286
-#: crates/desk-ui/src/inspector.rs:151
+#: crates/desk-ui/src/inspector.rs:155
 msgctxt "inspector title"
 msgid "Group"
 msgstr "그룹"
 
-#: crates/desk-ui/src/access.rs:41 crates/desk-ui/src/inspector.rs:147
+#: crates/desk-ui/src/access.rs:41 crates/desk-ui/src/inspector.rs:151
 #: crates/desk-ui/src/objects_pane.rs:64
 #: crates/desk-ui/src/window/header.rs:112
 msgid "Text Box"
@@ -781,7 +782,7 @@ msgid "Stay on Page"
 msgstr "페이지에 고정"
 
 #: crates/desk-ui/src/arrange_pane.rs:45 crates/desk-ui/src/arrange_pane.rs:335
-#: crates/desk-ui/src/chart_pane/controls.rs:371
+#: crates/desk-ui/src/chart_pane/controls.rs:376
 #: crates/desk-ui/src/fill_rows.rs:94 crates/desk-ui/src/lists_pane.rs:883
 #: crates/desk-ui/src/object_styles_pane.rs:618
 #: crates/desk-ui/src/object_text_pane.rs:455 crates/desk-ui/src/ready.rs:629
@@ -792,16 +793,16 @@ msgstr "서로 다른 값"
 
 #: crates/desk-ui/src/arrange_pane.rs:116
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:257
-#: crates/desk-ui/src/chart_pane/series_tab.rs:782
-#: crates/desk-ui/src/chart_pane/series_tab.rs:795
+#: crates/desk-ui/src/chart_pane/series_tab.rs:772
+#: crates/desk-ui/src/chart_pane/series_tab.rs:785
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:113
 msgid "Straight"
 msgstr "직선"
 
 #: crates/desk-ui/src/arrange_pane.rs:117
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:258
-#: crates/desk-ui/src/chart_pane/series_tab.rs:782
-#: crates/desk-ui/src/chart_pane/series_tab.rs:795
+#: crates/desk-ui/src/chart_pane/series_tab.rs:772
+#: crates/desk-ui/src/chart_pane/series_tab.rs:785
 msgid "Curved"
 msgstr "곡선"
 
@@ -810,12 +811,13 @@ msgid "Corner"
 msgstr "꺾임"
 
 #: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:37
-#: crates/desk-ui/src/inspector.rs:161 crates/desk-ui/src/window.rs:4650
+#: crates/desk-ui/src/formatting.rs:1023 crates/desk-ui/src/inspector.rs:170
+#: crates/desk-ui/src/window.rs:4650
 msgid "Arrange"
 msgstr "배치"
 
 #: crates/desk-ui/src/arrange_pane.rs:265
-#: crates/desk-ui/src/chart_pane/series_tab.rs:837
+#: crates/desk-ui/src/chart_pane/series_tab.rs:827
 msgid "Order"
 msgstr "순서"
 
@@ -856,14 +858,18 @@ msgid "Metrics"
 msgstr "치수"
 
 #: crates/desk-ui/src/arrange_pane.rs:326
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:215
 msgid "X"
 msgstr "X"
 
 #: crates/desk-ui/src/arrange_pane.rs:327
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:216
 msgid "Y"
 msgstr "Y"
 
-#: crates/desk-ui/src/arrange_pane.rs:328 crates/desk-ui/src/drawing_bar.rs:89
+#: crates/desk-ui/src/arrange_pane.rs:328
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:214
+#: crates/desk-ui/src/drawing_bar.rs:89
 msgid "Width"
 msgstr "너비"
 
@@ -1025,16 +1031,20 @@ msgstr "개체를 누르면 가는 곳"
 msgid "Title and Caption"
 msgstr "제목 및 캡션"
 
-#: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:57
-#: crates/desk-ui/src/chart_pane.rs:133 crates/desk-ui/src/chart_pane.rs:586
-#: crates/desk-ui/src/gallery_pane.rs:62 crates/desk-ui/src/graphic_pane.rs:240
-#: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/style_looks.rs:29
-#: crates/desk-ui/src/table_pane.rs:131 crates/desk-ui/src/undo_names.rs:51
+#: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:118
+#: crates/desk-ui/src/chart_pane.rs:380
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:21
+#: crates/desk-ui/src/chart_pane/text_rows.rs:39
+#: crates/desk-ui/src/editing/chart_parts.rs:189
+#: crates/desk-ui/src/formatting.rs:1015 crates/desk-ui/src/gallery_pane.rs:62
+#: crates/desk-ui/src/graphic_pane.rs:240 crates/desk-ui/src/properties.rs:100
+#: crates/desk-ui/src/style_looks.rs:29 crates/desk-ui/src/table_pane.rs:131
+#: crates/desk-ui/src/undo_names.rs:51
 msgid "Title"
 msgstr "제목"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
-#: crates/desk-ui/src/chart_pane/series_tab.rs:38
+#: crates/desk-ui/src/chart_pane/series_tab.rs:39
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
 #: crates/desk-ui/src/table_pane.rs:57
 msgid "Bottom"
@@ -1049,13 +1059,13 @@ msgstr "제목 위치"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:138
-#: crates/desk-ui/src/chart_pane/series_tab.rs:32
+#: crates/desk-ui/src/chart_pane/series_tab.rs:33
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
 #: crates/desk-ui/src/table_pane.rs:55
 msgid "Top"
 msgstr "위"
 
-#: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:136
+#: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:121
 #: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/graphic_pane.rs:242
 #: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:133
 msgid "Caption"
@@ -1063,7 +1073,8 @@ msgstr "캡션"
 
 #: crates/desk-ui/src/arrange_pane.rs:773
 #: crates/desk-ui/src/cell_format_pane.rs:491
-#: crates/desk-ui/src/chart_pane/series_tab.rs:581
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:212
+#: crates/desk-ui/src/chart_pane/series_tab.rs:571
 #: crates/desk-ui/src/tab_stops.rs:285 crates/desk-ui/src/waveform.rs:56
 msgid "Position"
 msgstr "위치"
@@ -1103,7 +1114,7 @@ msgstr "정렬(_A)"
 
 #: crates/desk-ui/src/auto_numbers.rs:57
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:497
-#: crates/desk-ui/src/chart_pane/series_tab.rs:34
+#: crates/desk-ui/src/chart_pane/series_tab.rs:35
 #: crates/desk-ui/src/formatting.rs:267
 #: crates/desk-ui/src/paragraph_borders.rs:45
 #: crates/desk-ui/src/tab_stops.rs:41
@@ -1113,6 +1124,7 @@ msgstr "왼쪽"
 #: crates/desk-ui/src/auto_numbers.rs:58
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:25
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:138
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:34
 #: crates/desk-ui/src/commands.rs:1282 crates/desk-ui/src/format_pane.rs:63
 #: crates/desk-ui/src/object_text_pane.rs:65 crates/desk-ui/src/tab_stops.rs:42
 msgid "Center"
@@ -1121,7 +1133,7 @@ msgstr "가운데"
 #: crates/desk-ui/src/auto_numbers.rs:59
 #: crates/desk-ui/src/cell_format_pane.rs:491
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:497
-#: crates/desk-ui/src/chart_pane/series_tab.rs:36
+#: crates/desk-ui/src/chart_pane/series_tab.rs:37
 #: crates/desk-ui/src/fill_rows.rs:212 crates/desk-ui/src/formatting.rs:268
 #: crates/desk-ui/src/paragraph_borders.rs:46
 #: crates/desk-ui/src/tab_stops.rs:43
@@ -1135,7 +1147,7 @@ msgstr "안쪽"
 
 #: crates/desk-ui/src/auto_numbers.rs:61
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:853
-#: crates/desk-ui/src/chart_pane/series_tab.rs:24
+#: crates/desk-ui/src/chart_pane/series_tab.rs:25
 msgid "Outside"
 msgstr "바깥쪽"
 
@@ -1183,13 +1195,13 @@ msgid "Star"
 msgstr "별"
 
 #: crates/desk-ui/src/bullet_pictures.rs:55
-#: crates/desk-ui/src/chart_pane/series_tab.rs:55
+#: crates/desk-ui/src/chart_pane/series_tab.rs:56
 #: crates/desk-ui/src/picture_pane.rs:89 crates/desk-ui/src/ready.rs:696
 msgid "Diamond"
 msgstr "마름모"
 
 #: crates/desk-ui/src/bullet_pictures.rs:59
-#: crates/desk-ui/src/chart_pane/series_tab.rs:52
+#: crates/desk-ui/src/chart_pane/series_tab.rs:53
 #: crates/desk-ui/src/picture_pane.rs:87
 msgid "Triangle"
 msgstr "삼각형"
@@ -1342,7 +1354,10 @@ msgid "No Fill"
 msgstr "채우기 없음"
 
 #: crates/desk-ui/src/cell_fill.rs:36
-#: crates/desk-ui/src/chart_pane/style_tab.rs:94
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:121
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:168
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:171
+#: crates/desk-ui/src/chart_pane/style_tab.rs:95
 #: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/undo_names.rs:114
 msgid "Fill"
 msgstr "채우기"
@@ -1361,7 +1376,7 @@ msgstr "통화"
 
 #: crates/desk-ui/src/cell_format_pane.rs:31
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:374
-#: crates/desk-ui/src/chart_pane/series_tab.rs:78
+#: crates/desk-ui/src/chart_pane/series_tab.rs:79
 msgid "Percentage"
 msgstr "백분율"
 
@@ -1380,7 +1395,7 @@ msgstr "과학"
 
 #: crates/desk-ui/src/cell_format_pane.rs:35
 #: crates/desk-ui/src/custom_format.rs:30
-#: crates/desk-ui/src/editing/object_inserts.rs:274
+#: crates/desk-ui/src/editing/object_inserts.rs:275
 #: crates/desk-ui/src/editing/threads.rs:140
 #: crates/desk-ui/src/editing/threads.rs:494
 #: crates/desk-ui/src/editing/threads.rs:528
@@ -1389,7 +1404,7 @@ msgstr "과학"
 #: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:540
 #: crates/desk-ui/src/formatting.rs:416 crates/desk-ui/src/formatting.rs:527
 #: crates/desk-ui/src/formatting.rs:550 crates/desk-ui/src/functions_pane.rs:29
-#: crates/desk-ui/src/inspector.rs:142 crates/desk-ui/src/outline_view.rs:491
+#: crates/desk-ui/src/inspector.rs:146 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
 #: crates/desk-ui/src/rules_pane.rs:54 crates/desk-ui/src/shortcuts.rs:17
 #: crates/desk-ui/src/undo_names.rs:203
@@ -1521,7 +1536,7 @@ msgstr "소수 자릿수"
 
 #: crates/desk-ui/src/cell_format_pane.rs:469
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:449
-#: crates/desk-ui/src/chart_pane/series_tab.rs:755
+#: crates/desk-ui/src/chart_pane/series_tab.rs:745
 msgid "Auto"
 msgstr "자동"
 
@@ -1531,7 +1546,7 @@ msgstr "사용자 지정 형식 편집…"
 
 #: crates/desk-ui/src/cell_format_pane.rs:476
 #: crates/desk-ui/src/cell_format_pane.rs:480
-#: crates/desk-ui/src/cell_format_pane.rs:926
+#: crates/desk-ui/src/cell_format_pane.rs:927
 msgid "Create Custom Format…"
 msgstr "사용자 지정 형식 만들기…"
 
@@ -1544,7 +1559,7 @@ msgid "Increment"
 msgstr "증가 값"
 
 #: crates/desk-ui/src/cell_format_pane.rs:491
-#: crates/desk-ui/src/chart_pane.rs:203
+#: crates/desk-ui/src/chart_pane.rs:153
 #: crates/desk-ui/src/paragraph_borders.rs:44
 msgid "Below"
 msgstr "아래"
@@ -1617,13 +1632,14 @@ msgstr "가장 작은 단위"
 
 #: crates/desk-ui/src/cell_format_pane.rs:517
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:265
+#: crates/desk-ui/src/chart_pane/text_rows.rs:248
 #: crates/desk-ui/src/editing/object_looks.rs:156
 #: crates/desk-ui/src/editing/object_looks.rs:186
 #: crates/desk-ui/src/formatting.rs:371 crates/desk-ui/src/formatting.rs:378
 #: crates/desk-ui/src/formatting.rs:404 crates/desk-ui/src/formatting.rs:426
 #: crates/desk-ui/src/formatting.rs:452 crates/desk-ui/src/formatting.rs:462
 #: crates/desk-ui/src/formatting.rs:474 crates/desk-ui/src/formatting.rs:546
-#: crates/desk-ui/src/formatting.rs:983
+#: crates/desk-ui/src/formatting.rs:983 crates/desk-ui/src/formatting.rs:1022
 #: crates/desk-ui/src/object_text_pane.rs:168
 #: crates/desk-ui/src/rules_pane.rs:849
 msgid "Style"
@@ -1637,16 +1653,17 @@ msgstr "숫자를 포함해 모두 입력한 그대로 유지됩니다"
 msgid "Sample"
 msgstr "견본"
 
-#: crates/desk-ui/src/cell_format_pane.rs:969
-#: crates/desk-ui/src/cell_format_pane.rs:981
-#: crates/desk-ui/src/chart_pane.rs:203
+#: crates/desk-ui/src/cell_format_pane.rs:970
+#: crates/desk-ui/src/cell_format_pane.rs:982
+#: crates/desk-ui/src/chart_pane.rs:153
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:536
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:853
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:389
-#: crates/desk-ui/src/chart_pane/controls.rs:463
-#: crates/desk-ui/src/chart_pane/series_tab.rs:50
-#: crates/desk-ui/src/chart_pane/series_tab.rs:60
-#: crates/desk-ui/src/chart_pane/series_tab.rs:922
+#: crates/desk-ui/src/chart_pane/controls.rs:468
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:188
+#: crates/desk-ui/src/chart_pane/series_tab.rs:51
+#: crates/desk-ui/src/chart_pane/series_tab.rs:61
+#: crates/desk-ui/src/chart_pane/series_tab.rs:912
 #: crates/desk-ui/src/chart_pane/style_tab.rs:24
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:113
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
@@ -1657,7 +1674,7 @@ msgstr "견본"
 #: crates/desk-ui/src/format_pane.rs:177 crates/desk-ui/src/format_pane.rs:188
 #: crates/desk-ui/src/format_pane.rs:302 crates/desk-ui/src/format_pane.rs:338
 #: crates/desk-ui/src/format_pane.rs:344 crates/desk-ui/src/format_pane.rs:442
-#: crates/desk-ui/src/formatting.rs:1677 crates/desk-ui/src/graphic_pane.rs:192
+#: crates/desk-ui/src/formatting.rs:1739 crates/desk-ui/src/graphic_pane.rs:192
 #: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
@@ -1772,7 +1789,7 @@ msgstr "행 방향 계열"
 msgid "Series in Columns"
 msgstr "열 방향 계열"
 
-#: crates/desk-ui/src/chart_data.rs:217 crates/desk-ui/src/chart_pane.rs:139
+#: crates/desk-ui/src/chart_data.rs:217 crates/desk-ui/src/chart_pane.rs:124
 #: crates/desk-ui/src/undo_names.rs:50
 msgid "Share X Values"
 msgstr "X 값 공유"
@@ -1789,154 +1806,80 @@ msgstr "열"
 msgid "Done"
 msgstr "완료"
 
-#: crates/desk-ui/src/chart_data.rs:260 crates/desk-ui/src/chart_pane.rs:146
+#: crates/desk-ui/src/chart_data.rs:260 crates/desk-ui/src/chart_pane.rs:131
 msgid "Chart Data"
 msgstr "차트 데이터"
 
-#: crates/desk-ui/src/chart_pane.rs:56
-msgid "Whole Chart"
-msgstr "차트 전체"
+#: crates/desk-ui/src/chart_pane.rs:119
+msgid "Title Text"
+msgstr "제목 텍스트"
 
-#: crates/desk-ui/src/chart_pane.rs:58 crates/desk-ui/src/chart_pane.rs:137
+#: crates/desk-ui/src/chart_pane.rs:122
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:22
+#: crates/desk-ui/src/chart_pane/text_rows.rs:40
+#: crates/desk-ui/src/editing/chart_parts.rs:190
 #: crates/desk-ui/src/undo_names.rs:49
 msgid "Legend"
 msgstr "범례"
 
-#: crates/desk-ui/src/chart_pane.rs:59
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:334
-msgid "Value Axis"
-msgstr "값 축"
-
-#: crates/desk-ui/src/chart_pane.rs:60
-#: crates/desk-ui/src/chart_pane/axis_tab.rs:333
-msgid "Category Axis"
-msgstr "항목 축"
-
-#: crates/desk-ui/src/chart_pane.rs:134
-msgid "Title Text"
-msgstr "제목 텍스트"
-
-#: crates/desk-ui/src/chart_pane.rs:141
+#: crates/desk-ui/src/chart_pane.rs:126
 msgid "Edit Data"
 msgstr "데이터 편집"
 
-#: crates/desk-ui/src/chart_pane.rs:165
-msgid "Text Of"
-msgstr "텍스트 대상"
-
-#: crates/desk-ui/src/chart_pane.rs:173 crates/desk-ui/src/commands.rs:1182
-#: crates/desk-ui/src/fonts.rs:209 crates/desk-ui/src/object_text_pane.rs:44
-#: crates/desk-ui/src/rules_pane.rs:125 crates/desk-ui/src/rules_pane.rs:439
-msgid "Bold"
-msgstr "굵게"
-
-#: crates/desk-ui/src/chart_pane.rs:174 crates/desk-ui/src/commands.rs:1185
-#: crates/desk-ui/src/fonts.rs:204 crates/desk-ui/src/object_text_pane.rs:45
-#: crates/desk-ui/src/rules_pane.rs:124 crates/desk-ui/src/rules_pane.rs:440
-#: crates/desk-ui/src/style_looks.rs:48
-msgid "Italic"
-msgstr "기울임꼴"
-
-#: crates/desk-ui/src/chart_pane.rs:179
-#: crates/desk-ui/src/object_text_pane.rs:136
-#: crates/desk-ui/src/preferences.rs:1668
-msgid "Font"
-msgstr "글꼴"
-
-#: crates/desk-ui/src/chart_pane.rs:184
-#: crates/desk-ui/src/chart_pane/series_tab.rs:46
-#: crates/desk-ui/src/chart_types.rs:152 crates/desk-ui/src/equation_pane.rs:37
-#: crates/desk-ui/src/fonts.rs:457 crates/desk-ui/src/fonts.rs:516
-#: crates/desk-ui/src/lists_pane.rs:503
-#: crates/desk-ui/src/object_text_pane.rs:150
-#: crates/desk-ui/src/properties.rs:66
-msgid "Size"
-msgstr "크기"
-
-#: crates/desk-ui/src/chart_pane.rs:185
-#: crates/desk-ui/src/chart_pane/series_tab.rs:689
-#: crates/desk-ui/src/chart_pane/series_tab.rs:746
-#: crates/desk-ui/src/chart_pane/shadow.rs:84
-#: crates/desk-ui/src/chart_pane/shadow.rs:86
-#: crates/desk-ui/src/drop_cap_pane.rs:82
-#: crates/desk-ui/src/drop_cap_pane.rs:87 crates/desk-ui/src/effects.rs:346
-#: crates/desk-ui/src/effects.rs:362 crates/desk-ui/src/effects.rs:400
-#: crates/desk-ui/src/effects.rs:401 crates/desk-ui/src/equation_pane.rs:38
-#: crates/desk-ui/src/fonts.rs:580 crates/desk-ui/src/fonts.rs:588
-#: crates/desk-ui/src/formatting.rs:263 crates/desk-ui/src/graphic_pane.rs:208
-#: crates/desk-ui/src/graphic_pane.rs:230
-#: crates/desk-ui/src/graphic_pane.rs:232
-#: crates/desk-ui/src/line_spacing.rs:167
-#: crates/desk-ui/src/object_text_pane.rs:151
-#: crates/desk-ui/src/paragraph_borders.rs:142
-#: crates/desk-ui/src/preferences.rs:71 crates/desk-ui/src/shape_pane.rs:128
-#: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
-#: crates/desk-ui/src/table_lines.rs:159 crates/desk-ui/src/table_lines.rs:283
-msgid "Points"
-msgstr "포인트"
-
-#: crates/desk-ui/src/chart_pane.rs:187
-msgid "Use Chart Font"
-msgstr "차트 글꼴 사용"
-
-#: crates/desk-ui/src/chart_pane.rs:190 crates/desk-ui/src/undo_names.rs:37
-msgid "Chart Font"
-msgstr "차트 글꼴"
-
-#: crates/desk-ui/src/chart_pane.rs:200 crates/desk-ui/src/media_pane.rs:121
+#: crates/desk-ui/src/chart_pane.rs:150 crates/desk-ui/src/media_pane.rs:121
 msgid "Controls"
 msgstr "컨트롤"
 
-#: crates/desk-ui/src/chart_pane.rs:201
+#: crates/desk-ui/src/chart_pane.rs:151
 msgid "Buttons Only"
 msgstr "버튼만"
 
-#: crates/desk-ui/src/chart_pane.rs:201
+#: crates/desk-ui/src/chart_pane.rs:151
 msgid "Slider and Buttons"
 msgstr "슬라이더 및 버튼"
 
-#: crates/desk-ui/src/chart_pane.rs:203
+#: crates/desk-ui/src/chart_pane.rs:153
 #: crates/desk-ui/src/paragraph_borders.rs:43
 msgid "Above"
 msgstr "위"
 
-#: crates/desk-ui/src/chart_pane.rs:203
+#: crates/desk-ui/src/chart_pane.rs:153
 msgid "Data Set Name"
 msgstr "데이터 세트 이름"
 
-#: crates/desk-ui/src/chart_pane.rs:205 crates/desk-ui/src/undo_names.rs:42
+#: crates/desk-ui/src/chart_pane.rs:155 crates/desk-ui/src/undo_names.rs:42
 msgid "Data Set"
 msgstr "데이터 세트"
 
-#: crates/desk-ui/src/chart_pane.rs:209 crates/desk-ui/src/undo_names.rs:44
+#: crates/desk-ui/src/chart_pane.rs:159 crates/desk-ui/src/undo_names.rs:44
 msgid "Interactive Chart"
 msgstr "대화형 차트"
 
-#: crates/desk-ui/src/chart_pane.rs:229
+#: crates/desk-ui/src/chart_pane.rs:179
 msgid "Copy Style"
 msgstr "스타일 복사"
 
-#: crates/desk-ui/src/chart_pane.rs:230 crates/desk-ui/src/undo_names.rs:186
+#: crates/desk-ui/src/chart_pane.rs:180 crates/desk-ui/src/undo_names.rs:186
 msgid "Paste Style"
 msgstr "스타일 붙여넣기"
 
-#: crates/desk-ui/src/chart_pane.rs:231 crates/desk-ui/src/table_styles.rs:222
+#: crates/desk-ui/src/chart_pane.rs:181 crates/desk-ui/src/table_styles.rs:222
 msgid "Create Style"
 msgstr "스타일 만들기"
 
-#: crates/desk-ui/src/chart_pane.rs:232
+#: crates/desk-ui/src/chart_pane.rs:182
 msgid "Copy Chart Style"
 msgstr "차트 스타일 복사"
 
-#: crates/desk-ui/src/chart_pane.rs:233 crates/desk-ui/src/undo_names.rs:84
+#: crates/desk-ui/src/chart_pane.rs:183 crates/desk-ui/src/undo_names.rs:84
 msgid "Paste Chart Style"
 msgstr "차트 스타일 붙여넣기"
 
-#: crates/desk-ui/src/chart_pane.rs:234 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/chart_pane.rs:184 crates/desk-ui/src/undo_names.rs:39
 msgid "Create Chart Style"
 msgstr "차트 스타일 만들기"
 
-#: crates/desk-ui/src/chart_pane.rs:238 crates/desk-ui/src/chart_styles.rs:106
+#: crates/desk-ui/src/chart_pane.rs:188 crates/desk-ui/src/chart_styles.rs:106
 msgid "Chart Styles"
 msgstr "차트 스타일"
 
@@ -1980,7 +1923,7 @@ msgid "Value"
 msgstr "값"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:75
-#: crates/desk-ui/src/chart_pane/series_tab.rs:489
+#: crates/desk-ui/src/chart_pane/series_tab.rs:479
 msgid "Value (Y1)"
 msgstr "값 (Y1)"
 
@@ -1994,7 +1937,7 @@ msgid "Value (Y)"
 msgstr "값 (Y)"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:78
-#: crates/desk-ui/src/chart_pane/series_tab.rs:489
+#: crates/desk-ui/src/chart_pane/series_tab.rs:479
 msgid "Value (Y2)"
 msgstr "값 (Y2)"
 
@@ -2024,6 +1967,16 @@ msgstr "축 이름"
 msgid "Axis Options"
 msgstr "축 옵션"
 
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:333
+#: crates/desk-ui/src/chart_pane/text_rows.rs:42
+msgid "Category Axis"
+msgstr "항목 축"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:334
+#: crates/desk-ui/src/chart_pane/text_rows.rs:41
+msgid "Value Axis"
+msgstr "값 축"
+
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:347
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:348
 #: crates/desk-ui/src/undo_names.rs:264
@@ -2042,13 +1995,13 @@ msgid "Axis Scale"
 msgstr "축 눈금 범위"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:372
-#: crates/desk-ui/src/chart_pane/series_tab.rs:61
+#: crates/desk-ui/src/chart_pane/series_tab.rs:62
 #: crates/desk-ui/src/fill_rows.rs:228
 msgid "Linear"
 msgstr "선형"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:373
-#: crates/desk-ui/src/chart_pane/series_tab.rs:62
+#: crates/desk-ui/src/chart_pane/series_tab.rs:63
 msgid "Logarithmic"
 msgstr "로그"
 
@@ -2077,8 +2030,8 @@ msgid "Minor Steps"
 msgstr "보조 단계"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:464
-#: crates/desk-ui/src/chart_pane/series_tab.rs:406
-#: crates/desk-ui/src/chart_pane/series_tab.rs:503
+#: crates/desk-ui/src/chart_pane/series_tab.rs:392
+#: crates/desk-ui/src/chart_pane/series_tab.rs:493
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:54
 #: crates/desk-ui/src/undo_names.rs:272
 msgid "Value Labels"
@@ -2089,7 +2042,7 @@ msgid "Show Minimum Value"
 msgstr "최소값 표시"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:496
-#: crates/desk-ui/src/chart_pane/series_tab.rs:582
+#: crates/desk-ui/src/chart_pane/series_tab.rs:572
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:93
 #: crates/desk-ui/src/undo_names.rs:345
 msgid "Label Position"
@@ -2105,7 +2058,7 @@ msgid "Auto-Fit"
 msgstr "자동 맞춤"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:538
-#: crates/desk-ui/src/formatting.rs:1154
+#: crates/desk-ui/src/formatting.rs:1176
 msgid "Show All"
 msgstr "모두 표시"
 
@@ -2123,8 +2076,8 @@ msgstr "마지막 항목 표시"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:585
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:37
-#: crates/desk-ui/src/chart_pane/series_tab.rs:651
-#: crates/desk-ui/src/chart_pane/series_tab.rs:980
+#: crates/desk-ui/src/chart_pane/series_tab.rs:641
+#: crates/desk-ui/src/chart_pane/series_tab.rs:970
 #: crates/desk-ui/src/chart_pane/shadow.rs:88
 #: crates/desk-ui/src/drop_cap_pane.rs:96 crates/desk-ui/src/effects.rs:335
 #: crates/desk-ui/src/effects.rs:406 crates/desk-ui/src/fill_rows.rs:259
@@ -2365,7 +2318,7 @@ msgid "Grid Shape"
 msgstr "격자 모양"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:267
-#: crates/desk-ui/src/chart_pane/series_tab.rs:472
+#: crates/desk-ui/src/chart_pane/series_tab.rs:462
 #: crates/desk-ui/src/chart_types.rs:34
 msgid "Area"
 msgstr "영역"
@@ -2375,9 +2328,9 @@ msgid "Filled Area"
 msgstr "채운 영역"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:268
-#: crates/desk-ui/src/chart_pane/style_tab.rs:190
+#: crates/desk-ui/src/chart_pane/style_tab.rs:191
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
-#: crates/desk-ui/src/chart_types.rs:33 crates/desk-ui/src/inspector.rs:145
+#: crates/desk-ui/src/chart_types.rs:33 crates/desk-ui/src/inspector.rs:149
 #: crates/desk-ui/src/tab_stops.rs:53
 msgid "Line"
 msgstr "꺾은선"
@@ -2460,9 +2413,11 @@ msgid "Border Width"
 msgstr "테두리 너비"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:399
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:155
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:200
 #: crates/desk-ui/src/chart_pane/shadow.rs:77
 #: crates/desk-ui/src/chart_pane/shadow.rs:79
-#: crates/desk-ui/src/chart_pane/style_tab.rs:206
+#: crates/desk-ui/src/chart_pane/style_tab.rs:207
 #: crates/desk-ui/src/fonts.rs:561 crates/desk-ui/src/graphic_pane.rs:215
 #: crates/desk-ui/src/object_styles_pane.rs:49
 #: crates/desk-ui/src/undo_names.rs:314
@@ -2512,294 +2467,382 @@ msgstr "차가운 색"
 msgid "Brown"
 msgstr "갈색"
 
-#: crates/desk-ui/src/chart_pane/controls.rs:387
+#: crates/desk-ui/src/chart_pane/controls.rs:392
 #: crates/desk-ui/src/lists_pane.rs:489 crates/desk-ui/src/undo_names.rs:349
 msgid "Number Format"
 msgstr "번호 형식"
 
-#: crates/desk-ui/src/chart_pane/controls.rs:421
+#: crates/desk-ui/src/chart_pane/controls.rs:426
 msgid "Same as Source Data"
 msgstr "원본 데이터와 동일"
 
-#: crates/desk-ui/src/chart_pane/controls.rs:425
+#: crates/desk-ui/src/chart_pane/controls.rs:430
 #: crates/desk-ui/src/custom_format.rs:250
-#: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:200
+#: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:209
 #: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4649
 msgid "Format"
 msgstr "형식"
 
-#: crates/desk-ui/src/chart_pane/controls.rs:433
+#: crates/desk-ui/src/chart_pane/controls.rs:438
 msgid "Prefix"
 msgstr "접두사"
 
-#: crates/desk-ui/src/chart_pane/controls.rs:434
+#: crates/desk-ui/src/chart_pane/controls.rs:439
 msgid "Suffix"
 msgstr "접미사"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:25
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:29
+#: crates/desk-ui/src/format_pane.rs:62
+#: crates/desk-ui/src/object_text_pane.rs:64
+msgid "Align Left"
+msgstr "왼쪽 정렬"
+
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:39
+#: crates/desk-ui/src/format_pane.rs:64
+#: crates/desk-ui/src/object_text_pane.rs:66
+msgid "Align Right"
+msgstr "오른쪽 정렬"
+
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:44
+#: crates/desk-ui/src/commands.rs:1296 crates/desk-ui/src/format_pane.rs:65
+#: crates/desk-ui/src/object_text_pane.rs:67
+msgid "Justify"
+msgstr "양쪽 정렬"
+
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:87
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:95
+#: crates/desk-ui/src/object_text_pane.rs:220
+#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:215
+#: crates/desk-ui/src/undo_names.rs:236
+msgid "Alignment"
+msgstr "정렬"
+
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:111
+#: crates/desk-ui/src/object_text_pane.rs:136
+#: crates/desk-ui/src/preferences.rs:1668
+msgid "Font"
+msgstr "글꼴"
+
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:118
+msgid "Text Background"
+msgstr "텍스트 배경"
+
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:180
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:185
+#: crates/desk-ui/src/chart_pane/style_tab.rs:125
+#: crates/desk-ui/src/graphic_pane.rs:196 crates/desk-ui/src/undo_names.rs:315
+msgid "Stroke"
+msgstr "선"
+
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:186
+#: crates/desk-ui/src/chart_pane/style_tab.rs:129
+#: crates/desk-ui/src/graphic_pane.rs:205
+msgid "Stroke Color"
+msgstr "선 색상"
+
+#: crates/desk-ui/src/chart_pane/part_tabs.rs:187
+#: crates/desk-ui/src/chart_pane/style_tab.rs:129
+#: crates/desk-ui/src/graphic_pane.rs:206
+msgid "Stroke Width"
+msgstr "선 너비"
+
+#: crates/desk-ui/src/chart_pane/series_tab.rs:26
 msgid "Inside End"
 msgstr "안쪽 끝"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:26
-#: crates/desk-ui/src/chart_pane/series_tab.rs:35
+#: crates/desk-ui/src/chart_pane/series_tab.rs:27
+#: crates/desk-ui/src/chart_pane/series_tab.rs:36
 #: crates/desk-ui/src/objects_pane.rs:56 crates/desk-ui/src/table_pane.rs:56
 msgid "Middle"
 msgstr "가운데"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:27
+#: crates/desk-ui/src/chart_pane/series_tab.rs:28
 msgid "Inside Base"
 msgstr "안쪽 밑"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:31
+#: crates/desk-ui/src/chart_pane/series_tab.rs:32
 msgid "Top Left"
 msgstr "왼쪽 위"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:33
+#: crates/desk-ui/src/chart_pane/series_tab.rs:34
 msgid "Top Right"
 msgstr "오른쪽 위"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:37
+#: crates/desk-ui/src/chart_pane/series_tab.rs:38
 msgid "Bottom Left"
 msgstr "왼쪽 아래"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:39
+#: crates/desk-ui/src/chart_pane/series_tab.rs:40
 msgid "Bottom Right"
 msgstr "오른쪽 아래"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:51
+#: crates/desk-ui/src/chart_pane/series_tab.rs:47
+#: crates/desk-ui/src/chart_pane/text_rows.rs:124
+#: crates/desk-ui/src/chart_types.rs:152 crates/desk-ui/src/equation_pane.rs:37
+#: crates/desk-ui/src/fonts.rs:457 crates/desk-ui/src/fonts.rs:516
+#: crates/desk-ui/src/lists_pane.rs:503
+#: crates/desk-ui/src/object_text_pane.rs:150
+#: crates/desk-ui/src/properties.rs:66
+msgid "Size"
+msgstr "크기"
+
+#: crates/desk-ui/src/chart_pane/series_tab.rs:52
 #: crates/desk-ui/src/effects.rs:91 crates/desk-ui/src/ready.rs:695
 msgid "Circle"
 msgstr "원"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:53
+#: crates/desk-ui/src/chart_pane/series_tab.rs:54
 msgid "Inverted Triangle"
 msgstr "역삼각형"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:54
+#: crates/desk-ui/src/chart_pane/series_tab.rs:55
 #: crates/desk-ui/src/ready.rs:699
 msgid "Square"
 msgstr "정사각형"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:63
+#: crates/desk-ui/src/chart_pane/series_tab.rs:64
 msgid "Polynomial"
 msgstr "다항식"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:64
+#: crates/desk-ui/src/chart_pane/series_tab.rs:65
 msgid "Power"
 msgstr "거듭제곱"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:65
+#: crates/desk-ui/src/chart_pane/series_tab.rs:66
 msgid "Exponential"
 msgstr "지수"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:66
+#: crates/desk-ui/src/chart_pane/series_tab.rs:67
 msgid "Moving Average"
 msgstr "이동 평균"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:77
+#: crates/desk-ui/src/chart_pane/series_tab.rs:78
 msgid "Fixed Value"
 msgstr "고정 값"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:80
+#: crates/desk-ui/src/chart_pane/series_tab.rs:81
 msgid "Standard Error"
 msgstr "표준 오차"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:404
+#: crates/desk-ui/src/chart_pane/series_tab.rs:390
 msgid "Bubble Labels"
 msgstr "거품 레이블"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:411
+#: crates/desk-ui/src/chart_pane/series_tab.rs:397
 msgid "X Axis Error Bars"
 msgstr "X축 오차 막대"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:412
+#: crates/desk-ui/src/chart_pane/series_tab.rs:398
 msgid "Y Axis Error Bars"
 msgstr "Y축 오차 막대"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:413
-#: crates/desk-ui/src/chart_pane/series_tab.rs:904
+#: crates/desk-ui/src/chart_pane/series_tab.rs:399
+#: crates/desk-ui/src/chart_pane/series_tab.rs:894
 #: crates/desk-ui/src/undo_names.rs:61
 msgid "Error Bars"
 msgstr "오차 막대"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:420
+#: crates/desk-ui/src/chart_pane/series_tab.rs:406
 msgid "All Wedges"
 msgstr "모든 조각"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:420
+#: crates/desk-ui/src/chart_pane/series_tab.rs:406
 msgid "Wedge"
 msgstr "조각"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:420
+#: crates/desk-ui/src/chart_pane/series_tab.rs:406
 #: crates/desk-ui/src/formatting.rs:981
 msgid "Wedges"
 msgstr "조각"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:421
+#: crates/desk-ui/src/chart_pane/series_tab.rs:407
 msgid "All Segments"
 msgstr "모든 세그먼트"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:421
+#: crates/desk-ui/src/chart_pane/series_tab.rs:407
 msgid "Segment"
 msgstr "세그먼트"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:421
+#: crates/desk-ui/src/chart_pane/series_tab.rs:407
 #: crates/desk-ui/src/formatting.rs:982
 msgid "Segments"
 msgstr "세그먼트"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:422
+#: crates/desk-ui/src/chart_pane/series_tab.rs:408
 msgid "All Series"
 msgstr "모든 계열"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:422
+#: crates/desk-ui/src/chart_pane/series_tab.rs:408
 #: crates/desk-ui/src/formatting.rs:980
 msgid "Series"
 msgstr "계열"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:468
-#: crates/desk-ui/src/chart_pane/series_tab.rs:474
+#: crates/desk-ui/src/chart_pane/series_tab.rs:458
+#: crates/desk-ui/src/chart_pane/series_tab.rs:464
 #: crates/desk-ui/src/undo_names.rs:54
 msgid "Show Series As"
 msgstr "계열 표시 형식"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:470
+#: crates/desk-ui/src/chart_pane/series_tab.rs:460
 #: crates/desk-ui/src/layout_pane.rs:252 crates/desk-ui/src/objects_pane.rs:63
 #: crates/desk-ui/src/ruler.rs:637 crates/desk-ui/src/undo_names.rs:32
 msgid "Columns"
 msgstr "단"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:471
+#: crates/desk-ui/src/chart_pane/series_tab.rs:461
 #: crates/desk-ui/src/drop_cap_pane.rs:68 crates/desk-ui/src/line_spacing.rs:41
 #: crates/desk-ui/src/line_spacing.rs:164
 #: crates/desk-ui/src/writing_tools.rs:80
 msgid "Lines"
 msgstr "줄"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:488
-#: crates/desk-ui/src/chart_pane/series_tab.rs:490
+#: crates/desk-ui/src/chart_pane/series_tab.rs:478
+#: crates/desk-ui/src/chart_pane/series_tab.rs:480
 #: crates/desk-ui/src/undo_names.rs:55
 msgid "Plot On"
 msgstr "표시할 축"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:509
+#: crates/desk-ui/src/chart_pane/series_tab.rs:499
 msgid "Show Series Names"
 msgstr "계열 이름 표시"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:528
+#: crates/desk-ui/src/chart_pane/series_tab.rs:518
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:66
 msgid "Values"
 msgstr "값"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:532
+#: crates/desk-ui/src/chart_pane/series_tab.rs:522
 msgid "Value Shown"
 msgstr "표시할 값"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:566
-#: crates/desk-ui/src/chart_pane/series_tab.rs:1004
+#: crates/desk-ui/src/chart_pane/series_tab.rs:556
+#: crates/desk-ui/src/chart_pane/series_tab.rs:994
 msgid "Fit Automatically"
 msgstr "자동 맞춤"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:633
+#: crates/desk-ui/src/chart_pane/series_tab.rs:623
 #: crates/desk-ui/src/undo_names.rs:56
 msgid "Bubble Data"
 msgstr "거품 데이터"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:636
+#: crates/desk-ui/src/chart_pane/series_tab.rs:626
 msgid "Size Values As"
 msgstr "크기 값의 의미"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:637
+#: crates/desk-ui/src/chart_pane/series_tab.rs:627
 msgid "Bubble Area"
 msgstr "거품 면적"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:637
+#: crates/desk-ui/src/chart_pane/series_tab.rs:627
 msgid "Bubble Diameter"
 msgstr "거품 지름"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:643
+#: crates/desk-ui/src/chart_pane/series_tab.rs:633
 msgid "Show Negative Bubbles"
 msgstr "음수 거품 표시"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:654
+#: crates/desk-ui/src/chart_pane/series_tab.rs:644
 msgid "Bubble Size"
 msgstr "거품 크기"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:665
+#: crates/desk-ui/src/chart_pane/series_tab.rs:655
+#: crates/desk-ui/src/chart_pane/text_rows.rs:43
 #: crates/desk-ui/src/undo_names.rs:57
 msgid "Summary Labels"
 msgstr "합계 레이블"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:692
+#: crates/desk-ui/src/chart_pane/series_tab.rs:679
+#: crates/desk-ui/src/chart_pane/series_tab.rs:736
+#: crates/desk-ui/src/chart_pane/shadow.rs:84
+#: crates/desk-ui/src/chart_pane/shadow.rs:86
+#: crates/desk-ui/src/chart_pane/text_rows.rs:128
+#: crates/desk-ui/src/drop_cap_pane.rs:82
+#: crates/desk-ui/src/drop_cap_pane.rs:87 crates/desk-ui/src/effects.rs:346
+#: crates/desk-ui/src/effects.rs:362 crates/desk-ui/src/effects.rs:400
+#: crates/desk-ui/src/effects.rs:401 crates/desk-ui/src/equation_pane.rs:38
+#: crates/desk-ui/src/fonts.rs:580 crates/desk-ui/src/fonts.rs:588
+#: crates/desk-ui/src/formatting.rs:263 crates/desk-ui/src/graphic_pane.rs:208
+#: crates/desk-ui/src/graphic_pane.rs:230
+#: crates/desk-ui/src/graphic_pane.rs:232
+#: crates/desk-ui/src/line_spacing.rs:167
+#: crates/desk-ui/src/object_text_pane.rs:151
+#: crates/desk-ui/src/paragraph_borders.rs:142
+#: crates/desk-ui/src/preferences.rs:71 crates/desk-ui/src/shape_pane.rs:128
+#: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
+#: crates/desk-ui/src/table_lines.rs:159 crates/desk-ui/src/table_lines.rs:283
+msgid "Points"
+msgstr "포인트"
+
+#: crates/desk-ui/src/chart_pane/series_tab.rs:682
 #: crates/desk-ui/src/paragraph_borders.rs:145
 #: crates/desk-ui/src/undo_names.rs:128
 msgid "Offset"
 msgstr "간격"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:715
+#: crates/desk-ui/src/chart_pane/series_tab.rs:705
 msgid "Data Symbols"
 msgstr "데이터 기호"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:722
-#: crates/desk-ui/src/chart_pane/style_tab.rs:140
+#: crates/desk-ui/src/chart_pane/series_tab.rs:712
+#: crates/desk-ui/src/chart_pane/style_tab.rs:141
 #: crates/desk-ui/src/undo_names.rs:58
 msgid "Data Symbol"
 msgstr "데이터 기호"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:749
+#: crates/desk-ui/src/chart_pane/series_tab.rs:739
 msgid "Symbol Size"
 msgstr "기호 크기"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:775
-#: crates/desk-ui/src/chart_pane/style_tab.rs:180
+#: crates/desk-ui/src/chart_pane/series_tab.rs:765
+#: crates/desk-ui/src/chart_pane/style_tab.rs:181
 #: crates/desk-ui/src/undo_names.rs:59
 msgid "Connection Lines"
 msgstr "연결선"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:782
+#: crates/desk-ui/src/chart_pane/series_tab.rs:772
 msgid "No Line"
 msgstr "선 없음"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:806
+#: crates/desk-ui/src/chart_pane/series_tab.rs:796
 #: crates/desk-ui/src/undo_names.rs:60
 msgid "Trendline"
 msgstr "추세선"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:809
+#: crates/desk-ui/src/chart_pane/series_tab.rs:799
 msgid "Trendlines"
 msgstr "추세선"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:847
+#: crates/desk-ui/src/chart_pane/series_tab.rs:837
 msgid "Period"
 msgstr "기간"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:869
+#: crates/desk-ui/src/chart_pane/series_tab.rs:859
 msgid "Show Equation"
 msgstr "수식 표시"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:870
+#: crates/desk-ui/src/chart_pane/series_tab.rs:860
 msgid "Show R² Value"
 msgstr "R² 값 표시"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:923
+#: crates/desk-ui/src/chart_pane/series_tab.rs:913
 msgid "Positive and Negative"
 msgstr "양수와 음수"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:924
+#: crates/desk-ui/src/chart_pane/series_tab.rs:914
 msgid "Positive Only"
 msgstr "양수만"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:925
+#: crates/desk-ui/src/chart_pane/series_tab.rs:915
 msgid "Negative Only"
 msgstr "음수만"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:951
+#: crates/desk-ui/src/chart_pane/series_tab.rs:941
 msgid "Use"
 msgstr "사용"
 
-#: crates/desk-ui/src/chart_pane/series_tab.rs:983
-#: crates/desk-ui/src/chart_pane/series_tab.rs:996
-#: crates/desk-ui/src/links_pane.rs:746
+#: crates/desk-ui/src/chart_pane/series_tab.rs:973
+#: crates/desk-ui/src/chart_pane/series_tab.rs:986
+#: crates/desk-ui/src/links_pane.rs:742
 msgid "Range"
 msgstr "범위"
 
@@ -2841,62 +2884,116 @@ msgstr "그림자 흐림"
 msgid "Shadow Opacity"
 msgstr "그림자 불투명도"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:106
+#: crates/desk-ui/src/chart_pane/style_tab.rs:107
 #: crates/desk-ui/src/graphic_pane.rs:238 crates/desk-ui/src/undo_names.rs:300
 msgid "Opacity"
 msgstr "불투명도"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:124
-#: crates/desk-ui/src/graphic_pane.rs:196 crates/desk-ui/src/undo_names.rs:315
-msgid "Stroke"
-msgstr "선"
-
-#: crates/desk-ui/src/chart_pane/style_tab.rs:128
-#: crates/desk-ui/src/graphic_pane.rs:205
-msgid "Stroke Color"
-msgstr "선 색상"
-
-#: crates/desk-ui/src/chart_pane/style_tab.rs:128
-#: crates/desk-ui/src/graphic_pane.rs:206
-msgid "Stroke Width"
-msgstr "선 너비"
-
-#: crates/desk-ui/src/chart_pane/style_tab.rs:151
+#: crates/desk-ui/src/chart_pane/style_tab.rs:152
 msgid "Color of the Series"
 msgstr "계열의 색상"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:151
+#: crates/desk-ui/src/chart_pane/style_tab.rs:152
 msgid "Symbol Fill"
 msgstr "기호 채우기"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:164
+#: crates/desk-ui/src/chart_pane/style_tab.rs:165
 msgid "Symbol Stroke"
 msgstr "기호 선"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:165
+#: crates/desk-ui/src/chart_pane/style_tab.rs:166
 msgid "Symbol Stroke Color"
 msgstr "기호 선 색상"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:166
+#: crates/desk-ui/src/chart_pane/style_tab.rs:167
 msgid "Symbol Stroke Width"
 msgstr "기호 선 너비"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:181
-#: crates/desk-ui/src/inspector.rs:146
+#: crates/desk-ui/src/chart_pane/style_tab.rs:182
+#: crates/desk-ui/src/inspector.rs:150
 msgid "Connection Line"
 msgstr "연결선"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:190
+#: crates/desk-ui/src/chart_pane/style_tab.rs:191
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
 #: crates/desk-ui/src/paragraph_borders.rs:139
 msgid "Line Color"
 msgstr "선 색상"
 
-#: crates/desk-ui/src/chart_pane/style_tab.rs:190
+#: crates/desk-ui/src/chart_pane/style_tab.rs:191
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:128
 #: crates/desk-ui/src/paragraph_borders.rs:141
 msgid "Line Width"
 msgstr "선 너비"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:23
+#: crates/desk-ui/src/undo_names.rs:37
+msgid "Chart Font"
+msgstr "차트 글꼴"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:38
+msgid "Whole Chart"
+msgstr "차트 전체"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:56
+msgid "Text Of"
+msgstr "텍스트 대상"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:81
+msgid "Use Chart Font"
+msgstr "차트 글꼴 사용"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:101
+#: crates/desk-ui/src/fonts.rs:345 crates/desk-ui/src/fonts.rs:511
+#: crates/desk-ui/src/object_text_pane.rs:137
+msgid "Family"
+msgstr "글꼴 모음"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:141
+#: crates/desk-ui/src/fonts.rs:532 crates/desk-ui/src/fonts.rs:533
+#: crates/desk-ui/src/fonts.rs:535 crates/desk-ui/src/object_text_pane.rs:174
+#: crates/desk-ui/src/object_text_pane.rs:180
+#: crates/desk-ui/src/object_text_pane.rs:181
+#: crates/desk-ui/src/object_text_pane.rs:183
+#: crates/desk-ui/src/rules_pane.rs:872 crates/desk-ui/src/undo_names.rs:317
+msgid "Text Color"
+msgstr "텍스트 색상"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:182
+#: crates/desk-ui/src/custom_format.rs:142
+#: crates/desk-ui/src/object_text_pane.rs:144
+msgid "Type"
+msgstr "종류"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:225
+#: crates/desk-ui/src/commands.rs:1182 crates/desk-ui/src/fonts.rs:209
+#: crates/desk-ui/src/object_text_pane.rs:44
+#: crates/desk-ui/src/rules_pane.rs:125 crates/desk-ui/src/rules_pane.rs:439
+msgid "Bold"
+msgstr "굵게"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:231
+#: crates/desk-ui/src/commands.rs:1185 crates/desk-ui/src/fonts.rs:204
+#: crates/desk-ui/src/object_text_pane.rs:45
+#: crates/desk-ui/src/rules_pane.rs:124 crates/desk-ui/src/rules_pane.rs:440
+#: crates/desk-ui/src/style_looks.rs:48
+msgid "Italic"
+msgstr "기울임꼴"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:237
+#: crates/desk-ui/src/commands.rs:1190 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/fonts.rs:524 crates/desk-ui/src/fonts.rs:538
+#: crates/desk-ui/src/object_text_pane.rs:49
+#: crates/desk-ui/src/rules_pane.rs:443 crates/desk-ui/src/style_looks.rs:52
+msgid "Underline"
+msgstr "밑줄"
+
+#: crates/desk-ui/src/chart_pane/text_rows.rs:243
+#: crates/desk-ui/src/fonts.rs:529 crates/desk-ui/src/fonts.rs:530
+#: crates/desk-ui/src/fonts.rs:539 crates/desk-ui/src/object_text_pane.rs:54
+#: crates/desk-ui/src/rules_pane.rs:448 crates/desk-ui/src/style_looks.rs:51
+msgid "Strikethrough"
+msgstr "취소선"
 
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:26
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:179
@@ -3487,13 +3584,6 @@ msgstr "굵게(_B)"
 msgid "_Italic"
 msgstr "기울임꼴(_I)"
 
-#: crates/desk-ui/src/commands.rs:1190 crates/desk-ui/src/fonts.rs:523
-#: crates/desk-ui/src/fonts.rs:524 crates/desk-ui/src/fonts.rs:538
-#: crates/desk-ui/src/object_text_pane.rs:49
-#: crates/desk-ui/src/rules_pane.rs:443 crates/desk-ui/src/style_looks.rs:52
-msgid "Underline"
-msgstr "밑줄"
-
 #: crates/desk-ui/src/commands.rs:1195
 msgid "_Underline"
 msgstr "밑줄(_U)"
@@ -3573,11 +3663,6 @@ msgstr "왼쪽 정렬"
 #: crates/desk-ui/src/commands.rs:1289
 msgid "Align right"
 msgstr "오른쪽 정렬"
-
-#: crates/desk-ui/src/commands.rs:1296 crates/desk-ui/src/format_pane.rs:65
-#: crates/desk-ui/src/object_text_pane.rs:67
-msgid "Justify"
-msgstr "양쪽 정렬"
 
 #: crates/desk-ui/src/commands.rs:1303
 msgid "Align a cell automatically"
@@ -5275,7 +5360,7 @@ msgstr "완료(_D)"
 msgid "Highlight"
 msgstr "강조"
 
-#: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:758
+#: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:754
 #: crates/desk-ui/src/undo_names.rs:316 crates/desk-ui/src/window.rs:6089
 msgid "Table of Contents"
 msgstr "목차"
@@ -5323,11 +5408,6 @@ msgstr "같음"
 #: crates/desk-ui/src/custom_format.rs:133
 msgid "Include cell text in the format"
 msgstr "포맷에 셀 텍스트 포함"
-
-#: crates/desk-ui/src/custom_format.rs:142
-#: crates/desk-ui/src/object_text_pane.rs:144
-msgid "Type"
-msgstr "종류"
 
 #: crates/desk-ui/src/custom_format.rs:148
 msgid "When no rule holds"
@@ -5450,7 +5530,7 @@ msgid_plural "{n} pages"
 msgstr[0] "{n}쪽"
 
 #: crates/desk-ui/src/document_controls.rs:151
-#: crates/desk-ui/src/formatting.rs:486 crates/desk-ui/src/inspector.rs:163
+#: crates/desk-ui/src/formatting.rs:486 crates/desk-ui/src/inspector.rs:172
 #: crates/desk-ui/src/layout_pane.rs:245 crates/desk-ui/src/layout_pane.rs:602
 #: crates/desk-ui/src/links.rs:104
 msgid "Page"
@@ -5458,7 +5538,7 @@ msgstr "페이지"
 
 #: crates/desk-ui/src/document_controls.rs:152
 #: crates/desk-ui/src/formatting.rs:566 crates/desk-ui/src/layout_pane.rs:602
-#: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:313
+#: crates/desk-ui/src/links_pane.rs:712 crates/desk-ui/src/undo_names.rs:313
 msgid "Section"
 msgstr "구역"
 
@@ -5469,7 +5549,7 @@ msgstr "주석"
 
 #: crates/desk-ui/src/document_controls.rs:156
 #: crates/desk-ui/src/editing/links.rs:740 crates/desk-ui/src/links.rs:103
-#: crates/desk-ui/src/links_pane.rs:581 crates/desk-ui/src/links_pane.rs:679
+#: crates/desk-ui/src/links_pane.rs:577 crates/desk-ui/src/links_pane.rs:675
 #: crates/desk-ui/src/shape_library.rs:737
 msgid "Bookmark"
 msgstr "책갈피"
@@ -5618,7 +5698,7 @@ msgid "Draw with the pointer or a stylus"
 msgstr "포인터나 스타일러스로 그립니다"
 
 #: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:453
-#: crates/desk-ui/src/inspector.rs:158
+#: crates/desk-ui/src/inspector.rs:167
 msgid "Drawing"
 msgstr "그림"
 
@@ -5681,7 +5761,7 @@ msgid "The first letters as tall as several lines"
 msgstr "첫 글자를 여러 줄 높이로"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/effects.rs:368
-#: crates/desk-ui/src/formatting.rs:1161 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/formatting.rs:1183 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "글자"
 
@@ -5803,7 +5883,7 @@ msgid "Page {n}"
 msgstr "{n}쪽"
 
 #: crates/desk-ui/src/editing/comments.rs:1711
-#: crates/desk-ui/src/inspector.rs:144 crates/desk-ui/src/shape_library.rs:1256
+#: crates/desk-ui/src/inspector.rs:148 crates/desk-ui/src/shape_library.rs:1256
 #: crates/desk-ui/src/shape_library.rs:1641
 #: crates/desk-ui/src/shape_pane.rs:197 crates/desk-ui/src/undo_names.rs:197
 #: crates/desk-ui/src/window/header.rs:101
@@ -6316,7 +6396,7 @@ msgid "Write the equation in LaTeX or MathML."
 msgstr "수식을 LaTeX이나 MathML로 쓰세요."
 
 #: crates/desk-ui/src/equation_editor.rs:97
-#: crates/desk-ui/src/equation_pane.rs:51 crates/desk-ui/src/inspector.rs:156
+#: crates/desk-ui/src/equation_pane.rs:51 crates/desk-ui/src/inspector.rs:165
 msgid "Equation"
 msgstr "수식"
 
@@ -6689,7 +6769,7 @@ msgid "Advanced Gradient Fill"
 msgstr "고급 그라디언트 채우기"
 
 #: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:405
-#: crates/desk-ui/src/inspector.rs:143 crates/desk-ui/src/lists_pane.rs:484
+#: crates/desk-ui/src/inspector.rs:147 crates/desk-ui/src/lists_pane.rs:484
 #: crates/desk-ui/src/picture_pane.rs:126 crates/desk-ui/src/style_looks.rs:41
 msgid "Image"
 msgstr "이미지"
@@ -6846,7 +6926,7 @@ msgstr "닫기"
 msgid "Find Options"
 msgstr "찾기 옵션"
 
-#: crates/desk-ui/src/find.rs:598 crates/desk-ui/src/mail_merge.rs:776
+#: crates/desk-ui/src/find.rs:598 crates/desk-ui/src/mail_merge.rs:774
 msgid "{n} of {count}"
 msgstr "{n}/{count}"
 
@@ -7016,11 +7096,6 @@ msgstr "한 줄"
 msgid "Double"
 msgstr "두 줄"
 
-#: crates/desk-ui/src/fonts.rs:345 crates/desk-ui/src/fonts.rs:511
-#: crates/desk-ui/src/object_text_pane.rs:137
-msgid "Family"
-msgstr "글꼴 모음"
-
 #: crates/desk-ui/src/fonts.rs:433 crates/desk-ui/src/fonts.rs:494
 msgid "Collection"
 msgstr "모음"
@@ -7050,21 +7125,6 @@ msgstr "즐겨찾기"
 #: crates/desk-ui/src/fonts.rs:498
 msgid "Manage Fonts…"
 msgstr "글꼴 관리…"
-
-#: crates/desk-ui/src/fonts.rs:529 crates/desk-ui/src/fonts.rs:530
-#: crates/desk-ui/src/fonts.rs:539 crates/desk-ui/src/object_text_pane.rs:54
-#: crates/desk-ui/src/rules_pane.rs:448 crates/desk-ui/src/style_looks.rs:51
-msgid "Strikethrough"
-msgstr "취소선"
-
-#: crates/desk-ui/src/fonts.rs:532 crates/desk-ui/src/fonts.rs:533
-#: crates/desk-ui/src/fonts.rs:535 crates/desk-ui/src/object_text_pane.rs:174
-#: crates/desk-ui/src/object_text_pane.rs:180
-#: crates/desk-ui/src/object_text_pane.rs:181
-#: crates/desk-ui/src/object_text_pane.rs:183
-#: crates/desk-ui/src/rules_pane.rs:872 crates/desk-ui/src/undo_names.rs:317
-msgid "Text Color"
-msgstr "텍스트 색상"
 
 #: crates/desk-ui/src/fonts.rs:552
 msgid "Underline Color"
@@ -7144,16 +7204,6 @@ msgstr "텍스트 앞"
 #: crates/desk-ui/src/format_pane.rs:57
 msgid "Behind Text"
 msgstr "텍스트 뒤"
-
-#: crates/desk-ui/src/format_pane.rs:62
-#: crates/desk-ui/src/object_text_pane.rs:64
-msgid "Align Left"
-msgstr "왼쪽 정렬"
-
-#: crates/desk-ui/src/format_pane.rs:64
-#: crates/desk-ui/src/object_text_pane.rs:66
-msgid "Align Right"
-msgstr "오른쪽 정렬"
 
 #: crates/desk-ui/src/format_pane.rs:118 crates/desk-ui/src/format_pane.rs:131
 #: crates/desk-ui/src/styles_drawer.rs:125
@@ -7281,12 +7331,12 @@ msgstr "레이아웃"
 msgid "More"
 msgstr "더 보기"
 
-#: crates/desk-ui/src/formatting.rs:427 crates/desk-ui/src/inspector.rs:148
+#: crates/desk-ui/src/formatting.rs:427 crates/desk-ui/src/inspector.rs:152
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Movie"
 msgstr "동영상"
 
-#: crates/desk-ui/src/formatting.rs:435 crates/desk-ui/src/inspector.rs:149
+#: crates/desk-ui/src/formatting.rs:435 crates/desk-ui/src/inspector.rs:153
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Sound"
 msgstr "소리"
@@ -7305,24 +7355,24 @@ msgstr "책갈피"
 msgid "Axis"
 msgstr "축"
 
-#: crates/desk-ui/src/formatting.rs:1152
+#: crates/desk-ui/src/formatting.rs:1174
 #: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "통계"
 
-#: crates/desk-ui/src/formatting.rs:1160 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1182 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "단어"
 
-#: crates/desk-ui/src/formatting.rs:1162 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1184 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "문단"
 
-#: crates/desk-ui/src/formatting.rs:1163 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1185 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "구역"
 
-#: crates/desk-ui/src/formatting.rs:1164 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1186 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "그래픽"
 
@@ -7690,35 +7740,35 @@ msgid "Left out {what}, in {n} paragraph."
 msgid_plural "Left out {what}, in {n} paragraphs."
 msgstr[0] "{what} 생략, 문단 {n}개."
 
-#: crates/desk-ui/src/inspector.rs:157
+#: crates/desk-ui/src/inspector.rs:166
 msgid "Image Gallery"
 msgstr "이미지 갤러리"
 
-#: crates/desk-ui/src/inspector.rs:159 crates/desk-ui/src/model_pane.rs:44
+#: crates/desk-ui/src/inspector.rs:168 crates/desk-ui/src/model_pane.rs:44
 msgid "3D Object"
 msgstr "3D 개체"
 
-#: crates/desk-ui/src/inspector.rs:160 crates/desk-ui/src/outline_view.rs:741
+#: crates/desk-ui/src/inspector.rs:169 crates/desk-ui/src/outline_view.rs:741
 #: crates/desk-ui/src/shape_library.rs:77 crates/desk-ui/src/shortcuts.rs:18
 #: crates/desk-ui/src/window.rs:4656
 msgid "Objects"
 msgstr "개체"
 
-#: crates/desk-ui/src/inspector.rs:162 crates/desk-ui/src/links.rs:106
+#: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links.rs:106
 #: crates/desk-ui/src/window.rs:898 crates/desk-ui/src/window.rs:4622
 #: crates/desk-ui/src/window/slides.rs:412
 msgid "Slide"
 msgstr "슬라이드"
 
-#: crates/desk-ui/src/inspector.rs:201
+#: crates/desk-ui/src/inspector.rs:210
 msgid "Animate"
 msgstr "애니메이트"
 
-#: crates/desk-ui/src/inspector.rs:202
+#: crates/desk-ui/src/inspector.rs:211
 msgid "Data"
 msgstr "데이터"
 
-#: crates/desk-ui/src/inspector.rs:311
+#: crates/desk-ui/src/inspector.rs:320
 msgid "Nothing that this tab sets is selected."
 msgstr "이 탭이 설정하는 항목이 선택되지 않았습니다."
 
@@ -8399,7 +8449,7 @@ msgstr "웹 페이지"
 msgid "Email Message"
 msgstr "이메일 메시지"
 
-#: crates/desk-ui/src/links.rs:101 crates/desk-ui/src/links_pane.rs:579
+#: crates/desk-ui/src/links.rs:101 crates/desk-ui/src/links_pane.rs:575
 msgid "Phone Number"
 msgstr "전화번호"
 
@@ -8471,11 +8521,11 @@ msgstr "링크 따라가기"
 msgid "Remove Link"
 msgstr "링크 제거"
 
-#: crates/desk-ui/src/links_pane.rs:96 crates/desk-ui/src/links_pane.rs:583
+#: crates/desk-ui/src/links_pane.rs:96 crates/desk-ui/src/links_pane.rs:579
 msgid "Address"
 msgstr "주소"
 
-#: crates/desk-ui/src/links_pane.rs:97 crates/desk-ui/src/links_pane.rs:660
+#: crates/desk-ui/src/links_pane.rs:97 crates/desk-ui/src/links_pane.rs:656
 msgid "Choose Document"
 msgstr "문서 선택"
 
@@ -8483,7 +8533,7 @@ msgstr "문서 선택"
 msgid "Choose Bookmark"
 msgstr "책갈피 선택"
 
-#: crates/desk-ui/src/links_pane.rs:106 crates/desk-ui/src/links_pane.rs:578
+#: crates/desk-ui/src/links_pane.rs:106 crates/desk-ui/src/links_pane.rs:574
 msgid "Subject"
 msgstr "제목"
 
@@ -8543,72 +8593,72 @@ msgstr "제안됨"
 msgid "No Bookmarks"
 msgstr "책갈피 없음"
 
-#: crates/desk-ui/src/links_pane.rs:387 crates/desk-ui/src/links_pane.rs:881
+#: crates/desk-ui/src/links_pane.rs:387 crates/desk-ui/src/links_pane.rs:877
 msgid "{n} styles"
 msgstr "스타일 {n}개"
 
-#: crates/desk-ui/src/links_pane.rs:464
+#: crates/desk-ui/src/links_pane.rs:460
 msgid "Insert ▸ Hyperlink links the selection."
 msgstr "삽입 ▸ 하이퍼링크는 선택 영역에 링크를 겁니다."
 
-#: crates/desk-ui/src/links_pane.rs:571
+#: crates/desk-ui/src/links_pane.rs:567
 msgid "Link of a Presentation"
 msgstr "프레젠테이션 링크"
 
-#: crates/desk-ui/src/links_pane.rs:578
+#: crates/desk-ui/src/links_pane.rs:574
 msgid "To"
 msgstr "대상"
 
-#: crates/desk-ui/src/links_pane.rs:580
+#: crates/desk-ui/src/links_pane.rs:576
 msgid "Bookmark in the Document"
 msgstr "문서 안의 책갈피"
 
-#: crates/desk-ui/src/links_pane.rs:580 crates/desk-ui/src/properties.rs:110
+#: crates/desk-ui/src/links_pane.rs:576 crates/desk-ui/src/properties.rs:110
 #: crates/desk-ui/src/replace_file.rs:39
 msgid "File"
 msgstr "파일"
 
-#: crates/desk-ui/src/links_pane.rs:582
+#: crates/desk-ui/src/links_pane.rs:578
 msgid "Page to Go To"
 msgstr "이동할 페이지"
 
-#: crates/desk-ui/src/links_pane.rs:682
+#: crates/desk-ui/src/links_pane.rs:678
 msgid "Go to Bookmark"
 msgstr "책갈피로 이동"
 
-#: crates/desk-ui/src/links_pane.rs:683
+#: crates/desk-ui/src/links_pane.rs:679
 msgid "Remove Bookmark"
 msgstr "책갈피 제거"
 
-#: crates/desk-ui/src/links_pane.rs:717
+#: crates/desk-ui/src/links_pane.rs:713
 msgid "To Next Occurrence"
 msgstr "다음 위치로"
 
-#: crates/desk-ui/src/links_pane.rs:739
+#: crates/desk-ui/src/links_pane.rs:735
 msgid "Make Page Numbers Links"
 msgstr "쪽 번호를 링크로"
 
-#: crates/desk-ui/src/links_pane.rs:743
+#: crates/desk-ui/src/links_pane.rs:739
 msgid "Styles to Include"
 msgstr "포함할 스타일"
 
-#: crates/desk-ui/src/links_pane.rs:747
+#: crates/desk-ui/src/links_pane.rs:743
 msgid "The paragraphs that the table at the cursor lists"
 msgstr "커서가 있는 목차가 나열하는 문단"
 
-#: crates/desk-ui/src/links_pane.rs:754
+#: crates/desk-ui/src/links_pane.rs:750
 msgid "Update Now"
 msgstr "지금 업데이트"
 
-#: crates/desk-ui/src/links_pane.rs:760
+#: crates/desk-ui/src/links_pane.rs:756
 msgid "Insert ▸ Table of Contents adds one before the paragraph of the cursor."
 msgstr "삽입 ▸ 목차는 커서가 있는 문단 앞에 목차를 추가합니다."
 
-#: crates/desk-ui/src/links_pane.rs:836
+#: crates/desk-ui/src/links_pane.rs:832
 msgid "Show Page Number"
 msgstr "쪽 번호 표시"
 
-#: crates/desk-ui/src/links_pane.rs:879
+#: crates/desk-ui/src/links_pane.rs:875
 msgid "Headings, once a table is inserted"
 msgstr "목차를 삽입하면 제목"
 
@@ -8711,7 +8761,7 @@ msgstr "전체 이름"
 msgid "Choose where the data come from first."
 msgstr "먼저 데이터를 가져올 곳을 선택하세요."
 
-#: crates/desk-ui/src/mail_merge.rs:128 crates/desk-ui/src/mail_merge.rs:761
+#: crates/desk-ui/src/mail_merge.rs:128 crates/desk-ui/src/mail_merge.rs:759
 msgid "The source has no records."
 msgstr "원본에 레코드가 없습니다."
 
@@ -8759,7 +8809,7 @@ msgstr "병합 필드 추가"
 msgid "Match…"
 msgstr "맞추기…"
 
-#: crates/desk-ui/src/mail_merge.rs:275 crates/desk-ui/src/mail_merge.rs:722
+#: crates/desk-ui/src/mail_merge.rs:275 crates/desk-ui/src/mail_merge.rs:720
 msgid "Match Fields"
 msgstr "필드 맞추기"
 
@@ -8803,43 +8853,43 @@ msgstr "스프레드시트 선택"
 msgid "Only the first records of the source are used."
 msgstr "원본의 처음 레코드만 사용합니다."
 
-#: crates/desk-ui/src/mail_merge.rs:630
+#: crates/desk-ui/src/mail_merge.rs:628
 msgid "Same Name"
 msgstr "같은 이름"
 
-#: crates/desk-ui/src/mail_merge.rs:666
+#: crates/desk-ui/src/mail_merge.rs:664
 msgid "The document has no merge fields."
 msgstr "문서에 병합 필드가 없습니다."
 
-#: crates/desk-ui/src/mail_merge.rs:671 crates/desk-ui/src/undo_names.rs:202
+#: crates/desk-ui/src/mail_merge.rs:669 crates/desk-ui/src/undo_names.rs:202
 msgid "Substitute Closest Match"
 msgstr "가장 가까운 것으로 대체"
 
-#: crates/desk-ui/src/mail_merge.rs:673
+#: crates/desk-ui/src/mail_merge.rs:671
 msgid "A field with no data takes that of the field closest to it"
 msgstr "데이터가 없는 필드는 가장 가까운 필드의 데이터를 씁니다"
 
-#: crates/desk-ui/src/mail_merge.rs:695
+#: crates/desk-ui/src/mail_merge.rs:693
 msgid "Choose the field of the source that fills each merge field."
 msgstr "각 병합 필드를 채울 원본 필드를 선택하세요."
 
-#: crates/desk-ui/src/mail_merge.rs:845
+#: crates/desk-ui/src/mail_merge.rs:843
 msgid "_All Contacts"
 msgstr "모든 연락처(_A)"
 
-#: crates/desk-ui/src/mail_merge.rs:849
+#: crates/desk-ui/src/mail_merge.rs:847
 msgid "Contacts"
 msgstr "연락처"
 
-#: crates/desk-ui/src/mail_merge.rs:851
+#: crates/desk-ui/src/mail_merge.rs:849
 msgid "_vCard File…"
 msgstr "vCard 파일(_V)…"
 
-#: crates/desk-ui/src/mail_merge.rs:852
+#: crates/desk-ui/src/mail_merge.rs:850
 msgid "_Spreadsheet…"
 msgstr "스프레드시트(_S)…"
 
-#: crates/desk-ui/src/mail_merge.rs:855
+#: crates/desk-ui/src/mail_merge.rs:853
 msgid "_Remove Source"
 msgstr "원본 제거(_R)"
 
@@ -9034,7 +9084,7 @@ msgstr "새 페이지에서 문단 시작"
 msgid "Prevent Widow and Orphan Lines"
 msgstr "외톨이 줄 방지"
 
-#: crates/desk-ui/src/more_pane.rs:84 crates/desk-ui/src/more_pane.rs:246
+#: crates/desk-ui/src/more_pane.rs:84 crates/desk-ui/src/more_pane.rs:245
 msgid "Same Style"
 msgstr "같은 스타일"
 
@@ -9249,12 +9299,6 @@ msgstr "페이지 전체에 그라디언트 적용"
 #: crates/desk-ui/src/object_text_pane.rs:208
 msgid "The gradient stretches across the page"
 msgstr "그라디언트가 페이지 전체로 늘어납니다"
-
-#: crates/desk-ui/src/object_text_pane.rs:220
-#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:215
-#: crates/desk-ui/src/undo_names.rs:236
-msgid "Alignment"
-msgstr "정렬"
 
 #: crates/desk-ui/src/object_text_pane.rs:232
 #: crates/desk-ui/src/object_text_pane.rs:234
@@ -12839,7 +12883,7 @@ msgstr "{action} 다시 실행(_R)"
 msgid "_Redo"
 msgstr "다시 실행(_R)"
 
-#: crates/desk-ui/src/view.rs:2677
+#: crates/desk-ui/src/view.rs:2679
 msgid "Drag images here"
 msgstr "여기로 이미지를 끌어다 놓으세요"
 

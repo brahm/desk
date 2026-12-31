@@ -175,7 +175,7 @@ impl TextEditor {
         let screen = self.screen_view();
         let nudge = |dx: f64, dy: f64| {
             let (dx, dy) = (Length::from_pt(dx), Length::from_pt(dy));
-            if screen {
+            if self.nudge_legend(dx.to_pt(), dy.to_pt()) || screen {
                 return;
             }
             if copy {
@@ -192,17 +192,16 @@ impl TextEditor {
             gdk::Key::Up | gdk::Key::KP_Up => nudge(0.0, -step),
             gdk::Key::Down | gdk::Key::KP_Down => nudge(0.0, step),
             gdk::Key::Delete | gdk::Key::KP_Delete | gdk::Key::BackSpace => {
-                // A series goes with its data, and not with this key.
-                match self.chosen_series().is_empty() {
-                    true => self.delete_objects(),
-                    false => gtk::prelude::WidgetExt::error_bell(self.view.area()),
+                // Of a chart with a part chosen, it is for that part.
+                if !self.delete_element() {
+                    self.delete_objects();
                 }
             }
             // Of an object inside a group, Escape selects nothing either, as
             // in iWork 16.0 (D-154).
-            // Of a chart with a series chosen, it leaves the whole chart.
+            // Of a chart with a part chosen, it leaves the whole chart.
             gdk::Key::Escape => {
-                if !self.choose_every_series(false) {
+                if !self.leave_elements() {
                     self.select_objects(Vec::new());
                 }
             }

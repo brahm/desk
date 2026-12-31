@@ -42,6 +42,9 @@ mod changes;
 #[cfg(test)]
 mod chart_cells_test;
 mod chart_looks;
+mod chart_parts;
+#[cfg(test)]
+mod chart_parts_test;
 pub(crate) mod chart_series;
 #[cfg(test)]
 mod chart_series_test;
@@ -302,10 +305,12 @@ struct State {
     player: Option<Rc<player::Player>>,
     /// A press on what was selected, until the pointer moves away.
     click: Option<clicks::Click>,
-    /// The series chosen of a chart, while it alone is selected (GRF-15).
-    chosen_series: Option<(desk_model::NodeId, Vec<usize>)>,
+    /// The parts chosen of a chart, while it alone is selected (GRF-15).
+    chosen_elements: Option<(desk_model::NodeId, Vec<desk_model::chart::Element>)>,
     /// Slices of a pie being pulled out.
     slice_drag: Option<chart_series::SliceDrag>,
+    /// The legend of a chart being moved or made wider.
+    legend_drag: Option<chart_parts::LegendDrag>,
     /// A drag of an end or the middle of a connection line (OBJ-31).
     connection_drag: Option<connections::ConnectionDrag>,
     /// The shape whose points show to be edited (OBJ-10).
@@ -648,8 +653,9 @@ impl TextEditor {
                 playing: None,
                 player: None,
                 click: None,
-                chosen_series: None,
+                chosen_elements: None,
                 slice_drag: None,
+                legend_drag: None,
                 spoken: speech::Spoken::default(),
                 connection_drag: None,
                 points_edit: None,
@@ -963,7 +969,7 @@ impl TextEditor {
     /// Selects the whole document.
     pub fn select_all(&self) {
         // With a series of a chart chosen, all of them.
-        if self.choose_every_series(true) {
+        if self.choose_every_series() {
             return;
         }
         // With cells selected, those of their table (NS-1597).

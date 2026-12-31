@@ -8,8 +8,8 @@ use std::sync::Arc;
 
 use crate::cells::ChartCells;
 use desk_table::{
-    Border, CellFill, Format, Gradient, GradientStop, Length, LineEnd, LineStyle, Locale, Negative,
-    Num, Picture, Rgba, Shadow,
+    Border, CellFill, Format, Gradient, GradientStop, HAlign, Length, LineEnd, LineStyle, Locale,
+    Negative, Num, Picture, Rgba, Shadow,
 };
 
 /// What a chart draws (GRF-01).
@@ -1473,15 +1473,29 @@ fn series_gap() -> u16 {
 /// The place and the look of the legend of a chart (T121).
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct LegendLook {
-    /// Its left, its top, its width and its height from the top left corner
-    /// of the chart; none for over the plot, which then has less room.
-    pub frame: Option<[Length; 4]>,
+    /// Its left, its top and its width, as shares of the width, the height
+    /// and the width of the chart; none for over the plot, which then has less
+    /// room.
+    #[serde(default)]
+    pub place: Option<[Num; 3]>,
     /// What fills it.
     pub fill: Option<CellFill>,
     /// The line around it.
     pub stroke: Option<Border>,
     /// The shadow it casts.
     pub shadow: Option<Shadow>,
+}
+
+impl LegendLook {
+    /// Its left, its top and its width in a chart of a size. Its width and
+    /// the first line of its names stay inside, whatever a file says.
+    pub fn placed(&self, width: f64, height: f64) -> Option<[f64; 3]> {
+        let [left, top, wide] = self.place?.map(|share| share.0.clamp(0.0, 1.0));
+        // The height of a line of small letters.
+        let lowest = (height - 10.0).max(0.0);
+        let top = (top * height).min(lowest);
+        Some([left.min(1.0 - wide) * width, top, wide * width])
+    }
 }
 
 /// The options of a radar chart (T130), beside
@@ -1627,6 +1641,9 @@ pub struct Chart {
     pub series_in_rows: bool,
     /// The title; none when it does not show (GRF-07).
     pub title: Option<String>,
+    /// Where the title stands over the chart; in the middle at first (T121).
+    #[serde(default)]
+    pub title_align: HAlign,
     /// Whether the legend shows (GRF-07).
     pub legend: bool,
     /// The look of each series, in order; series past the end take the
@@ -1887,6 +1904,7 @@ impl Chart {
             radar_circular: false,
             series_gap: series_gap(),
             legend_look: LegendLook::default(),
+            title_align: HAlign::default(),
             radar: RadarOptions::default(),
             interactive: None,
             part_text: PartText::default(),

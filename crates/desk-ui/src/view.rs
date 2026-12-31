@@ -295,6 +295,8 @@ pub struct ObjectMark {
     pub closed: bool,
     /// Where its handles are.
     pub handles: Vec<(f64, f64)>,
+    /// Whether they are round, as those that pull nothing.
+    pub round: bool,
     /// Whether it is locked, which its handles show.
     pub locked: bool,
     /// Whether it is the group that the selected objects are inside of,
@@ -2980,7 +2982,12 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
                 cr.line_to(x - HALF, y + HALF);
                 cr.stroke().ok();
             } else {
-                cr.rectangle(x - HALF, y - HALF, 2.0 * HALF, 2.0 * HALF);
+                if mark.round {
+                    cr.new_sub_path();
+                    cr.arc(x, y, HALF, 0.0, std::f64::consts::TAU);
+                } else {
+                    cr.rectangle(x - HALF, y - HALF, 2.0 * HALF, 2.0 * HALF);
+                }
                 if mark.master {
                     cr.set_source_rgb(0.21, 0.52, 0.89);
                 } else {

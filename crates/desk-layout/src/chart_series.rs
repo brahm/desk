@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Where the series of a chart are: the one under the pointer, and the
+//! Where the parts of a chart are: the one under the pointer, and the
 //! outline of the one chosen (B-123).
 
-use desk_model::chart::{Mark, PathOp};
+use desk_model::chart::{Element, Mark, PathOp};
 
 use crate::ChartLayout;
 use crate::objects::distance_to_segment;
@@ -29,7 +29,7 @@ impl Drawn {
             path,
             fill,
             stroke,
-            series: Some(series),
+            element: Some(Element::Series(series)),
             ..
         } = mark
         else {
@@ -64,14 +64,38 @@ impl Drawn {
 }
 
 impl ChartLayout {
-    /// The series, or the slice, at a point of the frame: the one in front
-    /// when others are there too. The point can be as far as `reach` from it.
-    pub fn series_at(&self, x: f32, y: f32, reach: f32) -> Option<usize> {
-        let front = self.drawing.marks.iter().rev();
-        front
-            .filter_map(Drawn::of)
-            .find(|drawn| drawn.is_at((x, y), reach))
-            .map(|drawn| drawn.series)
+    /// The part at a point of the frame: the one in front when others are
+    /// there too. The point can be as far as `reach` from a series.
+    pub fn element_at(&self, x: f32, y: f32, reach: f32) -> Option<Element> {
+        let is_in = |element: &Element| {
+            let frame = self.element_frame(*element);
+            frame.is_some_and(|(l, t, w, h)| (l..=l + w).contains(&x) && (t..=t + h).contains(&y))
+        };
+        // The legend lies over the plot, and a title in the hole of a donut
+        // is alone there.
+        let framed = [Element::Legend, Element::Title];
+        framed.into_iter().find(is_in).or_else(|| {
+            let front = self.drawing.marks.iter().rev();
+            let mut front = front.filter_map(Drawn::of);
+            let drawn = front.find(|drawn| drawn.is_at((x, y), reach))?;
+            Some(Element::Series(drawn.series))
+        })
+    }
+
+    /// The left, the top, the width and the height of a part that is not a
+    /// series, if it shows.
+    pub fn element_frame(&self, element: Element) -> Option<(f32, f32, f32, f32)> {
+        if element == Element::Legend {
+            return self.drawing.legend;
+        }
+        let texts = self.drawing.marks.iter().filter_map(|mark| match mark {
+            Mark::Text { element, .. } => Some(*element),
+            _ => None,
+        });
+        let mut labels = texts.zip(&self.labels);
+        let (_, label) = labels.find(|(of, _)| *of == Some(element))?;
+        let (left, top, w, h) = label.frame;
+        Some((label.at.0 + left, label.at.1 + top, w, h))
     }
 
     /// The points around each shape that shows a series, or along its line,

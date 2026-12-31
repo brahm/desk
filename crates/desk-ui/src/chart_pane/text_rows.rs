@@ -92,32 +92,7 @@ pub(super) fn chart_font(controls: &Rc<Controls>) -> rows::Group {
 /// The font of a part: its family, its face, its size, its style and its
 /// color.
 pub(super) fn font(controls: &Rc<Controls>, group: &rows::Group, part: &Part) {
-    let row = |title: &str| rows::ActionRow::builder().title(tr(title)).build();
-    let family = gtk::FontDialogButton::builder()
-        .dialog(&gtk::FontDialog::new())
-        .level(gtk::FontLevel::Family)
-        .valign(gtk::Align::Center)
-        .build();
-    let family_row = row(n_("Family"));
-    family_row.add_suffix(&family);
-    group.add(&family_row);
-    let change = change_of(controls, part, |text, family: String| text.font = family);
-    family.connect_font_desc_notify(move |button| {
-        if let Some(family) = button.font_desc().and_then(|desc| desc.family()) {
-            change(family.to_string());
-        }
-    });
-    let of = part.clone();
-    controls.on_show(move |chart| {
-        let own = of(chart).map(|part| &chart.text_of(part).font);
-        family_row.set_visible(own.is_some());
-        let shown = family.font_desc().and_then(|desc| desc.family());
-        if let Some(own) = own.filter(|own| shown.as_deref() != Some(own.as_str())) {
-            let mut desc = gtk::pango::FontDescription::new();
-            desc.set_family(own);
-            family.set_font_desc(&desc);
-        }
-    });
+    family(controls, group, part);
     face(controls, group, part);
     let (of, to) = (part.clone(), part.clone());
     group.add(&controls.spin(
@@ -149,6 +124,43 @@ pub(super) fn font(controls: &Rc<Controls>, group: &rows::Group, part: &Part) {
         if let Some(own) = own.map(to_gdk).filter(|own| *own != color.rgba()) {
             color.set_rgba(&own);
         }
+    });
+}
+
+/// The row that says the family, and opens the fonts to choose another.
+fn family(controls: &Rc<Controls>, group: &rows::Group, part: &Part) {
+    let (row, said) = rows::command_saying(&tr("Family"), "");
+    said.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    said.set_max_width_chars(16);
+    group.add(&row);
+    let change = change_of(controls, part, |text, family: String| text.font = family);
+    let (change, label) = (Rc::new(change), said.clone());
+    row.connect_activated(move |row| {
+        let shown = label.label();
+        let mut families = row.pango_context().list_families().into_iter();
+        let own = families.find(|family| family.name() == shown);
+        let window = row.root().and_downcast::<gtk::Window>();
+        let change = change.clone();
+        gtk::FontDialog::builder()
+            .title(tr("Family"))
+            .build()
+            .choose_family(
+                window.as_ref(),
+                own.as_ref(),
+                gtk::gio::Cancellable::NONE,
+                move |chosen| {
+                    // Nothing is chosen when the dialog is closed.
+                    if let Ok(chosen) = chosen {
+                        change(chosen.name().to_string());
+                    }
+                },
+            );
+    });
+    let of = part.clone();
+    controls.on_show(move |chart| {
+        let own = of(chart).map(|part| chart.text_of(part).font.as_str());
+        row.set_visible(own.is_some());
+        said.set_label(own.unwrap_or_default());
     });
 }
 

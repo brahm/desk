@@ -998,6 +998,38 @@ impl Inspector {
         })
     }
 
+    /// Adds the tabs of the title and of the legend of a chart, once.
+    fn add_part_tabs(&self, editor: &TextEditor) {
+        if self.levels.has_context(Context::Legend) {
+            return;
+        }
+        let chart = self.chart();
+        let [title, legend, place] = chart.part_tabs();
+        let [whole, ..] = chart.tabs();
+        let arrange = arrange_tab(&self.arrange, &self.placeholder);
+        for (context, tabs) in [
+            (
+                Context::ChartTitle,
+                vec![
+                    Tab::new("chart", n_("Chart"), &whole),
+                    Tab::new("title", n_("Title"), &title),
+                    arrange,
+                ],
+            ),
+            (
+                Context::Legend,
+                vec![
+                    Tab::new("style", n_("Style"), &legend),
+                    Tab::new("arrange", n_("Arrange"), &place),
+                ],
+            ),
+        ] {
+            self.levels.add_context(context, tabs);
+        }
+        // Their rows show the chart from the start.
+        chart.show(editor);
+    }
+
     /// Shows the formatting at the selection.
     pub fn show(&self, format: &Format) {
         *self.shown.borrow_mut() = Some(format.clone());
@@ -1029,6 +1061,9 @@ impl Inspector {
                     // A locked chart has only the tab that unlocks it.
                     if !editor.selection_locked() {
                         tabs = self.chart().context(&editor);
+                    }
+                    if matches!(tabs, Some(Context::ChartTitle | Context::Legend)) {
+                        self.add_part_tabs(&editor);
                     }
                 }
                 _ => {}
@@ -1467,6 +1502,39 @@ mod tests {
                     editor.select_objects(vec![id]);
                     assert_eq!(shows().0, whole, "{kind:?} on a {surface}");
                 }
+            });
+        });
+    }
+
+    /// C5-chart-panes AC-59 and AC-60. T121.
+    #[test]
+    fn t121_the_title_and_the_legend_have_tabs_of_their_own() {
+        use desk_model::chart::{ChartKind, Element};
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::on_every_surface(|editor, surface| {
+                let held = editor.clone();
+                let inspector = Inspector::new(Rc::new(move || Some(held.clone())));
+                let root = inspector.widget();
+                editor.insert_chart(ChartKind::Pie);
+                editor.change_chart("Title", |chart| chart.title = Some("Sales".into()));
+                for (part, tabs) in [
+                    (Element::Title, &["chart", "title", "arrange"][..]),
+                    (Element::Legend, &["style", "arrange"]),
+                    (Element::Title, &["chart", "title", "arrange"]),
+                    (Element::Series(0), &["chart", "wedges", "style"]),
+                ] {
+                    editor.choose_elements(&[part]);
+                    inspector.show(&editor.format());
+                    let shown = inspector.levels.tabs_shown().0;
+                    assert_eq!(shown, tabs, "{part:?} on a {surface}");
+                    let (least, ..) = root.measure(gtk::Orientation::Horizontal, -1);
+                    let width = inspector.levels.width();
+                    assert!(least <= width, "{part:?} needs {least} px of {width}");
+                }
+                editor.choose_elements(&[]);
+                inspector.show(&editor.format());
+                let shown = inspector.levels.tabs_shown().0;
+                assert_eq!(shown, ["chart", "wedges", "arrange"], "{surface}");
             });
         });
     }

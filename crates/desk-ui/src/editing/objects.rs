@@ -24,6 +24,7 @@ use std::borrow::Cow;
 use desk_layout::{DocumentLayout, PlacedObject, object_at};
 use desk_model::{Anchor, Frame, Length, NodeId, Object, ObjectKind, Wrap};
 
+use super::chart_parts::part_mark;
 use super::chart_series::series_marks;
 use super::handles::{
     Handle, Placement, connection_spots, handles, is_equation_in_text, line, line_ends,
@@ -85,6 +86,7 @@ pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
         closed: outline.len() > 2 && connection_spots(placed).is_none(),
         outline,
         handles: spots(handles),
+        round: false,
         locked: placed.object.locked,
         holder: false,
         in_line: is_equation_in_text(&placed.object),
@@ -406,7 +408,7 @@ impl TextEditor {
                 ids.clear();
             }
             if state.objects != ids {
-                state.chosen_series = None;
+                state.chosen_elements = None;
             }
             state.objects = ids;
         }
@@ -502,9 +504,10 @@ impl TextEditor {
                                 }
                             }
                             marks.push(marked);
-                            if let Some(chosen) = state.chosen_series() {
-                                marks.extend(series_marks(page, &placed, chosen));
-                            }
+                            let chosen = state.chosen_elements();
+                            marks.extend(series_marks(page, &placed, chosen));
+                            let parts = chosen.iter();
+                            marks.extend(parts.filter_map(|p| part_mark(page, &placed, *p)));
                         }
                     }
                     if state.connection_lines {

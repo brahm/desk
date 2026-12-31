@@ -1080,7 +1080,7 @@ impl TextEditor {
                 }
                 return true;
             }
-            if !shift && self.press_series(id, (x, y), presses, control) {
+            if !shift && self.press_chart_part(id, (x, y), presses, control) {
                 return true;
             }
             if presses > 1 {

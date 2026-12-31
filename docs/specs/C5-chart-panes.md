@@ -213,3 +213,21 @@ history and shows at once, on a page, a sheet and a slide.
   Font shows for a part with a text of its own, and gives it that of the chart again.
 - AC-56. Text Of lists the whole chart, the title and the legend. A chart with axes adds them,
   and a stack that shows its sums adds Summary Labels. The series come last.
+
+## The title and the legend chosen with a click
+
+- AC-57. A click on the title or on the legend of the selected chart chooses it, and a
+  double click chooses it at once. It has a line around it and a handle on each side: square
+  ones for the legend, and round ones for the title, which pull nothing. Escape goes back to the
+  whole chart. Delete takes the title or the legend away, in one step. One of them is chosen
+  alone, and a click with Ctrl adds none.
+- AC-58. A drag of the chosen legend moves it, and its handles change its width. The arrows
+  move it one point, and ten with Shift. It stays inside the chart, and its place and its
+  width grow and shrink with the chart. A legend that is moved takes no room from the plot. Its
+  height is that of its names.
+- AC-59. The title has the tabs Chart, Title and Arrange. Title has Alignment with four
+  buttons, Font, Text Background and Shadow. A new title is in the middle. One in the hole of
+  a donut has no alignment.
+- AC-60. The legend has the tabs Style and Arrange. Style has Font, Text Background, Fill,
+  Stroke and Shadow. The shadow is that of the box, and of the names and the samples when
+  nothing fills it. Arrange has the width, X and Y, in the units of the preferences.

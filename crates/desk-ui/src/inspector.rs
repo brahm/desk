@@ -47,6 +47,10 @@ pub enum Context {
     Wedge,
     /// One segment of a donut.
     Segment,
+    /// The title of a chart (GRF-07).
+    ChartTitle,
+    /// The legend of a chart.
+    Legend,
     /// An equation (W104).
     Equation,
     /// An equation in the line of a text, which is formatted with it.
@@ -150,9 +154,14 @@ impl Context {
             // A noun, where the Arrange menu has the verb.
             Self::Group => trc("inspector title", "Group"),
             Self::Table => tr("Table"),
-            Self::Chart | Self::Pie | Self::Donut | Self::Series | Self::Wedge | Self::Segment => {
-                tr("Chart")
-            }
+            Self::Chart
+            | Self::Pie
+            | Self::Donut
+            | Self::Series
+            | Self::Wedge
+            | Self::Segment
+            | Self::ChartTitle
+            | Self::Legend => tr("Chart"),
             Self::Equation | Self::EquationInText => tr("Equation"),
             Self::Gallery => tr("Image Gallery"),
             Self::Drawing => tr("Drawing"),
@@ -717,6 +726,11 @@ impl Levels {
         self.contexts.borrow_mut().insert(context, tabs);
     }
 
+    /// Whether the tabs of a kind of selection are there.
+    pub fn has_context(&self, context: Context) -> bool {
+        self.contexts.borrow().contains_key(&context)
+    }
+
     /// Adds a level of an app before Document, such as Animate in
     /// Desk Slides (KINT-14).
     pub fn add_level(&self, level: Level, child: &impl IsA<gtk::Widget>) {
@@ -903,6 +917,8 @@ mod tests {
             Context::Series,
             Context::Wedge,
             Context::Segment,
+            Context::ChartTitle,
+            Context::Legend,
             Context::Equation,
             Context::EquationInText,
             Context::Gallery,

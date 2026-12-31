@@ -491,13 +491,29 @@ impl Controls {
         get: impl Fn(&Chart) -> Option<usize> + 'static,
         set: impl Fn(&mut Chart, usize) + 'static,
     ) -> rows::ActionRow {
+        let toggle = |(item, tip): &(&str, &str)| {
+            let toggle = adw::Toggle::builder().label(tr(item)).tooltip(tr(tip));
+            toggle.build()
+        };
+        let all: Vec<adw::Toggle> = items.iter().map(toggle).collect();
+        self.toggles(title, &all, name, get, set)
+    }
+
+    /// The same, of buttons made with a picture or a name.
+    pub(super) fn toggles(
+        self: &Rc<Self>,
+        title: &str,
+        items: &[adw::Toggle],
+        name: &'static str,
+        get: impl Fn(&Chart) -> Option<usize> + 'static,
+        set: impl Fn(&mut Chart, usize) + 'static,
+    ) -> rows::ActionRow {
         let group = adw::ToggleGroup::builder()
             .valign(gtk::Align::Center)
             .can_shrink(false)
             .build();
-        for (item, tip) in items {
-            let toggle = adw::Toggle::builder().label(tr(item)).tooltip(tr(tip));
-            group.add(toggle.build());
+        for item in items {
+            group.add(item.clone());
         }
         let row = rows::ActionRow::builder().title(tr(title)).build();
         row.add_suffix(&group);

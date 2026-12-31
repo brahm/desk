@@ -29,6 +29,11 @@ pub(super) fn pages(of: &gtk::Widget) -> Vec<gtk::FlowBox> {
 /// The place of the group Chart Font alone.
 pub(super) const FONT: usize = 9;
 
+/// The places of the Title tab, and of the two tabs of the legend.
+pub(super) const TITLE: usize = 10;
+pub(super) const LEGEND: usize = TITLE + 1;
+pub(super) const LEGEND_PLACE: usize = TITLE + 2;
+
 /// A tab of a new chart.
 pub(super) struct Pane {
     groups: Rc<ChartGroups>,
@@ -53,6 +58,9 @@ impl Pane {
         editor.change_chart("Chart Type", set);
         let of = editor.clone();
         let groups = ChartGroups::new(Rc::new(move || Some(of.clone())));
+        if tab >= TITLE {
+            groups.part_tabs();
+        }
         groups.show(editor);
         Self { groups, tab }
     }
@@ -106,6 +114,7 @@ impl Pane {
                     .collect()
             }
             FONT => vec![&self.groups.font_group],
+            TITLE | LEGEND | LEGEND_PLACE => self.groups.part_tabs()[self.tab - TITLE].clone(),
             tab => self.groups.tabs()[tab].clone(),
         };
         groups

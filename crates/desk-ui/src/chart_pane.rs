@@ -23,6 +23,9 @@ mod controls;
 mod lists_test;
 #[cfg(test)]
 mod pane_test;
+mod part_tabs;
+#[cfg(test)]
+mod part_tabs_test;
 mod series_tab;
 #[cfg(test)]
 mod series_tab_test;
@@ -39,11 +42,11 @@ mod wedges_tab;
 #[cfg(test)]
 mod wedges_tab_test;
 
-use std::cell::Cell;
+use std::cell::{Cell, OnceCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::chart::{Chart, ChartKind, DataSetName};
+use desk_model::chart::{Chart, ChartKind, DataSetName, Element};
 
 use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
@@ -51,6 +54,7 @@ use crate::i18n::{n_, tr};
 use crate::inspector::Context;
 use crate::rows;
 use controls::Controls;
+use part_tabs::PartTabs;
 use series_tab::{Chosen, Series};
 
 /// The groups of the tabs of a selected chart.
@@ -78,6 +82,8 @@ pub struct ChartGroups {
     /// The look of the series or the slice that is chosen.
     style_groups: [rows::Group; 5],
     chosen: Chosen,
+    /// The tabs of the title and of the legend, made when one is chosen.
+    parts: OnceCell<PartTabs>,
     rows: Rc<Controls>,
     /// Chart Font of the Chart tab: the text of the whole chart or of one
     /// of its parts (GRF-08, B-013).
@@ -213,6 +219,7 @@ impl ChartGroups {
             wedge_groups: wedges_tab::groups(&series),
             style_groups: style_tab::groups(&series),
             chosen: series.chosen,
+            parts: OnceCell::new(),
             rows: controls_of,
             interactive,
             controls,
@@ -244,6 +251,8 @@ impl ChartGroups {
         self.chosen.follow(editor.chosen_series());
         let one = !self.chosen.is_all(&chart);
         Some(match chart.kind {
+            _ if editor.chosen_elements() == [Element::Title] => Context::ChartTitle,
+            _ if editor.chosen_elements() == [Element::Legend] => Context::Legend,
             ChartKind::Pie if one => Context::Wedge,
             ChartKind::Pie => Context::Pie,
             ChartKind::Donut if one => Context::Segment,
@@ -283,6 +292,17 @@ impl ChartGroups {
                 .chain(&self.wedge_groups)
                 .collect(),
             self.style_groups.iter().collect(),
+        ]
+    }
+
+    /// The groups of the Title tab, and of the Style and the Arrange tab of the
+    /// legend.
+    pub fn part_tabs(&self) -> [Vec<&rows::Group>; 3] {
+        let parts = self.parts.get_or_init(|| PartTabs::new(&self.rows));
+        [
+            parts.title.iter().collect(),
+            parts.legend.iter().collect(),
+            vec![&parts.place],
         ]
     }
 

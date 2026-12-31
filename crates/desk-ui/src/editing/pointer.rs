@@ -218,7 +218,7 @@ impl TextEditor {
             if this.holds_click((dx, dy)) {
                 return;
             }
-            if this.drag_slices(x + dx, y + dy) {
+            if this.drag_slices(x + dx, y + dy) || this.drag_legend(x + dx, y + dy) {
                 return;
             }
             if this.dragging_objects() {
@@ -250,6 +250,7 @@ impl TextEditor {
             this.end_bar_drag();
             this.end_object_drag();
             this.end_slice_drag();
+            this.end_legend_drag();
             this.end_click();
             this.end_slider_drag();
             this.end_model_drag();
