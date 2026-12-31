@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Let tables of Desk Tables grow without moving objects (T072) (#691)
+
+##### What this changes
+
+Desk Tables gets the setting that Numbers '09 had for tables that grow, and the scenes that draw the editor of formulas are in the repository.
+
+- Move Objects Aside as Tables Grow is in the Preferences of Desk Tables, under Editing. It is on at first. Desk Writer had it already, and the three apps share the code.
+- Seven scenes draw the arguments of a function, the suggestions, the message of an error, a cell that another formula fills and the list of values. They also draw the formula bar and the Preferences.
+
+##### Inventory rows and decisions
+
+- T072 is done.
+- One row of the survey of Numbers, NS-1680, is now the same in Desk.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- The UI scenario of the Preferences of the three apps passes, with the new row in Desk Tables.
+- The test of what a growing table moves runs on a page, a sheet and a slide, with the setting on and off.
+- The seven pictures were rendered and looked at.
+
+##### Risk of merging
+
+- Low. The setting starts on, which is what Desk Tables did before it.
+
+##### Left undone
+
+- The pictures of the seven scenes wait for the maker to approve them. They enter `docs/mockups` in a change of their own, in phase C4.
+
+##### Records updated
+
+- The specification B-153-settings-and-help, the inventory, the survey of Numbers and the validation of the code.
+
 #### Keep a turned object turned while its text is typed in (B-339) (#690)
 
 ##### What this changes
