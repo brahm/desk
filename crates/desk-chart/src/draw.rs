@@ -10,9 +10,9 @@ use desk_table::{CellFill, Format, LineEnd, Locale, Negative, Num, Rgba, Shadow}
 
 use crate::model::{
     AxisSide, BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW, DataSetName,
-    ErrorBars, ErrorDirection, LabelPosition, Lighting, NumberStyle, PointPlace, PointValue, Scale,
-    SeriesFill, SeriesKind, SeriesStyle, Symbol, TickPlace, TrendKind, ValueAxis, ValueLabels,
-    darker, lighter,
+    ErrorBars, ErrorDirection, LabelPosition, LeaderLines, Lighting, NumberStyle, PointPlace,
+    PointValue, RadarStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, TickPlace,
+    TrendKind, ValueAxis, ValueLabels, darker, lighter,
 };
 use crate::stats;
 
@@ -329,6 +329,22 @@ fn polyline(points: &[(f32, f32)], curved: bool) -> Vec<PathOp> {
     path
 }
 
+/// The path around points, straight or curved, back to the first.
+fn ring(points: &[(f32, f32)], curved: bool) -> Vec<PathOp> {
+    let n = points.len();
+    if !curved || n < 3 {
+        return polygon(points);
+    }
+    // The curve of `polyline`, over the points with those around its ends.
+    let around: Vec<(f32, f32)> = (0..n + 3).map(|i| points[(i + n - 1) % n]).collect();
+    let mut path = polyline(&around, true);
+    path.truncate(n + 2);
+    path.drain(..2);
+    path.insert(0, PathOp::Move(points[0].0, points[0].1));
+    path.push(PathOp::Close);
+    path
+}
+
 fn shade(fill: &SeriesFill, f: fn(Rgba) -> Rgba) -> SeriesFill {
     match fill {
         SeriesFill::Color(c) => SeriesFill::Color(f(*c)),
@@ -531,6 +547,9 @@ fn any_value_range(axis: &ValueAxis, lo: f64, hi: f64, zero: bool) -> Range {
     }
 }
 
+/// The ends of a line that just stops.
+const NO_ENDS: (LineEnd, LineEnd) = (LineEnd::None, LineEnd::None);
+
 /// The color of the lines and the tick marks of the axes.
 const AXIS_COLOR: Rgba = Rgba::rgb(0x77, 0x76, 0x7b);
 
@@ -630,12 +649,12 @@ impl Ctx<'_> {
             stroke,
             opacity,
             shadow,
-            ends: (LineEnd::None, LineEnd::None),
+            ends: NO_ENDS,
         });
     }
 
     /// A line of a chart along a path, as its look says.
-    fn ruled(&mut self, path: Vec<PathOp>, look: &ChartLine, ends: LineEnd) {
+    fn ruled(&mut self, path: Vec<PathOp>, look: &ChartLine, ends: (LineEnd, LineEnd)) {
         let width = look.line.width as f32 / 1000.0;
         if width > 0.0 {
             self.out.marks.push(Mark::Shape {
@@ -644,7 +663,7 @@ impl Ctx<'_> {
                 stroke: Some((width, look.line.color, look.line.style.dashes(width))),
                 opacity: 1.0,
                 shadow: look.shadow,
-                ends: (ends, ends),
+                ends,
             });
         }
     }
@@ -661,7 +680,7 @@ impl Ctx<'_> {
     fn border(&mut self, (x, y, w, h): (f32, f32, f32, f32)) {
         if let Some(line) = self.chart.border {
             let look = ChartLine { line, shadow: None };
-            self.ruled(rect(x, y, w, h), &look, LineEnd::None);
+            self.ruled(rect(x, y, w, h), &look, NO_ENDS);
         }
     }
 
@@ -696,7 +715,7 @@ impl Ctx<'_> {
     /// A gridline between two points.
     fn grid_line(&mut self, a: (f32, f32), b: (f32, f32), look: &ChartLine) {
         let path = vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)];
-        self.ruled(path, look, LineEnd::None);
+        self.ruled(path, look, NO_ENDS);
     }
 
     /// A tick mark at a point of the edge of the plot, `out` of it.
@@ -823,7 +842,7 @@ impl Ctx<'_> {
         }
         self.error_bars.push((along_x, frame));
         let path = vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)];
-        self.ruled(path, &errors.line, errors.ends);
+        self.ruled(path, &errors.line, (errors.ends, errors.ends));
     }
 
     /// How wide text of a part is, in the size of that part (B-013).
@@ -880,7 +899,12 @@ pub fn draw(
     if let (Some(c), Some(interactive)) = (shown, chart.interactive) {
         bottom = data_set_controls(&mut cx, interactive, c, (left, right, bottom));
     }
-    if let Some(title) = &chart.title {
+    // A donut with no slices has no hole for it.
+    let mut slices = (0..chart.series_count()).filter_map(|s| chart.value(s, 0));
+    let in_hole = chart.kind == ChartKind::Donut
+        && chart.pie.title_in_middle
+        && slices.any(|value| value > 0.0);
+    if let Some(title) = chart.title.as_ref().filter(|_| !in_hole) {
         let s = size * 1.4;
         let tall = cx.scaled(ChartPart::Title, s);
         top += tall;
@@ -3189,13 +3213,19 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let label_w = (0..nc)
         .map(|c| cx.width_in(ChartPart::CategoryAxis, chart.category_name(c), size))
         .fold(0.0, f32::max);
-    let r = (w / 2.0 - label_w - 6.0).min(h / 2.0 - cs * 1.6);
+    // The radial lines can go past the edge of the grid by a tenth of the
+    // radius, and the names of the categories are past them.
+    let extended: f32 = if chart.radar.extend { 1.1 } else { 1.0 };
+    let names_at = extended.max(1.0 + f32::from(chart.radar.label_distance) / 100.0);
+    let r = (w / 2.0 - label_w - 6.0).min(h / 2.0 - cs * 1.6) / names_at;
     if r <= 4.0 {
         return;
     }
     let (ccx, ccy) = (x0 + w / 2.0, y0 + h / 2.0);
-    // The first spoke points up, the others go clockwise.
-    let angle = |c: usize| -PI / 2.0 + 2.0 * PI * c as f32 / nc as f32;
+    // The first spoke points up until the chart is turned, and the others go
+    // clockwise.
+    let turned = f32::from(chart.radar.rotation).to_radians() - PI / 2.0;
+    let angle = |c: usize| turned + 2.0 * PI * c as f32 / nc as f32;
     let at = |c: usize, f: f32| {
         let a = angle(c);
         (ccx + r * f * a.cos(), ccy + r * f * a.sin())
@@ -3209,7 +3239,12 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             } else {
                 polygon(&(0..nc).map(|c| at(c, f)).collect::<Vec<_>>())
             };
-            cx.ruled(path, &axis.grid, LineEnd::None);
+            cx.ruled(path, &axis.grid, NO_ENDS);
+        }
+        if axis.ticks && f > 0.0 {
+            // Across the first spoke, whose left side is the outside.
+            let a = angle(0);
+            cx.tick(at(0, f), (a.sin(), -a.cos()), axis.tick_place);
         }
         if axis.labels && (i > 0 || axis.min_label) {
             let (lx, ly) = at(0, f);
@@ -3226,14 +3261,27 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             );
         }
     }
+    if axis.line {
+        cx.line((ccx, ccy), at(0, 1.0), 0.75, AXIS_COLOR);
+    }
     // The spokes and the names of the categories at their ends.
+    let ca = &chart.category_axis;
+    let every = if ca.fit {
+        let apart = 2.0 * PI * r * names_at / nc as f32;
+        ((cs * 1.2 / apart).ceil() as usize).max(1)
+    } else {
+        usize::from(ca.every.max(1))
+    };
     for c in 0..nc {
-        if chart.category_axis.line || chart.category_axis.gridlines {
-            cx.grid_line((ccx, ccy), at(c, 1.0), &chart.category_axis.radial);
+        let a = angle(c);
+        if ca.line || ca.gridlines {
+            cx.grid_line((ccx, ccy), at(c, extended), &ca.radial);
         }
-        if chart.category_axis.labels {
-            let a = angle(c);
-            let (lx, ly) = at(c, 1.0);
+        if ca.ticks {
+            cx.tick(at(c, 1.0), (a.cos(), a.sin()), ca.tick_place);
+        }
+        if ca.labels && (c % every == 0 || (ca.last && c == nc - 1)) {
+            let (lx, ly) = at(c, names_at);
             let align = if a.cos() > 0.2 {
                 Align::Start
             } else if a.cos() < -0.2 {
@@ -3267,14 +3315,17 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         let line = stroke_of(&style).or(Some(line_of(&style)));
         let present = |c: usize| chart.value(s, c).is_some();
         if (0..nc).all(present) {
-            cx.shape(
-                polygon(&pts),
-                Some(style.fill.clone()),
-                None,
-                opacity * 0.35,
-                None,
-            );
-            cx.shape(polygon(&pts), None, line, opacity, style.cast());
+            let path = ring(&pts, style.curved);
+            let lined = chart.radar.style != RadarStyle::Area;
+            if chart.radar.style != RadarStyle::Line {
+                let fill = Some(style.fill.clone());
+                // The line has the shadow of an area with one.
+                let shadow = style.cast().filter(|_| !lined);
+                cx.shape(path.clone(), fill, None, opacity * 0.35, shadow);
+            }
+            if lined {
+                cx.shape(path, None, line, opacity, style.cast());
+            }
         } else {
             // An empty value breaks the line, rather than drawing it at
             // the minimum, and leaves the series unfilled.
@@ -3355,16 +3406,42 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         0.0
     };
     let label_room = size * 1.5;
-    let r = ((w / 2.0 - label_room).min((h - thickness) / 2.0 / tilt - label_room)
-        / (1.0 + f32::from(max_explode) / 100.0))
-        .max(4.0);
+    let mut r = (w / 2.0 - label_room).min((h - thickness) / 2.0 / tilt - label_room)
+        / (1.0 + f32::from(max_explode) / 100.0);
+    // Labels past the edge of the pie have their room around it. On a donut
+    // the distance runs across the ring, from the hole.
+    let reach = hole + (1.0 - hole) * f32::from(chart.pie.label_distance) / 100.0;
+    let label_lines: Vec<Vec<String>> = (0..ns)
+        .map(|s| slice_label(cx, s, values[s], total))
+        .collect();
+    let leader = chart.pie.leader.as_ref().filter(|_| reach > 1.0);
+    if reach > 1.0 {
+        let (mut wide, mut high) = (0.0f32, 0.0f32);
+        for (s, lines) in label_lines.iter().enumerate() {
+            let part = ChartPart::Series(s);
+            let line = cx.scaled(part, size) * LABEL_LINE;
+            high = high.max(lines.len() as f32 * line);
+            for text in lines {
+                wide = wide.max(cx.width_in(part, text, size));
+            }
+        }
+        // Without a line to it, a label has its middle there.
+        let (wide, high) = match leader {
+            Some(_) => (wide + LEADER_GAP * 2.0, high / 2.0),
+            None => (wide / 2.0, high / 2.0),
+        };
+        r = r
+            .min((w / 2.0 - wide) / reach)
+            .min(((h - thickness) / 2.0 - high) / tilt / reach);
+    }
+    let r = r.max(4.0);
     let (ccx, ccy) = (x0 + w / 2.0, y0 + (h - thickness) / 2.0);
     let rotation = f32::from(chart.pie.rotation).to_radians();
     let mut start = -PI / 2.0 + rotation;
     let mut slices = Vec::new();
     for (s, v) in values.iter().enumerate() {
         let sweep = (*v / total) as f32 * 2.0 * PI;
-        slices.push((s, start, start + sweep, *v));
+        slices.push((s, start, start + sweep));
         start += sweep;
     }
     let center = |s: usize, a0: f32, a1: f32| {
@@ -3372,10 +3449,11 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         let e = r * f32::from(chart.style(s).explode) / 100.0;
         (ccx + e * mid.cos(), ccy + e * mid.sin() * tilt)
     };
+    let mut labels = Vec::new();
     let first = cx.out.marks.len();
     if three_d {
         // The sides of the slices that face the viewer, from back to front.
-        for &(s, a0, a1, _) in &slices {
+        for &(s, a0, a1) in &slices {
             let style = chart.style(s);
             let (sx, sy) = center(s, a0, a1);
             let front: Vec<(f32, f32)> = arc_points(sx, sy, r, r * tilt, a0, a1)
@@ -3395,7 +3473,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             }
         }
     }
-    for &(s, a0, a1, v) in &slices {
+    for &(s, a0, a1) in &slices {
         let style = chart.style(s);
         let (sx, sy) = center(s, a0, a1);
         let mut pts = if hole > 0.0 {
@@ -3433,57 +3511,150 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             category: Some(0),
             rect: (minx, miny, maxx - minx, maxy - miny),
         });
-        // Labels at their distance from the center (GRF-15).
-        let mid = (a0 + a1) / 2.0;
-        // On a donut the distance runs across the ring, from the hole.
-        let dist = r * (hole + (1.0 - hole) * f32::from(chart.pie.label_distance) / 100.0);
-        let (lx, ly) = (sx + dist * mid.cos(), sy + dist * mid.sin() * tilt);
-        let mut lines = Vec::new();
-        if chart.pie.series_names {
-            lines.push(chart.series_name(s).to_owned());
-        }
-        if style.labels.show {
-            let mut number = style.labels.number.clone();
-            // The format of percentages is of the part of the whole too.
-            let part_format = matches!(number.format, Some(Format::Percent { .. }));
-            if chart.pie.percentages && !part_format {
-                number.suffix = "%".into();
-                number.format = Some(match number.format {
-                    Some(
-                        own @ Format::Number {
-                            decimals: Some(_), ..
-                        },
-                    ) => own,
-                    _ => Format::Number {
-                        decimals: Some(0),
-                        thousands: true,
-                        negative: Negative::Minus,
-                    },
-                });
-            }
-            lines.push(if chart.pie.percentages || part_format {
-                cx.part_of_whole(&number, v / total * 100.0)
-            } else {
-                cx.number(&number, v)
-            });
-        }
-        let n = lines.len() as f32;
-        for (i, line) in lines.into_iter().enumerate() {
-            let tall = cx.scaled(ChartPart::Series(s), size);
-            let y = ly + tall * 0.35 + (i as f32 - (n - 1.0) / 2.0) * tall * 1.1;
-            cx.text_in(
-                ChartPart::Series(s),
-                lx,
-                y,
-                line,
-                size,
-                Align::Middle,
-                0.0,
-                false,
-            );
+        if !label_lines[s].is_empty() {
+            labels.push((s, (a0 + a1) / 2.0, (sx, sy)));
         }
     }
     cx.one_shadow(first);
+    slice_labels(cx, &labels, &label_lines, leader, (ccx, r, reach, tilt));
+    if chart.kind == ChartKind::Donut
+        && chart.pie.title_in_middle
+        && let Some(title) = &chart.title
+    {
+        let big = size * 1.4;
+        let y = ccy + cx.scaled(ChartPart::Title, big) * 0.35;
+        cx.text_in(
+            ChartPart::Title,
+            ccx,
+            y,
+            title.clone(),
+            big,
+            Align::Middle,
+            0.0,
+            chart.title_bold(),
+        );
+    }
+}
+
+/// How far the line to the label of a slice stops from it.
+const LEADER_GAP: f32 = 4.0;
+
+/// The lines of the label of a slice: its name and its value.
+fn slice_label(cx: &Ctx<'_>, s: usize, v: f64, total: f64) -> Vec<String> {
+    let chart = cx.chart;
+    let own = chart.style(s).labels;
+    let mut lines = Vec::new();
+    if chart.pie.series_names {
+        lines.push(chart.series_name(s).to_owned());
+    }
+    if own.show {
+        let mut number = own.number.clone();
+        // The format of percentages is of the part of the whole too.
+        let part_format = matches!(number.format, Some(Format::Percent { .. }));
+        if chart.pie.percentages && !part_format {
+            number.suffix = "%".into();
+            number.format = Some(match number.format {
+                Some(
+                    own @ Format::Number {
+                        decimals: Some(_), ..
+                    },
+                ) => own,
+                _ => Format::Number {
+                    decimals: Some(0),
+                    thousands: true,
+                    negative: Negative::Minus,
+                },
+            });
+        }
+        lines.push(if chart.pie.percentages || part_format {
+            cx.part_of_whole(&number, v / total * 100.0)
+        } else {
+            cx.number(&number, v)
+        });
+    }
+    lines
+}
+
+/// The labels of the slices of a pie at their distance from the center
+/// (GRF-15), with the lines that lead to those outside it (T128). `labels`
+/// has the series, the angle of the middle and the center of each slice, and
+/// `round` the middle of the pie, its radius, how many of them the labels are
+/// away, and how tilted it is.
+fn slice_labels(
+    cx: &mut Ctx<'_>,
+    labels: &[(usize, f32, (f32, f32))],
+    lines: &[Vec<String>],
+    leader: Option<&LeaderLines>,
+    round: (f32, f32, f32, f32),
+) {
+    let (middle, r, reach, tilt) = round;
+    let size = cx.size;
+    let height = |cx: &Ctx<'_>, s: usize| {
+        lines[s].len() as f32 * cx.scaled(ChartPart::Series(s), size) * LABEL_LINE
+    };
+    let mut places: Vec<(f32, f32)> = labels
+        .iter()
+        .map(|(_, mid, (x, y))| (x + r * reach * mid.cos(), y + r * reach * mid.sin() * tilt))
+        .collect();
+    // With elbows, the labels of a side are one under the other.
+    if leader.is_some_and(|look| look.angled) {
+        for right in [false, true] {
+            let mut side: Vec<usize> = (0..labels.len())
+                .filter(|i| (labels[*i].1.cos() >= 0.0) == right)
+                .collect();
+            side.sort_by(|a, b| places[*a].1.total_cmp(&places[*b].1));
+            let mut under = f32::MIN;
+            for i in &side {
+                let half = height(cx, labels[*i].0) / 2.0;
+                places[*i].1 = places[*i].1.max(under + half);
+                under = places[*i].1 + half;
+            }
+            // Those pushed past the lowest place go up again.
+            let lowest = side.iter().map(|i| {
+                let center = labels[*i].2.1;
+                center + r * reach * tilt + height(cx, labels[*i].0) / 2.0
+            });
+            let mut over = lowest.fold(f32::MIN, f32::max);
+            for i in side.iter().rev() {
+                let half = height(cx, labels[*i].0) / 2.0;
+                places[*i].1 = places[*i].1.min(over - half);
+                over = places[*i].1 - half;
+            }
+        }
+    }
+    let mut texts = Vec::new();
+    for ((s, mid, (sx, sy)), (mut x, y)) in labels.iter().zip(places) {
+        let part = ChartPart::Series(*s);
+        let tall = cx.scaled(part, size);
+        let mut align = Align::Middle;
+        if let Some(look) = leader {
+            let way = if mid.cos() >= 0.0 { 1.0 } else { -1.0 };
+            let edge = (sx + r * mid.cos(), sy + r * mid.sin() * tilt);
+            let mut path = vec![PathOp::Move(edge.0, edge.1)];
+            if look.angled {
+                path.push(PathOp::Line(x, y));
+                x = middle + way * (r * reach + LEADER_GAP);
+            }
+            path.push(PathOp::Line(x, y));
+            let line = ChartLine {
+                line: look.line,
+                shadow: None,
+            };
+            cx.ruled(path, &line, look.ends);
+            x += way * LEADER_GAP;
+            align = if way > 0.0 { Align::Start } else { Align::End };
+        }
+        let above = (lines[*s].len() as f32 - 1.0) / 2.0 * tall * LABEL_LINE;
+        texts.push(Label {
+            part,
+            at: (x, y + tall * 0.35 - above),
+            lines: lines[*s].clone(),
+            size,
+            align,
+            fit: false,
+        });
+    }
+    cx.labels(texts);
 }
 
 #[cfg(test)]
@@ -5456,5 +5627,166 @@ mod tests {
         // A chart in 2D and one of bars have it where it was.
         chart.three_d = false;
         assert_eq!(find(&chart, "100").2, Align::End);
+    }
+
+    /// A pie or a donut with names and values that are `distance` away.
+    fn labelled(kind: ChartKind, distance: u16, leader: Option<LeaderLines>) -> Chart {
+        let mut chart = Chart::new(kind);
+        chart.legend = false;
+        chart.pie.series_names = true;
+        chart.pie.label_distance = distance;
+        chart.pie.leader = leader;
+        for style in &mut chart.series {
+            style.labels.show = true;
+        }
+        chart
+    }
+
+    #[test]
+    fn t128_lines_lead_from_the_slices_to_their_labels() {
+        // B-123 AC-18. T128, T130.
+        let look = |angled| {
+            Some(LeaderLines {
+                angled,
+                line: look(RED).line,
+                ends: (LineEnd::Circle, LineEnd::Arrow),
+            })
+        };
+        for kind in [ChartKind::Pie, ChartKind::Donut] {
+            // A label inside its slice has no line.
+            assert!(ruled(&labelled(kind, 80, look(false)), RED).is_empty());
+            for angled in [false, true] {
+                let mut chart = labelled(kind, 130, look(angled));
+                let slices = chart.series_count();
+                let lines = ruled(&chart, RED);
+                assert_eq!(lines.len(), slices, "{kind:?}");
+                for (path, _, _, ends) in &lines {
+                    assert_eq!(points(path).len(), if angled { 3 } else { 2 });
+                    assert_eq!(*ends, (LineEnd::Circle, LineEnd::Arrow));
+                }
+                // Each label is in the frame and starts at the end of its line.
+                let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
+                let shown: Vec<_> = d
+                    .marks
+                    .iter()
+                    .filter_map(|m| match m {
+                        Mark::Text {
+                            x,
+                            text,
+                            align,
+                            size,
+                            ..
+                        } => {
+                            let wide = rough_width(text, *size);
+                            Some(match align {
+                                Align::End => (*align, x - wide, *x),
+                                _ => (*align, *x, x + wide),
+                            })
+                        }
+                        _ => None,
+                    })
+                    .collect();
+                assert_eq!(shown.len(), 2 * slices);
+                for (align, left, right) in &shown {
+                    assert!(*align != Align::Middle, "{kind:?}");
+                    assert!(*left >= 0.0 && *right <= 300.0, "{left} {right}");
+                }
+                // Under each other in two columns, with an elbow.
+                if angled {
+                    chart.data.set(0, 0, Some(1000.0));
+                    for s in 1..slices {
+                        chart.data.set(s, 0, Some(1.0));
+                    }
+                    let all = ruled(&chart, RED);
+                    let mut ys: Vec<f32> = all.iter().map(|l| points(&l.0)[2].1).collect();
+                    ys.sort_by(f32::total_cmp);
+                    let tall = chart.text.size as f32 / 1000.0 * 2.0;
+                    let one_side = ys.windows(2).all(|w| w[1] - w[0] >= tall);
+                    assert!(slices < 3 || one_side, "{ys:?}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn t130_the_title_of_a_donut_can_be_in_its_hole() {
+        // B-123 AC-19. T130.
+        let mut chart = Chart::new(ChartKind::Donut);
+        chart.title = Some("Year".into());
+        chart.legend = false;
+        let over = find(&chart, "Year");
+        chart.pie.title_in_middle = true;
+        let (x, y, align, _) = find(&chart, "Year");
+        assert!(over.1 < 40.0);
+        assert_eq!((x, align), (200.0, Align::Middle));
+        assert!((y - 150.0).abs() < 12.0, "{y}");
+        // With no slices there is no hole, and the title is over the chart.
+        let data = std::mem::take(&mut chart.data.values);
+        assert_eq!(find(&chart, "Year").1, over.1);
+        chart.data.values = data;
+        // A pie has no hole for it.
+        chart.kind = ChartKind::Pie;
+        assert_eq!(find(&chart, "Year").1, over.1);
+    }
+
+    #[test]
+    fn t130_a_radar_has_areas_or_lines_and_turns() {
+        // B-123 AC-20. T130.
+        let mut chart = Chart::new(ChartKind::Radar);
+        chart.legend = false;
+        let count = |chart: &Chart| {
+            let d = draw(chart, 300.0, 300.0, &rough_width, &comma());
+            let own = chart.style(0).color();
+            let lines = d.marks.iter().filter(
+                |m| matches!(m, Mark::Shape { fill: None, stroke: Some((_, c, _)), .. } if *c == own),
+            );
+            (filled_with(&d, own).len(), lines.count())
+        };
+        chart.series[0].symbol = Symbol::None;
+        assert_eq!(count(&chart), (1, 1));
+        chart.radar.style = RadarStyle::Area;
+        assert_eq!(count(&chart), (1, 0));
+        chart.radar.style = RadarStyle::Line;
+        assert_eq!(count(&chart), (0, 1));
+        // The line can be curved, and closes.
+        chart.series[0].curved = true;
+        let own = chart.style(0).color();
+        let path = ruled(&chart, own).remove(0).0;
+        let curves = path.iter().filter(|op| matches!(op, PathOp::Curve(..)));
+        assert_eq!(curves.count(), chart.category_count());
+        assert_eq!(path.last(), Some(&PathOp::Close));
+        let ends = points(&path);
+        assert_eq!(ends.first(), ends.last());
+        // A quarter of a turn takes the first category from the top to the
+        // right.
+        let first = chart.category_name(0).to_owned();
+        let top = find(&chart, &first);
+        chart.radar.rotation = 90;
+        let right = find(&chart, &first);
+        assert_eq!((top.0, top.2), (200.0, Align::Middle));
+        assert!(right.0 > 250.0 && right.2 == Align::Start, "{right:?}");
+        // The radial lines reach past the grid, and the names go further.
+        chart.radar.rotation = 0;
+        chart.category_axis.radial = look(RED);
+        chart.value_axis.grid = look(TEAL);
+        let far = |chart: &Chart, color| {
+            let ys = ruled(chart, color).into_iter();
+            let ys = ys.flat_map(|l| points(&l.0).into_iter().map(|p| p.1).collect::<Vec<_>>());
+            ys.fold(f32::MAX, f32::min)
+        };
+        assert!((far(&chart, RED) - far(&chart, TEAL)).abs() < 0.01);
+        chart.radar.extend = true;
+        assert!(far(&chart, RED) < far(&chart, TEAL) - 3.0);
+        let near = far(&chart, TEAL) - find(&chart, &first).1;
+        chart.radar.label_distance = 50;
+        assert!(far(&chart, TEAL) - find(&chart, &first).1 > near + 5.0);
+        // It has tick marks along the first radial line and at the ends.
+        let ticks = |chart: &Chart| ruled(chart, AXIS_COLOR).len();
+        (chart.category_axis.ticks, chart.value_axis.ticks) = (false, false);
+        let none = ticks(&chart);
+        chart.category_axis.ticks = true;
+        assert_eq!(ticks(&chart), none + chart.category_count());
+        chart.value_axis.ticks = true;
+        assert!(ticks(&chart) > none + chart.category_count());
     }
 }

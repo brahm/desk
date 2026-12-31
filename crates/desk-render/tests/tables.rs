@@ -288,6 +288,59 @@ fn b123_the_lines_of_a_chart_are_drawn_on_every_surface() {
     }
 }
 
+/// Puts charts one under the other on a page, a sheet and a slide, and gives
+/// each document to a check.
+fn charts_on_every_surface(called: &str, charts: &[&Chart], check: impl Fn(&str, &Document)) {
+    for (name, document) in [
+        ("page", Document::new_word_processing()),
+        ("sheet", Document::new_spreadsheet("Sheet 1", "Table 1")),
+        ("slide", Document::new_presentation()),
+    ] {
+        let on = document
+            .sheets()
+            .map_or(Anchor::Page(0), |sheets| Anchor::Sheet(sheets[0].id));
+        let mut editor = Editor::new(document);
+        editor
+            .edit("Chart", |edit| {
+                for (i, chart) in charts.iter().enumerate() {
+                    let kind = ObjectKind::Chart(Arc::new((*chart).clone()));
+                    let top = 20.0 + 190.0 * i as f64;
+                    let frame = Frame::from_pt(20.0, top, 340.0, 180.0);
+                    let mut object = Object::new(edit.new_id(), kind, frame);
+                    object.anchor = on;
+                    object.wrap = Wrap::Through;
+                    edit.add_object(object)?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
+        let page = &DisplayList::pages(&layout)[0];
+        if let Ok(dir) = std::env::var("DESK_SNAPSHOTS") {
+            let png = Painter::new().unwrap().thumbnail_png(page, 1200).unwrap();
+            let name = format!("{called}-{name}.png");
+            std::fs::write(std::path::Path::new(&dir).join(name), png).unwrap();
+        }
+        check(name, editor.document());
+    }
+}
+
+/// The texts of a chart as big as the ones of [`charts_on_every_surface`],
+/// and whether each is bold.
+fn texts_of(document: &Document, chart: &Chart) -> Vec<(String, bool)> {
+    let locale = document.locale();
+    let mut system = TextSystem::new();
+    desk_layout::lay_out_chart(document, chart, 340.0, 180.0, &mut system, &locale)
+        .drawing
+        .marks
+        .into_iter()
+        .filter_map(|mark| match mark {
+            desk_model::chart::Mark::Text { text, bold, .. } => Some((text, bold)),
+            _ => None,
+        })
+        .collect()
+}
+
 /// B-123 AC-12, AC-13, AC-16 and AC-17 (T121, T122, T123): the formats of the
 /// numbers, the sums of the stacks and the labels of the axes, on a page, a
 /// sheet and a slide.
@@ -321,55 +374,54 @@ fn b123_the_labels_of_a_chart_are_drawn_on_every_surface() {
     let labels = &mut bubbles.series[y].labels;
     (labels.show, labels.series_name) = (true, true);
     labels.place = Some(PointPlace::Right);
-    for (name, document) in [
-        ("page", Document::new_word_processing()),
-        ("sheet", Document::new_spreadsheet("Sheet 1", "Table 1")),
-        ("slide", Document::new_presentation()),
-    ] {
-        let on = document
-            .sheets()
-            .map_or(Anchor::Page(0), |sheets| Anchor::Sheet(sheets[0].id));
-        let mut editor = Editor::new(document);
-        editor
-            .edit("Chart", |edit| {
-                for (i, chart) in [&stacks, &columns, &bubbles].into_iter().enumerate() {
-                    let kind = ObjectKind::Chart(Arc::new(chart.clone()));
-                    let top = 20.0 + 190.0 * i as f64;
-                    let frame = Frame::from_pt(20.0, top, 340.0, 180.0);
-                    let mut object = Object::new(edit.new_id(), kind, frame);
-                    object.anchor = on;
-                    object.wrap = Wrap::Through;
-                    edit.add_object(object)?;
-                }
-                Ok(())
-            })
-            .unwrap();
-        let mut system = TextSystem::new();
-        let layout = desk_layout::paginate(editor.document(), &mut system);
-        let page = &DisplayList::pages(&layout)[0];
-        if let Ok(dir) = std::env::var("DESK_SNAPSHOTS") {
-            let png = Painter::new().unwrap().thumbnail_png(page, 1200).unwrap();
-            let name = format!("labels-{name}.png");
-            std::fs::write(std::path::Path::new(&dir).join(name), png).unwrap();
-        }
-        let locale = editor.document().locale();
-        let drawn = desk_layout::lay_out_chart(
-            editor.document(),
-            &stacks,
-            340.0,
-            180.0,
-            &mut system,
-            &locale,
-        );
-        let total: f64 = (0..stacks.series_count())
-            .filter_map(|s| stacks.value(s, 0))
-            .sum();
-        let sum = format!("{total:.1}");
-        let written = drawn.drawing.marks.iter().any(|mark| {
-            matches!(mark, desk_model::chart::Mark::Text { text, bold: true, .. } if *text == sum)
+    let total: f64 = (0..stacks.series_count())
+        .filter_map(|s| stacks.value(s, 0))
+        .sum();
+    let sum = (format!("{total:.1}"), true);
+    charts_on_every_surface(
+        "labels",
+        &[&stacks, &columns, &bubbles],
+        |name, document| {
+            assert!(texts_of(document, &stacks).contains(&sum), "{name}");
+        },
+    );
+}
+
+/// B-123 AC-18 to AC-20 (T128, T130): the lines to the labels of a
+/// pie, the title in the hole of a donut and the radar, on a page, a sheet
+/// and a slide.
+#[test]
+fn b123_pies_donuts_and_radars_are_drawn_on_every_surface() {
+    use desk_model::chart::{ChartKind, LeaderLines, RadarStyle};
+    use desk_model::table::LineEnd;
+    let round = |kind, angled| {
+        let mut chart = Chart::new(kind);
+        chart.pie.series_names = true;
+        chart.pie.label_distance = 125;
+        chart.pie.leader = Some(LeaderLines {
+            angled,
+            ends: (LineEnd::Circle, LineEnd::None),
+            ..LeaderLines::default()
         });
-        assert!(written, "{name}: {sum}");
-    }
+        for style in &mut chart.series {
+            style.labels.show = true;
+        }
+        chart
+    };
+    let pie = round(ChartKind::Pie, true);
+    let mut donut = round(ChartKind::Donut, false);
+    donut.title = Some("Year".into());
+    donut.pie.title_in_middle = true;
+    let mut radar = Chart::new(ChartKind::Radar);
+    (radar.radar.style, radar.radar.extend) = (RadarStyle::Line, true);
+    radar.series[0].curved = true;
+    charts_on_every_surface("round", &[&pie, &donut, &radar], |name, document| {
+        let names = texts_of(document, &pie);
+        let first = pie.series_name(0).to_owned();
+        assert!(names.contains(&(first, false)), "{name}");
+        let title = ("Year".to_owned(), true);
+        assert!(texts_of(document, &donut).contains(&title), "{name}");
+    });
 }
 
 /// B-123 (B-123-drawing-of-charts AC-8 to AC-10), T126 and T131. The

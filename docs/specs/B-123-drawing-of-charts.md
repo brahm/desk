@@ -61,10 +61,21 @@ The labels:
   room. The name of its series can be at the foot of each bar.
 - AC-17. The value axis of a chart in 3D is at its left or at its right.
 
+The pie, the donut and the radar:
+
+- AC-18. When the labels of a pie or a donut are outside it, a line can lead from each
+  slice to its label. The line is straight, or has an elbow and ends in one of two
+  columns of labels. It has a kind, a colour, a width and two ends. The pie gets
+  smaller, so that no label leaves the frame.
+- AC-19. The title of a donut is over it or in its hole.
+- AC-20. A series of a radar chart is an area, a line or both, and the line is straight
+  or curved. The chart turns by an angle. The radial lines can go past the edge of the grid,
+  the names of the categories have a distance from it, and both axes have tick marks.
+
 ## Decided on the record
 
-What no guide says is in D-244 for the lines, in D-245 for the fills and the shadows, and
-in D-246 for the labels.
+What no guide says is in D-244 for the lines, in D-245 for the fills and the shadows, in
+D-246 for the labels, and in D-247 for the pie, the donut and the radar.
 
 ## Not here
 
