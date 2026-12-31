@@ -139,7 +139,7 @@ W124	pages	Done	W4	SF-20	Canvas	13	0	0	0	refactor	It works on a page, which serv
 W125	pages	Done	done	SF-20	Canvas	203	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Layers, group, lock
 W126	pages	Done	done	SF-20	Canvas	42	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Resize, rotate, flip
 W127	pages	Done	done	SF-46	Table	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Insert table
-W128	pages	Done	done	SF-47	Table	168	2	3	0	adjust	Differ or are absent: PS-2238 Delete Row (on); PS-2239 Delete Column (on).	B-122 B-133	Rows, columns, headers, footers, repeat header
+W128	pages	Done	done	SF-47	Table	168	2	3	0	adjust	Differ or are absent: PS-2238 Delete Row (on); PS-2239 Delete Column (on).	B-133 B-161	Rows, columns, headers, footers, repeat header
 W129	pages	Done	C4	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Convert text to table
 W130	pages	Done	done	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Create a table from cells
 W131	pages	Done	W1	SF-47	Table	18	0	0	0	review	The inventory asks for a second look: the survey of Pages 16.0 found Unmerge without a control (B-122).	B-172	Merge and split cells
@@ -232,7 +232,7 @@ T071	numbers	Done	C4	SF-46	Table	3	0	0	0	reusable	Every row of the survey that c
 T072	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. The table styles, the lines and the fills are one code for the three apps (B-122). The pane and the engine know nothing of the page. The Table popover and the last commands of tables come in parts 8 and 9 of C4.	B-122	Move objects when the table grows
 T073	numbers	Done	C4	SF-46	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Copy a table between apps
 T074	numbers	Done	C4	SF-48	Table	73	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Type and edit in cells
-T075	numbers	Done	C4	SF-48	Table	5	0	2	0	review	Not run on screen: NS-1620 Select the next cell or, if the last cell of a row is selected, add a ; NS-1621 Select the previous cell.	B-143	Return key moves to the next cell
+T075	numbers	Done	C4	SF-48	Table	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Return key moves to the next cell
 T076	numbers	Done	C4	SF-48	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Autocomplete with the values of the column
 T078	numbers	Done	C4	SF-47	Table	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Autofill
 T079	numbers	Done	C4	SF-09	Commands	25	0	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Copy, move, paste values
@@ -258,8 +258,8 @@ T106	numbers	Done	C4	SF-54	Table	348	0	0	4	reusable	Every row of the survey that
 T107	numbers	Done	C4	SF-54	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Spilling arrays
 T108	numbers	Done	C4	SF-53	Table	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	References to another table and sheet, header names, absolute references
 T109	numbers	Done	C4	SF-53	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Error indication
-T110	numbers	Started	T2	SF-67	Tables and Slides	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-143 B-159 B-160 B-161	Warning for a formula that points to an empty cell
-T111	numbers	Partial	T2	SF-67	Tables and Slides	0	0	1	0	review	Not run on screen: NS-1685 View > Show Formula List: a pane under the sheet with Find & Replace… .	B-143	Formula List
+T110	numbers	Started	T2	SF-67	Tables and Slides	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-159 B-160 B-161	Warning for a formula that points to an empty cell
+T111	numbers	Partial	T2	SF-67	Tables and Slides	0	0	0	1	review	No row of the survey cites it as seen to work.	-	Formula List
 T114	numbers	Done	C4	SF-53	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Use the editor as a calculator
 T115	numbers	Done	C4	SF-54	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Function help
 T116	numbers	Started	C5	SF-55	Chart	1	0	0	26	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-133	Types
