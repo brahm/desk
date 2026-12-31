@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Give the text of each part of a chart its own look (T121, GRF-08) (#710)
+
+##### What this changes
+
+The text of a chart, or of one of its parts, has a look of its own, in the three apps.
+
+- Chart Font has a row each for the family, the type, the size, the style and the color. The style has bold, italic, underline and strikethrough.
+- Text Of also lists the Summary Labels of a stack that shows its sums.
+- The text of a part can have a background and a shadow. The page draws them and the file keeps them. Their rows come with the tabs of each part.
+- The page drew every part in the font of the whole chart. Each part is now in its own font.
+- A new color or size took the bold of the title away. The title now stays bold.
+
+##### Inventory rows and decisions
+
+- T121, S132 and GRF-08 gain tests that cite them. NS-0449, KS-0410 and PS-0554 of the surveys now say same.
+
+##### Decisions assumed
+
+- D-260: the background is behind the letters and 2 points past them on each side. Other programs get the background of the title, and not that of the other parts.
+
+##### How it was tested
+
+- A test on a page, a sheet and a slide compares the pictures of a chart with seven looks of its title. Others write and read the three formats of Desk, and use the rows of Chart Font on each surface.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. The file gains fields that an older one does not have, and those read as before. A chart whose part had a font of its own now shows it.
+
+##### Left undone
+
+- The rows of the background and the shadow of the title and of the legend, and their selection with a click, are the next piece of part 5 of phase C5 (B-123). Those of the labels and the lines come after it.
+
+##### Records updated
+
+- The decisions, the specification of the panes, the page of the extensions of ODF, the surveys, both manuals and the list of the validated code.
+
 #### Choose a series or a slice of a chart with a click (T126, T128, GRF-15) (#709)
 
 ##### What this changes
