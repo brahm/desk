@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Keep a turned object turned while its text is typed in (B-339) (#690)
+
+##### What this changes
+
+A turned object stays turned while its text is typed in, as in Pages and Keynote 16.0. Before, Desk stood it upright until the cursor left.
+
+- The cursor, the selection and the invisible characters turn with the text. So do the marks of spelling, of comments and of changes.
+- A click finds the letter under it, and the arrow keys go as the text reads.
+- The marks of comments and changes turn on paper and in the PDF too.
+- Vertical text uses the same code, which now takes any angle.
+
+##### Inventory rows and decisions
+
+- B-339 closes. B-169 AC-4 says it.
+
+##### Decisions assumed
+
+- D-243 takes the place of D-172. The rulers show no measures of a text that is turned.
+
+##### How it was tested
+
+- A test turns a text box by a quarter and by 30 degrees on a page, a sheet and a slide. It checks the cursor, a click, the arrow keys, the selection, the invisible characters and a double click, and the tint of a comment on paper.
+- A picture of a box turned by 30 degrees shows the selection and the marks of spelling over the letters.
+- The tests of vertical text and of objects in groups pass.
+- The unit and widget tests of the workspace pass with this change and the ones before it. So do the UI scenarios of tables, narrow windows and window menus. The fuzz targets build.
+
+##### Risk of merging
+
+- Medium. The marks of all text are drawn by code that changed. Text that is not turned takes the path it took.
+
+##### Left undone
+
+- The cells of a table in a turned group are still not selected. What iWork does there waits for a reading on the Mac (B-161, phase C4).
+
+##### Records updated
+
+- The specification B-169-text-on-every-surface, the backlog and D-243.
+
 #### Say what Numbers 16.0 does in the matrix of tables (B-141) (#689)
 
 ##### What this changes
