@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Give Chart Colors its sets of colors, gradients and textures (T126) (#707)
+
+##### What this changes
+
+Chart Colors was a list with five names. It is now a row with a picture of the colors of the chart and a button that opens 24 sets. It is the same in the three apps.
+
+- There are 12 sets of colors in two pages, 6 of gradients and 6 of textures. The set that the chart has is marked.
+- The chart shows a set while the pointer is over it. The document does not change until a click takes the set.
+- Lines in 2D have no Chart Colors, as in iWork.
+- The Style tab of one series has its opacity, which iWork '09 has.
+
+##### Inventory rows and decisions
+
+- T126 goes on. The click on a series, and a fill dragged onto one as in iWork '09, are part 5 of phase C5.
+- Four rows of the surveys now say same with a test (NS-0450, NS-0489, KS-0411, PS-0555), and PS-1481 follows a decision.
+
+##### Decisions assumed
+
+- D-257: the sets are of Desk, made from the palette of GNOME and from its own textures, as those of Apple cannot be copied (D-011). iWork has 66 sets and Desk 24.
+
+##### How it was tested
+
+- A test on a page, a sheet and a slide opens the popover. It moves the pointer over sets of each part and takes two of them.
+- It checks that the document stays the same under the pointer, and that a click is one step of the history.
+- A test changes the opacity of one series of several kinds.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. The file of a document does not change.
+
+##### Left undone
+
+- A fill of Chart Colors dragged onto one series, as in iWork '09, is part 5 of phase C5 (B-123).
+
+##### Records updated
+
+- The decisions, the specification of the panes, the surveys, the inventory, the plan of the phase, the table of components, the mockup of the Style tab, both manuals, the translations in 39 languages and the list of the validated code.
+
 #### Give one series or slice of a chart its Style tab (T126, S132) (#706)
 
 ##### What this changes

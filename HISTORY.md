@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Give Chart Colors its sets of colors, gradients and textures (T126) (#707)
 * Give one series or slice of a chart its Style tab (T126, S132) (#706)
 * Give a pie its Wedges tab and a donut its Segments tab (T122, T128, T130) (#705)
 * Give the Series tab all the series of a chart or one of them (T122, T123, T124) (#704)
