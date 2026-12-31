@@ -55,7 +55,7 @@ The labels:
   radar charts have the same places, and the points of an area have labels too.
 - AC-15. A value label or an error bar that would cover another can be left out. A new chart
   does so, and one of an older file shows them all, as before. Error bars are in every
-  chart in 2D but a pie, a donut, a radar and a stack of areas.
+  chart in 2D but a pie, a donut and a radar.
 - AC-16. The labels of the categories show at each category, at every few of them, or at
   as many as have room, with the last one or not. A new chart shows those that have
   room. The name of its series can be at the foot of each bar.

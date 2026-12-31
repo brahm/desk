@@ -416,7 +416,7 @@ impl Looks<'_> {
                 // The mark of a point takes the color of the line.
                 g.stroke_color = g.fill_color;
             }
-            own.extend(symbol(&style, chart.kind.has_x_values() && !joined));
+            own.extend(symbol(&style));
             own.push(("chart:lines", flag(joined)));
         } else {
             let faint = chart.kind == ChartKind::Radar;
@@ -646,18 +646,17 @@ fn one_color(fill: &SeriesFill) -> Rgba {
     }
 }
 
-/// The mark of the points of a line: a circle for a point of a scatter chart
-/// that has no other and no line.
-fn symbol(style: &SeriesStyle, needed: bool) -> Attributes {
+/// The mark of the points of a line or of a scatter chart.
+fn symbol(style: &SeriesStyle) -> Attributes {
     let name = match style.symbol {
-        Symbol::None if !needed => return vec![("chart:symbol-type", "none".to_owned())],
-        Symbol::None | Symbol::Circle => "circle",
+        Symbol::None => return vec![("chart:symbol-type", "none".to_owned())],
+        Symbol::Circle => "circle",
         Symbol::Triangle => "arrow-up",
         Symbol::Square => "square",
         Symbol::Diamond => "diamond",
         Symbol::InvertedTriangle => "arrow-down",
     };
-    let size = format!("{}pt", style.symbol_size);
+    let size = format!("{}pt", style.mark_size());
     vec![
         ("chart:symbol-type", "named-symbol".to_owned()),
         ("chart:symbol-name", name.to_owned()),

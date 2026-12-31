@@ -45,10 +45,16 @@ impl Pane {
         self.groups.show(editor);
     }
 
-    /// The first widget of a type in sight.
+    /// The widgets of a type in sight.
+    pub(super) fn all<T: IsA<gtk::Widget>>(&self) -> Vec<T> {
+        let all = self.in_sight().into_iter();
+        all.filter_map(|widget| widget.downcast::<T>().ok())
+            .collect()
+    }
+
+    /// The first of them.
     pub(super) fn first<T: IsA<gtk::Widget>>(&self) -> T {
-        let mut all = self.in_sight().into_iter();
-        all.find_map(|widget| widget.downcast::<T>().ok()).unwrap()
+        self.all::<T>().remove(0)
     }
 
     /// What is in sight of the tab; of the Chart tab, only the group Chart and

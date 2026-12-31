@@ -424,6 +424,7 @@ fn scale(axis: &Axis) -> rows::Group {
         ));
         let row = controls.number(
             title,
+            None,
             NAME,
             axis.values(move |chart, _| limit(chart)),
             axis.set_values(move |axis, value| *end(axis) = Some(Num(value))),
@@ -474,10 +475,14 @@ fn value_labels(axis: &Axis) -> rows::Group {
         axis.set_values(|axis, on| axis.labels = on),
     ));
     let at = axis.at.clone();
+    let number = axis.values(|_, axis| axis.labels.then(|| axis.number.clone()));
     controls.numbers(
         &group,
-        axis.values(|_, axis| axis.labels.then(|| axis.number.clone())),
-        move |chart| Some(&mut chart.values_on_mut(at.get())?.number),
+        move |chart| number(chart).into_iter().collect(),
+        move |chart| {
+            let axis = chart.values_on_mut(at.get());
+            axis.map(|axis| &mut axis.number).into_iter().collect()
+        },
     );
     group.add(&controls.switch(
         n_("Show Minimum Value"),
@@ -717,6 +722,7 @@ fn reference(axis: &Axis, i: usize) -> rows::ExpanderRow {
     let get = look.clone();
     let value = controls.number(
         n_("Value"),
+        None,
         REFERENCE,
         move |chart| match get(chart)?.kind {
             ReferenceKind::Custom(value) => Some(value.0),

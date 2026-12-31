@@ -1237,7 +1237,7 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
                 );
                 if !chart.three_d {
                     let mut mark = style.clone();
-                    mark.symbol_size = mark.symbol_size.min(swatch as u8);
+                    mark.symbol_size = mark.mark_size().min(swatch as u8);
                     mark.shadow = false;
                     symbol(cx, &mark, style.symbol, x + swatch / 2.0, mid);
                 }
@@ -1336,6 +1336,14 @@ fn axis_extent(
 ) -> (f64, f64) {
     let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
     let nc = chart.category_count();
+    // Room for error bars.
+    let lengths = |s: usize| {
+        let style = chart.style(s);
+        let errors = shown_errors(chart, &style)?;
+        Some(stats::error_lengths(&errors.amount, &values[s]))
+    };
+    let errors: Vec<_> = (0..values.len()).map(lengths).collect();
+    let room = |s: usize, c: usize| errors[s].as_ref().map_or((0.0, 0.0), |all| all[c]);
     if chart.kind.is_stacked() {
         for c in 0..nc {
             let (mut pos, mut neg) = (0.0, 0.0);
@@ -1344,11 +1352,11 @@ fn axis_extent(
                     continue;
                 }
                 if let Some(v) = row[c] {
-                    if v >= 0.0 {
-                        pos += v;
-                    } else {
-                        neg += v;
-                    }
+                    let sum = if v >= 0.0 { &mut pos } else { &mut neg };
+                    *sum += v;
+                    let (up, down) = room(s, c);
+                    hi = hi.max(*sum + up);
+                    lo = lo.min(*sum - down);
                 }
             }
             lo = lo.min(neg);
@@ -1359,18 +1367,11 @@ fn axis_extent(
             if !series(s) {
                 continue;
             }
-            for v in row.iter().flatten() {
-                lo = lo.min(*v);
-                hi = hi.max(*v);
-            }
-            // Room for error bars.
-            let style = chart.style(s);
-            if let Some(e) = shown_errors(chart, &style) {
-                for (v, (p, m)) in row.iter().zip(stats::error_lengths(&e.amount, row)) {
-                    if let Some(v) = v {
-                        hi = hi.max(v + p);
-                        lo = lo.min(v - m);
-                    }
+            for (c, v) in row.iter().enumerate() {
+                if let Some(v) = v {
+                    let (up, down) = room(s, c);
+                    hi = hi.max(v + up);
+                    lo = lo.min(v - down);
                 }
             }
         }
@@ -1683,10 +1684,9 @@ fn line_of(style: &SeriesStyle) -> (f32, Rgba, Vec<f32>) {
     (width, style.color(), style.line_style.dashes(width))
 }
 
-/// The mark of a point of a series, which is `kind` for a scatter chart that
-/// says none.
+/// The mark of a point of a series, which an area has apart.
 fn symbol(cx: &mut Ctx<'_>, style: &SeriesStyle, kind: Symbol, x: f32, y: f32) {
-    let size = f32::from(style.symbol_size);
+    let size = f32::from(style.mark_size());
     let color = style.point_color.unwrap_or(style.color());
     let r = size / 2.0;
     let path = match kind {
@@ -2584,8 +2584,12 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             category: None,
                             rect: (minx, miny, maxx - minx, maxy - miny),
                         });
+                        for (x, y) in top.iter().filter(|_| !chart.three_d) {
+                            symbol(cx, &style, style.area_symbol, *x, *y);
+                        }
                         for (c, v) in &pts {
-                            let end = (*v, errors.get(*c));
+                            let under = if stacked_area { area_base[*c] } else { 0.0 };
+                            let end = (under + v, errors.get(*c));
                             error_bar(cx, &style, end, r, &pos, cat_center(*c), horizontal);
                         }
                         if style.labels.show {
@@ -3250,11 +3254,6 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 style.cast(),
             );
         }
-        let symbol_kind = if style.symbol == Symbol::None {
-            Symbol::Circle
-        } else {
-            style.symbol
-        };
         // The larger bubbles first, so that the smaller stay in sight.
         let mut order: Vec<usize> = (0..xy.len()).collect();
         if bubble {
@@ -3299,7 +3298,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     rect: (x - r, y - r, 2.0 * r, 2.0 * r),
                 });
             } else {
-                symbol(cx, &style, symbol_kind, x, y);
+                symbol(cx, &style, style.symbol, x, y);
                 cx.out.hits.push(Hit {
                     series: p,
                     category: Some(pts[i].3),
@@ -5399,6 +5398,45 @@ mod tests {
         assert_eq!(outlined(&chart, TEAL)[0].1, [1.0, 1.0]);
     }
 
+    #[test]
+    fn t126_an_area_has_its_own_symbols_and_a_point_can_have_none() {
+        // C5-chart-panes AC-26. T126.
+        let squares = |chart: &Chart, size: f32| {
+            let square = |mark: &&Mark| match mark {
+                Mark::Shape { path, .. } => {
+                    let all = points(path);
+                    all.len() == 4 && (all[1].0 - all[0].0 - size).abs() < 0.01
+                }
+                _ => false,
+            };
+            drawn(chart).iter().filter(square).count()
+        };
+        for kind in [ChartKind::Area, ChartKind::StackedArea] {
+            let mut chart = Chart::new(kind);
+            chart.legend = false;
+            // That of its lines is not of its areas.
+            chart.series[0].symbol = Symbol::Square;
+            chart.series[0].symbol_size = 11;
+            assert_eq!(squares(&chart, 11.0), 0, "{kind:?}");
+            chart.series[0].area_symbol = Symbol::Square;
+            assert_eq!(squares(&chart, 11.0), 4, "{kind:?}");
+            chart.three_d = true;
+            assert_eq!(squares(&chart, 11.0), 0, "{kind:?}");
+        }
+        let mut chart = Chart::new(ChartKind::Scatter);
+        chart.legend = false;
+        let look = &mut chart.series[1];
+        (look.symbol, look.symbol_size) = (Symbol::Square, 0);
+        assert_eq!(squares(&chart, 6.0), 4);
+        // An automatic size goes with the line.
+        chart.series[1].line_width = 4_000;
+        assert_eq!(squares(&chart, 12.0), 4);
+        chart.series[1].symbol = Symbol::None;
+        let all = drawn(&chart).len();
+        chart.series[1].symbol = Symbol::Circle;
+        assert_eq!(drawn(&chart).len(), all + 4);
+    }
+
     fn drawn(chart: &Chart) -> Vec<Mark> {
         draw(chart, 300.0, 200.0, &rough_width, &comma()).marks
     }
@@ -5757,12 +5795,25 @@ mod tests {
             line: look(RED),
             ..ErrorBars::new(ErrorAmount::Fixed(Num(4.0)))
         });
-        let bars = ruled(&chart, RED);
-        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
-        for (c, bar) in bars.iter().enumerate() {
-            let ys = points(&bar.0);
-            let middle = (ys[0].1 + ys[1].1) / 2.0;
-            assert!((middle - hit(&d, 1, c).1).abs() < 0.01, "{c}");
+        // The axis has room for a long one, that the data does not reach.
+        for far in [4.0, 400.0] {
+            chart.set_kind(ChartKind::StackedColumn, "");
+            chart.series[1].errors.as_mut().unwrap().amount = ErrorAmount::Fixed(Num(far));
+            let bars = ruled(&chart, RED);
+            let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
+            assert_eq!(bars.len(), chart.category_count());
+            for (c, bar) in bars.iter().enumerate() {
+                let ys = points(&bar.0);
+                let middle = (ys[0].1 + ys[1].1) / 2.0;
+                assert!((middle - hit(&d, 1, c).1).abs() < 0.01, "{far} {c}");
+            }
+            // A stack of areas has the same ones (PS-1525).
+            chart.set_kind(ChartKind::StackedArea, "");
+            let ends = |all: &[Ruled]| -> Vec<Vec<f32>> {
+                let all = all.iter().map(|bar| points(&bar.0));
+                all.map(|bar| bar.iter().map(|at| at.1).collect()).collect()
+            };
+            assert_eq!(ends(&ruled(&chart, RED)), ends(&bars), "{far}");
         }
     }
 
@@ -6242,8 +6293,8 @@ mod tests {
                     matches!(m, Mark::Shape { path, fill: Some(_), .. }
                         if path.iter().any(|op| matches!(op, PathOp::Curve(..))))
                 });
-            let points = matches!(kind, ChartKind::Scatter | ChartKind::Bubble);
-            assert_eq!(curved, kind.has_bars() || points, "{kind:?}");
+            let bubble = kind == ChartKind::Bubble;
+            assert_eq!(curved, kind.has_bars() || bubble, "{kind:?}");
         }
     }
 

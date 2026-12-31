@@ -127,10 +127,11 @@ impl ChartKind {
         matches!(self, Self::Bar | Self::StackedBar)
     }
 
-    /// Whether the kind takes error bars: those of values along an axis, but
-    /// not a stack of areas (GRF-13).
+    /// Whether the kind takes error bars: those of values along an axis
+    /// (GRF-13). The guide does not name a stack of areas, and Pages shows
+    /// them for it (PS-1525).
     pub fn has_error_bars(self) -> bool {
-        !self.is_round() && !matches!(self, Self::Radar | Self::StackedArea)
+        !self.is_round() && self != Self::Radar
     }
 
     /// Whether the kind takes trendlines (GRF-14): those that take error
@@ -945,7 +946,11 @@ pub struct SeriesStyle {
     pub shadow_look: Shadow,
     /// The mark of its points.
     pub symbol: Symbol,
-    /// The size of the mark, in points.
+    /// The mark of its points where it is drawn as an area. It is apart from
+    /// that of a line, so that the areas of an older file still have none.
+    #[serde(default)]
+    pub area_symbol: Symbol,
+    /// The size of the mark, in points; 0 for one that goes with the line.
     pub symbol_size: u8,
     /// The outline of the mark, if it has one.
     #[serde(default = "symbol_stroke")]
@@ -997,6 +1002,7 @@ impl SeriesStyle {
             shadow: false,
             shadow_look: DEFAULT_SHADOW,
             symbol: Symbol::Circle,
+            area_symbol: Symbol::None,
             symbol_size: 6,
             symbol_stroke: symbol_stroke(),
             curved: false,
@@ -1024,6 +1030,15 @@ impl SeriesStyle {
     /// The shadow it casts, if any.
     pub fn cast(&self) -> Option<Shadow> {
         self.shadow.then_some(self.shadow_look)
+    }
+
+    /// How large its marks are, in points: three times its line, but no less
+    /// than those of a new chart, when they go with it.
+    pub fn mark_size(&self) -> u8 {
+        match self.symbol_size {
+            0 => (self.line_width.saturating_mul(3) / 1000).clamp(6, 72) as u8,
+            size => size,
+        }
     }
 
     /// The main color of the fill.
@@ -2301,6 +2316,7 @@ impl Chart {
             s.shadow = fresh.shadow;
             s.shadow_look = fresh.shadow_look;
             s.symbol = fresh.symbol;
+            s.area_symbol = fresh.area_symbol;
             s.symbol_size = fresh.symbol_size;
             s.symbol_stroke = fresh.symbol_stroke;
             s.line_style = fresh.line_style;
@@ -2647,6 +2663,7 @@ mod tests {
                 "stroke_style",
                 "shadow_look",
                 "symbol_stroke",
+                "area_symbol",
                 "x_errors",
                 "ends",
                 "width",

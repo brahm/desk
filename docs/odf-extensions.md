@@ -465,6 +465,8 @@ which other programs draw solid.
   them: those of the categories, and the name and the values of each series (T117). The data
   beside it are what the cells had when the file was saved, for an older Desk and for other
   programs. The standard names of those cells in the chart object come with B-357.
+- Symbols: a series has the symbol of its line or its points, and `area_symbol` for that of
+  an area, which is None in an older file. A size of 0 is the automatic one (T126, D-254).
 - Versioning: a field added to the model is read as its default from
   an older file. A field removed or changed in meaning gets a new
   attribute name (rule 6).

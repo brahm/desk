@@ -437,7 +437,7 @@ O Desk Writer desenha gráficos de colunas, barras, linhas, áreas, pizza, rosca
 
 - *Gráfico*: o estilo, o título, a legenda e as cores, o fundo, a borda e a sombra. As barras têm espaços e cantos arredondados, o radar tem a forma da grade, e um gráfico 3D tem a luz, a profundidade e o ângulo.
 - *Eixo*: os botões do topo escolhem o eixo. Cada um tem o nome, a linha, a escala com o mínimo e o máximo, o formato e o ângulo dos rótulos, as linhas de grade e as marcas. *Adicionar linha de referência* marca a média, a mediana, o mínimo, o máximo ou um valor seu.
-- *Séries*: os rótulos dos valores, as barras de erro e as linhas de tendência de cada série.
+- *Séries*: a lista do topo escolhe uma série, ou todas. Elas têm rótulos dos valores com o formato e o lugar, as somas de uma pilha, símbolos, linhas que unem os pontos, linhas de tendência e barras de erro. Uma linha diz *Valores diferentes* enquanto as séries diferem, e um valor novo vale para todas.
 
 ## Mala direta
 

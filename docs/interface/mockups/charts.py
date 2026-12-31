@@ -556,7 +556,8 @@ def series_pane(how='column', which='All Series', opened=False):
     if how == 'bubble':
         out.append(('Bubble Labels', '', [switch('Show Series Names'), switch('Values', True), combo('Value Shown', 'Size'),
                                           *format_rows(), combo('Position', 'Middle')]))
-        out.append(('Bubble Data', '', [combo('Size Values As', 'Bubble Area'), switch('Show Negative Bubbles')]))
+        out.append(('Bubble Data', '', [combo('Size Values As', 'Bubble Area'), switch('Show Negative Bubbles'),
+                                        spin('Bubble Size', '%', 100)]))
     else:
         labels = [switch('Show Series Names'), switch('Values', True), combo('Value Shown', 'Y')] if how == 'scatter' else \
             [switch('Value Labels', opened)]
@@ -566,7 +567,9 @@ def series_pane(how='column', which='All Series', opened=False):
     if stacked:
         out.append(('Summary Labels', '', [switch('Summary Labels', True), *format_rows(), spin('Offset', 'pt', 0)]))
     if how in ('line', 'scatter', 'area', 'stacked-area', 'radar'):
-        rows = [combo('Data Symbol', 'Circle'), spin('Symbol Size', 'pt', 7)]
+        # An area has none at first, and what has none has no size of it.
+        area = how in ('area', 'stacked-area')
+        rows = [combo('Data Symbol', 'None')] if area else [combo('Data Symbol', 'Circle'), spin('Symbol Size', 'pt', 7)]
         out.append(('Data Symbols', '', rows))
     if how in ('line', 'scatter', 'radar'):
         out.append(('Connection Lines', '', [combo('Connection Lines', 'No Line' if how == 'scatter' else 'Straight')]))
@@ -625,7 +628,7 @@ def scene(tabs, drawn, **pane):
 USUAL = ('chart', 'axis', 'series', 'arrange')
 SHOWS = {
     'column': scene(USUAL, picture(), chart=chart_pane, axis=value_axis, series=series_pane),
-    'large': scene(USUAL, picture('scatter'), chart=lambda: chart_pane('scatter', large=True)),
+    'large': scene(USUAL, picture('line'), chart=lambda: chart_pane('line', large=True)),
     'category': scene(USUAL, picture(), axis=category_axis),
     'line': scene(USUAL, picture('line'), chart=lambda: chart_pane('line'), series=lambda: series_pane('line', opened=True)),
     'stacked': scene(USUAL, picture('stacked-column'), series=lambda: series_pane('stacked-column', opened=True)),
