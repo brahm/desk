@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Give a chart its look in other programs, and a pie its slices (B-352) (#698)
+
+##### What this changes
+
+A chart of Desk looks in LibreOffice as it does in Desk, as far as ODF has a place for its look. Before, it had its data and one color for each series, on a gray plot.
+
+- The axes go with their titles, tick marks, gridlines and numbers, and the plot with its background and border.
+- The series go with their fills, lines, marks, labels, error bars and trendlines.
+- A pie and a donut showed the wrong data there, and now show the slices of Desk. Desk also reads the slices of a pie from another program.
+- The CI now validates the chart objects of the files against the schema of ODF too.
+
+##### Inventory rows and decisions
+
+- B-352 is done: AC-24 of the specification B-123.
+- B-354 is new, for phase C6: error bars with an amount for each point, the sizes of bubbles and pictures as fills, in the object that other programs read.
+- B-355 is new, for phase C6: Desk reads the look of a chart from the files of other programs.
+
+##### Decisions assumed
+
+- D-249: how each part goes to ODF, and which parts stay in Desk alone. They are shadows, reference lines, sums of stacks, lights, rounded corners and leader lines.
+
+##### How it was tested
+
+- Three tests look at the axes, the series and the slices in the chart object, and read a pie back.
+- The schema of ODF 1.3 accepts the objects of every kind of chart, in 2D and in 3D.
+- LibreOffice 24.2 drew each kind, and the pictures were compared with those of Desk. Three differences are left. It starts lines and areas at the edge of the plot, puts trendlines in the legend and draws no marks on a filled radar.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, the build of the fuzz targets and clippy of Rust 1.101 pass. They ran before the last edit, which only wrapped a comment.
+
+##### Risk of merging
+
+- Low. Desk itself still reads a chart from its own data in the file, which did not change.
+
+##### Left undone
+
+- B-354 and B-355 go to phase C6.
+
+##### Records updated
+
+- The specification B-123-drawing-of-charts, the backlog, D-249 and the extensions of ODF.
+
 #### Set the series of a chart in 3D apart, and place its legend (B-123) (#697)
 
 ##### What this changes

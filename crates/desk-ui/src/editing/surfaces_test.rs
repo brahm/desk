@@ -1442,6 +1442,79 @@ fn b277_a_search_finds_and_replaces_the_text_inside_a_group() {
     });
 }
 
+/// T173, S163 (B-318, B-169 AC-37): a search goes through the titles that a
+/// chart shows, and replaces them.
+#[test]
+fn t173_s163_a_search_goes_through_the_titles_of_a_chart() {
+    use desk_model::chart::{ChartKind, ChartTitle};
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.insert_chart(ChartKind::TwoAxis);
+            let chart = last(editor);
+            editor.change_chart("Titles", |chart| {
+                chart.set_title(ChartTitle::Chart, "Cost, fixed cost");
+                chart.set_title(ChartTitle::CategoryAxis, "Months of cost");
+                chart.set_title(ChartTitle::SecondAxis, "Cost");
+            });
+            editor.select_objects(Vec::new());
+            let query = desk_model::Query::new("cost");
+            let found = |title, range| Match::Chart {
+                chart,
+                title,
+                range,
+            };
+            let expected = [
+                found(ChartTitle::Chart, 0..4),
+                found(ChartTitle::Chart, 12..16),
+                found(ChartTitle::CategoryAxis, 10..14),
+                found(ChartTitle::SecondAxis, 0..4),
+            ];
+            let hits = editor.find(&query);
+            let whats: Vec<_> = hits.iter().map(|hit| hit.what.clone()).collect();
+            assert_eq!(whats, expected, "on a {surface}");
+            let name = editor.holder_name(&expected[0]);
+            assert_eq!(name.as_deref(), Some("Chart, title"));
+            let name = editor.holder_name(&expected[3]);
+            assert_eq!(name.as_deref(), Some("Chart, axis title"));
+            assert_eq!(editor.text_of(&expected[2]), "Months of cost");
+            // Each match selects its chart, and Find Next goes on after it.
+            let search = crate::find::Search::default();
+            *search.query.borrow_mut() = query.clone();
+            editor.select_found(&hits[0]);
+            assert_eq!(editor.selected_objects(), [chart], "on a {surface}");
+            assert!(crate::find::find_next(editor, &search, false));
+            assert_eq!(editor.search_place().0, hits[1].start, "on a {surface}");
+            let title = |title| {
+                let chart = editor.selected_chart().unwrap();
+                chart.title_of(title).map(str::to_owned)
+            };
+            changes(editor, &format!("Replace on a {surface}"), || {
+                editor.replace_found(&hits[1], "price");
+            });
+            editor.select_objects(vec![chart]);
+            assert_eq!(
+                title(ChartTitle::Chart).as_deref(),
+                Some("Cost, fixed price")
+            );
+            // A title with nothing left in it is off.
+            assert_eq!(editor.replace_all(&query, ""), 3, "on a {surface}");
+            editor.select_objects(vec![chart]);
+            assert_eq!(title(ChartTitle::Chart).as_deref(), Some(", fixed price"));
+            assert_eq!(title(ChartTitle::SecondAxis), None);
+            editor.undo();
+            assert_eq!(editor.find(&query).len(), 3, "one step on a {surface}");
+            // A chart without axes does not show their titles.
+            editor.select_objects(vec![chart]);
+            editor.change_chart("Chart Type", |chart| chart.kind = ChartKind::Pie);
+            assert_eq!(editor.find(&query).len(), 1, "on a {surface}");
+            // A locked one is found and not replaced.
+            editor.lock_objects(true);
+            assert_eq!(editor.find(&query).len(), 1, "on a {surface}");
+            assert_eq!(editor.replace_all(&query, "price"), 0, "on a {surface}");
+        });
+    });
+}
+
 /// T173, S163 (B-169 AC-19 to AC-21): a search goes through the cells by
 /// what they show, the comments and the notes, and replaces what can be
 /// typed in.

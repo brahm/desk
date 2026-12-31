@@ -5259,7 +5259,7 @@ impl DocumentWindow {
                     self.comments.show_current(Some(*id));
                 }
             }
-            Match::Text(_) | Match::Cell { .. } => {}
+            Match::Text(_) | Match::Cell { .. } | Match::Chart { .. } => {}
         }
     }
 

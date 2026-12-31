@@ -886,6 +886,7 @@ impl SearchSidebar {
         for (_, hit) in &found {
             let (Match::Text(desk_model::Found { range, .. })
             | Match::Cell { range, .. }
+            | Match::Chart { range, .. }
             | Match::Notes { range, .. }
             | Match::Comment { range, .. }) = &hit.what;
             let (words, around) = excerpt(&editor.text_of(&hit.what), range.clone());

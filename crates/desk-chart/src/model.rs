@@ -1598,6 +1598,29 @@ pub enum ChartPart {
     Summary,
 }
 
+/// A title that a person writes in a chart.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ChartTitle {
+    /// That of the chart.
+    Chart,
+    /// That of the category axis, or of the x axis of a scatter chart.
+    CategoryAxis,
+    /// That of the value axis.
+    ValueAxis,
+    /// That of the second value axis of a 2-axis chart.
+    SecondAxis,
+}
+
+impl ChartTitle {
+    /// All of them, in the order that a search goes through them.
+    pub const ALL: [Self; 4] = [
+        Self::Chart,
+        Self::CategoryAxis,
+        Self::ValueAxis,
+        Self::SecondAxis,
+    ];
+}
+
 /// The text of the parts of a chart formatted apart from the rest
 /// (B-013); none for a part in the text of the chart.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
@@ -1895,6 +1918,34 @@ impl Chart {
         for text in sums.chain(labels) {
             scale(text);
         }
+    }
+
+    /// A title that the chart shows; none for one that is off, or that its
+    /// kind does not draw.
+    pub fn title_of(&self, title: ChartTitle) -> Option<&str> {
+        let axes = !self.kind.is_round() && self.kind != ChartKind::Radar;
+        let own = match title {
+            ChartTitle::Chart => &self.title,
+            _ if !axes => return None,
+            ChartTitle::CategoryAxis if self.kind.has_x_values() => &self.x_axis.title,
+            ChartTitle::CategoryAxis => &self.category_axis.title,
+            ChartTitle::ValueAxis => &self.value_axis.title,
+            ChartTitle::SecondAxis if self.kind != ChartKind::TwoAxis => return None,
+            ChartTitle::SecondAxis => &self.value_axis2.title,
+        };
+        own.as_deref()
+    }
+
+    /// Writes a title; an empty one is off.
+    pub fn set_title(&mut self, title: ChartTitle, text: &str) {
+        let own = match title {
+            ChartTitle::Chart => &mut self.title,
+            ChartTitle::CategoryAxis if self.kind.has_x_values() => &mut self.x_axis.title,
+            ChartTitle::CategoryAxis => &mut self.category_axis.title,
+            ChartTitle::ValueAxis => &mut self.value_axis.title,
+            ChartTitle::SecondAxis => &mut self.value_axis2.title,
+        };
+        *own = (!text.is_empty()).then(|| text.to_owned());
     }
 
     /// Whether the title is bold: by default it is, as Pages draws it;

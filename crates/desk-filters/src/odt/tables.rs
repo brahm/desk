@@ -9,7 +9,7 @@
 //! is an object of its own in the package, an `office:chart` with its
 //! data, and Desk keeps all of it in `desk:chart`.
 
-use desk_chart::{BarShape, Chart, ChartData, ChartKind, RadarStyle, Scale};
+use desk_chart::{BarShape, Chart, ChartData, ChartKind, ChartTitle, RadarStyle, Scale};
 use desk_model::{
     Alignment, CharAttrs, CharFormat, Document, ImageFill, NodeId, Paragraph, Picture, RichText,
 };
@@ -909,11 +909,8 @@ pub(crate) fn export_chart(
         stacked: chart.kind.is_stacked(),
         percentage: chart.kind.is_stacked() && chart.value_axis.scale == Scale::Percent,
         three_d: chart.three_d,
-        x_title: match chart.kind.has_x_values() {
-            true => chart.x_axis.title.clone(),
-            false => chart.category_axis.title.clone(),
-        },
-        y_title: chart.value_axis.title.clone(),
+        x_title: chart.title_of(ChartTitle::CategoryAxis).map(str::to_owned),
+        y_title: chart.title_of(ChartTitle::ValueAxis).map(str::to_owned),
         cylinder: chart.three_d
             && chart.kind.has_bars()
             && chart.scene.bar_shape == BarShape::Cylinder,

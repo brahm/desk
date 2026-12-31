@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Give a chart its look in other programs, and a pie its slices (B-352) (#698)
 * Set the series of a chart in 3D apart, and place its legend (B-123) (#697)
 * Lead from the slices of a pie to their labels, and turn a radar (B-123) (#696)
 * Write the numbers of a chart in the formats of cells (B-123) (#695)

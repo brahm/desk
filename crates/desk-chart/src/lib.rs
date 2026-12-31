@@ -17,10 +17,10 @@ pub use draw::{
 };
 pub use model::{
     AxisSide, BarShape, CategoryAxis, Chart, ChartData, ChartKind, ChartLine, ChartPart, ChartText,
-    Collection, DEFAULT_SHADOW, DataLink, DataSetName, ErrorAmount, ErrorBars, ErrorDirection,
-    Interactive, LabelPosition, LeaderLines, LegendLook, Lighting, NumberStyle, PieOptions,
-    PointPlace, PointValue, RadarOptions, RadarStyle, ReferenceKind, ReferenceLine, Scale, Scene,
-    SeriesFill, SeriesKind, SeriesStyle, SummaryLabels, Symbol, Texture, TickPlace, TrendKind,
-    Trendline, ValueAxis, ValueLabels, darker, lighter,
+    ChartTitle, Collection, DEFAULT_SHADOW, DataLink, DataSetName, ErrorAmount, ErrorBars,
+    ErrorDirection, Interactive, LabelPosition, LeaderLines, LegendLook, Lighting, NumberStyle,
+    PieOptions, PointPlace, PointValue, RadarOptions, RadarStyle, ReferenceKind, ReferenceLine,
+    Scale, Scene, SeriesFill, SeriesKind, SeriesStyle, SummaryLabels, Symbol, Texture, TickPlace,
+    TrendKind, Trendline, ValueAxis, ValueLabels, darker, lighter,
 };
 pub use stats::{Fit, error_lengths, fit, moving_average};
