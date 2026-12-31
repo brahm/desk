@@ -35,6 +35,7 @@ use crate::numbers;
 use crate::sections;
 
 mod changes;
+mod chart_looks;
 mod comments;
 mod data_styles;
 mod links;

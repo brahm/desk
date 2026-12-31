@@ -6,7 +6,10 @@
 
 use std::sync::Arc;
 
-use desk_chart::{Chart, ChartKind};
+use desk_chart::{
+    AxisSide, Chart, ChartKind, ErrorAmount, ErrorBars, RadarStyle, Scale, SeriesFill, SeriesStyle,
+    Symbol, TickPlace, TrendKind, Trendline,
+};
 use desk_filters::{read_odt, write_odt};
 use desk_model::{Anchor, Document, Editor, Frame, Object, ObjectKind};
 use desk_odf as odf;
@@ -336,9 +339,15 @@ fn w141_other_programs_read_donuts_radars_and_bubbles() {
     assert_eq!(odf_chart.class, "ring");
     assert_eq!(chart.kind, ChartKind::Donut);
     let (odf_chart, chart) = as_others_read(&chart_document(Chart::new(ChartKind::Radar)));
-    assert_eq!(odf_chart.class, "radar");
+    assert_eq!(odf_chart.class, "filled-radar");
     assert_eq!(chart.kind, ChartKind::Radar);
+    assert_eq!(chart.radar.style, RadarStyle::Area);
     assert_eq!(chart.value(1, 3), Some(58.0));
+    let mut lines = Chart::new(ChartKind::Radar);
+    lines.radar.style = RadarStyle::Line;
+    let (odf_chart, chart) = as_others_read(&chart_document(lines));
+    assert_eq!(odf_chart.class, "radar");
+    assert_eq!(chart.radar.style, RadarStyle::Line);
     // A bubble goes as the scatter of its x and y values.
     let (odf_chart, chart) = as_others_read(&chart_document(Chart::new(ChartKind::Bubble)));
     assert_eq!(odf_chart.class, "scatter");
@@ -352,6 +361,247 @@ fn w141_other_programs_read_donuts_radars_and_bubbles() {
     let (odf_chart, _) = as_others_read(&chart_document(shared));
     assert_eq!(odf_chart.series.len(), 2);
     assert_eq!(odf_chart.series[0].x_values, odf_chart.series[1].x_values);
+}
+
+/// The chart object of a document of one chart, as it is in its file. The
+/// file goes to the validation of the CI under a name.
+fn chart_object(name: &str, chart: Chart) -> String {
+    let bytes = write_odt(&chart_document(chart)).unwrap();
+    if let Some(dir) = std::env::var_os("DESK_ODF_OUT") {
+        let file = std::path::Path::new(&dir).join(format!("chart-{name}.odt"));
+        std::fs::write(file, &bytes).unwrap();
+    }
+    let folder = &odf::read_odt(&bytes).unwrap().charts[0].0;
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
+    let folder = folder.trim_start_matches("./");
+    let content = zip.by_name(&format!("{folder}/content.xml")).unwrap();
+    std::io::read_to_string(content).unwrap()
+}
+
+/// The attributes of the first element that starts as this does.
+fn attributes<'a>(xml: &'a str, element: &str) -> &'a str {
+    let from = xml.find(element).unwrap_or_else(|| panic!("no {element}"));
+    let rest = &xml[from..];
+    &rest[..rest.find('>').unwrap()]
+}
+
+/// What the style of a name holds.
+fn style_named<'a>(xml: &'a str, name: &str) -> &'a str {
+    let start = format!("<style:style style:name=\"{name}\"");
+    let from = xml
+        .find(&start)
+        .unwrap_or_else(|| panic!("no style {name}"));
+    let rest = &xml[from..];
+    &rest[..rest.find("</style:style>").unwrap()]
+}
+
+#[track_caller]
+fn has(xml: &str, parts: &[&str]) {
+    for part in parts {
+        assert!(xml.contains(part), "no {part} in {xml}");
+    }
+}
+
+/// B-352, T121 AC-24: the axes, the gridlines and the plot.
+#[test]
+fn b_352_other_programs_draw_the_axes_of_a_chart() {
+    let mut chart = Chart::new(ChartKind::Column);
+    chart.value_axis.title = Some("Milhares".into());
+    chart.value_axis.min = Some(Num(0.0));
+    chart.value_axis.max = Some(Num(120.0));
+    chart.value_axis.steps = Some(4);
+    chart.value_axis.minor_gridlines = true;
+    chart.value_axis.minor_steps = 1;
+    chart.value_axis.number.prefix = "R$ ".into();
+    chart.category_axis.ticks = true;
+    chart.category_axis.tick_place = TickPlace::Inside;
+    chart.background = Some(CellFill::Color(Rgba::rgb(255, 250, 220)));
+    let xml = chart_object("axes", chart.clone());
+    let y = style_named(&xml, "y");
+    has(
+        y,
+        &[
+            "chart:minimum=\"0\"",
+            "chart:maximum=\"120\"",
+            "chart:interval-major=\"30\"",
+            "chart:interval-minor-divisor=\"2\"",
+            "style:data-style-name=\"N1\"",
+            &format!("chart:gap-width=\"{}\"", chart.set_gap),
+        ],
+    );
+    has(
+        &xml,
+        &["<number:text>R$ </number:text>", ">Milhares</text:p>"],
+    );
+    let x = style_named(&xml, "x");
+    has(
+        x,
+        &[
+            "chart:tick-marks-major-inner=\"true\"",
+            "chart:tick-marks-major-outer=\"false\"",
+        ],
+    );
+    has(style_named(&xml, "wall"), &["draw:fill-color=\"#fffadc\""]);
+    has(style_named(&xml, "y-minor"), &["svg:stroke-color="]);
+    has(
+        attributes(&xml, "<chart:legend"),
+        &["chart:legend-position=\"top\""],
+    );
+
+    // The first bar of Desk is at the top.
+    let xml = chart_object("bars", Chart::new(ChartKind::Bar));
+    has(
+        style_named(&xml, "x"),
+        &["chart:reverse-direction=\"true\""],
+    );
+    has(style_named(&xml, "y"), &["chart:axis-position=\"end\""]);
+
+    let mut deep = Chart::new(ChartKind::Column);
+    deep.three_d = true;
+    deep.value_axis.side = AxisSide::Right;
+    let xml = chart_object("right-3d", deep);
+    let right = "chart:axis-label-position=\"outside-end\"";
+    has(style_named(&xml, "y"), &[right]);
+
+    let mut percent = Chart::new(ChartKind::StackedColumn);
+    percent.value_axis.scale = Scale::Percent;
+    let xml = chart_object("percent", percent);
+    has(style_named(&xml, "pa"), &["chart:percentage=\"true\""]);
+
+    let xml = chart_object("two-axis", Chart::new(ChartKind::TwoAxis));
+    has(&xml, &["chart:name=\"secondary-y\""]);
+    has(&xml, &["chart:attached-axis=\"secondary-y\""]);
+}
+
+/// B-352, T122 AC-24, T124 AC-24, T126 AC-24: the series with their labels,
+/// error bars and trendlines.
+#[test]
+fn b_352_other_programs_draw_the_series_of_a_chart() {
+    let mut chart = Chart::new(ChartKind::Column);
+    let mut first = SeriesStyle::nth(0);
+    first.fill = SeriesFill::Gradient(Rgba::rgb(255, 0, 0), Rgba::rgb(255, 255, 0));
+    first.labels.show = true;
+    first.labels.number.format = Some(Format::Number {
+        decimals: Some(1),
+        thousands: true,
+        negative: Negative::Minus,
+    });
+    first.trend = Some(Trendline {
+        show_equation: true,
+        ..Trendline::new(TrendKind::Polynomial(3))
+    });
+    let mut second = SeriesStyle::nth(1);
+    second.stroke = Some((2000, Rgba::rgb(0, 0, 120)));
+    second.stroke_style = desk_table::LineStyle::Dashed;
+    second.errors = Some(ErrorBars::new(ErrorAmount::Percent(Num(20.0))));
+    chart.series = vec![first, second.clone()];
+    let part = desk_chart::ChartPart::Series(0);
+    chart.text_of_mut(part).font = "Noto Serif".into();
+    let xml = chart_object("series", chart.clone());
+    has(
+        style_named(&xml, "s1-equation"),
+        &["style:font-name=\"Noto Serif\""],
+    );
+    has(&xml, &["<style:font-face style:name=\"Noto Serif\""]);
+    has(
+        style_named(&xml, "s1"),
+        &[
+            "draw:fill=\"gradient\"",
+            "chart:data-label-number=\"value\"",
+            "chart:label-position=\"outside\"",
+        ],
+    );
+    has(
+        style_named(&xml, "s1-trend"),
+        &[
+            "chart:regression-type=\"polynomial\"",
+            "chart:regression-max-degree=\"3\"",
+        ],
+    );
+    has(&xml, &["chart:display-equation=\"true\""]);
+    has(
+        style_named(&xml, "s2"),
+        &["draw:stroke=\"dash\"", "svg:stroke-width=\"2pt\""],
+    );
+    has(
+        style_named(&xml, "s2-errors-y"),
+        &[
+            "chart:error-category=\"percentage\"",
+            "chart:error-percentage=\"20\"",
+        ],
+    );
+
+    // ODF has one deviation, so that half of one goes as its length.
+    second.errors = Some(ErrorBars::new(ErrorAmount::StandardDeviation(Num(0.5))));
+    // Amounts for each point have no place in the object yet (B-354).
+    chart.series[0].errors = Some(ErrorBars::new(ErrorAmount::Custom(
+        vec![(Num(1.0), Num(2.0))].into(),
+    )));
+    chart.series[1] = second;
+    let xml = chart_object("deviations", chart.clone());
+    let errors = style_named(&xml, "s2-errors-y");
+    has(errors, &["chart:error-category=\"constant\""]);
+    let length = desk_chart::error_lengths(
+        &ErrorAmount::StandardDeviation(Num(0.5)),
+        &(0..4).map(|c| chart.value(1, c)).collect::<Vec<_>>(),
+    )[0]
+    .0;
+    has(errors, &[&format!("chart:error-upper-limit=\"{length}\"")]);
+    assert!(!xml.contains("s1-errors-y"));
+
+    let mut line = Chart::new(ChartKind::Line);
+    let mut style = SeriesStyle::nth(0);
+    style.symbol = Symbol::Diamond;
+    style.symbol_size = 9;
+    line.series = vec![style];
+    let xml = chart_object("line", line);
+    has(
+        style_named(&xml, "s1"),
+        &[
+            "chart:symbol-name=\"diamond\"",
+            "chart:symbol-width=\"9pt\"",
+        ],
+    );
+
+    // Every kind goes to the validation, in 2D and in 3D.
+    for kind in ChartKind::ALL {
+        chart_object(&format!("{kind:?}"), Chart::new(kind));
+        if kind.has_3d() {
+            let mut chart = Chart::new(kind);
+            chart.three_d = true;
+            chart_object(&format!("{kind:?}-3d"), chart);
+        }
+    }
+}
+
+/// B-352, T128 AC-24: a pie of Desk has a slice for each series, and one of
+/// ODF for each category.
+#[test]
+fn b_352_a_pie_keeps_its_slices_in_other_programs() {
+    for kind in [ChartKind::Pie, ChartKind::Donut] {
+        let mut chart = Chart::new(kind);
+        let mut second = SeriesStyle::nth(1);
+        second.fill = SeriesFill::Color(Rgba::rgb(200, 30, 30));
+        second.explode = 20;
+        chart.series = vec![SeriesStyle::nth(0), second];
+        chart.pie.rotation = 90;
+        let xml = chart_object(&format!("round-{kind:?}"), chart.clone());
+        has(style_named(&xml, "pa"), &["chart:angle-offset=\"0\""]);
+        has(style_named(&xml, "s1-2"), &["chart:pie-offset=\"20\""]);
+
+        let (odf_chart, read) = as_others_read(&chart_document(chart.clone()));
+        assert_eq!(odf_chart.categories, ["Região 1", "Região 2"]);
+        assert_eq!(odf_chart.series.len(), 1);
+        assert_eq!(
+            odf_chart.series[0].values,
+            [chart.value(0, 0), chart.value(1, 0)]
+        );
+        assert_eq!(read.kind, kind);
+        assert_eq!(read.series_count(), 2);
+        assert_eq!(read.series_name(1), "Região 2");
+        assert_eq!(read.value(1, 0), chart.value(1, 0));
+        assert_eq!(read.style(1).color(), Rgba::rgb(200, 30, 30));
+    }
 }
 
 #[test]

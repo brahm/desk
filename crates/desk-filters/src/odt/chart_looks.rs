@@ -1,0 +1,657 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! The look of a chart in its ODF object, for other programs (B-352). Desk
+//! itself reads it from `desk:chart`.
+
+use desk_chart::{
+    AxisSide, CategoryAxis, Chart, ChartKind, ChartLine, ChartPart, ErrorAmount, ErrorBars,
+    ErrorDirection, LabelPosition, NumberStyle, PointPlace, RadarStyle, Scale, SeriesFill,
+    SeriesKind, SeriesStyle, Symbol, TickPlace, TrendKind, Trendline, ValueAxis, darker,
+    error_lengths,
+};
+use desk_model::Rgba;
+use desk_odf as odf;
+use desk_table::{CellFill, Format, LineStyle, Locale, Negative, Value};
+
+use super::data_styles;
+use super::objects::{odf_advanced_gradient, odf_gradient};
+use super::odf_color;
+
+/// The color of the lines of the axes.
+const AXIS: Rgba = Rgba::rgb(0x77, 0x76, 0x7b);
+
+type Attributes = Vec<(&'static str, String)>;
+
+fn flag(on: bool) -> String {
+    if on { "true" } else { "false" }.to_owned()
+}
+
+/// The looks of a chart while they are made.
+struct Looks<'a> {
+    chart: &'a Chart,
+    locale: &'a Locale,
+    out: odf::ChartLooks,
+}
+
+/// The look of a chart, and that of each of its series: those that
+/// [`super::tables::export_chart`] writes, by the place of their values in the
+/// chart, and of their values along x.
+pub(super) fn export(
+    chart: &Chart,
+    locale: &Locale,
+    series: &[(usize, Option<usize>)],
+) -> (odf::ChartLooks, Vec<odf::SeriesLook>) {
+    let mut looks = Looks {
+        chart,
+        locale,
+        out: odf::ChartLooks::default(),
+    };
+    looks.whole();
+    let series = match chart.kind.is_round() {
+        true => vec![looks.slices()],
+        false => series.iter().map(|&(s, x)| looks.series(s, x)).collect(),
+    };
+    (looks.out, series)
+}
+
+impl Looks<'_> {
+    /// The text of a part, so many times as big as it says.
+    fn text(&self, part: ChartPart, times: f64) -> odf::TextProperties {
+        let text = self.chart.text_of(part);
+        odf::TextProperties {
+            font_family: (!text.font.is_empty()).then(|| text.font.clone()),
+            font_size: Some(odf::Length(f64::from(text.size) / 1000.0 * times)),
+            font_weight: Some(if text.bold { 700 } else { 400 }),
+            italic: Some(text.italic),
+            color: Some(odf_color(text.color)),
+            ..odf::TextProperties::default()
+        }
+    }
+
+    /// Gives a graphic a line so many thousandths of a point wide.
+    fn line(&mut self, g: &mut odf::GraphicProperties, width: u32, color: Rgba, style: LineStyle) {
+        if width == 0 || color.a == 0 {
+            g.stroke = Some("none".into());
+            return;
+        }
+        let dashes = style.dashes(1.0);
+        g.stroke = Some(if dashes.is_empty() { "solid" } else { "dash" }.into());
+        g.stroke_width = Some(odf::Length(f64::from(width) / 1000.0));
+        g.stroke_color = Some(odf_color(color));
+        let (Some(dash), Some(gap)) = (dashes.first(), dashes.get(1)) else {
+            return;
+        };
+        let name = match style {
+            LineStyle::Dotted => "Dots",
+            _ => "Dashes",
+        };
+        if !self.out.dashes.iter().any(|own| own.name == name) {
+            self.out.dashes.push(odf::StrokeDash {
+                name: name.into(),
+                round: false,
+                length: Some(odf::DashLength::Widths(f64::from(*dash))),
+                distance: Some(odf::DashLength::Widths(f64::from(*gap))),
+            });
+        }
+        g.stroke_dash = Some(name.into());
+    }
+
+    /// The look of a line alone.
+    fn ruled(&mut self, look: &ChartLine) -> odf::ChartLook {
+        let mut out = odf::ChartLook::default();
+        let line = look.line;
+        self.line(
+            &mut out.properties.graphic,
+            line.width,
+            line.color,
+            line.style,
+        );
+        out
+    }
+
+    /// Gives a graphic a fill, of an opacity in percent. A picture and a
+    /// texture go as one color.
+    fn fill(&mut self, g: &mut odf::GraphicProperties, fill: &SeriesFill, one: Rgba, opacity: f64) {
+        let gradient = match fill {
+            SeriesFill::Gradient(from, to) => Some(odf_gradient(*from, *to, 27_000)),
+            SeriesFill::Fill(CellFill::Gradient { from, to, angle }) => {
+                Some(odf_gradient(*from, *to, *angle))
+            }
+            SeriesFill::Fill(CellFill::Advanced(gradient)) => Some(odf_advanced_gradient(gradient)),
+            _ => None,
+        };
+        g.fill_color = Some(odf_color(one));
+        let mut opaque = opacity;
+        if let Some(mut gradient) = gradient {
+            gradient.name = format!("Gradient_{}", self.out.gradients.len() + 1);
+            g.fill = Some("gradient".into());
+            g.fill_gradient_name = Some(gradient.name.clone());
+            self.out.gradients.push(gradient);
+        } else {
+            g.fill = Some("solid".into());
+            opaque *= f64::from(one.a) / 255.0;
+        }
+        g.opacity = (opaque < 100.0).then_some(opaque);
+    }
+
+    /// The name of the data style that writes numbers as a style of Desk
+    /// does; none for those as they are in the data.
+    fn number(&mut self, style: &NumberStyle) -> Option<String> {
+        if *style == NumberStyle::default() {
+            return None;
+        }
+        let plain = Format::Number {
+            decimals: None,
+            thousands: true,
+            negative: Negative::Minus,
+        };
+        let format = style.format.as_ref().unwrap_or(&plain);
+        let written = data_styles::export(format, &Value::Number(1.0), self.locale)?;
+        let mut add = |mut own: odf::DataStyle| {
+            let text = |text: &String| Some(odf::DataPart::Text(text.clone()));
+            if !style.prefix.is_empty() {
+                own.parts.splice(..0, text(&style.prefix));
+            }
+            if !style.suffix.is_empty() {
+                own.parts.extend(text(&style.suffix));
+            }
+            own.name = format!("N{}", self.out.numbers.len() + 1);
+            self.out.numbers.push(own);
+            format!("N{}", self.out.numbers.len())
+        };
+        let mut last = written.style;
+        for (condition, own) in written.maps {
+            let style = add(own);
+            last.maps.push(odf::DataMap { condition, style });
+        }
+        Some(add(last))
+    }
+
+    /// What is around the series.
+    fn whole(&mut self) {
+        let chart = self.chart;
+        let nothing = odf::GraphicProperties {
+            fill: Some("none".into()),
+            stroke: Some("none".into()),
+            ..odf::GraphicProperties::default()
+        };
+        self.out.chart.properties.graphic = nothing.clone();
+        self.out.chart.properties.text = self.text(ChartPart::Chart, 1.0);
+        self.out.title.properties.text = odf::TextProperties {
+            font_weight: Some(if chart.title_bold() { 700 } else { 400 }),
+            ..self.text(ChartPart::Title, 1.4)
+        };
+        let look = &chart.legend_look;
+        let mut legend = nothing.clone();
+        if let Some(fill) = &look.fill {
+            let fill = SeriesFill::Fill(fill.clone());
+            let one = one_color(&fill);
+            self.fill(&mut legend, &fill, one, 100.0);
+        }
+        if let Some(line) = look.stroke {
+            self.line(&mut legend, line.width, line.color, line.style);
+        }
+        self.out.legend.properties.graphic = legend;
+        self.out.legend.properties.text = self.text(ChartPart::Legend, 1.0);
+        self.out.legend_at = look
+            .frame
+            .map(|[x, y, ..]| (odf::Length(x.to_pt()), odf::Length(y.to_pt())));
+        let mut wall = nothing;
+        if !chart.three_d {
+            if let Some(fill) = &chart.background {
+                let fill = SeriesFill::Fill(fill.clone());
+                let one = one_color(&fill);
+                self.fill(&mut wall, &fill, one, 100.0);
+            }
+            if let Some(line) = chart.border {
+                self.line(&mut wall, line.width, line.color, line.style);
+            }
+        }
+        self.out.wall.properties.graphic = wall;
+        self.out.plot = self.plot();
+        self.out.x = match chart.kind.has_x_values() {
+            true => self.values(&chart.x_axis, ChartPart::CategoryAxis),
+            false => self.categories(&chart.category_axis),
+        };
+        self.out.y = self.values(&chart.value_axis, ChartPart::ValueAxis);
+        if chart.kind.has_bars() {
+            // The bars of a set are apart in Desk by a part of their width,
+            // and lie over each other in ODF by one.
+            let between = if chart.kind.is_stacked() {
+                100
+            } else {
+                -i32::from(chart.bar_gap)
+            };
+            self.out.y.axis.chart.extend([
+                ("chart:gap-width", chart.set_gap.to_string()),
+                ("chart:overlap", between.to_string()),
+            ]);
+        }
+        if chart.three_d && chart.value_axis.side == AxisSide::Right {
+            let side = "outside-end".to_owned();
+            (self.out.y.axis.chart).push(("chart:axis-label-position", side));
+        }
+        if matches!(chart.kind, ChartKind::Bar | ChartKind::StackedBar) {
+            // The first bar of Desk is at the top, and the values at the foot.
+            (self.out.x.axis.chart).push(("chart:reverse-direction", flag(true)));
+            (self.out.y.axis.chart).push(("chart:axis-position", "end".to_owned()));
+        }
+        if chart.kind == ChartKind::Radar {
+            (self.out.x.axis.chart).push(("chart:reverse-direction", flag(true)));
+        }
+        if chart.kind.is_round() {
+            // The slices of Desk go clockwise.
+            (self.out.y.axis.chart).push(("chart:reverse-direction", flag(true)));
+        }
+        if chart.kind == ChartKind::TwoAxis {
+            let axis = self.values(&chart.value_axis2, ChartPart::ValueAxis);
+            let title = chart.value_axis2.title.clone();
+            self.out.y2 = Some((
+                odf::AxisLook {
+                    major: None,
+                    minor: None,
+                    ..axis
+                },
+                title,
+            ));
+        }
+    }
+
+    /// The properties of the plot.
+    fn plot(&self) -> Attributes {
+        let chart = self.chart;
+        let mut out = vec![("chart:treat-empty-cells", "leave-gap".to_owned())];
+        if chart.three_d {
+            out.push(("chart:right-angled-axes", flag(true)));
+            let deep = matches!(chart.kind, ChartKind::Line | ChartKind::Area);
+            out.push(("chart:deep", flag(deep)));
+        }
+        if chart.kind.is_round() {
+            let start = (450 - i32::from(chart.pie.rotation)).rem_euclid(360);
+            out.push(("chart:angle-offset", start.to_string()));
+        }
+        if chart.kind == ChartKind::Donut {
+            out.push(("chart:hole-size", format!("{}%", chart.inner_radius)));
+        }
+        let lines: Vec<_> = (0..chart.series_count())
+            .filter(|s| self.kind_of(*s) == SeriesKind::Line)
+            .collect();
+        if !lines.is_empty() && lines.iter().all(|s| chart.style(*s).curved) {
+            out.push(("chart:interpolation", "cubic-spline".to_owned()));
+        }
+        out
+    }
+
+    /// What a series draws: a line for the points of a scatter chart too.
+    fn kind_of(&self, s: usize) -> SeriesKind {
+        match self.chart.kind {
+            ChartKind::Mixed | ChartKind::TwoAxis => self.chart.style(s).kind,
+            ChartKind::Line | ChartKind::Scatter | ChartKind::Bubble => SeriesKind::Line,
+            ChartKind::Radar if self.chart.radar.style == RadarStyle::Line => SeriesKind::Line,
+            ChartKind::Radar | ChartKind::Area | ChartKind::StackedArea => SeriesKind::Area,
+            _ => SeriesKind::Column,
+        }
+    }
+
+    /// The look that the two kinds of axis share.
+    fn axis(
+        &mut self,
+        part: ChartPart,
+        (labels, line): (bool, bool),
+        ticks: Option<TickPlace>,
+        angle: i16,
+    ) -> odf::AxisLook {
+        let inside = matches!(ticks, Some(TickPlace::Inside | TickPlace::Centered));
+        let outside = matches!(ticks, Some(TickPlace::Outside | TickPlace::Centered));
+        let mut axis = odf::ChartLook {
+            chart: vec![
+                ("chart:display-label", flag(labels)),
+                ("chart:tick-marks-major-inner", flag(inside)),
+                ("chart:tick-marks-major-outer", flag(outside)),
+            ],
+            ..odf::ChartLook::default()
+        };
+        if angle != 0 {
+            let angle = i32::from(angle).rem_euclid(360);
+            (axis.chart).push(("style:rotation-angle", angle.to_string()));
+        }
+        // The marks go with the line in other programs.
+        let width = if line || ticks.is_some() { 750 } else { 0 };
+        let g = &mut axis.properties.graphic;
+        self.line(g, width, AXIS, LineStyle::Solid);
+        axis.properties.text = self.text(part, 1.0);
+        let mut title = odf::ChartLook::default();
+        title.properties.text = self.text(part, 1.0);
+        odf::AxisLook {
+            axis,
+            title,
+            major: None,
+            minor: None,
+        }
+    }
+
+    /// An axis of values.
+    fn values(&mut self, axis: &ValueAxis, part: ChartPart) -> odf::AxisLook {
+        let ticks = axis.ticks.then_some(axis.tick_place);
+        let shown = (axis.labels, axis.line);
+        let mut out = self.axis(part, shown, ticks, axis.label_angle);
+        let own = &mut out.axis.chart;
+        if axis.scale == Scale::Logarithmic {
+            own.push(("chart:logarithmic", flag(true)));
+        }
+        if axis.scale != Scale::Percent {
+            let ends = [("chart:minimum", axis.min), ("chart:maximum", axis.max)];
+            own.extend(
+                ends.into_iter()
+                    .filter_map(|(name, v)| Some((name, v?.0.to_string()))),
+            );
+            if let (Some(min), Some(max), Some(steps)) = (axis.min, axis.max, axis.steps)
+                && axis.scale == Scale::Linear
+                && max.0 > min.0
+                && steps > 0
+            {
+                let step = (max.0 - min.0) / f64::from(steps);
+                own.push(("chart:interval-major", step.to_string()));
+            }
+        }
+        if axis.minor_gridlines {
+            let parts = u32::from(axis.minor_steps) + 1;
+            own.push(("chart:interval-minor-divisor", parts.to_string()));
+        }
+        out.axis.number = self.number(&axis.number);
+        if out.axis.number.is_some() {
+            let own = &mut out.axis.chart;
+            own.push(("chart:link-data-style-to-source", flag(false)));
+        }
+        out.major = axis.gridlines.then(|| self.ruled(&axis.grid));
+        out.minor = axis.minor_gridlines.then(|| self.ruled(&axis.minor_grid));
+        out
+    }
+
+    /// The axis of the categories.
+    fn categories(&mut self, axis: &CategoryAxis) -> odf::AxisLook {
+        let ticks = axis.ticks.then_some(axis.tick_place);
+        let shown = (axis.labels, axis.line);
+        let part = ChartPart::CategoryAxis;
+        let mut out = self.axis(part, shown, ticks, axis.label_angle);
+        let all = !axis.fit && axis.every <= 1;
+        (out.axis.chart).push(("chart:text-overlap", flag(all)));
+        out.major = match self.chart.kind {
+            ChartKind::Radar => (axis.line || axis.gridlines).then(|| self.ruled(&axis.radial)),
+            _ => axis.gridlines.then(|| self.ruled(&axis.grid)),
+        };
+        out
+    }
+
+    /// A series of a chart with axes or of a radar, and the one with its
+    /// values along x.
+    fn series(&mut self, s: usize, x: Option<usize>) -> odf::SeriesLook {
+        let chart = self.chart;
+        let style = chart.style(s);
+        let kind = self.kind_of(s);
+        let mut out = odf::SeriesLook {
+            second_axis: chart.on_second_axis(s),
+            ..odf::SeriesLook::default()
+        };
+        let color = style.color();
+        let mut g = odf::GraphicProperties::default();
+        let own = &mut out.series.chart;
+        if kind == SeriesKind::Line {
+            let joined = !chart.kind.has_x_values() || style.connect;
+            let width = if joined { style.line_width } else { 0 };
+            self.line(&mut g, width, color, style.line_style);
+            g.fill_color = Some(odf_color(style.point_color.unwrap_or(color)));
+            if g.stroke.as_deref() == Some("none") {
+                // The mark of a point takes the color of the line.
+                g.stroke_color = g.fill_color;
+            }
+            own.extend(symbol(&style, chart.kind.has_x_values() && !joined));
+            own.push(("chart:lines", flag(joined)));
+        } else {
+            let faint = chart.kind == ChartKind::Radar;
+            let opacity = if faint { 0.35 } else { 1.0 };
+            let opacity = f64::from(style.opacity) * opacity;
+            self.fill(&mut g, &style.fill, color, opacity);
+            match style.stroke {
+                Some((width, color)) => self.line(&mut g, width, color, style.stroke_style),
+                None if chart.kind == ChartKind::Radar && chart.radar.style != RadarStyle::Area => {
+                    self.line(&mut g, style.line_width, color, style.line_style);
+                }
+                None => g.stroke = Some("none".into()),
+            }
+        }
+        out.series.properties.graphic = g;
+        self.labels(&mut out.series, &style, s, kind);
+        if !chart.three_d {
+            if chart.kind.has_trendlines() {
+                out.trend = style.trend.as_ref().map(|t| self.trend(t, &style, s));
+            }
+            if chart.kind.has_error_bars() {
+                let along_x = style
+                    .x_errors
+                    .as_ref()
+                    .filter(|_| chart.kind.has_x_values());
+                let both = [
+                    (true, along_x, x.unwrap_or(s)),
+                    (false, style.errors.as_ref(), s),
+                ];
+                for (along_x, errors, values) in both {
+                    let look = errors.and_then(|errors| self.errors(errors, values));
+                    out.errors.extend(look.map(|look| (along_x, look)));
+                }
+            }
+        }
+        out
+    }
+
+    /// The one series of a pie or a donut, with a point for each slice.
+    fn slices(&mut self) -> odf::SeriesLook {
+        let chart = self.chart;
+        let points = (0..chart.series_count()).map(|s| {
+            let style = chart.style(s);
+            let mut look = odf::ChartLook {
+                chart: vec![("chart:pie-offset", style.explode.to_string())],
+                ..odf::ChartLook::default()
+            };
+            let g = &mut look.properties.graphic;
+            self.fill(g, &style.fill, style.color(), f64::from(style.opacity));
+            match style.stroke {
+                Some((width, color)) => self.line(g, width, color, style.stroke_style),
+                None => self.line(g, 750, Rgba::WHITE, LineStyle::Solid),
+            }
+            let what = match (style.labels.show, chart.pie.percentages) {
+                (false, _) => "none",
+                (true, true) => "percentage",
+                (true, false) => "value",
+            };
+            let place = match chart.pie.label_distance {
+                0..=60 => "center",
+                61..=100 => "inside",
+                _ => "outside",
+            };
+            look.chart.extend([
+                ("chart:data-label-number", what.to_owned()),
+                ("chart:data-label-text", flag(chart.pie.series_names)),
+                ("chart:label-position", place.to_owned()),
+            ]);
+            look.number = self.number(&style.labels.number);
+            look.properties.text = self.text(ChartPart::Series(s), 1.0);
+            look
+        });
+        let points = points.collect();
+        odf::SeriesLook {
+            points,
+            ..odf::SeriesLook::default()
+        }
+    }
+
+    /// The value labels of a series.
+    fn labels(
+        &mut self,
+        look: &mut odf::ChartLook,
+        style: &SeriesStyle,
+        s: usize,
+        kind: SeriesKind,
+    ) {
+        let labels = &style.labels;
+        if !labels.show && !labels.series_name {
+            return;
+        }
+        let what = if labels.show { "value" } else { "none" };
+        look.chart
+            .push(("chart:data-label-number", what.to_owned()));
+        if labels.series_name {
+            look.chart.push(("chart:data-label-series", flag(true)));
+        }
+        let stacked = self.chart.kind.is_stacked();
+        let place = match (kind, labels.position) {
+            (SeriesKind::Column, LabelPosition::Outside) if !stacked => "outside",
+            (SeriesKind::Column, LabelPosition::Outside | LabelPosition::InsideEnd) => "inside",
+            (SeriesKind::Column, LabelPosition::Middle) => "center",
+            (SeriesKind::Column, LabelPosition::InsideBase) => "near-origin",
+            _ => match labels.place {
+                _ if self.chart.kind == ChartKind::Radar => "outside",
+                Some(PointPlace::TopLeft) => "top-left",
+                Some(PointPlace::TopRight) => "top-right",
+                Some(PointPlace::Left) => "left",
+                Some(PointPlace::Middle) => "center",
+                Some(PointPlace::Right) => "right",
+                Some(PointPlace::BottomLeft) => "bottom-left",
+                Some(PointPlace::Bottom) => "bottom",
+                Some(PointPlace::BottomRight) => "bottom-right",
+                None if self.chart.kind == ChartKind::StackedArea => "center",
+                Some(PointPlace::Top) | None => "top",
+            },
+        };
+        look.chart.push(("chart:label-position", place.to_owned()));
+        look.number = self.number(&labels.number);
+        if look.number.is_some() {
+            (look.chart).push(("chart:link-data-style-to-source", flag(false)));
+        }
+        look.properties.text = self.text(ChartPart::Series(s), 0.9);
+    }
+
+    fn trend(
+        &mut self,
+        trend: &Trendline,
+        style: &SeriesStyle,
+        s: usize,
+    ) -> (odf::ChartLook, Option<odf::TrendCaption>) {
+        let mut look = odf::ChartLook::default();
+        let color = trend.color.unwrap_or_else(|| darker(style.color()));
+        let g = &mut look.properties.graphic;
+        self.line(g, trend.width, color, trend.style);
+        let kind = match trend.kind {
+            TrendKind::Linear => "linear",
+            TrendKind::Logarithmic => "logarithmic",
+            TrendKind::Polynomial(_) => "polynomial",
+            TrendKind::Power => "power",
+            TrendKind::Exponential => "exponential",
+            TrendKind::MovingAverage(_) => "moving-average",
+        };
+        look.chart.push(("chart:regression-type", kind.to_owned()));
+        match trend.kind {
+            TrendKind::Polynomial(degree) => {
+                let degree = degree.max(1).to_string();
+                look.chart.push(("chart:regression-max-degree", degree));
+            }
+            TrendKind::MovingAverage(period) => {
+                let period = period.max(2).to_string();
+                look.chart.push(("chart:regression-period", period));
+            }
+            _ => {}
+        }
+        if !trend.label.is_empty() {
+            (look.chart).push(("chart:regression-name", trend.label.clone()));
+        }
+        let averages = matches!(trend.kind, TrendKind::MovingAverage(_));
+        if averages || !(trend.show_equation || trend.show_r_squared) {
+            return (look, None);
+        }
+        // With the decimal places that Desk writes.
+        let decimals = NumberStyle {
+            format: Some(Format::Number {
+                decimals: Some(4),
+                thousands: false,
+                negative: Negative::Minus,
+            }),
+            ..NumberStyle::default()
+        };
+        let mut own = odf::ChartLook {
+            number: self.number(&decimals),
+            ..odf::ChartLook::default()
+        };
+        own.properties.text = self.text(ChartPart::Series(s), 0.85);
+        let caption = odf::TrendCaption {
+            equation: trend.show_equation,
+            r_squared: trend.show_r_squared,
+            look: own,
+        };
+        (look, Some(caption))
+    }
+
+    /// Error bars of the values of a series; none for those of amounts of
+    /// their own, which need cells in the data (B-354).
+    fn errors(&mut self, errors: &ErrorBars, s: usize) -> Option<odf::ChartLook> {
+        let mut look = self.ruled(&errors.line);
+        let own = &mut look.chart;
+        let mut constant = |amount: f64| {
+            own.push(("chart:error-upper-limit", amount.to_string()));
+            own.push(("chart:error-lower-limit", amount.to_string()));
+            "constant"
+        };
+        let kind = match &errors.amount {
+            ErrorAmount::Fixed(amount) => constant(amount.0),
+            // ODF has one deviation, and not two or a half.
+            ErrorAmount::StandardDeviation(times) if times.0 != 1.0 => {
+                let values: Vec<_> = (0..self.chart.category_count())
+                    .map(|c| self.chart.value(s, c))
+                    .collect();
+                let lengths = error_lengths(&errors.amount, &values);
+                constant(lengths.first().map_or(0.0, |(up, _)| *up))
+            }
+            ErrorAmount::Percent(amount) => {
+                own.push(("chart:error-percentage", amount.0.to_string()));
+                "percentage"
+            }
+            ErrorAmount::StandardDeviation(_) => "standard-deviation",
+            ErrorAmount::StandardError => "standard-error",
+            ErrorAmount::Custom(_) => return None,
+        };
+        own.push(("chart:error-category", kind.to_owned()));
+        let up = errors.direction != ErrorDirection::Negative;
+        let down = errors.direction != ErrorDirection::Positive;
+        own.push(("chart:error-upper-indicator", flag(up)));
+        own.push(("chart:error-lower-indicator", flag(down)));
+        Some(look)
+    }
+}
+
+/// The color that a fill has where one color is all there is.
+fn one_color(fill: &SeriesFill) -> Rgba {
+    match fill {
+        SeriesFill::Fill(fill) => fill.one_color().unwrap_or(AXIS),
+        _ => AXIS,
+    }
+}
+
+/// The mark of the points of a line: a circle for a point of a scatter chart
+/// that has no other and no line.
+fn symbol(style: &SeriesStyle, needed: bool) -> Attributes {
+    let name = match style.symbol {
+        Symbol::None if !needed => return vec![("chart:symbol-type", "none".to_owned())],
+        Symbol::None | Symbol::Circle => "circle",
+        Symbol::Triangle => "arrow-up",
+        Symbol::Square => "square",
+        Symbol::Diamond => "diamond",
+        Symbol::InvertedTriangle => "arrow-down",
+    };
+    let size = format!("{}pt", style.symbol_size);
+    vec![
+        ("chart:symbol-type", "named-symbol".to_owned()),
+        ("chart:symbol-name", name.to_owned()),
+        ("chart:symbol-width", size.clone()),
+        ("chart:symbol-height", size),
+    ]
+}
