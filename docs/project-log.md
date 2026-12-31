@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Give the Series tab all the series of a chart or one of them (T122, T123, T124) (#704)
+
+##### What this changes
+
+The Series tab changes all the series of a chart, or the one that the list at its top chooses, in the three apps. A row says Different Values while the series differ, and a new value goes to each.
+
+- The value labels take the formats of the cells, with a prefix, a suffix and a place. A bar has four places and a point nine.
+- A stack has Summary Labels, with their own format and distance.
+- Scatter and bubble charts show the name of the series, or the value of X, of Y or of the size.
+- Lines, areas, radars and points have symbols with a size. The lines that join them are straight or curved.
+- Trendlines have a name, and an order or a period. Error bars have a direction, an amount and a range, along X too for charts of points.
+- A series of a mixed chart chooses if it is columns, a line or an area. In a 2-axis chart it chooses its axis too.
+
+##### Inventory rows and decisions
+
+- T123 is done. T122, T124, T126 and S132 go on with the Style tab and with the parts of a chart that a click selects.
+- About 50 rows of the surveys of Pages, Numbers and Keynote now have a test of the interface.
+
+##### Decisions assumed
+
+- D-254: what the Series tab does where the guides of iWork do not say. A symbol of None now hides the points of a scatter chart, also in a file of an earlier Desk.
+
+##### How it was tested
+
+- 9 tests of the tab on a page, a sheet and a slide. Nearly every change is checked to show at once and to be one step of the history.
+- Tests of the drawing and of the file.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+- After them the review gave the stack of areas its error bars. The tests of the drawing, of the tab and of the charts in files, and clippy, ran again.
+
+##### Risk of merging
+
+- Low. The file gains one field, read as None when it is absent.
+
+##### Left undone
+
+- The colors, the stroke and the shadow of one series come with the Style tab, the next pull requests of part 3 of phase C5 (B-123).
+
+##### Records updated
+
+- The decisions, the specification of the panes, the surveys, the inventory, the mockups of the tab, both manuals, the page of the extensions of ODF, the translations in 39 languages and the list of the validated code.
+
 #### Show one axis of a chart at a time in the Axis tab (T121, T125) (#703)
 
 ##### What this changes
