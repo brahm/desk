@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Give one series or slice of a chart its Style tab (T126, S132) (#706)
+
+##### What this changes
+
+While the list of the Series tab has one series, or that of a pie or a donut one slice, the Inspector shows a Style tab that changes that one alone. It is the same in the three apps.
+
+- Bars, areas, slices and bubbles have a fill, with a color, a gradient or a picture, and a stroke. The fill can be none.
+- Lines, points and radars have symbols with a size, a fill and a stroke. The line that joins the points has a kind, a color and a width, and can hide.
+- Each series has a shadow of its own.
+- The tab in front and the keyboard stay where they are when the list chooses another series.
+- Other programs get the same look.
+- The tabs of a chart are now built when a chart is first selected. They took half of the time that the Inspector needs to open with a window.
+
+##### Inventory rows and decisions
+
+- T126 and S132 go on. Chart Colors comes next, and the click on a series is part 5 of phase C5.
+- Six rows of the surveys of Pages and Numbers have a test now. Two of them still differ, by that click (B-123).
+
+##### Decisions assumed
+
+- D-256: what the Style tab does where the guides of iWork do not say. The most visible points are No Fill for a symbol, None for a line, and that a chart in 3D has the fill and the shadow only.
+
+##### How it was tested
+
+- Tests of the tab on a page, a sheet and a slide. They check that nearly every change shows at once and is one step of the history.
+- Tests of the tabs that show, of the keyboard on the list, of the drawing and of the file.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. The file gains two fields, read as absent and as off in an older file. A field that no control ever set is gone.
+
+##### Left undone
+
+- The opacity of one series, which iWork '09 has, comes in the next pull request with Chart Colors.
+- The click on a series, and several series at once, are part 5 of phase C5 (B-123).
+
+##### Records updated
+
+- The decisions, the specification of the panes, the surveys, the inventory, the mockup of the tab, both manuals, the page of the extensions of ODF, the translations in 39 languages and the list of the validated code.
+
 #### Give a pie its Wedges tab and a donut its Segments tab (T122, T128, T130) (#705)
 
 ##### What this changes
