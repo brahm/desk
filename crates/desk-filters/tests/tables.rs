@@ -445,6 +445,25 @@ fn b_352_other_programs_draw_the_axes_of_a_chart() {
         ],
     );
     has(style_named(&xml, "wall"), &["draw:fill-color=\"#fffadc\""]);
+
+    // The text of a part (T121, C5-chart-panes AC-54).
+    let mut worded = Chart::new(ChartKind::Column);
+    worded.title = Some("Vendas".into());
+    worded.change_text(desk_model::chart::ChartPart::Title, |text| {
+        (text.underline, text.strikethrough) = (true, true);
+        text.background = Some(CellFill::Color(Rgba::rgb(255, 250, 220)));
+        text.set_face(300);
+    });
+    let words = chart_object("words", worded);
+    has(
+        style_named(&words, "title"),
+        &[
+            "style:text-underline-style=\"solid\"",
+            "style:text-line-through-style=\"solid\"",
+            "fo:font-weight=\"300\"",
+            "draw:fill-color=\"#fffadc\"",
+        ],
+    );
     has(style_named(&xml, "y-minor"), &["svg:stroke-color="]);
     has(
         attributes(&xml, "<chart:legend"),

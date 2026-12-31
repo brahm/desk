@@ -112,11 +112,7 @@ pub fn lay_out_equation(
             );
             let baseline = lines.first().map_or(0.0, PlacedLine::baseline);
             shift(&mut lines, 0.0, -baseline);
-            Some(ChartLabel {
-                lines,
-                at: (*x, *y),
-                angle: 0.0,
-            })
+            Some(ChartLabel::new(lines, (*x, *y), 0.0))
         })
         .collect();
     EquationLayout { drawing, labels }

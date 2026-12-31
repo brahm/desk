@@ -104,10 +104,18 @@ pub enum Mark {
         size: f32,
         /// The color.
         color: Rgba,
-        /// Bold.
-        bold: bool,
+        /// The weight of its face.
+        weight: u16,
         /// Italic.
         italic: bool,
+        /// Whether a line goes under it.
+        underline: bool,
+        /// Whether a line goes through it.
+        strikethrough: bool,
+        /// What fills its frame.
+        background: Option<CellFill>,
+        /// The shadow it casts.
+        shadow: Option<Shadow>,
         /// How it sits on the point.
         align: Align,
         /// The angle, counterclockwise in degrees.
@@ -635,8 +643,12 @@ impl Ctx<'_> {
             font: t.font.clone(),
             size,
             color: t.color,
-            bold: bold || t.bold,
+            weight: if bold { t.face().max(700) } else { t.face() },
             italic: t.italic,
+            underline: t.underline,
+            strikethrough: t.strikethrough,
+            background: t.background.clone(),
+            shadow: t.shadow,
             align,
             angle,
         });
@@ -959,7 +971,7 @@ pub fn draw(
             s,
             Align::Middle,
             0.0,
-            chart.title_bold(),
+            chart.title_face() >= 700,
         );
         top += tall * 0.6;
     }
@@ -3784,7 +3796,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             big,
             Align::Middle,
             0.0,
-            chart.title_bold(),
+            chart.title_face() >= 700,
         );
     }
 }
@@ -3967,6 +3979,7 @@ mod tests {
             color: Rgba::rgb(0x1c, 0x71, 0xd8),
             bold: false,
             italic: true,
+            ..ChartText::default()
         };
         let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         let mut count = 0;
@@ -4476,10 +4489,12 @@ mod tests {
                         font,
                         size,
                         color,
-                        bold,
+                        weight,
                         italic,
                         ..
-                    } if text == name => Some((font.clone(), *size, *color, *bold, *italic)),
+                    } if text == name => {
+                        Some((font.clone(), *size, *color, *weight >= 700, *italic))
+                    }
                     _ => None,
                 })
                 .unwrap_or_else(|| panic!("{name}"))
@@ -4514,7 +4529,7 @@ mod tests {
         assert!(
             d.marks
                 .iter()
-                .any(|m| matches!(m, Mark::Text { text, bold: false, .. } if text == "Vendas"))
+                .any(|m| matches!(m, Mark::Text { text, weight: 400, .. } if text == "Vendas"))
         );
         let before = plot_bottom(&plain);
         plain.change_text(ChartPart::CategoryAxis, |t| t.size = 30_000);
@@ -4529,6 +4544,50 @@ mod tests {
             m,
             Mark::Text { text, color, .. } if text.starts_with("x:") && *color == Rgba::rgb(0xff, 0, 0)
         )));
+    }
+
+    /// C5-chart-panes AC-54. T121.
+    #[test]
+    fn t121_the_text_of_a_part_has_lines_a_background_and_a_shadow() {
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.title = Some("Sales".into());
+        let text = |chart: &Chart, name: &str| {
+            let marks = draw(chart, 300.0, 200.0, &rough_width, &comma()).marks;
+            let own = |mark: &Mark| matches!(mark, Mark::Text { text, .. } if text == name);
+            marks.into_iter().find(own).unwrap()
+        };
+        let yellow = CellFill::Color(Rgba::rgb(255, 255, 0));
+        chart.change_text(ChartPart::Title, |t| {
+            (t.underline, t.strikethrough) = (true, true);
+            t.background = Some(yellow.clone());
+            t.shadow = Some(DEFAULT_SHADOW);
+        });
+        let Mark::Text {
+            weight,
+            underline,
+            strikethrough,
+            background,
+            shadow,
+            ..
+        } = text(&chart, "Sales")
+        else {
+            unreachable!()
+        };
+        assert_eq!(weight, 700, "it is as bold as before");
+        assert!(underline && strikethrough);
+        assert_eq!((background, shadow), (Some(yellow), Some(DEFAULT_SHADOW)));
+
+        // Any face, of the whole chart and of one part.
+        chart.change_text(ChartPart::Chart, |t| t.set_face(300));
+        chart.change_text(ChartPart::Legend, |t| t.set_face(700));
+        let weight = |name: &str| match text(&chart, name) {
+            Mark::Text { weight, .. } => weight,
+            _ => unreachable!(),
+        };
+        assert_eq!(weight("Sales"), 300);
+        assert_eq!(weight("2008"), 300);
+        assert_eq!(weight("Region 1"), 700);
+        assert!(chart.text_of(ChartPart::Legend).bold);
     }
 
     #[test]

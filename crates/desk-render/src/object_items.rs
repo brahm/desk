@@ -777,6 +777,29 @@ fn chart_shadow(shadow: &desk_model::Shadow, items: Vec<Item>) -> Item {
     }
 }
 
+/// What fills the frame of a text of a chart (T121).
+fn behind_text(
+    fill: &desk_model::Fill,
+    (left, top, width, height): (f32, f32, f32, f32),
+    (x, y): (f32, f32),
+) -> Item {
+    // A little past its first and its last letter.
+    let (x0, x1) = (x + left - 2.0, x + left + width + 2.0);
+    let (y0, y1) = (y + top, y + top + height);
+    let fill = desk_model::chart::SeriesFill::Fill(fill.clone());
+    Item::Path {
+        path: vec![
+            PathOp::Move(x0, y0),
+            PathOp::Line(x1, y0),
+            PathOp::Line(x1, y1),
+            PathOp::Line(x0, y1),
+            PathOp::Close,
+        ],
+        fill: Some(chart_paint(&fill, (x0, y0, x1, y1))),
+        stroke: None,
+    }
+}
+
 /// What a chart draws, at a place on the page (GRF-01).
 fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
     use desk_model::chart::Mark;
@@ -795,11 +818,14 @@ fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
                 let drawn = shapes.iter().flat_map(|shape| chart_shape(shape, x, y));
                 items.push(chart_shadow(shadow, drawn.collect()));
             }
-            Mark::Text { .. } => {
+            Mark::Text { background, .. } => {
                 let Some(label) = labels.next() else { continue };
                 let (ax, ay) = (x + label.at.0, y + label.at.1);
                 let lines = moved_lines(&label.lines, ax, ay);
                 let mut list = DisplayList::default();
+                if let Some(fill) = background {
+                    list.items.push(behind_text(fill, label.frame, (ax, ay)));
+                }
                 list.lines(untagged(&lines));
                 if label.angle == 0.0 {
                     items.extend(list.items);

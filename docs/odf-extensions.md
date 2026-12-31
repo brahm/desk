@@ -443,7 +443,7 @@ which other programs draw solid.
   its stacks (B-123), the shape of 3D bars (B-086), labels and styles
   (the GRF rows), the controls and the data set shown of an interactive
   chart (W141), and the text of its title, legend, axes and value labels when
-  each is formatted apart (B-013).
+  each is formatted apart (B-013), with its lines, background and shadow (T121).
 - On: the `draw:object` of a frame that holds a chart.
 - Value: the chart of `desk-model` (`desk_model::Chart`) as JSON,
   written with `serde_json`. Desk reads it back first; when it is absent

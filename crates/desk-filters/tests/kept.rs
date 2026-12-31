@@ -229,6 +229,14 @@ fn t131_the_fills_and_the_pictures_of_a_chart_come_back() {
         angle: 4_500,
     });
     chart.series[1].fill = SeriesFill::Fill(picture(20));
+    // Those behind the text of its parts too (T121, C5-chart-panes AC-54).
+    chart.text.background = Some(picture(30));
+    chart.change_text(desk_chart::ChartPart::Title, |text| {
+        text.background = Some(picture(40));
+        text.shadow = Some(desk_chart::DEFAULT_SHADOW);
+        (text.underline, text.strikethrough) = (true, true);
+        text.set_face(300);
+    });
     for (format, document) in [
         (Format::Odt, Document::new_word_processing()),
         (Format::Ods, Document::new_spreadsheet("Sheet", "Table")),

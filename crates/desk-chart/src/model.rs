@@ -1550,6 +1550,35 @@ pub struct ChartText {
     pub bold: bool,
     /// Italic.
     pub italic: bool,
+    /// The weight of its face, when that is not the regular or the bold one.
+    #[serde(default)]
+    pub weight: Option<u16>,
+    /// Whether a line goes under it.
+    #[serde(default)]
+    pub underline: bool,
+    /// Whether a line goes through it.
+    #[serde(default)]
+    pub strikethrough: bool,
+    /// What fills the frame of each of its lines (T121).
+    #[serde(default)]
+    pub background: Option<CellFill>,
+    /// The shadow it casts.
+    #[serde(default)]
+    pub shadow: Option<Shadow>,
+}
+
+impl ChartText {
+    /// The weight of its face.
+    pub fn face(&self) -> u16 {
+        let usual = if self.bold { 700 } else { 400 };
+        self.weight.unwrap_or(usual)
+    }
+
+    /// Takes a face of a weight.
+    pub fn set_face(&mut self, weight: u16) {
+        self.bold = weight >= 600;
+        self.weight = Some(weight).filter(|weight| ![400, 700].contains(weight));
+    }
 }
 
 impl Default for ChartText {
@@ -1560,6 +1589,11 @@ impl Default for ChartText {
             color: Rgba::rgb(0x24, 0x1f, 0x31),
             bold: false,
             italic: false,
+            weight: None,
+            underline: false,
+            strikethrough: false,
+            background: None,
+            shadow: None,
         }
     }
 }
@@ -1934,10 +1968,9 @@ impl Chart {
         self.kind == ChartKind::TwoAxis && self.style(s).second_axis.unwrap_or(s % 2 == 1)
     }
 
-    /// The pictures that fill its background, its series and its legend, in
-    /// order. The
-    /// chart of a file does not have them, for each is a part of the file of
-    /// its own.
+    /// The pictures that fill its background, its series, its legend and the
+    /// frames of its texts, in order. The chart of a file does not have them,
+    /// for each is a part of the file of its own.
     pub fn pictures(&self) -> impl Iterator<Item = &Picture> {
         let series = self.series.iter();
         let series =
@@ -1947,7 +1980,20 @@ impl Chart {
             _ => None,
         });
         let legend = self.legend_look.fill.iter();
+        let parts = &self.part_text;
+        let parts = [
+            &parts.title,
+            &parts.legend,
+            &parts.value_axis,
+            &parts.category_axis,
+        ];
+        let sums = self.summary.iter().map(|sums| &sums.text);
+        let labels = self.series.iter().map(|style| &style.labels.text);
+        let texts = parts.into_iter().chain(sums).chain(labels).flatten();
+        let texts = std::iter::once(&self.text).chain(texts);
+        let behind = texts.filter_map(|text| text.background.as_ref());
         let fills = self.background.iter().chain(series).chain(legend);
+        let fills = fills.chain(behind);
         fills.filter_map(|fill| match fill {
             CellFill::Image { picture, .. } => Some(picture),
             _ => None,
@@ -1984,6 +2030,13 @@ impl Chart {
         if legend.as_mut().is_some_and(|fill| !keeps(fill)) {
             *legend = None;
         }
+        let mut read = |text: &mut ChartText| {
+            if text.background.as_mut().is_some_and(|fill| !keeps(fill)) {
+                text.background = None;
+            }
+        };
+        read(&mut self.text);
+        self.own_texts_mut().for_each(read);
     }
 
     /// The text of a part: its own, or that of the chart (B-013).
@@ -2004,7 +2057,9 @@ impl Chart {
     /// change it; the whole chart's for [`ChartPart::Chart`]. A part that
     /// had none of its own takes a copy of that of the chart.
     pub fn text_of_mut(&mut self, part: ChartPart) -> &mut ChartText {
-        let base = self.text.clone();
+        let mut base = self.text.clone();
+        // The title stays as bold as it shows.
+        base.bold |= part == ChartPart::Title && base.weight.is_none();
         let own = match part {
             ChartPart::Chart => return &mut self.text,
             ChartPart::Title => &mut self.part_text.title,
@@ -2033,29 +2088,23 @@ impl Chart {
     /// every title and label at once (GRF-08).
     pub fn change_text(&mut self, part: ChartPart, change: impl Fn(&mut ChartText)) {
         change(self.text_of_mut(part));
-        if part != ChartPart::Chart {
-            return;
+        if part == ChartPart::Chart {
+            self.own_texts_mut().for_each(change);
         }
+    }
+
+    /// The texts of the parts that have one of their own.
+    fn own_texts_mut(&mut self) -> impl Iterator<Item = &mut ChartText> {
+        let parts = &mut self.part_text;
         let parts = [
-            &mut self.part_text.title,
-            &mut self.part_text.legend,
-            &mut self.part_text.value_axis,
-            &mut self.part_text.category_axis,
+            &mut parts.title,
+            &mut parts.legend,
+            &mut parts.value_axis,
+            &mut parts.category_axis,
         ];
-        for text in parts.into_iter().flatten() {
-            change(text);
-        }
-        let sums = self
-            .summary
-            .iter_mut()
-            .filter_map(|sums| sums.text.as_mut());
-        let labels = self
-            .series
-            .iter_mut()
-            .filter_map(|s| s.labels.text.as_mut());
-        for text in sums.chain(labels) {
-            change(text);
-        }
+        let sums = self.summary.iter_mut().map(|sums| &mut sums.text);
+        let labels = self.series.iter_mut().map(|style| &mut style.labels.text);
+        parts.into_iter().chain(sums).chain(labels).flatten()
     }
 
     /// Sets the size of the text of a part, in thousandths of a point
@@ -2070,28 +2119,8 @@ impl Chart {
         let old = f64::from(self.text.size.max(1));
         let ratio = f64::from(size) / old;
         self.text.size = size;
-        let scale = |t: &mut ChartText| {
+        for t in self.own_texts_mut() {
             t.size = (f64::from(t.size) * ratio).round().clamp(1.0, 4_000_000.0) as u32;
-        };
-        let parts = [
-            &mut self.part_text.title,
-            &mut self.part_text.legend,
-            &mut self.part_text.value_axis,
-            &mut self.part_text.category_axis,
-        ];
-        for text in parts.into_iter().flatten() {
-            scale(text);
-        }
-        let sums = self
-            .summary
-            .iter_mut()
-            .filter_map(|sums| sums.text.as_mut());
-        let labels = self
-            .series
-            .iter_mut()
-            .filter_map(|s| s.labels.text.as_mut());
-        for text in sums.chain(labels) {
-            scale(text);
         }
     }
 
@@ -2123,10 +2152,11 @@ impl Chart {
         *own = (!text.is_empty()).then(|| text.to_owned());
     }
 
-    /// Whether the title is bold: by default it is, as Pages draws it;
-    /// with text of its own, as that text says (B-013).
-    pub fn title_bold(&self) -> bool {
-        self.part_text.title.as_ref().is_none_or(|t| t.bold)
+    /// The weight of the face of the title: bold by default, as Pages draws
+    /// it; with text of its own, as that text says (B-013).
+    pub fn title_face(&self) -> u16 {
+        let own = self.part_text.title.as_ref();
+        own.map_or(self.text.weight.unwrap_or(700), ChartText::face)
     }
 
     /// Whether any part has text of its own (B-013).
@@ -2724,9 +2754,9 @@ mod tests {
         assert_eq!(chart.text.size, 20_000);
         chart.set_kind(ChartKind::Line, "");
         assert!(chart.text_of(ChartPart::Series(1)).bold);
-        assert!(chart.title_bold());
+        assert_eq!(chart.title_face(), 700);
         chart.change_text(ChartPart::Title, |t| t.bold = false);
-        assert!(!chart.title_bold());
+        assert_eq!(chart.title_face(), 400);
         assert!(chart.has_part_text());
         // Use Chart Font.
         chart.clear_text(ChartPart::Legend);

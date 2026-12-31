@@ -199,3 +199,17 @@ history and shows at once, on a page, a sheet and a slide.
 - AC-53. With several series chosen, the rows of the Series tab show Different Values where
   they differ. Those of the Style tab show the look of the first. A change goes to each of
   the chosen ones, and the others keep their look.
+
+## The text of a chart
+
+- AC-54. The text of the whole chart, or of one of its parts, has a font, a face of the
+  font with its weight, a size, italic, underline, strikethrough, a color, a background and a
+  shadow (T121, GRF-08). The background is behind the letters and 2 points past them on
+  each side. A title is bold until its own text says otherwise. The three formats of Desk keep all
+  this. The object for other programs has the weight, the lines and the shadow of each
+  part, and the background of the title.
+- AC-55. Chart Font has Text Of, Family, Type, Size, Style and Text Color. Type lists the
+  faces of the family, and Style has Bold, Italic, Underline and Strikethrough. Use Chart
+  Font shows for a part with a text of its own, and gives it that of the chart again.
+- AC-56. Text Of lists the whole chart, the title and the legend. A chart with axes adds them,
+  and a stack that shows its sums adds Summary Labels. The series come last.

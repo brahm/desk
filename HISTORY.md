@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Choose a series or a slice of a chart with a click (T126, T128, GRF-15) (#709)
 * Offer the types of chart as pictures, and draw a chart with the pointer (T116) (#708)
 * Give Chart Colors its sets of colors, gradients and textures (T126) (#707)
 * Give one series or slice of a chart its Style tab (T126, S132) (#706)
