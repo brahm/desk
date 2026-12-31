@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Choose a series or a slice of a chart with a click (T126, T128, GRF-15) (#709)
+
+##### What this changes
+
+A click on a series of the selected chart, or on a slice, chooses it, and the tabs of the Inspector follow. It is the same in the three apps.
+
+- Ctrl adds a series or takes it out, Select All takes them all, and Escape goes back to the whole chart.
+- The Style tab changes all the series chosen. It showed only for one before, chosen in the list of the Series tab.
+- A drag of the chosen slices of a pie moves them out or back in, and the chart shows it during the drag. It is one step of the history.
+- A double click on a slice chooses it at once.
+- The drawing of a chart now says which series each shape shows. The layout finds the one under the pointer, with a few pixels of reach for a line.
+
+##### Inventory rows and decisions
+
+- T126, T128 and GRF-15 gain the click, with tests that cite them. NS-0475 and PS-1546 of the surveys now say same.
+
+##### Decisions assumed
+
+- D-259: the first click takes the chart and the next one the series. It also says what Delete, Escape, a double click and several series do, and how the marks look.
+
+##### How it was tested
+
+- Tests on a page, a sheet and a slide click each kind of chart, add and take out series, use the keys and pull slices out.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+- After those runs a fix left out of the choice a series that the chart no longer draws. A test failed before it. The tests of the choice of series and clippy pass with it.
+
+##### Risk of merging
+
+- Low. The file of a document does not change. A second click on a chart now chooses a series, where it did nothing before.
+
+##### Left undone
+
+- The legend, the title, the labels and the lines of a chart are not selected with a click yet. They are the next pieces of part 5 of phase C5 (B-123).
+
+##### Records updated
+
+- The decisions, the specification of the panes, the surveys, both manuals and the list of the validated code.
+
 #### Offer the types of chart as pictures, and draw a chart with the pointer (T116) (#708)
 
 ##### What this changes
