@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Plan phase C5 and draw its charts (#692)
+
+##### What this changes
+
+The plan of phase C5, the charts, is written, and the scenes that draw its panes, menus and data editor are in the repository.
+
+- `docs/phases/C5.md` says what the phase does, in nine parts, and how each row is checked.
+- The scenes draw the tabs of each kind of chart, those of each part of a chart, the menus, the dialog of a style and the data under the document.
+- Nothing changes in the apps.
+
+##### Inventory rows and decisions
+
+- Phase C5 is in progress. It started before C4 closed, as what C4 lacks waits for the maker and for the Mac.
+- KS-1393, a chart of Keynote '09 linked to a spreadsheet, moves from phase C5 to phase X1, with T120 and B-014.
+
+##### Decisions assumed
+
+- None. The scenes propose three points that change approved pictures, and the maker decides them.
+
+##### How it was tested
+
+- The pictures of the charts were rendered for the three apps and looked at.
+- The checks of the project's records pass. No code of the apps changes.
+
+##### Risk of merging
+
+- None for users: a plan and the scripts that draw pictures.
+
+##### Left undone
+
+- The pictures wait for the maker to approve them. They enter `docs/mockups` in a change of their own, which closes B-272 in phase C5.
+- The chart linked to a spreadsheet goes to phase X1.
+
+##### Records updated
+
+- The plan of the phase, the phases of the dashboard and the survey of Keynote.
+
 #### Let tables of Desk Tables grow without moving objects (T072) (#691)
 
 ##### What this changes
