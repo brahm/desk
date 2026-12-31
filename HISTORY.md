@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Draw a table with the pointer (B-346) (#688)
 * Take formulas along with cells moved to another table (B-347) (#687)
 * Convert text to a table and a table to text (W129) (#686)
 * Sort the rows of a table by a column (T095) (#685)

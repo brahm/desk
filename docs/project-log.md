@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Draw a table with the pointer (B-346) (#688)
+
+##### What this changes
+
+A table can be drawn with the pointer on a page, a sheet and a slide.
+
+- A click on the Table button with Alt, or Draw a Table in Search Commands, makes the pointer a cross. A drag draws the frame.
+- The rows and the columns follow the size, and the frame shows them while it is drawn.
+- With Alt, the frame grows both ways from where the drag started.
+- A click and Escape draw no table.
+
+##### Inventory rows and decisions
+
+- S122 is done and B-346 closes. T051 keeps its status and gets a note.
+- Four rows of the survey of Numbers and two of the survey of Keynote change.
+
+##### Decisions assumed
+
+- D-242: the matrices say that the rows and columns follow the size, and not by how much. A row takes 22.73 points, the height of a new one, and a column 72 points. Desk Tables draws tables too.
+
+##### How it was tested
+
+- A test draws tables on a page, a sheet and a slide, with Undo and Redo. It checks the frame, the rows and columns, Alt, a click and Escape.
+- The unit and widget tests of the workspace pass with this change and the four that were made with it. So do the UI scenarios of tables, narrow windows and window menus. The fuzz targets build. This change alone passes clippy with its tests compiled.
+
+##### Risk of merging
+
+- Low. Without the command, a press does what it did.
+
+##### Left undone
+
+- The size of the cells of a drawn table in Pages '09 waits for a reading on the Lion virtual machine.
+
+##### Records updated
+
+- The specification B-122-rows-columns-bars, the inventory, the surveys, the backlog, D-242 and the translations of the label in 39 languages.
+
 #### Take formulas along with cells moved to another table (B-347) (#687)
 
 ##### What this changes
