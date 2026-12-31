@@ -74,6 +74,8 @@ pub struct State {
     pub in_text: bool,
     /// Text is selected.
     pub text: bool,
+    /// It is of the body.
+    pub body_text: bool,
     /// The objects selected.
     pub objects: usize,
     /// The groups among them.
@@ -390,6 +392,11 @@ pub enum When {
     /// commands of rows, columns and cells. Off elsewhere, so that Option
     /// and an arrow copy a selected object, as in Pages (OBJ-22).
     Cells,
+    /// Text of the body is selected: Convert Text to Table.
+    BodyText,
+    /// As `Table`, and the table is not locked, nor in a group: Convert Table
+    /// to Text.
+    TableToText,
     /// The rows of the cells selected can be sorted: Sort (T095).
     Sorts,
     /// Cells of a table are selected in one place, with something to fill
@@ -576,6 +583,8 @@ impl When {
             When::ManyRows => state.rows > 1 || state.scattered || state.whole_table(),
             When::ManyColumns => state.columns > 1 || state.scattered || state.whole_table(),
             When::Table => state.rows > 0 || state.whole_table(),
+            When::BodyText => state.body_text,
+            When::TableToText => When::Table.holds(state) && state.locked == 0 && !state.inside,
             When::Cells => state.rows > 0,
             When::Sorts => state.sorts,
             When::Autofill => state.autofills,
@@ -1870,6 +1879,13 @@ pub const SHARED: &[Command] = &[
     )
     .when(When::Table),
     Command::menu("win.table-reverse", n_("Reverse Table _Direction")).when(When::Table),
+    // Only Pages '09 has the two (W129).
+    Command::menu("win.text-to-table", n_("Convert Te_xt to Table"))
+        .needs(Words)
+        .when(When::BodyText),
+    Command::menu("win.table-to-text", n_("Convert Table to Te_xt"))
+        .needs(Words)
+        .when(When::TableToText),
     // Ctrl-Option-Cmd and an arrow in iWork 16.0. Ctrl+Shift+Alt and an arrow
     // move the window to another workspace in GNOME.
     Command::run(

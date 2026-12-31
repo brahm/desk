@@ -2364,6 +2364,7 @@ impl DocumentWindow {
         Some(commands::State {
             in_text,
             text,
+            body_text: text && !cells && editor.story().is_none(),
             clipboard: !formats.mime_types().is_empty() || !formats.types().is_empty(),
             copied_cells: editor.copied_cells_have_formulas(),
             marked_cells: editor.has_marked_cells(),
@@ -6452,7 +6453,7 @@ pub fn bar_menu(profile: &Profile, bar: BarMenu, title: &str, header: bool) -> g
                 "win.table-category-options",
                 "win.table-pivot",
             ],
-            &["win.copy-style", "win.paste-style"],
+            &["win.copy-style", "win.paste-style", "win.table-to-text"],
             &["win.lock", "win.bring-to-front", "win.send-to-back"],
         ],
     };
@@ -6460,7 +6461,10 @@ pub fn bar_menu(profile: &Profile, bar: BarMenu, title: &str, header: bool) -> g
     for actions in sections {
         let section = gio::Menu::new();
         for &action in *actions {
-            if profile.command(action).is_none() {
+            if !profile
+                .command(action)
+                .is_some_and(|command| profile.has(command.needs))
+            {
                 continue;
             }
             // Those of the menus of objects have other keys here.

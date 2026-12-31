@@ -235,6 +235,22 @@ mod tests {
     }
 
     #[test]
+    fn w129_the_menu_of_a_table_does_not_offer_to_make_it_text() {
+        // W129 AC-10: only Desk Writer converts tables and text.
+        let menu = desk_ui::bar_menu(&crate::PROFILE, BarMenu::Table, "Total", false);
+        let actions: Vec<String> = (0..menu.n_items())
+            .filter_map(|i| menu.item_link(i, "section"))
+            .flat_map(|section| {
+                (0..section.n_items())
+                    .filter_map(|i| section.item_attribute_value(i, "action", None)?.get())
+                    .collect::<Vec<String>>()
+            })
+            .collect();
+        assert!(actions.iter().any(|a| a == "win.copy-style"));
+        assert!(!actions.iter().any(|a| a == "win.table-to-text"));
+    }
+
+    #[test]
     fn b168_ac3_every_action_of_the_menus_is_in_the_register() {
         let search = crate::area::SheetsArea::search_menu().upcast();
         let mut missing: Vec<String> = all()

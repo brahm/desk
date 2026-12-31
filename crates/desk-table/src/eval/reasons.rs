@@ -381,10 +381,10 @@ mod tests {
         assert_eq!(reason(&cells, (2, 2)), Some(zero));
         let en = Locale::en_us();
         let (table, _) = tables(&cells);
-        // T109 AC-7: the text of the cells has the code.
-        let text = table.to_text(&table.values(0.0, &en), &en);
-        assert!(text.contains("#DIV/0!"), "{text}");
-        assert_eq!(table.values(0.0, &en).source(2, 2), (1, 2));
+        // T109 AC-7: the text of the cell has the code.
+        let values = table.values(0.0, &en);
+        assert_eq!(table.shown(&values, 1, 2, &en).text, "#DIV/0!");
+        assert_eq!(values.source(2, 2), (1, 2));
     }
 
     // T109 AC-8.

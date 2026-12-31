@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! What the commands of tables do to them: sorting, filling, merging and
-//! splitting cells, clearing, sizes and converting text.
+//! splitting cells, clearing and sizes.
 
 use desk_formula::{CellRef, Formula, Value};
 
@@ -655,33 +655,6 @@ impl<T: CellText> Table<T> {
             *w = ((u64::from(*w) * u64::from(width) / total) as u32).max(6_000);
         }
     }
-
-    /// The table as text, as "Convert Table to Text" makes it: a tab
-    /// between cells and a line between rows (TAB-05), with formulas as
-    /// their values.
-    pub fn to_text(&self, values: &crate::Values, locale: &crate::Locale) -> String {
-        let mut lines = Vec::new();
-        for r in 0..self.rows() {
-            let row: Vec<String> = (0..self.cols())
-                .map(|c| match &self.cell(r, c).content {
-                    Content::Text(t) => t.plain().replace(['\n', '\t'], " "),
-                    _ => self.shown(values, r, c, locale).text,
-                })
-                .collect();
-            lines.push(row.join("\t"));
-        }
-        lines.join("\n")
-    }
-
-    /// A table from text, as "Convert Text to Table" makes it: a row for
-    /// each line and a column for each tab (TAB-05).
-    pub fn from_text(text: &str, locale: &crate::Locale) -> Self {
-        let rows: Vec<Vec<String>> = text
-            .lines()
-            .map(|l| l.split('\t').map(str::to_owned).collect())
-            .collect();
-        Self::from_rows(&rows, locale)
-    }
 }
 
 enum Step {
@@ -1045,14 +1018,6 @@ mod tests {
             .unwrap();
         assert_eq!(&*t.cell(0, 0).objects, [id(1), id(2), id(3)]);
         assert!(t.cell(0, 1).objects.is_empty());
-    }
-
-    #[test]
-    fn tab_05_text_and_table() {
-        let en = Locale::en_us();
-        let t: Table<String> = Table::from_text("a\tb\n1\t2", &en);
-        assert_eq!((t.rows(), t.cols()), (2, 2));
-        assert_eq!(t.to_text(&t.values(0.0, &en), &en), "a\tb\n1\t2");
     }
 
     #[test]

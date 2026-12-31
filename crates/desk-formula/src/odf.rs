@@ -488,7 +488,15 @@ impl Formula {
                         reference.push(d);
                     }
                     let cells = read_reference(&reference);
-                    out.push_str(cells.as_deref().unwrap_or("#REF!"));
+                    let cells = cells.as_deref().unwrap_or("#REF!");
+                    // Before another : the cells of a table stand in
+                    // parentheses, as in a formula.
+                    let joined = chars.clone().find(|c| *c != ' ') == Some(':');
+                    if joined && cells.contains("::") {
+                        out.push_str(&format!("({cells})"));
+                    } else {
+                        out.push_str(cells);
+                    }
                 }
                 '{' | '}' => {
                     in_array = c == '{';
