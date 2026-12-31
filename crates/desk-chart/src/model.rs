@@ -1352,9 +1352,9 @@ pub struct PieOptions {
     pub rotation: u16,
     /// How far the labels sit from the center, in percent of the radius.
     pub label_distance: u16,
-    /// Whether the labels show the names of the series.
+    /// Whether the labels of all the slices have their names.
     pub series_names: bool,
-    /// Whether the value labels show percentages of the whole.
+    /// Whether the value labels of all the slices show percentages of the whole.
     pub percentages: bool,
     /// Whether the shadow falls from the whole pie rather than from each
     /// slice.
@@ -2170,6 +2170,42 @@ impl Chart {
             .get(s)
             .cloned()
             .unwrap_or_else(|| SeriesStyle::nth(s))
+    }
+
+    /// Whether the label of a slice of a pie or a donut has its name.
+    pub fn names_slice(&self, s: usize) -> bool {
+        self.pie.series_names || self.style(s).labels.series_name
+    }
+
+    /// How the label of a slice writes its number, which is the part of the
+    /// whole in the format of percentages.
+    pub fn slice_number(&self, s: usize) -> NumberStyle {
+        let mut number = self.style(s).labels.number;
+        let decimals = match number.format {
+            Some(Format::Percent { .. }) => return number,
+            Some(Format::Number { decimals, .. }) => decimals.unwrap_or(0),
+            _ => 0,
+        };
+        if self.pie.percentages {
+            number.format = Some(Format::Percent {
+                decimals: Some(decimals),
+                thousands: true,
+                negative: Negative::Minus,
+            });
+        }
+        number
+    }
+
+    /// Gives each slice of a pie or a donut what one switch says for all of
+    /// them, as a new chart and one of an earlier Desk have it, so that the
+    /// labels can differ.
+    pub fn split_slice_labels(&mut self) {
+        for s in 0..self.series_count() {
+            let (name, number) = (self.names_slice(s), self.slice_number(s));
+            let labels = &mut self.styles_mut()[s].labels;
+            (labels.series_name, labels.number) = (name, number);
+        }
+        (self.pie.series_names, self.pie.percentages) = (false, false);
     }
 
     /// The looks of all its series, to change them.

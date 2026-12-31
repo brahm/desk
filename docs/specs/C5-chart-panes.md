@@ -114,3 +114,20 @@ history and shows at once, on a page, a sheet and a slide.
   points have those of the X and of the Y axis apart.
 - AC-30. A chart in 3D has Value Labels alone. An interactive chart has no trendlines,
   no error bars and no lines that join its points.
+
+## The Wedges and the Segments tab
+
+- AC-31. A pie has the tabs Chart, Wedges and Arrange, and a donut Chart, Segments and
+  Arrange. The list at the top has All Wedges, or All Segments, and each slice by its
+  name, as the list Series has.
+- AC-32. Labels has Data Point Names and Values, each on or off for all the slices or
+  for one.
+- AC-33. The format of the values has the options, Prefix and Suffix that a series has. In
+  the format of percentages, a label shows the part of the whole. A slice can have a
+  format of its own.
+- AC-34. While a slice has a label, Label Options has Distance from Center, and Leader
+  Lines has None, Straight and Angled. The line has a kind, a color, a width and an end
+  at each side. They are of all the slices.
+- AC-35. Wedge Position has Distance from Center, of all the wedges or of one, and
+  Rotation Angle, of the whole pie. Segment Position has the angle alone.
+- AC-36. Inner Radius, a slider, is first in the Segments tab.

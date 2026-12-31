@@ -433,7 +433,6 @@ fn t122_t126_the_series_have_what_their_kind_of_chart_has() {
         let bands = with(&[&["Summary Labels"], &SYMBOL[..1], &LAST[1..]]);
         assert_eq!(rows(ChartKind::StackedArea, flat), bands);
         assert_eq!(rows(ChartKind::Radar, flat), with(&[&SYMBOL, &[LINE]]));
-        assert_eq!(rows(ChartKind::Pie, flat), FIRST);
         let errors = ["Trendline", "X Axis Error Bars", "Y Axis Error Bars"];
         let points = [
             &["Series", "Show Series Names", "Values"],

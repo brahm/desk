@@ -14,6 +14,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use adw::prelude::*;
+use desk_model::chart::ChartKind;
 use desk_model::{Anchor, Object, ObjectKind};
 
 use crate::editing::ObjectInfo;
@@ -36,6 +37,10 @@ pub enum Context {
     Group,
     Table,
     Chart,
+    /// A pie chart, which has wedges in place of axes and series (GRF-15).
+    Pie,
+    /// A donut chart, which has segments.
+    Donut,
     /// An equation (W104).
     Equation,
     /// An equation in the line of a text, which is formatted with it.
@@ -80,7 +85,11 @@ impl Context {
             ObjectKind::Media(media) if media.is_sound() => Self::Sound,
             ObjectKind::Media(_) => Self::Movie,
             ObjectKind::Table(_) => Self::Table,
-            ObjectKind::Chart(_) => Self::Chart,
+            ObjectKind::Chart(chart) => match chart.kind {
+                ChartKind::Pie => Self::Pie,
+                ChartKind::Donut => Self::Donut,
+                _ => Self::Chart,
+            },
             ObjectKind::Equation(_) => Self::Equation,
             ObjectKind::Gallery(_) => Self::Gallery,
             ObjectKind::Drawing(_) => Self::Drawing,
@@ -97,6 +106,7 @@ impl Context {
         let mut kinds: Vec<Self> = objects
             .map(|object| match Self::of_kind(&object.kind) {
                 Self::Line | Self::Connection | Self::TextBox => Self::Shape,
+                Self::Pie | Self::Donut => Self::Chart,
                 kind => kind,
             })
             .collect();
@@ -124,7 +134,7 @@ impl Context {
             // A noun, where the Arrange menu has the verb.
             Self::Group => trc("inspector title", "Group"),
             Self::Table => tr("Table"),
-            Self::Chart => tr("Chart"),
+            Self::Chart | Self::Pie | Self::Donut => tr("Chart"),
             Self::Equation | Self::EquationInText => tr("Equation"),
             Self::Gallery => tr("Image Gallery"),
             Self::Drawing => tr("Drawing"),

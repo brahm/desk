@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Give the Series tab all the series of a chart or one of them (T122, T123, T124) (#704)
 * Show one axis of a chart at a time in the Axis tab (T121, T125) (#703)
 * Give the Chart tab what each kind of chart has (T119, T130, T131) (#702)
 * Draw a sample of the points of a large chart (T119) (#701)

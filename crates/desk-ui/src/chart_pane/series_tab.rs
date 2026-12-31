@@ -164,7 +164,7 @@ fn has_kinds(chart: &Chart) -> bool {
 
 fn has_bar(chart: &Chart, s: usize) -> bool {
     let flat = !chart.kind.has_x_values() && chart.kind != ChartKind::Radar;
-    flat && !chart.kind.is_round() && chart.drawn_as(s) == SeriesKind::Column
+    flat && chart.drawn_as(s) == SeriesKind::Column
 }
 
 /// Whether the points of a series are joined by a line of its own.
@@ -216,10 +216,10 @@ type Set<T> = Box<dyn Fn(&mut Chart, T)>;
 
 /// The series that the rows show; none for all.
 #[derive(Clone, Default)]
-struct Chosen(Rc<Cell<Option<usize>>>);
+pub(super) struct Chosen(Rc<Cell<Option<usize>>>);
 
 impl Chosen {
-    fn of(&self, chart: &Chart) -> Vec<usize> {
+    pub(super) fn of(&self, chart: &Chart) -> Vec<usize> {
         let mut all = drawn(chart);
         if let Some(own) = self.one(chart) {
             all.retain(|s| *s == own);
@@ -228,20 +228,20 @@ impl Chosen {
     }
 
     /// The one series chosen, if the chart has it.
-    fn one(&self, chart: &Chart) -> Option<usize> {
+    pub(super) fn one(&self, chart: &Chart) -> Option<usize> {
         self.0.get().filter(|own| drawn(chart).contains(own))
     }
 }
 
 /// The rows of the tab, and the series that they show.
-struct Series {
-    controls: Rc<Controls>,
-    chosen: Chosen,
+pub(super) struct Series {
+    pub(super) controls: Rc<Controls>,
+    pub(super) chosen: Chosen,
 }
 
 impl Series {
     /// What a row shows of each series that has it.
-    fn all<T, F>(&self, get: F) -> impl Fn(&Chart) -> Vec<T> + Clone + use<T, F>
+    pub(super) fn all<T, F>(&self, get: F) -> impl Fn(&Chart) -> Vec<T> + Clone + use<T, F>
     where
         F: Fn(&Chart, usize, &SeriesStyle) -> Option<T> + Clone,
     {
@@ -284,15 +284,28 @@ impl Series {
         row
     }
 
-    fn switch(
+    pub(super) fn switch(
         &self,
         title: &str,
         name: &'static str,
         get: impl Fn(&Chart, usize, &SeriesStyle) -> Option<bool> + Clone + 'static,
         set: impl Fn(&mut SeriesStyle, bool) + 'static,
     ) -> rows::SwitchRow {
-        let (all, each) = (self.all(get.clone()), get.clone());
-        let set = self.each(each, move |chart, s, on| set(style_of(chart, s), on));
+        self.switch_of(title, name, get, move |chart, s, on| {
+            set(style_of(chart, s), on);
+        })
+    }
+
+    /// A switch of more than the look of each series.
+    pub(super) fn switch_of(
+        &self,
+        title: &str,
+        name: &'static str,
+        get: impl Fn(&Chart, usize, &SeriesStyle) -> Option<bool> + Clone + 'static,
+        set: impl Fn(&mut Chart, usize, bool) + 'static,
+    ) -> rows::SwitchRow {
+        let all = self.all(get.clone());
+        let set = self.each(get.clone(), set);
         let row = self
             .controls
             .switch(title, name, move |chart| first(all(chart)), set);
@@ -330,46 +343,73 @@ impl Series {
             .spin(title, numbers, name, move |chart| first(all(chart)), set);
         self.shared(row, get)
     }
+
+    pub(super) fn slider(
+        &self,
+        title: &str,
+        reach: (f64, f64),
+        name: &'static str,
+        get: impl Fn(&Chart, usize, &SeriesStyle) -> Option<f64> + Clone + 'static,
+        set: impl Fn(&mut SeriesStyle, f64) + 'static,
+    ) -> Rc<rows::SliderRow> {
+        let all = self.all(get.clone());
+        let set = self.each(get, move |chart, s, value| set(style_of(chart, s), value));
+        let read = all.clone();
+        let row = self
+            .controls
+            .slider(title, reach, name, move |chart| first(read(chart)), set);
+        let shown = row.clone();
+        self.controls.on_show(move |chart| {
+            let values = all(chart);
+            if let Some(first) = values.first() {
+                shown.show_shared(*first, values.iter().all(|value| value == first));
+            }
+        });
+        row
+    }
 }
 
 fn first<T>(all: Vec<T>) -> Option<T> {
     all.into_iter().next()
 }
 
-fn style_of(chart: &mut Chart, s: usize) -> &mut SeriesStyle {
+pub(super) fn style_of(chart: &mut Chart, s: usize) -> &mut SeriesStyle {
     &mut chart.styles_mut()[s]
 }
 
 /// The groups of the tab.
-pub(super) fn groups(controls: &Rc<Controls>) -> [rows::Group; 11] {
-    let series = Series {
-        controls: controls.clone(),
-        chosen: Chosen::default(),
-    };
+pub(super) fn groups(series: &Series) -> [rows::Group; 10] {
+    let controls = &series.controls;
     let bubble = |chart: &Chart| chart.kind == ChartKind::Bubble;
     let points = |chart: &Chart| chart.kind.has_x_values();
     [
-        choice(&series),
-        value_labels(&series, n_("Bubble Labels"), true),
+        value_labels(series, n_("Bubble Labels"), true),
         controls_of_bubbles(controls, bubble),
-        value_labels(&series, n_("Value Labels"), false),
+        value_labels(series, n_("Value Labels"), false),
         summary_labels(controls),
-        data_symbols(&series),
-        connection_lines(&series),
-        trendlines(&series),
-        error_bars(&series, n_("X Axis Error Bars"), true, points),
-        error_bars(&series, n_("Y Axis Error Bars"), false, points),
-        error_bars(&series, n_("Error Bars"), false, move |chart| {
-            !points(chart)
-        }),
+        data_symbols(series),
+        connection_lines(series),
+        trendlines(series),
+        error_bars(series, n_("X Axis Error Bars"), true, points),
+        error_bars(series, n_("Y Axis Error Bars"), false, points),
+        error_bars(series, n_("Error Bars"), false, move |chart| !points(chart)),
     ]
 }
 
-/// The list of the series, and what only one of them has.
-fn choice(series: &Series) -> rows::Group {
+/// What a series is called in a chart of a kind: one, all of them, and many.
+pub(super) fn called(kind: ChartKind) -> [&'static str; 3] {
+    match kind {
+        ChartKind::Pie => [n_("Wedge"), n_("All Wedges"), n_("Wedges")],
+        ChartKind::Donut => [n_("Segment"), n_("All Segments"), n_("Segments")],
+        _ => [n_("Series"), n_("All Series"), n_("Series")],
+    }
+}
+
+/// The list of the series, and what only one of them has: the first group of
+/// this tab and of that of the slices of a pie.
+pub(super) fn choice(series: &Series) -> rows::Group {
     let controls = &series.controls;
     let which = rows::ComboRow::builder()
-        .title(tr("Series"))
         .model(&gtk::StringList::new(&[]))
         .build();
     let color = gtk::ColorDialogButton::builder()
@@ -382,7 +422,9 @@ fn choice(series: &Series) -> rows::Group {
     let (own, shown, tint) = (series.chosen.clone(), which.clone(), color.clone());
     controls.on_show(move |chart| {
         let all = drawn(chart);
-        let mut new = vec![tr("All Series")];
+        let [name, every, _] = called(chart.kind);
+        shown.set_title(&tr(name));
+        let mut new = vec![tr(every)];
         new.extend(all.iter().map(|s| chart.series_name(*s).to_owned()));
         if *names.borrow() != new {
             let list: Vec<&str> = new.iter().map(String::as_str).collect();
@@ -413,7 +455,9 @@ fn choice(series: &Series) -> rows::Group {
     });
     color.connect_rgba_notify(move |button| paint(from_gdk(&button.rgba())));
 
-    let group = rows::Group::builder().title(tr("Series")).build();
+    let group = rows::Group::new();
+    let widget = group.widget().clone();
+    controls.on_show(move |chart| widget.set_title(&tr(called(chart.kind)[2])));
     group.add(&which);
     const KINDS: [SeriesKind; 3] = [SeriesKind::Column, SeriesKind::Line, SeriesKind::Area];
     let one = |has: fn(&Chart) -> bool| {
@@ -523,10 +567,9 @@ fn value_labels(series: &Series, title: &'static str, of_bubbles: bool) -> rows:
         n_("Fit Automatically"),
         NAME,
         |chart, _, style| {
-            let every = chart.kind.is_round() || chart.kind == ChartKind::Bubble;
             let labels = &style.labels;
             let shows = labels.show || chart.kind.has_x_values() && labels.series_name;
-            (shows && !every).then_some(labels.fit)
+            (shows && chart.kind != ChartKind::Bubble).then_some(labels.fit)
         },
         |style, on| style.labels.fit = on,
     ));
@@ -542,7 +585,7 @@ fn positions(series: &Series, group: &rows::Group) {
         let own = series.chosen.clone();
         move |chart: &Chart| {
             let mut chosen = own.of(chart).into_iter();
-            !chart.kind.is_round() && chosen.all(|s| has_bar(chart, s) == bars)
+            chosen.all(|s| has_bar(chart, s) == bars)
         }
     };
     for stacked in [false, true] {

@@ -5,7 +5,8 @@
 //! (GRF-01 to GRF-20): the kind, 3D, title, legend, colors and data of
 //! the chart; the scale, gridlines, labels and reference lines of its
 //! axes; and the colors, value labels, trendlines and error bars of each
-//! series.
+//! series. A pie has the Wedges tab in place of the last two, and a donut
+//! the Segments tab.
 
 mod axis_tab;
 #[cfg(test)]
@@ -22,6 +23,9 @@ mod series_tab;
 #[cfg(test)]
 mod series_tab_test;
 mod shadow;
+mod wedges_tab;
+#[cfg(test)]
+mod wedges_tab_test;
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -36,6 +40,7 @@ use crate::i18n::{n_, tr};
 use crate::rows;
 use crate::table_pane::toggle;
 use controls::Controls;
+use series_tab::{Chosen, Series};
 
 /// The kinds of the menu, in the order of [`ChartKind::ALL`].
 pub(crate) const KINDS: [&str; 14] = [
@@ -88,8 +93,13 @@ pub struct ChartGroups {
     kind_groups: [rows::Group; 6],
     /// The rows of one axis at a time.
     axis_groups: [rows::Group; 9],
+    /// The list of the series, or of the slices of a pie, first in the tab of
+    /// each.
+    choice: rows::Group,
     /// The rows of all the series, or of one of them.
-    series_groups: [rows::Group; 11],
+    series_groups: [rows::Group; 10],
+    /// The rows of all the slices of a pie or a donut, or of one of them.
+    wedge_groups: [rows::Group; 6],
     rows: Rc<Controls>,
     /// Chart Font of the Chart tab: the text of the whole chart or of one
     /// of its parts (GRF-08, B-013).
@@ -116,8 +126,6 @@ pub struct ChartGroups {
     pub(crate) caption: rows::SwitchRow,
     legend: rows::SwitchRow,
     colors: rows::ComboRow,
-    percentages: rows::SwitchRow,
-    inner_radius: rows::SpinRow,
     share_x: rows::SwitchRow,
     /// The button that opens the data, off for a chart of cells.
     data: rows::ActionRow,
@@ -149,10 +157,7 @@ impl ChartGroups {
         let caption = switch(n_("Caption"));
         let legend = switch(n_("Legend"));
         let colors = combo(n_("Chart Colors"), &COLLECTIONS);
-        let percentages = switch(n_("Values as Percentages"));
         // The shapes of Pages 15.4 (W141, W142).
-        let inner_radius = spin(n_("Inner Radius"), 0.0, 95.0, 5.0);
-        inner_radius.set_unit(rows::Unit::Percent, &tr("Percent"));
         let share_x = switch(n_("Share X Values"));
         let edit = gtk::Button::builder()
             .label(tr("Edit Data"))
@@ -175,8 +180,6 @@ impl ChartGroups {
         chart.add(&caption);
         chart.add(&chart_tab::border(&controls_of));
         chart.add(&colors);
-        chart.add(&inner_radius);
-        chart.add(&percentages);
         chart.add(&share_x);
         chart.add(&three_d);
         // Chart Font (GRF-08): the font, style, color and size of the
@@ -273,6 +276,10 @@ impl ChartGroups {
             });
         }
 
+        let series = Series {
+            controls: controls_of.clone(),
+            chosen: Chosen::default(),
+        };
         let this = Rc::new(Self {
             styles,
             style_holder,
@@ -283,7 +290,9 @@ impl ChartGroups {
             font_group,
             kind_groups: chart_tab::groups(&controls_of),
             axis_groups: axis_tab::groups(&controls_of),
-            series_groups: series_tab::groups(&controls_of),
+            choice: series_tab::choice(&series),
+            series_groups: series_tab::groups(&series),
+            wedge_groups: wedges_tab::groups(&series),
             rows: controls_of,
             text_part,
             font,
@@ -305,8 +314,6 @@ impl ChartGroups {
             caption,
             legend,
             colors,
-            percentages,
-            inner_radius,
             share_x,
             data,
             updating: Cell::new(false),
@@ -323,8 +330,9 @@ impl ChartGroups {
         this
     }
 
-    /// The groups of the Chart tab, of the Axis tab and of the Series tab.
-    pub fn tabs(&self) -> [Vec<&rows::Group>; 3] {
+    /// The groups of the Chart tab, of the Axis tab, of the Series tab, and of
+    /// the tab that a pie and a donut have in place of these two.
+    pub fn tabs(&self) -> [Vec<&rows::Group>; 4] {
         let first = [
             &self.styles,
             &self.chart,
@@ -334,7 +342,14 @@ impl ChartGroups {
         [
             first.into_iter().chain(&self.kind_groups).collect(),
             self.axis_groups.iter().collect(),
-            self.series_groups.iter().collect(),
+            [&self.choice]
+                .into_iter()
+                .chain(&self.series_groups)
+                .collect(),
+            [&self.choice]
+                .into_iter()
+                .chain(&self.wedge_groups)
+                .collect(),
         ]
     }
 
@@ -571,7 +586,7 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_selected_notify(move |_| f());
         }
-        let switches: [(&rows::SwitchRow, &'static str, Change); 6] = [
+        let switches: [(&rows::SwitchRow, &'static str, Change); 5] = [
             (&self.interactive_on, "Interactive Chart", |this, c| {
                 c.interactive = this
                     .interactive_on
@@ -593,21 +608,10 @@ impl ChartGroups {
             (&self.legend, "Legend", |this, c| {
                 c.legend = this.legend.is_active()
             }),
-            (&self.percentages, "Values as Percentages", |this, c| {
-                c.pie.percentages = this.percentages.is_active();
-            }),
         ];
         for (row, name, f) in switches {
             let f = make(self, name, f);
             row.connect_active_notify(move |_| f());
-        }
-        let spins: [(&rows::SpinRow, &'static str, Change); 1] =
-            [(&self.inner_radius, "Inner Radius", |this, c| {
-                c.inner_radius = this.inner_radius.value() as u8;
-            })];
-        for (row, name, f) in spins {
-            let f = make(self, name, f);
-            row.connect_value_notify(move |_| f());
         }
         let entries: [(&rows::EntryRow, &'static str, Change); 1] =
             [(&self.title, "Title", |this, c| {
@@ -654,11 +658,6 @@ impl ChartGroups {
             group.set_sensitive(editable);
         }
         self.show_styles(editor);
-        let set_spin = |row: &rows::SpinRow, v: f64| {
-            if (row.value() - v).abs() > 1e-9 {
-                row.set_value(v);
-            }
-        };
         let set_switch = |row: &rows::SwitchRow, on: bool| {
             if row.is_active() != on {
                 row.set_active(on);
@@ -681,12 +680,6 @@ impl ChartGroups {
         set_entry(&self.title, chart.title.as_deref().unwrap_or_default());
         set_switch(&self.caption, editor.caption_shown());
         set_switch(&self.legend, chart.legend);
-        let pie = chart.kind.is_round();
-        self.percentages.set_visible(pie);
-        set_switch(&self.percentages, chart.pie.percentages);
-        self.inner_radius
-            .set_visible(chart.kind == ChartKind::Donut);
-        set_spin(&self.inner_radius, f64::from(chart.inner_radius));
         self.share_x.set_visible(chart.kind.has_x_values());
         set_switch(&self.share_x, chart.share_x);
         self.data.set_sensitive(chart.cells.is_none());

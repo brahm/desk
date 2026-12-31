@@ -6,7 +6,7 @@
 
 use std::f32::consts::PI;
 
-use desk_table::{CellFill, Format, LineEnd, Locale, Negative, Num, Rgba, Shadow};
+use desk_table::{CellFill, Format, LineEnd, Locale, Num, Rgba, Shadow};
 
 use crate::model::{
     AxisId, AxisSide, BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW,
@@ -3785,35 +3785,17 @@ const LEADER_GAP: f32 = 4.0;
 /// The lines of the label of a slice: its name and its value.
 fn slice_label(cx: &Ctx<'_>, s: usize, v: f64, total: f64) -> Vec<String> {
     let chart = cx.chart;
-    let own = chart.style(s).labels;
     let mut lines = Vec::new();
-    if chart.pie.series_names {
+    if chart.names_slice(s) {
         lines.push(chart.series_name(s).to_owned());
     }
-    if own.show {
-        let mut number = own.number.clone();
-        // The format of percentages is of the part of the whole too.
-        let part_format = matches!(number.format, Some(Format::Percent { .. }));
-        if chart.pie.percentages && !part_format {
-            number.suffix = "%".into();
-            number.format = Some(match number.format {
-                Some(
-                    own @ Format::Number {
-                        decimals: Some(_), ..
-                    },
-                ) => own,
-                _ => Format::Number {
-                    decimals: Some(0),
-                    thousands: true,
-                    negative: Negative::Minus,
-                },
-            });
-        }
-        lines.push(if chart.pie.percentages || part_format {
-            cx.part_of_whole(&number, v / total * 100.0)
-        } else {
-            cx.number(&number, v)
-        });
+    if chart.style(s).labels.show {
+        let number = chart.slice_number(s);
+        let v = match number.format {
+            Some(Format::Percent { .. }) => v / total,
+            _ => v,
+        };
+        lines.push(cx.number(&number, v));
     }
     lines
 }
@@ -3913,7 +3895,7 @@ mod tests {
         }
     }
     use crate::model::{ChartText, ErrorAmount, ReferenceKind, ReferenceLine, Trendline};
-    use desk_table::{Border, LineStyle};
+    use desk_table::{Border, LineStyle, Negative};
 
     fn texts(d: &Drawing) -> Vec<String> {
         d.marks
@@ -5970,6 +5952,41 @@ mod tests {
             style.labels.show = true;
         }
         chart
+    }
+
+    #[test]
+    fn t122_t128_each_slice_has_a_label_of_its_own() {
+        // C5-chart-panes AC-32, AC-33. T122, T128.
+        for kind in [ChartKind::Pie, ChartKind::Donut] {
+            let mut chart = Chart::new(kind);
+            chart.legend = false;
+            // One switch for all of them, as an earlier Desk had it.
+            (chart.pie.series_names, chart.pie.percentages) = (true, true);
+            for style in chart.styles_mut() {
+                style.labels.show = true;
+            }
+            chart.styles_mut()[1].labels.number.format = Some(Format::Number {
+                decimals: Some(1),
+                thousands: true,
+                negative: Negative::Minus,
+            });
+            let shown = |chart: &Chart| texts(&draw(chart, 300.0, 200.0, &rough_width, &comma()));
+            let (one, two) = (chart.value(0, 0).unwrap(), chart.value(1, 0).unwrap());
+            let whole = one + two;
+            let first = format!("{:.0}%", one / whole * 100.0);
+            let second = format!("{:.1}%", two / whole * 100.0).replace('.', ",");
+            let before = shown(&chart);
+            assert_eq!(before, ["Region 1", &first, "Region 2", &second]);
+            chart.split_slice_labels();
+            assert!(!chart.pie.series_names && !chart.pie.percentages);
+            assert_eq!(shown(&chart), before, "{kind:?}");
+            // Now one can differ.
+            let own = &mut chart.styles_mut()[1].labels;
+            (own.series_name, own.number.format) = (false, None);
+            own.number.suffix = " kg".into();
+            let last = format!("{two} kg").replace('.', ",");
+            assert_eq!(shown(&chart), ["Region 1", &first, &last], "{kind:?}");
+        }
     }
 
     #[test]
