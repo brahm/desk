@@ -228,6 +228,8 @@ pub struct ChartGroups {
     radar_circular: rows::SwitchRow,
     bubble_scale: rows::SpinRow,
     by_diameter: rows::SwitchRow,
+    /// The button that opens the data, off for a chart of cells.
+    data: rows::ActionRow,
     negative_bubbles: rows::SwitchRow,
     depth: rows::SpinRow,
     /// Rotation X and Y of the 3D Scene of Pages 15.4 (W146).
@@ -696,6 +698,7 @@ impl ChartGroups {
             radar_circular,
             bubble_scale,
             by_diameter,
+            data,
             negative_bubbles,
             depth,
             rotation_x,
@@ -1120,7 +1123,7 @@ impl ChartGroups {
             }),
             (&self.kind, "Chart Type", |this, c| {
                 if let Some(kind) = ChartKind::ALL.get(this.kind.selected() as usize) {
-                    c.set_kind(*kind);
+                    c.set_kind(*kind, &tr("Size"));
                 }
             }),
             (&self.colors, "Chart Colors", |this, c| {
@@ -1463,6 +1466,7 @@ impl ChartGroups {
         }
         self.bubble_scale.set_visible(bubble);
         set_spin(&self.bubble_scale, f64::from(chart.bubble.scale));
+        self.data.set_sensitive(chart.cells.is_none());
         set_switch(&self.by_diameter, chart.bubble.by_diameter);
         set_switch(&self.negative_bubbles, chart.bubble.negative);
         self.radar_circular

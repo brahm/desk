@@ -6,9 +6,10 @@
 
 use std::sync::Arc;
 
+use crate::cells::ChartCells;
 use desk_table::{
     Border, CellFill, Format, Length, LineEnd, LineStyle, Locale, Negative, Num, Picture, Rgba,
-    Shadow, Value,
+    Shadow,
 };
 
 /// What a chart draws (GRF-01).
@@ -163,6 +164,10 @@ pub struct ChartData {
     pub cols: Vec<String>,
     /// The values, by rows; none for an empty cell.
     pub values: Vec<Vec<Option<Num>>>,
+    /// The format of the numbers of each series, for those that come from
+    /// cells (T117).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub formats: Vec<Option<Format>>,
 }
 
 impl ChartData {
@@ -171,9 +176,10 @@ impl ChartData {
     pub fn sample() -> Self {
         let v = |row: [f64; 4]| row.iter().map(|x| Some(Num(*x))).collect();
         Self {
-            rows: vec!["Região 1".into(), "Região 2".into()],
+            rows: vec!["Region 1".into(), "Region 2".into()],
             cols: vec!["2007".into(), "2008".into(), "2009".into(), "2010".into()],
             values: vec![v([17.0, 26.0, 53.0, 96.0]), v([55.0, 43.0, 70.0, 58.0])],
+            formats: Vec::new(),
         }
     }
 
@@ -258,6 +264,7 @@ impl ChartData {
                 rows: Vec::new(),
                 cols: Vec::new(),
                 values: Vec::new(),
+                formats: Vec::new(),
             };
         };
         let cols: Vec<String> = first.iter().skip(1).map(|s| s.trim().to_owned()).collect();
@@ -265,6 +272,7 @@ impl ChartData {
             rows: Vec::new(),
             cols,
             values: Vec::new(),
+            formats: Vec::new(),
         };
         for line in &lines[1..] {
             data.rows
@@ -646,7 +654,7 @@ impl NumberStyle {
             negative: Negative::Minus,
         };
         let format = self.format.as_ref().unwrap_or(&plain);
-        let shown = |value: f64| format.show(&Value::Number(value), locale).text;
+        let shown = |value: f64| format.show(&format.value_of(value), locale).text;
         let (negative, decimals) = match format {
             Format::Number {
                 negative, decimals, ..
@@ -1480,8 +1488,12 @@ pub struct Chart {
     pub kind: ChartKind,
     /// Whether it is drawn in 3D.
     pub three_d: bool,
-    /// The data.
+    /// The data; for a chart of the cells of a spreadsheet, what they showed
+    /// when the document last read them.
     pub data: ChartData,
+    /// The cells that it shows, in a spreadsheet (T117).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cells: Option<ChartCells>,
     /// Whether each row of the data is a series, rather than each column
     /// (GRF-02).
     pub series_in_rows: bool,
@@ -1701,7 +1713,7 @@ impl Chart {
         let mut data = ChartData::sample();
         // A bubble takes a third series for the sizes of the first two.
         if kind == ChartKind::Bubble {
-            data.rows.push("Região 3".into());
+            data.rows.push("Region 3".into());
             data.values
                 .push([30.0, 12.0, 45.0, 20.0].map(|v| Some(Num(v))).to_vec());
         }
@@ -1710,6 +1722,7 @@ impl Chart {
             kind,
             three_d: false,
             data,
+            cells: None,
             series_in_rows: true,
             title: None,
             legend: true,
@@ -2120,12 +2133,55 @@ impl Chart {
             .unwrap_or_else(|| SeriesStyle::nth(s))
     }
 
+    /// Gives a bubble chart with too few series for one bubble its sizes:
+    /// those of its last series, so that its points show as bubbles. In a
+    /// chart of cells they are the same cells.
+    pub fn give_sizes(&mut self, name: &str) {
+        let count = self.series_count();
+        if self.kind != ChartKind::Bubble || !self.point_series().is_empty() || count == 0 {
+            return;
+        }
+        let last = count - 1;
+        let own = self.cells.as_mut().map(|cells| &mut cells.series);
+        let from_cells = own.is_some();
+        if let Some(series) = own
+            && let Some(cells) = series.get(last).cloned()
+        {
+            series.push(cells);
+        }
+        let name = if from_cells {
+            self.series_name(last)
+        } else {
+            name
+        }
+        .to_owned();
+        let sizes: Vec<Option<f64>> = (0..self.category_count())
+            .map(|c| {
+                self.value(last, c)
+                    .map(|v| if from_cells { v } else { v.abs() })
+            })
+            .collect();
+        if self.series_in_rows {
+            self.data.insert_row(count, name);
+        } else {
+            self.data.insert_col(count, name);
+        }
+        for (c, v) in sizes.into_iter().enumerate() {
+            if self.series_in_rows {
+                self.data.set(count, c, v);
+            } else {
+                self.data.set(c, count, v);
+            }
+        }
+    }
+
     /// Changes the kind, as the chart menu does (GRF-04): the axes,
     /// gridlines, number formats, borders, rotation, shadows and 3D
     /// lighting stay; the value labels, the strokes, the shadows and the
     /// marks of the series go back to their defaults, and a scatter
-    /// chart drops a last series without a pair.
-    pub fn set_kind(&mut self, kind: ChartKind) {
+    /// chart drops a last series without a pair. `sizes` names the series of
+    /// sizes that a bubble chart may need.
+    pub fn set_kind(&mut self, kind: ChartKind, sizes: &str) {
         if kind == self.kind {
             return;
         }
@@ -2133,27 +2189,7 @@ impl Chart {
         if !kind.has_3d() {
             self.three_d = false;
         }
-        // A bubble chart with too few series for one bubble gets sizes:
-        // those of its last series, so that its points show as bubbles.
-        if kind == ChartKind::Bubble && self.point_series().is_empty() && self.series_count() > 0 {
-            let last = self.series_count() - 1;
-            let sizes: Vec<Option<f64>> = (0..self.category_count())
-                .map(|c| self.value(last, c).map(f64::abs))
-                .collect();
-            let at = self.series_count();
-            if self.series_in_rows {
-                self.data.insert_row(at, "Tamanho".into());
-            } else {
-                self.data.insert_col(at, "Tamanho".into());
-            }
-            for (c, v) in sizes.into_iter().enumerate() {
-                if self.series_in_rows {
-                    self.data.set(at, c, v);
-                } else {
-                    self.data.set(c, at, v);
-                }
-            }
-        }
+        self.give_sizes(sizes);
         for (i, s) in self.series.iter_mut().enumerate() {
             let fresh = SeriesStyle::nth(i);
             // The text of the series stays its own (B-013).
@@ -2227,7 +2263,7 @@ mod tests {
         assert!(chart.point_series().is_empty());
         // A chart of two series made a bubble chart gets their sizes.
         let mut chart = Chart::new(ChartKind::Column);
-        chart.set_kind(ChartKind::Bubble);
+        chart.set_kind(ChartKind::Bubble, "Size");
         assert_eq!(chart.point_series(), [ps(0, 1, Some(2))]);
         assert_eq!(chart.value(2, 3), Some(58.0));
         // A new bubble chart has its three series.
@@ -2288,17 +2324,17 @@ mod tests {
         let bars = ErrorBars::new(ErrorAmount::Fixed(Num(5.0)));
         points.series[0].errors = Some(bars.clone());
         points.series[0].x_errors = Some(bars);
-        points.set_kind(ChartKind::Bubble);
+        points.set_kind(ChartKind::Bubble, "");
         let kept = &points.series[0];
         assert!(kept.errors.is_some() && kept.x_errors.is_some());
-        points.set_kind(ChartKind::Radar);
+        points.set_kind(ChartKind::Radar, "");
         let kept = &points.series[0];
         assert!(kept.errors.is_none() && kept.x_errors.is_none());
         assert!(ChartKind::Bubble.has_trendlines());
         assert!(!ChartKind::Donut.has_trendlines());
         let mut chart = Chart::new(ChartKind::Pie);
         chart.three_d = true;
-        chart.set_kind(ChartKind::Donut);
+        chart.set_kind(ChartKind::Donut, "");
         assert!(!chart.three_d);
     }
 
@@ -2309,7 +2345,7 @@ mod tests {
         data.values[1].pop();
         assert!(!data.is_consistent());
         let mut data = ChartData::sample();
-        data.rows.push("Região 3".into());
+        data.rows.push("Region 3".into());
         assert!(!data.is_consistent());
     }
 
@@ -2405,7 +2441,7 @@ mod tests {
         chart.set_text_size(ChartPart::Legend, 9_000);
         assert_eq!(chart.text_of(ChartPart::Legend).size, 9_000);
         assert_eq!(chart.text.size, 20_000);
-        chart.set_kind(ChartKind::Line);
+        chart.set_kind(ChartKind::Line, "");
         assert!(chart.text_of(ChartPart::Series(1)).bold);
         assert!(chart.title_bold());
         chart.change_text(ChartPart::Title, |t| t.bold = false);
@@ -2444,7 +2480,7 @@ mod tests {
         // Series in columns: a row.
         chart.series_in_rows = false;
         let one = chart.data_set(1);
-        assert_eq!(one.data.rows, ["Região 2"]);
+        assert_eq!(one.data.rows, ["Region 2"]);
         assert_eq!(one.data.cols.len(), 4);
         assert!(one.data.is_consistent());
         // Past the last, the last; of no data, none.

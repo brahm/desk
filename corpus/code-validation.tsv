@@ -263,6 +263,7 @@ T111	numbers	Partial	T2	SF-67	Tables and Slides	0	0	0	1	review	No row of the sur
 T114	numbers	Done	C4	SF-53	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Use the editor as a calculator
 T115	numbers	Done	C4	SF-54	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Function help
 T116	numbers	Started	C5	SF-55	Chart	1	0	0	26	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-133	Types
+T117	numbers	Started	C5	SF-57	Chart	3	0	0	13	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent (B-123). The source of the data is of each app.	B-123	Insert and choose data
 T121	numbers	Started	C5	SF-56	Chart	0	0	0	29	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Title, legend, axes, gridlines, tick marks
 T122	numbers	Started	C5	SF-56	Chart	0	0	0	8	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Value labels
 T123	numbers	Started	C5	SF-56	Chart	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Summary labels on stacked charts

@@ -57,6 +57,11 @@ impl<'a, T: CellText> Book<'a, T> {
     /// The table that a formula of another names: on its sheet, slide or page
     /// first when it names no sheet, and the first of the document then.
     pub fn find(&self, from: usize, name: &TableName) -> Option<usize> {
+        self.find_on(self.places.get(from).map(|place| place.on), name)
+    }
+
+    /// The same for what is on a sheet, a slide or a page and is no table.
+    pub fn find_on(&self, on: Option<u32>, name: &TableName) -> Option<usize> {
         let named = self.names.get(&folded(&name.table))?;
         let first = |is: &dyn Fn(&BookTable<'a, T>) -> bool| {
             let place = |at: &&usize| self.places.get(**at).is_some_and(is);
@@ -66,7 +71,6 @@ impl<'a, T: CellText> Book<'a, T> {
             let sheet = folded(sheet);
             return first(&|place| place.sheet.is_some_and(|own| folded(own) == sheet));
         }
-        let on = self.places.get(from).map(|place| place.on);
         first(&|place| Some(place.on) == on).or_else(|| named.first().copied())
     }
 

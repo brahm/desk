@@ -12,7 +12,7 @@ use desk_chart::{
 };
 use desk_model::Rgba;
 use desk_odf as odf;
-use desk_table::{CellFill, Format, LineStyle, Locale, Negative, Value};
+use desk_table::{CellFill, Format, LineStyle, Locale, Negative};
 
 use super::data_styles;
 use super::objects::{odf_advanced_gradient, odf_gradient};
@@ -147,7 +147,7 @@ impl Looks<'_> {
             negative: Negative::Minus,
         };
         let format = style.format.as_ref().unwrap_or(&plain);
-        let written = data_styles::export(format, &Value::Number(1.0), self.locale)?;
+        let written = data_styles::export(format, &format.value_of(1.0), self.locale)?;
         let mut add = |mut own: odf::DataStyle| {
             let text = |text: &String| Some(odf::DataPart::Text(text.clone()));
             if !style.prefix.is_empty() {

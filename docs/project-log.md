@@ -4350,6 +4350,41 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Find the titles of a chart and of its axes (B-318) (#699)
+
+##### What this changes
+
+Find and Replace goes through the titles of charts in the three apps, as the approved mockup 53 lists one.
+
+- It finds the title of a chart and those of its axes, and selects the chart. The search results say which kind of title has the text.
+- Replace and Replace All change them, and one Undo brings them back. A title that is left empty goes away.
+- A title that the kind of chart does not draw is left out, of the search and of the object that LibreOffice reads.
+
+##### Inventory rows and decisions
+
+- B-318 is done: AC-37 of the specification B-169.
+
+##### Decisions assumed
+
+- D-250: the search goes through these titles, and leaves out the names of series and categories. The guides of iWork do not mention charts there.
+
+##### How it was tested
+
+- A test finds and replaces the titles on a page, a sheet and a slide, with Undo, a pie and a locked chart.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, the build of the fuzz targets and clippy of Rust 1.101 pass on this tree.
+
+##### Risk of merging
+
+- Low. The search of text, tables and boxes did not change.
+
+##### Left undone
+
+- No speaker of the languages read the two new texts, but for Portuguese and English.
+
+##### Records updated
+
+- The specification B-169, the backlog, D-250 and the translations of two texts in 39 languages.
+
 #### Give a chart its look in other programs, and a pie its slices (B-352) (#698)
 
 ##### What this changes

@@ -352,11 +352,11 @@ fn w141_other_programs_read_donuts_radars_and_bubbles() {
     let (odf_chart, chart) = as_others_read(&chart_document(Chart::new(ChartKind::Bubble)));
     assert_eq!(odf_chart.class, "scatter");
     assert_eq!(odf_chart.series.len(), 1);
-    assert_eq!(odf_chart.series[0].name, "Região 2");
+    assert_eq!(odf_chart.series[0].name, "Region 2");
     assert_eq!(chart.kind, ChartKind::Scatter);
     // Shared x values go to each series.
     let mut shared = Chart::new(ChartKind::Scatter);
-    shared.data.insert_row(2, "Região 3".into());
+    shared.data.insert_row(2, "Region 3".into());
     shared.share_x = true;
     let (odf_chart, _) = as_others_read(&chart_document(shared));
     assert_eq!(odf_chart.series.len(), 2);
@@ -590,7 +590,7 @@ fn b_352_a_pie_keeps_its_slices_in_other_programs() {
         has(style_named(&xml, "s1-2"), &["chart:pie-offset=\"20\""]);
 
         let (odf_chart, read) = as_others_read(&chart_document(chart.clone()));
-        assert_eq!(odf_chart.categories, ["Região 1", "Região 2"]);
+        assert_eq!(odf_chart.categories, ["Region 1", "Region 2"]);
         assert_eq!(odf_chart.series.len(), 1);
         assert_eq!(
             odf_chart.series[0].values,
@@ -598,7 +598,7 @@ fn b_352_a_pie_keeps_its_slices_in_other_programs() {
         );
         assert_eq!(read.kind, kind);
         assert_eq!(read.series_count(), 2);
-        assert_eq!(read.series_name(1), "Região 2");
+        assert_eq!(read.series_name(1), "Region 2");
         assert_eq!(read.value(1, 0), chart.value(1, 0));
         assert_eq!(read.style(1).color(), Rgba::rgb(200, 30, 30));
     }
@@ -853,4 +853,75 @@ fn b122_ac23_the_fills_of_cells_come_back() {
     assert_eq!(read(2, 0), Some(stretched));
     assert_eq!(read(2, 1).as_ref(), Some(&fills[4]));
     assert_eq!(read(2, 2), None);
+}
+
+/// T117 AC-12, T117 AC-9: the file keeps the cells of a chart, and other programs see
+/// the values that they had, in their format.
+#[test]
+fn t117_a_file_keeps_the_cells_of_a_chart() {
+    let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+    let sheet = editor.document().sheets().unwrap()[0].id;
+    let mut table = desk_model::Table::new(3, 2);
+    table.name = "Sales".into();
+    for (r, c, text) in [
+        (0, 1, "Tea"),
+        (1, 0, "Jan"),
+        (1, 1, "10"),
+        (2, 0, "Feb"),
+        (2, 1, "=B2*2"),
+    ] {
+        table.type_text(r, c, text, &desk_table::Locale::en_us());
+    }
+    table.cell_mut(1, 1).format = Format::Percent {
+        decimals: Some(1),
+        thousands: false,
+        negative: Negative::Minus,
+    };
+    let add = |editor: &mut Editor, kind| {
+        editor
+            .edit("Insert", |edit| {
+                let frame = Frame::from_pt(72.0, 72.0, 300.0, 200.0);
+                let mut object = Object::new(edit.new_id(), kind, frame);
+                object.anchor = Anchor::Sheet(sheet);
+                let id = object.id;
+                edit.add_object(object)?;
+                Ok(id)
+            })
+            .unwrap()
+    };
+    let id = add(&mut editor, ObjectKind::Table(Arc::new(table)));
+    let areas = [(id, Area::between((1, 1), (2, 1)))];
+    let document = editor.document();
+    let cells = document.chart_cells(sheet, &areas, None).unwrap();
+    let chart = document.chart_with_cells(sheet, Chart::new(ChartKind::Column), cells.clone());
+    add(&mut editor, ObjectKind::Chart(Arc::new(chart)));
+
+    // The cells change after the chart was made.
+    let mut object = editor.document().objects().get(id).unwrap().clone();
+    if let ObjectKind::Table(table) = &mut object.kind {
+        Arc::make_mut(table).type_text(1, 1, "0.4", &desk_table::Locale::en_us());
+    }
+    editor
+        .edit("Typing", |edit| edit.replace_object(object))
+        .unwrap();
+
+    let bytes = desk_filters::write_ods_with_thumbnail(editor.document(), None).unwrap();
+    let written = &odf::read_ods_document(&bytes).unwrap().charts[0].1;
+    assert_eq!(written.categories, ["Jan", "Feb"]);
+    assert_eq!(written.series[0].name, "Tea");
+    assert_eq!(written.series[0].values, [Some(0.4), Some(0.8)]);
+
+    let read = desk_filters::read_ods(&bytes, "Sheet", "Table").unwrap();
+    let charts: Vec<_> = (read.objects().iter())
+        .filter_map(|object| match &object.kind {
+            ObjectKind::Chart(chart) => Some(chart),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(charts.len(), 1);
+    assert_eq!(charts[0].cells, Some(cells));
+    assert!(matches!(
+        charts[0].data.formats[0],
+        Some(Format::Percent { .. })
+    ));
 }

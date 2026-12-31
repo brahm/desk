@@ -461,6 +461,10 @@ which other programs draw solid.
   theirs (B-123).
 - Numbers: the format of a number is `format`. Beside it are the decimals, the
   separator of thousands and the parentheses of before it, for an older Desk (B-123).
+- Cells: in a spreadsheet, `cells` names the cells that a chart shows, as formulas name
+  them: those of the categories, and the name and the values of each series (T117). The data
+  beside it are what the cells had when the file was saved, for an older Desk and for other
+  programs. The standard names of those cells in the chart object come with B-357.
 - Versioning: a field added to the model is read as its default from
   an older file. A field removed or changed in meaning gets a new
   attribute name (rule 6).

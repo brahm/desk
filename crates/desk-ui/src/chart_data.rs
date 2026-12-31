@@ -148,6 +148,7 @@ impl Grid {
                         .collect()
                 })
                 .collect(),
+            formats: Vec::new(),
         }
     }
 }

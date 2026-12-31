@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Find the titles of a chart and of its axes (B-318) (#699)
 * Give a chart its look in other programs, and a pie its slices (B-352) (#698)
 * Set the series of a chart in 3D apart, and place its legend (B-123) (#697)
 * Lead from the slices of a pie to their labels, and turn a radar (B-123) (#696)

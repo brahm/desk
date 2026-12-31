@@ -868,6 +868,7 @@ pub fn draw(
     measure: Measure<'_>,
     locale: &Locale,
 ) -> Drawing {
+    let chart = &*chart.formatted();
     let size = chart.text.size as f32 / 1000.0;
     // An interactive chart draws the data set it shows (W141).
     let shown = chart.shown_data_set();
@@ -3843,14 +3844,14 @@ mod tests {
         chart.value_axis.title = Some("Milhares".into());
         let t = texts(&draw(&chart, 300.0, 200.0, &rough_width, &comma()));
         assert!(t.contains(&"Vendas".to_string()));
-        assert!(t.contains(&"Região 1".to_string()));
+        assert!(t.contains(&"Region 1".to_string()));
         assert!(t.contains(&"2008".to_string()));
         assert!(t.contains(&"100".to_string()));
         assert!(t.contains(&"Milhares".to_string()));
         chart.legend = false;
         (chart.category_axis.every, chart.category_axis.fit) = (2, false);
         let t = texts(&draw(&chart, 300.0, 200.0, &rough_width, &comma()));
-        assert!(!t.contains(&"Região 1".to_string()));
+        assert!(!t.contains(&"Region 1".to_string()));
         assert!(!t.contains(&"2008".to_string()));
         assert!(t.contains(&"2009".to_string()));
     }
@@ -4130,7 +4131,7 @@ mod tests {
 
         // Bars lie, so their lines stand; a scatter has lines on both axes.
         let mut bars = chart.clone();
-        bars.set_kind(ChartKind::Bar);
+        bars.set_kind(ChartKind::Bar, "");
         bars.value_axis = chart.value_axis.clone();
         for (a, b) in reference_marks(&draw(&bars, 300.0, 200.0, &rough_width, &comma())) {
             assert_eq!(a.0, b.0);
@@ -4385,7 +4386,7 @@ mod tests {
         let title = mark("Vendas");
         assert_eq!(title.0, "Cantarell");
         assert!((title.1 - 28.0).abs() < 0.01);
-        assert!(mark("Região 1").4);
+        assert!(mark("Region 1").4);
         assert_eq!(mark("2008").2, Rgba::rgb(0xff, 0, 0));
         // The value labels of the first series, bold; the value axis in
         // the text of the chart.
@@ -4552,13 +4553,13 @@ mod tests {
         let d = draw(&chart, 400.0, 300.0, &rough_width, &comma());
         assert!(d.hits.iter().any(|h| h.category == Some(0)));
         // The legend names the series of the y values.
-        assert!(texts(&d).contains(&"Região 2".to_string()));
+        assert!(texts(&d).contains(&"Region 2".to_string()));
     }
 
     #[test]
     fn w142_series_share_the_x_values_of_the_first() {
         let mut chart = Chart::new(ChartKind::Scatter);
-        chart.data.insert_row(2, "Região 3".into());
+        chart.data.insert_row(2, "Region 3".into());
         for c in 0..4 {
             chart.data.set(2, c, Some(10.0 * c as f64));
         }
@@ -4572,8 +4573,8 @@ mod tests {
             assert!((a.0 - b.0).abs() < 0.01);
         }
         let t = texts(&d);
-        assert!(t.contains(&"Região 2".to_string()));
-        assert!(t.contains(&"Região 3".to_string()));
+        assert!(t.contains(&"Region 2".to_string()));
+        assert!(t.contains(&"Region 3".to_string()));
     }
 
     #[test]
@@ -4910,7 +4911,7 @@ mod tests {
             color: None,
             ..Trendline::new(TrendKind::Linear)
         });
-        chart.set_kind(ChartKind::StackedColumn);
+        chart.set_kind(ChartKind::StackedColumn, "");
         assert!(!chart.series[0].labels.show);
         assert!(!chart.value_axis.gridlines);
         assert!(chart.series[0].trend.is_none());

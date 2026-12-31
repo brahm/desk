@@ -1036,6 +1036,7 @@ pub(crate) fn import_chart(
             .collect(),
         cols: Vec::new(),
         values: vec![Vec::new(); categories],
+        formats: Vec::new(),
     };
     let mut push = |name: String, values: &[Option<f64>]| {
         data.cols.push(name);

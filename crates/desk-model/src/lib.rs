@@ -68,6 +68,7 @@ mod case_change;
 mod cell_copies;
 mod cell_text;
 mod change;
+mod chart_cells;
 mod chart_style;
 mod combine;
 mod comment;
@@ -133,6 +134,7 @@ pub use balloon::Balloon;
 pub use bookmarks::DEFAULT_BOOKMARK_SUGGESTIONS;
 pub use case_change::CaseChange;
 pub use change::{Change, ChangeKind, ChangeSpan, Changes, Formatting, ParaFormatting};
+pub use chart_cells::without_cells;
 pub use chart_style::ChartStyle;
 pub use comment::{
     CellChange, CellComment, Comment, CommentIds, CommentPlace, CommentSurface, Comments,

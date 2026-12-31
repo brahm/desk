@@ -117,8 +117,8 @@ T113	3.7 Formulas and functions	Print the formula list	Only '09	'09, in the form
 T114	3.7 Formulas and functions	Use the editor as a calculator	Equal	Equal in both	-	In	Done	-	C4	The result of a formula shows while it is typed, and Escape leaves the cell as it was (T109-formula-errors AC-11)
 T115	3.7 Formulas and functions	Function help	Different	15.4	D-001	In	Done	-	C4	What each of the 348 functions gives, its arguments and their values, notes and an example with its result, without the internet (T104-functions-browser AC-5); in English until B-349
 T116	3.8 Charts	Types	Different	15.4	D-001	In	Started	-	C5	Eleven types in the engine and in Writer; donut, radar, bubble and interactive in Writer (W4); pivot is missing
-T117	3.8 Charts	Insert and choose data	Different	15.4	D-001	In	Missing	-	C5	Chart from the cells of the table (phase 6)
-T118	3.8 Charts	Hidden data	Equal	Equal in both	-	In	Missing	-	C5	Hidden data (phase 6)
+T117	3.8 Charts	Insert and choose data	Different	15.4	D-001	In	Started	-	C5	A new chart shows the cells selected and follows them; the mode Edit Data References waits for its picture (B-272)
+T118	3.8 Charts	Hidden data	Equal	Equal in both	-	In	Missing	-	T2	Hidden data, once rows and columns hide (T060, B-356)
 T119	3.8 Charts	Many points (downsampling)	Only 15	15.4	D-001	In	Missing	-	C5	Sampling of many points
 T120	3.8 Charts	Linked chart in Pages and Keynote	Only '09	'09, in the form of the 15	D-002	In	Missing	-	X1	Linked chart in Writer and in Slides
 T121	3.8 Charts	Title, legend, axes, gridlines, tick marks	Equal	Equal in both	-	In	Started	-	C5	Title, legend and axes in the engine and in Writer

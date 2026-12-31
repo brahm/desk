@@ -8,19 +8,22 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use desk_table::{
-    Area, Axis, Book, BookTable, CellRef, Content, Expr, Formula, LineChange, Locale, MAX_CELLS,
-    Names, Reason, TableName, Values, calculation, cells_text, now,
+    Area, Axis, Book, BookTable, CellRef, Content, ErrorKind, Expr, Formula, LineChange, Locale,
+    MAX_CELLS, Names, Reason, TableName, Values, calculation, cells_text, now,
 };
 
+use crate::chart_cells::{ChartAt, charts_of};
 use crate::sheets::same_name;
-use crate::{Anchor, Document, Edit, ModelError, NodeId, Object, ObjectKind, Op, RichText, Table};
+use crate::{
+    Anchor, Chart, Document, Edit, ModelError, NodeId, Object, ObjectKind, Op, RichText, Table,
+};
 
 /// A table of a document, with the object that is it and where it is.
-struct Held<'a> {
-    id: NodeId,
-    on: u32,
+pub(crate) struct Held<'a> {
+    pub(crate) id: NodeId,
+    pub(crate) on: u32,
     sheet: Option<&'a str>,
-    table: &'a Arc<Table>,
+    pub(crate) table: &'a Arc<Table>,
 }
 
 /// The tables of an object: itself, or those of a group.
@@ -42,13 +45,13 @@ fn add_tables<'a>(object: &'a Object, on: u32, sheet: Option<&'a str>, out: &mut
 }
 
 /// The tables of a document, in its order.
-struct Tables<'a> {
-    held: Vec<Held<'a>>,
-    book: Book<'a, RichText>,
+pub(crate) struct Tables<'a> {
+    pub(crate) held: Vec<Held<'a>>,
+    pub(crate) book: Book<'a, RichText>,
 }
 
 impl<'a> Tables<'a> {
-    fn of(document: &'a Document) -> Self {
+    pub(crate) fn of(document: &'a Document) -> Self {
         let sheets: HashMap<NodeId, (u32, &str)> = (document.sheets().into_iter().flatten())
             .zip(0..)
             .map(|(sheet, at)| (sheet.id, (at, sheet.name.as_str())))
@@ -80,8 +83,14 @@ impl<'a> Tables<'a> {
     /// The name that a formula of a table reads another one by: with its
     /// sheet when it is on another one.
     fn name_from(&self, from: usize, to: usize) -> Option<TableName> {
-        let (from, to) = (self.held.get(from)?, self.held.get(to)?);
-        let other = to.sheet.filter(|_| from.on != to.on);
+        self.name_on(Some(self.held.get(from)?.on), to)
+    }
+
+    /// The same for what is on a sheet and is no table; none is on every
+    /// sheet, and a table has its whole name.
+    pub(crate) fn name_on(&self, on: Option<u32>, to: usize) -> Option<TableName> {
+        let to = self.held.get(to)?;
+        let other = to.sheet.filter(|_| on != Some(to.on));
         Some(TableName {
             sheet: other.map(str::to_owned),
             table: to.table.name.clone(),
@@ -245,19 +254,33 @@ impl Document {
         let tables = Tables::of(self);
         let at = tables.place_of(table)?;
         Some(FormulaNames {
+            on: tables.held.get(at).map(|table| table.on),
             tables,
-            at,
+            at: Some(at),
             names: HashMap::new(),
         })
+    }
+
+    /// What the references of a chart name, from the sheet that it is on; none
+    /// has the whole name of each table.
+    pub(crate) fn chart_names(&self, on: Option<u32>) -> FormulaNames<'_> {
+        FormulaNames {
+            tables: Tables::of(self),
+            on,
+            at: None,
+            names: HashMap::new(),
+        }
     }
 }
 
 /// What the parts of the formulas of a table name, and how they are named
 /// (T103-formula-editor).
 pub struct FormulaNames<'a> {
-    tables: Tables<'a>,
-    /// The table of the formulas.
-    at: usize,
+    pub(crate) tables: Tables<'a>,
+    /// Where the formulas are.
+    on: Option<u32>,
+    /// The table of the formulas; none for the references of a chart.
+    at: Option<usize>,
     /// The headers of the tables that they name, once they do.
     names: HashMap<usize, Names>,
 }
@@ -287,18 +310,18 @@ impl FormulaNames<'_> {
     /// A reference as the document keeps it, if that is not as it is.
     fn kept_in(&mut self, table: Option<&TableName>, part: &Expr) -> Option<Expr> {
         if let Some(name) = table {
-            let of = self.tables.book.find(self.at, name)?;
+            let of = self.tables.book.find_on(self.on, name)?;
             let part = self.header(of, part).unwrap_or_else(|| part.clone());
             return self.named_from(of, part);
         }
-        if let Some(part) = self.header(self.at, part) {
+        let at = self.at?;
+        if let Some(part) = self.header(at, part) {
             return Some(part);
         }
         // A header that only one other table has names that table.
         if !matches!(part, Expr::Header(_)) {
             return None;
         }
-        let at = self.at;
         let others = (0..self.tables.held.len()).filter(|other| *other != at);
         let mut found = others.filter_map(|other| Some((other, self.header(other, part)?)));
         let ((of, part), None) = (found.next()?, found.next()) else {
@@ -310,10 +333,10 @@ impl FormulaNames<'_> {
     /// Cells of a table as the formulas name them: with its name when it is
     /// another one.
     fn named_from(&self, of: usize, part: Expr) -> Option<Expr> {
-        if of == self.at {
+        if Some(of) == self.at {
             return Some(part);
         }
-        let name = self.tables.name_from(self.at, of)?;
+        let name = self.tables.name_on(self.on, of)?;
         Some(Expr::Of(Box::new(name), Box::new(part)))
     }
 
@@ -329,8 +352,8 @@ impl FormulaNames<'_> {
         let part = self.kept(part);
         let (table, own) = apart_of(&part);
         let of = match table {
-            Some(name) => self.tables.book.find(self.at, name)?,
-            None => self.at,
+            Some(name) => self.tables.book.find_on(self.on, name)?,
+            None => self.at?,
         };
         let id = self.tables.held.get(of)?.id;
         let (table, names) = self.of(of)?;
@@ -350,8 +373,8 @@ impl FormulaNames<'_> {
         let part = self.kept(part);
         let (table, own) = apart_of(&part);
         let of = match table {
-            Some(name) => self.tables.book.find(self.at, name),
-            None => Some(self.at),
+            Some(name) => self.tables.book.find_on(self.on, name),
+            None => self.at,
         };
         let label = of
             .and_then(|of| self.of(of)?.1.label(own))
@@ -386,7 +409,7 @@ impl FormulaNames<'_> {
         };
         let part = self.named_from(of, part)?;
         let found = match apart_of(&part).0 {
-            Some(name) => self.tables.book.find(self.at, name),
+            Some(name) => self.tables.book.find_on(self.on, name),
             None => Some(of),
         };
         (found == Some(of)).then_some(part)
@@ -553,9 +576,11 @@ impl Edit {
     /// the same step of the history (T108-references AC-13, AC-14).
     pub(crate) fn follow_tables(&mut self, before: &Document) -> Result<(), ModelError> {
         let touched = |op: &Op| match op {
-            Op::ReplaceObject { object } | Op::InsertObject { object, .. } => {
-                matches!(object.kind, ObjectKind::Table(_) | ObjectKind::Group(_))
-            }
+            Op::ReplaceObject { object } | Op::InsertObject { object, .. } => match &object.kind {
+                ObjectKind::Table(_) | ObjectKind::Group(_) => true,
+                ObjectKind::Chart(chart) => chart.cells.is_some(),
+                _ => false,
+            },
             Op::RemoveObject { .. } | Op::ReplaceSheet { .. } | Op::MoveSheet { .. } => true,
             _ => false,
         };
@@ -587,8 +612,50 @@ impl Edit {
         let named = was.held.len() == now.held.len()
             && was.held.iter().zip(&now.held).all(|(a, b)| same(a, b));
         let carried = self.carried;
+        let mut changed_charts = Vec::new();
+        let was_charts: HashMap<NodeId, ChartAt<'_>> = charts_of(before)
+            .into_iter()
+            .map(|chart| (chart.id, chart))
+            .collect();
+        for chart in charts_of(self.document()) {
+            let Some(old) = was_charts.get(&chart.id) else {
+                // One put back from the clipboard when its tables are gone.
+                if !chart.reads(|name| now.book.find_on(Some(chart.on), name).is_some()) {
+                    let mut new = Chart::clone(chart.chart);
+                    new.leave_cells();
+                    changed_charts.push((chart.id, new));
+                }
+                continue;
+            };
+            if named && followed.is_empty() && carried.is_none() && old.on == chart.on {
+                continue;
+            }
+            let mut follow = |name: Option<&TableName>, part: &Expr| {
+                let id = was.held.get(was.book.find_on(Some(old.on), name?)?)?.id;
+                let went = carried.filter(|carried| carried.from == id);
+                let went = went.and_then(|carried| Some((carried.to, carried.follow(part)?)));
+                let (id, part) = went.unwrap_or_else(|| match followed.get(&id) {
+                    Some(followed) => (id, followed.follow(part)),
+                    None => (id, part.clone()),
+                });
+                if let Expr::Error(_) = part {
+                    return Some(part);
+                }
+                // The cells of a table that went leave the chart.
+                let Some(&of) = new_places.get(&id) else {
+                    return Some(Expr::Error(ErrorKind::Reference));
+                };
+                let name = now.name_on(Some(chart.on), of)?;
+                Some(Expr::Of(Box::new(name), Box::new(part)))
+            };
+            let mut new = Chart::clone(chart.chart);
+            crate::chart_cells::follow(&mut new, &mut follow);
+            if new != **chart.chart {
+                changed_charts.push((chart.id, new));
+            }
+        }
         if named && followed.is_empty() && carried.is_none() {
-            return Ok(());
+            return self.put_charts(changed_charts);
         }
         let mut changed: Vec<(NodeId, Arc<Table>)> = Vec::new();
         for (at, held) in now.held.iter().enumerate() {
@@ -691,6 +758,17 @@ impl Edit {
                 let object = with_table(&object, id, &table);
                 self.apply(Op::ReplaceObject { object })?;
             }
+        }
+        self.put_charts(changed_charts)
+    }
+
+    /// Puts charts that follow their cells in their objects.
+    fn put_charts(&mut self, charts: Vec<(NodeId, Chart)>) -> Result<(), ModelError> {
+        for (id, chart) in charts {
+            self.change_object(id, |object| {
+                object.kind = ObjectKind::Chart(Arc::new(chart));
+                Ok(())
+            })?;
         }
         Ok(())
     }
