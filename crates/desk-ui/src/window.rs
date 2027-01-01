@@ -78,8 +78,9 @@ const SPELLING_WIDTH: f64 = 232.0;
 const OVERLAY_SIDEBAR: f64 = 720.0;
 const OVERLAY_INSPECTOR: f64 = 520.0;
 /// The width below which the header bar has room for neither Find nor the
-/// Add button of the profile, down to 360 px (D-070).
-const HEADER_TINY: f64 = 400.0;
+/// Add button of the profile, down to 360 px (D-070). The buttons of Desk
+/// Slides beside Minimize, Maximize and Close need 494 px (D-267).
+const HEADER_TINY: f64 = 495.0;
 
 /// An action of a window on a file that its target names.
 type PathAction = fn(&Rc<DocumentWindow>, PathBuf);
@@ -1030,7 +1031,7 @@ impl DocumentWindow {
 
         let root = adw::BreakpointBin::builder()
             .child(&nav_split)
-            .width_request(360)
+            .width_request(least_width())
             .height_request(294)
             .build();
 
@@ -6142,6 +6143,19 @@ fn search_page(search: &SearchSidebar) -> SidebarPage {
     }
 }
 
+/// The least width of a window: 360 px with Close alone (D-070), and more
+/// with each other button that the desktop sets (D-267).
+fn least_width() -> i32 {
+    const BUTTON: i32 = 28;
+    let layout = gtk::Settings::default().and_then(|settings| settings.gtk_decoration_layout());
+    let layout = layout.unwrap_or_default();
+    let others = ["minimize", "maximize"].into_iter();
+    360 + others
+        .filter(|button| layout.contains(button))
+        .map(|_| BUTTON)
+        .sum::<i32>()
+}
+
 /// The breakpoints belong to the tab, which is as wide as the window.
 /// Of the breakpoints that match, the bin applies the one added
 /// last, so each one sets what the wider ones set too (B-165, AC-7
@@ -6150,8 +6164,8 @@ fn search_page(search: &SearchSidebar) -> SidebarPage {
 /// pages instead of pushing them, and the header bar keeps the
 /// buttons that matter most: the objects go into Insert. Below 520
 /// the Inspector covers the pages too, so that they keep some room
-/// (GNM-01). Below 400, Find stays in the main menu and on Ctrl+F,
-/// and the Add button of the profile goes into Insert (D-070).
+/// (GNM-01). Below 495, Find stays in the main menu and on Ctrl+F,
+/// and the Add button of the profile goes into Insert (D-070, D-267).
 fn breakpoints(
     header: &header::Header,
     nav_split: &adw::OverlaySplitView,
@@ -8919,6 +8933,23 @@ mod tests {
         let pages = labels(&crate::thumbnails::thumbnails_menu(false));
         for item in ["Cut", "Copy", "Delete", "Duplicate", "Select All"] {
             assert!(pages.iter().any(|label| label == item), "{item}: {pages:?}");
+        }
+    }
+
+    #[test]
+    fn b361_a_window_with_more_buttons_has_a_larger_least_width() {
+        let found = crate::with_gtk(|| {
+            let settings = gtk::Settings::default().unwrap();
+            let before = settings.gtk_decoration_layout();
+            let widths = ["appmenu:close", ":minimize,maximize,close"].map(|layout| {
+                settings.set_gtk_decoration_layout(Some(layout));
+                super::least_width()
+            });
+            settings.set_gtk_decoration_layout(before.as_deref());
+            widths
+        });
+        if let Some(found) = found {
+            assert_eq!(found, [360, 416]);
         }
     }
 }

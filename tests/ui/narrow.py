@@ -173,11 +173,12 @@ def run(name, binary, add, page, args):
     process, app, window = start(name, binary, args)
     try:
         # The widths of the mockups (docs/mockups/screens.tsv): 1280, then
-        # below each breakpoint of the window.
+        # below each breakpoint of the window. The second one counts the
+        # frame of X, as it is close to a breakpoint.
         for width, shown, hidden in [
             (1280, [add, *WIDE], []),
             (640, ["Sidebar", add, "Insert", "Find", "Inspector", "Main Menu"], [*OBJECTS, "Open Documents"]),
-            (500, ["Sidebar", add, "Insert", "Find", "Inspector", "Main Menu"], [*OBJECTS, "Open Documents"]),
+            (500 + 2 * FRAME, ["Sidebar", add, "Insert", "Find", "Inspector", "Main Menu"], [*OBJECTS, "Open Documents"]),
             (360, ["Sidebar", "Insert", "Inspector", "Main Menu"], [add, "Find", *OBJECTS, "Open Documents"]),
         ]:
             resize(window, width)
@@ -234,10 +235,31 @@ def run_in_portuguese(name, binary, args):
         process.wait(timeout=10)
 
 
-def main():
+def run_with_window_buttons(name, binary, args):
+    """Checks that no button is cut off in a window that has Minimize and
+    Maximize beside Close, as some desktops set, down to its least width
+    (AC-9, B-361)."""
+    decorate("appmenu:minimize,maximize,close")
+    name = f"{name} with three window buttons"
+    process, app, window = start(name, binary, args)
+    try:
+        for width in [500 + 2 * FRAME, 450, 416 + 2 * FRAME]:
+            resize(window, width)
+            check_not_cut(name, app, window, width)
+    finally:
+        process.terminate()
+        process.wait(timeout=10)
+
+
+def decorate(layout):
+    """Sets which buttons a window has, for the apps that start next."""
     gtk = Path(os.environ["XDG_CONFIG_HOME"]) / "gtk-4.0"
     gtk.mkdir(parents=True, exist_ok=True)
-    (gtk / "settings.ini").write_text("[Settings]\ngtk-decoration-layout=appmenu:close\n")
+    (gtk / "settings.ini").write_text(f"[Settings]\ngtk-decoration-layout={layout}\n")
+
+
+def main():
+    decorate("appmenu:close")
     work = Path(tempfile.mkdtemp(prefix="desk-narrow-"))
     try:
         document = work / "Plain.odt"
@@ -246,6 +268,8 @@ def main():
         run("Desk Slides", ROOT / "target" / "debug" / "desk-slides", "Add Slide", "Navigator", [])
         run_in_portuguese("Desk Writer", ROOT / "target" / "debug" / "desk-writer", [str(document)])
         run_in_portuguese("Desk Slides", ROOT / "target" / "debug" / "desk-slides", [])
+        run_with_window_buttons("Desk Writer", ROOT / "target" / "debug" / "desk-writer", [str(document)])
+        run_with_window_buttons("Desk Slides", ROOT / "target" / "debug" / "desk-slides", [])
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

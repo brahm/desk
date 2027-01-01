@@ -200,7 +200,7 @@ not of phones:
 | --- | --- |
 | Below 720 px | The navigation sidebar becomes an overlay, the object buttons go into the Insert menu, and Open documents leaves the header bar (the tabs remain) |
 | Below 520 px | The Inspector becomes an overlay too: it closes and comes back over the document |
-| Below 400 px | Find leaves the header bar for the main menu and its shortcut, and Add Page or Add Slide becomes the first row of Insert, so the window reaches 360 px (D-070) |
+| Below 495 px | Find leaves the header bar for the main menu and its shortcut, and Add Page or Add Slide becomes the first row of Insert, so the window reaches 360 px (D-070, D-267) |
 
 They are `AdwBreakpoint`s of the window. There is no phone layout and no
 bottom sheet: below 520 px the window stays usable, without being
@@ -335,7 +335,7 @@ tab view of the three apps.
   choice is needed.
 - A window that adapts: a minimum screen of 1280 × 720 with a notice
   below it; breakpoints for half a screen and smaller windows (720, 520
-  and 400 px); dark style and high contrast.
+  and 495 px); dark style and high contrast.
 - Keyboard: the standard GNOME shortcuts come first, and every command
   shows in the shortcuts dialog and in Search Commands.
 - Interface text: sentence case and the terms of the GNOME glossary:
