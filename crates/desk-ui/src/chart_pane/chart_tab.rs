@@ -7,7 +7,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::chart::{BarShape, Chart, ChartKind, Lighting, RadarStyle, SeriesFill};
+use desk_model::chart::{BarShape, Chart, ChartKind, ChartLook, Lighting, RadarStyle};
 use desk_model::table::{Border, Rgba};
 
 use super::colors;
@@ -52,13 +52,10 @@ fn degrees(range: (f64, f64), hint: &'static str) -> Numbers {
 }
 
 /// The row Chart Type: a picture and the name of the type, and a button that
-/// opens them all, in the fills of the chart (GRF-04).
+/// opens them all, in the look of the chart (GRF-04).
 pub(super) fn chart_type(controls: &Rc<Controls>) -> rows::ActionRow {
     const NAME: &str = n_("Chart Type");
-    let looks = |chart: &Chart| {
-        let fills: Vec<SeriesFill> = (0..4).map(|n| chart.style(n).fill).collect();
-        (ChartType::of(chart), fills)
-    };
+    let looks = |chart: &Chart| (ChartType::of(chart), ChartLook::of_shown(chart));
     let picture = gtk::DrawingArea::builder()
         .content_width(38)
         .content_height(26)
@@ -101,9 +98,9 @@ pub(super) fn chart_type(controls: &Rc<Controls>) -> rows::ActionRow {
         while let Some(child) = content.first_child() {
             content.remove(&child);
         }
-        if let Some((of, fills)) = current() {
+        if let Some((of, look)) = current() {
             let (pick, popover) = (pick.clone(), popover.downgrade());
-            content.append(&all_types(&fills, of, move |of| {
+            content.append(&all_types(&look, of, move |of| {
                 if let Some(popover) = popover.upgrade() {
                     popover.popdown();
                 }

@@ -15,6 +15,7 @@ use desk_model::{
 };
 use gtk::{gdk, glib};
 
+use super::LooksOf;
 use super::object_inserts::NewShape;
 use super::objects::find;
 use super::{CommentTarget, FieldKind, Hit, LetterMark, LetterStep, Match, TextEditor};
@@ -306,15 +307,15 @@ fn s086_t169_the_styles_of_objects_tables_and_charts() {
             assert_eq!(editor.table_styles().len(), styles.len() + 1);
 
             editor.insert_chart(desk_model::chart::ChartKind::Column);
-            let styles = editor.chart_styles().len();
-            let now = editor.current_chart_style();
-            let next = (0..styles).find(|i| Some(*i) != now).unwrap();
+            let styles = editor.chart_styles();
+            let has = |n: usize| Some((styles[n].clone(), false));
+            assert_eq!(editor.current_chart_style(), has(0));
             changes(editor, &say("a chart style"), || {
-                editor.apply_chart_style(next)
+                editor.apply_chart_style(&styles[1].name)
             });
-            assert_eq!(editor.current_chart_style(), Some(next));
-            editor.create_chart_style();
-            assert_eq!(editor.chart_styles().len(), styles + 1);
+            assert_eq!(editor.current_chart_style(), has(1));
+            editor.create_chart_style(LooksOf::All);
+            assert_eq!(editor.chart_styles().len(), styles.len() + 1);
         });
     });
 }
@@ -4570,8 +4571,8 @@ fn s085_t069_b126_the_style_of_a_cell_goes_to_cells() {
             editor.copy_style();
             assert!(editor.can_paste_chart_style(), "{}", say("chart"));
             let now = editor.current_chart_style();
-            let next = (0..editor.chart_styles().len()).find(|i| Some(*i) != now);
-            editor.apply_chart_style(next.unwrap());
+            editor.apply_chart_style("Orange");
+            assert_ne!(editor.current_chart_style(), now);
             changes(editor, &say("to a chart"), || editor.paste_style());
             assert_eq!(editor.current_chart_style(), now);
         });

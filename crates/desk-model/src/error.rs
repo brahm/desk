@@ -37,6 +37,8 @@ pub enum ModelError {
     DefaultStyle,
     /// Another style of the family has this name.
     DuplicateStyleName(String),
+    /// No chart style of the document has this name.
+    UnknownChartStyle(String),
     /// A style shortcut is Ctrl and a digit from 1 to 8.
     InvalidShortcut(u8),
     /// Another node already has this identifier.
@@ -111,6 +113,7 @@ impl fmt::Display for ModelError {
             Self::StyleInUse(id) => write!(f, "style {id} is in use"),
             Self::DefaultStyle => write!(f, "the default paragraph style cannot be removed"),
             Self::DuplicateStyleName(name) => write!(f, "a style is already named {name:?}"),
+            Self::UnknownChartStyle(name) => write!(f, "no chart style is named {name:?}"),
             Self::InvalidShortcut(key) => write!(f, "F{key} cannot be a style shortcut"),
             Self::DuplicateId(id) => write!(f, "the identifier {id} is already in use"),
             Self::InvalidRange { paragraph, range } => write!(

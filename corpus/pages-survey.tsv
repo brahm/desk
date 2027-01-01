@@ -574,7 +574,7 @@ PS-0545	Table: on the page	Selected cell: outline with two round handles that ex
 PS-0546	Chart: tabs	Tabs Chart, Axis, Series, Arrange (2D column)	-	In	INT-13	Tabs Chart, Axis, Series, Arrange	same	test	-	-
 PS-0547	Chart: tabs	Pie and donut: tabs Chart, Wedges (Segments), Arrange	-	In	GRF-15	The tabs Chart, Wedges or Segments, and Arrange	same	test	-	chart_pane/wedges_tab_test.rs runs it on a page, a sheet and a slide
 PS-0548	Chart: on the page	Edit Chart Data button below the selected chart	-	In	GRF-03 GRF-05	Edit Data below the chart	same	test	-	chart_data_test.rs runs it on a page, a sheet and a slide
-PS-0549	Chart > Chart	Chart Styles: 6 samples a page, 2 pages	-	In	GRF-11	Chart Styles 1 to 6; Copy Style, Paste Style, Create Style	differs	screen	B-123	Six styles on one page
+PS-0549	Chart > Chart	Chart Styles: 6 samples a page, 2 pages	-	In	GRF-11	Chart tab > Chart Styles, with Copy Style, Paste Style and Create Style in the menu of its first row	same	test	-	chart_styles_test.rs runs it on a page, a sheet and a slide (C5-chart-styles)
 PS-0550	Chart > Chart	Chart Options: Title	-	In	GRF-07	Title switch and Title Text	same	test	-	-
 PS-0551	Chart > Chart	Chart Options: Caption	-	In	PXV-24	Chart tab > Chart: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 PS-0552	Chart > Chart	Chart Options: Border	-	In	GRF-07	Chart tab > Chart: Border	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide

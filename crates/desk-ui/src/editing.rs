@@ -46,6 +46,7 @@ pub(crate) mod chart_fills;
 #[cfg(test)]
 mod chart_fills_test;
 mod chart_looks;
+pub use chart_looks::LooksOf;
 mod chart_names;
 #[cfg(test)]
 mod chart_names_test;

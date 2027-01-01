@@ -258,15 +258,22 @@ impl TableStyles {
     pub fn by_name(&self, name: &str) -> Option<&TableStyleEntry> {
         self.styles.iter().find(|s| &*s.name == name)
     }
+}
 
-    /// `name` with the first number for `{number}` that no style has.
-    fn unused_name(&self, name: &str) -> Arc<str> {
-        (1..)
-            .map(|n| name.replace("{number}", &n.to_string()))
-            .find(|n| self.by_name(n).is_none())
-            .unwrap_or_default()
-            .into()
+/// `name` with the first number for `{number}` that makes a name that is not
+/// `taken`. A name without `{number}` gets the number at its end when it is
+/// taken.
+pub(crate) fn unused_name(name: &str, taken: impl Fn(&str) -> bool) -> Arc<str> {
+    let marked = name.contains("{number}");
+    if !marked && !taken(name) {
+        return name.into();
     }
+    let numbered = |n: u32| match marked {
+        true => name.replace("{number}", &n.to_string()),
+        false => format!("{name} {n}"),
+    };
+    let free = (1..).map(numbered).find(|name| !taken(name));
+    free.unwrap_or_default().into()
 }
 
 impl crate::Document {
@@ -383,7 +390,7 @@ impl Edit {
     pub fn add_table_style(&mut self, name: &str, look: TableStyle) -> Result<StyleId, ModelError> {
         let id = self.new_id();
         self.change_table_styles(|styles| {
-            let name = styles.unused_name(name);
+            let name = unused_name(name, |name| styles.by_name(name).is_some());
             styles.styles.push(TableStyleEntry { id, name, look });
             Ok(id)
         })

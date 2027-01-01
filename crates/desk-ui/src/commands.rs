@@ -2268,6 +2268,19 @@ pub const SHARED: &[Command] = &[
     .when(When::Table),
     Command::menu("win.rename-table-style", n_("_Rename Style…")).when(When::Table),
     Command::menu("win.delete-table-style", n_("De_lete Style")).when(When::Table),
+    Command::menu("win.apply-chart-style", n_("_Apply Chart Style")).when(When::ChartData),
+    Command::menu(
+        "win.redefine-chart-style",
+        n_("Re_define Style from Selection"),
+    )
+    .when(When::ChartData),
+    Command::menu("win.create-chart-style", n_("Create Chart Style…")).when(When::ChartData),
+    Command::menu(
+        "win.chart-style-from-image",
+        n_("Create Style from _Image…"),
+    )
+    .when(When::ChartData),
+    Command::menu("win.delete-chart-style", n_("De_lete Style")).when(When::ChartData),
     Command::menu(
         "styles.new-paragraph",
         n_("New _Paragraph Style from Selection…"),

@@ -127,7 +127,7 @@ T123	3.8 Charts	Summary labels on stacked charts	Only 15	15.4	D-001	In	Done	-	C5
 T124	3.8 Charts	Error bars and trendlines	Equal	Equal in both	-	In	Started	-	C5	The Series tab has them; the look of one that is clicked is part 5 of C5
 T125	3.8 Charts	Reference lines (average, median, min, max, value)	Only 15	15.4	D-001	In	Done	-	C5	-
 T126	3.8 Charts	Colors, textures and images per series	Equal	Equal in both	-	In	Started	-	C5	Chart Colors has the sets of colors, gradients and textures, and the Style tab the look of one series; the click on a series, and a fill dragged onto one, are part 5 of C5
-T127	3.8 Charts	Chart styles	Only 15	15.4	D-001	In	Missing	-	C5	Chart styles
+T127	3.8 Charts	Chart styles	Only 15	15.4	D-001	In	Done	-	C5	Twelve styles that keep the whole look of a chart, and those that a person makes from a chart or an image, redefines, moves and deletes (C5-chart-styles, D-271)
 T128	3.8 Charts	Pie: explode wedges, shadows, rotate	Equal	Equal in both	-	In	Started	-	C5	The pane pulls the wedges out and turns them, and shadows are in the Chart tab; a wedge dragged out on the page is part 5 of C5
 T129	3.8 Charts	3D scene (depth, light, rotate)	Equal	Equal in both	-	In	Started	-	C5	3D scene in the engine
 T130	3.8 Charts	Rounded corners, donut hole, radar grid	Only 15	15.4	D-001	In	Done	-	C5	-

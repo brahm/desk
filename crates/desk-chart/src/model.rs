@@ -158,7 +158,7 @@ pub enum SeriesKind {
 
 /// The data of a chart: a table of values with names for its rows and
 /// columns, as the Chart Data Editor shows it (GRF-02, GRF-03).
-#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct ChartData {
     /// The names of the rows.
     pub rows: Vec<String>,
@@ -1613,6 +1613,10 @@ pub struct Chart {
     pub title_align: HAlign,
     /// Whether the legend shows (GRF-07).
     pub legend: bool,
+    /// The name of the chart style of the document that it was given (T127).
+    /// Its look may differ from that of the style since.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub follows: Option<String>,
     /// The look of each series, in order; series past the end take the
     /// look of a new chart.
     pub series: Vec<SeriesStyle>,
@@ -1876,6 +1880,7 @@ impl Chart {
             series_in_rows: true,
             title: None,
             legend: true,
+            follows: None,
             series: (0..n).map(SeriesStyle::nth).collect(),
             value_axis: ValueAxis::default(),
             value_axis2: ValueAxis {

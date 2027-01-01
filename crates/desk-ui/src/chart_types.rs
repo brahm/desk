@@ -11,13 +11,13 @@ use std::sync::Arc;
 
 use adw::prelude::*;
 use desk_layout::{ChartLayout, PlacedObject};
-use desk_model::chart::{Chart, ChartData, ChartKind, SeriesFill, draw};
+use desk_model::chart::{Chart, ChartData, ChartKind, ChartLook, draw};
 use desk_model::table::{Locale, Num};
 use desk_model::{ChartStyle, Frame, Object, ObjectKind};
 use gtk::{cairo, gio};
 
 use crate::i18n::{n_, tr};
-use crate::object_styles_pane::{PageToShow, page_dots, show_when_reached};
+use crate::object_styles_pane::{PageToShow, page_dots, show_when_reached, style_name};
 
 /// The kinds in the order that they are offered in, with their names in the
 /// actions and for people.
@@ -156,7 +156,7 @@ impl ChartType {
     }
 
     /// A chart that shows the type and little else, for its picture.
-    fn example(self, fills: &[SeriesFill]) -> Chart {
+    fn example(self, look: &ChartLook) -> Chart {
         const VALUES: [[f64; 7]; 6] = [
             [30.0, 24.0, 38.0, 30.0, 34.0, 12.0, 4.0],
             [14.0, 34.0, 22.0, 44.0, 26.0, 8.0, 18.0],
@@ -194,24 +194,24 @@ impl ChartType {
             axis.labels = false;
             axis.gridlines = false;
         }
-        chart.set_fills(fills);
+        look.apply_to(&mut chart);
         chart
     }
 
-    /// Its picture in some fills.
-    pub fn picture(self, fills: &[SeriesFill], (width, height): (i32, i32)) -> gtk::DrawingArea {
+    /// Its picture in a look.
+    pub fn picture(self, look: &ChartLook, (width, height): (i32, i32)) -> gtk::DrawingArea {
         let area = gtk::DrawingArea::builder()
             .content_width(width)
             .content_height(height)
             .build();
-        area.set_draw_func(self.drawing(fills));
+        area.set_draw_func(self.drawing(look));
         area
     }
 
-    /// What draws the type in some fills, laid out when it first shows.
+    /// What draws the type in a look, laid out when it first shows.
     pub fn drawing(
         self,
-        fills: &[SeriesFill],
+        look: &ChartLook,
     ) -> impl Fn(&gtk::DrawingArea, &cairo::Context, i32, i32) + 'static {
         /// How much larger the chart is than its picture, for thin lines.
         const SCALE: f64 = 2.0;
@@ -221,12 +221,12 @@ impl ChartType {
             (ChartKind::Radar, _) => 2.0,
             _ => 1.0,
         };
-        let fills = fills.to_vec();
+        let look = look.clone();
         let list = OnceCell::new();
         move |_, cr, width, height| {
             let list = list.get_or_init(|| {
                 let (width, height) = (f64::from(width) * SCALE, f64::from(height) * SCALE);
-                let chart = self.example(&fills);
+                let chart = self.example(&look);
                 let no_text = |_: &str, _: f32| 0.0;
                 let locale = Locale::default();
                 let drawing = draw(&chart, width as f32, height as f32, &no_text, &locale);
@@ -253,14 +253,14 @@ impl ChartType {
 fn grid(
     label: &str,
     form: Form,
-    fills: &[SeriesFill],
+    look: &ChartLook,
     current: Option<ChartType>,
     pick: impl Fn(ChartType) + 'static,
 ) -> gtk::FlowBox {
     let types: Vec<ChartType> = ChartType::all(form).collect();
     let picture = |of: &ChartType| {
         let tile = gtk::Box::new(gtk::Orientation::Vertical, 2);
-        tile.append(&of.picture(fills, SIZE));
+        tile.append(&of.picture(look, SIZE));
         let name = tr(of.names().1);
         let text = gtk::Label::builder()
             .label(&name)
@@ -276,20 +276,14 @@ fn grid(
 
 /// All the types under the names of their forms, for the row Chart Type.
 pub fn all_types(
-    fills: &[SeriesFill],
+    look: &ChartLook,
     current: ChartType,
     pick: impl Fn(ChartType) + Clone + 'static,
 ) -> gtk::Box {
     let content = gtk::Box::new(gtk::Orientation::Vertical, 6);
     for form in Form::ALL {
         content.append(&crate::ready::heading(&form.name()));
-        content.append(&grid(
-            &form.name(),
-            form,
-            fills,
-            Some(current),
-            pick.clone(),
-        ));
+        content.append(&grid(&form.name(), form, look, Some(current), pick.clone()));
     }
     content
 }
@@ -318,8 +312,8 @@ pub fn new_charts(
         let pages = adw::Carousel::builder().spacing(12).build();
         for (at, style) in styles.iter().enumerate() {
             let pick = pick.clone();
-            let label = tr("Chart Style {number}").replace("{number}", &(at + 1).to_string());
-            let page = grid(&label, form, &style.fills, None, move |of| pick(at, of));
+            let name = style_name(&style.name);
+            let page = grid(&name, form, &style.look, None, move |of| pick(at, of));
             show_when_reached(&pages, &page);
             pages.append(&page);
             if at > 0 && at == page_shown.get() {

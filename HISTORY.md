@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Write the cells and the place of a series in the Inspector (T117, NGRF-07) (#722)
 * Select the cells that a drag goes over (TAB-07, B-362) (#721)
 * Choose the cells of a chart on the sheet (T117, NGRF-04, NGRF-05) (#720)
 * Keep the Close button of a narrow window in sight (B-361) (#719)

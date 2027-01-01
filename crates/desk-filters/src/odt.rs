@@ -3037,13 +3037,19 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
                 .chart_styles
                 .as_ref()
                 .map(|styles| {
-                    styles
-                        .iter()
-                        .filter_map(|s| chart_style(s))
-                        .collect::<Vec<_>>()
+                    let mut kept: Vec<ChartStyle> = Vec::new();
+                    let styles = styles.iter().enumerate();
+                    let read = |(place, line): (usize, &String)| chart_style(source, place, line);
+                    for style in styles.filter_map(read) {
+                        // Charts name their style.
+                        if kept.iter().all(|own| own.name != style.name) {
+                            kept.push(style);
+                        }
+                    }
+                    kept
                 })
                 .filter(|styles| !styles.is_empty())
-                .unwrap_or_else(|| ChartStyle::library().to_vec()),
+                .unwrap_or_else(ChartStyle::library),
             custom_formats: text
                 .custom_formats
                 .iter()
@@ -5713,25 +5719,33 @@ fn drop_cap_style(line: &str) -> Option<DropCapStyle> {
     Some(style)
 }
 
-/// A chart style of the `ChartStyles` item of the settings (W080): the
-/// fills and the text as JSON, as `desk:chart` keeps them.
-fn chart_style(line: &str) -> Option<ChartStyle> {
-    let value: serde_json::Value = serde_json::from_str(line).ok()?;
-    let fills: Vec<desk_model::chart::SeriesFill> =
-        serde_json::from_value(value.get("fills")?.clone()).ok()?;
-    if fills.is_empty() {
-        return None;
-    }
-    let text = value
-        .get("text")
-        .and_then(|t| serde_json::from_value(t.clone()).ok())
-        .unwrap_or_default();
-    Some(ChartStyle { fills, text })
+/// A chart style of the `ChartStyles` item of the settings (W080): its name and
+/// its look as JSON, as `desk:chart` keeps a chart. An older file has the fills
+/// and the text alone, and no name, for which the style takes its place.
+fn chart_style(source: &Source<'_>, place: usize, line: &str) -> Option<ChartStyle> {
+    use desk_model::chart::{Chart, ChartLook};
+    let mut value: serde_json::Value = serde_json::from_str(line).ok()?;
+    let mut take = |key: &str| value.get_mut(key).map(serde_json::Value::take);
+    let chart = match take("look") {
+        Some(look) => serde_json::from_value(look).ok()?,
+        None => {
+            let fills = serde_json::from_value(take("fills")?).ok()?;
+            let mut chart = Chart::from(ChartLook::of_fills(fills)?);
+            let text = take("text").and_then(|text| serde_json::from_value(text).ok());
+            chart.text = text.unwrap_or_default();
+            chart
+        }
+    };
+    let look = objects::chart_look(source, place, chart)?;
+    let name = value.get("name").and_then(|name| name.as_str());
+    let name = name.map_or_else(|| format!("Chart Style {}", place + 1), str::to_owned);
+    let name = name.into();
+    Some(ChartStyle { name, look })
 }
 
 /// A chart style as a line of the `ChartStyles` item.
 fn odf_chart_style(style: &ChartStyle) -> String {
-    serde_json::json!({ "fills": style.fills, "text": style.text }).to_string()
+    serde_json::json!({ "name": &*style.name, "look": style.look }).to_string()
 }
 
 fn odf_drop_cap_style(style: &DropCapStyle) -> String {
