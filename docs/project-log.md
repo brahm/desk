@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Write the cells and the place of a series in the Inspector (T117, NGRF-07) (#722)
+
+##### What this changes
+
+The Inspector has the cells of each series of a chart of cells, and the place of the series.
+
+- The group Data shows the references of the values and of the name. A scatter chart has X and Y Value, and a bubble chart has Size too.
+- A reference typed there takes the place of the old one. One that names no cells of the kind rings, and the old text comes back.
+- Order takes the series to another place, with its look.
+- Label Cells, in the tab of the axis, has the references of the names of the categories.
+
+##### Inventory rows and decisions
+
+- T117 is Done: the mode of the part before, and the fields of this one.
+- NGRF-07 of the matrix, and six rows of the survey of Numbers.
+- D-270 is new.
+
+##### Decisions assumed
+
+- D-270: how the fields answer, where the guide of Numbers only names them. The next reading on the Mac checks it.
+
+##### How it was tested
+
+- Five widget tests run the fields, the order and the labels on a sheet, and show that a page and a slide have none. Two tests of the model type references and change the order.
+- The fields were seen in the real Desk Tables.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. Only charts of cells have the new rows.
+
+##### Left undone
+
+- Hidden data of a chart (T118, B-356) stays in T2.
+
+##### Records updated
+
+- The decisions, the specification, the inventory, the shared functions, the survey and the 39 translations.
+
 #### Select the cells that a drag goes over (TAB-07, B-362) (#721)
 
 ##### What this changes
