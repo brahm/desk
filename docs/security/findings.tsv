@@ -39,3 +39,7 @@ S-035	confirmed	medium	Resource and file handling	crates/desk-layout/src	2026-12
 S-036	confirmed	medium	Resource and file handling	crates/desk-layout/src	2026-12-25	audit 2026-12-25	-	fixed	2026-12-25 C3 part 139	1bd250dff045
 S-037	confirmed	medium	Resource and file handling	crates/desk-text/src	2026-12-25	audit 2026-12-25	-	fixed	2026-12-25 C3 part 139	dcd5b07c89ba
 S-038	confirmed	medium	Resource and file handling	crates/desk-formula/src	2026-12-25	work 2026-12-25	-	fixed	2026-12-25 C4 part 140	-
+S-039	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-27	audit 2026-12-27	-	fixed	2026-12-27 C5 part 226	fe8df2522354
+S-040	confirmed	medium	Resource and file handling	crates/desk-chart/src	2026-12-27	audit 2026-12-27	-	fixed	2026-12-27 C5 part 226	7e2e458dbf65
+S-041	confirmed	medium	Resource and file handling	crates/desk-table/src	2026-12-27	audit 2026-12-27	-	fixed	2026-12-27 C5 part 226	0903ca2bf08c
+S-042	confirmed	medium	Resource and file handling	crates/desk-model/src	2026-12-27	audit 2026-12-27	-	fixed	2026-12-27 C5 part 226	5445dd09a868

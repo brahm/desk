@@ -7,8 +7,8 @@
 
 use desk_chart::{Chart, ChartData, SeriesStyle};
 use desk_table::{
-    Axis, Border, CellText, Content, HAlign, Line, LineChange, Lines, Locale, Num, PartText,
-    PartTexts, Rgba, TableStyle, Value, Values,
+    Axis, Border, CellText, Content, HAlign, Line, LineChange, Lines, Locale, MAX_CELLS, Num,
+    PartText, PartTexts, Rgba, TableStyle, Value, Values,
 };
 
 use crate::{RichText, Table};
@@ -45,8 +45,19 @@ fn look() -> TableStyle {
     }
 }
 
-/// The table of the data of a chart. Its columns are as wide as those of
-/// `was`, the table that it takes the place of.
+/// The most cells that the table of the data has, so that a chart of a file
+/// does not fill the memory.
+const MOST_CELLS: usize = 1 << 20;
+
+/// Whether a table holds the data of a chart.
+pub fn has_chart_grid(chart: &Chart) -> bool {
+    let lines = chart.data.rows.len() + 1 + SPARE.0;
+    let columns = chart.data.cols.len() + 1 + SPARE.1;
+    lines.max(columns) <= MAX_CELLS as usize && lines * columns <= MOST_CELLS
+}
+
+/// The table of the data of a chart, for which [`has_chart_grid`]. Its columns
+/// are as wide as those of `was`, the table that it takes the place of.
 pub fn chart_grid(chart: &Chart, was: Option<&Table>) -> Table {
     let data = &chart.data;
     let mut grid = Table::new(
@@ -261,6 +272,27 @@ mod tests {
             });
             assert!(chart.data.formats[0].is_some());
             assert_eq!(changed(&chart, |_| {}), chart);
+        }
+    }
+
+    /// S-042: a file of another program can have a chart of more points than a
+    /// table has rows.
+    #[test]
+    fn b217_ac7_a_chart_of_too_many_points_has_no_table() {
+        let mut chart = chart(false);
+        assert!(has_chart_grid(&chart));
+        let data = |rows: usize, cols: usize| ChartData {
+            rows: vec![String::new(); rows],
+            cols: vec![String::new(); cols],
+            values: vec![vec![None; cols]; rows],
+            formats: Vec::new(),
+        };
+        chart.data = data(MAX_CELLS as usize - 25, 1);
+        assert!(has_chart_grid(&chart));
+        assert_eq!(chart_grid(&chart, None).rows(), MAX_CELLS);
+        for (rows, cols) in [(MAX_CELLS as usize, 1), (1, 70_000), (2000, 2000)] {
+            chart.data = data(rows, cols);
+            assert!(!has_chart_grid(&chart), "{rows} by {cols}");
         }
     }
 

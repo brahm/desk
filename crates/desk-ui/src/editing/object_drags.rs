@@ -260,11 +260,12 @@ impl TextEditor {
         };
         self.state.borrow_mut().guides.clear();
         self.view.set_drag_label(None);
-        // Delete and Undo work during a drag, and may take its objects.
+        // Delete and Undo work during a drag, and may take or change its
+        // objects.
         let gone = |(_, o): &(usize, PlacedObject)| {
             let state = self.state.borrow();
             let objects = state.editor.document().objects();
-            objects.shown(o.object.id).is_none()
+            objects.shown(o.object.id).as_ref() != Some(&o.object)
         };
         if drag.objects.iter().any(gone) {
             self.show_objects();
@@ -389,6 +390,36 @@ mod tests {
                 assert!(!editor.dragging_objects());
                 assert_eq!(count(), 0);
             }
+        });
+    }
+
+    /// The drag would write the object as it was before Undo, with its place in
+    /// the text (B-307).
+    #[test]
+    fn b307_an_object_changed_back_during_a_drag_stays_as_undo_left_it() {
+        use gdk::ModifierType as M;
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_word_processing();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            editor.insert_shape(NewShape::Rectangle);
+            let id = editor.selected_objects()[0];
+            editor.set_objects_inline(true);
+            let inline = editor.object_by_id(id);
+            assert_eq!(inline.anchor, Anchor::InText);
+            editor.set_objects_inline(false);
+            assert_ne!(editor.object_by_id(id).anchor, Anchor::InText);
+            let (x, y) = {
+                let state = editor.state.borrow();
+                find(&state.layout, id).unwrap().1.center()
+            };
+            let (px, py) = editor.view.to_area(0, x.into(), y.into()).unwrap();
+            assert!(editor.press_object(1, px, py, M::empty()));
+            editor.drag_objects(px + 30.0, py + 30.0, M::empty());
+            assert!(editor.dragging_objects());
+            editor.undo();
+            editor.drag_objects(px + 60.0, py + 60.0, M::empty());
+            editor.end_object_drag();
+            assert_eq!(editor.object_by_id(id), inline);
         });
     }
 

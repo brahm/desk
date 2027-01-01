@@ -3456,6 +3456,53 @@ fn obj_30_a_group_keeps_its_turn_and_its_flips_in_odt() {
     }
 }
 
+/// B-307: a line in a turned group keeps its frame, and so the group its
+/// own. A file has the ends of a line, and no turn of it.
+#[test]
+fn b307_a_line_in_a_turned_group_keeps_its_frame_in_odt() {
+    use desk_model::{Anchor, Editor, Frame, Object, Shape};
+    for flipped in [false, true] {
+        let mut editor = Editor::new(Document::new_word_processing());
+        editor
+            .edit("Group", |edit| {
+                let add = |edit: &mut desk_model::Edit, shape: Shape, x, y| {
+                    let frame = Frame::from_pt(x, y, 100.0, 60.0);
+                    let mut object = Object::new(edit.new_id(), shape.into(), frame);
+                    object.anchor = Anchor::Page(0);
+                    let id = object.id;
+                    edit.add_object(object).map(|()| id)
+                };
+                let line = add(edit, Shape::Line { rising: true }, 100.0, 200.0)?;
+                let shape = add(edit, Shape::Rectangle, 100.0, 300.0)?;
+                let group = edit.group_objects(&[line, shape])?.unwrap();
+                edit.rotate_objects(&[group], 26_301)?;
+                if flipped {
+                    edit.flip_objects(&[group], true)?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let read = read_odt(&write_odt(editor.document()).unwrap()).unwrap();
+        let of = |document: &Document| {
+            let group = document.objects().iter().next().unwrap().clone();
+            let place = |o: &Object| {
+                let f = o.frame;
+                let sides = [f.x, f.y, f.width, f.height];
+                (sides.map(|l| l.to_pt()), o.rotation, o.flip_horizontal)
+            };
+            let line = &group.members()[0];
+            (line.kind.clone(), [place(line), place(&group)])
+        };
+        let ((was, before), (is, after)) = (of(editor.document()), of(&read));
+        assert_eq!(is, was);
+        for (a, b) in after.iter().zip(&before) {
+            assert_eq!((a.1, a.2), (b.1, b.2), "{after:?}\nwas {before:?}");
+            let near = a.0.iter().zip(b.0).all(|(a, b)| (a - b).abs() < 0.05);
+            assert!(near, "{after:?}\nwas {before:?}");
+        }
+    }
+}
+
 /// The objects of a group keep their titles and captions, in a text box
 /// too.
 #[test]

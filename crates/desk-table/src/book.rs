@@ -32,8 +32,11 @@ pub struct BookTable<'a, T: CellText> {
 #[derive(Debug)]
 pub struct Book<'a, T: CellText> {
     places: Vec<BookTable<'a, T>>,
-    /// Where the tables of each name are, in lower case.
-    names: HashMap<String, Vec<usize>>,
+    /// The first table of each name, in lower case: of the document, of each
+    /// place, and of each name of a sheet.
+    names: HashMap<String, usize>,
+    names_on: HashMap<(u32, String), usize>,
+    names_of_sheets: HashMap<(String, String), usize>,
 }
 
 impl<'a, T: CellText> Book<'a, T> {
@@ -42,11 +45,24 @@ impl<'a, T: CellText> Book<'a, T> {
     pub fn new(places: impl IntoIterator<Item = BookTable<'a, T>>) -> Self {
         let most = (u32::MAX / TABLE_COLUMNS) as usize;
         let places: Vec<_> = places.into_iter().take(most).collect();
-        let mut names: HashMap<String, Vec<usize>> = HashMap::new();
+        let mut names = HashMap::new();
+        let mut names_on = HashMap::new();
+        let mut names_of_sheets = HashMap::new();
         for (at, place) in places.iter().enumerate() {
-            names.entry(folded(&place.table.name)).or_default().push(at);
+            let name = folded(&place.table.name);
+            if let Some(sheet) = place.sheet {
+                let named = (folded(sheet), name.clone());
+                names_of_sheets.entry(named).or_insert(at);
+            }
+            names_on.entry((place.on, name.clone())).or_insert(at);
+            names.entry(name).or_insert(at);
         }
-        Self { places, names }
+        Self {
+            places,
+            names,
+            names_on,
+            names_of_sheets,
+        }
     }
 
     /// The tables, in the order of the document.
@@ -62,16 +78,12 @@ impl<'a, T: CellText> Book<'a, T> {
 
     /// The same for what is on a sheet, a slide or a page and is no table.
     pub fn find_on(&self, on: Option<u32>, name: &TableName) -> Option<usize> {
-        let named = self.names.get(&folded(&name.table))?;
-        let first = |is: &dyn Fn(&BookTable<'a, T>) -> bool| {
-            let place = |at: &&usize| self.places.get(**at).is_some_and(is);
-            named.iter().find(place).copied()
-        };
+        let table = folded(&name.table);
         if let Some(sheet) = &name.sheet {
-            let sheet = folded(sheet);
-            return first(&|place| place.sheet.is_some_and(|own| folded(own) == sheet));
+            return self.names_of_sheets.get(&(folded(sheet), table)).copied();
         }
-        first(&|place| Some(place.on) == on).or_else(|| named.first().copied())
+        let beside = on.and_then(|on| self.names_on.get(&(on, table.clone())));
+        beside.or_else(|| self.names.get(&table)).copied()
     }
 
     /// The tables that the formulas of one read, and that theirs read, with

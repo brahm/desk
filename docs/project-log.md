@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Bring the panes of charts and tables to their mockups (#728)
+
+##### What this changes
+
+The panes, the menus and the dialogs of charts and tables were captured beside their mockups. The points where they differed are fixed.
+
+- The picture of the row Chart Type was a dot for a pie, a donut and a radar. It now shows them.
+- The samples of the chart styles stand on white paper.
+- The buttons of the text style, the gridlines and the vertical alignment have their ground, and so do three buttons that stand alone in a row.
+- Chart Data is a row with an arrow, and the name of the format of a chart shows whole.
+- Use Chart Font stands 12 pixels under its list.
+- The sidebar of Desk Tables keeps its width when it shows the table styles.
+
+##### Inventory rows and decisions
+
+- T007, T051, T086, S123, S124, S125, S127 and S128 wait for no review, since their mockups are approved. T004 and T010 have tests that cite them.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A new test draws the 26 types at the size of the row. It fails with the drawing of before.
+- About forty views of the Inspector, the menus and the dialogs were compared with their mockups by eye, in Desk Tables.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. The change is in what controls look like.
+
+##### Left undone
+
+- The mockups of the charts and of the formulas wait for the approval of the maker. The drawings that differ from the app by a decision will be drawn again when they are stored.
+
+##### Records updated
+
+- The inventory, the counts of three phases in the roadmap and the 39 translations, where only the line numbers change.
+
 #### Give Chart Type to charts selected with other objects, and close B-123 (T121) (#727)
 
 ##### What this changes

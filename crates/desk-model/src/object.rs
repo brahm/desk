@@ -802,8 +802,25 @@ impl Object {
     pub fn turned_group(mut self, rotation: i32, across: bool, down: bool) -> Self {
         self.rotation = rotation.rem_euclid(36_000);
         (self.flip_horizontal, self.flip_vertical) = (across, down);
-        let members = self.members().iter().map(|m| self.hold(m)).collect();
+        let members = self.members().iter().map(|m| self.hold(m).laid()).collect();
         self.framed(members)
+    }
+
+    /// A line in the frame between its ends, which no turn adds to: the
+    /// others as they are.
+    fn laid(mut self) -> Self {
+        let (w, h) = (self.frame.width.to_pt(), self.frame.height.to_pt());
+        if self.rotation == 0 || self.line_ends_in(w, h).is_none() {
+            return self;
+        }
+        let (sin, cos) = (f64::from(self.angle()) / 100.0).to_radians().sin_cos();
+        let (across, down) = (w.hypot(h) * cos, -w.hypot(h) * sin);
+        let (x, y) = center(self.frame);
+        let (w, h) = (across.abs(), down.abs());
+        self.frame = Frame::from_pt(x - w / 2.0, y - h / 2.0, w, h);
+        self.rotation = 0;
+        self.set_line_direction(across, down);
+        self
     }
 
     /// Whether text can be typed in it: a text box, or a shape but a

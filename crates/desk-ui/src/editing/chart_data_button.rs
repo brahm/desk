@@ -4,6 +4,9 @@
 //! The button Edit Data below the selected chart (GRF-03, C5-chart-data),
 //! which opens the panel of its data.
 
+use std::sync::Arc;
+
+use desk_model::{Chart, has_chart_grid};
 use gtk::prelude::*;
 
 use super::TextEditor;
@@ -85,9 +88,11 @@ impl TextEditor {
         self.state.borrow().chart_data_button.button.is_visible()
     }
 
-    /// Whether what is selected is one chart whose data may change.
+    /// Whether what is selected is one chart whose data may change: more than a
+    /// table holds may not.
     fn has_chart_data(&self) -> bool {
-        self.selected_chart().is_some() && !self.selection_locked()
+        let fits = |chart: Arc<Chart>| chart.cells.is_some() || has_chart_grid(&chart);
+        self.selected_chart().is_some_and(fits) && !self.selection_locked()
     }
 
     /// Whether the panel edits these data: not those of a chart of cells (T117).

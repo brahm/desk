@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Bring the panes of charts and tables to their mockups (#728)
 * Give Chart Type to charts selected with other objects, and close B-123 (T121) (#727)
 * Turn a chart in 3D on the page, and draw each angle (T129, S134, PS-1549) (#726)
 * Choose the parts of a chart with the keyboard (B-358, T121, T122) (#725)

@@ -622,6 +622,10 @@ struct Label {
 /// How far a line of a label is from the one above it, in sizes of its text.
 const LABEL_LINE: f32 = 1.1;
 
+/// How many letters the labels of a chart write: the few in a file for the
+/// suffix of a number would be written again for each of thousands of points.
+const MOST_LETTERS: usize = 1 << 20;
+
 /// Whether two frames cover a part of each other.
 fn overlap(a: (f32, f32, f32, f32), b: (f32, f32, f32, f32)) -> bool {
     a.0 < b.0 + b.2 && b.0 < a.0 + a.2 && a.1 < b.1 + b.3 && b.1 < a.1 + a.3
@@ -869,10 +873,16 @@ impl Ctx<'_> {
     }
 
     /// Writes labels, but those that would cover one written before and are
-    /// left out then (T122).
+    /// left out then (T122), and those past [`MOST_LETTERS`].
     fn labels(&mut self, labels: Vec<Label>) {
         let mut taken: Vec<(f32, f32, f32, f32)> = Vec::new();
+        let mut unwritten = MOST_LETTERS;
         for label in labels {
+            let letters = label.lines.iter().map(String::len).sum();
+            let Some(rest) = unwritten.checked_sub(letters) else {
+                break;
+            };
+            unwritten = rest;
             let tall = self.scaled(label.part, label.size);
             let line = tall * LABEL_LINE;
             let wide = label
@@ -4740,6 +4750,36 @@ mod tests {
         // A pie has its center in each slice.
         chart.kind = ChartKind::Pie;
         assert!(near(&chart) < 1.0);
+    }
+
+    /// S-040: a long suffix in the labels of thousands of points does not hold
+    /// the app (T122).
+    #[test]
+    fn t122_the_labels_of_a_chart_write_so_many_letters() {
+        let mut chart = Chart::new(ChartKind::Radar);
+        chart.series_in_rows = true;
+        chart.data.cols = (0..3000).map(|n| n.to_string()).collect();
+        chart.data.values = vec![vec![Some(Num(1.0)); 3000]; 2];
+        chart.data.normalize();
+        for style in chart.styles_mut() {
+            style.labels.show = true;
+            style.labels.fit = false;
+        }
+        let written = |chart: &Chart| -> usize {
+            let marks = drawn(chart);
+            let texts = marks.iter().map(|mark| match mark {
+                Mark::Text { text, .. } => text.len(),
+                _ => 0,
+            });
+            texts.sum()
+        };
+        let few = written(&chart);
+        for style in chart.styles_mut() {
+            style.labels.number.suffix = "m".repeat(2000);
+        }
+        let many = written(&chart);
+        assert!(few >= 6000 && many > MOST_LETTERS / 2);
+        assert!(many <= MOST_LETTERS + few);
     }
 
     #[test]

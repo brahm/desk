@@ -147,7 +147,8 @@ impl Painter {
     /// Draws for a screen that has `pixels` for each unit of the context:
     /// the colors of a picture with more pixels than its place there are
     /// adjusted on a smaller copy, which looks the same and is ready while a
-    /// slider moves (B-287). None, as at first, adjusts every pixel.
+    /// slider moves (B-287), and a fill draws such a copy too. None, as at
+    /// first, takes every pixel.
     pub fn set_screen(&mut self, pixels: Option<f64>) {
         self.screen = pixels.filter(|p| p.is_finite() && *p > 0.0);
     }
@@ -302,7 +303,13 @@ impl Painter {
             cr.set_source_rgba(0.0, 0.0, 0.0, 0.0);
             return Ok(());
         };
-        let surface = self.limited(cr, surface, (rect.2, rect.3));
+        let size = (rect.2, rect.3);
+        let mut surface = self.limited(cr, surface, size);
+        // On a screen, a photo that fills many cells is made small once.
+        let step = self.screen_step(cr, &surface, size);
+        if step > 1 {
+            surface = self.shrunk(surface.clone(), step).unwrap_or(surface);
+        }
         let (x, y, w, h) = rect;
         let pattern = cairo::SurfacePattern::create(&surface);
         let (sw, sh) = (
@@ -2494,6 +2501,58 @@ mod picture_tests {
         let data = page.data().unwrap();
         let opacity = |x: usize| data[30 * stride + x * 4 + 3];
         assert_eq!([9, 10, 30, 49, 50].map(opacity), [0, 255, 255, 255, 0]);
+    }
+
+    /// TAB-22: on a screen, a photo that fills many cells is made small once,
+    /// and looks the same.
+    #[test]
+    fn tab_22_a_photo_that_fills_many_cells_is_made_small_once() {
+        let photo = cairo::ImageSurface::create(cairo::Format::ARgb32, 1200, 800).unwrap();
+        let cr = Context::new(&photo).unwrap();
+        let shade = cairo::LinearGradient::new(0.0, 0.0, 1200.0, 800.0);
+        shade.add_color_stop_rgb(0.0, 1.0, 0.2, 0.0);
+        shade.add_color_stop_rgb(1.0, 0.0, 0.4, 1.0);
+        cr.set_source(&shade).unwrap();
+        cr.paint().unwrap();
+        let mut png = Vec::new();
+        photo.write_to_png(&mut png).unwrap();
+        let picture = desk_model::Picture::from_png(png).unwrap();
+        let items: Vec<Item> = (0..10)
+            .map(|n| {
+                let (x, y) = (60.0 * (n % 5) as f32, 40.0 * (n / 5) as f32);
+                Item::Path {
+                    path: vec![
+                        PathOp::Move(x, y),
+                        PathOp::Line(x + 60.0, y),
+                        PathOp::Line(x + 60.0, y + 40.0),
+                        PathOp::Line(x, y + 40.0),
+                        PathOp::Close,
+                    ],
+                    fill: Some(Paint::Image {
+                        picture: picture.clone(),
+                        rect: (x, y, 60.0, 40.0),
+                        tile: false,
+                        tint: None,
+                    }),
+                    stroke: None,
+                }
+            })
+            .collect();
+        let drawn = |screen: Option<f64>| {
+            let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 600, 160).unwrap();
+            let mut painter = Painter::new().unwrap();
+            painter.set_screen(screen);
+            {
+                let cr = Context::new(&surface).unwrap();
+                cr.scale(2.0, 2.0);
+                painter.paint_items(&cr, &items).unwrap();
+            }
+            (surface.data().unwrap().to_vec(), painter.reduced.len())
+        };
+        let ((whole, none), (small, one)) = (drawn(None), drawn(Some(1.0)));
+        assert_eq!((none, one), (0, 1));
+        let far = whole.iter().zip(&small).map(|(a, b)| a.abs_diff(*b)).max();
+        assert!(far.unwrap() <= 4, "{far:?}");
     }
 
     #[test]

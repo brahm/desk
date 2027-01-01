@@ -11,6 +11,7 @@
 //! mark is, standing on the baseline.
 
 use std::collections::{HashMap, HashSet};
+use std::hash::{BuildHasher, Hasher};
 use std::sync::Arc;
 
 use desk_model::table::Content;
@@ -3052,6 +3053,50 @@ fn import_page_templates<'a>(
     Ok(ids)
 }
 
+/// Where the items of a list are, by what each has, so that a sheet with as
+/// many looks as cells does not compare each with all the others.
+#[derive(Default)]
+pub(super) struct Index {
+    /// How many items of the list it has.
+    seen: usize,
+    places: HashMap<u64, Vec<usize>>,
+}
+
+impl Index {
+    /// The item of a list, which only grows, that is `same` as one. `of`
+    /// writes all that an item is known by.
+    fn find<'a, T>(
+        &mut self,
+        list: &'a [T],
+        wanted: &T,
+        of: impl Fn(&T, &mut dyn std::fmt::Write) -> std::fmt::Result,
+        same: impl Fn(&T) -> bool,
+    ) -> Option<&'a T> {
+        struct Hashed<H>(H);
+        impl<H: Hasher> std::fmt::Write for Hashed<H> {
+            fn write_str(&mut self, text: &str) -> std::fmt::Result {
+                self.0.write(text.as_bytes());
+                Ok(())
+            }
+        }
+        // Random keys, as a file cannot make many hash the same.
+        let keys = self.places.hasher().clone();
+        let key = |item: &T| {
+            let mut hashed = Hashed(keys.build_hasher());
+            // Writing to a hasher does not fail.
+            let _ = of(item, &mut hashed);
+            hashed.0.finish()
+        };
+        for (at, item) in list.iter().enumerate().skip(self.seen) {
+            self.places.entry(key(item)).or_default().push(at);
+        }
+        self.seen = list.len();
+        let places = self.places.get(&key(wanted))?;
+        let mut items = places.iter().filter_map(|&at| list.get(at));
+        items.find(|item| same(item))
+    }
+}
+
 /// What export needs to name the styles of the objects and their text.
 pub(super) struct Exporter<'a> {
     pub document: &'a Document,
@@ -3061,6 +3106,12 @@ pub(super) struct Exporter<'a> {
     /// The objects that connection lines join, by [`joined`].
     pub joined: HashSet<NodeId>,
     pub automatic: &'a mut Vec<odf::Style>,
+    /// How many automatic styles have a name with each prefix asked for.
+    pub prefixes: HashMap<String, usize>,
+    /// Where the automatic styles, the gradients and the data styles are.
+    pub indexes: [Index; 3],
+    /// The common styles of the looks of the rules of the cells.
+    pub rule_looks: HashMap<desk_table::RuleStyle, String>,
     pub pictures: &'a mut Vec<(String, Vec<u8>)>,
     /// The gradients that the objects fill with.
     pub gradients: Vec<odf::Gradient>,
@@ -3154,11 +3205,17 @@ impl super::tables::TableStyles for Exporter<'_> {
         let mut add = |mut style: odf::DataStyle| {
             style.language = words.map(str::to_owned);
             style.country = region.filter(|region| region.len() == 2).map(str::to_owned);
-            let same = |own: &&odf::DataStyle| {
-                style.name.clone_from(&own.name);
-                **own == style
+            let unnamed = |style: &odf::DataStyle| odf::DataStyle {
+                name: String::new(),
+                ..style.clone()
             };
-            if let Some(own) = self.data_styles.iter().find(same) {
+            style.name.clear();
+            let of = |own: &odf::DataStyle, out: &mut dyn std::fmt::Write| {
+                write!(out, "{:?}", unnamed(own))
+            };
+            let same = |own: &odf::DataStyle| unnamed(own) == style;
+            let [.., index] = &mut self.indexes;
+            if let Some(own) = index.find(&self.data_styles, &style, of, same) {
                 return own.name.clone();
             }
             style.name = format!("N{}", self.data_styles.len() + 1);
@@ -3229,30 +3286,39 @@ impl Exporter<'_> {
         list_style: Option<String>,
         properties: odf::Properties,
     ) -> String {
-        if let Some(existing) = self.automatic.iter().find(|s| {
-            s.family == family
-                && s.parent == parent
-                && s.list_style == list_style
-                && s.properties == properties
-                && s.name.starts_with(prefix)
-        }) {
-            return existing.name.clone();
-        }
-        let count = self
-            .automatic
-            .iter()
-            .filter(|s| s.name.starts_with(prefix))
-            .count();
-        let name = format!("{prefix}{}", count + 1);
-        self.automatic.push(odf::Style {
-            name: name.clone(),
+        let mut style = odf::Style {
             family,
             parent,
             list_style,
             properties,
             ..odf::Style::default()
-        });
-        name
+        };
+        let of = |s: &odf::Style, out: &mut dyn std::fmt::Write| {
+            let known = (s.family, &s.parent, &s.list_style, &s.properties);
+            write!(out, "{known:?}")
+        };
+        let same = |s: &odf::Style| {
+            s.family == style.family
+                && s.parent == style.parent
+                && s.list_style == style.list_style
+                && s.properties == style.properties
+                && s.name.starts_with(prefix)
+        };
+        let [index, ..] = &mut self.indexes;
+        if let Some(existing) = index.find(self.automatic, &style, of, same) {
+            return existing.name.clone();
+        }
+        // All are counted once; each new one is counted as it comes.
+        let automatic = &*self.automatic;
+        let of_prefix = || automatic.iter().filter(|s| s.name.starts_with(prefix));
+        let known = self.prefixes.entry(prefix.to_owned());
+        let count = *known.or_insert_with(|| of_prefix().count());
+        style.name = format!("{prefix}{}", count + 1);
+        for (prefix, count) in &mut self.prefixes {
+            *count += usize::from(style.name.starts_with(&**prefix));
+        }
+        self.automatic.push(style.clone());
+        style.name
     }
 
     /// The name of the style of a cell that is the automatic style `name`
@@ -3267,12 +3333,14 @@ impl Exporter<'_> {
     /// The name of a gradient like this one, added when there is none
     /// yet.
     fn gradient(&mut self, gradient: odf::Gradient) -> String {
-        if let Some(existing) = self.gradients.iter().find(|g| {
-            odf::Gradient {
-                name: String::new(),
-                ..(*g).clone()
-            } == gradient
-        }) {
+        let unnamed = |g: &odf::Gradient| odf::Gradient {
+            name: String::new(),
+            ..g.clone()
+        };
+        let of = |g: &odf::Gradient, out: &mut dyn std::fmt::Write| write!(out, "{:?}", unnamed(g));
+        let same = |g: &odf::Gradient| unnamed(g) == gradient;
+        let [_, index, _] = &mut self.indexes;
+        if let Some(existing) = index.find(&self.gradients, &gradient, of, same) {
             return existing.name.clone();
         }
         let name = format!("Gradient_{}", self.gradients.len() + 1);
@@ -4953,6 +5021,9 @@ pub(super) fn export_master_objects(
         numbers: numbers(document),
         joined: joined(document),
         automatic: &mut automatic,
+        prefixes: HashMap::new(),
+        indexes: Default::default(),
+        rule_looks: HashMap::new(),
         pictures,
         gradients: std::mem::take(&mut out.gradients),
         markers: std::mem::take(&mut out.markers),

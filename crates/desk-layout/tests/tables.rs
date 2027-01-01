@@ -527,12 +527,12 @@ fn b317_a_letter_typed_lays_out_its_cell_alone() {
     assert!(cell(&whole, 3, 0).overflow);
 }
 
-/// B-343: an edit of a large table lays out the rows that it changed, and the
+/// B-343: an edit of a large table lays out the cells that it changed, and the
 /// table is as one laid out whole.
 #[test]
-fn b343_an_edit_lays_out_the_rows_that_it_changed() {
+fn b343_an_edit_lays_out_the_cells_that_it_changed() {
     use desk_model::table::{Area, Content};
-    use desk_model::{Anchor, Editor, Frame, Object, ObjectKind};
+    use desk_model::{Anchor, Editor, Frame, Object, ObjectKind, Picture};
     type Change = (&'static str, fn(&mut Table));
 
     let us = Locale::en_us();
@@ -556,6 +556,14 @@ fn b343_an_edit_lays_out_the_rows_that_it_changed() {
             let mut object = Object::new(id, ObjectKind::Table(Arc::new(table)), frame);
             object.anchor = Anchor::Page(0);
             edit.insert_object(0, object)?;
+            let svg = "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='90'/>";
+            let picture = Picture::from_svg(svg.as_bytes().to_vec(), 40.0, 90.0).unwrap();
+            let frame = Frame::from_pt(0.0, 0.0, 40.0, 90.0);
+            let mut picture = Object::new(edit.new_id(), ObjectKind::Image(picture), frame);
+            picture.anchor = Anchor::Page(0);
+            let held = picture.id;
+            edit.insert_object(1, picture)?;
+            edit.put_object_in_cell(held, id, (5, 1))?;
             Ok(id)
         })
         .unwrap();
@@ -571,11 +579,47 @@ fn b343_an_edit_lays_out_the_rows_that_it_changed() {
         let same = |cell: &Arc<CellLayout>| before.cells.iter().any(|was| Arc::ptr_eq(cell, was));
         now.cells.iter().filter(|cell| same(cell)).count()
     };
-    assert_eq!(kept(&laid(editor.document(), &mut one), &before), 800);
-    let changes: [Change; 12] = [
+    // All but the one with the picture.
+    assert_eq!(kept(&laid(editor.document(), &mut one), &before), 799);
+    let text = |layout: &TableLayout, at: (u32, u32)| -> String {
+        let lines = cell(layout, at.0, at.1).lines.iter();
+        let runs = lines.flat_map(|line| &line.line.runs);
+        runs.map(|run| run.text.as_str()).collect()
+    };
+    let changes: [Change; 19] = [
+        ("a picture in another cell", |t| {
+            let held = t.cell(5, 1).objects.clone();
+            assert_eq!(held.len(), 1);
+            t.cell_mut(6, 1).objects = held;
+            t.cell_mut(5, 1).objects = [].into();
+        }),
+        ("a picture deleted", |t| {
+            t.cell_mut(6, 1).objects = [].into()
+        }),
         ("a text", |t| {
             t.set_content(50, 1, Content::Text("Other".into()))
         }),
+        ("the fill of a column", |t| {
+            let blue = desk_model::Fill::Color(desk_model::Rgba::rgb(0, 0, 255));
+            for row in 1..200 {
+                t.cell_mut(row, 1).style.fill = Some(blue.clone());
+            }
+        }),
+        ("the format of a column", |t| {
+            for row in 1..200 {
+                let format = Format::Percent {
+                    decimals: Some(1),
+                    thousands: false,
+                    negative: desk_model::table::Negative::Minus,
+                };
+                t.cell_mut(row, 3).set_format(format, &Locale::en_us());
+            }
+        }),
+        ("a result", |t| {
+            t.set_content(62, 0, Content::Text("yy".into()))
+        }),
+        ("a row added at the top", |t| t.insert_rows(1, 1).unwrap()),
+        ("a row deleted at the top", |t| t.delete_rows(2, 1).unwrap()),
         ("a text of a formula", |t| {
             t.set_content(60, 0, Content::Text("x".into()))
         }),
@@ -621,14 +665,15 @@ fn b343_an_edit_lays_out_the_rows_that_it_changed() {
             let at = (cell.row, cell.col);
             assert_eq!(at, (right.row, right.col), "{what}");
             assert_eq!(
-                (&cell.fill, cell.overflow),
-                (&right.fill, right.overflow),
+                (&cell.fill, cell.overflow, cell.objects.len()),
+                (&right.fill, right.overflow, right.objects.len()),
                 "{what} {at:?}"
             );
             let near = |a: f32, b: f32| (a - b).abs() < 0.01;
             assert!(near(cell.rect.1, right.rect.1) && near(cell.rect.3, right.rect.3));
             let (lines, rights) = (shown(&now, at), shown(&whole, at));
             assert_eq!(lines.0, rights.0, "{what} {at:?}");
+            assert_eq!(text(&now, at), text(&whole, at), "{what} {at:?}");
             let places = lines.1.iter().zip(&rights.1);
             for (line, right) in places {
                 assert!(
@@ -637,9 +682,14 @@ fn b343_an_edit_lays_out_the_rows_that_it_changed() {
                 );
             }
         }
-        if what == "a text" {
-            assert_eq!(kept(&now, &before), 796);
-        }
+        // The other cells of the rows are the same, and not ones like them.
+        let same = match what {
+            "a text" => 799,
+            "the fill of a column" | "the format of a column" => 601,
+            "a result" => 798,
+            _ => 0,
+        };
+        assert!(kept(&now, &before) >= same, "{what}");
         before = now;
     }
 }
