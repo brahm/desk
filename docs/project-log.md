@@ -4350,6 +4350,41 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Share between the apps what a file of iWork converts (#732)
+
+##### What this changes
+
+A table, an object and a text are the same in a file of Pages, Numbers and Keynote. Their readers were inside the modules of Pages. They have modules of their own now, for the filters of Numbers and Keynote that come in T5 and S5.
+
+- In desk-iwork: drawables, tables and text, and under iwa the modules formulas, looks, objects, tables and text.
+- In desk-filters: the module iwork, with objects, tables and text.
+- The module of Pages keeps the paper, the sections, the notes and the tables of contents.
+
+##### Inventory rows and decisions
+
+- A first step of B-171, which stays open.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A script compared the lines removed with the lines added, and only names and paths differ.
+- The tests of the readers pass as they were, with the new paths. So do the other tests, all the UI tests, the build of the fuzz targets and clippy of Rust 1.101. They ran on the four first parts of the phase together.
+
+##### Risk of merging
+
+- Low. No behaviour changes.
+
+##### Left undone
+
+- The shapes and the pictures of Office follow in a later part (B-171).
+
+##### Records updated
+
+- Two folders in the security register follow the files that moved.
+
 #### Plan phase C6 and limit what the files of a package may take (#731)
 
 ##### What this changes

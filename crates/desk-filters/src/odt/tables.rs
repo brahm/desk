@@ -20,37 +20,11 @@ use desk_table::{
 };
 
 use super::data_styles::{self, currency_code, currency_symbol};
-use super::{Source, odf_color, rgba};
+use super::formats::{odf_color, rgba};
+use super::source::{Source, odf_locale};
 
 /// A table of the model.
 pub(crate) type Table = desk_model::Table;
-
-/// The language of the text of an ODF document, from its default style,
-/// which the numbers of its merged cells are written in; without one, the
-/// locale of the system, as [`Document::locale`] takes.
-fn odf_locale(source: &odf::TextDocument) -> Locale {
-    // A document of Desk has it in the default paragraph style.
-    let standard = source.style(odf::Family::Paragraph, super::DEFAULT_STYLE);
-    let standard = standard.map(|style| &style.properties.text);
-    let text = standard
-        .filter(|text| text.language.is_some())
-        .unwrap_or(&source.default_style.text);
-    match text.language.as_deref() {
-        Some(language) if !language.is_empty() && !matches!(language, "zxx" | "und") => {
-            // With the script, as Serbian in Latin letters (B-043).
-            let mut tag = language.to_owned();
-            for part in [text.script.as_deref(), text.country.as_deref()]
-                .into_iter()
-                .flatten()
-            {
-                tag.push('-');
-                tag.push_str(part);
-            }
-            Locale::from_tag(&tag)
-        }
-        _ => Locale::system(),
-    }
-}
 
 fn pt(thousandths: u32) -> odf::Length {
     odf::Length(f64::from(thousandths) / 1000.0)
@@ -188,7 +162,7 @@ fn parse_iso_duration(text: &str) -> Option<f64> {
 }
 
 /// The automatic styles that the parts of a table take.
-pub(crate) trait TableStyles {
+pub(super) trait TableStyles {
     /// The name of an automatic style of a family with these properties.
     fn table_style(&mut self, family: odf::Family, properties: odf::Properties) -> String;
 
@@ -210,7 +184,7 @@ pub(crate) trait TableStyles {
     fn cell_text(
         &mut self,
         paragraphs: &[Paragraph],
-        track: &mut super::Track,
+        track: &mut super::tracked::Track,
     ) -> Vec<odf::Paragraph>;
 
     /// The properties of the letters of a cell.
@@ -248,7 +222,7 @@ pub(super) fn holds_objects_only(paragraph: &odf::Paragraph) -> bool {
 }
 
 /// A table of the model as ODF.
-pub(crate) fn export_table(
+pub(super) fn export_table(
     table: &Table,
     locale: &Locale,
     styles: &mut dyn TableStyles,
@@ -259,7 +233,7 @@ pub(crate) fn export_table(
     // Where the tables are in the sheets of the file.
     let places =
         (document.is_spreadsheet() && table.has_links()).then(|| super::sheets::places(document));
-    let mut track = super::Track::new(document);
+    let mut track = super::tracked::Track::new(document);
     let slides = document.is_presentation();
     let follows = (table.follows)
         .and_then(|id| document.table_styles().get(NodeId::from_nonzero(id)))
@@ -846,7 +820,7 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
             };
             let size = t.font_size.map_or(12.0, |size| size.0);
             look.text
-                .change_letters(|letters| *letters = super::char_attrs(source, t, size));
+                .change_letters(|letters| *letters = super::formats::char_attrs(source, t, size));
             let tp = &p.table;
             table.set_h_border(r, c, model_border(tp.border_top));
             table.set_v_border(r, c, model_border(tp.border_left));

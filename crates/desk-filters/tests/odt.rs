@@ -1370,6 +1370,86 @@ fn lst_lists_in_notes_are_kept() {
     assert_eq!(labels_of_note(&again), labels);
 }
 
+/// What a note, a header and a text box say of their hyphenation is kept, as
+/// that of the body is.
+#[test]
+fn hyphenation_is_kept_out_of_the_body() {
+    use desk_model::{
+        FIELD_CHARACTER, Field, Frame, MarginKind, MarginPages, MarginPlace, Note, Object,
+        ObjectKind, TextBox,
+    };
+    let mut document = Document::new_word_processing();
+    let body = document.styles().default_paragraph();
+    let written = |document: &mut Document, runs| {
+        let attrs = ParaAttrs {
+            hyphenate: Some(false),
+            ..ParaAttrs::default()
+        };
+        Paragraph::from_runs(document.new_id(), body, attrs, runs).unwrap()
+    };
+    let place = MarginPlace::new(MarginKind::Header, MarginPages::Default);
+    let paragraphs = vec![written(&mut document, vec![Run::new("Header")])];
+    document
+        .apply(Op::SetHeaderFooter {
+            section: None,
+            place,
+            paragraphs,
+        })
+        .unwrap();
+    let id = document.new_id();
+    let mark = Run::with_attrs(
+        &FIELD_CHARACTER.to_string(),
+        None,
+        CharAttrs {
+            field: Some(Some(Field::NoteMark { note: id })),
+            ..CharAttrs::default()
+        },
+    );
+    let paragraphs = vec![written(&mut document, vec![mark.clone(), Run::new("Note")])].into();
+    let note = Note {
+        id,
+        mark: None,
+        paragraphs,
+    };
+    document
+        .apply(Op::SetNote {
+            id,
+            note: Some(note),
+        })
+        .unwrap();
+    let marked = written(&mut document, vec![Run::new("Body"), mark]);
+    document
+        .apply(Op::InsertParagraph {
+            index: 0,
+            paragraph: marked,
+        })
+        .unwrap();
+    let text = TextBox::new(
+        vec![written(&mut document, vec![Run::new("Box")])].into(),
+        Length::ZERO,
+    );
+    let object = Object::new(
+        document.new_id(),
+        ObjectKind::TextBox(text),
+        Frame::from_pt(0.0, 0.0, 90.0, 40.0),
+    );
+    document
+        .apply(Op::InsertObject { index: 0, object })
+        .unwrap();
+    let hyphenated = |document: &Document| {
+        let object = document.objects().iter().next().unwrap();
+        [
+            document.body().get(0).unwrap(),
+            &document.notes().iter().next().unwrap().paragraphs[0],
+            &document.headers_footers().get(place)[0],
+            &object.text_box().unwrap().paragraphs[0],
+        ]
+        .map(|p| p.attrs().hyphenate)
+    };
+    let again = read_odt(&write_odt(&document).unwrap()).unwrap();
+    assert_eq!(hyphenated(&again), [Some(false); 4]);
+}
+
 #[test]
 fn lst_a_label_followed_by_a_space_or_nothing_is_kept() {
     // As LibreOffice writes a list whose label is followed by a space, or

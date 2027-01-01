@@ -43,9 +43,9 @@ use desk_model::Document;
 use desk_odf as odf;
 use desk_ooxml as w;
 
+use crate::FilterError;
 use crate::log::{Content, ImportLog, Warning};
 use crate::numbers;
-use crate::odt::FilterError;
 
 /// The most columns a table of Word gets: a span of millions would
 /// otherwise make as many cells in each row.
@@ -314,7 +314,7 @@ fn paragraph_properties(p: &w::ParaProps, inherited_rtl: bool) -> odf::Propertie
 
 /// How the numbers of pages are written in ODF, none for 1, 2, 3.
 fn num_format(format: w::NumFormat) -> Option<String> {
-    crate::odt::num_format(numbers::from_word(format))
+    crate::odt::fields::num_format(numbers::from_word(format))
 }
 
 /// The format of numbers that the `\*` switch of a field asks for.
@@ -1720,7 +1720,7 @@ impl<'a> Converter<'a> {
                 .get(1)
                 .map(|name| odf::Field::PageOf { name: name.clone() }),
             "MERGEFIELD" => args.get(1).map(|column| odf::Field::Database {
-                database: crate::odt::MERGE_DATABASE.to_owned(),
+                database: crate::odt::fields::MERGE_DATABASE.to_owned(),
                 table: "Recipients".to_owned(),
                 column: column.clone(),
                 sender: false,

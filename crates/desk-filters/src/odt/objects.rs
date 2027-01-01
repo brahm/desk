@@ -11,22 +11,25 @@
 //! mark is, standing on the baseline.
 
 use std::collections::{HashMap, HashSet};
-use std::hash::{BuildHasher, Hasher};
 use std::sync::Arc;
 
 use desk_model::table::Content;
 use desk_model::{
     Anchor, BorderStyle, ConnectionKind, Document, FIELD_CHARACTER, Field, Fill, Frame, ImageFill,
     Length, Media, Model3d, NodeId, Object, ObjectKind, Op, POLYGON_SCALE, PageSetup, PageTemplate,
-    PageTemplates, ParaAttrs, Paragraph, PathSegment, Pin, Placeholder, PlaceholderKind, Repeat,
-    RichText, Shape, Stroke, TextBox, VerticalAlignment, Wrap,
+    PageTemplates, Paragraph, PathSegment, Pin, Placeholder, PlaceholderKind, Repeat, RichText,
+    Shape, Stroke, TextBox, VerticalAlignment, Wrap,
 };
 use desk_odf as odf;
 
-use super::{
-    FilterError, Source, char_attrs, export_spans, length, odf_color, odf_length,
-    odf_paragraph_properties, para_attrs, paragraph_properties, rgba, text_properties,
+use super::automatic::{Gradients, Index};
+use super::formats::{
+    char_attrs, length, odf_color, odf_length, para_attrs, paragraph_properties, rgba,
+    text_properties,
 };
+use super::source::Source;
+use super::stories::Stories;
+use crate::FilterError;
 
 pub(super) use crate::picture::OBJECT_MAX_SIDE as MAX_SIDE;
 
@@ -1041,7 +1044,7 @@ fn gallery_place(image: &odf::GalleryImage) -> desk_model::ImagePlace {
 pub(super) type ReadParagraph<'a> = dyn FnMut(
         &mut Document,
         &odf::Paragraph,
-        &mut super::ListRestarts,
+        &mut super::lists::ListRestarts,
     ) -> Result<Paragraph, FilterError>
     + 'a;
 
@@ -1051,7 +1054,7 @@ fn story(
     text: &[odf::Paragraph],
     paragraph: &mut ReadParagraph<'_>,
 ) -> Result<Vec<Paragraph>, FilterError> {
-    let mut restarts = super::ListRestarts::default();
+    let mut restarts = super::lists::ListRestarts::default();
     text.iter()
         .map(|p| paragraph(document, p, &mut restarts))
         .collect()
@@ -2395,7 +2398,7 @@ fn import_cell_texts(
     let by_desk = odf_table.desk.is_some();
     let base = desk_model::table_look(&table.style, table.options.right_to_left);
     let mut read = |document: &mut Document, text: &[odf::Paragraph]| {
-        let mut restarts = super::ListRestarts::default();
+        let mut restarts = super::lists::ListRestarts::default();
         let mut built = Vec::with_capacity(text.len());
         for p in text {
             let read = paragraph(document, p, &mut restarts)?;
@@ -3042,8 +3045,8 @@ fn import_page_templates<'a>(
             background: template
                 .background
                 .as_ref()
-                .and_then(|f| super::page_fill(source, f)),
-            guides: super::fixed_guides(&template.guides),
+                .and_then(|f| super::formats::page_fill(source, f)),
+            guides: super::import::fixed_guides(&template.guides),
         });
     }
     if !templates.templates.is_empty() {
@@ -3053,68 +3056,19 @@ fn import_page_templates<'a>(
     Ok(ids)
 }
 
-/// Where the items of a list are, by what each has, so that a sheet with as
-/// many looks as cells does not compare each with all the others.
-#[derive(Default)]
-pub(super) struct Index {
-    /// How many items of the list it has.
-    seen: usize,
-    places: HashMap<u64, Vec<usize>>,
-}
-
-impl Index {
-    /// The item of a list, which only grows, that is `same` as one. `of`
-    /// writes all that an item is known by.
-    fn find<'a, T>(
-        &mut self,
-        list: &'a [T],
-        wanted: &T,
-        of: impl Fn(&T, &mut dyn std::fmt::Write) -> std::fmt::Result,
-        same: impl Fn(&T) -> bool,
-    ) -> Option<&'a T> {
-        struct Hashed<H>(H);
-        impl<H: Hasher> std::fmt::Write for Hashed<H> {
-            fn write_str(&mut self, text: &str) -> std::fmt::Result {
-                self.0.write(text.as_bytes());
-                Ok(())
-            }
-        }
-        // Random keys, as a file cannot make many hash the same.
-        let keys = self.places.hasher().clone();
-        let key = |item: &T| {
-            let mut hashed = Hashed(keys.build_hasher());
-            // Writing to a hasher does not fail.
-            let _ = of(item, &mut hashed);
-            hashed.0.finish()
-        };
-        for (at, item) in list.iter().enumerate().skip(self.seen) {
-            self.places.entry(key(item)).or_default().push(at);
-        }
-        self.seen = list.len();
-        let places = self.places.get(&key(wanted))?;
-        let mut items = places.iter().filter_map(|&at| list.get(at));
-        items.find(|item| same(item))
-    }
-}
-
 /// What export needs to name the styles of the objects and their text.
 pub(super) struct Exporter<'a> {
-    pub document: &'a Document,
-    pub names: &'a HashMap<desk_model::StyleId, String>,
+    pub stories: Stories<'a>,
     /// The numbers of the objects, by [`numbers`].
-    pub numbers: HashMap<NodeId, usize>,
+    numbers: HashMap<NodeId, usize>,
     /// The objects that connection lines join, by [`joined`].
-    pub joined: HashSet<NodeId>,
-    pub automatic: &'a mut Vec<odf::Style>,
-    /// How many automatic styles have a name with each prefix asked for.
-    pub prefixes: HashMap<String, usize>,
-    /// Where the automatic styles, the gradients and the data styles are.
-    pub indexes: [Index; 3],
+    joined: HashSet<NodeId>,
+    /// Where the data styles are.
+    data_index: Index,
     /// The common styles of the looks of the rules of the cells.
     pub rule_looks: HashMap<desk_table::RuleStyle, String>,
-    pub pictures: &'a mut Vec<(String, Vec<u8>)>,
     /// The gradients that the objects fill with.
-    pub gradients: Vec<odf::Gradient>,
+    gradients: Gradients,
     /// The markers at the ends of their lines.
     pub markers: Vec<odf::Marker>,
     /// The patterns of their dashed lines.
@@ -3130,17 +3084,6 @@ pub(super) struct Exporter<'a> {
     /// What the cells with controls can take, and the name of that of each
     /// format.
     pub validations: (HashMap<desk_table::Format, String>, Vec<odf::Validation>),
-    /// The gradients and pictures that fill letters.
-    pub text_fills: &'a mut super::TextFills,
-    /// The list styles of the items with levels of their own.
-    pub list_overrides: &'a mut super::ListOverrides,
-    /// The annotations of the comments on their text (W149).
-    pub comments: &'a super::CommentMarks,
-    /// Whether the objects are those of master pages, whose automatic
-    /// styles are in styles.xml: their text styles take names of their
-    /// own, apart from those of content.xml, as the tracked changes of
-    /// both name them from content.xml (W148).
-    pub master: bool,
 }
 
 impl super::tables::TableStyles for Exporter<'_> {
@@ -3156,7 +3099,7 @@ impl super::tables::TableStyles for Exporter<'_> {
 
     fn validation(&mut self, format: &desk_table::Format) -> Option<String> {
         use desk_table::Format;
-        if !format.is_control() || !self.document.is_spreadsheet() {
+        if !format.is_control() || !self.stories.document.is_spreadsheet() {
             return None;
         }
         let (names, validations) = &mut self.validations;
@@ -3165,7 +3108,7 @@ impl super::tables::TableStyles for Exporter<'_> {
         }
         let condition = match format {
             Format::PopUp(choices) => {
-                let locale = self.document.locale();
+                let locale = self.stories.document.locale();
                 let items = choices.items.iter().map(|item| item.text(&locale));
                 odf::Validation::one_of(&items.collect::<Vec<_>>())
             }
@@ -3198,7 +3141,7 @@ impl super::tables::TableStyles for Exporter<'_> {
     }
 
     fn data_style(&mut self, written: super::data_styles::Written) -> String {
-        let language = self.document.language();
+        let language = self.stories.document.language();
         let mut tag = language.tag().split('-');
         let (words, region) = (tag.next(), tag.next_back());
         let words = words.filter(|tag| !matches!(*tag, "" | "und" | "zxx"));
@@ -3214,7 +3157,7 @@ impl super::tables::TableStyles for Exporter<'_> {
                 write!(out, "{:?}", unnamed(own))
             };
             let same = |own: &odf::DataStyle| unnamed(own) == style;
-            let [.., index] = &mut self.indexes;
+            let index = &mut self.data_index;
             if let Some(own) = index.find(&self.data_styles, &style, of, same) {
                 return own.name.clone();
             }
@@ -3236,9 +3179,9 @@ impl super::tables::TableStyles for Exporter<'_> {
     fn cell_text(
         &mut self,
         paragraphs: &[Paragraph],
-        track: &mut super::Track,
+        track: &mut super::tracked::Track,
     ) -> Vec<odf::Paragraph> {
-        self.story(paragraphs, track)
+        self.stories.story(paragraphs, track)
     }
 
     fn cell_letters(
@@ -3246,7 +3189,7 @@ impl super::tables::TableStyles for Exporter<'_> {
         attrs: &desk_model::CharAttrs,
         resolved: &desk_model::CharFormat,
     ) -> odf::TextProperties {
-        text_properties(attrs, resolved, self.text_fills)
+        text_properties(attrs, resolved, &mut self.stories.fills)
     }
 }
 
@@ -3259,7 +3202,38 @@ fn text_mode(text: &TextBox) -> Option<odf::WritingMode> {
     }
 }
 
-impl Exporter<'_> {
+impl<'a> Exporter<'a> {
+    fn new(stories: Stories<'a>) -> Self {
+        let document = stories.document;
+        Self {
+            stories,
+            numbers: numbers(document),
+            joined: joined(document),
+            data_index: Index::default(),
+            rule_looks: HashMap::new(),
+            gradients: Gradients::new("Gradient_", Vec::new()),
+            markers: Vec::new(),
+            stroke_dashes: Vec::new(),
+            fill_images: Vec::new(),
+            charts: Vec::new(),
+            formulas: Vec::new(),
+            data_styles: Vec::new(),
+            validations: Default::default(),
+        }
+    }
+
+    /// Gives the file what the objects name, and gives back what writes
+    /// their texts.
+    fn finish(mut self, out: &mut odf::TextDocument) -> Stories<'a> {
+        out.gradients = self.gradients.into_gradients();
+        out.markers = self.markers;
+        out.stroke_dashes = self.stroke_dashes;
+        out.fill_images = self.fill_images;
+        out.charts.append(&mut self.charts);
+        out.formulas.append(&mut self.formulas);
+        self.stories
+    }
+
     /// The number of an object in the file, as [`numbers`] gives it.
     fn number(&self, id: NodeId) -> String {
         let number = self.numbers.get(&id).map(ToString::to_string);
@@ -3280,75 +3254,23 @@ impl Exporter<'_> {
     /// there is none yet, with a prefix of its own.
     fn style(
         &mut self,
-        prefix: &str,
+        prefix: &'static str,
         family: odf::Family,
         parent: Option<String>,
         list_style: Option<String>,
         properties: odf::Properties,
     ) -> String {
-        let mut style = odf::Style {
-            family,
-            parent,
-            list_style,
-            properties,
-            ..odf::Style::default()
-        };
-        let of = |s: &odf::Style, out: &mut dyn std::fmt::Write| {
-            let known = (s.family, &s.parent, &s.list_style, &s.properties);
-            write!(out, "{known:?}")
-        };
-        let same = |s: &odf::Style| {
-            s.family == style.family
-                && s.parent == style.parent
-                && s.list_style == style.list_style
-                && s.properties == style.properties
-                && s.name.starts_with(prefix)
-        };
-        let [index, ..] = &mut self.indexes;
-        if let Some(existing) = index.find(self.automatic, &style, of, same) {
-            return existing.name.clone();
-        }
-        // All are counted once; each new one is counted as it comes.
-        let automatic = &*self.automatic;
-        let of_prefix = || automatic.iter().filter(|s| s.name.starts_with(prefix));
-        let known = self.prefixes.entry(prefix.to_owned());
-        let count = *known.or_insert_with(|| of_prefix().count());
-        style.name = format!("{prefix}{}", count + 1);
-        for (prefix, count) in &mut self.prefixes {
-            *count += usize::from(style.name.starts_with(&**prefix));
-        }
-        self.automatic.push(style.clone());
-        style.name
+        let styles = &mut self.stories.automatic;
+        styles.name(prefix, family, parent, list_style, properties)
     }
 
     /// The name of the style of a cell that is the automatic style `name`
     /// with rules.
     pub(super) fn cell_style_with(&mut self, name: &str, maps: Vec<odf::CellMap>) -> String {
-        let style = self.automatic.iter().find(|style| style.name == name);
+        let style = self.stories.automatic.get(odf::Family::TableCell, name);
         let mut properties = style.map_or_else(Default::default, |s| s.properties.clone());
         properties.table.maps = maps;
         self.style("Ce", odf::Family::TableCell, None, None, properties)
-    }
-
-    /// The name of a gradient like this one, added when there is none
-    /// yet.
-    fn gradient(&mut self, gradient: odf::Gradient) -> String {
-        let unnamed = |g: &odf::Gradient| odf::Gradient {
-            name: String::new(),
-            ..g.clone()
-        };
-        let of = |g: &odf::Gradient, out: &mut dyn std::fmt::Write| write!(out, "{:?}", unnamed(g));
-        let same = |g: &odf::Gradient| unnamed(g) == gradient;
-        let [_, index, _] = &mut self.indexes;
-        if let Some(existing) = index.find(&self.gradients, &gradient, of, same) {
-            return existing.name.clone();
-        }
-        let name = format!("Gradient_{}", self.gradients.len() + 1);
-        self.gradients.push(odf::Gradient {
-            name: name.clone(),
-            ..gradient
-        });
-        name
     }
 
     /// The name of the fill image of a picture of the package, added when
@@ -3381,154 +3303,67 @@ impl Exporter<'_> {
         dash.name
     }
 
-    /// The paragraphs of a text of an object, with its lists.
-    fn story(&mut self, paragraphs: &[Paragraph], track: &mut super::Track) -> Vec<odf::Paragraph> {
-        let mut lists = super::StoryLists::new(self.document, paragraphs);
-        paragraphs
-            .iter()
-            .map(|p| odf::Paragraph {
-                list: lists.member(p, self.names, self.list_overrides, self.pictures),
-                ..self.paragraph(p, track)
-            })
-            .collect()
-    }
-
-    /// A paragraph of the text of an object, with automatic styles for
-    /// what is set on it and its text.
-    fn paragraph(&mut self, paragraph: &Paragraph, track: &mut super::Track) -> odf::Paragraph {
-        let styles = self.document.styles();
-        let names = self.names;
-        // That of a cell has no style in the file: the cell has its look
-        // (B-317).
-        let style_name = names.get(&paragraph.style()).cloned();
-        let own = ParaAttrs {
-            list_level: None,
-            list_start: None,
-            list_override: None,
-            ..paragraph.attrs().without_structure()
-        };
-        let style = if own.is_empty() {
-            style_name
-        } else {
-            let mut properties = odf::Properties {
-                paragraph: odf_paragraph_properties(
-                    &own,
-                    &styles.resolve_paragraph(paragraph.style(), &own),
-                    false,
-                ),
-                ..Default::default()
-            };
-            // The styles of the document do not say how a cell aligns.
-            if paragraph.style() == desk_model::CELL_STYLE && own.alignment.is_none() {
-                properties.paragraph.align = None;
-            }
-            let prefix = if self.master { "MOP" } else { "OP" };
-            let list = super::list_style_name(&own, names);
-            Some(self.style(prefix, odf::Family::Paragraph, style_name, list, properties))
-        };
-        let comments = self.comments;
-        let mut spans = export_spans(paragraph, None, comments, Some(track), |run| {
-            let attrs = run.attrs.without_field();
-            let named = run.style.and_then(|id| names.get(&id).cloned());
-            if attrs.is_empty() {
-                named
-            } else {
-                let properties = odf::Properties {
-                    text: text_properties(
-                        &attrs,
-                        &styles.resolve_character(paragraph.style(), run.style, &run.attrs),
-                        self.text_fills,
-                    ),
-                    ..Default::default()
-                };
-                let prefix = if self.master { "MOT" } else { "OT" };
-                Some(self.style(prefix, odf::Family::Text, named, None, properties))
-            }
-        });
-        super::paragraph_change(
-            paragraph,
-            track.came_deleted(self.document),
-            &mut spans,
-            |before| {
-                let parent = names
-                    .get(&before.style)
-                    .cloned()
-                    .unwrap_or_else(|| names[&styles.default_paragraph()].clone());
-                let own = desk_model::ParaAttrs {
-                    list_level: None,
-                    list_start: None,
-                    list_override: None,
-                    ..before.attrs.without_structure()
-                };
-                if own.is_empty() {
-                    return parent;
-                }
-                let properties = odf::Properties {
-                    paragraph: odf_paragraph_properties(
-                        &own,
-                        &styles.resolve_paragraph(before.style, &own),
-                        false,
-                    ),
-                    ..Default::default()
-                };
-                let prefix = if self.master { "MOP" } else { "OP" };
-                let list = super::list_style_name(&own, names);
-                self.style(
-                    prefix,
-                    odf::Family::Paragraph,
-                    Some(parent),
-                    list,
-                    properties,
-                )
-            },
-        );
-        odf::Paragraph {
-            style,
-            spans,
-            ..odf::Paragraph::default()
-        }
-    }
-
     /// The path of a movie or a sound in the package, added when it is
     /// not there.
     fn media(&mut self, media: &Media) -> String {
-        if let Some((href, _)) = self.pictures.iter().find(|(_, b)| b == media.data()) {
+        if let Some((href, _)) = self
+            .stories
+            .pictures
+            .iter()
+            .find(|(_, b)| b == media.data())
+        {
             return href.clone();
         }
         let href = format!(
             "Media/object{}.{}",
-            self.pictures.len() + 1,
+            self.stories.pictures.len() + 1,
             media.format().extension()
         );
-        self.pictures.push((href.clone(), media.data().to_vec()));
+        self.stories
+            .pictures
+            .push((href.clone(), media.data().to_vec()));
         href
     }
 
     /// The path of a 3D model in the package, added when it is not there.
     fn model(&mut self, model: &Model3d) -> String {
-        if let Some((href, _)) = self.pictures.iter().find(|(_, b)| b == model.data()) {
+        if let Some((href, _)) = self
+            .stories
+            .pictures
+            .iter()
+            .find(|(_, b)| b == model.data())
+        {
             return href.clone();
         }
         let href = format!(
             "Models/object{}.{}",
-            self.pictures.len() + 1,
+            self.stories.pictures.len() + 1,
             model.format().extension()
         );
-        self.pictures.push((href.clone(), model.data().to_vec()));
+        self.stories
+            .pictures
+            .push((href.clone(), model.data().to_vec()));
         href
     }
 
     /// The path of a picture in the package, added when it is not there.
     fn picture(&mut self, picture: &desk_model::Picture) -> String {
-        if let Some((href, _)) = self.pictures.iter().find(|(_, b)| b == picture.data()) {
+        if let Some((href, _)) = self
+            .stories
+            .pictures
+            .iter()
+            .find(|(_, b)| b == picture.data())
+        {
             return href.clone();
         }
         let href = format!(
             "Pictures/object{}.{}",
-            self.pictures.len() + 1,
+            self.stories.pictures.len() + 1,
             picture.format().extension()
         );
-        self.pictures.push((href.clone(), picture.data().to_vec()));
+        self.stories
+            .pictures
+            .push((href.clone(), picture.data().to_vec()));
         href
     }
 
@@ -3571,14 +3406,14 @@ impl Exporter<'_> {
             &Some(Fill::Gradient { from, to, angle }) => {
                 g.fill = Some("gradient".into());
                 g.fill_color = Some(odf_color(from));
-                g.fill_gradient_name = Some(self.gradient(odf_gradient(from, to, angle)));
+                g.fill_gradient_name = Some(self.gradients.name(odf_gradient(from, to, angle)));
             }
             Some(Fill::Advanced(gradient)) => {
                 g.fill = Some("gradient".into());
                 if let Some(first) = gradient.stops.iter().min_by_key(|s| s.at) {
                     g.fill_color = Some(odf_color(first.color));
                 }
-                g.fill_gradient_name = Some(self.gradient(odf_advanced_gradient(gradient)));
+                g.fill_gradient_name = Some(self.gradients.name(odf_advanced_gradient(gradient)));
             }
             _ => g.fill = Some("none".into()),
         }
@@ -3761,7 +3596,7 @@ impl Exporter<'_> {
             ObjectKind::Shape(Shape::Connection(line)) => {
                 let (a, b) = line.ends_in(w, h);
                 let joined = |end: Option<NodeId>| {
-                    end.filter(|id| self.document.objects().get(*id).is_some())
+                    end.filter(|id| self.stories.document.objects().get(*id).is_some())
                         .map(|id| self.shape_id(id))
                 };
                 // The way it goes, in hundredths of a point on the page,
@@ -3820,7 +3655,7 @@ impl Exporter<'_> {
                 file_name: picture.name.as_deref().map(str::to_owned),
             },
             ObjectKind::Gallery(gallery) => {
-                let mut track = super::Track::new(self.document);
+                let mut track = super::tracked::Track::new(self.stories.document);
                 let shown = gallery.shown_index();
                 // The caption of the picture shown is that of the object
                 // when each has its own.
@@ -3848,7 +3683,7 @@ impl Exporter<'_> {
                             description: image.description.clone(),
                             file_name: image.picture.name.as_deref().map(str::to_owned),
                             caption: if gallery.each_caption {
-                                self.story(caption, &mut track)
+                                self.stories.story(caption, &mut track)
                             } else {
                                 Vec::new()
                             },
@@ -3938,16 +3773,16 @@ impl Exporter<'_> {
                 g.writing_mode = text_mode(text);
                 odf::DrawKind::TextBox {
                     paragraphs: {
-                        let mut track = super::Track::new(self.document);
-                        self.story(&text.paragraphs, &mut track)
+                        let mut track = super::tracked::Track::new(self.stories.document);
+                        self.stories.story(&text.paragraphs, &mut track)
                     },
                     chain_next: text.next.map(|id| self.text_box_name(id)),
                     thread: text.thread,
                 }
             }
             ObjectKind::Table(table) => {
-                let locale = self.document.locale();
-                let document = self.document;
+                let locale = self.stories.document.locale();
+                let document = self.stories.document;
                 odf::DrawKind::Table(super::tables::export_table(table, &locale, self, document))
             }
             ObjectKind::Chart(chart) => {
@@ -3960,9 +3795,12 @@ impl Exporter<'_> {
                         href: image,
                     });
                 }
-                let locale = self.document.locale();
+                let locale = self.stories.document.locale();
                 let now = desk_model::table::now();
-                let chart = &*self.document.chart_shown(object.id, chart, now, &locale);
+                let chart = &*self
+                    .stories
+                    .document
+                    .chart_shown(object.id, chart, now, &locale);
                 let written = super::tables::export_chart(chart, w, h, &locale);
                 self.charts.push((href.clone(), written));
                 odf::DrawKind::Object {
@@ -4016,21 +3854,22 @@ impl Exporter<'_> {
             );
             g.columns = crate::sections::odf_columns(&inside.columns, object.text_width());
             g.writing_mode = text_mode(inside);
-            let mut track = super::Track::new(self.document);
-            text = self.story(&inside.paragraphs, &mut track);
+            let mut track = super::tracked::Track::new(self.stories.document);
+            text = self.stories.story(&inside.paragraphs, &mut track);
         }
         // The object style it took is the parent of its own, which says
         // all of its look, so that nothing of the parent shows through
         // where the object differs from it.
         let parent = object
             .object_style
-            .and_then(|id| self.names.get(&id))
+            .and_then(|id| self.stories.names.get(&id))
             .cloned();
         if parent.is_some() {
             g.shadow.get_or_insert_with(|| "hidden".into());
             g.opacity.get_or_insert(100.0);
         }
-        let framed = matches!(kind, odf::DrawKind::Table(_)) && !self.document.is_presentation();
+        let framed =
+            matches!(kind, odf::DrawKind::Table(_)) && !self.stories.document.is_presentation();
         let parent = parent.or_else(|| framed.then(|| FRAME.to_owned()));
         let style = self.style(
             "gr",
@@ -4054,7 +3893,7 @@ impl Exporter<'_> {
         out.text = text;
         out.origin = object.origin.map(|o| format!("{o:016x}"));
         out.link = object.link.as_deref().map(str::to_owned);
-        if self.document.is_presentation()
+        if self.stories.document.is_presentation()
             && let Some((action, address)) = object.link.as_deref().and_then(super::links::action)
         {
             out.link = address.map(str::to_owned);
@@ -4077,10 +3916,12 @@ impl Exporter<'_> {
         }
         out.template_object = object.template_object.map(|id| self.shape_id(id));
         // Where it was before a tracked change moved it (W148).
-        out.moved_from = object.moved.and_then(|m| moved_from(self.document, &m));
-        out.pin = pin_of(self.document, object.anchor);
+        out.moved_from = object
+            .moved
+            .and_then(|m| moved_from(self.stories.document, &m));
+        out.pin = pin_of(self.stories.document, object.anchor);
         // The comments on the object (W149).
-        out.annotations = super::comments::object_annotations(self.document, object);
+        out.annotations = super::comments::object_annotations(self.stories.document, object);
         if !matches!(object.kind, ObjectKind::Shape(_)) {
             out.contour = object.contour.as_deref().map(<[_]>::to_vec);
             out.contour_parts = object.contour_parts.iter().map(|p| p.to_vec()).collect();
@@ -4107,7 +3948,7 @@ impl Exporter<'_> {
         }
         // A slide and a sheet have no place for one, but in a text.
         if anchor == "as-char"
-            || !self.document.is_presentation() && self.document.sheets().is_none()
+            || !self.stories.document.is_presentation() && self.stories.document.sheets().is_none()
         {
             out.anchor = page.map(|_| "page").or(Some(anchor)).map(str::to_owned);
             out.anchor_page = page.map(|p| p + 1);
@@ -4160,10 +4001,10 @@ impl Exporter<'_> {
         if above.is_none() && below.is_empty() && hidden.is_empty() {
             return inner;
         }
-        let mut track = super::Track::new(self.document);
+        let mut track = super::tracked::Track::new(self.stories.document);
         let mut part = |name: &str, caption: &desk_model::Caption| CaptionPart {
             name: format!("{name}={}", caption.paragraphs.len()),
-            text: self.story(&caption.paragraphs, &mut track),
+            text: self.stories.story(&caption.paragraphs, &mut track),
         };
         let above: Vec<CaptionPart> = above
             .map(|title| part("title", title))
@@ -4197,7 +4038,8 @@ impl Exporter<'_> {
         if captions.title_below && !captions.title.shown {
             value.push("title-below".into());
         }
-        let has_pages = !self.document.is_presentation() && self.document.sheets().is_none();
+        let has_pages =
+            !self.stories.document.is_presentation() && self.stories.document.sheets().is_none();
         let in_text = inner.anchor.as_deref() == Some("as-char");
         let mut outer = if in_text || (has_pages && !member) {
             self.captioned_frame(object, inner, above, below, hidden)
@@ -4213,17 +4055,15 @@ impl Exporter<'_> {
         // An automatic style cannot be a parent: its own parent and
         // properties are taken, with the text hidden.
         let named = written.style.take();
-        let own = named.as_deref().and_then(|name| {
-            self.automatic
-                .iter()
-                .find(|s| s.family == odf::Family::Paragraph && s.name == name)
-        });
+        let own = named
+            .as_deref()
+            .and_then(|name| self.stories.automatic.get(odf::Family::Paragraph, name));
         let (parent, list, mut properties) = match own {
             Some(s) => (s.parent.clone(), s.list_style.clone(), s.properties.clone()),
             None => (named, None, odf::Properties::default()),
         };
         properties.text.hidden = true;
-        let prefix = if self.master { "MOP" } else { "OP" };
+        let [prefix, _] = self.stories.prefixes;
         written.style = Some(self.style(prefix, odf::Family::Paragraph, parent, list, properties));
     }
 
@@ -4281,7 +4121,7 @@ impl Exporter<'_> {
             g.vertical_pos = Some("from-top".into());
             g.vertical_rel = Some(rel.into());
         }
-        let parent = (!self.document.is_presentation()).then(|| FRAME.to_owned());
+        let parent = (!self.stories.document.is_presentation()).then(|| FRAME.to_owned());
         let mut outer = self.text_frame(paragraphs, g, parent);
         outer.anchor = anchor;
         outer.anchor_page = anchor_page;
@@ -4366,8 +4206,7 @@ impl Exporter<'_> {
     /// character of a frame: on the line, with no room around it, and over
     /// the frame.
     fn in_a_line(&mut self, name: String) -> String {
-        let graphic = |s: &&odf::Style| s.family == odf::Family::Graphic && s.name == name;
-        let Some(own) = self.automatic.iter().find(graphic) else {
+        let Some(own) = self.stories.automatic.get(odf::Family::Graphic, &name) else {
             return name;
         };
         let (parent, mut properties) = (own.parent.clone(), own.properties.clone());
@@ -4703,7 +4542,7 @@ impl Nested {
             return Some(drawn.clone());
         }
         let &(id, z) = self.names.get(name)?;
-        let document = exporter.document;
+        let document = exporter.stories.document;
         let object = document.objects().get(id)?;
         let mut drawn = exporter.object(object, "as-char", None, 0.0);
         drawn.x = None;
@@ -4786,14 +4625,18 @@ fn master_paragraphs(page: &mut odf::MasterPage) -> impl Iterator<Item = &mut od
 
 /// Writes the objects of a document: those fixed on pages before the
 /// first paragraph, and those that move with a paragraph in it.
-pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDocument) {
-    let document = exporter.document;
+///
+/// Gives back what writes the texts, with the styles of the objects.
+pub(super) fn export_objects<'a>(stories: Stories<'a>, out: &mut odf::TextDocument) -> Stories<'a> {
+    let mut written = Exporter::new(stories);
+    let exporter = &mut written;
+    let document = exporter.stories.document;
     super::tables::export_table_styles(document, out);
     // The object styles, among the named styles, with the kind of object
     // each is for and the default of each kind (MOD-04, MOD-07).
     let object_styles = document.object_styles();
     for style in object_styles.iter() {
-        let name = exporter.names[&style.id].clone();
+        let name = exporter.stories.names[&style.id].clone();
         let mut graphic = exporter.look(&style.graphic);
         graphic.object_style = Some(style.kind.name().to_owned());
         graphic.default_object_style = object_styles.is_default(style.id).then_some(true);
@@ -4811,7 +4654,7 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
             );
             graphic.text_box_paragraph_style = text
                 .paragraph_style
-                .and_then(|id| exporter.names.get(&id).cloned());
+                .and_then(|id| exporter.stories.names.get(&id).cloned());
             let direction = text.paragraph.direction;
             properties.paragraph = paragraph_properties(
                 &text.paragraph,
@@ -4820,7 +4663,7 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
             properties.text = text_properties(
                 &text.character,
                 &desk_model::CharFormat::default(),
-                exporter.text_fills,
+                &mut exporter.stories.fills,
             );
         }
         // How the body goes around new text boxes, when the document set it.
@@ -4919,21 +4762,16 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
     export_page_templates(exporter, out);
     // The pictures that fill the parts of a chart style, whose place is the name
     // of the folder that a chart has (T127).
-    for (place, style) in exporter.document.chart_styles().iter().enumerate() {
+    for (place, style) in exporter.stories.document.chart_styles().iter().enumerate() {
         for (at, picture) in style.look.pictures().enumerate() {
             let href = exporter.picture(picture);
             let name = chart_picture(&style_folder(place), at);
             exporter.fill_images.push(odf::FillImage { name, href });
         }
     }
-    out.gradients = std::mem::take(&mut exporter.gradients);
-    out.markers = std::mem::take(&mut exporter.markers);
     out.data_styles = std::mem::take(&mut exporter.data_styles);
     out.validations = std::mem::take(&mut exporter.validations.1);
-    out.stroke_dashes = std::mem::take(&mut exporter.stroke_dashes);
-    out.fill_images = std::mem::take(&mut exporter.fill_images);
-    out.charts.append(&mut exporter.charts);
-    out.formulas.append(&mut exporter.formulas);
+    written.finish(out)
 }
 
 /// The page templates of a page layout document, with the pages from 1
@@ -4941,7 +4779,7 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
 /// template are on page 1, each with the `xml:id` that the objects
 /// copied from it name.
 fn export_page_templates(exporter: &mut Exporter<'_>, out: &mut odf::TextDocument) {
-    let document = exporter.document;
+    let document = exporter.stories.document;
     if document.page_setup().layout_pages.is_none() {
         return;
     }
@@ -4988,13 +4826,17 @@ fn export_page_templates(exporter: &mut Exporter<'_>, out: &mut odf::TextDocumen
         let background = template
             .background
             .as_ref()
-            .map(|fill| exporter.text_fills.page_fill(fill));
+            .map(|fill| exporter.stories.fills.page_fill(fill));
         out.page_templates.push(odf::PageTemplate {
             name: template.name.to_string(),
             pages,
             objects,
             background,
-            guides: template.guides.iter().map(super::fixed_guide).collect(),
+            guides: template
+                .guides
+                .iter()
+                .map(super::export::fixed_guide)
+                .collect(),
         });
     }
 }
@@ -5003,40 +4845,18 @@ fn export_page_templates(exporter: &mut Exporter<'_>, out: &mut odf::TextDocumen
 /// pages, with their styles among the automatic styles of `styles.xml`
 /// (INT-05). `masters` names the master page of each section that has
 /// one; the objects of another go on the first.
-#[allow(clippy::too_many_arguments)]
-pub(super) fn export_master_objects(
-    document: &Document,
-    names: &HashMap<desk_model::StyleId, String>,
+pub(super) fn export_master_objects<'a>(
+    stories: Stories<'a>,
     masters: &HashMap<NodeId, String>,
-    pictures: &mut Vec<(String, Vec<u8>)>,
-    text_fills: &mut super::TextFills,
-    list_overrides: &mut super::ListOverrides,
-    comments: &super::CommentMarks,
     out: &mut odf::TextDocument,
-) {
-    let mut automatic = std::mem::take(&mut out.master_styles);
+) -> Stories<'a> {
+    let document = stories.document;
     let mut exporter = Exporter {
-        document,
-        names,
-        numbers: numbers(document),
-        joined: joined(document),
-        automatic: &mut automatic,
-        prefixes: HashMap::new(),
-        indexes: Default::default(),
-        rule_looks: HashMap::new(),
-        pictures,
-        gradients: std::mem::take(&mut out.gradients),
+        gradients: Gradients::new("Gradient_", std::mem::take(&mut out.gradients)),
         markers: std::mem::take(&mut out.markers),
         stroke_dashes: std::mem::take(&mut out.stroke_dashes),
         fill_images: std::mem::take(&mut out.fill_images),
-        charts: Vec::new(),
-        formulas: Vec::new(),
-        data_styles: Vec::new(),
-        validations: Default::default(),
-        text_fills,
-        list_overrides,
-        comments,
-        master: true,
+        ..Exporter::new(stories)
     };
     // The objects in the lines of the headers and footers (EST-12), with
     // the styles of the master pages.
@@ -5068,7 +4888,7 @@ pub(super) fn export_master_objects(
     // The master pages of sections with only a background of their own
     // copy the master objects of the section whose headers they show
     // (W098).
-    let copies = super::background_masters(document);
+    let copies = super::export::background_masters(document);
     for (z, object) in document.objects().iter().enumerate() {
         let Anchor::Master(section, _) = object.anchor else {
             continue;
@@ -5096,14 +4916,8 @@ pub(super) fn export_master_objects(
         };
         page.unwrap_or(&mut out.master).objects.push(drawn);
     }
-    out.gradients = std::mem::take(&mut exporter.gradients);
-    out.markers = std::mem::take(&mut exporter.markers);
-    out.stroke_dashes = std::mem::take(&mut exporter.stroke_dashes);
-    out.fill_images = std::mem::take(&mut exporter.fill_images);
-    out.charts.append(&mut exporter.charts);
-    out.formulas.append(&mut exporter.formulas);
     out.master_data_styles = std::mem::take(&mut exporter.data_styles);
-    out.master_styles = automatic;
+    exporter.finish(out)
 }
 
 /// The drawing objects of a master page as objects of the master of

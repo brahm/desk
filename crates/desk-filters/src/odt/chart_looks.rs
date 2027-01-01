@@ -15,8 +15,8 @@ use desk_odf as odf;
 use desk_table::{Border, CellFill, Format, LineStyle, Locale, Negative};
 
 use super::data_styles;
+use super::formats::odf_color;
 use super::objects::{odf_advanced_gradient, odf_gradient};
-use super::odf_color;
 
 /// The color of the lines of the axes.
 const AXIS: Rgba = Rgba::rgb(0x77, 0x76, 0x7b);
@@ -71,7 +71,7 @@ impl Looks<'_> {
             color: Some(odf_color(text.color)),
             underline: text.underline.then_some(odf::Line::Single),
             line_through: text.strikethrough.then_some(odf::Line::Single),
-            shadow: text.shadow.map(|own| super::odf_shadow(Some(own))),
+            shadow: text.shadow.map(|own| super::formats::odf_shadow(Some(own))),
             ..odf::TextProperties::default()
         }
     }

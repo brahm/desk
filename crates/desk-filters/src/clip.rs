@@ -15,7 +15,8 @@
 
 use desk_model::{Anchor, Document, Editor, Fragment, Object, PageSetup};
 
-use crate::odt::{FilterError, read_odt, write_odt};
+use crate::FilterError;
+use crate::odt::{read_odt, write_odt};
 
 /// The media type of objects that an app of Desk puts on the clipboard.
 pub const OBJECTS_TYPE: &str = "application/x-desk-objects";

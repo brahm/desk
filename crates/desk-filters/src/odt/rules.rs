@@ -17,8 +17,8 @@ use desk_table::{
     moved_rules,
 };
 
+use super::formats::{odf_color, rgba};
 use super::objects::Exporter;
-use super::{odf_color, rgba};
 
 /// The most rules read of a cell.
 const MOST_RULES: usize = 100;
@@ -483,7 +483,7 @@ pub(super) fn export(
     sheet: &str,
     top: u32,
 ) {
-    let week_starts = exporter.document.locale().week.0;
+    let week_starts = exporter.stories.document.locale().week.0;
     let mut styles: HashMap<(String, Vec<Rule>), String> = HashMap::new();
     for (r, row) in (0u32..).zip(rows) {
         for (c, cell) in (0u32..).zip(&mut row.cells) {
@@ -592,7 +592,7 @@ impl<'a> ReadRules<'a> {
     /// The rules of a style, for the cell at a row and a column.
     pub(super) fn of(
         &mut self,
-        source: &super::Source<'a>,
+        source: &super::source::Source<'a>,
         style: &'a odf::Style,
         (row, col): (u32, u32),
     ) -> Option<std::sync::Arc<[Rule]>> {
@@ -631,7 +631,7 @@ impl<'a> ReadRules<'a> {
 }
 
 /// What a style of cells changes, itself or by its parents, as a rule does.
-fn look_of(source: &super::Source<'_>, name: &str) -> RuleStyle {
+fn look_of(source: &super::source::Source<'_>, name: &str) -> RuleStyle {
     let mut look = RuleStyle::default();
     let mut name = Some(name);
     // A damaged file can have a style that is its own parent.
@@ -687,7 +687,7 @@ mod tests {
             ],
             ..odf::TextDocument::default()
         };
-        let source = crate::odt::Source::new(&document);
+        let source = crate::odt::source::Source::new(&document);
         let [_, own, same] = &document.automatic_styles[..] else {
             panic!("three styles");
         };
