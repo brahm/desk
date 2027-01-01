@@ -817,3 +817,67 @@ fn captured_pages_of_a_long_document_are_saved_in_time() {
         "{many:?} against {few:?}"
     );
 }
+
+/// Each object that a gradient fills has its own copy of the colors, and each
+/// text the name of its font: both have a limit.
+#[test]
+fn s045_the_colors_of_a_gradient_and_the_name_of_a_font_have_a_limit() {
+    let desk = "https://brahm.com.br/ns/desk/1.0";
+    let stop = r##"<desk:gradient-stop svg:offset="0.5" svg:stop-color="#336699"/>"##;
+    let styles = format!(
+        r##"<draw:gradient xmlns:desk="{desk}" draw:name="Many" draw:style="linear" draw:start-color="#000000" draw:end-color="#ffffff">{}</draw:gradient>"##,
+        stop.repeat(5000)
+    );
+    let automatic = format!(
+        r#"<style:style style:name="G" style:family="graphic"><style:graphic-properties draw:fill="gradient" draw:fill-gradient-name="Many"/></style:style><style:style style:name="T" style:family="text"><style:text-properties fo:font-family="{}"/></style:style>"#,
+        "é".repeat(5000)
+    );
+    let body = r#"<text:p><draw:rect draw:style-name="G" text:anchor-type="paragraph" svg:width="1cm" svg:height="1cm"/><text:span text:style-name="T">x</text:span></text:p>"#;
+    let (document, _) = reading(&odt_with(&automatic, &styles, body));
+    let fill = &document.objects().iter().next().unwrap().style.fill;
+    let Some(desk_model::Fill::Advanced(gradient)) = fill else {
+        panic!("{fill:?}");
+    };
+    assert_eq!(gradient.stops.len(), desk_model::Gradient::MAX_STOPS);
+    let font = document.body().iter().next().unwrap().runs();
+    let longest = font.filter_map(|run| run.attrs.font_family.as_ref());
+    assert_eq!(longest.map(|name| name.len()).max(), Some(1024));
+}
+
+/// B-355: each series of a chart finds its dash, its gradient and its data
+/// style in one look, not in a walk over those of all the series.
+#[test]
+fn b_355_a_chart_of_many_series_opens_in_linear_time() {
+    let chart = |n: usize| {
+        let looks: String = (0..n)
+            .map(|i| {
+                format!(
+                    r##"<draw:stroke-dash draw:name="D{i}" draw:dots1="1" draw:dots1-length="100%"/><number:number-style style:name="N{i}"><number:number number:decimal-places="2"/></number:number-style><style:style style:name="S{i}" style:family="chart" style:data-style-name="N{i}"><style:chart-properties chart:data-label-number="value"/><style:graphic-properties draw:stroke="dash" draw:stroke-dash="D{i}" svg:stroke-width="1pt"/></style:style>"##
+                )
+            })
+            .collect();
+        let series: String = (0..n)
+            .map(|i| format!(r#"<chart:series chart:style-name="S{i}"/>"#))
+            .collect();
+        let content = format!(
+            r#"<office:document-content {NS} xmlns:chart="urn:oasis:names:tc:opendocument:xmlns:chart:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0"><office:automatic-styles>{looks}</office:automatic-styles><office:body><office:chart><chart:chart chart:class="chart:line"><chart:plot-area>{series}</chart:plot-area></chart:chart></office:chart></office:body></office:document-content>"#
+        );
+        let body = r#"<text:p><draw:frame text:anchor-type="paragraph" svg:width="9cm" svg:height="9cm"><draw:object xlink:href="./o"/></draw:frame></text:p>"#;
+        let files = [("o/content.xml".to_owned(), content.as_bytes())];
+        let (document, time) = reading(&package("", "", "", body, &files));
+        let object = document.objects().iter().next().unwrap().clone();
+        let desk_model::ObjectKind::Chart(chart) = object.kind else {
+            panic!("{:?}", object.kind);
+        };
+        let last = chart.style(n - 1);
+        assert_eq!(last.line_style, desk_model::table::LineStyle::Dotted);
+        assert!(last.labels.number.format.is_some());
+        time
+    };
+    let few = chart(2000);
+    let many = chart(20000);
+    assert!(
+        many < few * 30 + Duration::from_secs(1),
+        "{many:?} against {few:?}"
+    );
+}

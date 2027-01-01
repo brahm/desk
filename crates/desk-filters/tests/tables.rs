@@ -341,7 +341,13 @@ fn w141_other_programs_read_donuts_radars_and_bubbles() {
     let (odf_chart, chart) = as_others_read(&chart_document(Chart::new(ChartKind::Radar)));
     assert_eq!(odf_chart.class, "filled-radar");
     assert_eq!(chart.kind, ChartKind::Radar);
-    assert_eq!(chart.radar.style, RadarStyle::Area);
+    // Its lines go along with the areas (B-355), which show as they did.
+    assert_eq!(chart.radar.style, RadarStyle::AreaAndLine);
+    assert_eq!(chart.style(0).opacity, 100);
+    let mut areas = Chart::new(ChartKind::Radar);
+    areas.radar.style = RadarStyle::Area;
+    let (_, areas) = as_others_read(&chart_document(areas));
+    assert_eq!(areas.radar.style, RadarStyle::Area);
     assert_eq!(chart.value(1, 3), Some(58.0));
     let mut lines = Chart::new(ChartKind::Radar);
     lines.radar.style = RadarStyle::Line;
@@ -642,6 +648,173 @@ fn b_352_a_pie_keeps_its_slices_in_other_programs() {
         assert_eq!(read.value(1, 0), chart.value(1, 0));
         assert_eq!(read.style(1).color(), Rgba::rgb(200, 30, 30));
     }
+}
+
+/// B-355, T121 AC-25, T125: the axes, the texts and what is behind a chart that
+/// another program kept.
+#[test]
+fn b_355_the_axes_of_a_chart_of_another_program_are_read() {
+    let mut chart = Chart::new(ChartKind::Column);
+    chart.title = Some("Vendas".into());
+    chart.value_axis.title = Some("Milhares".into());
+    chart.category_axis.title = Some("Anos".into());
+    (chart.value_axis.min, chart.value_axis.max) = (Some(Num(-10.0)), Some(Num(120.0)));
+    chart.value_axis.steps = Some(5);
+    (
+        chart.value_axis.minor_gridlines,
+        chart.value_axis.minor_steps,
+    ) = (true, 3);
+    chart.value_axis.minor_grid.line = desk_table::Border {
+        width: 2_000,
+        color: Rgba::rgb(9, 8, 7),
+        style: desk_table::LineStyle::Dotted,
+    };
+    chart.value_axis.number.format = Some(Format::Number {
+        decimals: Some(2),
+        thousands: true,
+        negative: Negative::Minus,
+    });
+    chart.value_axis.label_angle = -45;
+    (chart.category_axis.ticks, chart.category_axis.tick_place) = (true, TickPlace::Inside);
+    chart.category_axis.line = true;
+    chart.background = Some(CellFill::Color(Rgba::rgb(255, 250, 220)));
+    chart.border = Some(desk_table::Border::solid(3_000, Rgba::rgb(1, 2, 3)));
+    (chart.set_gap, chart.bar_gap) = (80, 20);
+    chart.change_text(desk_model::chart::ChartPart::Title, |text| {
+        (text.size, text.italic, text.color) = (20_000, true, Rgba::rgb(200, 0, 0));
+    });
+    let (_, read) = as_others_read(&chart_document(chart.clone()));
+    assert_eq!(read.title, chart.title);
+    let title = desk_model::chart::ChartPart::Title;
+    assert_eq!(read.text_of(title), chart.text_of(title));
+    assert_eq!(read.value_axis, chart.value_axis);
+    assert_eq!(read.category_axis, chart.category_axis);
+    assert_eq!(
+        (&read.background, read.border),
+        (&chart.background, chart.border)
+    );
+    assert_eq!((read.set_gap, read.bar_gap), (80, 20));
+
+    // No axis shows, and the values go by a scale of their own. Tick marks
+    // would bring the line back, as others draw both or none.
+    let mut plain = Chart::new(ChartKind::StackedColumn);
+    plain.value_axis.scale = Scale::Percent;
+    plain.value_axis.labels = false;
+    (plain.value_axis.gridlines, plain.category_axis.line) = (false, false);
+    (plain.value_axis.ticks, plain.category_axis.ticks) = (false, false);
+    let (_, read) = as_others_read(&chart_document(plain));
+    assert_eq!(read.value_axis.scale, Scale::Percent);
+    assert!(!read.value_axis.labels && !read.value_axis.gridlines);
+    assert!(!read.category_axis.line);
+    let mut logarithmic = Chart::new(ChartKind::Line);
+    logarithmic.value_axis.scale = Scale::Logarithmic;
+    let (_, read) = as_others_read(&chart_document(logarithmic));
+    assert_eq!(read.value_axis.scale, Scale::Logarithmic);
+}
+
+/// B-355, T122 AC-25, T124 AC-25, T126 AC-25: the series of a chart that another program kept.
+#[test]
+fn b_355_the_series_of_a_chart_of_another_program_are_read() {
+    let mut chart = Chart::new(ChartKind::Column);
+    let mut first = SeriesStyle::nth(0);
+    first.fill = SeriesFill::Gradient(Rgba::rgb(255, 0, 0), Rgba::rgb(255, 255, 0));
+    first.opacity = 60;
+    first.labels.show = true;
+    first.labels.position = desk_chart::LabelPosition::InsideEnd;
+    first.trend = Some(Trendline {
+        show_equation: true,
+        label: "Curva".into(),
+        color: Some(Rgba::rgb(4, 5, 6)),
+        ..Trendline::new(TrendKind::Polynomial(3))
+    });
+    let mut second = SeriesStyle::nth(1);
+    second.stroke = Some((2000, Rgba::rgb(0, 0, 120)));
+    second.stroke_style = desk_table::LineStyle::Dashed;
+    second.errors = Some(ErrorBars {
+        direction: desk_chart::ErrorDirection::Positive,
+        ..ErrorBars::new(ErrorAmount::Percent(Num(20.0)))
+    });
+    chart.series = vec![first, second];
+    let (_, read) = as_others_read(&chart_document(chart.clone()));
+    let (now, was) = (read.style(0), chart.style(0));
+    assert_eq!(now.fill.as_fill(), was.fill.as_fill());
+    assert_eq!((now.opacity, &now.trend), (60, &was.trend));
+    assert!(now.labels.show);
+    assert_eq!(now.labels.position, was.labels.position);
+    assert_eq!(now.errors, None);
+    let (now, was) = (read.style(1), chart.style(1));
+    assert_eq!(
+        (now.stroke, now.stroke_style),
+        (was.stroke, was.stroke_style)
+    );
+    assert_eq!((&now.errors, now.labels.show), (&was.errors, false));
+
+    // The lines, with their marks.
+    let mut line = Chart::new(ChartKind::Line);
+    let mut style = SeriesStyle::nth(0);
+    (style.symbol, style.symbol_size, style.curved) = (Symbol::Diamond, 9, true);
+    style.symbol_fill = Some(SeriesFill::Color(Rgba::rgb(7, 7, 7)));
+    (style.line_width, style.line_style) = (4_000, desk_table::LineStyle::Dotted);
+    // ODF has the curves of the whole chart.
+    line.series = vec![style.clone(), SeriesStyle::nth(1)];
+    line.series[1].curved = true;
+    line.set_line(1, None);
+    line.series[1].symbol = Symbol::Square;
+    let (_, read) = as_others_read(&chart_document(line));
+    let now = read.style(0);
+    assert_eq!(
+        (now.symbol, now.symbol_size, now.curved),
+        (Symbol::Diamond, 9, true)
+    );
+    assert_eq!(
+        (&now.symbol_fill, now.color()),
+        (&style.symbol_fill, style.color())
+    );
+    assert_eq!((now.line_width, now.line_style), (4_000, style.line_style));
+    assert!(read.style(1).no_line && read.style(1).symbol == Symbol::Square);
+
+    // A series of lines beside one of columns, and one by the second axis.
+    for kind in [ChartKind::Mixed, ChartKind::TwoAxis] {
+        let chart = Chart::new(kind);
+        let (_, read) = as_others_read(&chart_document(chart.clone()));
+        assert_eq!(read.kind, kind);
+        for s in 0..2 {
+            assert_eq!(read.style(s).kind, chart.style(s).kind);
+            assert_eq!(read.on_second_axis(s), chart.on_second_axis(s));
+        }
+    }
+
+    // The points of a scatter chart, joined or not.
+    let mut points = Chart::new(ChartKind::Scatter);
+    let (_, read) = as_others_read(&chart_document(points.clone()));
+    assert!(!read.style(1).connect);
+    points.series[1].connect = true;
+    let (_, read) = as_others_read(&chart_document(points));
+    assert!(read.style(1).connect);
+}
+
+/// B-355, T128 AC-25: the slices of a pie that another program kept.
+#[test]
+fn b_355_the_slices_of_a_pie_of_another_program_are_read() {
+    let mut chart = Chart::new(ChartKind::Pie);
+    (chart.pie.series_names, chart.pie.percentages) = (true, true);
+    chart.pie.rotation = 120;
+    for style in chart.styles_mut() {
+        style.labels.show = true;
+    }
+    chart.split_slice_labels();
+    chart.set_outline(0, Some(desk_table::Border::solid(2_000, Rgba::BLACK)));
+    let second = &mut chart.styles_mut()[1];
+    (second.explode, second.labels.show) = (25, false);
+    let (_, read) = as_others_read(&chart_document(chart.clone()));
+    assert_eq!(read.pie.rotation, 120);
+    assert_eq!(read.style(0).stroke, Some((2_000, Rgba::BLACK)));
+    let labels = read.style(0).labels;
+    assert!(labels.show && labels.series_name);
+    let percent = |format: &Option<Format>| matches!(format, Some(Format::Percent { .. }));
+    assert!(percent(&labels.number.format), "{labels:?}");
+    assert_eq!(read.style(1).explode, 25);
+    assert!(!read.style(1).labels.show);
 }
 
 /// T122, T128 (C5-chart-panes AC-32, AC-33): the label of a slice says what

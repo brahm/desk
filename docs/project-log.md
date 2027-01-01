@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Read the sections of LibreOffice with their pages (#741)
+
+##### What this changes
+
+A file of LibreOffice with a cover page, landscape sections or headers different on left pages lost some of its pages in Desk. Now each section starts its page, with the headers and the footers of that master page, and the document has the paper that its first paragraph names.
+
+A master page that another one follows, as First Page, is the first page of its section. The objects in the headers of first and left pages show on those pages.
+
+##### Inventory rows and decisions
+
+- B-309 closes.
+- B-369 is new in C6: a table with a page break of its own goes on in the same page.
+
+##### Decisions assumed
+
+- D-276: a document has one paper, as in Pages. A section with a page of another size or turned starts a new page, on the paper of the document.
+
+##### How it was tested
+
+- Tests read files with the pages of LibreOffice: Standard, First Page, Landscape and left pages.
+- A test opens a file of 4,000 master pages that one large page follows, for the limit of its copies.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Medium. Files of LibreOffice open with more pages than before, and other headers. Files of Desk do not change.
+
+##### Left undone
+
+- B-369 (C6): the page break of a table.
+- A landscape section shows on the paper of the document (D-276).
+
+##### Records updated
+
+- D-276 and the backlog.
+
 #### Share the bytes of a picture with the file, and save captured pages fast (#740)
 
 ##### What this changes

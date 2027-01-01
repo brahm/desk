@@ -4,11 +4,13 @@
 //! The look of a chart in its ODF object, for other programs (B-352). Desk
 //! itself reads it from `desk:chart`.
 
+use std::sync::Arc;
+
 use desk_chart::{
     AxisId, AxisSide, CategoryAxis, Chart, ChartKind, ChartLine, ChartPart, ErrorAmount, ErrorBars,
-    ErrorDirection, LabelPosition, NumberStyle, PointPlace, RadarStyle, Scale, SeriesFill,
-    SeriesKind, SeriesStyle, Symbol, TickPlace, TrendKind, Trendline, ValueAxis, darker,
-    error_lengths,
+    ErrorDirection, LabelPosition, NumberStyle, PointPlace, RADAR_OPACITY, RadarStyle, Scale,
+    SeriesFill, SeriesKind, SeriesStyle, Symbol, TickPlace, TrendKind, Trendline, ValueAxis,
+    darker, error_lengths,
 };
 use desk_model::Rgba;
 use desk_odf as odf;
@@ -413,9 +415,10 @@ impl Looks<'_> {
             second_axis: chart.on_second_axis(s),
             ..odf::SeriesLook::default()
         };
+        let mut look = odf::ChartLook::default();
         let color = style.color();
         let mut g = odf::GraphicProperties::default();
-        let own = &mut out.series.chart;
+        let own = &mut look.chart;
         if kind == SeriesKind::Line {
             let line = chart.line(&style);
             let joined = line.is_some();
@@ -431,7 +434,7 @@ impl Looks<'_> {
             own.push(("chart:lines", flag(joined)));
         } else {
             let faint = chart.kind == ChartKind::Radar;
-            let opacity = if faint { 0.35 } else { 1.0 };
+            let opacity = if faint { f64::from(RADAR_OPACITY) } else { 1.0 };
             let opacity = f64::from(style.opacity) * opacity;
             self.fill(&mut g, &style.fill, color, opacity);
             let line = match chart.kind {
@@ -441,8 +444,9 @@ impl Looks<'_> {
             };
             self.line(&mut g, line);
         }
-        out.series.properties.graphic = g;
-        self.labels(&mut out.series, &style, s, kind);
+        look.properties.graphic = g;
+        self.labels(&mut look, &style, s, kind);
+        out.series = look.into();
         if !chart.three_d {
             if chart.kind.has_trendlines() {
                 out.trend = style.trend.as_ref().map(|t| self.trend(t, &style, s));
@@ -458,7 +462,7 @@ impl Looks<'_> {
                 ];
                 for (along_x, errors, values) in both {
                     let look = errors.and_then(|errors| self.errors(errors, values));
-                    out.errors.extend(look.map(|look| (along_x, look)));
+                    out.errors.extend(look.map(|look| (along_x, look.into())));
                 }
             }
         }
@@ -500,7 +504,7 @@ impl Looks<'_> {
                 false => look.number = written,
             }
             look.properties.text = self.text(ChartPart::Series(s), 1.0);
-            look
+            look.into()
         });
         let points = points.collect();
         odf::SeriesLook {
@@ -560,7 +564,7 @@ impl Looks<'_> {
         trend: &Trendline,
         style: &SeriesStyle,
         s: usize,
-    ) -> (odf::ChartLook, Option<odf::TrendCaption>) {
+    ) -> (Arc<odf::ChartLook>, Option<odf::TrendCaption>) {
         let mut look = odf::ChartLook::default();
         let color = trend.color.unwrap_or_else(|| darker(style.color()));
         let g = &mut look.properties.graphic;
@@ -595,7 +599,7 @@ impl Looks<'_> {
         }
         let averages = matches!(trend.kind, TrendKind::MovingAverage(_));
         if averages || !(trend.show_equation || trend.show_r_squared) {
-            return (look, None);
+            return (look.into(), None);
         }
         // With the decimal places that Desk writes.
         let decimals = NumberStyle {
@@ -614,9 +618,9 @@ impl Looks<'_> {
         let caption = odf::TrendCaption {
             equation: trend.show_equation,
             r_squared: trend.show_r_squared,
-            look: own,
+            look: own.into(),
         };
-        (look, Some(caption))
+        (look.into(), Some(caption))
     }
 
     /// Error bars of the values of a series; none for those of amounts of

@@ -971,6 +971,11 @@ mod tests {
             })
         );
         rows.show(Some(&advanced), Rgba::BLACK);
+        // A gradient has as many colors as Desk reads from a file, no more.
+        for _ in 0..200 {
+            rows.gradient_bar.add();
+        }
+        assert_eq!(rows.gradient_bar.stops().len(), Gradient::MAX_STOPS);
         // A fill that the list does not offer shows as plain.
         rows.show(Some(&Fill::Color(Rgba::WHITE)), Rgba::BLACK);
         assert_eq!(rows.kind(), Kind::Plain);

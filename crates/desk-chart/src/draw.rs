@@ -16,6 +16,10 @@ use crate::model::{
 };
 use crate::stats;
 
+/// How much of its opacity the area of a radar shows, so that the others are
+/// seen through it.
+pub const RADAR_OPACITY: f32 = 0.35;
+
 /// A step of a path, the one of all of Desk: in `f32` as it is drawn, and in
 /// `f64` in the outlines of `desk-model`, which are edited.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -3656,7 +3660,7 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 let fill = Some(style.fill.clone());
                 // The line has the shadow of an area with one.
                 let shadow = style.cast().filter(|_| !lined);
-                cx.shape(path.clone(), fill, None, opacity * 0.35, shadow);
+                cx.shape(path.clone(), fill, None, opacity * RADAR_OPACITY, shadow);
             }
             if lined {
                 cx.shape(path, None, line, opacity, style.cast());

@@ -134,6 +134,9 @@ impl GradientStop {
 }
 
 impl Gradient {
+    /// The most colors of one, as each object that it fills has its own copy.
+    pub const MAX_STOPS: usize = 100;
+
     /// A gradient along a line of the colors of a two color one.
     pub fn linear(from: Rgba, to: Rgba, angle: i32) -> Self {
         Self {

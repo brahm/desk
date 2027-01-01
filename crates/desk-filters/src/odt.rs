@@ -23,6 +23,7 @@ mod automatic;
 mod body;
 mod captures;
 mod changes;
+mod chart_import;
 mod chart_looks;
 mod comments;
 mod data_styles;

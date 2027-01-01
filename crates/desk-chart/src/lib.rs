@@ -17,8 +17,8 @@ mod stats;
 
 pub use cells::{ChartCells, SeriesCells};
 pub use draw::{
-    Align, Controls, Drawing, Element, Hit, Mark, Measure, PathOp, axis_limits, axis_values, draw,
-    rough_width,
+    Align, Controls, Drawing, Element, Hit, Mark, Measure, PathOp, RADAR_OPACITY, axis_limits,
+    axis_values, draw, rough_width,
 };
 pub use look::ChartLook;
 pub use model::{

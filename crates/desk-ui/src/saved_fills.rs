@@ -20,9 +20,6 @@ use desk_model::{Fill, Gradient, GradientStop, Rgba};
 
 use crate::line_store::{self, Entry};
 
-/// The most colors of a saved gradient.
-const MAX_STOPS: usize = 64;
-
 /// A saved fill.
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct Saved {
@@ -79,7 +76,7 @@ pub(crate) fn fill_to_text(fill: &Fill) -> Option<String> {
         Fill::Advanced(gradient) => {
             let within = |v: u16| v <= 1000;
             if gradient.stops.len() < 2
-                || gradient.stops.len() > MAX_STOPS
+                || gradient.stops.len() > Gradient::MAX_STOPS
                 || !turn(gradient.angle)
                 || gradient
                     .center
@@ -131,7 +128,7 @@ pub(crate) fn fill_of_text(text: &str) -> Option<Fill> {
             };
             let mut stops = Vec::new();
             for word in words.by_ref() {
-                if stops.len() >= MAX_STOPS {
+                if stops.len() >= Gradient::MAX_STOPS {
                     return None;
                 }
                 let mut fields = word.split(':');
@@ -284,7 +281,10 @@ mod tests {
         ] {
             assert!(fill_of_text(bad).is_none(), "{bad}");
         }
-        let many = format!("advanced 0 - {}", "0:000000ff:500 ".repeat(MAX_STOPS + 1));
+        let many = format!(
+            "advanced 0 - {}",
+            "0:000000ff:500 ".repeat(Gradient::MAX_STOPS + 1)
+        );
         assert!(fill_of_text(many.trim()).is_none());
     }
 

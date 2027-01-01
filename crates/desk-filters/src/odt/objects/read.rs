@@ -300,7 +300,8 @@ pub(super) fn kind(
                 }))));
             }
             let chart = source.chart(href);
-            match crate::odt::tables::import_chart(desk.as_deref(), chart) {
+            let locale = crate::odt::source::odf_locale(source);
+            match crate::odt::chart_import::import_chart(desk.as_deref(), chart, &locale) {
                 Some(mut chart) => {
                     chart.read_pictures(|at| {
                         let image = source.fill_image(&chart_picture(href, at))?;

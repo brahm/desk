@@ -4,17 +4,23 @@
 //! Charts: the embedded objects (`draw:object`) whose package entry holds
 //! an `office:chart`, with their data in a table of their own.
 
-use std::collections::BTreeSet;
+use std::cell::RefCell;
+use std::collections::{BTreeSet, HashMap};
+use std::sync::Arc;
 
 use crate::budget::{self, Cost};
 use crate::data_style::DataStyle;
 use crate::draw::{Gradient, StrokeDash};
 use crate::error::OdfError;
 use crate::ns::{CHART, DESK, DRAW, OFFICE, STYLE, SVG, TABLE, TEXT};
+use crate::read::Reader;
 use crate::text::Properties;
 use crate::units::{Color, Length};
 use crate::write::VERSION;
 use crate::xml::{Element, Writer, parse};
+
+/// The most series that a chart is read with, as many as a table has lines.
+const MAX_SERIES: usize = 65_535;
 
 /// The media type of a chart object.
 pub const CHART_TYPE: &str = "application/vnd.oasis.opendocument.chart";
@@ -53,7 +59,7 @@ pub struct ChartDocument {
     pub categories: Vec<String>,
     /// The series.
     pub series: Vec<ChartSeries>,
-    /// How it looks: written, and not read.
+    /// How it looks.
     pub looks: Option<ChartLooks>,
 }
 
@@ -70,6 +76,75 @@ pub struct ChartLook {
     /// the whole.
     pub percentage: Option<String>,
 }
+
+impl ChartLook {
+    /// The value of a property of the chart, by the name of its attribute.
+    pub fn property(&self, name: &str) -> Option<&str> {
+        let own = self.chart.iter().find(|(own, _)| *own == name);
+        own.map(|(_, value)| value.as_str())
+    }
+}
+
+/// The properties of `style:chart-properties` that are read.
+const PROPERTIES: [&str; 48] = [
+    "chart:angle-offset",
+    "chart:auto-position",
+    "chart:axis-label-position",
+    "chart:data-label-number",
+    "chart:data-label-series",
+    "chart:data-label-text",
+    "chart:display-label",
+    "chart:error-category",
+    "chart:error-lower-indicator",
+    "chart:error-lower-limit",
+    "chart:error-margin",
+    "chart:error-percentage",
+    "chart:error-upper-indicator",
+    "chart:error-upper-limit",
+    "chart:gap-width",
+    "chart:hole-size",
+    "chart:interpolation",
+    "chart:interval-major",
+    "chart:interval-minor-divisor",
+    "chart:label-position",
+    "chart:lines",
+    "chart:link-data-style-to-source",
+    "chart:logarithmic",
+    "chart:maximum",
+    "chart:minimum",
+    "chart:overlap",
+    "chart:pie-offset",
+    "chart:regression-max-degree",
+    "chart:regression-name",
+    "chart:regression-period",
+    "chart:regression-type",
+    "chart:reverse-direction",
+    "chart:solid-type",
+    "chart:symbol-height",
+    "chart:symbol-name",
+    "chart:symbol-type",
+    "chart:symbol-width",
+    "chart:text-overlap",
+    "chart:three-dimensional",
+    "chart:tick-marks-major-inner",
+    "chart:tick-marks-major-outer",
+    "chart:tick-marks-minor-inner",
+    "chart:tick-marks-minor-outer",
+    "chart:stacked",
+    "chart:percentage",
+    "chart:vertical",
+    "chart:deep",
+    "style:rotation-angle",
+];
+
+/// Those that [`ChartDocument`] has.
+const OF_CHART: [&str; 5] = [
+    "chart:vertical",
+    "chart:stacked",
+    "chart:percentage",
+    "chart:three-dimensional",
+    "chart:solid-type",
+];
 
 /// The look of an axis of a chart.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -125,12 +200,14 @@ pub struct ChartSeries {
     pub values: Vec<Option<f64>>,
     /// The values along x of a scatter or bubble chart (`chart:domain`).
     pub x_values: Option<Vec<Option<f64>>>,
+    /// The sizes of a bubble chart, whose [`Self::values`] are those along y.
+    pub sizes: Option<Vec<Option<f64>>>,
     /// The color it is filled with.
     pub color: Option<Color>,
     /// The color of each of its points, when they have their own
     /// (`chart:data-point`), as the slices of a pie do.
     pub points: Vec<Option<Color>>,
-    /// How it looks, in the place of its color: written, and not read.
+    /// How it looks, in the place of its color.
     pub look: Option<SeriesLook>,
 }
 
@@ -138,16 +215,16 @@ pub struct ChartSeries {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct SeriesLook {
     /// The series.
-    pub series: ChartLook,
+    pub series: Arc<ChartLook>,
     /// Whether it goes by the second axis of the values.
     pub second_axis: bool,
     /// `chart:regression-curve`, and `chart:equation` in it.
-    pub trend: Option<(ChartLook, Option<TrendCaption>)>,
+    pub trend: Option<(Arc<ChartLook>, Option<TrendCaption>)>,
     /// `chart:error-indicator`, along x or not.
-    pub errors: Vec<(bool, ChartLook)>,
+    pub errors: Vec<(bool, Arc<ChartLook>)>,
     /// `chart:data-point`: each of its points, in the place of
     /// [`ChartSeries::points`].
-    pub points: Vec<ChartLook>,
+    pub points: Vec<Arc<ChartLook>>,
 }
 
 /// What a trendline says of itself.
@@ -158,7 +235,7 @@ pub struct TrendCaption {
     /// `chart:display-r-square`.
     pub r_squared: bool,
     /// Its text and its numbers.
-    pub look: ChartLook,
+    pub look: Arc<ChartLook>,
 }
 
 /// A cell of the data of a chart: its text or its number.
@@ -376,17 +453,120 @@ fn title(e: Option<&Element>) -> Option<String> {
     Some(text.join("\n"))
 }
 
-/// The color of a series or of a point: that of its fill, or of its line.
-fn fill_of(style: Option<&Element>) -> Option<Color> {
-    let graphic = style?.child(STYLE, "graphic-properties")?;
-    let color = graphic.attr(DRAW, "fill-color");
-    color
-        .or_else(|| graphic.attr(SVG, "stroke-color"))
-        .and_then(Color::parse)
+/// The styles that a chart names while it is read.
+struct Looks<'a> {
+    styles: HashMap<&'a str, &'a Element>,
+    reader: Reader,
+    /// Those read, as many points may name one.
+    read: RefCell<HashMap<&'a str, Arc<ChartLook>>>,
 }
 
-/// Reads the `content.xml` of a chart object.
-pub(crate) fn read_chart(content: &str) -> Result<Option<ChartDocument>, OdfError> {
+impl<'a> Looks<'a> {
+    fn new(content: &'a Element, styles: Option<&'a Element>) -> Self {
+        let own = content.child(OFFICE, "automatic-styles").into_iter();
+        let own = own.flat_map(|e| e.children_named(STYLE, "style"));
+        let own = own.filter_map(|e| Some((e.attr(STYLE, "name")?, e)));
+        Self {
+            // The first of a name wins.
+            styles: own.collect::<Vec<_>>().into_iter().rev().collect(),
+            reader: Reader::new(styles.into_iter().chain([content])),
+            read: RefCell::default(),
+        }
+    }
+
+    /// The look of a part of the chart: a plain one when it names no style.
+    fn of(&self, part: Option<&Element>) -> Arc<ChartLook> {
+        let named = part.and_then(|part| part.attr(CHART, "style-name"));
+        let Some((name, style)) = named.and_then(|name| self.styles.get_key_value(name)) else {
+            return Arc::default();
+        };
+        let read = || Arc::new(self.look(style));
+        (self.read.borrow_mut().entry(name).or_insert_with(read)).clone()
+    }
+
+    fn look(&self, style: &Element) -> ChartLook {
+        let name = |name| style.attr(STYLE, name).map(str::to_owned);
+        ChartLook {
+            chart: chart_properties(style),
+            properties: self.reader.properties(style),
+            number: name("data-style-name"),
+            percentage: name("percentage-data-style-name"),
+        }
+    }
+
+    /// The look of an axis and of its parts.
+    fn axis(&self, axis: &Element) -> AxisLook {
+        let grid = |class| {
+            let mut grids = axis.children_named(CHART, "grid");
+            let own = grids.find(|e| e.attr(CHART, "class").unwrap_or("major") == class);
+            own.map(|e| (*self.of(Some(e))).clone())
+        };
+        AxisLook {
+            axis: (*self.of(Some(axis))).clone(),
+            title: (*self.of(axis.child(CHART, "title"))).clone(),
+            major: grid("major"),
+            minor: grid("minor"),
+        }
+    }
+
+    /// The look of a series, whose values are so many.
+    fn series(&self, series: &Element, values: usize) -> SeriesLook {
+        let trend = series.child(CHART, "regression-curve").map(|curve| {
+            let caption = curve.child(CHART, "equation").map(|caption| TrendCaption {
+                equation: caption.attr(CHART, "display-equation") != Some("false"),
+                r_squared: caption.attr(CHART, "display-r-square") == Some("true"),
+                look: self.of(Some(caption)),
+            });
+            (self.of(Some(curve)), caption)
+        });
+        let errors = series.children_named(CHART, "error-indicator").map(|e| {
+            let along_x = e.attr(CHART, "dimension") == Some("x");
+            (along_x, self.of(Some(e)))
+        });
+        // Each point, for as many as it is repeated.
+        let mut points = Vec::new();
+        for point in series.children_named(CHART, "data-point") {
+            let repeated = point.attr(CHART, "repeated");
+            let count = repeated.and_then(|n| n.parse().ok()).unwrap_or(1);
+            let left = values.saturating_sub(points.len());
+            points.extend(std::iter::repeat_n(self.of(Some(point)), left.min(count)));
+        }
+        SeriesLook {
+            series: self.of(Some(series)),
+            second_axis: series.attr(CHART, "attached-axis") == Some("secondary-y"),
+            trend,
+            errors: errors.take(2).collect(),
+            points,
+        }
+    }
+}
+
+/// The `style:chart-properties` of a style that are read.
+fn chart_properties(style: &Element) -> Vec<(&'static str, String)> {
+    let own = style.child(STYLE, "chart-properties");
+    let read = |own: &Element| {
+        let value = |name: &&'static str| {
+            let (prefix, local) = name.split_once(':')?;
+            let space = if prefix == "style" { STYLE } else { CHART };
+            Some((*name, own.attr(space, local)?.to_owned()))
+        };
+        PROPERTIES.iter().filter_map(value).collect()
+    };
+    own.map(read).unwrap_or_default()
+}
+
+/// The color of a series or of a point: that of its fill, or of its line.
+fn color_of(look: &ChartLook) -> Option<Color> {
+    let graphic = &look.properties.graphic;
+    graphic.fill_color.or(graphic.stroke_color)
+}
+
+/// Reads the `content.xml` of a chart object, with its `styles.xml` when it
+/// has one.
+pub(crate) fn read_chart(
+    content: &str,
+    styles: Option<&str>,
+) -> Result<Option<ChartDocument>, OdfError> {
     let root = parse(content)?;
     let Some(chart) = root
         .child(OFFICE, "body")
@@ -395,89 +575,112 @@ pub(crate) fn read_chart(content: &str) -> Result<Option<ChartDocument>, OdfErro
     else {
         return Ok(None);
     };
-    // The properties of the styles that the chart names.
-    let styles = root.child(OFFICE, "automatic-styles");
-    let style = |name: Option<&str>| -> Option<&Element> {
-        let name = name?;
-        styles?
-            .children_named(STYLE, "style")
-            .find(|s| s.attr(STYLE, "name") == Some(name))
-    };
+    let styles = styles.and_then(|styles| parse(styles).ok());
+    let read = Looks::new(&root, styles.as_ref());
     let class = |c: Option<&str>| c.map(|c| c.rsplit(':').next().unwrap_or(c).to_owned());
+    let legend = chart.child(CHART, "legend");
     let mut out = ChartDocument {
         class: class(chart.attr(CHART, "class")).unwrap_or_else(|| "bar".into()),
         width: chart.attr(SVG, "width").and_then(Length::parse),
         height: chart.attr(SVG, "height").and_then(Length::parse),
         title: title(chart.child(CHART, "title")),
-        legend: chart
-            .child(CHART, "legend")
-            .map(|l| l.attr(CHART, "legend-position").unwrap_or("end").to_owned()),
+        legend: legend.map(|l| l.attr(CHART, "legend-position").unwrap_or("end").to_owned()),
         ..ChartDocument::default()
     };
+    let place = |name| legend?.attr(SVG, name).and_then(Length::parse);
+    let mut looks = ChartLooks {
+        chart: (*read.of(Some(chart))).clone(),
+        title: (*read.of(chart.child(CHART, "title"))).clone(),
+        legend: (*read.of(legend)).clone(),
+        legend_at: place("x").zip(place("y")),
+        ..ChartLooks::default()
+    };
+    let own = root.child(OFFICE, "automatic-styles");
+    let common = styles.as_ref().and_then(|e| e.child(OFFICE, "styles"));
+    for e in own.into_iter().chain(common).flat_map(Element::elements) {
+        if let Some(number) = crate::data_style::read(e) {
+            looks.numbers.push(number);
+        } else if let Some(dash) = crate::draw::stroke_dash(e) {
+            looks.dashes.push(dash);
+        } else if let Some(gradient) = crate::draw::gradient(e) {
+            looks.gradients.push(gradient);
+        }
+    }
     let Some(plot) = chart.child(CHART, "plot-area") else {
+        out.looks = Some(looks);
         return Ok(Some(out));
     };
-    if let Some(props) =
-        style(plot.attr(CHART, "style-name")).and_then(|s| s.child(STYLE, "chart-properties"))
-    {
-        let flag = |name| props.attr(CHART, name) == Some("true");
-        out.horizontal = flag("vertical");
-        out.stacked = flag("stacked");
-        out.percentage = flag("percentage");
-        out.three_d = flag("three-dimensional");
-        out.cylinder = props.attr(CHART, "solid-type") == Some("cylinder");
-    }
-    out.three_d |=
-        plot.attr(DR3D_NS, "projection").is_some() || plot.child(DR3D_NS, "light").is_some();
+    let own = read.of(Some(plot));
+    let flag = |name| own.property(name) == Some("true");
+    out.horizontal = flag("chart:vertical");
+    out.stacked = flag("chart:stacked");
+    out.percentage = flag("chart:percentage");
+    out.three_d = flag("chart:three-dimensional")
+        || plot.attr(DR3D_NS, "projection").is_some()
+        || plot.child(DR3D_NS, "light").is_some();
+    out.cylinder = own.property("chart:solid-type") == Some("cylinder");
+    let others = own
+        .chart
+        .iter()
+        .filter(|(name, _)| !OF_CHART.contains(name));
+    looks.plot = others.cloned().collect();
+    looks.wall = (*read.of(plot.child(CHART, "wall"))).clone();
     let table = chart.child(TABLE, "table");
     let grid = table.map(grid).unwrap_or_default();
+    let mut values_axis = false;
     for axis in plot.children_named(CHART, "axis") {
         let dimension = axis.attr(CHART, "dimension");
+        let second = axis
+            .attr(CHART, "name")
+            .is_some_and(|name| name.starts_with("secondary"));
         let t = title(axis.child(CHART, "title"));
-        if dimension == Some("x") {
+        if dimension == Some("x") && !second {
             out.x_title = t;
+            looks.x = read.axis(axis);
             if let Some(categories) = axis
                 .child(CHART, "categories")
                 .and_then(|c| c.attr(TABLE, "cell-range-address"))
             {
                 out.categories = range_values(categories, &grid, usize::MAX, text_of);
             }
-        } else if dimension == Some("y") && out.y_title.is_none() {
+        } else if dimension == Some("y") && !second && !values_axis {
+            values_axis = true;
             out.y_title = t;
+            looks.y = read.axis(axis);
+        } else if dimension == Some("y") && looks.y2.is_none() {
+            looks.y2 = Some((read.axis(axis), t));
         }
     }
-    for series in plot.children_named(CHART, "series") {
-        let values: Vec<Option<f64>> = series
-            .attr(CHART, "values-cell-range-address")
-            .map(|a| range_values(a, &grid, usize::MAX, number_of))
-            .unwrap_or_default();
+    let bubbles = out.class == "bubble";
+    // The values along x of the first series are those of the series that
+    // have none.
+    let mut shared_x: Option<&str> = None;
+    for series in plot.children_named(CHART, "series").take(MAX_SERIES) {
+        let numbers =
+            |address: Option<&str>| address.map(|a| range_values(a, &grid, usize::MAX, number_of));
+        let values = numbers(series.attr(CHART, "values-cell-range-address")).unwrap_or_default();
         let name = series
             .attr(CHART, "label-cell-address")
             .and_then(|a| range_values(a, &grid, 1, text_of).into_iter().next())
             .unwrap_or_default();
-        let x_values = series
-            .child(CHART, "domain")
-            .and_then(|d| d.attr(TABLE, "cell-range-address"))
-            .map(|a| range_values(a, &grid, usize::MAX, number_of));
+        let mut domains = series
+            .children_named(CHART, "domain")
+            .filter_map(|d| d.attr(TABLE, "cell-range-address"));
+        // The domains of a bubble chart are its values along y and then
+        // along x, and its values are the sizes.
+        let y = bubbles.then(|| domains.next()).flatten();
+        let x = domains.next();
+        shared_x = shared_x.or(x);
+        let x_values = numbers(x.or(shared_x));
+        let (values, sizes) = match numbers(y) {
+            Some(y) => (y, Some(values)),
+            None => (values, None),
+        };
+        let look = read.series(series, values.len());
         // LibreOffice keeps the solid type on each series as well.
-        let own = style(series.attr(CHART, "style-name"));
-        if own
-            .and_then(|s| s.child(STYLE, "chart-properties"))
-            .and_then(|p| p.attr(CHART, "solid-type"))
-            == Some("cylinder")
-        {
-            out.cylinder = true;
-        }
-        let color = fill_of(own);
-        // The colors of the points, each for as many as it is repeated.
-        let mut points = Vec::new();
-        for point in series.children_named(CHART, "data-point") {
-            let repeated = point.attr(CHART, "repeated");
-            let count = repeated.and_then(|n| n.parse().ok()).unwrap_or(1);
-            let left = values.len().saturating_sub(points.len());
-            let color = fill_of(style(point.attr(CHART, "style-name")));
-            points.extend(std::iter::repeat_n(color, left.min(count)));
-        }
+        out.cylinder |= look.series.property("chart:solid-type") == Some("cylinder");
+        // The colors of the points, when one has its own.
+        let mut points: Vec<_> = look.points.iter().map(|look| color_of(look)).collect();
         if points.iter().all(Option::is_none) {
             points.clear();
         }
@@ -486,15 +689,25 @@ pub(crate) fn read_chart(content: &str) -> Result<Option<ChartDocument>, OdfErro
             class: class(series.attr(CHART, "class")).filter(|c| *c != out.class),
             values,
             x_values,
-            color,
+            sizes,
+            color: color_of(&look.series),
             points,
-            look: None,
+            look: Some(look),
         });
     }
+    // The chart has a value of each series for each category.
+    let rows = out.series.iter().map(|series| series.values.len());
+    let rows = rows.max().unwrap_or(0).max(out.categories.len());
+    let kept = take_series(rows, out.series.iter().map(|series| series.values.len()));
+    out.series.truncate(kept);
     // Charts with no ranges keep their data in the order of the table:
     // names in the first row, categories in the first column.
     if out.series.is_empty() && grid.len() > 1 {
         let columns = grid.iter().map(Vec::len).max().unwrap_or(0);
+        let columns = 1 + take_series(
+            grid.len(),
+            std::iter::repeat_n(0, columns.saturating_sub(1)),
+        );
         out.categories = grid
             .iter()
             .skip(1)
@@ -510,7 +723,25 @@ pub(crate) fn read_chart(content: &str) -> Result<Option<ChartDocument>, OdfErro
             });
         }
     }
+    out.looks = Some(looks);
     Ok(Some(out))
+}
+
+/// How many series of a length the charts of the document may still have,
+/// given how many values of each were read, which `range_values` counted.
+fn take_series(rows: usize, read: impl Iterator<Item = usize>) -> usize {
+    let most = budget::chart_values_left();
+    let mut left = most;
+    let mut taken = 0;
+    for read in read {
+        let Some(rest) = left.checked_sub(rows.saturating_sub(read)) else {
+            break;
+        };
+        left = rest;
+        taken += 1;
+    }
+    budget::spend_chart_values(most - left, 0);
+    taken
 }
 
 const DR3D_NS: &str = "urn:oasis:names:tc:opendocument:xmlns:dr3d:1.0";
@@ -599,9 +830,9 @@ fn fonts(chart: &ChartDocument) -> BTreeSet<&str> {
             .trend
             .iter()
             .filter_map(|(_, caption)| caption.as_ref());
-        std::iter::once(&look.series)
-            .chain(caption.map(|caption| &caption.look))
-            .chain(&look.points)
+        std::iter::once(&*look.series)
+            .chain(caption.map(|caption| &*caption.look))
+            .chain(look.points.iter().map(|point| &**point))
     });
     looks
         .chain(series)
@@ -935,6 +1166,17 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
 mod tests {
     use super::*;
 
+    /// A chart written and read, without its looks.
+    fn read_again(chart: &ChartDocument) -> ChartDocument {
+        let (content, styles) = write_chart(chart);
+        let mut read = read_chart(&content, Some(&styles)).unwrap().unwrap();
+        read.looks = None;
+        for series in &mut read.series {
+            series.look = None;
+        }
+        read
+    }
+
     #[test]
     fn charts_survive_the_trip() {
         let chart = ChartDocument {
@@ -960,10 +1202,54 @@ mod tests {
             ],
             ..ChartDocument::default()
         };
-        let (content, _) = write_chart(&chart);
-        assert_eq!(read_chart(&content).unwrap().unwrap(), chart);
+        assert_eq!(read_again(&chart), chart);
         assert_eq!(column_name(27), "AB");
         assert_eq!(cell_ref("$AB$3"), Some((27, 2)));
+    }
+
+    #[test]
+    fn b_355_the_look_of_a_chart_is_read_from_both_its_streams() {
+        // As LibreOffice writes it: what is as usual is left out, a dash and a
+        // style have their places in styles.xml, and one point stands for
+        // several.
+        let root = format!(
+            r#"xmlns:office="{OFFICE}" xmlns:chart="{CHART}" xmlns:style="{STYLE}" xmlns:draw="{DRAW}" xmlns:svg="{SVG}" xmlns:table="{TABLE}""#
+        );
+        let styles = format!(
+            r#"<office:document-styles {root}><office:styles><draw:stroke-dash draw:name="Fine" draw:dots1="1" draw:dots1-length="100%"/></office:styles></office:document-styles>"#
+        );
+        let content = format!(
+            r##"<office:document-content {root}><office:automatic-styles><style:style style:name="ch1" style:family="chart"><style:chart-properties chart:symbol-type="automatic"/></style:style><style:style style:name="ch2" style:family="chart"><style:chart-properties chart:link-data-style-to-source="true"/><style:graphic-properties draw:stroke="dash" draw:stroke-dash="Fine" svg:stroke-width="2pt" svg:stroke-color="#ff0000"/></style:style><style:style style:name="ch3" style:family="chart"><style:graphic-properties draw:fill-color="#00ff00"/></style:style></office:automatic-styles><office:body><office:chart><chart:chart chart:class="chart:bubble"><chart:plot-area chart:style-name="ch1"><chart:series chart:style-name="ch2" chart:values-cell-range-address="local-table.$C$1:.$C$3"><chart:domain table:cell-range-address="local-table.$B$1:.$B$3"/><chart:domain table:cell-range-address="local-table.$A$1:.$A$3"/><chart:data-point chart:repeated="2"/><chart:data-point chart:style-name="ch3" chart:repeated="9"/></chart:series></chart:plot-area><table:table table:name="local-table">{}</table:table></chart:chart></office:chart></office:body></office:document-content>"##,
+            [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+                .map(|row| {
+                    let cell = |n| {
+                        format!(
+                            r#"<table:table-cell office:value-type="float" office:value="{n}"/>"#
+                        )
+                    };
+                    format!(
+                        "<table:table-row>{}</table:table-row>",
+                        row.map(cell).concat()
+                    )
+                })
+                .concat()
+        );
+        let chart = read_chart(&content, Some(&styles)).unwrap().unwrap();
+        let looks = chart.looks.as_ref().unwrap();
+        assert_eq!(looks.dashes[0].name, "Fine");
+        assert_eq!(looks.plot, [("chart:symbol-type", "automatic".to_owned())]);
+        let series = &chart.series[0];
+        let numbers = |of: [f64; 3]| of.map(Some).to_vec();
+        assert_eq!(series.x_values, Some(numbers([1.0, 2.0, 3.0])));
+        assert_eq!(series.values, numbers([4.0, 5.0, 6.0]));
+        assert_eq!(series.sizes, Some(numbers([7.0, 8.0, 9.0])));
+        let look = series.look.as_ref().unwrap();
+        let linked = look.series.property("chart:link-data-style-to-source");
+        assert_eq!(linked, Some("true"));
+        let line = &look.series.properties.graphic;
+        assert_eq!(line.stroke_dash.as_deref(), Some("Fine"));
+        assert_eq!(look.points.len(), 3);
+        assert_eq!(series.points, [None, None, Color::parse("#00ff00")]);
     }
 
     #[test]
@@ -971,7 +1257,7 @@ mod tests {
         let content = format!(
             r#"<office:document-content xmlns:office="{OFFICE}" xmlns:chart="{CHART}" xmlns:style="{STYLE}"><office:automatic-styles><style:style style:name="ch3" style:family="chart"><style:chart-properties chart:solid-type="cylinder"/></style:style></office:automatic-styles><office:body><office:chart><chart:chart chart:class="chart:bar"><chart:plot-area><chart:series chart:style-name="ch3"/></chart:plot-area></chart:chart></office:chart></office:body></office:document-content>"#
         );
-        assert!(read_chart(&content).unwrap().unwrap().cylinder);
+        assert!(read_chart(&content, None).unwrap().unwrap().cylinder);
         // Written by Desk, on the plot area of a 3D chart, and read back.
         let chart = ChartDocument {
             class: "bar".into(),
@@ -981,7 +1267,7 @@ mod tests {
         };
         let (content, _) = write_chart(&chart);
         assert!(content.contains(r#"chart:solid-type="cylinder""#));
-        assert_eq!(read_chart(&content).unwrap().unwrap(), chart);
+        assert_eq!(read_again(&chart), chart);
     }
 
     /// The content of a chart with one series over `rows`, whose data
@@ -1005,7 +1291,7 @@ mod tests {
         // RV, batch 1).
         let header = row(1, 0.0);
         let content = chart_with("4", &format!("{header}{}{}", row(2, 1.0), row(1, 2.0)));
-        let chart = read_chart(&content).unwrap().unwrap();
+        let chart = read_chart(&content, None).unwrap().unwrap();
         assert_eq!(chart.series[0].values, [Some(1.0), Some(1.0), Some(2.0)]);
     }
 
@@ -1016,7 +1302,7 @@ mod tests {
         // million cells from a few hundred bytes.
         let wide = r#"<table:table-row table:number-rows-repeated="10000"><table:table-cell table:number-columns-repeated="1024" office:value-type="float" office:value="1"/></table:table-row>"#;
         let content = chart_with("1048576", wide);
-        let chart = read_chart(&content).unwrap().unwrap();
+        let chart = read_chart(&content, None).unwrap().unwrap();
         assert!(chart.series[0].values.len() <= budget::MAX_CHART_CELLS);
         let grid = vec![vec![Datum::Empty; 3]; 2];
         assert_eq!(range("$A$1:$AMJ$1048576", &grid, 10).len(), 6);
@@ -1030,8 +1316,8 @@ mod tests {
         let wide = r#"<table:table-row table:number-rows-repeated="10000"><table:table-cell table:number-columns-repeated="1024" office:value-type="float" office:value="1"/></table:table-row>"#;
         let content = chart_with("10000", wide);
         budget::start_document();
-        let first = read_chart(&content).unwrap().unwrap();
-        let second = read_chart(&content).unwrap().unwrap();
+        let first = read_chart(&content, None).unwrap().unwrap();
+        let second = read_chart(&content, None).unwrap().unwrap();
         assert!(!first.series[0].values.is_empty());
         assert!(second.series[0].values.len() <= 1);
     }
@@ -1056,9 +1342,54 @@ mod tests {
             r#"<office:document-content xmlns:office="{OFFICE}" xmlns:chart="{CHART}" xmlns:table="{TABLE}" xmlns:text="{TEXT}"><office:body><office:chart><chart:chart chart:class="chart:bar"><chart:plot-area>{series}</chart:plot-area><table:table table:name="local-table">{table}</table:table></chart:chart></office:chart></office:body></office:document-content>"#
         );
         budget::start_document();
-        let chart = read_chart(&content).unwrap().unwrap();
+        let chart = read_chart(&content, None).unwrap().unwrap();
         assert_eq!(chart.series.len(), 700);
         assert!(chart.series.iter().all(|s| s.values.len() == 1000));
+    }
+
+    #[test]
+    fn the_values_read_are_counted_once() {
+        // The values of the ranges were paid when read and again when the
+        // series were counted, so that a chart within the limit lost series.
+        let table = r#"<table:table-row table:number-rows-repeated="10000"><table:table-cell office:value-type="float" office:value="1"/></table:table-row>"#;
+        let series =
+            r#"<chart:series chart:values-cell-range-address="local-table.$A$1:.$A$10000"/>"#
+                .repeat(600);
+        let content = format!(
+            r#"<office:document-content xmlns:office="{OFFICE}" xmlns:chart="{CHART}" xmlns:table="{TABLE}" xmlns:text="{TEXT}"><office:body><office:chart><chart:chart chart:class="chart:bar"><chart:plot-area>{series}</chart:plot-area><table:table table:name="local-table">{table}</table:table></chart:chart></office:chart></office:body></office:document-content>"#
+        );
+        budget::start_document();
+        let chart = read_chart(&content, None).unwrap().unwrap();
+        assert_eq!(chart.series.len(), 600);
+        assert_eq!(
+            budget::chart_values_left(),
+            budget::MAX_CHART_VALUES - 600 * 10_000
+        );
+    }
+
+    #[test]
+    fn a_chart_of_few_values_does_not_grow() {
+        // Each series has a value for each category once the chart opens, so
+        // that a long one made as many of all the empty ones.
+        let long = r#"<table:table-row table:number-rows-repeated="10000"><table:table-cell office:value-type="float" office:value="1"/></table:table-row>"#;
+        let wide = r#"<table:table-row><table:table-cell table:number-columns-repeated="1024" office:value-type="float" office:value="1"/></table:table-row>"#;
+        let ranges = format!(
+            r#"<chart:series chart:values-cell-range-address="local-table.$A$1:.$A$10000"/>{}"#,
+            "<chart:series/>".repeat(2000)
+        );
+        for (series, rows) in [
+            (ranges, long.to_owned()),
+            (String::new(), format!("{wide}{long}")),
+        ] {
+            let content = format!(
+                r#"<office:document-content xmlns:office="{OFFICE}" xmlns:chart="{CHART}" xmlns:table="{TABLE}" xmlns:text="{TEXT}"><office:body><office:chart><chart:chart chart:class="chart:bar"><chart:plot-area>{series}</chart:plot-area><table:table table:name="local-table">{rows}</table:table></chart:chart></office:chart></office:body></office:document-content>"#
+            );
+            budget::start_document();
+            let chart = read_chart(&content, None).unwrap().unwrap();
+            let longest = chart.series.iter().map(|s| s.values.len()).max().unwrap();
+            assert!(longest >= 9_999, "{longest}");
+            assert!(chart.series.len() * longest <= budget::MAX_CHART_VALUES);
+        }
     }
 
     #[test]
@@ -1076,7 +1407,7 @@ mod tests {
         );
         let row = r#"<table:table-row><table:table-cell table:number-columns-repeated="3"><text:p>xxxxxxxxxx</text:p></table:table-cell><table:table-cell office:value-type="float" office:value="5"/></table:table-row>"#;
         let content = chart_with("1", row).replace("$B$2:.$B$1", "$B$1:.$B$1");
-        let chart = read_chart(&content).unwrap().unwrap();
+        let chart = read_chart(&content, None).unwrap().unwrap();
         assert_eq!(chart.series[0].values, [None]);
     }
 }
