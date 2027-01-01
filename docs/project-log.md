@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Draw the charts of the mockups as they were built (#730)
+
+##### What this changes
+
+The pictures of phase C5 wait for the approval of the maker. While the charts were built, some points changed. The scripts that draw the mockups now have them.
+
+- The menu of a chart has the order of the menu of the other objects.
+- The letters of a chart have one color, and no fill.
+- The legend has two square handles, and each label two round ones.
+- A pane with three tabs is as wide as D-080 says.
+- The format of the numbers has the row Custom Formats.
+- The styles have a third page, for those that a person makes, and the dialog of a new style counts the series.
+- The shadow of one series or line is a switch.
+- The panel of the data numbers its empty rows too.
+
+##### Inventory rows and decisions
+
+- None. B-272 holds the approval.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- The 93 pictures were drawn again. Those of the panes, the menus, the panel of the data and the dialog were looked at.
+- The checks of the kit pass.
+
+##### Risk of merging
+
+- None. No file of the apps changes, and no picture in docs/mockups.
+
+##### Left undone
+
+- The pictures are stored when the maker approves them (B-272).
+
+##### Records updated
+
+- None.
+
 #### Fix what the audits of phases C4 and C5 found (#729)
 
 ##### What this changes
