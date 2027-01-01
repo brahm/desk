@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Drag a fill of Chart Colors onto one series of a chart (GRF-11, T126) (#714)
 * Choose the error bars and the lines of a chart with a click (T124, T125) (#713)
 * Choose the labels of a chart with a click (T121, GRF-08) (#712)
 * Choose the title or the legend of a chart with a click (T121, GRF-07) (#711)
