@@ -4350,6 +4350,41 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Open Word files of many parts in time in proportion (#739)
+
+##### What this changes
+
+Reading a Word file looked every style, note, comment and change up by a walk over all of them. A file of thousands of them took seconds. The reader and the writer now find them by identifier.
+
+The reader followed the answers of a comment by calling itself, and a chain of thousands used up the stack. It walks the chain in a loop now. The reader of ODF does the same, and comments that answer each other in a circle form one thread.
+
+##### Inventory rows and decisions
+
+- B-267 closes.
+- S-043 of the security register is fixed.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A test with thousands of parts takes 96 ms, against 5.66 s with the old code.
+- A test with a chain of 30,000 answers closed the program with the old code, and passes.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. The tests of the Word files of the corpus give what they gave.
+
+##### Left undone
+
+- Nothing.
+
+##### Records updated
+
+- The backlog and the security register.
+
 #### Convert the shapes and pictures of Office in modules of their own (#738)
 
 ##### What this changes

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Open Word files of many parts in time in proportion (#739)
 * Convert the shapes and pictures of Office in modules of their own (#738)
 * Use the crates already present for base64 and LZW (#737)
 * Read the tables of a mail merge in the filters (#736)
