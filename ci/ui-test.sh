@@ -51,7 +51,9 @@ if [[ $# -gt 0 ]]; then
     tests=$(printf 'tests/ui/%s.py ' "$@")
 fi
 
-xvfb-run --auto-servernum --server-args='-screen 0 1280x900x24' \
+# Without -noreset the server forgets the letters that a test put on the
+# keyboard when its last client leaves, before the app starts.
+xvfb-run --auto-servernum --server-args='-screen 0 1280x900x24 -noreset' \
     dbus-run-session -- bash -c "
         '$launcher' --launch-immediately &
         sleep 1

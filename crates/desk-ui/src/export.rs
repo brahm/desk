@@ -525,7 +525,7 @@ fn placed_object(
 /// The picture of an object, at twice the pixels of its points, as large
 /// as 4096 pixels on its longer side, for the pictures that a Word
 /// document shows in place of what it cannot hold.
-fn object_png(
+pub(crate) fn object_png(
     painter: &mut desk_render::Painter,
     list: &desk_render::DisplayList,
 ) -> Option<Vec<u8>> {

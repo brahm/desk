@@ -226,10 +226,10 @@ NS-0193	Format	Sheet > Hide the sheet	-	In	NXVI-08 T041	added	T1	-	planned	rule	
 NS-0194	Format	Sheet > Unhide (submenu with the hidden sheets)	-	In	NXVI-08 T041	added	T1	-	planned	rule	-	-
 NS-0195	Format	Chart > Chart Type (the 26 kinds)	-	In	NGRF-10 T116	mapped	C5	Chart tab > Chart Type	moved	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
 NS-0196	Format	Chart > Edit Chart Data…	Shift-Cmd-D	In	NGRF-04 NGRF-05 T117	mapped	C5	Edit Chart Data, in the context menu of a chart and in Search Commands	by decision	test	-	Shift+Ctrl+D duplicates the document in Desk (D-022, D-268)
-NS-0197	Format	Chart > Show Title, Show Legend, Show Border	-	In	NGRF-11 T121 T131	mapped	C5	-	planned	rule	-	-
-NS-0198	Format	Chart > Show Y Axis Name, Show Y Axis Labels, Show Y2 Axis Name, Show Y2 Axis Labels	-	In	NGRF-13 NGRF-18 T121	mapped	C5	-	planned	rule	-	-
-NS-0199	Format	Chart > Show X Axis Name, Show X Axis Labels	-	In	NGRF-13 T121	mapped	C5	-	planned	rule	-	-
-NS-0200	Format	Chart > Show Series Names, Show Series Value Labels	-	In	NGRF-14 NGRF-17 T122	mapped	C5	-	planned	rule	-	-
+NS-0197	Format	Chart > Show Title, Show Legend, Show Border	-	In	NGRF-11 T121 T131	mapped	C5	Context menu of a chart, Search Commands and Chart tab	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands)
+NS-0198	Format	Chart > Show Y Axis Name, Show Y Axis Labels, Show Y2 Axis Name, Show Y2 Axis Labels	-	In	NGRF-13 NGRF-18 T121	mapped	C5	Search Commands and Axis tab	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands). Off but in a 2-axis chart
+NS-0199	Format	Chart > Show X Axis Name, Show X Axis Labels	-	In	NGRF-13 T121	mapped	C5	Search Commands and Axis tab	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands)
+NS-0200	Format	Chart > Show Series Names, Show Series Value Labels	-	In	NGRF-14 NGRF-17 T122	mapped	C5	Search Commands and Axis tab; Search Commands and Series tab > Value Labels	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands)
 NS-0201	Format	Shapes and Lines > Make Editable	-	In	NOBJ-10 T161	mapped	C2	Arrange > Make Editable, in the context menu and in Search Commands	same	test	-	B-124-shapes-and-lines AC-30
 NS-0202	Format	Shapes and Lines > Reset Text and Object Handles	-	In	NOBJ-10 T160	mapped	C2	Search Commands > Reset Text and Object Handles	same	test	-	B-168 AC-11 and VMI-04
 NS-0203	Format	Shapes and Lines > Break Apart	-	In	NXVI-72 T160	added	C2	Context menu of objects and Search Commands > Break Apart	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
@@ -333,7 +333,7 @@ NS-0300	Menus: a chart	Insert: as with nothing selected, with Equation… inacti
 NS-0301	Menus: a chart	Table: Select alone; Organize: the three Show Options items	-	In	NGNM-10 T001	mapped	C1	The commands of tables are off	same	test	-	b261_the_menus_of_a_sheet_and_a_slide_turn_on_and_off_as_iwork_does. Select and the Show Options items have rows of their own (C4, T3)
 NS-0302	Menus: a chart	Arrange: Send Backward, Send to Back, Align Objects, Distribute Objects and Lock are active; Flip, Unlock, Group and Ungroup are not, nor Bring Forward for the object in front	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9, B-124 AC-11
 NS-0303	Menus: a chart	Format: Copy Style is active, Paste Style is not	-	In	NEST-04 T069	mapped	C4	The same rules of the commands	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
-NS-0304	Menus: a chart	Format > Chart: Chart Type; Edit Chart Data…; Show Title; Hide Legend; Show Border; the items of the Y, Y2 and X axes; Show Series Names; Show Series Value Labels	-	In	NGRF-11 NGRF-13 T121	mapped	C5	-	planned	rule	-	The items of the Y2 axis are inactive but in a 2-axis chart
+NS-0304	Menus: a chart	Format > Chart: Chart Type; Edit Chart Data…; Show Title; Hide Legend; Show Border; the items of the Y, Y2 and X axes; Show Series Names; Show Series Value Labels	-	In	NGRF-11 NGRF-13 T121	mapped	C5	Search Commands, and the tabs Chart, Axis and Series	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands). Off but in a 2-axis chart
 NS-0305	Menus: a shape	Arrange: Send Backward, Send to Back, Align Objects, Distribute Objects, Flip Horizontally, Flip Vertically and Lock are active	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9, B-124 AC-11
 NS-0306	Menus: a shape	Format > Font: all its items are active	-	In	NOBJ-03 T133	mapped	C3	The commands of the letters are on	same	test	-	B-125-text-panes AC-82: b125_the_menus_of_the_text_of_a_shape_turn_on_and_off_as_numbers_does
 NS-0307	Menus: a shape	Format > Text: the four alignments and Increase Indent Level are active; Auto-Align Table Cell is not	-	In	NOBJ-03 T140	mapped	C3	The same	same	test	-	B-125-text-panes AC-82: b125_the_menus_of_the_text_of_a_shape_turn_on_and_off_as_numbers_does
@@ -1216,8 +1216,8 @@ NS-1161	Context menu: sheet	The menu of Desk Tables for a tab: Move Left, Move R
 NS-1162	Context menu: chart	Edit Chart Data…	-	In	NGRF-04 NGRF-05 T117	mapped	C5	Context menu of a chart > Edit Chart Data	same	test	-	chart_references_test.rs
 NS-1163	Context menu: chart	Bring to Front, Send to Back; Align Objects; Distribute Objects	-	In	NOBJ-12 T171 T172	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
 NS-1164	Context menu: chart	Cut, Copy, Paste, Duplicate, Lock	-	In	NGRF-08 NOBJ-12 T172	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
-NS-1165	Context menu: chart	Copy as PDF, which pastes as an image	-	In	NXVI-57 T117	added	C5	-	planned	rule	-	-
-NS-1166	Context menu: chart	Show Title, Hide Legend, Show Border	-	In	NGRF-11 T121 T131	mapped	C5	-	planned	rule	-	-
+NS-1165	Context menu: chart	Copy as PDF, which pastes as an image	-	In	NXVI-57 T117	added	C5	Context menu of a chart > Copy as PDF	same	test	-	chart_copies_test.rs runs it on a page, a sheet and a slide (C5-chart-commands)
+NS-1166	Context menu: chart	Show Title, Hide Legend, Show Border	-	In	NGRF-11 T121 T131	mapped	C5	Context menu of a chart	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands)
 NS-1167	Context menu: shape, text, image	Shape: Bring to Front, Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock	-	In	NOBJ-12 T172	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
 NS-1168	Context menu: shape, text, image	Shape: Add Link	-	In	NOBJ-06 T154	mapped	C3	Context menu > Add Link…	same	test	-	One item, and the kinds in the popover, as mockup 66 draws it
 NS-1169	Context menu: shape, text, image	Shape: Make Editable; Break Apart; Save to My Shapes	-	In	NOBJ-10 NXVI-72 NXVI-73 T160 T161	added	C2	Context menu > Arrange: Make Editable, Break Apart, Save to My Shapes…	same	test	-	B-168 AC-13

@@ -154,7 +154,7 @@ W139	pages	Done	W6	SF-46	Table	0	0	1	0	review	Not run on screen: PS-0239 Table >
 W140	pages	Done	done	SF-46	Table	19	0	4	0	review	Not run on screen: PS-0131 Chart > Interactive Column; PS-0132 Chart > Interactive Bar; PS-0133 Chart > Interactive Scatter; and 1 more.	B-133	Lock table
 W141	pages	Done	W4	SF-55	Chart	3	4	0	0	adjust	Differ or are absent: PS-2791 Chart Type (submenu, on); PS-2873 Chart Type (submenu, on); PS-3048 Chart Type (submenu, on); and 1 more.	B-123	Types
 W142	pages	Done	W4	SF-57	Chart	9	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	B-172	Data
-W143	pages	Done	W4	SF-56	Chart	67	16	5	0	adjust	Differ or are absent: PS-0244 Chart > Show Border; PS-0250 Chart > Show Series Names; PS-1125 Show Border (on); and 13 more.	B-123 B-133	Axes, labels, legends
+W143	pages	Done	W4	SF-56	Chart	88	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	B-172	Axes, labels, legends
 W144	pages	Done	W4	SF-56	Chart	0	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	B-172	Error bars and trendlines
 W145	pages	Done	W4	SF-56	Chart	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Rounded corners, 3D bevel, donut hole
 W146	pages	Done	W4	SF-56	Chart	8	0	0	0	review	The inventory asks for a second look: the target changed; the window changes (D-008).	B-172	3D scene (light, angle)
@@ -263,10 +263,10 @@ T111	numbers	Partial	T2	SF-67	Tables and Slides	0	0	0	1	review	No row of the sur
 T114	numbers	Done	C4	SF-53	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Use the editor as a calculator
 T115	numbers	Done	C4	SF-54	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Function help
 T116	numbers	Done	C5	SF-55	Chart	27	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Types
-T117	numbers	Done	C5	SF-57	Chart	15	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Insert and choose data
+T117	numbers	Done	C5	SF-57	Chart	16	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Insert and choose data
 T119	numbers	Done	C5	SF-57	Chart	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Many points (downsampling)
-T121	numbers	Started	C5	SF-56	Chart	20	0	0	10	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Title, legend, axes, gridlines, tick marks
-T122	numbers	Started	C5	SF-56	Chart	6	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Value labels
+T121	numbers	Started	C5	SF-56	Chart	25	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Title, legend, axes, gridlines, tick marks
+T122	numbers	Started	C5	SF-56	Chart	7	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Value labels
 T123	numbers	Done	C5	SF-56	Chart	1	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Summary labels on stacked charts
 T124	numbers	Started	C5	SF-56	Chart	4	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Error bars and trendlines
 T125	numbers	Done	C5	SF-56	Chart	1	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Reference lines (average, median, min, max, value)
@@ -275,7 +275,7 @@ T127	numbers	Done	C5	SF-56	Chart	5	0	0	1	reusable	Every row of the survey that c
 T128	numbers	Started	C5	SF-56	Chart	4	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Pie: explode wedges, shadows, rotate
 T129	numbers	Started	C5	SF-56	Chart	1	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	3D scene (depth, light, rotate)
 T130	numbers	Done	C5	SF-56	Chart	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Rounded corners, donut hole, radar grid
-T131	numbers	Started	C5	SF-56	Chart	5	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Chart border and background
+T131	numbers	Started	C5	SF-56	Chart	7	0	0	0	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Chart border and background
 T132	numbers	Done	C3	SF-21	Canvas	36	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text boxes and text in shapes
 T133	numbers	Done	C3	SF-34	Text	19	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Font, size, bold, italic, underline, strikethrough, outline, shadow
 T134	numbers	Done	C3	SF-35	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text color
@@ -417,8 +417,8 @@ S127	keynote	Done	C4	SF-52	Table	9	0	0	0	review	The inventory asks for a second 
 S128	keynote	Done	C4	SF-46	Table	6	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Table title, lock table, bidi direction
 S129	keynote	Done	C5	SF-55	Chart	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Types
 S130	keynote	Done	C5	SF-55	Chart	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Interactive chart
-S131	keynote	Done	C5	SF-57	Chart	12	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Data
-S132	keynote	Started	C5	SF-56	Chart	22	2	0	10	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-302	Axes, labels, legends, error bars, trendline
+S131	keynote	Done	C5	SF-57	Chart	13	0	0	1	review	The inventory asks for a second look: the window changes (D-008).	-	Data
+S132	keynote	Started	C5	SF-56	Chart	27	2	0	5	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-302	Axes, labels, legends, error bars, trendline
 S133	keynote	Done	C5	SF-56	Chart	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Chart styles
 S134	keynote	Started	C5	SF-56	Chart	1	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	3D scene (light, angle)
 S135	keynote	Partial	S3	SF-65	Slides	0	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Where it is set up

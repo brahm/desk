@@ -158,10 +158,34 @@ pub(crate) async fn clipboard_text(clipboard: &gdk::Clipboard) -> Option<String>
 /// largest the pages draw.
 const MAX_PASTED_PIXELS: i64 = 8192 * 8192;
 
-/// The picture of the bytes of a PNG or a JPEG, kept as they are, unless
+const PDF: &str = "application/pdf";
+
+/// The picture of the clipboard: read with a bound, refused by the size its
+/// header gives, and decoded once to check it away from the thread of the
+/// window.
+async fn checked_picture(
+    clipboard: &gdk::Clipboard,
+    media_type: &str,
+) -> Result<desk_model::Picture, String> {
+    let bytes = clipboard_bytes(clipboard, media_type).await?;
+    let picture = picture_of_image(&bytes, MAX_PASTED_PIXELS)?;
+    let checked = picture.clone();
+    let decoded =
+        gtk::gio::spawn_blocking(move || desk_render::picture_surface(&checked).is_some());
+    match decoded.await {
+        Ok(true) => Ok(picture),
+        _ => Err("cannot decode the picture".to_string()),
+    }
+}
+
+/// The picture of the bytes of a PNG, a JPEG or a PDF, kept as they are, unless
 /// its header gives it more than `most` pixels.
 fn picture_of_image(bytes: &[u8], most: i64) -> Result<desk_model::Picture, String> {
-    let picture = desk_model::Picture::from_bytes(bytes.to_vec()).ok_or("not a picture")?;
+    let picture = match bytes.starts_with(b"%PDF-") {
+        true => crate::bullet_pictures::read_picture(bytes.into()),
+        false => desk_model::Picture::from_bytes(bytes.to_vec()),
+    };
+    let picture = picture.ok_or("not a picture")?;
     if i64::from(picture.width()) * i64::from(picture.height()) > most {
         return Err("the picture is too large".to_string());
     }
@@ -346,7 +370,7 @@ impl TextEditor {
         if keep && self.paste_text_of_other_apps() {
             return;
         }
-        if self.paste_picture_of_other_programs() {
+        if self.paste_picture_alone() {
             return;
         }
         if keep && self.paste_formatted_text_of_other_programs() {
@@ -463,60 +487,57 @@ impl TextEditor {
     }
 
     /// Pastes the picture that another program put on the clipboard with
-    /// no text, in the line of the text at the cursor (TXT-04) or in the
-    /// selected cells (T082).
-    fn paste_picture_of_other_programs(&self) -> bool {
+    /// no text, or the PDF of a chart (B-304): in the line of the text at the
+    /// cursor (TXT-04), in the selected cells (T082), or on the page.
+    fn paste_picture_alone(&self) -> bool {
         let clipboard = self.view.area().clipboard();
         let formats = clipboard.formats();
-        if clipboard.is_local()
-            || !formats.contains_type(gdk::Texture::static_type())
+        // A picture copied in Desk is an object, but for Copy as PDF.
+        if clipboard.is_local() && !formats.contain_mime_type(PDF)
             || text_type(formats.mime_types().iter().map(|t| t.as_str())).is_some()
         {
             return false;
         }
-        // PNG or JPEG, which a document keeps as they are read: of other
+        // PDF, PNG or JPEG, which a document keeps as they are read: of other
         // kinds, some decoders make all the pixels before the size can be
         // checked (second review of RV batch 5).
-        let Some(media_type) = ["image/png", "image/jpeg"]
-            .into_iter()
-            .find(|t| formats.contain_mime_type(t))
-        else {
+        let mut media_types = vec![PDF, "image/png", "image/jpeg"];
+        media_types.retain(|t| formats.contain_mime_type(t));
+        if media_types.is_empty() {
             return false;
-        };
+        }
         let weak = self.downgrade();
         gtk::glib::spawn_future_local(async move {
-            // Read with a bound, refused by the size its header gives, and
-            // decoded once to check it away from the thread of the window.
-            let picture = match clipboard_bytes(&clipboard, media_type).await {
-                Ok(bytes) => match picture_of_image(&bytes, MAX_PASTED_PIXELS) {
+            for media_type in media_types {
+                let picture = checked_picture(&clipboard, media_type).await;
+                let Some(this) = weak.upgrade() else { return };
+                match picture {
                     Ok(picture) => {
-                        let checked = picture.clone();
-                        match gtk::gio::spawn_blocking(move || {
-                            desk_render::picture_surface(&checked).is_some()
-                        })
-                        .await
-                        {
-                            Ok(true) => Ok(picture),
-                            _ => Err("cannot decode the picture".to_string()),
-                        }
+                        this.put_pasted_picture(picture);
+                        return;
                     }
-                    Err(error) => Err(error),
-                },
-                Err(error) => Err(error),
-            };
-            let Some(this) = weak.upgrade() else { return };
-            match picture {
-                Ok(picture) if this.selected_cells().is_some() || this.types_in_cell() => {
-                    this.paste_picture_in_cells(picture);
+                    Err(error) => {
+                        gtk::glib::g_warning!("desk", "cannot paste the picture: {error}");
+                    }
                 }
-                Ok(picture) => this.insert_picture_in_line(picture),
-                Err(error) => {
-                    gtk::glib::g_warning!("desk", "cannot paste the picture: {error}");
-                    this.view.area().error_bell();
-                }
+            }
+            if let Some(this) = weak.upgrade() {
+                this.view.area().error_bell();
             }
         });
         true
+    }
+
+    fn put_pasted_picture(&self, picture: desk_model::Picture) {
+        if self.selected_cells().is_some() || self.types_in_cell() {
+            self.paste_picture_in_cells(picture);
+        } else if self.is_page_layout() && self.story().is_none() {
+            // A sheet, a slide and a page layout document have no text of
+            // their own.
+            self.insert_picture_at(picture, None);
+        } else {
+            self.insert_picture_in_line(picture);
+        }
     }
 
     /// Replaces the selection with text copied with its styles.

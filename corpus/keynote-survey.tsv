@@ -186,10 +186,10 @@ KS-0149	Format	Table > Merge Cells	Ctrl-Cmd-M	In	KTAB-06 S124	mapped	C4	Context 
 KS-0150	Format	Table > Unmerge Cells	Ctrl-Shift-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
 KS-0151	Format	Chart > Chart Type (the 26 kinds)	-	In	KGRF-01 KXVI-52 S129	added	C5	Chart tab > Chart Type	moved	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
 KS-0152	Format	Chart > Edit Chart Data…	Shift-Cmd-D	In	KGRF-01 S131	mapped	C5	Edit Chart Data, in the context menu of a chart and in Search Commands	by decision	test	-	Shift+Ctrl+D duplicates the document in Desk (D-022, D-266)
-KS-0153	Format	Chart > Show Title, Show Legend, Show Border	-	In	KGRF-03 KXVI-57 S132	added	C5	-	planned	rule	-	-
-KS-0154	Format	Chart > Show Y Axis Name, Show Y Axis Labels, Show Y2 Axis Name, Show Y2 Axis Labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
-KS-0155	Format	Chart > Show X Axis Name, Show X Axis Labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
-KS-0156	Format	Chart > Show Series Names, Show Series Value Labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
+KS-0153	Format	Chart > Show Title, Show Legend, Show Border	-	In	KGRF-03 KXVI-57 S132	added	C5	Context menu of a chart, Search Commands and Chart tab	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands)
+KS-0154	Format	Chart > Show Y Axis Name, Show Y Axis Labels, Show Y2 Axis Name, Show Y2 Axis Labels	-	In	KGRF-03 S132	mapped	C5	Search Commands and Axis tab	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands). Off but in a 2-axis chart
+KS-0155	Format	Chart > Show X Axis Name, Show X Axis Labels	-	In	KGRF-03 S132	mapped	C5	Search Commands and Axis tab	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands)
+KS-0156	Format	Chart > Show Series Names, Show Series Value Labels	-	In	KGRF-03 S132	mapped	C5	Search Commands and Axis tab; Search Commands and Series tab > Value Labels	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands)
 KS-0157	Format	Shapes and Lines > Make Editable	-	In	KOBJ-01 S102	mapped	C2	Arrange > Make Editable, in the context menu and in Search Commands	same	test	-	B-124-shapes-and-lines AC-30
 KS-0158	Format	Shapes and Lines > Make Motion Path from Shape	-	In	KXVI-63 S139	added	S3	-	planned	rule	-	Read in Portuguese on the screen (Criar Trajetória de Animação da Forma); the English name is that of the guide
 KS-0159	Format	Shapes and Lines > Reset Text and Object Handles	-	In	KTXT-06 S101	mapped	C2	Search Commands > Reset Text and Object Handles	same	test	-	B-168 AC-11 and VMI-04
@@ -831,8 +831,8 @@ KS-0794	Context menu: image gallery	The items of order, alignment and editing; A
 KS-0795	Context menu: movie	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object; Replace (submenu)	-	In	KOBJ-09 KOBJ-04 S114	mapped	C2	The same items, with Add Link and Replace Movie…	differs	test	B-302	B-124-media AC-22. Reapply Slide Layout to Object comes with the layouts of slides (S1)
 KS-0796	Context menu: chart	Edit Chart Data	-	In	KGRF-01 S131	mapped	C5	Context menu of a chart > Edit Chart Data	same	test	-	window.rs: b217_s131_w142_ac1_ac9_the_panel_chart_data_in_a_window
 KS-0797	Context menu: chart	The items of order, alignment and editing; Reapply Slide Layout to Object	-	In	KOBJ-04 S110 S132	mapped	C2 C5	Context menu of objects, with no Reapply Slide Layout to Object	differs	test	B-302	B-168 AC-13. The item comes with the layouts of slides, in S1
-KS-0798	Context menu: chart	Copy as PDF	-	In	KXVI-54 S131	added	C5	-	planned	rule	-	-
-KS-0799	Context menu: chart	Show Title, Show Legend, Show Border	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
+KS-0798	Context menu: chart	Copy as PDF	-	In	KXVI-54 S131	added	C5	Context menu of a chart > Copy as PDF	same	test	-	chart_copies_test.rs runs it on a page, a sheet and a slide (C5-chart-commands)
+KS-0799	Context menu: chart	Show Title, Show Legend, Show Border	-	In	KGRF-03 S132	mapped	C5	Context menu of a chart	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands)
 KS-0800	Context menu: table cell	Add Row Above, Add Row Below, Add Column Before, Add Column After	-	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 KS-0801	Context menu: table cell	Delete Row, Delete Column	-	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 KS-0802	Context menu: table cell	Merge Cells, Unmerge Cells	-	In	KTAB-06 S124	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)

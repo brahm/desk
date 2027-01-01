@@ -28,6 +28,7 @@ mod captured_pages;
 mod cell_fill;
 mod cell_format_pane;
 mod change_bubble;
+mod chart_commands;
 mod chart_data;
 mod chart_pane;
 mod chart_styles;
