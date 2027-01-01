@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Use the crates already present for base64 and LZW (#737)
+
+##### What this changes
+
+The library of 3D models and that of iWork had code of their own for base64, and the first one for the LZW of TIFF. They now use the crates base64 and weezl.
+
+The entries of an iWork package are read once for all its files. The export to EPUB keeps the ids of the bookmarks that it gave. A book of 10,000 bookmarks took 13 seconds in a debug build, and takes less than one.
+
+##### Inventory rows and decisions
+
+- B-213 closes.
+- B-214 moves from C6 to T5.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- The tests of the readers of TIFF, glTF and iWork, and that of the bookmarks of a book, pass.
+- `cargo deny` accepts the licences: weezl is MIT or Apache 2.0.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. The two decoders are those of widely used crates, one of which another dependency already brought.
+
+##### Left undone
+
+- The reader of TIFF stays, as the crate tiff reads no palette and no gray with transparency.
+- The cases of Numbers and Keynote in the test kit wait for phase T5 (B-214): no reader opens those documents before.
+
+##### Records updated
+
+- The backlog, the plan of the phase and the lock files.
+
 #### Read the tables of a mail merge in the filters (#736)
 
 ##### What this changes

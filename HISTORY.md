@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Use the crates already present for base64 and LZW (#737)
 * Read the tables of a mail merge in the filters (#736)
 * Split the objects of ODF by subject (#735)
 * Export a PDF with no empty page at its end (W173, SF-15) (#734)
