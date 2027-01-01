@@ -12,6 +12,7 @@ use gtk::{gio, glib};
 
 use super::DocumentWindow;
 use crate::chart_commands::PARTS;
+use crate::chart_types::ChartType;
 use crate::editing::{LooksOf, TextEditor};
 use crate::i18n::{n_, tr};
 use crate::rows;
@@ -113,6 +114,17 @@ impl DocumentWindow {
             });
             self.actions.add_action(&action);
         }
+        let action = gio::SimpleAction::new("chart-type", Some(glib::VariantTy::STRING));
+        let weak = Rc::downgrade(self);
+        action.connect_activate(move |_, parameter| {
+            let of = parameter.and_then(|p| p.str());
+            let of = of.and_then(ChartType::from_action);
+            let editor = weak.upgrade().and_then(|this| this.editor());
+            if let Some((of, editor)) = of.zip(editor) {
+                editor.give_chart_type(of);
+            }
+        });
+        self.actions.add_action(&action);
         let action = gio::SimpleAction::new("copy-as-pdf", None);
         let weak = Rc::downgrade(self);
         action.connect_activate(move |_, _| {
@@ -236,7 +248,15 @@ mod tests {
         found
     }
 
-    /// C5-chart-commands AC-1 to AC-6, in the window of each app. T121, S132,
+    /// How many types of chart the submenu Chart Type has.
+    fn kinds_in(menu: &gio::MenuModel) -> i32 {
+        let types = (0..menu.n_items()).find_map(|at| menu.item_link(at, "submenu"));
+        let types = types.expect("the submenu");
+        let forms = (0..types.n_items()).filter_map(|at| types.item_link(at, "section"));
+        forms.map(|form| form.n_items()).sum()
+    }
+
+    /// C5-chart-commands AC-1 to AC-6 and AC-10, in the window of each app. T121, S132,
     /// GRF-07 and GRF-10.
     #[test]
     fn t121_s132_the_commands_show_and_hide_the_parts_of_a_chart() {
@@ -293,6 +313,34 @@ mod tests {
                         editor.redo();
                     }
                 }
+
+                // Chart Type changes a chart, also with other objects
+                // selected (AC-10).
+                let id = editor.selected_objects()[0];
+                let before = editor.document();
+                let kind_of = |id| match &editor.document().objects().get(id).unwrap().kind {
+                    desk_model::ObjectKind::Chart(chart) => (chart.kind, chart.three_d),
+                    _ => unreachable!(),
+                };
+                editor.insert_shape(crate::editing::NewShape::TextBox);
+                editor.leave_story(None);
+                let boxed = editor.document().objects().iter().last().unwrap().id;
+                editor.select_objects(vec![boxed]);
+                window.apply_rules();
+                assert!(!window.actions.is_action_enabled("chart-type"), "{name}");
+                editor.select_objects(vec![boxed, id]);
+                window.apply_rules();
+                assert!(window.actions.is_action_enabled("chart-type"), "{name}");
+                let menu = crate::chart_commands::search_menu(None);
+                assert_eq!(kinds_in(menu.upcast_ref()), 26, "{name}");
+                let to = "bar-3d".to_variant();
+                window.actions.activate_action("chart-type", Some(&to));
+                assert_eq!(kind_of(id), (ChartKind::Bar, true), "{name}");
+                assert_eq!(editor.undo_name().as_deref(), Some("Chart Type"));
+                editor.undo();
+                editor.undo();
+                assert_eq!(editor.document(), before, "{name}");
+                editor.select_objects(vec![id]);
 
                 // Those of what a kind has.
                 let axes = ["chart-title", "chart-legend", "chart-value-labels"];

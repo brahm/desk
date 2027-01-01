@@ -336,6 +336,16 @@ pub fn new_charts(
 
 /// The Chart submenu of the Insert menu.
 pub fn menu() -> gio::Menu {
+    menu_for("insert-chart-kind")
+}
+
+/// The types that the charts selected can change into.
+pub(crate) fn change_menu() -> gio::Menu {
+    menu_for("chart-type")
+}
+
+/// Every type, each with an action of the window that takes it.
+fn menu_for(action: &str) -> gio::Menu {
     let menu = gio::Menu::new();
     for form in Form::ALL {
         let types = gio::Menu::new();
@@ -351,7 +361,7 @@ pub fn menu() -> gio::Menu {
             } else {
                 tr(name)
             };
-            let action = format!("win.insert-chart-kind('{id}{end}')");
+            let action = format!("win.{action}('{id}{end}')");
             types.append(Some(&label), Some(&action));
         }
         menu.append_section(Some(&form.name()), &types);

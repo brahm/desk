@@ -167,6 +167,8 @@ fn show_labels(chart: &mut Chart, axis: Option<AxisId>, on: bool) {
 /// The commands on a chart that no other menu of Search Commands has.
 pub(crate) fn search_menu(chart: Option<&Chart>) -> gio::Menu {
     let menu = menu(chart, &PARTS);
+    let types = crate::chart_types::change_menu();
+    menu.append_submenu(Some(&commands::label("win.chart-type")), &types);
     menu.append_item(&commands::item("win.copy-as-pdf"));
     menu
 }

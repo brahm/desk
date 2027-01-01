@@ -342,6 +342,8 @@ pub enum When {
     ChartData,
     /// One chart and nothing else is selected: Copy as PDF.
     Chart,
+    /// A chart that may change is among the objects selected: Chart Type.
+    Charts,
     /// One image, or an image and a shape that can become its mask, are
     /// selected: Edit Mask.
     Mask,
@@ -558,6 +560,7 @@ impl When {
             When::EditEquation => state.objects == 1 && state.equations == 1,
             When::ChartData => state.objects == 1 && state.chart_data == 1,
             When::Chart => state.objects == 1 && state.charts == 1,
+            When::Charts => state.chart_data > 0,
             // An image takes the place of an equation too, but for one in
             // the line of a text.
             When::Image => {
@@ -2285,6 +2288,7 @@ pub const SHARED: &[Command] = &[
     .when(When::ChartData),
     Command::menu("win.delete-chart-style", n_("De_lete Style")).when(When::ChartData),
     Command::menu("win.copy-as-pdf", n_("Copy as PD_F")).when(When::Chart),
+    Command::menu("win.chart-type", n_("Chart Type")).when(When::Charts),
     // Hide Title and so on, for a chart that shows it.
     Command::menu("win.chart-title", n_("Show _Title")).when(When::ChartData),
     Command::menu("win.chart-legend", n_("Show Le_gend")).when(When::ChartData),
@@ -2935,8 +2939,11 @@ mod tests {
     /// of the body, and the ones selected together in the order they were
     /// added.
     fn surveyed_objects(selection: &str, one: State) -> Option<State> {
+        let charts = usize::from(selection.contains("a chart"));
         let object = State {
             objects: 1,
+            charts,
+            chart_data: charts,
             front: true,
             back: true,
             ..one
@@ -2972,8 +2979,6 @@ mod tests {
             },
             "a chart selected" | "an image gallery selected" => State {
                 styled: usize::from(selection == "a chart selected"),
-                charts: usize::from(selection == "a chart selected"),
-                chart_data: usize::from(selection == "a chart selected"),
                 back: false,
                 ..moving
             },
@@ -3170,6 +3175,7 @@ mod tests {
             "Lock" => "lock",
             "Show Chart Data Editor" => "edit-chart-data",
             "Copy as PDF" => "copy-as-pdf",
+            "Chart Type" => "chart-type",
             // The items of the Y2 axis go by the type of the chart, which the
             // window reads (C5-chart-commands AC-4).
             _ if menu.ends_with("Format > Chart") => match item.split_once(' ')?.1 {

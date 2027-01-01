@@ -143,6 +143,9 @@ mod tests {
                 };
                 editor.select_objects(vec![id]);
                 assert_eq!(handle(), None, "{surface}: in 2D");
+                // The chart itself neither turns nor flips (PS-1561).
+                let info = editor.object_info().unwrap();
+                assert!(!info.turns && !info.rotates, "{surface}");
                 editor.change_chart("Chart Type", |chart| chart.three_d = true);
                 assert!(handle().is_some(), "{surface}");
                 let (page, middle) = {

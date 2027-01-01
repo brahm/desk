@@ -781,6 +781,33 @@ impl TextEditor {
         });
     }
 
+    /// Makes each chart selected one of a type, as one step, also among other
+    /// objects (PS-2791).
+    pub(crate) fn give_chart_type(&self, of: ChartType) {
+        let mut changed = Vec::new();
+        for id in self.selected_objects() {
+            let mut object = self.object_by_id(id);
+            let Some(chart) = self.chart_of(id).filter(|_| !object.locked) else {
+                continue;
+            };
+            let mut own = (*chart).clone();
+            of.give(&mut own);
+            if own != *chart {
+                object.kind = ObjectKind::Chart(Arc::new(own));
+                changed.push(object);
+            }
+        }
+        if changed.is_empty() {
+            return;
+        }
+        self.arrange_objects("Chart Type", move |edit, _| {
+            for object in changed {
+                edit.replace_object(object)?;
+            }
+            Ok(None)
+        });
+    }
+
     /// Shows a data set of the selected interactive chart (W141), as its
     /// slider, its buttons or the Inspector choose it.
     pub fn show_data_set(&self, shown: usize) {

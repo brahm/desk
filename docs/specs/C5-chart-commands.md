@@ -39,6 +39,8 @@ surveys, and picture 563. Rows of the inventory: T121 and S132. Backlog: B-304.
 - AC-9. Other programs can put a PDF on the clipboard too. It is read with the bounds of
   the other pictures, and a PNG or a JPEG of the same picture takes its place when it
   cannot be read.
+- AC-10. Search Commands has Chart Type, with the 26 types. It changes each unlocked chart
+  among the objects selected, as one step, also when a table or an image is selected with it.
 
 ## Decided here
 
