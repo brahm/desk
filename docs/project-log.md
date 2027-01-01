@@ -4350,6 +4350,53 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Fix what the audits of phases C4 and C5 found (#729)
+
+##### What this changes
+
+The code audit of phases C4 and C5 is in docs/audits/2026-12-27.md. The security audit of the two phases is in the register, with the findings S-039 to S-042. This change fixes what they found.
+
+- Undo while an object was dragged could leave a mark in the text with no object.
+- A line in a turned group came back from a file with a box of its own.
+- A new checklist on a sheet had a frame wider than its columns.
+- Edit Chart Data is off for a chart with more points than a table has rows (S-042).
+- An edit of a large table lays out the cells whose look changed, and once. A photo that fills many cells is made smaller once.
+- A table with thousands of looks is saved in seconds (S-039). The labels of a chart have a limit of letters (S-040). A formula finds the table of a sheet at once (S-041).
+
+##### Inventory rows and decisions
+
+- No row of the inventory changes. T055 and T103 are in the new row of the backlog, B-364.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- Each fix has a test, which failed before it.
+- The test of random actions now writes in cells and changes tables and charts in 40 ways. Its 540 documents have no difference.
+- About 24,000 extreme values were given to a stored chart and to a stored table. None stopped the app.
+- The random actions compare the sides of each page in points too. The 12 documents of each app pass.
+- A table of 30,000 looks is saved in 4.9 s in a debug build. It took 21.8 s before the last fix.
+- A clock of 50 commands in a table of 20,000 rows: a fill took 4.2 s and takes 0.9, bold 5.1 and 1.1, a row added 4.7 and 1.3.
+- The unit and widget tests, all the UI tests, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Medium. Large tables now keep the drawing of the cells that did not change. A look that the comparison forgets would stay old on the page. The random actions compare each table with one laid out whole.
+
+##### Left undone
+
+- Each edit of a table of 20,000 rows still takes about 0.5 s. That moved from C5 to W7 (B-364).
+- A column added, a sort and a change of the table style take about 3 s with 20,000 rows.
+- One agent found the security findings and tried to disprove them, so that pass was not independent.
+- The two phases stay open. C4 waits for answers and for the Mac, and C5 for its pictures.
+
+##### Records updated
+
+- docs/audits, docs/security, the backlog, the notes of the shared functions and one criterion of the specification of the data of a chart.
+- The 39 translations, where only the line numbers change.
+
 #### Bring the panes of charts and tables to their mockups (#728)
 
 ##### What this changes
