@@ -4350,6 +4350,41 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Choose the parts of a chart with the keyboard (B-358, T121, T122) (#725)
+
+##### What this changes
+
+The parts of a chart can be chosen without the pointer.
+
+- Return with a chart selected chooses its first part, as it goes into a group and into the cells of a table.
+- Tab and Shift+Tab go through the title, the legend, each axis with its labels, its name and its reference lines, and each series with its labels, its error bars and its trendline.
+- Escape goes back to the chart, where Tab goes to the next object again. The screen reader says the name of each part.
+
+##### Inventory rows and decisions
+
+- D-273 is new. B-358 is closed. It serves T121, T122, T124 and T125.
+
+##### Decisions assumed
+
+- D-273: which keys do it, and their order. The guides of iWork do not tell it.
+
+##### How it was tested
+
+- A test goes through the 14 kinds of chart on a page, a sheet and a slide. It compares what the keys reach with what a click finds at every point of the chart.
+- The unit and widget tests, the UI scenarios, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 ran on this change and the next one together, and pass. One scenario, that of the mask, failed in the run of all of them side by side, because the Inspector took too long to show. It passes alone.
+
+##### Risk of merging
+
+- Low. Return and Tab do something new only with a chart selected.
+
+##### Left undone
+
+- What Return and Tab do in iWork 16.0 waits for the next reading on the Mac.
+
+##### Records updated
+
+- The decisions, the specification, the backlog and the 39 translations, where only the line numbers change.
+
 #### Show and hide the parts of a chart by command, and copy a chart as PDF (B-304) (#724)
 
 ##### What this changes

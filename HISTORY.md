@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Choose the parts of a chart with the keyboard (B-358, T121, T122) (#725)
 * Show and hide the parts of a chart by command, and copy a chart as PDF (B-304) (#724)
 * Keep the whole look of a chart in its styles (T127, S133, W080, NS-1729) (#723)
 * Write the cells and the place of a series in the Inspector (T117, NGRF-07) (#722)
