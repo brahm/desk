@@ -7,11 +7,12 @@
 
 use desk_model::chart::Chart;
 use desk_model::table::{Area, Rgba};
-use desk_model::{Anchor, CellsAt, NodeId, ObjectKind};
+use desk_model::{Anchor, CellsAt, ChartField, NodeId, ObjectKind};
 use gtk::prelude::*;
 use gtk::{gdk, gio, glib};
 
 use super::TextEditor;
+use super::chart_series::drawn_series;
 use super::formula::table_at;
 use super::objects::{find, hit};
 use super::tables::{CellSelection, cells_rect};
@@ -158,7 +159,34 @@ impl TextEditor {
         }
     }
 
-    /// Puts a chart with other cells in the place of the one of the mode.
+    /// Has a field of the selected chart show the cells that a text names, or
+    /// rings when it names none that fit (AC-14 and AC-15).
+    pub(crate) fn write_chart_field(&self, field: ChartField, text: &str) {
+        let Some(chart) = self.selected_chart().filter(|_| self.has_cells_to_choose()) else {
+            return;
+        };
+        // The line is left many times with no new text.
+        if field.text(&chart).is_none_or(|own| own != text) {
+            let id = self.selected_objects()[0];
+            self.put_references(id, self.document().chart_with_field(id, field, text));
+        }
+    }
+
+    /// Takes a series of the selected chart to another place among those that it
+    /// draws, and goes on with it chosen (AC-16).
+    pub(crate) fn order_series(&self, from: usize, to: usize) {
+        if from == to || !self.has_cells_to_choose() {
+            return;
+        }
+        let id = self.selected_objects()[0];
+        self.put_references(id, self.document().chart_reordered(id, from, to));
+        let new = self.selected_chart().map(|chart| drawn_series(&chart));
+        if let Some(own) = new.and_then(|all| all.get(to).copied()) {
+            self.choose_series(vec![own]);
+        }
+    }
+
+    /// Puts a chart with other cells in the place of the one that has the id.
     fn put_references(&self, id: NodeId, chart: Option<Chart>) {
         let Some(chart) = chart else {
             self.view.area().error_bell();

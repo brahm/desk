@@ -14,6 +14,7 @@ use desk_model::chart::{
 };
 use desk_model::table::Num;
 
+use super::cells_groups;
 use super::controls::{Controls, LineChange, Numbers};
 use crate::i18n::{n_, tr};
 use crate::rows;
@@ -259,7 +260,7 @@ impl Axis {
 }
 
 /// The groups of the tab.
-pub(super) fn groups(controls: &Rc<Controls>) -> [rows::Group; 9] {
+pub(super) fn groups(controls: &Rc<Controls>) -> [rows::Group; 10] {
     let axis = Axis {
         controls: controls.clone(),
         // Of a chart of points it is the first, and the others have none.
@@ -271,6 +272,10 @@ pub(super) fn groups(controls: &Rc<Controls>) -> [rows::Group; 9] {
         scale(&axis),
         value_labels(&axis, true),
         category_labels(&axis),
+        cells_groups::categories(controls, {
+            let at = axis.at.clone();
+            move |_| at.get() == AxisId::Category
+        }),
         references(&axis),
         gridlines(&axis),
         radial_lines(&axis),

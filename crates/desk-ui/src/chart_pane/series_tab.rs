@@ -381,7 +381,7 @@ pub(super) fn style_of(chart: &mut Chart, s: usize) -> &mut SeriesStyle {
     &mut chart.styles_mut()[s]
 }
 
-/// The groups of the tab.
+/// The groups of the tab, after the list of the series and their cells.
 pub(super) fn groups(series: &Series) -> [rows::Group; 10] {
     let controls = &series.controls;
     let bubble = |chart: &Chart| chart.kind == ChartKind::Bubble;

@@ -53,3 +53,21 @@ pictures tables/564 and tables/565. Row of the inventory: T117.
   and Redo bring it back with its marks. The series that stay keep their looks.
 - AC-13. A chart whose last series is deleted shows nothing, and takes the next cells
   chosen.
+
+### The cells and the place of a series in the Inspector
+
+- AC-14. For a chart of cells, the Series tab, and the Wedges and Segments tabs, have
+  the group Data. With one series chosen, or in a chart that has only one, it shows
+  the references of its values and of its name. A scatter chart has those of the X
+  and the Y values, and a bubble chart those of the size too. Several parts stand
+  between commas. A chart with data of its own has no such group.
+- AC-15. References typed there take the place of those of the field. One that names
+  no table is of the table of the field. A part of the values is one line of cells,
+  and a name is one cell. An empty name leaves the series without one. A text that
+  names no such cells rings, changes nothing and goes back to what it was. The table
+  keeps its cells. The button of the field opens the mode with the marks.
+- AC-16. Order shows the place of the series. Another number takes it there with its
+  look, and it stays chosen. While all the series show, the row says Multiple and is
+  off.
+- AC-17. The tab of the axis of the categories has Label Cells with the references of
+  their names. Empty, the categories have the numbers of their place.

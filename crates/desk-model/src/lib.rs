@@ -138,7 +138,7 @@ pub use case_change::CaseChange;
 pub use change::{Change, ChangeKind, ChangeSpan, Changes, Formatting, ParaFormatting};
 pub use chart_cells::without_cells;
 pub use chart_grid::{chart_grid, read_chart_grid};
-pub use chart_references::{CellsAt, SeriesAt};
+pub use chart_references::{CellsAt, ChartField, SeriesAt};
 pub use chart_style::ChartStyle;
 pub use comment::{
     CellChange, CellComment, Comment, CommentIds, CommentPlace, CommentSurface, Comments,

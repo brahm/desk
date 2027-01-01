@@ -262,16 +262,16 @@ T110	numbers	Started	T2	SF-67	Tables and Slides	0	0	0	1	review	The engine is the
 T111	numbers	Partial	T2	SF-67	Tables and Slides	0	0	0	1	review	No row of the survey cites it as seen to work.	-	Formula List
 T114	numbers	Done	C4	SF-53	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Use the editor as a calculator
 T115	numbers	Done	C4	SF-54	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Function help
-T116	numbers	Done	C5	SF-55	Chart	25	1	0	1	adjust	Differ or are absent: NS-0509 Donut: Segments has Data, Labels, Value Data Format, Label Options (Di.	B-123	Types
-T117	numbers	Started	C5	SF-57	Chart	11	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. The panel of the data is of the three apps, for a chart that has its own. The cells of a chart of a sheet are chosen by the mode of editing/chart_references.rs (T117), and its hidden data come with T118.	B-133	Insert and choose data
+T116	numbers	Done	C5	SF-55	Chart	27	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Types
+T117	numbers	Done	C5	SF-57	Chart	15	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Insert and choose data
 T119	numbers	Done	C5	SF-57	Chart	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Many points (downsampling)
-T121	numbers	Started	C5	SF-56	Chart	19	1	0	10	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Title, legend, axes, gridlines, tick marks
-T122	numbers	Started	C5	SF-56	Chart	5	1	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Value labels
+T121	numbers	Started	C5	SF-56	Chart	20	0	0	10	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Title, legend, axes, gridlines, tick marks
+T122	numbers	Started	C5	SF-56	Chart	6	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Value labels
 T123	numbers	Done	C5	SF-56	Chart	1	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Summary labels on stacked charts
 T124	numbers	Started	C5	SF-56	Chart	4	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Error bars and trendlines
 T125	numbers	Done	C5	SF-56	Chart	1	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Reference lines (average, median, min, max, value)
 T126	numbers	Started	C5	SF-56	Chart	7	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Colors, textures and images per series
-T128	numbers	Started	C5	SF-56	Chart	3	1	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Pie: explode wedges, shadows, rotate
+T128	numbers	Started	C5	SF-56	Chart	4	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Pie: explode wedges, shadows, rotate
 T129	numbers	Started	C5	SF-56	Chart	1	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	3D scene (depth, light, rotate)
 T130	numbers	Done	C5	SF-56	Chart	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Rounded corners, donut hole, radar grid
 T131	numbers	Started	C5	SF-56	Chart	5	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Chart border and background

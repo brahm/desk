@@ -135,19 +135,36 @@ impl Controls {
         name: &'static str,
         set: impl Fn(&mut Chart, T) + 'static,
     ) -> impl Fn(T) + 'static {
+        self.does(move |editor, value| {
+            editor.change_chart(name, |chart| set(chart, value));
+        })
+    }
+
+    /// What a control calls to have the editor do something to the chart, but
+    /// not while the rows show one.
+    pub(super) fn does<T: 'static>(
+        self: &Rc<Self>,
+        act: impl Fn(&TextEditor, T) + 'static,
+    ) -> impl Fn(T) + 'static {
         let weak = Rc::downgrade(self);
         move |value| {
             let Some(this) = weak.upgrade().filter(|this| !this.updating.get()) else {
                 return;
             };
             if let Some(editor) = (this.editor)() {
-                this.change(&editor, name, |chart| set(chart, value));
+                act(&editor, value);
+                this.changed(&editor);
             }
         }
     }
 
     fn change(&self, editor: &TextEditor, name: &str, change: impl FnOnce(&mut Chart)) {
         editor.change_chart(name, change);
+        self.changed(editor);
+    }
+
+    /// Shows what a row or a control has changed.
+    fn changed(&self, editor: &TextEditor) {
         if let Some(after) = self.after.borrow().as_ref() {
             after(editor);
         }
