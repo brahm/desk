@@ -6,7 +6,8 @@
 //! or without alpha, in strips or tiles, uncompressed or compressed by
 //! PackBits, LZW or Deflate, with or without the horizontal predictor.
 //! Other TIFF pictures (other depths, CMYK, YCbCr, JPEG inside) give
-//! none.
+//! none. The `tiff` crate, which reads the pictures of documents, reads
+//! no palette.
 
 use std::io::Read;
 
@@ -335,122 +336,22 @@ fn pack_bits(data: &[u8], size: usize) -> Vec<u8> {
     out
 }
 
-/// The strings of the codes of LZW, each as the code of the string
-/// before its last byte, that byte, its first byte and its length.
-struct Table {
-    prefix: Vec<u16>,
-    suffix: Vec<u8>,
-    first: Vec<u8>,
-    length: Vec<u16>,
-    next: usize,
-}
-
-impl Table {
-    const CODES: usize = 4096;
-
-    fn new() -> Self {
-        let mut table = Table {
-            prefix: vec![0; Self::CODES],
-            suffix: vec![0; Self::CODES],
-            first: vec![0; Self::CODES],
-            length: vec![0; Self::CODES],
-            next: 258,
-        };
-        for (i, ((s, f), l)) in table
-            .suffix
-            .iter_mut()
-            .zip(&mut table.first)
-            .zip(&mut table.length)
-            .take(256)
-            .enumerate()
-        {
-            (*s, *f, *l) = (i as u8, i as u8, 1);
-        }
-        table
-    }
-
-    fn first(&self, code: usize) -> u8 {
-        self.first.get(code).copied().unwrap_or(0)
-    }
-
-    /// Adds the string of `from` and `byte`, while there is room.
-    fn add(&mut self, from: usize, byte: u8) {
-        let (first, length) = (
-            self.first(from),
-            self.length.get(from).copied().unwrap_or(0),
-        );
-        let at = self.next;
-        if let (Some(p), Some(s), Some(f), Some(l)) = (
-            self.prefix.get_mut(at),
-            self.suffix.get_mut(at),
-            self.first.get_mut(at),
-            self.length.get_mut(at),
-        ) {
-            (*p, *s, *f, *l) = (from as u16, byte, first, length.saturating_add(1));
-            self.next += 1;
-        }
-    }
-
-    /// Writes the string of a code at the end of `out`.
-    fn write(&self, code: usize, out: &mut Vec<u8>) {
-        let len = usize::from(self.length.get(code).copied().unwrap_or(0));
-        let start = out.len();
-        out.resize(start + len, 0);
-        let mut c = code;
-        for o in out.iter_mut().skip(start).rev() {
-            *o = self.suffix.get(c).copied().unwrap_or(0);
-            c = usize::from(self.prefix.get(c).copied().unwrap_or(0));
-        }
-    }
-}
-
 /// LZW as TIFF has it: codes of 9 to 12 bits, the first bit first, and
 /// the width growing one code early.
 fn lzw(data: &[u8], size: usize) -> Vec<u8> {
-    const CLEAR: usize = 256;
-    const END: usize = 257;
-    let mut table = Table::new();
-    let mut out = Vec::with_capacity(size);
-    let mut width = 9u32;
-    let mut previous: Option<usize> = None;
-    let (mut acc, mut held) = (0u32, 0u32);
-    let mut bytes = data.iter();
-    while out.len() < size {
-        while held < width {
-            let Some(&b) = bytes.next() else {
-                return finish(out, size);
-            };
-            acc = (acc << 8) | u32::from(b);
-            held += 8;
-        }
-        held -= width;
-        let code = ((acc >> held) & ((1 << width) - 1)) as usize;
-        acc &= (1 << held) - 1;
-        if code == CLEAR {
-            table.next = 258;
-            (width, previous) = (9, None);
-            continue;
-        }
-        if code == END {
+    let mut out = vec![0; size];
+    let mut decoder = weezl::decode::Decoder::with_tiff_size_switch(weezl::BitOrder::Msb, 8);
+    let (mut read, mut written) = (0, 0);
+    // What was read before an error is kept, as other readers do.
+    while let (Some(left), Some(room)) = (data.get(read..), out.get_mut(written..)) {
+        let step = decoder.decode_bytes(left, room);
+        read += step.consumed_in;
+        written += step.consumed_out;
+        if !matches!(step.status, Ok(weezl::LzwStatus::Ok)) {
             break;
         }
-        match previous {
-            Some(p) if code < table.next => table.add(p, table.first(code)),
-            Some(p) if code == table.next => table.add(p, table.first(p)),
-            None if code < 256 => {}
-            _ => break,
-        }
-        table.write(code, &mut out);
-        previous = Some(code);
-        if table.next + 1 >= 1 << width && width < 12 {
-            width += 1;
-        }
     }
-    finish(out, size)
-}
-
-fn finish(mut out: Vec<u8>, size: usize) -> Vec<u8> {
-    out.truncate(size);
+    out.truncate(written);
     out
 }
 

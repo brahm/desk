@@ -4,6 +4,7 @@
 //! The package of a document: a folder, or a flat file zipped from one,
 //! with the document in `index.xml`, usually compressed with gzip.
 
+use std::collections::{HashMap, hash_map};
 use std::fs;
 use std::io::{Cursor, Read, Seek};
 use std::path::Path;
@@ -151,23 +152,44 @@ fn inside(name: &str) -> bool {
         && name.split('/').all(|part| part != ".." && !part.is_empty())
 }
 
+/// The entry of a flat file of each path in the package: at the root, or
+/// in the one folder that the package was zipped from.
+pub(crate) type Entries = HashMap<String, String>;
+
+/// The entries of an open flat file, read once for every file looked for.
+pub(crate) fn zip_entries<R: Read + Seek>(archive: &ZipArchive<R>) -> Entries {
+    let mut entries = Entries::new();
+    let names = archive.file_names().filter_map(|name| name.ok());
+    for entry in names.map(|name| name.into_owned()) {
+        let inner = entry.split_once('/').map(|(_, rest)| rest.to_owned());
+        for path in inner.into_iter().chain([entry.clone()]) {
+            // The shorter entry is that at the root.
+            match entries.entry(path) {
+                hash_map::Entry::Occupied(mut kept) if entry.len() < kept.get().len() => {
+                    kept.insert(entry.clone());
+                }
+                hash_map::Entry::Occupied(_) => {}
+                hash_map::Entry::Vacant(free) => {
+                    free.insert(entry.clone());
+                }
+            }
+        }
+    }
+    entries
+}
+
 /// A file of an open flat file, by its path in the package, at most
 /// [`MAX_INDEX`] bytes and what is `left`; `None` when there is none.
 pub(crate) fn zip_file<R: Read + Seek>(
     archive: &mut ZipArchive<R>,
+    entries: &Entries,
     name: &str,
     left: &mut u64,
 ) -> Option<Vec<u8>> {
     if !inside(name) {
         return None;
     }
-    // At the root, or in the one folder that the package was zipped from.
-    let path = archive
-        .file_names()
-        .filter_map(|path| path.ok().map(|path| path.into_owned()))
-        .filter(|path| zip_name_is(path, name))
-        .min_by_key(String::len)?;
-    within(archive.by_name(&path).ok()?, left)
+    within(archive.by_name(entries.get(name)?).ok()?, left)
 }
 
 /// Whether a package folder has a file at this path that
@@ -177,12 +199,6 @@ pub fn file_at(package: &Path, name: &str) -> bool {
         && fs::canonicalize(package).is_ok_and(|root| {
             fs::canonicalize(package.join(name)).is_ok_and(|p| p.starts_with(&root) && p.is_file())
         })
-}
-
-/// Whether a name of a flat file is this path of the package, at the
-/// root or in the one folder that the package was zipped from.
-pub(crate) fn zip_name_is(path: &str, name: &str) -> bool {
-    path == name || path.split_once('/').is_some_and(|(_, rest)| rest == name)
 }
 
 /// A file of a package folder, by its path in the package.
@@ -246,6 +262,23 @@ mod tests {
     }
 
     #[test]
+    fn a_file_at_the_root_wins_over_one_in_a_folder() {
+        let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+        for name in ["Doc/a.png", "Doc/b.png", "a.png"] {
+            zip.start_file(name, SimpleFileOptions::default()).unwrap();
+            zip.write_all(name.as_bytes()).unwrap();
+        }
+        let mut archive = ZipArchive::new(zip.finish().unwrap()).unwrap();
+        let entries = zip_entries(&archive);
+        let mut read = |name| zip_file(&mut archive, &entries, name, &mut 100);
+        assert_eq!(read("a.png").unwrap(), b"a.png");
+        assert_eq!(read("b.png").unwrap(), b"Doc/b.png");
+        assert_eq!(read("Doc/a.png").unwrap(), b"Doc/a.png");
+        assert_eq!(read("c.png"), None);
+        assert_eq!(read("../a.png"), None);
+    }
+
+    #[test]
     fn refuses_a_zip_without_an_index() {
         let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
         zip.start_file("other.xml", SimpleFileOptions::default())
@@ -265,8 +298,9 @@ mod tests {
         }
         let bytes = zip.finish().unwrap().into_inner();
         let mut archive = ZipArchive::new(Cursor::new(&bytes[..])).unwrap();
+        let entries = zip_entries(&archive);
         let mut left = 2500;
-        let mut size = |name| zip_file(&mut archive, name, &mut left).map(|f| f.len());
+        let mut size = |name| zip_file(&mut archive, &entries, name, &mut left).map(|f| f.len());
         assert_eq!(size("a.png"), Some(1000));
         assert_eq!(size("b.png"), Some(1000));
         assert_eq!(size("c.png"), None);

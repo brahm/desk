@@ -4350,6 +4350,40 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Read the tables of a mail merge in the filters (#736)
+
+##### What this changes
+
+The crate of the contacts read a spreadsheet with the library of ODF, past the filters. AGENTS.md says that formats meet the model only in the filters. Desk Writer now gives the crate the reader of the tables, and desk-filters has it.
+
+A new part of `ci/check-deps.sh` compares the links between the crates with the picture of docs/architecture.md. It fails on a link that the picture does not lead to.
+
+##### Inventory rows and decisions
+
+- B-212 and B-211 close.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- The tests of a mail merge read a package, flat XML and a file that is neither.
+- The check of the links was run on the workspace, where it passes.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. Only a file with the wrong extension is read in another way, and it still gives an error.
+
+##### Left undone
+
+- Nothing.
+
+##### Records updated
+
+- docs/architecture.md and the backlog.
+
 #### Split the objects of ODF by subject (#735)
 
 ##### What this changes

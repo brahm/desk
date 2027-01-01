@@ -602,3 +602,33 @@ fn many_looks_of_text_and_shapes_are_saved_in_linear_time() {
     let (few, many) = (save(750), save(6000));
     assert!(many < few * 20, "{many:?} against {few:?}");
 }
+
+/// B-213: thousands of bookmarks, whose names make different ids or one,
+/// are written in an EPUB book in linear time.
+#[test]
+fn many_bookmarks_are_written_in_a_book_in_linear_time() {
+    let write = |count: usize, name: fn(usize) -> String| {
+        let marks: String = (0..count)
+            .map(|i| {
+                let name = name(i);
+                format!(
+                    r#"<text:bookmark-start text:name="{name}"/>x<text:bookmark-end text:name="{name}"/>"#
+                )
+            })
+            .collect();
+        let (document, _) = reading(&odt("", &format!("<text:p>{marks}</text:p>")));
+        let started = Instant::now();
+        desk_filters::write_epub(&document, &Default::default(), &Default::default()).unwrap();
+        started.elapsed()
+    };
+    let apart = |i| format!("b{i}");
+    // Each name in signs that an id does not take.
+    let alike = |i| format!("{i:014b}").replace('0', ".").replace('1', ",");
+    for name in [apart, alike] {
+        let (few, many) = (write(500, name), write(10_000, name));
+        assert!(
+            many < few * 40 + Duration::from_secs(1),
+            "{many:?} against {few:?}"
+        );
+    }
+}
