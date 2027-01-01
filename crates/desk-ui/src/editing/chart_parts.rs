@@ -171,7 +171,7 @@ fn is_line(element: Element) -> bool {
 }
 
 /// What a change to labels, or to a title, is called in the history.
-fn change_name(part: ChartPart) -> &'static str {
+pub(super) fn change_name(part: ChartPart) -> &'static str {
     match part {
         ChartPart::Title | ChartPart::Chart => "Title",
         ChartPart::Legend => "Legend",
@@ -180,6 +180,20 @@ fn change_name(part: ChartPart) -> &'static str {
         ChartPart::AxisName(_) => "Axis Name",
         ChartPart::Reference(..) => "Reference Line",
         ChartPart::Summary => "Summary Labels",
+    }
+}
+
+/// What the screen reader calls a part of a chart.
+pub(super) fn element_name(chart: &Chart, element: Element) -> String {
+    let of_series = |sort: &str, s| format!("{}: {}", tr(sort), chart.series_name(s));
+    match element {
+        Element::Series(s) => chart.series_name(s).to_owned(),
+        Element::Legend => tr("Legend"),
+        Element::Text(ChartPart::Series(s)) => of_series("Value Labels", s),
+        Element::Text(part) => part_name(chart, part),
+        Element::ErrorBars(s, _) => of_series("Error Bars", s),
+        Element::Trendline(s) => of_series("Trendline", s),
+        Element::Reference(axis, i) => part_name(chart, ChartPart::Reference(axis, i)),
     }
 }
 
@@ -284,22 +298,13 @@ impl TextEditor {
         if self.chosen_elements() == chosen {
             return;
         }
-        let name = |element: &Element| match element {
-            Element::Series(s) => chart.series_name(*s).to_owned(),
-            Element::Legend => tr("Legend"),
-            Element::Text(ChartPart::Series(s)) => {
-                format!("{}: {}", tr("Value Labels"), chart.series_name(*s))
-            }
-            Element::Text(part) => part_name(&chart, *part),
-            Element::ErrorBars(s, _) => {
-                format!("{}: {}", tr("Error Bars"), chart.series_name(*s))
-            }
-            Element::Trendline(s) => format!("{}: {}", tr("Trendline"), chart.series_name(*s)),
-            Element::Reference(axis, i) => part_name(&chart, ChartPart::Reference(*axis, *i)),
-        };
         let said = match chosen.is_empty() {
             true => tr("Chart"),
-            false => chosen.iter().map(name).collect::<Vec<_>>().join(", "),
+            false => chosen
+                .iter()
+                .map(|part| element_name(&chart, *part))
+                .collect::<Vec<_>>()
+                .join(", "),
         };
         let id = self.selected_objects()[0];
         self.state.borrow_mut().chosen_elements = Some((id, chosen));

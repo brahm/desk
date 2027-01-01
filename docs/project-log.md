@@ -4348,6 +4348,44 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2027-01-01
+
+#### Drag a fill of Chart Colors onto one series of a chart (GRF-11, T126) (#714)
+
+##### What this changes
+
+A drag from a picture of Chart Colors gives one fill to one series, as in iWork '09. iWork 16.0 has no such drag.
+
+- The fill is the stripe under the pointer, in the row Colors or in a set of its popover.
+- The series or the slice of the selected chart shows the fill while the pointer is over it, and a drop gives it in one step. The others keep theirs.
+- The pages of the sets turn with their dots and with the scroll, and no longer with a drag of the mouse.
+
+##### Inventory rows and decisions
+
+- T126 gains tests that cite it, for GRF-11 of the matrix of Pages '09.
+
+##### Decisions assumed
+
+- D-264: where the drag starts, the look before the drop, and that only the selected chart takes it. A reading on the Lion virtual machine checks what '09 does with a chart that is not selected.
+
+##### How it was tested
+
+- A test on a page, a sheet and a slide drops a fill on a column, a slice and a bubble, undoes it, and tries a corner and a locked chart. Another reads the fill under the pointer.
+- In the app, a drag from the row and one from the popover were made with a real pointer: the look before the drop, the drop and Undo work.
+- The tests of these files and clippy pass on this change alone. The rest ran with the next change on top: the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101.
+
+##### Risk of merging
+
+- Low. The file format does not change.
+
+##### Left undone
+
+- The title typed in where it stands is the next piece of part 5 of phase C5 (B-123).
+
+##### Records updated
+
+- The decisions, the specification of the panes and both manuals.
+
 ### 2026-12-31
 
 #### Choose the error bars and the lines of a chart with a click (T124, T125) (#713)

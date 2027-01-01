@@ -269,3 +269,13 @@ history and shows at once, on a page, a sheet and a slide.
   (GRF-11). The picture is that of a set, or of the colors of the chart. Over a series or a slice
   of the selected chart, that one shows the fill, and a drop gives it in one step. The others keep
   theirs. A drop beside the series, or on a locked chart, does nothing.
+
+## The names typed where they stand
+
+- AC-67. A double click on the title of a chart goes into its text, and so does Return with the
+  title chosen (PS-3288). It is the same with the name of an axis, the name of a trendline and that
+  of a reference line. A field shows over the text, with the whole text selected.
+- AC-68. Return, a click elsewhere and a save put the text in the chart, in one step. Escape leaves
+  it as it was. The part stays chosen. A title or a name of an axis with no text goes away.
+- AC-69. The field is level, also over a name that is turned, and stays inside what is in sight. A
+  locked chart opens none.

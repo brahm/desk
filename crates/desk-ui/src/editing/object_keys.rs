@@ -238,6 +238,9 @@ impl TextEditor {
                 };
                 match (found, &ids[..]) {
                     (Some((id, page, true)), _) => self.edit_text_box(id, page, None),
+                    // Of the title of a chart, or of a name in it, it goes into
+                    // the text (C5-chart-panes AC-67).
+                    _ if self.edit_name() => {}
                     // Of a gallery it places the image (B-124-images AC-29).
                     _ if self.place_gallery_image() => {}
                     _ if self.go_into_group() => {}

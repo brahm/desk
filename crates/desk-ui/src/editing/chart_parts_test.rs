@@ -20,7 +20,12 @@ const SHIFT: ModifierType = ModifierType::SHIFT_MASK;
 
 /// A point of the page in the first box of a part: at a share of its width,
 /// half down it.
-fn on(editor: &TextEditor, id: NodeId, part: Element, across: f32) -> (usize, (f32, f32)) {
+pub(super) fn on(
+    editor: &TextEditor,
+    id: NodeId,
+    part: Element,
+    across: f32,
+) -> (usize, (f32, f32)) {
     let state = editor.state.borrow();
     let (page, placed) = find(&state.layout, id).unwrap();
     let [a, b, c, d] = placed.chart.as_ref().unwrap().boxes(part)[0];
@@ -31,7 +36,7 @@ fn on(editor: &TextEditor, id: NodeId, part: Element, across: f32) -> (usize, (f
     (page, placed.to_page(x, y))
 }
 
-fn click_part(editor: &TextEditor, id: NodeId, part: Element, presses: i32) {
+pub(super) fn click_part(editor: &TextEditor, id: NodeId, part: Element, presses: i32) {
     let (page, at) = on(editor, id, part, 0.5);
     click(editor, in_window(editor, page, at), presses, NONE);
 }

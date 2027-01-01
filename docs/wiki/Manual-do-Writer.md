@@ -441,6 +441,8 @@ O Desk Writer desenha gráficos de colunas, barras, linhas, áreas, pizza, rosca
 - *Fatias* da pizza e *Segmentos* da rosca, no lugar das duas últimas: os nomes e os valores das fatias, a distância dos rótulos, as linhas que levam até eles, a distância da fatia ao centro e o ângulo. A rosca tem também o tamanho do furo.
 - *Estilo*: aparece enquanto há séries ou fatias escolhidas, pela lista ou por um clique, e muda só essas. Tem o preenchimento, com uma cor, um degradê ou uma imagem, o contorno, os símbolos, a linha que une os pontos e a sombra.
 
+Dê um clique duplo no título do gráfico, ou no nome de um eixo, de uma linha de tendência ou de uma linha de referência, para digitar por cima. Enter guarda o texto, e Esc deixa como estava.
+
 ## Mala direta
 
 Uma carta, um envelope ou uma etiqueta para cada pessoa de uma lista.

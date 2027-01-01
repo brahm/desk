@@ -443,6 +443,8 @@ Desk Writer draws column, bar, line, area, pie, donut, scatter, bubble and radar
 - *Wedges* of a pie and *Segments* of a donut, in place of the last two: the names and the values of the slices, how far the labels are, the lines that lead to them, how far a wedge is pulled out, and the angle. A donut has the size of its hole too.
 - *Style*: shows while you have series or slices chosen, with the list or with a click, and changes only those. It has the fill, with a color, a gradient or a picture, the outline, the symbols, the line that joins the points, and the shadow.
 
+Double-click the title of a chart, the name of an axis, a trendline or a reference line to type over it. Return keeps the text, and Escape leaves it as it was.
+
 ## Mail merge
 
 One letter, envelope or label for each person of a list.
