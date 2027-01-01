@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Write bubbles, error amounts and pictures of a chart for others (#743)
+
+##### What this changes
+
+LibreOffice opened a chart of Desk without three things of its look: the sizes of bubbles, error bars with an amount for each point, and pictures that fill.
+
+The table of the chart object has columns for the sizes and the amounts now. The pictures of a chart are in its folder, the only place where LibreOffice looks for them. Desk reads all of it back.
+
+##### Inventory rows and decisions
+
+- B-354 closes.
+- AC-26 of docs/specs/B-123-drawing-of-charts.md.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- Tests write a chart with amounts and pictures and read it as Desk and as another program does.
+- LibreOffice 24.2 draws the bubbles, the bars and the pictures.
+- The objects pass the schema of ODF.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. An older Desk reads the chart from its own data, as before.
+
+##### Left undone
+
+- A bubble shows its size by its area in LibreOffice, also when the chart of Desk goes by the diameter.
+- A mark with a picture has one color there.
+
+##### Records updated
+
+- docs/odf-extensions.md, the specification and the backlog.
+
 #### Read the look of the charts of other programs (#742)
 
 ##### What this changes
