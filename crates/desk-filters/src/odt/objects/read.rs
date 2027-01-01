@@ -27,6 +27,7 @@ use super::pictures::{gallery_place, model_picture_settings};
 use super::places::{group_turn, placement};
 use super::shapes::{connector_line, custom_shape, desk_shape_of, join_connectors};
 use crate::FilterError;
+use crate::odt::chart_import::{Around, import_chart};
 use crate::odt::formats::{char_attrs, length, para_attrs};
 use crate::odt::source::Source;
 use crate::paths::path_shape;
@@ -301,10 +302,15 @@ pub(super) fn kind(
             }
             let chart = source.chart(href);
             let locale = crate::odt::source::odf_locale(source);
-            match crate::odt::chart_import::import_chart(desk.as_deref(), chart, &locale, &|path| {
-                let path = path.strip_prefix("./").unwrap_or(path);
-                crate::odt::tables::picture_at(source, &format!("{href}/{path}"))
-            }) {
+            let around = Around {
+                locale: &locale,
+                picture: &|path| {
+                    let path = path.strip_prefix("./").unwrap_or(path);
+                    crate::odt::tables::picture_at(source, &format!("{href}/{path}"))
+                },
+                cells: &|cells| source.charts.reference(href, cells),
+            };
+            match import_chart(desk.as_deref(), chart, &around) {
                 Some(mut chart) => {
                     chart.read_pictures(|at| {
                         let image = source.fill_image(&chart_picture(href, at))?;

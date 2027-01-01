@@ -469,8 +469,15 @@ which other programs draw solid.
   separator of thousands and the parentheses of before it, for an older Desk (B-123).
 - Cells: in a spreadsheet, `cells` names the cells that a chart shows, as formulas name
   them: those of the categories, and the name and the values of each series (T117). The data
-  beside it are what the cells had when the file was saved, for an older Desk and for other
-  programs. The standard names of those cells in the chart object come with B-357.
+  beside it are what the cells had when the file was saved, for an older Desk.
+- Fallback of the cells of a sheet: the chart object names them by the grid of the sheet, so
+  that other programs change the chart with the cells (B-357). Its table keeps the values,
+  and an `svg:desc` says where those of each range start, as LibreOffice does. The object
+  has the values alone when a table is in no grid or a cell is gone. So it does when a point
+  has error amounts of its own, which LibreOffice loses beside the cells of a sheet.
+- Without the attribute: a chart whose object names cells of a sheet shows them, by the table
+  of Desk that has them (B-357). When no table has the cells of a series, the chart keeps the
+  values of its object. A pie of more than 1,000 slices keeps them too.
 - Symbols: a series has the symbol of its line or its points, and `area_symbol` for that of
   an area, which is None in an older file. A size of 0 is the automatic one (T126, D-254).
 - One series: `symbol_fill` is the fill of its symbol, that of the series when it is

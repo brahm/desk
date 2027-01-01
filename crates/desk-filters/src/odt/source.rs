@@ -42,6 +42,8 @@ pub(super) struct Source<'a> {
     pub(super) menus: RefCell<HashMap<&'a str, Option<Arc<desk_table::Choices>>>>,
     /// The forms of the date of Desk, for those data styles.
     pub(super) date_forms: OnceCell<data_styles::DateForms>,
+    /// The cells that the charts of a spreadsheet show.
+    pub(super) charts: super::sheets::ChartSheets,
     /// How many more rules that name cells the cells take.
     pub(super) rules_left: Cell<usize>,
 }
@@ -107,6 +109,7 @@ impl<'a> Source<'a> {
             validations_by_name: named(document.validations.iter().map(|v| (v.name.as_str(), v))),
             menus: RefCell::default(),
             date_forms: OnceCell::new(),
+            charts: Default::default(),
             rules_left: Cell::new(rules::MOST_OWN_RULES),
         }
     }

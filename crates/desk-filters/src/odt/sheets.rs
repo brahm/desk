@@ -7,10 +7,11 @@
 //! of Desk one below the other for other programs, each a named range,
 //! and whose `table:shapes` hold the other objects (odf-extensions.md).
 
+use std::cell::Cell;
 use std::collections::HashMap;
 
-use desk_formula::{ErrorKind, Expr, Formula, TableName};
-use desk_model::{Anchor, Document, NodeId, Object, ObjectKind, Shape};
+use desk_formula::{CellRef, ErrorKind, Expr, Formula, TableName};
+use desk_model::{Anchor, CellsAt, Chart, Document, NodeId, Object, ObjectKind, Shape};
 use desk_odf as odf;
 use desk_table::Area;
 
@@ -128,11 +129,11 @@ pub(super) fn export_object(
     });
 }
 
-/// Where the first cell of each table stands in the grid of its sheet, by the
-/// names of the sheet and of the table.
-pub(super) fn places(document: &Document) -> HashMap<(String, String), u32> {
+/// The first row of each table in the grid of its sheet, with the sheet and the
+/// table.
+fn tops(document: &Document) -> Vec<(&desk_model::Sheet, &Object, u32)> {
     let mut rows: HashMap<NodeId, u32> = HashMap::new();
-    let mut places = HashMap::new();
+    let mut tops = Vec::new();
     for object in document.objects().iter() {
         if let (Anchor::Sheet(id), ObjectKind::Table(table)) = (object.anchor, &object.kind)
             && let Ok(sheet) = document.sheet(id)
@@ -141,12 +142,135 @@ pub(super) fn places(document: &Document) -> HashMap<(String, String), u32> {
             let used = rows.entry(id).or_default();
             let top = if *used > 0 { *used + 1 } else { 0 };
             *used = top + table.rows();
+            tops.push((sheet, object, top));
+        }
+    }
+    tops
+}
+
+/// Where the first cell of each table stands in the grid of its sheet, by the
+/// names of the sheet and of the table.
+pub(super) fn places(document: &Document) -> HashMap<(String, String), u32> {
+    let mut places = HashMap::new();
+    for (sheet, object, top) in tops(document) {
+        if let ObjectKind::Table(table) = &object.kind {
             let name = (sheet.name.clone(), table.name.clone());
             // The first of a name is the one that it reads.
             places.entry(name).or_insert(top);
         }
     }
     places
+}
+
+/// The same by the table alone, with the name of its sheet.
+pub(super) fn places_of_tables(document: &Document) -> HashMap<NodeId, (String, u32)> {
+    let tops = tops(document).into_iter();
+    tops.map(|(sheet, object, top)| (object.id, (sheet.name.clone(), top)))
+        .collect()
+}
+
+/// Names the cells of the sheets that a chart shows, for other programs to
+/// draw it from them (B-357). A chart that shows some that are in no grid, or
+/// no longer there, has its data alone.
+pub(super) fn link_chart(
+    document: &Document,
+    places: &HashMap<NodeId, (String, u32)>,
+    (id, chart): (NodeId, &Chart),
+    out: &mut odf::ChartDocument,
+) {
+    let range = |cells: &Option<CellsAt>| {
+        let (table, area) = cells.as_ref()?;
+        let (sheet, top) = places.get(table)?;
+        Some(odf::CellRange {
+            sheet: sheet.clone(),
+            start: (top + area.row, area.col),
+            end: (top + area.row_end() - 1, area.col_end() - 1),
+        })
+    };
+    let ranges = |cells: &[Option<CellsAt>]| -> Option<Vec<_>> {
+        let ranges: Vec<_> = cells.iter().map(range).collect::<Option<_>>()?;
+        (!ranges.is_empty()).then_some(ranges)
+    };
+    let shown = document.chart_references(id);
+    if shown.is_empty() || shown.len() != chart.series_count() {
+        return;
+    }
+    let categories = document.chart_categories_at(id);
+    let categories = if categories.is_empty() {
+        Vec::new()
+    } else if let Some(categories) = ranges(&categories) {
+        categories
+    } else {
+        return;
+    };
+    let values: Option<Vec<_>> = shown.iter().map(|own| ranges(&own.values)).collect();
+    let Some(values) = values else {
+        return;
+    };
+    let names: Vec<_> = shown.iter().map(|own| range(&own.name)).collect();
+    if chart.kind.is_round() {
+        // The slices are the values of one series: the first of each of Desk,
+        // whose names are those of the categories.
+        let first = |ranges: &Vec<odf::CellRange>| {
+            let first = ranges.first()?;
+            Some(odf::CellRange {
+                end: first.start,
+                ..first.clone()
+            })
+        };
+        let names: Option<Vec<_>> = names.into_iter().collect();
+        let slices: Option<Vec<_>> = values.iter().map(first).collect();
+        if let (Some(names), Some(slices), [series]) = (names, slices, &mut *out.series) {
+            out.category_cells = joined(names);
+            series.cells = odf::SeriesCells {
+                name: first(&categories).into_iter().collect(),
+                values: joined(slices),
+                ..odf::SeriesCells::default()
+            };
+        }
+        return;
+    }
+    let of = |s: usize| values.get(s).cloned().unwrap_or_default();
+    let name = |s: usize| names.get(s).cloned().flatten().into_iter().collect();
+    if chart.kind.has_x_values() {
+        for (series, points) in out.series.iter_mut().zip(chart.point_series()) {
+            series.cells = odf::SeriesCells {
+                name: name(points.y),
+                values: of(points.y),
+                x_values: of(points.x),
+                sizes: points.size.map(of).unwrap_or_default(),
+            };
+        }
+    } else {
+        out.category_cells = categories;
+        for (s, series) in out.series.iter_mut().enumerate() {
+            series.cells = odf::SeriesCells {
+                name: name(s),
+                values: of(s),
+                ..odf::SeriesCells::default()
+            };
+        }
+    }
+}
+
+/// Some cells with those that follow one another in a column or in a row as one
+/// range.
+fn joined(cells: Vec<odf::CellRange>) -> Vec<odf::CellRange> {
+    let mut out: Vec<odf::CellRange> = Vec::new();
+    for one in cells {
+        let (row, col) = one.start;
+        match out.last_mut() {
+            Some(last)
+                if last.sheet == one.sheet
+                    && ((last.start.1, last.end) == (col, (row.wrapping_sub(1), col))
+                        || (last.start.0, last.end) == (row, (row, col.wrapping_sub(1)))) =>
+            {
+                last.end = one.end;
+            }
+            _ => out.push(one),
+        }
+    }
+    out
 }
 
 /// A formula with the cells of the other tables where the sheets of a file
@@ -171,6 +295,80 @@ pub(super) fn in_sheets(formula: &Formula, places: &HashMap<(String, String), u3
         };
         Some(Expr::Of(Box::new(name), Box::new(part)))
     })
+}
+
+/// What the charts of a spreadsheet find the cells of its tables with.
+#[derive(Default)]
+pub(super) struct ChartSheets {
+    areas: Areas,
+    /// The sheet that a chart is on, by the path of its object.
+    charts: HashMap<String, String>,
+    /// How much more finding cells may cost: each of thousands of series may
+    /// name a table of a long name, or one of a sheet with thousands.
+    left: Cell<usize>,
+}
+
+/// What finding the cells of the charts of a document costs at most, in bytes
+/// of their references and in tables looked at.
+const MOST_FOUND: usize = 1 << 24;
+
+impl ChartSheets {
+    fn new(areas: Areas, shapes: &[Vec<odf::DrawObject>], sheets: &[odf::SheetBody]) -> Self {
+        fn add(shape: &odf::DrawObject, sheet: &str, charts: &mut HashMap<String, String>) {
+            match &shape.kind {
+                odf::DrawKind::Object { href, .. } => {
+                    charts.insert(href.clone(), sheet.to_owned());
+                }
+                odf::DrawKind::Group(members) => {
+                    members.iter().for_each(|member| add(member, sheet, charts));
+                }
+                _ => {}
+            }
+        }
+        let mut charts = HashMap::new();
+        for (shapes, body) in shapes.iter().zip(sheets) {
+            let sheet = body.grid.name.as_deref().unwrap_or_default();
+            shapes
+                .iter()
+                .for_each(|shape| add(shape, sheet, &mut charts));
+        }
+        Self {
+            areas,
+            charts,
+            left: Cell::new(MOST_FOUND),
+        }
+    }
+
+    /// The reference that Desk has for some cells that the chart at a path
+    /// names, as far as their table goes; none when no table has the first.
+    pub(super) fn reference(&self, chart: &str, cells: &odf::CellRange) -> Option<String> {
+        let left = self.left.get().checked_sub(cells.sheet.len())?;
+        self.left.set(left);
+        let on = self.areas.0.get(&cells.sheet.to_lowercase())?;
+        let left = left.checked_sub(on.len())?;
+        let (row, col) = cells.start;
+        let (area, table) = on.iter().find(|(area, _)| area.contains(row, col))?;
+        let last = (
+            cells.end.0.min(area.row_end() - 1),
+            cells.end.1.min(area.col_end() - 1),
+        );
+        let at = |(row, col): (u32, u32)| CellRef::new(col - area.col, row - area.row);
+        let part = if last == cells.start {
+            Expr::Cell(at(last))
+        } else {
+            Expr::Range(at(cells.start), at(last))
+        };
+        let here = self.charts.get(chart);
+        let here = here.is_some_and(|here| here.to_lowercase() == cells.sheet.to_lowercase());
+        let name = TableName {
+            sheet: (!here).then(|| cells.sheet.clone()),
+            table: table.clone(),
+        };
+        let expr = Expr::Of(Box::new(name), Box::new(part));
+        let reference = Formula { expr }.to_string().split_off(1);
+        self.left.set(left.checked_sub(reference.len())?);
+        Some(reference)
+    }
 }
 
 /// The cells of the tables of a file, by their sheet: what a formula of one
@@ -317,8 +515,11 @@ fn stand_in(shape: &mut odf::DrawObject) -> Option<&mut odf::DrawObject> {
 /// `table` and the number 1, as Numbers opens a spreadsheet of Excel.
 /// Gives too the number of cells with content that no table took: those
 /// another program added outside the tables of Desk, and those past the
-/// cells a document holds.
-pub(super) fn on_pages(source: &odf::TextDocument, table: &str) -> (odf::TextDocument, usize) {
+/// cells a document holds; and where the charts find the cells they show.
+pub(super) fn on_pages(
+    source: &odf::TextDocument,
+    table: &str,
+) -> (odf::TextDocument, usize, ChartSheets) {
     let mut pages = source.clone();
     let mut shapes: Vec<Vec<odf::DrawObject>> = pages
         .sheets
@@ -327,7 +528,9 @@ pub(super) fn on_pages(source: &odf::TextDocument, table: &str) -> (odf::TextDoc
         .into_iter()
         .map(|sheet| sheet.shapes)
         .collect();
-    let left_out = add_tables(source, &mut shapes, table);
+    let (left_out, areas) = add_tables(source, &mut shapes, table);
+    let sheets = source.sheets.as_deref().unwrap_or_default();
+    let charts = ChartSheets::new(areas, &shapes, sheets);
     // The style of a table without a shape, which has what a new object
     // has: without one, ODF leaves no room around it.
     let mut style = odf::Style {
@@ -346,7 +549,7 @@ pub(super) fn on_pages(source: &odf::TextDocument, table: &str) -> (odf::TextDoc
                 shape
             }));
     }
-    (pages, left_out)
+    (pages, left_out, charts)
 }
 
 /// The name of the graphic style of the tables that no shape stands for,
@@ -354,12 +557,13 @@ pub(super) fn on_pages(source: &odf::TextDocument, table: &str) -> (odf::TextDoc
 const TABLE_STYLE: &str = "desk-table-of-a-sheet";
 
 /// Adds to the `shapes` of each sheet of `source` its tables, and gives
-/// the number of cells that no table took, as [`on_pages`] says.
+/// the number of cells that no table took, as [`on_pages`] says, and the
+/// cells of each.
 fn add_tables(
     source: &odf::TextDocument,
     shapes: &mut [Vec<odf::DrawObject>],
     table: &str,
-) -> usize {
+) -> (usize, Areas) {
     // A table takes the size of its cells.
     let drawn = |table: odf::Table, (x, y): (f64, f64)| odf::DrawObject {
         style: Some(TABLE_STYLE.to_owned()),
@@ -371,29 +575,40 @@ fn add_tables(
     let by_desk = source.named_ranges.iter().any(|r| r.desk.is_some());
     if !by_desk {
         let name = format!("{table} 1");
-        let sheets = grids.iter().filter_map(|body| body.grid.name.clone());
-        let cell = Area::cell(0, 0);
-        let areas = Areas::new(sheets.map(|sheet| (sheet, cell, name.clone())));
+        // The cells the sheet uses: the rows and the columns up to the
+        // last that holds anything.
+        let used = |row: &odf::TableRow| row.cells.iter().rposition(|c| !empty_cell(c));
+        let area = |rows: &[odf::TableRow]| {
+            let last_row = rows.iter().rposition(|row| used(row).is_some())?;
+            let columns = rows.iter().filter_map(used).max().unwrap_or(0) + 1;
+            Some(Area {
+                rows: u32::try_from(last_row + 1).ok()?,
+                cols: u32::try_from(columns).ok()?,
+                ..Area::cell(0, 0)
+            })
+        };
+        let sheets = grids.iter().filter_map(|body| {
+            let area = area(&body.grid.rows).unwrap_or(Area::cell(0, 0));
+            Some((body.grid.name.clone()?, area, name.clone()))
+        });
+        let areas = Areas::new(sheets);
         for (shapes, body) in shapes.iter_mut().zip(grids) {
+            let Some(area) = area(&body.grid.rows) else {
+                continue;
+            };
             let mut grid = body.grid.clone();
             let sheet = grid.name.replace(name.clone()).unwrap_or_default();
             grid.desk = None;
-            // The cells the sheet uses: the rows and the columns up to the
-            // last that holds anything.
-            let used = |row: &odf::TableRow| row.cells.iter().rposition(|c| !empty_cell(c));
-            let Some(last_row) = grid.rows.iter().rposition(|r| used(r).is_some()) else {
-                continue;
-            };
-            grid.rows.truncate(last_row + 1);
-            let columns = grid.rows.iter().filter_map(used).max().unwrap_or(0) + 1;
+            grid.rows.truncate(area.rows as usize);
+            let columns = area.cols as usize;
             grid.columns.truncate(columns);
             for row in &mut grid.rows {
                 row.cells.truncate(columns);
             }
-            areas.give(&sheet, cell, &mut grid.rows);
+            areas.give(&sheet, area, &mut grid.rows);
             shapes.push(drawn(grid, desk_model::FIRST_TABLE_ORIGIN));
         }
-        return 0;
+        return (0, areas);
     }
     let mut ranges: Vec<&odf::NamedRange> = source
         .named_ranges
@@ -496,7 +711,7 @@ fn add_tables(
             None => shapes.push(table),
         }
     }
-    grids
+    let left_out = grids
         .iter()
         .zip(&mut taken)
         .flat_map(|(body, taken)| body.grid.rows.iter().zip(taken))
@@ -521,7 +736,8 @@ fn add_tables(
                 })
                 .count()
         })
-        .sum()
+        .sum();
+    (left_out, areas)
 }
 
 /// The items from `first` to `last` of the rows or the cells of a grid,
@@ -541,4 +757,36 @@ fn cut<T: Clone>(items: &[T], first: u32, last: u32) -> Vec<T> {
 /// Whether a cell of a grid holds nothing.
 fn empty_cell(cell: &odf::TableCell) -> bool {
     cell.value.is_none() && cell.formula.is_none() && cell.text().is_empty()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// B-357: what the charts of a file may spend on finding their cells.
+    #[test]
+    fn b_357_finding_the_cells_of_charts_has_a_limit() {
+        let area = |row| Area {
+            rows: 4,
+            cols: 2,
+            ..Area::cell(row, 0)
+        };
+        let tables = (0..10).map(|n| ("Sales".to_owned(), area(n * 5), format!("Table {n}")));
+        let sheets = ChartSheets::new(Areas::new(tables), &[], &[]);
+        let cells = |start, end| odf::CellRange {
+            sheet: "sales".into(),
+            start,
+            end,
+        };
+        let one = cells((6, 1), (99, 7));
+        let found = sheets.reference("./Object 1", &one);
+        assert_eq!(found.as_deref(), Some("sales::Table 1::B2:B4"));
+        // The empty row between two tables is of none.
+        assert_eq!(sheets.reference("./Object 1", &cells((4, 0), (4, 0))), None);
+        // The name of the sheet, the tables of it, and the reference.
+        sheets.left.set(5 + 10 + 21);
+        assert!(sheets.reference("./Object 1", &one).is_some());
+        assert_eq!(sheets.left.get(), 0);
+        assert_eq!(sheets.reference("./Object 1", &one), None);
+    }
 }

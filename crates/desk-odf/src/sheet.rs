@@ -347,6 +347,70 @@ pub(crate) fn address(sheet: &str, row: u32, column: u32) -> String {
     format!("{}.{}{}", quoted(sheet), column_letters(column), row + 1)
 }
 
+/// Some cells of a sheet, as a chart names them.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct CellRange {
+    /// The sheet they are on.
+    pub sheet: String,
+    /// The row and the column of the first cell, from 0.
+    pub start: (u32, u32),
+    /// The row and the column of the last cell.
+    pub end: (u32, u32),
+}
+
+impl CellRange {
+    /// Reads `Sheet1.B2:Sheet1.B9`; none for what is not a range of cells of
+    /// one sheet.
+    fn parse(address: &str) -> Option<Self> {
+        // The name of the sheet, between quotes, can have a colon.
+        let mut quoted = false;
+        let between = address.char_indices().find(|&(_, c)| {
+            quoted ^= c == '\'';
+            c == ':' && !quoted
+        });
+        let (first, last) = match between {
+            Some((at, _)) => (address.get(..at)?, address.get(at + 1..)?),
+            None => (address, address),
+        };
+        let (sheet, start_row, start_column) = cell_address(first, "")?;
+        let (end_sheet, end_row, end_column) = cell_address(last, &sheet)?;
+        let one = !sheet.is_empty() && end_sheet == sheet;
+        (one && start_row <= end_row && start_column <= end_column).then_some(Self {
+            sheet,
+            start: (start_row, start_column),
+            end: (end_row, end_column),
+        })
+    }
+
+    /// Reads a list of ranges, with a space between two; none at all when one
+    /// is not a range.
+    pub(crate) fn parse_list(addresses: &str) -> Vec<Self> {
+        // A space in the quotes of a name does not end a range.
+        let mut inside = false;
+        let ranges = addresses.split(|c: char| {
+            inside ^= c == '\'';
+            !inside && c.is_whitespace()
+        });
+        let ranges = ranges.filter(|range| !range.is_empty()).map(Self::parse);
+        ranges.collect::<Option<_>>().unwrap_or_default()
+    }
+
+    /// Writes a list of ranges.
+    pub(crate) fn addresses(ranges: &[Self]) -> String {
+        let one = |range: &Self| {
+            let at = |(row, column)| address(&range.sheet, row, column);
+            format!("{}:{}", at(range.start), at(range.end))
+        };
+        ranges.iter().map(one).collect::<Vec<_>>().join(" ")
+    }
+
+    /// How many cells it has.
+    pub(crate) fn len(&self) -> usize {
+        let long = |from: u32, to: u32| to.saturating_sub(from) as usize + 1;
+        long(self.start.0, self.end.0).saturating_mul(long(self.start.1, self.end.1))
+    }
+}
+
 impl NamedRange {
     /// `table:cell-range-address`, as `$'Sheet 1'.$A$1:.$C$5`.
     pub fn address(&self) -> String {
@@ -420,21 +484,7 @@ pub(crate) fn cell_address(text: &str, sheet: &str) -> Option<(String, u32, u32)
 fn named_range(e: &Element) -> Option<NamedRange> {
     let name = e.attr(TABLE, "name")?.to_owned();
     let address = e.attr(TABLE, "cell-range-address")?;
-    // The name of the sheet, between quotes, can have a colon.
-    let mut quoted = false;
-    let between = address.char_indices().find(|&(_, c)| {
-        quoted ^= c == '\'';
-        c == ':' && !quoted
-    });
-    let (first, last) = match between {
-        Some((at, _)) => (address.get(..at)?, address.get(at + 1..)?),
-        None => (address, address),
-    };
-    let (sheet, start_row, start_column) = cell_address(first, "")?;
-    let (end_sheet, end_row, end_column) = cell_address(last, &sheet)?;
-    if sheet.is_empty() || end_sheet != sheet || end_row < start_row || end_column < start_column {
-        return None;
-    }
+    let CellRange { sheet, start, end } = CellRange::parse(address)?;
     let length = |local| {
         e.attr(crate::ns::DESK, local)
             .and_then(crate::Length::parse)
@@ -442,8 +492,8 @@ fn named_range(e: &Element) -> Option<NamedRange> {
     Some(NamedRange {
         name,
         sheet,
-        start: (start_row, start_column),
-        end: (end_row, end_column),
+        start,
+        end,
         desk: e.attr(crate::ns::DESK, "table").map(str::to_owned),
         template: e.attr(crate::ns::DESK, "template-name").map(str::to_owned),
         at: length("x").zip(length("y")),
@@ -627,5 +677,30 @@ mod body_tests {
         assert_eq!(cell_address("$'A'.$B", ""), None);
         assert_eq!(cell_address("$'A'.$B$0", ""), None);
         assert_eq!(cell_address("'unclosed.$A$1", ""), None);
+    }
+
+    #[test]
+    fn b_357_ranges_of_the_cells_of_a_chart() {
+        let text = "Sales.C4:Sales.C7 'It''s 2'.B3:'It''s 2'.E3";
+        let ranges = CellRange::parse_list(text);
+        let of = |sheet: &str, start, end| CellRange {
+            sheet: sheet.into(),
+            start,
+            end,
+        };
+        let wanted = [of("Sales", (3, 2), (6, 2)), of("It's 2", (2, 1), (2, 4))];
+        assert_eq!(ranges, wanted);
+        assert_eq!(
+            ranges.iter().map(CellRange::len).collect::<Vec<_>>(),
+            [4, 4]
+        );
+        assert_eq!(
+            CellRange::parse_list(&CellRange::addresses(&ranges)),
+            wanted
+        );
+        // One that is no range takes the others away.
+        assert_eq!(CellRange::parse_list("Sales.C4:Sales.C7 Sales.C"), []);
+        assert_eq!(CellRange::parse_list("Sales.C4:Other.C7"), []);
+        assert_eq!(CellRange::parse_list(""), []);
     }
 }

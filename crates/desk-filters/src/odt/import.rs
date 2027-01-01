@@ -14,6 +14,7 @@ use super::changes::Events;
 use super::fields::merge_source;
 use super::formats::{drop_cap_style, length};
 use super::notes::note_settings;
+use super::sheets::ChartSheets;
 use super::source::Source;
 use super::styles::{import_styles, move_tab_stops};
 use super::text::Reader;
@@ -22,8 +23,16 @@ use super::{changes, comments, masters, objects};
 use crate::FilterError;
 
 /// A word processing document from its ODF.
-pub(super) fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
-    let source = &Source::new(source);
+///
+/// `charts` finds the cells that the charts of a spreadsheet show.
+pub(super) fn import_text(
+    source: &odf::TextDocument,
+    charts: ChartSheets,
+) -> Result<Document, FilterError> {
+    let source = &Source {
+        charts,
+        ..Source::new(source)
+    };
     let mut document = Document::new_word_processing();
     let default = document.styles().default_paragraph();
     let styles = import_styles(source, &mut document)?;
