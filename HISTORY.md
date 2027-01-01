@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Draw variable fonts at the weight of the text (B-359) (#716)
 * Type the title of a chart, and its names, where they stand (T121) (#715)
 * Drag a fill of Chart Colors onto one series of a chart (GRF-11, T126) (#714)
 * Choose the error bars and the lines of a chart with a click (T124, T125) (#713)
