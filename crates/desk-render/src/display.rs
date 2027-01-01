@@ -8,7 +8,7 @@ pub use desk_model::chart::PathOp;
 use desk_model::{
     BorderStyle, LineColor, LineStyle, NodeId, ObjectKind, Picture, Rgba, Shape, Wrap,
 };
-use desk_text::FontData;
+use desk_text::Font;
 
 use crate::fills::{fill_frames, fill_paint, spread_fills};
 use crate::object_items::{equation_items, object_item, shape_path};
@@ -46,7 +46,7 @@ pub enum Item {
     /// Glyphs of one font, size and color.
     Glyphs {
         /// The font.
-        font: FontData,
+        font: Font,
         /// The size, in points.
         size: f32,
         /// The color.
@@ -67,7 +67,7 @@ pub enum Item {
     /// The blurred shadow of glyphs (FMT-03).
     Shadow {
         /// The font.
-        font: FontData,
+        font: Font,
         /// The size, in points.
         size: f32,
         /// The color, with the opacity of the shadow.

@@ -14,11 +14,12 @@ use std::sync::Arc;
 
 use desk_model::{Baseline, CharFormat, Ligatures, LineStyle, Rgba, Shadow};
 use parley::style::{FontFamily, FontStyle, FontWeight, Language, LineHeight, StyleProperty};
-use parley::{FontContext, FontData, Layout, LayoutContext, VerticalAlign};
+use parley::{FontContext, Layout, LayoutContext, VerticalAlign};
 
 use crate::annotations::Annotation;
 use crate::breaking::Breaking;
 use crate::describing::Describing;
+use crate::font::Font;
 use crate::fonts::{FontChoice, FontMatch, choose, pages_font};
 use crate::input::{ObjectBox, ParagraphText, SMALL_CAPS_SCALE};
 use crate::kept::Kept;
@@ -72,7 +73,7 @@ pub struct Decoration {
 #[derive(Clone, Debug)]
 pub struct GlyphRun {
     /// The font.
-    pub font: FontData,
+    pub font: Font,
     /// The font size, in points.
     pub size: f32,
     /// The index of the character format in [`ParagraphText::formats`].

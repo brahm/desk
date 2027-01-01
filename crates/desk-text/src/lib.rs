@@ -36,6 +36,7 @@ mod annotations;
 mod breaking;
 mod describing;
 mod drop_cap;
+mod font;
 mod font_measures;
 pub mod fonts;
 mod input;
@@ -50,12 +51,12 @@ mod space;
 mod tabs;
 mod vertical;
 
+pub use font::Font;
 pub use fonts::{FontChoice, FontMatch, PagesFont};
 pub use input::{FieldValues, ObjectRoom, ParagraphText, SMALL_CAPS_SCALE, Screen};
 pub use layout::{
     Decoration, DropCapBox, Glyph, GlyphRun, LabelImage, Line, MIN_SEGMENT_WIDTH, ParagraphLayout,
     SCRIPT_SCALE, SOFT_HYPHEN, TextSystem,
 };
-pub use parley::FontData;
 pub use space::{Column, LineSpace};
 pub use vertical::upright_in_vertical;

@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Type the title of a chart, and its names, where they stand (T121) (#715)
+
+##### What this changes
+
+The title of a chart is typed where it stands, and so are the name of an axis, that of a trendline and that of a reference line.
+
+- A double click on the text opens a field over it, with the text selected. Return does it for the part that is chosen.
+- Return, a click elsewhere and a save keep what was typed, in one step. Escape leaves the text as it was.
+- A title or a name of an axis with no text goes away.
+- The field is level, also over the name of a vertical axis, and stays in sight.
+
+##### Inventory rows and decisions
+
+- T121 gains tests that cite it. PS-3288 of the survey of Pages now says same.
+
+##### Decisions assumed
+
+- D-265: which parts open a field, and what each key does. It changes D-261, where a double click only chose the title. The next reading of iWork 16.0 on the Mac checks how it shows the text while it is typed.
+
+##### How it was tested
+
+- Tests on a page, a sheet and a slide type each of the five names, leave it with each key and with a click, undo it, and try a locked chart. One in a window checks the place of the field and the keyboard.
+- In the app, the title was opened with Return and typed over with real keys.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. The file format does not change.
+
+##### Left undone
+
+- The parts of a chart chosen with the keyboard alone wait for part 9 of phase C5 (B-358).
+
+##### Records updated
+
+- The decisions, the specification of the panes, the survey of Pages and both manuals.
+
 #### Drag a fill of Chart Colors onto one series of a chart (GRF-11, T126) (#714)
 
 ##### What this changes

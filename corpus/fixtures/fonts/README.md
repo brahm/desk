@@ -20,6 +20,10 @@ space by at most 0.5 em, whatever the width of the space.
 fontTools). Its output differs from these files only in the dates in the
 `head` table.
 
-The fonts are modified versions of the Liberation fonts, under the SIL
-Open Font License 1.1 (`LICENSES/OFL-1.1.txt`). They have new names
-because "Liberation" is a Reserved Font Name.
+The DeskSans and DeskMono fonts are modified versions of the Liberation
+fonts, under the SIL Open Font License 1.1 (`LICENSES/OFL-1.1.txt`). They
+have new names because "Liberation" is a Reserved Font Name.
+
+`DeskVariable.ttf` is a variable font for the test of the weights (B-359).
+Its letters are rectangles, wider at each weight, that
+`make-variable-font.py` writes with the standard library of Python alone.

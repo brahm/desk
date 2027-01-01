@@ -123,11 +123,11 @@ impl skrifa::outline::OutlinePen for Segments {
 /// the layout.
 fn ink(runs: &[GlyphRun]) -> Vec<Segment> {
     use skrifa::MetadataProvider;
-    use skrifa::instance::{LocationRef, Size};
+    use skrifa::instance::Size;
     use skrifa::outline::DrawSettings;
     let mut out = Vec::new();
     for run in runs {
-        let Ok(font) = skrifa::FontRef::from_index(run.font.data.as_ref(), run.font.index) else {
+        let Some((font, place)) = run.font.read() else {
             continue;
         };
         let outlines = font.outline_glyphs();
@@ -136,7 +136,7 @@ fn ink(runs: &[GlyphRun]) -> Vec<Segment> {
                 continue;
             };
             let mut pen = Segments::default();
-            let settings = DrawSettings::unhinted(Size::new(run.size), LocationRef::default());
+            let settings = DrawSettings::unhinted(Size::new(run.size), &place);
             if outline.draw(settings, &mut pen).is_err() {
                 continue;
             }

@@ -5,9 +5,9 @@
 //! measures them (DOC-05, PXV-01).
 
 use desk_model::{Baseline, CharFormat, LineSpacing};
-use parley::FontData;
 
 use crate::annotations::annotation_room;
+use crate::font::Font;
 use crate::fonts::{PagesFont, pages_font};
 
 /// The box of a run on a line, in whole points as Pages rounds it: how far
@@ -62,7 +62,7 @@ pub(crate) fn script_shift(
     format: &CharFormat,
     size: f32,
     metrics: &parley::FontMetrics,
-    font: &FontData,
+    font: &Font,
 ) -> f32 {
     let full = format.font_size.to_pt() as f32 / size - 1.0;
     let (ascent, descent, _, _) = vertical_metrics(format, size, metrics);
@@ -74,9 +74,9 @@ pub(crate) fn script_shift(
 }
 
 /// The height of the capitals of a font, in ems, when the font says it.
-pub(crate) fn cap_height(font: &FontData) -> Option<f32> {
+pub(crate) fn cap_height(font: &Font) -> Option<f32> {
     use skrifa::raw::TableProvider;
-    let font = skrifa::FontRef::from_index(font.data.as_ref(), font.index).ok()?;
+    let (font, _) = font.read()?;
     let units = f32::from(font.head().ok()?.units_per_em());
     let cap = f32::from(font.os2().ok()?.s_cap_height()?);
     (cap > 0.0).then_some(cap / units)
