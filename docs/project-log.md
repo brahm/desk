@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Show and hide the parts of a chart by command, and copy a chart as PDF (B-304) (#724)
+
+##### What this changes
+
+A chart has the commands of the menu Format > Chart of iWork, and Copy as PDF.
+
+- The context menu of a chart has Copy as PDF, Edit Chart Data, and Show or Hide for its title, its legend and its border. The word goes by what the chart shows.
+- Search Commands has these, and those of the names and the labels of each axis, the names of the series and their values. A command is off when the kind of chart does not have the part.
+- Copy as PDF puts the chart on the clipboard as a PDF as large as its frame, and as a PNG for the programs that take no PDF. Desk pastes the PDF as a picture that stays sharp.
+- A picture of another program pasted on a sheet, a slide or a page layout page did not show when no text was being typed. It went into a text that those pages do not have. It now goes in the middle of the page.
+
+##### Inventory rows and decisions
+
+- Thirty-six rows of the surveys of Pages, Numbers and Keynote.
+- D-272 is new. B-304 is closed.
+
+##### Decisions assumed
+
+- D-272: what the PDF of a chart has, where a paste puts it, and which axis is Y and which is X when the bars lie.
+
+##### How it was tested
+
+- A test runs the eleven commands in the window of each app. Another copies a chart and pastes it on a page, a sheet, a slide, in a text box and in a letter.
+- The test of the paste failed before the fix.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+- The server of the UI tests now keeps the letters that a test puts on its keys. Without it the first scenario of the Writer lost the letters with accents on this machine.
+
+##### Risk of merging
+
+- Low. A paste of a PDF from another program is new, and only when the clipboard has no text.
+
+##### Left undone
+
+- The PDF leaves out the caption of the chart, as D-272 says.
+
+##### Records updated
+
+- The decisions, the specification, the surveys, the shared functions, the backlog, the plan of the phase and the 39 translations.
+
 #### Keep the whole look of a chart in its styles (T127, S133, W080, NS-1729) (#723)
 
 ##### What this changes
