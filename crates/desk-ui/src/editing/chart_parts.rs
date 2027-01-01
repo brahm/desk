@@ -197,6 +197,28 @@ pub(super) fn element_name(chart: &Chart, element: Element) -> String {
     }
 }
 
+/// The parts that a chart can have, in the order in which Tab goes through them.
+fn every_part(chart: &Chart) -> Vec<Element> {
+    let mut parts = vec![Element::Text(ChartPart::Title), Element::Legend];
+    for &axis in chart.axes() {
+        parts.push(Element::Text(ChartPart::Axis(axis)));
+        parts.push(Element::Text(ChartPart::AxisName(axis)));
+        let lines = chart.values_on(axis).map_or(0, |a| a.reference_lines.len());
+        for i in 0..lines {
+            parts.push(Element::Reference(axis, i));
+            parts.push(Element::Text(ChartPart::Reference(axis, i)));
+        }
+    }
+    for s in drawn_series(chart) {
+        parts.push(Element::Series(s));
+        parts.push(Element::Text(ChartPart::Series(s)));
+        parts.extend([false, true].map(|x| Element::ErrorBars(s, x)));
+        parts.push(Element::Trendline(s));
+    }
+    parts.push(Element::Text(ChartPart::Summary));
+    parts
+}
+
 /// Has a chart not show some of its labels, or a title.
 fn take_away(chart: &mut Chart, part: ChartPart) {
     match part {
@@ -311,6 +333,38 @@ impl TextEditor {
         self.show_objects();
         self.selection_changed();
         super::say(self.view.area(), &said);
+    }
+
+    /// The parts that the selected chart draws.
+    fn drawn_parts(&self) -> Vec<Element> {
+        let Some(chart) = self.selected_chart() else {
+            return Vec::new();
+        };
+        let mut parts = every_part(&chart);
+        self.keep_drawn(&chart, &mut parts);
+        parts
+    }
+
+    /// Goes from the whole chart selected to its first part. Whether it did.
+    pub(super) fn go_into_chart(&self) -> bool {
+        if !self.chosen_elements().is_empty() {
+            return false;
+        }
+        let first = self.drawn_parts().into_iter().next();
+        self.choose_elements(first.as_slice());
+        !self.chosen_elements().is_empty()
+    }
+
+    /// Chooses the part after the ones chosen of a chart, or the one before
+    /// them, going around at the ends. Whether one was chosen.
+    pub(super) fn choose_next_part(&self, back: bool) -> bool {
+        let (chosen, parts) = (self.chosen_elements(), self.drawn_parts());
+        let from = if back { chosen.first() } else { chosen.last() };
+        let at = from.and_then(|from| parts.iter().position(|part| part == from));
+        let Some(at) = at else { return false };
+        let step = if back { parts.len() - 1 } else { 1 };
+        self.choose_elements(&[parts[(at + step) % parts.len()]]);
+        true
     }
 
     /// Goes back from the parts chosen to the whole chart. Whether one was

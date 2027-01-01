@@ -224,6 +224,9 @@ impl TextEditor {
                         let page = find(&self.state.borrow().layout, id).map_or(0, |(p, _)| p);
                         self.edit_text_box(id, page, None);
                     }
+                    // Of a chart with a part chosen, it goes on to the next
+                    // part (B-358).
+                    _ if self.choose_next_part(back) => {}
                     _ => self.select_next_object(back),
                 }
             }
@@ -244,6 +247,8 @@ impl TextEditor {
                     // Of a gallery it places the image (B-124-images AC-29).
                     _ if self.place_gallery_image() => {}
                     _ if self.go_into_group() => {}
+                    // Of a chart it chooses its first part (B-358).
+                    _ if self.go_into_chart() => {}
                     // Of a table it selects the first cell (NS-1596, PS-0986).
                     (_, &[id])
                         if find(&self.state.borrow().layout, id)
