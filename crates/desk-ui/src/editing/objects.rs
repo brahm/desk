@@ -526,6 +526,7 @@ impl TextEditor {
         self.show_reference_tabs();
         self.show_threads();
         self.show_link_badges();
+        self.show_chart_data_button();
         self.show_pins();
     }
 

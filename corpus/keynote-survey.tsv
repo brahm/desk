@@ -185,7 +185,7 @@ KS-0148	Format	Table > Autofill Cells (submenu)	-	In	KTAB-05 S127	mapped	C4	Cont
 KS-0149	Format	Table > Merge Cells	Ctrl-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
 KS-0150	Format	Table > Unmerge Cells	Ctrl-Shift-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
 KS-0151	Format	Chart > Chart Type (the 26 kinds)	-	In	KGRF-01 KXVI-52 S129	added	C5	Chart tab > Chart Type	moved	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
-KS-0152	Format	Chart > Edit Chart Data…	Shift-Cmd-D	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
+KS-0152	Format	Chart > Edit Chart Data…	Shift-Cmd-D	In	KGRF-01 S131	mapped	C5	Edit Chart Data, in the context menu of a chart and in Search Commands	by decision	test	-	Shift+Ctrl+D duplicates the document in Desk (D-022, D-266)
 KS-0153	Format	Chart > Show Title, Show Legend, Show Border	-	In	KGRF-03 KXVI-57 S132	added	C5	-	planned	rule	-	-
 KS-0154	Format	Chart > Show Y Axis Name, Show Y Axis Labels, Show Y2 Axis Name, Show Y2 Axis Labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0155	Format	Chart > Show X Axis Name, Show X Axis Labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
@@ -465,8 +465,8 @@ KS-0428	Format: chart	Series: Value Labels, None at first	-	In	KGRF-03 S132	mapp
 KS-0429	Format: chart	Series: Trendlines, with None, Linear, Logarithmic, Polynomial, Power, Exponential and Moving Average	-	In	KGRF-03 S132	mapped	C5	Series tab > Trendlines	same	test	-	chart_pane/series_tab_test.rs runs it on a page, a sheet and a slide
 KS-0430	Format: chart	Series: Error Bars, with None, Positive and Negative, Positive Only and Negative Only	-	In	KGRF-03 S132	mapped	C5	Series tab > Error Bars	same	test	-	chart_pane/series_tab_test.rs runs it on a page, a sheet and a slide
 KS-0431	Format: chart	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; no Rotate	-	In	KOBJ-04 S110 S132	mapped	C2 C5	The Arrange tab, with Rotate and Flip off	same	test	-	B-124 AC-7
-KS-0432	Format: chart	The chart data editor, and the controls of a pie, a 3D and an interactive chart	-	In	KGRF-01 KXVI-53 S131 S134 S130	added	C5	-	unchecked	none	B-161	Not opened in Keynote; the pane is that of Numbers, read in corpus/numbers-survey.tsv
-KS-0433	Format: chart	A selected chart shows the button Edit Chart Data	-	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
+KS-0432	Format: chart	The chart data editor, and the controls of a pie, a 3D and an interactive chart	-	In	KGRF-01 KXVI-53 S131 S134 S130	added	C5	The panel Chart Data, under the document; the tabs of the chart	same	test	-	chart_data_test.rs runs it on a page, a sheet and a slide; the controls of a pie, a 3D and an interactive chart are tested in the folder chart_pane
+KS-0433	Format: chart	A selected chart shows the button Edit Chart Data	-	In	KGRF-01 S131	mapped	C5	Edit Data below the chart	same	test	-	chart_data_test.rs runs it on a page, a sheet and a slide
 KS-0434	Animate: transition	With no transition the pane reads No Transition Effects and has the button Add an Effect	-	In	KTRN-01 S136	mapped	S3	Inspector > Animation shows a page that says No Animations Yet	planned	rule	-	-
 KS-0435	Animate: transition	With a transition: its thumbnail and name, Change and Preview	-	In	KTRN-01 S136	mapped	S3	-	planned	rule	-	-
 KS-0436	Animate: transition	Duration, 2 s at first, and the direction when the effect has one	-	In	KTRN-01 S136	mapped	S3	-	planned	rule	-	-
@@ -829,7 +829,7 @@ KS-0792	Context menu: image	Remove Background, Reset Background	-	In	KOBJ-01 S09
 KS-0793	Context menu: image	Add to Playground…	-	Out	S100	-	-	-	out	rule	-	-
 KS-0794	Context menu: image gallery	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object	-	In	KOBJ-04 KXVI-32 S098	added	C2	Context menu of objects, with no Reapply Slide Layout to Object	differs	code	B-302	Reapply Slide Layout to Object comes with the layouts, in S1 (KS-0783)
 KS-0795	Context menu: movie	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object; Replace (submenu)	-	In	KOBJ-09 KOBJ-04 S114	mapped	C2	The same items, with Add Link and Replace Movie…	differs	test	B-302	B-124-media AC-22. Reapply Slide Layout to Object comes with the layouts of slides (S1)
-KS-0796	Context menu: chart	Edit Chart Data	-	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
+KS-0796	Context menu: chart	Edit Chart Data	-	In	KGRF-01 S131	mapped	C5	Context menu of a chart > Edit Chart Data	same	test	-	window.rs: b217_s131_w142_ac1_ac9_the_panel_chart_data_in_a_window
 KS-0797	Context menu: chart	The items of order, alignment and editing; Reapply Slide Layout to Object	-	In	KOBJ-04 S110 S132	mapped	C2 C5	Context menu of objects, with no Reapply Slide Layout to Object	differs	test	B-302	B-168 AC-13. The item comes with the layouts of slides, in S1
 KS-0798	Context menu: chart	Copy as PDF	-	In	KXVI-54 S131	added	C5	-	planned	rule	-	-
 KS-0799	Context menu: chart	Show Title, Show Legend, Show Border	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
@@ -1005,7 +1005,7 @@ KS-0968	Guide: tables	Alphabetize or sort table data	-	In	KTAB-07 S127	mapped	C4
 KS-0969	Guide: tables	Calculate values using data in table cells; Use the Formulas and Functions Help	-	In	KTAB-10 S126	mapped	C4	The formula editor, the pane of the functions and the quick formulas	same	test	-	T103-formula-editor, T104-functions-browser and T105-quick-formulas, on a page, a sheet and a slide
 KS-0970	Guide: charts	Add or delete a chart	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	The Chart button: 2D, 3D and Interactive, on six pages of colors; Delete	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
 KS-0971	Guide: charts	Change a chart from one type to another	-	In	KGRF-01 S129	mapped	C5	Chart tab > Chart Type	same	test	-	chart_pane/types_test.rs runs it on a page, a sheet and a slide
-KS-0972	Guide: charts	Modify chart data	-	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
+KS-0972	Guide: charts	Modify chart data	-	In	KGRF-01 S131	mapped	C5	The panel Chart Data, under the document	same	test	-	chart_data_test.rs runs it on a page, a sheet and a slide
 KS-0973	Guide: charts	Move, resize, and rotate a chart	-	In	KGRF-03 S134	mapped	C5	-	planned	rule	-	-
 KS-0974	Guide: charts	Change the look of data series	-	In	KGRF-03 KXVI-55 S132	added	C5	-	planned	rule	-	-
 KS-0975	Guide: charts	Add a legend, gridlines, and other markings	-	In	KGRF-03 KXVI-56 S132	added	C5	-	planned	rule	-	-
@@ -1312,15 +1312,15 @@ KS-1275	Keys: Tables	Add or remove the left border	Ctrl-Option-Cmd-Left Arrow	In
 KS-1276	Keys: Tables	Turn on autofill mode	Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	On the page, around the table; Ctrl+\	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 KS-1277	Keys: Tables	Autofill from the column before	Ctrl-Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Ctrl+Alt+\ (D-214)
 KS-1278	Keys: Tables	Autofill from the row above	Option-Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Alt+\ (D-214)
-KS-1279	Keys: Chart data	Show or hide the Chart Data Editor	Shift-Cmd-D	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
-KS-1280	Keys: Chart data	Complete a cell entry and move the selection down	Return	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
-KS-1281	Keys: Chart data	Complete a cell entry and move the selection up	Shift-Return	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
-KS-1282	Keys: Chart data	Complete a cell entry and move the selection to the right	Tab	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
-KS-1283	Keys: Chart data	Complete a cell entry and move the selection to the left	Shift-Tab	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
-KS-1284	Keys: Chart data	Move one character to the left or right	Press the Left Arrow or Right Arrow key	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
-KS-1285	Keys: Chart data	Move to the beginning of text or to the end of text	Press the Up Arrow or Down Arrow key	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
-KS-1286	Keys: Chart data	Move the chart legend one point	Select the legend, then press an arrow key	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
-KS-1287	Keys: Chart data	Move the chart legend ten points	Select the legend, press and hold Shift, then press an arrow key	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
+KS-1279	Keys: Chart data	Show or hide the Chart Data Editor	Shift-Cmd-D	In	KGRF-01 S131	mapped	C5	Edit Data below the chart; a double click on the chart; Edit Chart Data in its context menu	by decision	test	-	Shift+Ctrl+D duplicates the document in Desk (D-022, D-266)
+KS-1280	Keys: Chart data	Complete a cell entry and move the selection down	Return	In	KGRF-01 S131	mapped	C5	Return	same	test	-	The table of the panel has the keys of every table (B-122, B-317)
+KS-1281	Keys: Chart data	Complete a cell entry and move the selection up	Shift-Return	In	KGRF-01 S131	mapped	C5	Shift+Return	same	test	-	The table of the panel has the keys of every table (B-122, B-317)
+KS-1282	Keys: Chart data	Complete a cell entry and move the selection to the right	Tab	In	KGRF-01 S131	mapped	C5	Tab	same	test	-	The table of the panel has the keys of every table (B-122, B-317)
+KS-1283	Keys: Chart data	Complete a cell entry and move the selection to the left	Shift-Tab	In	KGRF-01 S131	mapped	C5	Shift+Tab	same	test	-	The table of the panel has the keys of every table (B-122, B-317)
+KS-1284	Keys: Chart data	Move one character to the left or right	Press the Left Arrow or Right Arrow key	In	KGRF-01 S131	mapped	C5	Left or Right	same	test	-	The table of the panel has the keys of every table (B-122, B-317)
+KS-1285	Keys: Chart data	Move to the beginning of text or to the end of text	Press the Up Arrow or Down Arrow key	In	KGRF-01 S131	mapped	C5	Up or Down, on the first or the last line	same	test	-	The table of the panel has the keys of every table (B-122, B-317)
+KS-1286	Keys: Chart data	Move the chart legend one point	Select the legend, then press an arrow key	In	KGRF-03 S132	mapped	C5	An arrow with the legend chosen	same	test	-	editing/chart_parts_test.rs runs it on a page, a sheet and a slide
+KS-1287	Keys: Chart data	Move the chart legend ten points	Select the legend, press and hold Shift, then press an arrow key	In	KGRF-03 S132	mapped	C5	Shift and an arrow with the legend chosen	same	test	-	editing/chart_parts_test.rs runs it on a page, a sheet and a slide
 KS-1288	Keys: Cell references in a formula	Navigate to and select a single cell	Press Option and an arrow key	In	KTAB-10 S126	mapped	C4	Alt and an arrow key	same	test	-	T103-formula-editor AC-14
 KS-1289	Keys: Cell references in a formula	Extend or shrink a selected cell reference	Press Option-Shift and an arrow key	In	KTAB-10 S126	mapped	C4	Alt, Shift and an arrow key	same	test	-	T103-formula-editor AC-14
 KS-1290	Keys: Cell references in a formula	Navigate to the first or last nonheader cell in a row or column	Press Option-Cmd and an arrow key	In	KTAB-10 S126	mapped	C4	Alt with Home, End, Page Up and Page Down	moved	test	-	T103-formula-editor AC-14. Ctrl+Alt with the arrows changes the workspace of GNOME (D-233)

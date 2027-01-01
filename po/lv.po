@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-27 06:07+0000\n"
+"POT-Creation-Date: 2026-12-27 07:55+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Latvian\n"
@@ -94,13 +94,13 @@ msgid "Table Styles"
 msgstr "Tabulu stili"
 
 #: crates/desk-tables/src/area.rs:55 crates/desk-ui/src/comments_page.rs:206
-#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:6103
+#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:6125
 #: crates/desk-ui/src/window/slides.rs:123
 msgid "Comments"
 msgstr "Komentāri"
 
 #: crates/desk-tables/src/area.rs:58 crates/desk-ui/src/find.rs:732
-#: crates/desk-ui/src/window.rs:6117
+#: crates/desk-ui/src/window.rs:6139
 msgid "Search Results"
 msgstr "Meklēšanas rezultāti"
 
@@ -152,13 +152,13 @@ msgstr "Nosaukums"
 #: crates/desk-ui/src/styles_drawer.rs:663
 #: crates/desk-ui/src/styles_drawer.rs:796
 #: crates/desk-ui/src/styles_drawer.rs:869 crates/desk-ui/src/thumbnails.rs:788
-#: crates/desk-ui/src/window.rs:2567 crates/desk-ui/src/window.rs:2704
-#: crates/desk-ui/src/window.rs:2905 crates/desk-ui/src/window.rs:3060
-#: crates/desk-ui/src/window.rs:3099 crates/desk-ui/src/window.rs:3151
-#: crates/desk-ui/src/window.rs:3271 crates/desk-ui/src/window.rs:3333
-#: crates/desk-ui/src/window.rs:3674 crates/desk-ui/src/window.rs:3816
-#: crates/desk-ui/src/window.rs:4076 crates/desk-ui/src/window.rs:4323
-#: crates/desk-ui/src/window.rs:4377 crates/desk-ui/src/window.rs:5403
+#: crates/desk-ui/src/window.rs:2588 crates/desk-ui/src/window.rs:2725
+#: crates/desk-ui/src/window.rs:2927 crates/desk-ui/src/window.rs:3082
+#: crates/desk-ui/src/window.rs:3121 crates/desk-ui/src/window.rs:3173
+#: crates/desk-ui/src/window.rs:3293 crates/desk-ui/src/window.rs:3355
+#: crates/desk-ui/src/window.rs:3696 crates/desk-ui/src/window.rs:3838
+#: crates/desk-ui/src/window.rs:4098 crates/desk-ui/src/window.rs:4345
+#: crates/desk-ui/src/window.rs:4399 crates/desk-ui/src/window.rs:5425
 #: crates/desk-ui/src/window/format_actions.rs:538
 #: crates/desk-ui/src/window/objects.rs:487
 #: crates/desk-ui/src/window/objects.rs:518
@@ -166,7 +166,7 @@ msgid "_Cancel"
 msgstr "At_celt"
 
 #: crates/desk-tables/src/area.rs:509 crates/desk-ui/src/styles_drawer.rs:664
-#: crates/desk-ui/src/window.rs:3272
+#: crates/desk-ui/src/window.rs:3294
 #: crates/desk-ui/src/window/format_actions.rs:539
 #: crates/desk-ui/src/window/objects.rs:519
 #: crates/desk-ui/src/window/rename.rs:43
@@ -433,7 +433,7 @@ msgstr "_Lapa"
 msgid "_Duplicate Sheet"
 msgstr "_Dublēt lapu"
 
-#: crates/desk-tables/src/main.rs:148 crates/desk-ui/src/commands.rs:1654
+#: crates/desk-tables/src/main.rs:148 crates/desk-ui/src/commands.rs:1663
 msgid "Re_name…"
 msgstr "_Pārdēvēt…"
 
@@ -446,12 +446,12 @@ msgid "Move _Right"
 msgstr "Pārvietot pa _labi"
 
 #: crates/desk-tables/src/main.rs:151 crates/desk-tables/src/main.rs:159
-#: crates/desk-ui/src/commands.rs:1379 crates/desk-ui/src/commands.rs:2283
+#: crates/desk-ui/src/commands.rs:1384 crates/desk-ui/src/commands.rs:2292
 #: crates/desk-ui/src/custom_format.rs:647
 #: crates/desk-ui/src/record_dialog.rs:93
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:574
-#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3334
-#: crates/desk-ui/src/window.rs:4077 crates/desk-ui/src/window/objects.rs:488
+#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3356
+#: crates/desk-ui/src/window.rs:4099 crates/desk-ui/src/window/objects.rs:488
 msgid "_Delete"
 msgstr "Dzē_st"
 
@@ -581,7 +581,7 @@ msgstr "I_zvēlēties…"
 msgid "_Blank Sheet"
 msgstr "_Tukšu lapu"
 
-#: crates/desk-tables/src/menus.rs:151 crates/desk-ui/src/commands.rs:820
+#: crates/desk-tables/src/menus.rs:151 crates/desk-ui/src/commands.rs:825
 msgid "_Duplicate"
 msgstr "_Dublēt"
 
@@ -679,7 +679,7 @@ msgid "Choose the Functions"
 msgstr "Izvēlēties funkcijas"
 
 #: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:148
-#: crates/desk-ui/src/editing/chart_parts.rs:301
+#: crates/desk-ui/src/editing/chart_parts.rs:302
 #: crates/desk-ui/src/formatting.rs:979 crates/desk-ui/src/formatting.rs:1014
 #: crates/desk-ui/src/formatting.rs:1041 crates/desk-ui/src/formatting.rs:1062
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/window/header.rs:99
@@ -814,7 +814,7 @@ msgstr "Stūraina"
 
 #: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:37
 #: crates/desk-ui/src/formatting.rs:1023 crates/desk-ui/src/inspector.rs:182
-#: crates/desk-ui/src/window.rs:4650
+#: crates/desk-ui/src/window.rs:4672
 msgid "Arrange"
 msgstr "Izkārtot"
 
@@ -1036,7 +1036,7 @@ msgstr "Virsraksts un paraksts"
 #: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:131
 #: crates/desk-ui/src/chart_pane.rs:428
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:21
-#: crates/desk-ui/src/chart_pane/text_rows.rs:36
+#: crates/desk-ui/src/chart_pane/text_rows.rs:44
 #: crates/desk-ui/src/formatting.rs:1015 crates/desk-ui/src/gallery_pane.rs:62
 #: crates/desk-ui/src/graphic_pane.rs:240 crates/desk-ui/src/properties.rs:100
 #: crates/desk-ui/src/style_looks.rs:29 crates/desk-ui/src/table_pane.rs:131
@@ -1109,7 +1109,7 @@ msgstr "Galvene"
 msgid "_Position"
 msgstr "_Novietojums"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:2310
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:2319
 msgid "_Alignment"
 msgstr "Lī_dzinājums"
 
@@ -1126,7 +1126,7 @@ msgstr "Pa kreisi"
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:25
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:138
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:34
-#: crates/desk-ui/src/commands.rs:1282 crates/desk-ui/src/format_pane.rs:63
+#: crates/desk-ui/src/commands.rs:1287 crates/desk-ui/src/format_pane.rs:63
 #: crates/desk-ui/src/object_text_pane.rs:65 crates/desk-ui/src/tab_stops.rs:42
 msgid "Center"
 msgstr "Centrā"
@@ -1232,7 +1232,7 @@ msgid "Dot"
 msgstr "Punkts"
 
 #: crates/desk-ui/src/bullet_pictures.rs:108
-#: crates/desk-ui/src/chart_pane/colors.rs:204
+#: crates/desk-ui/src/chart_pane/colors.rs:241
 #: crates/desk-ui/src/color_popover.rs:43
 #: crates/desk-ui/src/object_styles_pane.rs:34
 #: crates/desk-ui/src/window/header.rs:654
@@ -1240,7 +1240,7 @@ msgid "Blue"
 msgstr "Zila"
 
 #: crates/desk-ui/src/bullet_pictures.rs:109
-#: crates/desk-ui/src/chart_pane/colors.rs:205
+#: crates/desk-ui/src/chart_pane/colors.rs:242
 #: crates/desk-ui/src/color_popover.rs:47
 #: crates/desk-ui/src/object_styles_pane.rs:35
 #: crates/desk-ui/src/window/header.rs:653
@@ -1248,7 +1248,7 @@ msgid "Green"
 msgstr "Zaļa"
 
 #: crates/desk-ui/src/bullet_pictures.rs:110
-#: crates/desk-ui/src/chart_pane/colors.rs:206
+#: crates/desk-ui/src/chart_pane/colors.rs:243
 #: crates/desk-ui/src/color_popover.rs:55
 #: crates/desk-ui/src/object_styles_pane.rs:36
 #: crates/desk-ui/src/window/header.rs:658
@@ -1256,14 +1256,14 @@ msgid "Orange"
 msgstr "Oranža"
 
 #: crates/desk-ui/src/bullet_pictures.rs:111
-#: crates/desk-ui/src/chart_pane/colors.rs:208
+#: crates/desk-ui/src/chart_pane/colors.rs:245
 #: crates/desk-ui/src/color_popover.rs:63
 #: crates/desk-ui/src/window/header.rs:656
 msgid "Purple"
 msgstr "Violeta"
 
 #: crates/desk-ui/src/bullet_pictures.rs:112
-#: crates/desk-ui/src/chart_pane/colors.rs:207
+#: crates/desk-ui/src/chart_pane/colors.rs:244
 #: crates/desk-ui/src/color_popover.rs:59
 #: crates/desk-ui/src/object_styles_pane.rs:42
 #: crates/desk-ui/src/window/header.rs:659
@@ -1271,7 +1271,7 @@ msgid "Red"
 msgstr "Sarkana"
 
 #: crates/desk-ui/src/bullet_pictures.rs:113
-#: crates/desk-ui/src/chart_pane/colors.rs:197
+#: crates/desk-ui/src/chart_pane/colors.rs:234
 #: crates/desk-ui/src/object_styles_pane.rs:38
 msgid "Gray"
 msgstr "Pelēkās"
@@ -1312,8 +1312,8 @@ msgstr ""
 "dokumentā."
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:3092
-#: crates/desk-ui/src/window.rs:3264
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:3114
+#: crates/desk-ui/src/window.rs:3286
 msgid "_Name"
 msgstr "_Nosaukums"
 
@@ -1321,25 +1321,25 @@ msgstr "_Nosaukums"
 msgid "Captured"
 msgstr "Fiksēta"
 
-#: crates/desk-ui/src/captured_pages.rs:45 crates/desk-ui/src/window.rs:4620
-#: crates/desk-ui/src/window.rs:4628 crates/desk-ui/src/window/header.rs:92
+#: crates/desk-ui/src/captured_pages.rs:45 crates/desk-ui/src/window.rs:4642
+#: crates/desk-ui/src/window.rs:4650 crates/desk-ui/src/window/header.rs:92
 #: crates/desk-ui/src/window/header.rs:95
 msgid "Insert"
 msgstr "Ievietot"
 
-#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1796
+#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1805
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:66
-#: crates/desk-ui/src/window.rs:6698
+#: crates/desk-ui/src/window.rs:6725
 msgid "Delete"
 msgstr "Dzēst"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:213
 #: crates/desk-ui/src/lib.rs:235 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
-#: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2724
-#: crates/desk-ui/src/window.rs:3971 crates/desk-ui/src/window.rs:6035
+#: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2745
+#: crates/desk-ui/src/window.rs:3993 crates/desk-ui/src/window.rs:6057
 #: crates/desk-ui/src/window/format_actions.rs:561
 #: crates/desk-ui/src/window/insert_actions.rs:178
 msgid "_Close"
@@ -1415,7 +1415,7 @@ msgid "Text"
 msgstr "Teksts"
 
 #: crates/desk-ui/src/cell_format_pane.rs:36
-#: crates/desk-ui/src/commands.rs:1713 crates/desk-ui/src/custom_format.rs:29
+#: crates/desk-ui/src/commands.rs:1722 crates/desk-ui/src/custom_format.rs:29
 msgid "Date & Time"
 msgstr "Datums un laiks"
 
@@ -1635,7 +1635,7 @@ msgstr "Mazākā vienība"
 
 #: crates/desk-ui/src/cell_format_pane.rs:517
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:265
-#: crates/desk-ui/src/chart_pane/text_rows.rs:295
+#: crates/desk-ui/src/chart_pane/text_rows.rs:298
 #: crates/desk-ui/src/editing/object_looks.rs:156
 #: crates/desk-ui/src/editing/object_looks.rs:186
 #: crates/desk-ui/src/formatting.rs:371 crates/desk-ui/src/formatting.rs:378
@@ -1770,50 +1770,27 @@ msgstr "Objekts"
 msgid "Paragraph Break"
 msgstr "Rindkopas pārtraukums"
 
-#: crates/desk-ui/src/chart_data.rs:179 crates/desk-ui/src/undo_names.rs:22
-msgid "Add Row"
-msgstr "Pievienot rindu"
-
-#: crates/desk-ui/src/chart_data.rs:180 crates/desk-ui/src/undo_names.rs:68
-msgid "Delete Row"
-msgstr "Dzēst rindu"
-
-#: crates/desk-ui/src/chart_data.rs:181 crates/desk-ui/src/undo_names.rs:20
-msgid "Add Column"
-msgstr "Pievienot kolonnu"
-
-#: crates/desk-ui/src/chart_data.rs:182 crates/desk-ui/src/undo_names.rs:67
-msgid "Delete Column"
-msgstr "Dzēst kolonnu"
-
-#: crates/desk-ui/src/chart_data.rs:196
-msgid "Series in Rows"
-msgstr "Sērijas rindās"
-
-#: crates/desk-ui/src/chart_data.rs:197
-msgid "Series in Columns"
-msgstr "Sērijas kolonnās"
-
-#: crates/desk-ui/src/chart_data.rs:217 crates/desk-ui/src/chart_pane.rs:137
-#: crates/desk-ui/src/undo_names.rs:50
-msgid "Share X Values"
-msgstr "Kopīgas X vērtības"
-
-#: crates/desk-ui/src/chart_data.rs:227
-msgid "Row"
-msgstr "Rinda"
-
-#: crates/desk-ui/src/chart_data.rs:238 crates/desk-ui/src/chart_types.rs:25
-msgid "Column"
-msgstr "Kolonna"
-
-#: crates/desk-ui/src/chart_data.rs:252
-msgid "Done"
-msgstr "Gatavs"
-
-#: crates/desk-ui/src/chart_data.rs:260 crates/desk-ui/src/chart_pane.rs:144
+#: crates/desk-ui/src/chart_data.rs:116 crates/desk-ui/src/chart_data.rs:152
+#: crates/desk-ui/src/chart_data.rs:470 crates/desk-ui/src/chart_pane.rs:144
 msgid "Chart Data"
 msgstr "Diagrammas dati"
+
+#: crates/desk-ui/src/chart_data.rs:124
+msgid "Rows as Series"
+msgstr "Rindas kā sērijas"
+
+#: crates/desk-ui/src/chart_data.rs:125
+msgid "Columns as Series"
+msgstr "Kolonnas kā sērijas"
+
+#: crates/desk-ui/src/chart_data.rs:131 crates/desk-ui/src/chart_data.rs:135
+#: crates/desk-ui/src/find.rs:339
+msgid "Close"
+msgstr "Aizvērt"
+
+#: crates/desk-ui/src/chart_data.rs:588 crates/desk-ui/src/window.rs:3799
+msgid "_Select All"
+msgstr "Atlasīt _visu"
 
 #: crates/desk-ui/src/chart_pane.rs:132
 msgid "Title Text"
@@ -1821,13 +1798,18 @@ msgstr "Virsraksta teksts"
 
 #: crates/desk-ui/src/chart_pane.rs:135
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:22
-#: crates/desk-ui/src/chart_pane/text_rows.rs:37
-#: crates/desk-ui/src/editing/chart_parts.rs:289
+#: crates/desk-ui/src/chart_pane/text_rows.rs:45
+#: crates/desk-ui/src/editing/chart_parts.rs:191
 #: crates/desk-ui/src/undo_names.rs:49
 msgid "Legend"
 msgstr "Leģenda"
 
+#: crates/desk-ui/src/chart_pane.rs:137 crates/desk-ui/src/undo_names.rs:50
+msgid "Share X Values"
+msgstr "Kopīgas X vērtības"
+
 #: crates/desk-ui/src/chart_pane.rs:139
+#: crates/desk-ui/src/editing/chart_data_button.rs:26
 msgid "Edit Data"
 msgstr "Rediģēt datus"
 
@@ -1911,7 +1893,6 @@ msgid "Right Vertical"
 msgstr "Vertikāli pa labi"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:42
-#: crates/desk-ui/src/chart_pane/text_rows.rs:54
 #: crates/desk-ui/src/formatting.rs:1059 crates/desk-ui/src/undo_names.rs:63
 msgid "Reference Line"
 msgstr "Atskaites līnija"
@@ -1965,7 +1946,6 @@ msgid "Angle"
 msgstr "Leņķis"
 
 #: crates/desk-ui/src/chart_pane/axis_tab.rs:326
-#: crates/desk-ui/src/chart_pane/text_rows.rs:46
 #: crates/desk-ui/src/undo_names.rs:265
 msgid "Axis Name"
 msgstr "Ass nosaukums"
@@ -2039,7 +2019,6 @@ msgstr "Palīgsoļi"
 #: crates/desk-ui/src/chart_pane/series_tab.rs:495
 #: crates/desk-ui/src/chart_pane/series_tab.rs:507
 #: crates/desk-ui/src/chart_pane/wedges_tab.rs:55
-#: crates/desk-ui/src/editing/chart_parts.rs:291
 #: crates/desk-ui/src/undo_names.rs:272
 msgid "Value Labels"
 msgstr "Vērtību etiķetes"
@@ -2221,7 +2200,7 @@ msgid "Soft Fill"
 msgstr "Maiga aizpildoša gaisma"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:26
-#: crates/desk-ui/src/chart_pane/colors.rs:183
+#: crates/desk-ui/src/chart_pane/colors.rs:220
 #: crates/desk-ui/src/editing/object_looks.rs:212
 #: crates/desk-ui/src/editing/object_looks.rs:250
 #: crates/desk-ui/src/effects.rs:101 crates/desk-ui/src/export.rs:81
@@ -2401,8 +2380,8 @@ msgstr "Fons un apmale"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:378
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:379
-#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:759
-#: crates/desk-ui/src/window.rs:761 crates/desk-ui/src/window.rs:765
+#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:768
+#: crates/desk-ui/src/window.rs:770 crates/desk-ui/src/window.rs:774
 msgid "Background"
 msgstr "Fons"
 
@@ -2433,44 +2412,44 @@ msgstr "Apmales platums"
 msgid "Shadow"
 msgstr "Ēna"
 
-#: crates/desk-ui/src/chart_pane/colors.rs:36
+#: crates/desk-ui/src/chart_pane/colors.rs:38
 #: crates/desk-ui/src/undo_names.rs:46
 msgid "Chart Colors"
 msgstr "Diagrammas krāsas"
 
-#: crates/desk-ui/src/chart_pane/colors.rs:42
-#: crates/desk-ui/src/chart_pane/colors.rs:78
+#: crates/desk-ui/src/chart_pane/colors.rs:44
+#: crates/desk-ui/src/chart_pane/colors.rs:80
 #: crates/desk-ui/src/ready_fills.rs:165
 msgid "Colors"
 msgstr "Krāsas"
 
-#: crates/desk-ui/src/chart_pane/colors.rs:79
-#: crates/desk-ui/src/chart_pane/colors.rs:222
+#: crates/desk-ui/src/chart_pane/colors.rs:81
+#: crates/desk-ui/src/chart_pane/colors.rs:259
 #: crates/desk-ui/src/ready_fills.rs:166
 msgid "Gradients"
 msgstr "Krāsu pārejas"
 
-#: crates/desk-ui/src/chart_pane/colors.rs:80
+#: crates/desk-ui/src/chart_pane/colors.rs:82
 msgid "Textures"
 msgstr "Tekstūras"
 
-#: crates/desk-ui/src/chart_pane/colors.rs:184
+#: crates/desk-ui/src/chart_pane/colors.rs:221
 msgid "Pastel"
 msgstr "Pasteļkrāsas"
 
-#: crates/desk-ui/src/chart_pane/colors.rs:187
+#: crates/desk-ui/src/chart_pane/colors.rs:224
 msgid "Deep"
 msgstr "Piesātinātas"
 
-#: crates/desk-ui/src/chart_pane/colors.rs:191
+#: crates/desk-ui/src/chart_pane/colors.rs:228
 msgid "Warm"
 msgstr "Siltas"
 
-#: crates/desk-ui/src/chart_pane/colors.rs:195
+#: crates/desk-ui/src/chart_pane/colors.rs:232
 msgid "Cool"
 msgstr "Vēsas"
 
-#: crates/desk-ui/src/chart_pane/colors.rs:209
+#: crates/desk-ui/src/chart_pane/colors.rs:246
 #: crates/desk-ui/src/color_popover.rs:67
 #: crates/desk-ui/src/window/header.rs:660
 msgid "Brown"
@@ -2488,7 +2467,7 @@ msgstr "Kā avota datos"
 #: crates/desk-ui/src/chart_pane/controls.rs:430
 #: crates/desk-ui/src/custom_format.rs:250
 #: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:221
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4649
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4671
 msgid "Format"
 msgstr "Formāts"
 
@@ -2512,7 +2491,6 @@ msgstr "Gali"
 #: crates/desk-ui/src/chart_pane/line_tabs.rs:39
 #: crates/desk-ui/src/chart_pane/series_tab.rs:399
 #: crates/desk-ui/src/chart_pane/series_tab.rs:912
-#: crates/desk-ui/src/editing/chart_parts.rs:295
 #: crates/desk-ui/src/formatting.rs:1057 crates/desk-ui/src/undo_names.rs:61
 msgid "Error Bars"
 msgstr "Kļūdu joslas"
@@ -2568,7 +2546,7 @@ msgid "Align Right"
 msgstr "Līdzināt pa labi"
 
 #: crates/desk-ui/src/chart_pane/part_tabs.rs:44
-#: crates/desk-ui/src/commands.rs:1296 crates/desk-ui/src/format_pane.rs:65
+#: crates/desk-ui/src/commands.rs:1301 crates/desk-ui/src/format_pane.rs:65
 #: crates/desk-ui/src/object_text_pane.rs:67
 msgid "Justify"
 msgstr "Izlīdzināt"
@@ -2622,7 +2600,7 @@ msgid "Bottom Right"
 msgstr "Apakšā pa labi"
 
 #: crates/desk-ui/src/chart_pane/series_tab.rs:47
-#: crates/desk-ui/src/chart_pane/text_rows.rs:134
+#: crates/desk-ui/src/chart_pane/text_rows.rs:137
 #: crates/desk-ui/src/chart_types.rs:152 crates/desk-ui/src/equation_pane.rs:37
 #: crates/desk-ui/src/fonts.rs:457 crates/desk-ui/src/fonts.rs:516
 #: crates/desk-ui/src/lists_pane.rs:503
@@ -2786,7 +2764,7 @@ msgid "Bubble Size"
 msgstr "Burbuļu izmērs"
 
 #: crates/desk-ui/src/chart_pane/series_tab.rs:671
-#: crates/desk-ui/src/chart_pane/text_rows.rs:56
+#: crates/desk-ui/src/chart_pane/text_rows.rs:59
 #: crates/desk-ui/src/undo_names.rs:57
 msgid "Summary Labels"
 msgstr "Summu etiķetes"
@@ -2795,7 +2773,7 @@ msgstr "Summu etiķetes"
 #: crates/desk-ui/src/chart_pane/series_tab.rs:754
 #: crates/desk-ui/src/chart_pane/shadow.rs:84
 #: crates/desk-ui/src/chart_pane/shadow.rs:86
-#: crates/desk-ui/src/chart_pane/text_rows.rs:138
+#: crates/desk-ui/src/chart_pane/text_rows.rs:141
 #: crates/desk-ui/src/drop_cap_pane.rs:82
 #: crates/desk-ui/src/drop_cap_pane.rs:87 crates/desk-ui/src/effects.rs:346
 #: crates/desk-ui/src/effects.rs:362 crates/desk-ui/src/effects.rs:400
@@ -2844,7 +2822,6 @@ msgid "No Line"
 msgstr "Bez līnijas"
 
 #: crates/desk-ui/src/chart_pane/series_tab.rs:814
-#: crates/desk-ui/src/editing/chart_parts.rs:297
 #: crates/desk-ui/src/formatting.rs:1058 crates/desk-ui/src/undo_names.rs:60
 msgid "Trendline"
 msgstr "Tendences līnija"
@@ -2888,7 +2865,7 @@ msgid "Range"
 msgstr "Diapazons"
 
 #: crates/desk-ui/src/chart_pane/shadow.rs:78
-#: crates/desk-ui/src/commands.rs:1471 crates/desk-ui/src/undo_names.rs:340
+#: crates/desk-ui/src/commands.rs:1480 crates/desk-ui/src/undo_names.rs:340
 msgid "Group"
 msgstr "Grupēt"
 
@@ -2960,19 +2937,19 @@ msgstr "Savienojuma līnija"
 msgid "Chart Font"
 msgstr "Diagrammas fonts"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:35
+#: crates/desk-ui/src/chart_pane/text_rows.rs:43
 msgid "Whole Chart"
 msgstr "Visa diagramma"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:91
+#: crates/desk-ui/src/chart_pane/text_rows.rs:94
 msgid "Text Of"
 msgstr "Teksts elementam"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:116
+#: crates/desk-ui/src/chart_pane/text_rows.rs:119
 msgid "Use Chart Font"
 msgstr "Izmantot diagrammas fontu"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:151
+#: crates/desk-ui/src/chart_pane/text_rows.rs:154
 #: crates/desk-ui/src/fonts.rs:532 crates/desk-ui/src/fonts.rs:533
 #: crates/desk-ui/src/fonts.rs:535 crates/desk-ui/src/object_text_pane.rs:174
 #: crates/desk-ui/src/object_text_pane.rs:180
@@ -2982,43 +2959,43 @@ msgstr "Izmantot diagrammas fontu"
 msgid "Text Color"
 msgstr "Teksta krāsa"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:167
-#: crates/desk-ui/src/chart_pane/text_rows.rs:180
+#: crates/desk-ui/src/chart_pane/text_rows.rs:170
+#: crates/desk-ui/src/chart_pane/text_rows.rs:183
 #: crates/desk-ui/src/fonts.rs:345 crates/desk-ui/src/fonts.rs:511
 #: crates/desk-ui/src/object_text_pane.rs:137
 msgid "Family"
 msgstr "Saime"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:229
+#: crates/desk-ui/src/chart_pane/text_rows.rs:232
 #: crates/desk-ui/src/custom_format.rs:142
 #: crates/desk-ui/src/object_text_pane.rs:144
 msgid "Type"
 msgstr "Tips"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:272
-#: crates/desk-ui/src/commands.rs:1182 crates/desk-ui/src/fonts.rs:209
+#: crates/desk-ui/src/chart_pane/text_rows.rs:275
+#: crates/desk-ui/src/commands.rs:1187 crates/desk-ui/src/fonts.rs:209
 #: crates/desk-ui/src/object_text_pane.rs:44
 #: crates/desk-ui/src/rules_pane.rs:125 crates/desk-ui/src/rules_pane.rs:439
 msgid "Bold"
 msgstr "Treknraksts"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:278
-#: crates/desk-ui/src/commands.rs:1185 crates/desk-ui/src/fonts.rs:204
+#: crates/desk-ui/src/chart_pane/text_rows.rs:281
+#: crates/desk-ui/src/commands.rs:1190 crates/desk-ui/src/fonts.rs:204
 #: crates/desk-ui/src/object_text_pane.rs:45
 #: crates/desk-ui/src/rules_pane.rs:124 crates/desk-ui/src/rules_pane.rs:440
 #: crates/desk-ui/src/style_looks.rs:48
 msgid "Italic"
 msgstr "Slīpraksts"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:284
-#: crates/desk-ui/src/commands.rs:1190 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/chart_pane/text_rows.rs:287
+#: crates/desk-ui/src/commands.rs:1195 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/fonts.rs:524 crates/desk-ui/src/fonts.rs:538
 #: crates/desk-ui/src/object_text_pane.rs:49
 #: crates/desk-ui/src/rules_pane.rs:443 crates/desk-ui/src/style_looks.rs:52
 msgid "Underline"
 msgstr "Pasvītrojums"
 
-#: crates/desk-ui/src/chart_pane/text_rows.rs:290
+#: crates/desk-ui/src/chart_pane/text_rows.rs:293
 #: crates/desk-ui/src/fonts.rs:529 crates/desk-ui/src/fonts.rs:530
 #: crates/desk-ui/src/fonts.rs:539 crates/desk-ui/src/object_text_pane.rs:54
 #: crates/desk-ui/src/rules_pane.rs:448 crates/desk-ui/src/style_looks.rs:51
@@ -3081,6 +3058,10 @@ msgstr "Beigas"
 #: crates/desk-ui/src/chart_styles.rs:102 crates/desk-ui/src/chart_types.rs:321
 msgid "Chart Style {number}"
 msgstr "{number}. diagrammas stils"
+
+#: crates/desk-ui/src/chart_types.rs:25
+msgid "Column"
+msgstr "Kolonna"
 
 #: crates/desk-ui/src/chart_types.rs:29
 msgid "Stacked Column"
@@ -3177,2034 +3158,2038 @@ msgstr "Dokumenta krāsa"
 msgid "Custom…"
 msgstr "Pielāgota…"
 
-#: crates/desk-ui/src/commands.rs:767 crates/desk-ui/src/commands.rs:778
+#: crates/desk-ui/src/commands.rs:772 crates/desk-ui/src/commands.rs:783
 msgid "New document"
 msgstr "Jauns dokuments"
 
-#: crates/desk-ui/src/commands.rs:772
+#: crates/desk-ui/src/commands.rs:777
 msgid "_New Document"
 msgstr "_Jauns dokuments"
 
-#: crates/desk-ui/src/commands.rs:773 crates/desk-ui/src/commands.rs:791
+#: crates/desk-ui/src/commands.rs:778 crates/desk-ui/src/commands.rs:796
 msgid "New…"
 msgstr "Jauns…"
 
-#: crates/desk-ui/src/commands.rs:785
+#: crates/desk-ui/src/commands.rs:790
 msgid "New window"
 msgstr "Jauns logs"
 
-#: crates/desk-ui/src/commands.rs:790
+#: crates/desk-ui/src/commands.rs:795
 msgid "_New Window"
 msgstr "Jauns _logs"
 
-#: crates/desk-ui/src/commands.rs:794
+#: crates/desk-ui/src/commands.rs:799
 msgid "Open a document"
 msgstr "Atvērt dokumentu"
 
-#: crates/desk-ui/src/commands.rs:799
+#: crates/desk-ui/src/commands.rs:804
 msgid "_Open…"
 msgstr "_Atvērt…"
 
-#: crates/desk-ui/src/commands.rs:800
+#: crates/desk-ui/src/commands.rs:805
 msgid "_Clear List"
 msgstr "_Notīrīt sarakstu"
 
-#: crates/desk-ui/src/commands.rs:801
+#: crates/desk-ui/src/commands.rs:806
 msgid "Clear the list of recent documents"
 msgstr "Notīrīt nesen izmantoto dokumentu sarakstu"
 
-#: crates/desk-ui/src/commands.rs:803 crates/desk-ui/src/window.rs:3020
+#: crates/desk-ui/src/commands.rs:808 crates/desk-ui/src/window.rs:3042
 msgid "Save"
 msgstr "Saglabāt"
 
-#: crates/desk-ui/src/commands.rs:803 crates/desk-ui/src/window.rs:4325
+#: crates/desk-ui/src/commands.rs:808 crates/desk-ui/src/window.rs:4347
 msgid "_Save"
 msgstr "_Saglabāt"
 
-#: crates/desk-ui/src/commands.rs:806
+#: crates/desk-ui/src/commands.rs:811
 msgid "Save As"
 msgstr "Saglabāt kā"
 
-#: crates/desk-ui/src/commands.rs:811
+#: crates/desk-ui/src/commands.rs:816
 msgid "Save _As…"
 msgstr "Saglabāt _kā…"
 
-#: crates/desk-ui/src/commands.rs:812
+#: crates/desk-ui/src/commands.rs:817
 msgid "Print"
 msgstr "Drukāt"
 
-#: crates/desk-ui/src/commands.rs:812
+#: crates/desk-ui/src/commands.rs:817
 msgid "_Print…"
 msgstr "_Drukāt…"
 
-#: crates/desk-ui/src/commands.rs:815 crates/desk-ui/src/commands.rs:1369
+#: crates/desk-ui/src/commands.rs:820 crates/desk-ui/src/commands.rs:1374
 #: crates/desk-ui/src/undo_names.rs:93
 msgid "Duplicate"
 msgstr "Dublēt"
 
-#: crates/desk-ui/src/commands.rs:823
+#: crates/desk-ui/src/commands.rs:828
 msgid "Document info"
 msgstr "Dokumenta informācija"
 
-#: crates/desk-ui/src/commands.rs:828
+#: crates/desk-ui/src/commands.rs:833
 msgid "Document _Info"
 msgstr "Dokumenta _informācija"
 
-#: crates/desk-ui/src/commands.rs:832
+#: crates/desk-ui/src/commands.rs:837
 msgid "Close the document"
 msgstr "Aizvērt dokumentu"
 
-#: crates/desk-ui/src/commands.rs:837
+#: crates/desk-ui/src/commands.rs:842
 msgid "C_lose"
 msgstr "_Aizvērt"
 
-#: crates/desk-ui/src/commands.rs:840
+#: crates/desk-ui/src/commands.rs:845
 msgid "Close the window"
 msgstr "Aizvērt logu"
 
-#: crates/desk-ui/src/commands.rs:845
+#: crates/desk-ui/src/commands.rs:850
 msgid "Close _Window"
 msgstr "Aizvērt _logu"
 
-#: crates/desk-ui/src/commands.rs:848
+#: crates/desk-ui/src/commands.rs:853
 msgid "Close all windows"
 msgstr "Aizvērt visus logus"
 
-#: crates/desk-ui/src/commands.rs:853
+#: crates/desk-ui/src/commands.rs:858
 msgid "Close _All Windows"
 msgstr "Aizvērt _visus logus"
 
-#: crates/desk-ui/src/commands.rs:854
+#: crates/desk-ui/src/commands.rs:859
 msgid "Move Tab to _New Window"
 msgstr "Pārvietot cilni uz _jaunu logu"
 
-#: crates/desk-ui/src/commands.rs:855
+#: crates/desk-ui/src/commands.rs:860
 msgid "_Merge All Windows"
 msgstr "_Apvienot visus logus"
 
-#: crates/desk-ui/src/commands.rs:858
+#: crates/desk-ui/src/commands.rs:863
 msgid "Previous or next document"
 msgstr "Iepriekšējais vai nākamais dokuments"
 
-#: crates/desk-ui/src/commands.rs:864
+#: crates/desk-ui/src/commands.rs:869
 msgid "Next or previous document"
 msgstr "Nākamais vai iepriekšējais dokuments"
 
-#: crates/desk-ui/src/commands.rs:870
+#: crates/desk-ui/src/commands.rs:875
 msgid "First to ninth document"
 msgstr "No pirmā līdz devītajam dokumentam"
 
-#: crates/desk-ui/src/commands.rs:877 crates/desk-ui/src/preferences.rs:1050
+#: crates/desk-ui/src/commands.rs:882 crates/desk-ui/src/preferences.rs:1050
 msgid "Preferences"
 msgstr "Iestatījumi"
 
-#: crates/desk-ui/src/commands.rs:882
+#: crates/desk-ui/src/commands.rs:887
 msgid "_Preferences"
 msgstr "_Iestatījumi"
 
-#: crates/desk-ui/src/commands.rs:883
+#: crates/desk-ui/src/commands.rs:888
 msgid "Settings…"
 msgstr "Iestatījumi…"
 
-#: crates/desk-ui/src/commands.rs:886
+#: crates/desk-ui/src/commands.rs:891
 msgid "Keyboard shortcuts"
 msgstr "Tastatūras īsinājumtaustiņi"
 
-#: crates/desk-ui/src/commands.rs:891
+#: crates/desk-ui/src/commands.rs:896
 msgid "_Keyboard Shortcuts"
 msgstr "_Tastatūras īsinājumtaustiņi"
 
-#: crates/desk-ui/src/commands.rs:894
+#: crates/desk-ui/src/commands.rs:899
 msgid "Search commands"
 msgstr "Meklēt komandas"
 
-#: crates/desk-ui/src/commands.rs:899
+#: crates/desk-ui/src/commands.rs:904
 msgid "Search _Commands…"
 msgstr "_Meklēt komandas…"
 
-#: crates/desk-ui/src/commands.rs:900
+#: crates/desk-ui/src/commands.rs:905
 msgid "Help"
 msgstr "Palīdzība"
 
-#: crates/desk-ui/src/commands.rs:900
+#: crates/desk-ui/src/commands.rs:905
 msgid "_Help"
 msgstr "Palīdzī_ba"
 
-#: crates/desk-ui/src/commands.rs:901
+#: crates/desk-ui/src/commands.rs:906
 msgid "Main menu"
 msgstr "Galvenā izvēlne"
 
-#: crates/desk-ui/src/commands.rs:903
+#: crates/desk-ui/src/commands.rs:908
 msgid "Context menu"
 msgstr "Konteksta izvēlne"
 
-#: crates/desk-ui/src/commands.rs:908
+#: crates/desk-ui/src/commands.rs:913
 msgid "Quit"
 msgstr "Iziet"
 
-#: crates/desk-ui/src/commands.rs:912
+#: crates/desk-ui/src/commands.rs:917
 msgid "Show the sidebar"
 msgstr "Rādīt sānjoslu"
 
-#: crates/desk-ui/src/commands.rs:919 crates/desk-ui/src/window/header.rs:152
+#: crates/desk-ui/src/commands.rs:924 crates/desk-ui/src/window/header.rs:152
 #: crates/desk-ui/src/window/header.rs:154
 msgid "Inspector"
 msgstr "Inspektors"
 
-#: crates/desk-ui/src/commands.rs:929
+#: crates/desk-ui/src/commands.rs:934
 msgid "Next tab of the Inspector"
 msgstr "Rādīt nākamo inspektora cilni"
 
-#: crates/desk-ui/src/commands.rs:934
+#: crates/desk-ui/src/commands.rs:939
 msgid "Show Next Inspector Tab"
 msgstr "Rādīt nākamo inspektora cilni"
 
-#: crates/desk-ui/src/commands.rs:937
+#: crates/desk-ui/src/commands.rs:942
 msgid "Previous tab of the Inspector"
 msgstr "Rādīt iepriekšējo inspektora cilni"
 
-#: crates/desk-ui/src/commands.rs:942
+#: crates/desk-ui/src/commands.rs:947
 msgid "Show Previous Inspector Tab"
 msgstr "Rādīt iepriekšējo inspektora cilni"
 
-#: crates/desk-ui/src/commands.rs:945
+#: crates/desk-ui/src/commands.rs:950
 msgid "Show the styles in the sidebar"
 msgstr "Rādīt stilus sānjoslā"
 
-#: crates/desk-ui/src/commands.rs:950
+#: crates/desk-ui/src/commands.rs:955
 msgid "_Styles"
 msgstr "_Stili"
 
-#: crates/desk-ui/src/commands.rs:953
+#: crates/desk-ui/src/commands.rs:958
 msgid "Show colors"
 msgstr "Rādīt krāsas"
 
-#: crates/desk-ui/src/commands.rs:958
+#: crates/desk-ui/src/commands.rs:963
 msgid "_Colors…"
 msgstr "_Krāsas…"
 
-#: crates/desk-ui/src/commands.rs:962
+#: crates/desk-ui/src/commands.rs:967
 msgid "Show the functions"
 msgstr "Rādīt funkcijas"
 
-#: crates/desk-ui/src/commands.rs:967
+#: crates/desk-ui/src/commands.rs:972
 msgid "Formulas and Functions Help"
 msgstr "Formulu un funkciju palīdzība"
 
-#: crates/desk-ui/src/commands.rs:971 crates/desk-ui/src/find.rs:285
+#: crates/desk-ui/src/commands.rs:976 crates/desk-ui/src/find.rs:285
 #: crates/desk-ui/src/find.rs:378
 msgid "Find & Replace"
 msgstr "Atrast un aizstāt"
 
-#: crates/desk-ui/src/commands.rs:978 crates/desk-ui/src/find.rs:318
+#: crates/desk-ui/src/commands.rs:983 crates/desk-ui/src/find.rs:318
 #: crates/desk-ui/src/undo_names.rs:190
 msgid "Replace"
 msgstr "Aizstāt"
 
-#: crates/desk-ui/src/commands.rs:985
+#: crates/desk-ui/src/commands.rs:990
 msgid "Find next"
 msgstr "Atrast nākamo"
 
-#: crates/desk-ui/src/commands.rs:992
+#: crates/desk-ui/src/commands.rs:997
 msgid "Find previous"
 msgstr "Atrast iepriekšējo"
 
-#: crates/desk-ui/src/commands.rs:999
+#: crates/desk-ui/src/commands.rs:1004
 msgid "Use selection for Find"
 msgstr "Izmantot atlasi meklēšanai"
 
-#: crates/desk-ui/src/commands.rs:1008
+#: crates/desk-ui/src/commands.rs:1013
 msgid "Use Selection for Replace"
 msgstr "Izmantot atlasi aizstāšanai"
 
-#: crates/desk-ui/src/commands.rs:1013
+#: crates/desk-ui/src/commands.rs:1018
 msgid "Jump to the selection"
 msgstr "Pāriet uz atlasi"
 
-#: crates/desk-ui/src/commands.rs:1020
+#: crates/desk-ui/src/commands.rs:1025
 #: crates/desk-ui/src/document_controls.rs:441
 msgid "Go to Page"
 msgstr "Doties uz lappusi"
 
-#: crates/desk-ui/src/commands.rs:1025
+#: crates/desk-ui/src/commands.rs:1030
 msgid "Page…"
 msgstr "Lappuse…"
 
-#: crates/desk-ui/src/commands.rs:1029
+#: crates/desk-ui/src/commands.rs:1034
 msgid "Show the search results in the sidebar"
 msgstr "Rādīt meklēšanas rezultātus sānjoslā"
 
-#: crates/desk-ui/src/commands.rs:1034
+#: crates/desk-ui/src/commands.rs:1039
 msgid "Searc_h Results"
 msgstr "Mekl_ēšanas rezultāti"
 
-#: crates/desk-ui/src/commands.rs:1037 crates/desk-ui/src/window.rs:882
+#: crates/desk-ui/src/commands.rs:1042 crates/desk-ui/src/window.rs:891
 msgid "Spelling and Grammar"
 msgstr "Pareizrakstība un gramatika"
 
-#: crates/desk-ui/src/commands.rs:1042 crates/desk-ui/src/window.rs:6295
+#: crates/desk-ui/src/commands.rs:1047 crates/desk-ui/src/window.rs:6317
 msgid "Spe_lling and Grammar"
 msgstr "Pareizrakstība un _gramatika"
 
-#: crates/desk-ui/src/commands.rs:1043
+#: crates/desk-ui/src/commands.rs:1048
 msgid "Show Spelling and Grammar"
 msgstr "Rādīt pareizrakstību un gramatiku"
 
-#: crates/desk-ui/src/commands.rs:1046
+#: crates/desk-ui/src/commands.rs:1051
 msgid "Zoom in"
 msgstr "Tuvināt"
 
-#: crates/desk-ui/src/commands.rs:1053
+#: crates/desk-ui/src/commands.rs:1058
 msgid "Zoom out"
 msgstr "Tālināt"
 
-#: crates/desk-ui/src/commands.rs:1060
+#: crates/desk-ui/src/commands.rs:1065
 msgid "Actual size"
 msgstr "Faktiskais izmērs"
 
-#: crates/desk-ui/src/commands.rs:1067
+#: crates/desk-ui/src/commands.rs:1072
 msgid "Zoom to the selection"
 msgstr "Tuvināt atlasi"
 
-#: crates/desk-ui/src/commands.rs:1072
+#: crates/desk-ui/src/commands.rs:1077
 msgid "Zoom to _Selection"
 msgstr "_Tuvināt atlasi"
 
-#: crates/desk-ui/src/commands.rs:1074
+#: crates/desk-ui/src/commands.rs:1079
 msgid "Fullscreen"
 msgstr "Pilnekrāns"
 
-#: crates/desk-ui/src/commands.rs:1075
+#: crates/desk-ui/src/commands.rs:1080
 msgid "_Fullscreen"
 msgstr "_Pilnekrāns"
 
-#: crates/desk-ui/src/commands.rs:1076
+#: crates/desk-ui/src/commands.rs:1081
 msgid "Enter Full Screen"
 msgstr "Pilnekrāns"
 
-#: crates/desk-ui/src/commands.rs:1078
+#: crates/desk-ui/src/commands.rs:1083
 msgid "Undo"
 msgstr "Atsaukt"
 
-#: crates/desk-ui/src/commands.rs:1081
+#: crates/desk-ui/src/commands.rs:1086
 msgid "Redo"
 msgstr "Atatsaukt"
 
-#: crates/desk-ui/src/commands.rs:1086 crates/desk-ui/src/undo_names.rs:251
+#: crates/desk-ui/src/commands.rs:1091 crates/desk-ui/src/undo_names.rs:251
 msgid "Cut"
 msgstr "Izgriezt"
 
-#: crates/desk-ui/src/commands.rs:1087 crates/desk-ui/src/commands.rs:2279
+#: crates/desk-ui/src/commands.rs:1092 crates/desk-ui/src/commands.rs:2288
 msgid "Cu_t"
 msgstr "I_zgriezt"
 
-#: crates/desk-ui/src/commands.rs:1089
+#: crates/desk-ui/src/commands.rs:1094
 msgid "Copy"
 msgstr "Kopēt"
 
-#: crates/desk-ui/src/commands.rs:1090 crates/desk-ui/src/commands.rs:2280
+#: crates/desk-ui/src/commands.rs:1095 crates/desk-ui/src/commands.rs:2289
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "_Kopēt"
 
-#: crates/desk-ui/src/commands.rs:1092 crates/desk-ui/src/undo_names.rs:185
+#: crates/desk-ui/src/commands.rs:1097 crates/desk-ui/src/undo_names.rs:185
 msgid "Paste"
 msgstr "Ielīmēt"
 
-#: crates/desk-ui/src/commands.rs:1093 crates/desk-ui/src/commands.rs:2281
+#: crates/desk-ui/src/commands.rs:1098 crates/desk-ui/src/commands.rs:2290
 msgid "_Paste"
 msgstr "Ielī_mēt"
 
-#: crates/desk-ui/src/commands.rs:1098
+#: crates/desk-ui/src/commands.rs:1103
 msgid "Paste and match style"
 msgstr "Ielīmēt un pielāgot stilu"
 
-#: crates/desk-ui/src/commands.rs:1103
+#: crates/desk-ui/src/commands.rs:1108
 msgid "Paste and _Match Style"
 msgstr "Ielīmēt u_n pielāgot stilu"
 
-#: crates/desk-ui/src/commands.rs:1106
+#: crates/desk-ui/src/commands.rs:1111
 msgid "Paste _Formula Results"
 msgstr "_Ielīmēt formulu rezultātus"
 
-#: crates/desk-ui/src/commands.rs:1108 crates/desk-ui/src/undo_names.rs:78
+#: crates/desk-ui/src/commands.rs:1113 crates/desk-ui/src/undo_names.rs:78
 msgid "Insert Copied Rows"
 msgstr "Ievietot nokopētās rindas"
 
-#: crates/desk-ui/src/commands.rs:1109 crates/desk-ui/src/undo_names.rs:79
+#: crates/desk-ui/src/commands.rs:1114 crates/desk-ui/src/undo_names.rs:79
 msgid "Insert Copied Columns"
 msgstr "Ievietot nokopētās kolonnas"
 
-#: crates/desk-ui/src/commands.rs:1111
+#: crates/desk-ui/src/commands.rs:1116
 msgid "Mark for Move"
 msgstr "Atzīmēt pārvietošanai"
 
-#: crates/desk-ui/src/commands.rs:1112
+#: crates/desk-ui/src/commands.rs:1117
 msgid "Move Marked Cells"
 msgstr "Pārvietot atzīmētās šūnas"
 
-#: crates/desk-ui/src/commands.rs:1115
+#: crates/desk-ui/src/commands.rs:1120
 msgid "Select all"
 msgstr "Atlasīt visu"
 
-#: crates/desk-ui/src/commands.rs:1120 crates/desk-ui/src/commands.rs:2284
+#: crates/desk-ui/src/commands.rs:1125 crates/desk-ui/src/commands.rs:2293
 msgid "Select _All"
 msgstr "A_tlasīt visu"
 
-#: crates/desk-ui/src/commands.rs:1123
+#: crates/desk-ui/src/commands.rs:1128
 msgid "Deselect all"
 msgstr "Noņemt atlasi visam"
 
-#: crates/desk-ui/src/commands.rs:1128 crates/desk-ui/src/window.rs:3781
+#: crates/desk-ui/src/commands.rs:1133 crates/desk-ui/src/window.rs:3803
 msgid "_Deselect All"
 msgstr "N_oņemt atlasi visam"
 
-#: crates/desk-ui/src/commands.rs:1131
+#: crates/desk-ui/src/commands.rs:1136
 msgid "Special characters"
 msgstr "Speciālās rakstzīmes"
 
-#: crates/desk-ui/src/commands.rs:1136
+#: crates/desk-ui/src/commands.rs:1141
 msgid "Special _Characters…"
 msgstr "Spec_iālās rakstzīmes…"
 
-#: crates/desk-ui/src/commands.rs:1137
+#: crates/desk-ui/src/commands.rs:1142
 msgid "Emoji & Symbols"
 msgstr "Emocijzīmes un simboli"
 
-#: crates/desk-ui/src/commands.rs:1138
+#: crates/desk-ui/src/commands.rs:1143
 msgid "Line break"
 msgstr "Rindas pārtraukums"
 
-#: crates/desk-ui/src/commands.rs:1139 crates/desk-ui/src/commands.rs:1695
+#: crates/desk-ui/src/commands.rs:1144 crates/desk-ui/src/commands.rs:1704
 msgid "Insert page break"
 msgstr "Ievietot lappuses pārtraukumu"
 
-#: crates/desk-ui/src/commands.rs:1141
+#: crates/desk-ui/src/commands.rs:1146
 msgid "Delete the word before"
 msgstr "Dzēst iepriekšējo vārdu"
 
-#: crates/desk-ui/src/commands.rs:1147
+#: crates/desk-ui/src/commands.rs:1152
 msgid "Move by word"
 msgstr "Pārvietoties pa vārdiem"
 
-#: crates/desk-ui/src/commands.rs:1153
+#: crates/desk-ui/src/commands.rs:1158
 msgid "Move by paragraph"
 msgstr "Pārvietoties pa rindkopām"
 
-#: crates/desk-ui/src/commands.rs:1159
+#: crates/desk-ui/src/commands.rs:1164
 msgid "Start or end of the line"
 msgstr "Rindas sākums vai beigas"
 
-#: crates/desk-ui/src/commands.rs:1165
+#: crates/desk-ui/src/commands.rs:1170
 msgid "Start or end of the document"
 msgstr "Dokumenta sākums vai beigas"
 
-#: crates/desk-ui/src/commands.rs:1171
+#: crates/desk-ui/src/commands.rs:1176
 msgid "Select while moving"
 msgstr "Atlasīt, pārvietojoties"
 
-#: crates/desk-ui/src/commands.rs:1177
+#: crates/desk-ui/src/commands.rs:1182
 msgid "Change the level of a list item alone"
 msgstr "Mainīt tikai saraksta vienuma līmeni"
 
-#: crates/desk-ui/src/commands.rs:1183
+#: crates/desk-ui/src/commands.rs:1188
 msgid "_Bold"
 msgstr "Treknr_aksts"
 
-#: crates/desk-ui/src/commands.rs:1186
+#: crates/desk-ui/src/commands.rs:1191
 msgid "_Italic"
 msgstr "Slī_praksts"
 
-#: crates/desk-ui/src/commands.rs:1195
+#: crates/desk-ui/src/commands.rs:1200
 msgid "_Underline"
 msgstr "Pasvītroj_ums"
 
-#: crates/desk-ui/src/commands.rs:1199
+#: crates/desk-ui/src/commands.rs:1204
 msgid "Make the text bigger"
 msgstr "Palielināt tekstu"
 
-#: crates/desk-ui/src/commands.rs:1204
+#: crates/desk-ui/src/commands.rs:1209
 msgid "Bi_gger"
 msgstr "_Lielāks"
 
-#: crates/desk-ui/src/commands.rs:1208
+#: crates/desk-ui/src/commands.rs:1213
 msgid "Make the text smaller"
 msgstr "Samazināt tekstu"
 
-#: crates/desk-ui/src/commands.rs:1213
+#: crates/desk-ui/src/commands.rs:1218
 msgid "S_maller"
 msgstr "_Mazāks"
 
-#: crates/desk-ui/src/commands.rs:1217
+#: crates/desk-ui/src/commands.rs:1222
 msgid "Tighten the character spacing"
 msgstr "Samazināt rakstzīmju atstatumu"
 
-#: crates/desk-ui/src/commands.rs:1222
+#: crates/desk-ui/src/commands.rs:1227
 msgid "_Tighten"
 msgstr "_Sašaurināt"
 
-#: crates/desk-ui/src/commands.rs:1226
+#: crates/desk-ui/src/commands.rs:1231
 msgid "Loosen the character spacing"
 msgstr "Palielināt rakstzīmju atstatumu"
 
-#: crates/desk-ui/src/commands.rs:1231
+#: crates/desk-ui/src/commands.rs:1236
 msgid "_Loosen"
 msgstr "_Paplašināt"
 
-#: crates/desk-ui/src/commands.rs:1235 crates/desk-ui/src/effects.rs:102
+#: crates/desk-ui/src/commands.rs:1240 crates/desk-ui/src/effects.rs:102
 msgid "Superscript"
 msgstr "Augšraksts"
 
-#: crates/desk-ui/src/commands.rs:1240
+#: crates/desk-ui/src/commands.rs:1245
 msgid "_Superscript"
 msgstr "_Augšraksts"
 
-#: crates/desk-ui/src/commands.rs:1244 crates/desk-ui/src/effects.rs:103
+#: crates/desk-ui/src/commands.rs:1249 crates/desk-ui/src/effects.rs:103
 msgid "Subscript"
 msgstr "Apakšraksts"
 
-#: crates/desk-ui/src/commands.rs:1249
+#: crates/desk-ui/src/commands.rs:1254
 msgid "Su_bscript"
 msgstr "Apa_kšraksts"
 
-#: crates/desk-ui/src/commands.rs:1252
+#: crates/desk-ui/src/commands.rs:1257
 msgid "Decrease or increase the indent"
 msgstr "Samazināt vai palielināt atkāpi"
 
-#: crates/desk-ui/src/commands.rs:1258
+#: crates/desk-ui/src/commands.rs:1263
 msgid "Type a nonbreaking space"
 msgstr "Ievadīt nedalāmu atstarpi"
 
-#: crates/desk-ui/src/commands.rs:1265
+#: crates/desk-ui/src/commands.rs:1270
 msgid "Add or edit a link"
 msgstr "Pievienot vai rediģēt saiti"
 
-#: crates/desk-ui/src/commands.rs:1270
+#: crates/desk-ui/src/commands.rs:1275
 msgid "_Hyperlink"
 msgstr "_Hipersaite"
 
-#: crates/desk-ui/src/commands.rs:1271
+#: crates/desk-ui/src/commands.rs:1276
 msgid "Add Link…"
 msgstr "Ievietot saiti…"
 
-#: crates/desk-ui/src/commands.rs:1275
+#: crates/desk-ui/src/commands.rs:1280
 msgid "Align left"
 msgstr "Līdzināt pa kreisi"
 
-#: crates/desk-ui/src/commands.rs:1289
+#: crates/desk-ui/src/commands.rs:1294
 msgid "Align right"
 msgstr "Līdzināt pa labi"
 
-#: crates/desk-ui/src/commands.rs:1303
+#: crates/desk-ui/src/commands.rs:1308
 msgid "Align a cell automatically"
 msgstr "Automātiski līdzināt šūnu"
 
-#: crates/desk-ui/src/commands.rs:1308 crates/desk-ui/src/table_pane.rs:220
+#: crates/desk-ui/src/commands.rs:1313 crates/desk-ui/src/table_pane.rs:220
 msgid "Auto-Align Table Cell"
 msgstr "Automātiska tabulas šūnas līdzināšana"
 
-#: crates/desk-ui/src/commands.rs:1312
+#: crates/desk-ui/src/commands.rs:1317
 msgid "Copy style"
 msgstr "Kopēt stilu"
 
-#: crates/desk-ui/src/commands.rs:1317
+#: crates/desk-ui/src/commands.rs:1322
 msgid "Cop_y Style"
 msgstr "Kopēt sti_lu"
 
-#: crates/desk-ui/src/commands.rs:1321
+#: crates/desk-ui/src/commands.rs:1326
 msgid "Paste style"
 msgstr "Ielīmēt stilu"
 
-#: crates/desk-ui/src/commands.rs:1326
+#: crates/desk-ui/src/commands.rs:1331
 msgid "Paste Sty_le"
 msgstr "Ielīm_ēt stilu"
 
-#: crates/desk-ui/src/commands.rs:1329
+#: crates/desk-ui/src/commands.rs:1334
 msgid "Apply the style of the key"
 msgstr "Lietot taustiņa stilu"
 
-#: crates/desk-ui/src/commands.rs:1344
+#: crates/desk-ui/src/commands.rs:1349
 msgid "Apply a style and drop the formatting over it"
 msgstr "Lietot stilu un atmest formatējumu virs tā"
 
-#: crates/desk-ui/src/commands.rs:1351
+#: crates/desk-ui/src/commands.rs:1356
 msgid "Find the next misspelled word"
 msgstr "Atrast nākamo kļūdaino vārdu"
 
-#: crates/desk-ui/src/commands.rs:1356
+#: crates/desk-ui/src/commands.rs:1361
 msgid "_Check Document Now"
 msgstr "Pārbaudīt dokumentu _tagad"
 
-#: crates/desk-ui/src/commands.rs:1362
+#: crates/desk-ui/src/commands.rs:1367
 msgid "Select the next object"
 msgstr "Atlasīt nākamo objektu"
 
-#: crates/desk-ui/src/commands.rs:1374
+#: crates/desk-ui/src/commands.rs:1379
 msgid "Dupl_icate"
 msgstr "Du_blēt"
 
-#: crates/desk-ui/src/commands.rs:1382
+#: crates/desk-ui/src/commands.rs:1387
 msgid "Replace _Image…"
 msgstr "Aizstāt attēl_u…"
 
-#: crates/desk-ui/src/commands.rs:1385
+#: crates/desk-ui/src/commands.rs:1390
 msgid "Replace Mo_vie…"
 msgstr "Aizs_tāt filmu…"
 
-#: crates/desk-ui/src/commands.rs:1388
+#: crates/desk-ui/src/commands.rs:1393
 msgid "Edit E_quation…"
 msgstr "Re_diģēt vienādojumu…"
 
-#: crates/desk-ui/src/commands.rs:1394
+#: crates/desk-ui/src/commands.rs:1397
+msgid "Edit Chart _Data"
+msgstr "Rediģēt _diagrammas datus"
+
+#: crates/desk-ui/src/commands.rs:1403
 msgid "Choose an image, movie or sound"
 msgstr "Izvēlēties attēlu, filmu vai skaņu"
 
-#: crates/desk-ui/src/commands.rs:1399
+#: crates/desk-ui/src/commands.rs:1408
 msgid "_Image, Movie or Sound…"
 msgstr "Attēls, filma vai ska_ņa…"
 
-#: crates/desk-ui/src/commands.rs:1400 crates/desk-ui/src/fill_rows.rs:192
+#: crates/desk-ui/src/commands.rs:1409 crates/desk-ui/src/fill_rows.rs:192
 msgid "Choose…"
 msgstr "Izvēlēties…"
 
-#: crates/desk-ui/src/commands.rs:1404
+#: crates/desk-ui/src/commands.rs:1413
 msgid "Insert an equation"
 msgstr "Ievietot vienādojumu"
 
-#: crates/desk-ui/src/commands.rs:1409
+#: crates/desk-ui/src/commands.rs:1418
 msgid "_Equation…"
 msgstr "Vienā_dojums…"
 
-#: crates/desk-ui/src/commands.rs:1414
+#: crates/desk-ui/src/commands.rs:1423
 msgid "Draw with the pen"
 msgstr "Zīmēt ar spalvu"
 
-#: crates/desk-ui/src/commands.rs:1419 crates/desk-ui/src/shape_popover.rs:148
+#: crates/desk-ui/src/commands.rs:1428 crates/desk-ui/src/shape_popover.rs:148
 msgid "Pe_n"
 msgstr "Spal_va"
 
-#: crates/desk-ui/src/commands.rs:1420
+#: crates/desk-ui/src/commands.rs:1429
 msgid "Draw with Pen"
 msgstr "Zīmēt ar spalvu"
 
-#: crates/desk-ui/src/commands.rs:1425
+#: crates/desk-ui/src/commands.rs:1434
 msgid "Change the mask of the image"
 msgstr "Maina attēla masku"
 
-#: crates/desk-ui/src/commands.rs:1430
+#: crates/desk-ui/src/commands.rs:1439
 msgid "_Edit Mask"
 msgstr "Redi_ģēt masku"
 
-#: crates/desk-ui/src/commands.rs:1431 crates/desk-ui/src/window.rs:6622
+#: crates/desk-ui/src/commands.rs:1440 crates/desk-ui/src/window.rs:6644
 msgid "Mask with Selection"
 msgstr "Maskēt ar atlasīto"
 
-#: crates/desk-ui/src/commands.rs:1435
+#: crates/desk-ui/src/commands.rs:1444
 msgid "Bring to front"
 msgstr "Novietot priekšplānā"
 
-#: crates/desk-ui/src/commands.rs:1440
+#: crates/desk-ui/src/commands.rs:1449
 msgid "Bring to _Front"
 msgstr "Novi_etot priekšplānā"
 
-#: crates/desk-ui/src/commands.rs:1444
+#: crates/desk-ui/src/commands.rs:1453
 msgid "Bring forward"
 msgstr "Pārvietot uz priekšu"
 
-#: crates/desk-ui/src/commands.rs:1449
+#: crates/desk-ui/src/commands.rs:1458
 msgid "Bring _Forward"
 msgstr "Pārvi_etot uz priekšu"
 
-#: crates/desk-ui/src/commands.rs:1453
+#: crates/desk-ui/src/commands.rs:1462
 msgid "Send backward"
 msgstr "Pārvietot uz aizmuguri"
 
-#: crates/desk-ui/src/commands.rs:1458
+#: crates/desk-ui/src/commands.rs:1467
 msgid "Send _Backward"
 msgstr "_Pārvietot uz aizmuguri"
 
-#: crates/desk-ui/src/commands.rs:1462
+#: crates/desk-ui/src/commands.rs:1471
 msgid "Send to back"
 msgstr "Novietot fonā"
 
-#: crates/desk-ui/src/commands.rs:1467
+#: crates/desk-ui/src/commands.rs:1476
 msgid "Send to Bac_k"
 msgstr "N_ovietot fonā"
 
-#: crates/desk-ui/src/commands.rs:1476
+#: crates/desk-ui/src/commands.rs:1485
 msgid "_Group"
 msgstr "_Grupēt"
 
-#: crates/desk-ui/src/commands.rs:1480 crates/desk-ui/src/undo_names.rs:359
+#: crates/desk-ui/src/commands.rs:1489 crates/desk-ui/src/undo_names.rs:359
 msgid "Ungroup"
 msgstr "Atgrupēt"
 
-#: crates/desk-ui/src/commands.rs:1485
+#: crates/desk-ui/src/commands.rs:1494
 msgid "_Ungroup"
 msgstr "Atg_rupēt"
 
-#: crates/desk-ui/src/commands.rs:1487
+#: crates/desk-ui/src/commands.rs:1496
 msgid "Lock"
 msgstr "Slēgt"
 
-#: crates/desk-ui/src/commands.rs:1488
+#: crates/desk-ui/src/commands.rs:1497
 msgid "_Lock"
 msgstr "Sl_ēgt"
 
-#: crates/desk-ui/src/commands.rs:1492
+#: crates/desk-ui/src/commands.rs:1501
 msgid "Unlock"
 msgstr "Atslēgt"
 
-#: crates/desk-ui/src/commands.rs:1497
+#: crates/desk-ui/src/commands.rs:1506
 msgid "U_nlock"
 msgstr "_Atslēgt"
 
-#: crates/desk-ui/src/commands.rs:1503
+#: crates/desk-ui/src/commands.rs:1512
 msgid "Define as text placeholder"
 msgstr "Definēt kā teksta vietturi"
 
-#: crates/desk-ui/src/commands.rs:1511
+#: crates/desk-ui/src/commands.rs:1520
 msgid "Define as media placeholder"
 msgstr "Definēt kā multivides vietturi"
 
-#: crates/desk-ui/src/commands.rs:1518
+#: crates/desk-ui/src/commands.rs:1527
 msgid "Nudge the selected objects"
 msgstr "Pabīdīt atlasītos objektus"
 
-#: crates/desk-ui/src/commands.rs:1523
+#: crates/desk-ui/src/commands.rs:1532
 msgid "Deselect the objects"
 msgstr "Noņemt atlasi objektiem"
 
-#: crates/desk-ui/src/commands.rs:1527
+#: crates/desk-ui/src/commands.rs:1536
 msgid "Show ruler"
 msgstr "Rādīt lineālu"
 
-#: crates/desk-ui/src/commands.rs:1532
+#: crates/desk-ui/src/commands.rs:1541
 msgid "_Ruler"
 msgstr "Lin_eāls"
 
-#: crates/desk-ui/src/commands.rs:1533
+#: crates/desk-ui/src/commands.rs:1542
 msgid "Show Rulers"
 msgstr "Rādīt lineālus"
 
-#: crates/desk-ui/src/commands.rs:1536
+#: crates/desk-ui/src/commands.rs:1545
 msgid "Show invisibles (breaks and spaces)"
 msgstr "Rādīt neredzamās rakstzīmes (pārtraukumus un atstarpes)"
 
-#: crates/desk-ui/src/commands.rs:1541
+#: crates/desk-ui/src/commands.rs:1550
 msgid "_Invisibles"
 msgstr "Neredzamās ra_kstzīmes"
 
-#: crates/desk-ui/src/commands.rs:1544
+#: crates/desk-ui/src/commands.rs:1553
 msgid "Show layout"
 msgstr "Rādīt izkārtojumu"
 
-#: crates/desk-ui/src/commands.rs:1549
+#: crates/desk-ui/src/commands.rs:1558
 msgid "_Layout"
 msgstr "Izkārto_jums"
 
-#: crates/desk-ui/src/commands.rs:1552
+#: crates/desk-ui/src/commands.rs:1561
 msgid "Screen View"
 msgstr "Ekrāna skats"
 
-#: crates/desk-ui/src/commands.rs:1557
+#: crates/desk-ui/src/commands.rs:1566
 msgid "Scr_een View"
 msgstr "Ekrā_na skats"
 
-#: crates/desk-ui/src/commands.rs:1558
+#: crates/desk-ui/src/commands.rs:1567
 msgid "Enter Screen View"
 msgstr "Ekrāna skats"
 
-#: crates/desk-ui/src/commands.rs:1562
+#: crates/desk-ui/src/commands.rs:1571
 msgid "Comment on the selection or the word"
 msgstr "Komentēt atlasi vai vārdu"
 
-#: crates/desk-ui/src/commands.rs:1567 crates/desk-ui/src/review_bar.rs:76
+#: crates/desk-ui/src/commands.rs:1576 crates/desk-ui/src/review_bar.rs:76
 msgid "Co_mment"
 msgstr "Kome_ntārs"
 
-#: crates/desk-ui/src/commands.rs:1571
+#: crates/desk-ui/src/commands.rs:1580
 msgid "Next comment"
 msgstr "Nākamais komentārs"
 
-#: crates/desk-ui/src/commands.rs:1576 crates/desk-ui/src/comments_page.rs:233
+#: crates/desk-ui/src/commands.rs:1585 crates/desk-ui/src/comments_page.rs:233
 #: crates/desk-ui/src/surface_comments.rs:235
 msgid "Next Comment"
 msgstr "Nākamais komentārs"
 
-#: crates/desk-ui/src/commands.rs:1577
+#: crates/desk-ui/src/commands.rs:1586
 msgid "Show Next Comment or Change"
 msgstr "Nākamais komentārs vai izmaiņa"
 
-#: crates/desk-ui/src/commands.rs:1581
+#: crates/desk-ui/src/commands.rs:1590
 msgid "Previous comment"
 msgstr "Iepriekšējais komentārs"
 
-#: crates/desk-ui/src/commands.rs:1586 crates/desk-ui/src/comments_page.rs:231
+#: crates/desk-ui/src/commands.rs:1595 crates/desk-ui/src/comments_page.rs:231
 #: crates/desk-ui/src/surface_comments.rs:233
 msgid "Previous Comment"
 msgstr "Iepriekšējais komentārs"
 
-#: crates/desk-ui/src/commands.rs:1587
+#: crates/desk-ui/src/commands.rs:1596
 msgid "Show Previous Comment or Change"
 msgstr "Iepriekšējais komentārs vai izmaiņa"
 
-#: crates/desk-ui/src/commands.rs:1593
+#: crates/desk-ui/src/commands.rs:1602
 msgid "New slide"
 msgstr "Jauns slaids"
 
-#: crates/desk-ui/src/commands.rs:1598
+#: crates/desk-ui/src/commands.rs:1607
 msgid "_New Slide"
 msgstr "_Jauns slaids"
 
-#: crates/desk-ui/src/commands.rs:1601
+#: crates/desk-ui/src/commands.rs:1610
 msgid "Skip slide"
 msgstr "Izlaist slaidu"
 
-#: crates/desk-ui/src/commands.rs:1606
+#: crates/desk-ui/src/commands.rs:1615
 msgid "_Skip Slide"
 msgstr "_Izlaist slaidu"
 
-#: crates/desk-ui/src/commands.rs:1609
+#: crates/desk-ui/src/commands.rs:1618
 msgid "Comment on the slide"
 msgstr "Komentēt slaidu"
 
-#: crates/desk-ui/src/commands.rs:1614 crates/desk-ui/src/comments_page.rs:247
-#: crates/desk-ui/src/window.rs:6309 crates/desk-ui/src/window.rs:6543
-#: crates/desk-ui/src/window.rs:6592
+#: crates/desk-ui/src/commands.rs:1623 crates/desk-ui/src/comments_page.rs:247
+#: crates/desk-ui/src/window.rs:6331 crates/desk-ui/src/window.rs:6565
+#: crates/desk-ui/src/window.rs:6614
 msgid "_Add Comment"
 msgstr "Pievienot koment_āru"
 
-#: crates/desk-ui/src/commands.rs:1617 crates/desk-ui/src/editing/find.rs:413
+#: crates/desk-ui/src/commands.rs:1626 crates/desk-ui/src/editing/find.rs:413
 #: crates/desk-ui/src/window/slides.rs:140
 #: crates/desk-ui/src/window/slides.rs:149
 msgid "Presenter Notes"
 msgstr "Runātāja piezīmes"
 
-#: crates/desk-ui/src/commands.rs:1622
+#: crates/desk-ui/src/commands.rs:1631
 msgid "Presenter _Notes"
 msgstr "Ru_nātāja piezīmes"
 
-#: crates/desk-ui/src/commands.rs:1623
+#: crates/desk-ui/src/commands.rs:1632
 msgid "Show Presenter Notes"
 msgstr "Rādīt runātāja piezīmes"
 
-#: crates/desk-ui/src/commands.rs:1625
+#: crates/desk-ui/src/commands.rs:1634
 msgid "Previous or next slide"
 msgstr "Iepriekšējais vai nākamais slaids"
 
-#: crates/desk-ui/src/commands.rs:1631
+#: crates/desk-ui/src/commands.rs:1640
 msgid "First or last slide"
 msgstr "Pirmais vai pēdējais slaids"
 
-#: crates/desk-ui/src/commands.rs:1638
+#: crates/desk-ui/src/commands.rs:1647
 msgid "Play the presentation"
 msgstr "Atskaņot prezentāciju"
 
-#: crates/desk-ui/src/commands.rs:1643
+#: crates/desk-ui/src/commands.rs:1652
 msgid "Play from _Start"
 msgstr "Atskaņot no _sākuma"
 
-#: crates/desk-ui/src/commands.rs:1645
+#: crates/desk-ui/src/commands.rs:1654
 msgid "Browse All Versions…"
 msgstr "Pārlūkot visas versijas…"
 
-#: crates/desk-ui/src/commands.rs:1645
+#: crates/desk-ui/src/commands.rs:1654
 msgid "_Browse Versions…"
 msgstr "Pārlūk_ot versijas…"
 
-#: crates/desk-ui/src/commands.rs:1646
+#: crates/desk-ui/src/commands.rs:1655
 msgid "_PDF…"
 msgstr "_PDF…"
 
-#: crates/desk-ui/src/commands.rs:1647
+#: crates/desk-ui/src/commands.rs:1656
 msgid "_Word…"
 msgstr "_Word…"
 
-#: crates/desk-ui/src/commands.rs:1648
+#: crates/desk-ui/src/commands.rs:1657
 msgid "_EPUB…"
 msgstr "_EPUB…"
 
-#: crates/desk-ui/src/commands.rs:1649
+#: crates/desk-ui/src/commands.rs:1658
 msgid "_Lock Document"
 msgstr "S_lēgt dokumentu"
 
-#: crates/desk-ui/src/commands.rs:1650
+#: crates/desk-ui/src/commands.rs:1659
 msgid "_Language and Region…"
 msgstr "Valoda _un reģions…"
 
-#: crates/desk-ui/src/commands.rs:1651
+#: crates/desk-ui/src/commands.rs:1660
 msgid "Language & Region…"
 msgstr "Valoda un reģions…"
 
-#: crates/desk-ui/src/commands.rs:1652
+#: crates/desk-ui/src/commands.rs:1661
 msgid "Reduce File _Size…"
 msgstr "Sama_zināt datnes izmēru…"
 
-#: crates/desk-ui/src/commands.rs:1653
+#: crates/desk-ui/src/commands.rs:1662
 msgid "Save a _Copy…"
 msgstr "Saglabāt _kopiju…"
 
-#: crates/desk-ui/src/commands.rs:1655
+#: crates/desk-ui/src/commands.rs:1664
 msgid "_Move To…"
 msgstr "_Pārvietot uz…"
 
-#: crates/desk-ui/src/commands.rs:1656
+#: crates/desk-ui/src/commands.rs:1665
 msgid "Revert to _Last Opened"
 msgstr "Atgriezt _pēdējo atvērto"
 
-#: crates/desk-ui/src/commands.rs:1657
+#: crates/desk-ui/src/commands.rs:1666
 msgid "_Import Styles…"
 msgstr "_Importēt stilus…"
 
-#: crates/desk-ui/src/commands.rs:1658
+#: crates/desk-ui/src/commands.rs:1667
 msgid "Page _Thumbnails"
 msgstr "_Lappušu sīktēli"
 
-#: crates/desk-ui/src/commands.rs:1659
+#: crates/desk-ui/src/commands.rs:1668
 msgid "Table of C_ontents"
 msgstr "Satura _rādītājs"
 
-#: crates/desk-ui/src/commands.rs:1660
+#: crates/desk-ui/src/commands.rs:1669
 msgid "Show Comments Pane"
 msgstr "Rādīt komentāru paneli"
 
-#: crates/desk-ui/src/commands.rs:1660
+#: crates/desk-ui/src/commands.rs:1669
 msgid "_Comments"
 msgstr "K_omentāri"
 
-#: crates/desk-ui/src/commands.rs:1661
+#: crates/desk-ui/src/commands.rs:1670
 msgid "Edit Page _Templates"
 msgstr "Rediģēt lappušu _veidnes"
 
-#: crates/desk-ui/src/commands.rs:1663
+#: crates/desk-ui/src/commands.rs:1672
 msgid "Show _Guides"
 msgstr "_Rādīt palīglīnijas"
 
-#: crates/desk-ui/src/commands.rs:1664
+#: crates/desk-ui/src/commands.rs:1673
 msgid "Show Page _Template Guides"
 msgstr "Rādīt lappuses _veidnes palīglīnijas"
 
-#: crates/desk-ui/src/commands.rs:1665
+#: crates/desk-ui/src/commands.rs:1674
 msgid "_Clear All Guides"
 msgstr "_Notīrīt visas palīglīnijas"
 
-#: crates/desk-ui/src/commands.rs:1666
+#: crates/desk-ui/src/commands.rs:1675
 msgid "C_opy Guides"
 msgstr "_Kopēt palīglīnijas"
 
-#: crates/desk-ui/src/commands.rs:1669
+#: crates/desk-ui/src/commands.rs:1678
 msgid "_Paste Guides"
 msgstr "_Ielīmēt palīglīnijas"
 
-#: crates/desk-ui/src/commands.rs:1672
+#: crates/desk-ui/src/commands.rs:1681
 msgid "Document _Warnings"
 msgstr "Dokumenta _brīdinājumi"
 
-#: crates/desk-ui/src/commands.rs:1672
+#: crates/desk-ui/src/commands.rs:1681
 msgid "Show Warnings"
 msgstr "Rādīt dokumenta brīdinājumus"
 
-#: crates/desk-ui/src/commands.rs:1673
+#: crates/desk-ui/src/commands.rs:1682
 msgid "As _Outline"
 msgstr "Kā st_ruktūra"
 
-#: crates/desk-ui/src/commands.rs:1674
+#: crates/desk-ui/src/commands.rs:1683
 msgid "_Auto"
 msgstr "_Automātiski"
 
-#: crates/desk-ui/src/commands.rs:1675
+#: crates/desk-ui/src/commands.rs:1684
 msgid "_Bigger"
 msgstr "_Lielāks"
 
-#: crates/desk-ui/src/commands.rs:1676
+#: crates/desk-ui/src/commands.rs:1685
 msgid "_Smaller"
 msgstr "_Mazāks"
 
-#: crates/desk-ui/src/commands.rs:1677
+#: crates/desk-ui/src/commands.rs:1686
 msgid "_Table"
 msgstr "Ta_bula"
 
-#: crates/desk-ui/src/commands.rs:1679
+#: crates/desk-ui/src/commands.rs:1688
 msgid "Draw a Table"
 msgstr "Zīmēt tabulu"
 
-#: crates/desk-ui/src/commands.rs:1680 crates/desk-ui/src/table_styles.rs:168
+#: crates/desk-ui/src/commands.rs:1689 crates/desk-ui/src/table_styles.rs:168
 msgid "Table With Headers"
 msgstr "Tabula ar galvenēm"
 
-#: crates/desk-ui/src/commands.rs:1681 crates/desk-ui/src/table_styles.rs:169
+#: crates/desk-ui/src/commands.rs:1690 crates/desk-ui/src/table_styles.rs:169
 msgid "Basic Table"
 msgstr "Pamata tabula"
 
-#: crates/desk-ui/src/commands.rs:1682 crates/desk-ui/src/table_styles.rs:170
+#: crates/desk-ui/src/commands.rs:1691 crates/desk-ui/src/table_styles.rs:170
 msgid "Plain Table"
 msgstr "Vienkārša tabula"
 
-#: crates/desk-ui/src/commands.rs:1683 crates/desk-ui/src/table_styles.rs:171
+#: crates/desk-ui/src/commands.rs:1692 crates/desk-ui/src/table_styles.rs:171
 msgid "Table With Sums"
 msgstr "Tabula ar summām"
 
-#: crates/desk-ui/src/commands.rs:1684 crates/desk-ui/src/shape_library.rs:298
+#: crates/desk-ui/src/commands.rs:1693 crates/desk-ui/src/shape_library.rs:298
 msgid "Te_xt Box"
 msgstr "T_eksta lodziņš"
 
-#: crates/desk-ui/src/commands.rs:1685
+#: crates/desk-ui/src/commands.rs:1694
 msgid "3D _Object…"
 msgstr "Trīsdimensiju _objekts…"
 
-#: crates/desk-ui/src/commands.rs:1686
+#: crates/desk-ui/src/commands.rs:1695
 msgid "Record _Audio…"
 msgstr "Ier_akstīt skaņu…"
 
-#: crates/desk-ui/src/commands.rs:1687
+#: crates/desk-ui/src/commands.rs:1696
 msgid "Image _Gallery"
 msgstr "Attēl_u galerija"
 
-#: crates/desk-ui/src/commands.rs:1688 crates/desk-ui/src/shape_popover.rs:149
+#: crates/desk-ui/src/commands.rs:1697 crates/desk-ui/src/shape_popover.rs:149
 msgid "Dra_wing"
 msgstr "Zīmē_jums"
 
-#: crates/desk-ui/src/commands.rs:1691
+#: crates/desk-ui/src/commands.rs:1700
 msgid "_Blank Page"
 msgstr "_Tukša lappuse"
 
-#: crates/desk-ui/src/commands.rs:1692 crates/desk-ui/src/page_templates.rs:57
+#: crates/desk-ui/src/commands.rs:1701 crates/desk-ui/src/page_templates.rs:57
 #: crates/desk-ui/src/undo_names.rs:99 crates/desk-ui/src/window/header.rs:268
 #: crates/desk-ui/src/window/header.rs:678
 msgid "Add Page"
 msgstr "Pievienot lappusi"
 
-#: crates/desk-ui/src/commands.rs:1694
+#: crates/desk-ui/src/commands.rs:1703
 msgid "_Page Break"
 msgstr "_Lappuses pārtraukums"
 
-#: crates/desk-ui/src/commands.rs:1698
+#: crates/desk-ui/src/commands.rs:1707
 msgid "_Column Break"
 msgstr "_Slejas pārtraukums"
 
-#: crates/desk-ui/src/commands.rs:1699
+#: crates/desk-ui/src/commands.rs:1708
 msgid "Insert column break"
 msgstr "Ievietot slejas pārtraukumu"
 
-#: crates/desk-ui/src/commands.rs:1701
+#: crates/desk-ui/src/commands.rs:1710
 msgid "_Layout Break"
 msgstr "_Izkārtojuma pārtraukums"
 
-#: crates/desk-ui/src/commands.rs:1702
+#: crates/desk-ui/src/commands.rs:1711
 msgid "Insert layout break"
 msgstr "Ievietot izkārtojuma pārtraukumu"
 
-#: crates/desk-ui/src/commands.rs:1704
+#: crates/desk-ui/src/commands.rs:1713
 msgid "_Section Break"
 msgstr "Sadaļas _pārtraukums"
 
-#: crates/desk-ui/src/commands.rs:1705
+#: crates/desk-ui/src/commands.rs:1714
 msgid "Insert section break"
 msgstr "Ievietot sadaļas pārtraukumu"
 
-#: crates/desk-ui/src/commands.rs:1708
+#: crates/desk-ui/src/commands.rs:1717
 msgid "_Captured Pages…"
 msgstr "_Fiksētās lappuses…"
 
-#: crates/desk-ui/src/commands.rs:1709
+#: crates/desk-ui/src/commands.rs:1718
 msgid "_Auto Page Numbers…"
 msgstr "_Automātiskie lappušu numuri…"
 
-#: crates/desk-ui/src/commands.rs:1710
+#: crates/desk-ui/src/commands.rs:1719
 msgid "Page _Number"
 msgstr "Lappuses _numurs"
 
-#: crates/desk-ui/src/commands.rs:1711
+#: crates/desk-ui/src/commands.rs:1720
 msgid "Page Co_unt"
 msgstr "Lappušu _skaits"
 
-#: crates/desk-ui/src/commands.rs:1712
+#: crates/desk-ui/src/commands.rs:1721
 msgid "_Date"
 msgstr "_Datums"
 
-#: crates/desk-ui/src/commands.rs:1715
+#: crates/desk-ui/src/commands.rs:1724
 msgid "_File Name"
 msgstr "Da_tnes nosaukums"
 
-#: crates/desk-ui/src/commands.rs:1716
+#: crates/desk-ui/src/commands.rs:1725
 msgid "Foot_note"
 msgstr "Apa_kšvēre"
 
-#: crates/desk-ui/src/commands.rs:1719
+#: crates/desk-ui/src/commands.rs:1728
 msgid "Ne_xt Note"
 msgstr "Nākamā vēr_e"
 
-#: crates/desk-ui/src/commands.rs:1720
+#: crates/desk-ui/src/commands.rs:1729
 msgid "Pre_vious Note"
 msgstr "Iepriekšējā _vēre"
 
-#: crates/desk-ui/src/commands.rs:1721
+#: crates/desk-ui/src/commands.rs:1730
 msgid "Update Table of C_ontents"
 msgstr "Atjaunināt satura _rādītāju"
 
-#: crates/desk-ui/src/commands.rs:1722
+#: crates/desk-ui/src/commands.rs:1731
 msgid "_Bookmark"
 msgstr "Gr_āmatzīme"
 
-#: crates/desk-ui/src/commands.rs:1727
+#: crates/desk-ui/src/commands.rs:1736
 msgid "Manage Bookmark _Suggestions"
 msgstr "_Pārvaldīt grāmatzīmju ieteikumus"
 
-#: crates/desk-ui/src/commands.rs:1729
+#: crates/desk-ui/src/commands.rs:1738
 msgid "Edit _Link…"
 msgstr "Rediģēt _saiti…"
 
-#: crates/desk-ui/src/commands.rs:1730
+#: crates/desk-ui/src/commands.rs:1739
 msgid "_Remove Link"
 msgstr "Iz_ņemt saiti"
 
-#: crates/desk-ui/src/commands.rs:1731
+#: crates/desk-ui/src/commands.rs:1740
 msgid "Add _Linked Text Box"
 msgstr "Pievienot saistītu _teksta lodziņu"
 
-#: crates/desk-ui/src/commands.rs:1732
+#: crates/desk-ui/src/commands.rs:1741
 msgid "Start _Thread"
 msgstr "_Sākt pavedienu"
 
-#: crates/desk-ui/src/commands.rs:1735
+#: crates/desk-ui/src/commands.rs:1744
 msgid "_New Thread"
 msgstr "_Jauns pavediens"
 
-#: crates/desk-ui/src/commands.rs:1736 crates/desk-ui/src/undo_names.rs:35
+#: crates/desk-ui/src/commands.rs:1745 crates/desk-ui/src/undo_names.rs:35
 msgid "Create New Thread"
 msgstr "Izveidot jaunu pavedienu"
 
-#: crates/desk-ui/src/commands.rs:1739
+#: crates/desk-ui/src/commands.rs:1748
 msgid "_Layout Order"
 msgstr "Izkārtojuma _secība"
 
-#: crates/desk-ui/src/commands.rs:1744
+#: crates/desk-ui/src/commands.rs:1753
 msgid "_Select All Text Boxes in the Thread"
 msgstr "Atlasīt visus pavedie_na teksta lodziņus"
 
-#: crates/desk-ui/src/commands.rs:1748
+#: crates/desk-ui/src/commands.rs:1757
 msgid "_Remove from the Thread"
 msgstr "_Izņemt no pavediena"
 
-#: crates/desk-ui/src/commands.rs:1751
+#: crates/desk-ui/src/commands.rs:1760
 msgid "S_traight Connection Line"
 msgstr "Taisna _savienojuma līnija"
 
-#: crates/desk-ui/src/commands.rs:1754 crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/commands.rs:1763 crates/desk-ui/src/shape_library.rs:311
 msgid "C_urved Connection Line"
 msgstr "Izli_ekta savienojuma līnija"
 
-#: crates/desk-ui/src/commands.rs:1758
+#: crates/desk-ui/src/commands.rs:1767
 msgid "Corn_er Connection Line"
 msgstr "St_ūraina savienojuma līnija"
 
-#: crates/desk-ui/src/commands.rs:1760
+#: crates/desk-ui/src/commands.rs:1769
 msgid "Right Angle Connection Line"
 msgstr "Taisnleņķa savienojuma līnija"
 
-#: crates/desk-ui/src/commands.rs:1761 crates/desk-ui/src/undo_names.rs:127
+#: crates/desk-ui/src/commands.rs:1770 crates/desk-ui/src/undo_names.rs:127
 msgid "Change Line Type"
 msgstr "Mainīt līnijas veidu"
 
-#: crates/desk-ui/src/commands.rs:1762
+#: crates/desk-ui/src/commands.rs:1771
 msgid "Save as _Template…"
 msgstr "Saglabāt kā _veidni…"
 
-#: crates/desk-ui/src/commands.rs:1763
+#: crates/desk-ui/src/commands.rs:1772
 msgid "Convert to Page _Layout…"
 msgstr "Pārveidot par _lappušu izkārtojumu…"
 
-#: crates/desk-ui/src/commands.rs:1766
+#: crates/desk-ui/src/commands.rs:1775
 msgid "Convert to _Word Processing"
 msgstr "P_ārveidot par tekstapstrādi"
 
-#: crates/desk-ui/src/commands.rs:1769
+#: crates/desk-ui/src/commands.rs:1778
 msgid "_Find…"
 msgstr "Atrast…"
 
-#: crates/desk-ui/src/commands.rs:1770
+#: crates/desk-ui/src/commands.rs:1779
 msgid "Play from _This Slide"
 msgstr "_Atskaņot no šī slaida"
 
-#: crates/desk-ui/src/commands.rs:1771
+#: crates/desk-ui/src/commands.rs:1780
 msgid "_Rehearse Slideshow"
 msgstr "_Mēģināt slīdrādi"
 
-#: crates/desk-ui/src/commands.rs:1772
+#: crates/desk-ui/src/commands.rs:1781
 msgid "Re_cord Slideshow…"
 msgstr "_Ierakstīt slīdrādi…"
 
-#: crates/desk-ui/src/commands.rs:1773
+#: crates/desk-ui/src/commands.rs:1782
 msgid "_Presenter Display"
 msgstr "_Runātāja displejs"
 
-#: crates/desk-ui/src/commands.rs:1774
+#: crates/desk-ui/src/commands.rs:1783
 msgid "Play in a _Window"
 msgstr "Atskaņot _logā"
 
-#: crates/desk-ui/src/commands.rs:1775
+#: crates/desk-ui/src/commands.rs:1784
 msgid "_Outline"
 msgstr "St_ruktūra"
 
-#: crates/desk-ui/src/commands.rs:1776
+#: crates/desk-ui/src/commands.rs:1785
 msgid "_Master Slides"
 msgstr "Pa_matslaidi"
 
-#: crates/desk-ui/src/commands.rs:1777
+#: crates/desk-ui/src/commands.rs:1786
 msgid "Light _Table"
 msgstr "G_aismas galds"
 
-#: crates/desk-ui/src/commands.rs:1778 crates/desk-ui/src/commands.rs:2315
+#: crates/desk-ui/src/commands.rs:1787 crates/desk-ui/src/commands.rs:2324
 msgid "C_hart"
 msgstr "Dia_gramma"
 
-#: crates/desk-ui/src/commands.rs:1780
+#: crates/desk-ui/src/commands.rs:1789
 msgid "Draw a Chart"
 msgstr "Zīmēt diagrammu"
 
-#: crates/desk-ui/src/commands.rs:1781
+#: crates/desk-ui/src/commands.rs:1790
 msgid "_Duplicate Slide"
 msgstr "_Dublēt slaidu"
 
-#: crates/desk-ui/src/commands.rs:1782
+#: crates/desk-ui/src/commands.rs:1791
 msgid "_Delete Slide"
 msgstr "_Dzēst slaidu"
 
-#: crates/desk-ui/src/commands.rs:1785
+#: crates/desk-ui/src/commands.rs:1794
 msgid "_Horizontally"
 msgstr "_Horizontāli"
 
-#: crates/desk-ui/src/commands.rs:1788
+#: crates/desk-ui/src/commands.rs:1797
 msgid "_Vertically"
 msgstr "_Vertikāli"
 
-#: crates/desk-ui/src/commands.rs:1789
+#: crates/desk-ui/src/commands.rs:1798
 msgid "_Evenly"
 msgstr "V_ienmērīgi"
 
-#: crates/desk-ui/src/commands.rs:1790
+#: crates/desk-ui/src/commands.rs:1799
 msgid "Flip _Horizontally"
 msgstr "Apmest _horizontāli"
 
-#: crates/desk-ui/src/commands.rs:1791
+#: crates/desk-ui/src/commands.rs:1800
 msgid "Flip _Vertically"
 msgstr "Apmest _vertikāli"
 
-#: crates/desk-ui/src/commands.rs:1792
+#: crates/desk-ui/src/commands.rs:1801
 msgid "Make _Editable"
 msgstr "Padarīt rediģē_jamu"
 
-#: crates/desk-ui/src/commands.rs:1793 crates/desk-ui/src/undo_names.rs:287
+#: crates/desk-ui/src/commands.rs:1802 crates/desk-ui/src/undo_names.rs:287
 msgid "Make Sharp Point"
 msgstr "Pārveidot par asu punktu"
 
-#: crates/desk-ui/src/commands.rs:1794 crates/desk-ui/src/undo_names.rs:288
+#: crates/desk-ui/src/commands.rs:1803 crates/desk-ui/src/undo_names.rs:288
 msgid "Make Smooth Point"
 msgstr "Pārveidot par gludu punktu"
 
-#: crates/desk-ui/src/commands.rs:1795 crates/desk-ui/src/undo_names.rs:289
+#: crates/desk-ui/src/commands.rs:1804 crates/desk-ui/src/undo_names.rs:289
 msgid "Make Bézier Point"
 msgstr "Pārveidot par Bezjē punktu"
 
-#: crates/desk-ui/src/commands.rs:1797 crates/desk-ui/src/undo_names.rs:290
+#: crates/desk-ui/src/commands.rs:1806 crates/desk-ui/src/undo_names.rs:290
 msgid "Join"
 msgstr "Savienot"
 
-#: crates/desk-ui/src/commands.rs:1798 crates/desk-ui/src/undo_names.rs:291
+#: crates/desk-ui/src/commands.rs:1807 crates/desk-ui/src/undo_names.rs:291
 msgid "Divide Path"
 msgstr "Sadalīt ceļu"
 
-#: crates/desk-ui/src/commands.rs:1799 crates/desk-ui/src/undo_names.rs:292
+#: crates/desk-ui/src/commands.rs:1808 crates/desk-ui/src/undo_names.rs:292
 msgid "Close Path"
 msgstr "Noslēgt ceļu"
 
-#: crates/desk-ui/src/commands.rs:1800
+#: crates/desk-ui/src/commands.rs:1809
 msgid "Smoo_th Path"
 msgstr "_Nogludināt ceļu"
 
-#: crates/desk-ui/src/commands.rs:1801
+#: crates/desk-ui/src/commands.rs:1810
 msgid "Sha_rpen Path"
 msgstr "Saasināt _ceļu"
 
-#: crates/desk-ui/src/commands.rs:1804
+#: crates/desk-ui/src/commands.rs:1813
 msgid "_Reset Text and Object Handles"
 msgstr "Atiestatīt _teksta un objektu turus"
 
-#: crates/desk-ui/src/commands.rs:1807
+#: crates/desk-ui/src/commands.rs:1816
 msgid "Reset _Mask"
 msgstr "Atiestatīt masku"
 
-#: crates/desk-ui/src/commands.rs:1814
+#: crates/desk-ui/src/commands.rs:1823
 msgid "Add row above"
 msgstr "Pievienot rindu virs"
 
-#: crates/desk-ui/src/commands.rs:1819
+#: crates/desk-ui/src/commands.rs:1828
 msgid "Add Row _Above"
 msgstr "Pievienot rindu _virs"
 
-#: crates/desk-ui/src/commands.rs:1823
+#: crates/desk-ui/src/commands.rs:1832
 msgid "Add row below"
 msgstr "Pievienot rindu zem"
 
-#: crates/desk-ui/src/commands.rs:1828
+#: crates/desk-ui/src/commands.rs:1837
 msgid "Add Row _Below"
 msgstr "Pievienot _rindu zem"
 
-#: crates/desk-ui/src/commands.rs:1833
+#: crates/desk-ui/src/commands.rs:1842
 msgid "Delete the rows"
 msgstr "Dzēst rindas"
 
-#: crates/desk-ui/src/commands.rs:1838
+#: crates/desk-ui/src/commands.rs:1847
 msgid "_Delete Row"
 msgstr "_Dzēst rindu"
 
-#: crates/desk-ui/src/commands.rs:1842
+#: crates/desk-ui/src/commands.rs:1851
 msgid "Add column before"
 msgstr "Pievienot kolonnu pirms"
 
-#: crates/desk-ui/src/commands.rs:1847
+#: crates/desk-ui/src/commands.rs:1856
 msgid "Add Column B_efore"
 msgstr "Pi_evienot kolonnu pirms"
 
-#: crates/desk-ui/src/commands.rs:1851
+#: crates/desk-ui/src/commands.rs:1860
 msgid "Add column after"
 msgstr "Pievienot kolonnu pēc"
 
-#: crates/desk-ui/src/commands.rs:1856
+#: crates/desk-ui/src/commands.rs:1865
 msgid "Add Column A_fter"
 msgstr "P_ievienot kolonnu pēc"
 
-#: crates/desk-ui/src/commands.rs:1860
+#: crates/desk-ui/src/commands.rs:1869
 msgid "Delete the columns"
 msgstr "Dzēst kolonnas"
 
-#: crates/desk-ui/src/commands.rs:1865
+#: crates/desk-ui/src/commands.rs:1874
 msgid "Delete Colum_n"
 msgstr "Dz_ēst kolonnu"
 
-#: crates/desk-ui/src/commands.rs:1867
+#: crates/desk-ui/src/commands.rs:1876
 msgid "Fit _Height to Content"
 msgstr "Pielāgot _augstumu saturam"
 
-#: crates/desk-ui/src/commands.rs:1868
+#: crates/desk-ui/src/commands.rs:1877
 msgid "Resize Row to Fit Content"
 msgstr "Pielāgot rindu saturam"
 
-#: crates/desk-ui/src/commands.rs:1870
+#: crates/desk-ui/src/commands.rs:1879
 msgid "Fit _Width to Content"
 msgstr "Pielāgot _platumu saturam"
 
-#: crates/desk-ui/src/commands.rs:1871
+#: crates/desk-ui/src/commands.rs:1880
 msgid "Resize Column to Fit Content"
 msgstr "Pielāgot kolonnu saturam"
 
-#: crates/desk-ui/src/commands.rs:1873
+#: crates/desk-ui/src/commands.rs:1882
 msgid "Distribute _Rows Evenly"
 msgstr "Vienmērīgi sadalīt _rindas"
 
-#: crates/desk-ui/src/commands.rs:1876
+#: crates/desk-ui/src/commands.rs:1885
 msgid "Distribute Colum_ns Evenly"
 msgstr "Vienmērīgi s_adalīt kolonnas"
 
-#: crates/desk-ui/src/commands.rs:1879
+#: crates/desk-ui/src/commands.rs:1888
 msgid "W_rap Text"
 msgstr "Aplauzt _tekstu"
 
-#: crates/desk-ui/src/commands.rs:1882
+#: crates/desk-ui/src/commands.rs:1891
 msgid "Conditional _Highlighting…"
 msgstr "Nosacījuma izcelšana…"
 
-#: crates/desk-ui/src/commands.rs:1885
+#: crates/desk-ui/src/commands.rs:1894
 msgid "Reverse Table _Direction"
 msgstr "Apgriezt tabulas _virzienu"
 
-#: crates/desk-ui/src/commands.rs:1887
+#: crates/desk-ui/src/commands.rs:1896
 msgid "Convert Te_xt to Table"
 msgstr "_Pārveidot tekstu par tabulu"
 
-#: crates/desk-ui/src/commands.rs:1890
+#: crates/desk-ui/src/commands.rs:1899
 msgid "Convert Table to Te_xt"
 msgstr "_Pārveidot tabulu par tekstu"
 
-#: crates/desk-ui/src/commands.rs:1897 crates/desk-ui/src/commands.rs:1902
+#: crates/desk-ui/src/commands.rs:1906 crates/desk-ui/src/commands.rs:1911
 msgid "Add or Remove Top Border"
 msgstr "Pievienot vai noņemt augšējo apmali"
 
-#: crates/desk-ui/src/commands.rs:1906 crates/desk-ui/src/commands.rs:1911
+#: crates/desk-ui/src/commands.rs:1915 crates/desk-ui/src/commands.rs:1920
 msgid "Add or Remove Bottom Border"
 msgstr "Pievienot vai noņemt apakšējo apmali"
 
-#: crates/desk-ui/src/commands.rs:1915 crates/desk-ui/src/commands.rs:1920
+#: crates/desk-ui/src/commands.rs:1924 crates/desk-ui/src/commands.rs:1929
 msgid "Add or Remove Left Border"
 msgstr "Pievienot vai noņemt kreiso apmali"
 
-#: crates/desk-ui/src/commands.rs:1924 crates/desk-ui/src/commands.rs:1929
+#: crates/desk-ui/src/commands.rs:1933 crates/desk-ui/src/commands.rs:1938
 msgid "Add or Remove Right Border"
 msgstr "Pievienot vai noņemt labo apmali"
 
-#: crates/desk-ui/src/commands.rs:1935
+#: crates/desk-ui/src/commands.rs:1944
 msgid "Select the rows"
 msgstr "Atlasīt rindas"
 
-#: crates/desk-ui/src/commands.rs:1943
+#: crates/desk-ui/src/commands.rs:1952
 msgid "Select the columns"
 msgstr "Atlasīt kolonnas"
 
-#: crates/desk-ui/src/commands.rs:1951
+#: crates/desk-ui/src/commands.rs:1960
 msgid "Go to the first value in the row"
 msgstr "Doties uz rindas pirmo vērtību"
 
-#: crates/desk-ui/src/commands.rs:1959
+#: crates/desk-ui/src/commands.rs:1968
 msgid "Go to the last value in the row"
 msgstr "Doties uz rindas pēdējo vērtību"
 
-#: crates/desk-ui/src/commands.rs:1967
+#: crates/desk-ui/src/commands.rs:1976
 msgid "Go to the first value in the column"
 msgstr "Doties uz kolonnas pirmo vērtību"
 
-#: crates/desk-ui/src/commands.rs:1975
+#: crates/desk-ui/src/commands.rs:1984
 msgid "Go to the last value in the column"
 msgstr "Doties uz kolonnas pēdējo vērtību"
 
-#: crates/desk-ui/src/commands.rs:1983
+#: crates/desk-ui/src/commands.rs:1992
 msgid "Extend to the first value in the row"
 msgstr "Paplašināt atlasi līdz rindas pirmajai vērtībai"
 
-#: crates/desk-ui/src/commands.rs:1991
+#: crates/desk-ui/src/commands.rs:2000
 msgid "Extend to the last value in the row"
 msgstr "Paplašināt atlasi līdz rindas pēdējai vērtībai"
 
-#: crates/desk-ui/src/commands.rs:1999
+#: crates/desk-ui/src/commands.rs:2008
 msgid "Extend to the first value in the column"
 msgstr "Paplašināt atlasi līdz kolonnas pirmajai vērtībai"
 
-#: crates/desk-ui/src/commands.rs:2007
+#: crates/desk-ui/src/commands.rs:2016
 msgid "Extend to the last value in the column"
 msgstr "Paplašināt atlasi līdz kolonnas pēdējai vērtībai"
 
-#: crates/desk-ui/src/commands.rs:2013
+#: crates/desk-ui/src/commands.rs:2022
 msgid "Edit the cell"
 msgstr "Rediģēt šūnu"
 
-#: crates/desk-ui/src/commands.rs:2015
+#: crates/desk-ui/src/commands.rs:2024
 msgid "Go to the first or the last value in the row or the column"
 msgstr "Doties uz rindas vai kolonnas pirmo vai pēdējo vērtību"
 
-#: crates/desk-ui/src/commands.rs:2026
+#: crates/desk-ui/src/commands.rs:2035
 msgid "Extend to the first or the last value in the row or the column"
 msgstr ""
 "Paplašināt atlasi līdz rindas vai kolonnas pirmajai vai pēdējai vērtībai"
 
-#: crates/desk-ui/src/commands.rs:2038
+#: crates/desk-ui/src/commands.rs:2047
 msgid "Insert the date in the cell"
 msgstr "Ievietot datumu šūnā"
 
-#: crates/desk-ui/src/commands.rs:2043
+#: crates/desk-ui/src/commands.rs:2052
 msgid "Insert Current Date"
 msgstr "Ievietot pašreizējo datumu"
 
-#: crates/desk-ui/src/commands.rs:2048
+#: crates/desk-ui/src/commands.rs:2057
 msgid "Insert the time in the cell"
 msgstr "Ievietot laiku šūnā"
 
-#: crates/desk-ui/src/commands.rs:2053
+#: crates/desk-ui/src/commands.rs:2062
 msgid "Insert Current Time"
 msgstr "Ievietot pašreizējo laiku"
 
-#: crates/desk-ui/src/commands.rs:2055
+#: crates/desk-ui/src/commands.rs:2064
 msgid "C_lear"
 msgstr "N_otīrīt"
 
-#: crates/desk-ui/src/commands.rs:2056
+#: crates/desk-ui/src/commands.rs:2065
 msgid "Clear All"
 msgstr "Notīrīt visu"
 
-#: crates/desk-ui/src/commands.rs:2058
+#: crates/desk-ui/src/commands.rs:2067
 msgid "Sort _Ascending"
 msgstr "Kārtot _augošā secībā"
 
-#: crates/desk-ui/src/commands.rs:2059
+#: crates/desk-ui/src/commands.rs:2068
 msgid "Sort _Descending"
 msgstr "Kārtot _dilstošā secībā"
 
-#: crates/desk-ui/src/commands.rs:2062
+#: crates/desk-ui/src/commands.rs:2071
 msgid "Merge the cells"
 msgstr "Apvienot šūnas"
 
-#: crates/desk-ui/src/commands.rs:2067
+#: crates/desk-ui/src/commands.rs:2076
 msgid "_Merge Cells"
 msgstr "A_pvienot šūnas"
 
-#: crates/desk-ui/src/commands.rs:2071
+#: crates/desk-ui/src/commands.rs:2080
 msgid "Unmerge the cells"
 msgstr "Atdalīt šūnas"
 
-#: crates/desk-ui/src/commands.rs:2076 crates/desk-ui/src/table_pane.rs:196
+#: crates/desk-ui/src/commands.rs:2085 crates/desk-ui/src/table_pane.rs:196
 #: crates/desk-ui/src/undo_names.rs:205
 msgid "Unmerge Cells"
 msgstr "Atdalīt šūnas"
 
-#: crates/desk-ui/src/commands.rs:2078
+#: crates/desk-ui/src/commands.rs:2087
 msgid "_Sum"
 msgstr "S_umma"
 
-#: crates/desk-ui/src/commands.rs:2079
+#: crates/desk-ui/src/commands.rs:2088
 msgid "_Average"
 msgstr "_Vidējais"
 
-#: crates/desk-ui/src/commands.rs:2080
+#: crates/desk-ui/src/commands.rs:2089
 msgid "_Minimum"
 msgstr "M_inimums"
 
-#: crates/desk-ui/src/commands.rs:2081
+#: crates/desk-ui/src/commands.rs:2090
 msgid "Ma_ximum"
 msgstr "_Maksimums"
 
-#: crates/desk-ui/src/commands.rs:2082
+#: crates/desk-ui/src/commands.rs:2091
 msgid "_Count"
 msgstr "_Skaits"
 
-#: crates/desk-ui/src/commands.rs:2083
+#: crates/desk-ui/src/commands.rs:2092
 msgid "_Product"
 msgstr "_Reizinājums"
 
-#: crates/desk-ui/src/commands.rs:2084
+#: crates/desk-ui/src/commands.rs:2093
 msgid "_New Formula"
 msgstr "_Jauna formula"
 
-#: crates/desk-ui/src/commands.rs:2085
+#: crates/desk-ui/src/commands.rs:2094
 msgid "Show Formula Message"
 msgstr "Rādīt formulas ziņojumu"
 
-#: crates/desk-ui/src/commands.rs:2086
+#: crates/desk-ui/src/commands.rs:2095
 msgid "Split into Rows"
 msgstr "Sadalīt rindās"
 
-#: crates/desk-ui/src/commands.rs:2087
+#: crates/desk-ui/src/commands.rs:2096
 msgid "Split into Columns"
 msgstr "Sadalīt kolonnās"
 
-#: crates/desk-ui/src/commands.rs:2090
+#: crates/desk-ui/src/commands.rs:2099
 msgid "Autofill with the arrows"
 msgstr "Automātiski aizpildīt ar bultiņām"
 
-#: crates/desk-ui/src/commands.rs:2095
+#: crates/desk-ui/src/commands.rs:2104
 msgid "Autofill _With the Arrows"
 msgstr "Automātiski aizpildīt ar _bultiņām"
 
-#: crates/desk-ui/src/commands.rs:2097
+#: crates/desk-ui/src/commands.rs:2106
 msgid "Autofill _Right"
 msgstr "_Aizpildīt pa labi"
 
-#: crates/desk-ui/src/commands.rs:2098
+#: crates/desk-ui/src/commands.rs:2107
 msgid "Autofill _Left"
 msgstr "Aizpildīt pa _kreisi"
 
-#: crates/desk-ui/src/commands.rs:2099
+#: crates/desk-ui/src/commands.rs:2108
 msgid "Autofill _Down"
 msgstr "Aizpildīt _lejup"
 
-#: crates/desk-ui/src/commands.rs:2100
+#: crates/desk-ui/src/commands.rs:2109
 msgid "Autofill _Up"
 msgstr "Aizpildīt _uz augšu"
 
-#: crates/desk-ui/src/commands.rs:2103
+#: crates/desk-ui/src/commands.rs:2112
 msgid "Fill the cells from the row above"
 msgstr "Aizpildīt šūnas no rindas virs tām"
 
-#: crates/desk-ui/src/commands.rs:2108
+#: crates/desk-ui/src/commands.rs:2117
 msgid "Autofill from Row _Above"
 msgstr "Aizpildīt no _rindas virs"
 
-#: crates/desk-ui/src/commands.rs:2112
+#: crates/desk-ui/src/commands.rs:2121
 msgid "Fill the cells from the column before"
 msgstr "Aizpildīt šūnas no iepriekšējās kolonnas"
 
-#: crates/desk-ui/src/commands.rs:2117
+#: crates/desk-ui/src/commands.rs:2126
 msgid "Autofill from Column _Before"
 msgstr "Aizpildīt no ie_priekšējās kolonnas"
 
-#: crates/desk-ui/src/commands.rs:2119 crates/desk-ui/src/undo_names.rs:154
+#: crates/desk-ui/src/commands.rs:2128 crates/desk-ui/src/undo_names.rs:154
 msgid "Break Apart"
 msgstr "Sadalīt"
 
-#: crates/desk-ui/src/commands.rs:2120
+#: crates/desk-ui/src/commands.rs:2129
 msgid "Save to My Shapes…"
 msgstr "Saglabāt „Manās figūrās“…"
 
-#: crates/desk-ui/src/commands.rs:2121
+#: crates/desk-ui/src/commands.rs:2130
 msgid "Move to Section _Master"
 msgstr "Pārvietot _uz sadaļas pamatu"
 
-#: crates/desk-ui/src/commands.rs:2123
+#: crates/desk-ui/src/commands.rs:2132
 msgid "Move Object to Section Layout"
 msgstr "Pārvietot objektu uz sadaļas izkārtojumu"
 
-#: crates/desk-ui/src/commands.rs:2125
+#: crates/desk-ui/src/commands.rs:2134
 msgid "Move to _Page"
 msgstr "Pārvietot u_z lappusi"
 
-#: crates/desk-ui/src/commands.rs:2128
+#: crates/desk-ui/src/commands.rs:2137
 msgid "Make Background Objects _Selectable"
 msgstr "Padarīt _fona objektus atlasāmus"
 
-#: crates/desk-ui/src/commands.rs:2133
+#: crates/desk-ui/src/commands.rs:2142
 msgid "Make Master _Objects Selectable"
 msgstr "Pa_darīt pamata objektus atlasāmus"
 
-#: crates/desk-ui/src/commands.rs:2136
+#: crates/desk-ui/src/commands.rs:2145
 msgid "Make Layout Objects Selectable"
 msgstr "Ļaut atlasīt izkārtojuma objektus"
 
-#: crates/desk-ui/src/commands.rs:2138 crates/desk-ui/src/review_bar.rs:81
+#: crates/desk-ui/src/commands.rs:2147 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
 msgstr "Iz_cēlums"
 
-#: crates/desk-ui/src/commands.rs:2139
+#: crates/desk-ui/src/commands.rs:2148
 msgid "_Remove Highlights and Comments"
 msgstr "Izņemt izcēlumu_s un komentārus"
 
-#: crates/desk-ui/src/commands.rs:2141
+#: crates/desk-ui/src/commands.rs:2150
 msgid "_Show Comments"
 msgstr "_Rādīt komentārus"
 
-#: crates/desk-ui/src/commands.rs:2142
+#: crates/desk-ui/src/commands.rs:2151
 msgid "Delete _Page…"
 msgstr "Dzēst _lappusi…"
 
-#: crates/desk-ui/src/commands.rs:2143
+#: crates/desk-ui/src/commands.rs:2152
 msgid "No Guesses Found"
 msgstr "Minējumi nav atrasti"
 
-#: crates/desk-ui/src/commands.rs:2144
+#: crates/desk-ui/src/commands.rs:2153
 msgid "_Automatically Update on Open"
 msgstr "Au_tomātiski atjaunināt, atverot"
 
-#: crates/desk-ui/src/commands.rs:2145
+#: crates/desk-ui/src/commands.rs:2154
 msgid "Show _Directory Path"
 msgstr "Rādīt d_irektorijas ceļu"
 
-#: crates/desk-ui/src/commands.rs:2148
+#: crates/desk-ui/src/commands.rs:2157
 msgid "Always Show File_name Extension"
 msgstr "Vienmēr rādīt datnes nosaukuma papla_šinājumu"
 
-#: crates/desk-ui/src/commands.rs:2150
+#: crates/desk-ui/src/commands.rs:2159
 msgid "Use as _Sender Field"
 msgstr "_Izmantot kā sūtītāja lauku"
 
-#: crates/desk-ui/src/commands.rs:2151
+#: crates/desk-ui/src/commands.rs:2160
 msgid "Fill With _My Card"
 msgstr "Aizpildīt ar ma_nu kartīti"
 
-#: crates/desk-ui/src/commands.rs:2152
+#: crates/desk-ui/src/commands.rs:2161
 msgid "Single _Line Address"
 msgstr "Adr_ese vienā rindā"
 
-#: crates/desk-ui/src/commands.rs:2153
+#: crates/desk-ui/src/commands.rs:2162
 msgid "_Fonts…"
 msgstr "_Fonti…"
 
-#: crates/desk-ui/src/commands.rs:2154
+#: crates/desk-ui/src/commands.rs:2163
 msgid "P_honetic Guide…"
 msgstr "Fonētiskā transkrip_cija…"
 
-#: crates/desk-ui/src/commands.rs:2155
+#: crates/desk-ui/src/commands.rs:2164
 #: crates/desk-ui/src/phonetic_popover.rs:67
 msgid "_Remove Phonetic Guide"
 msgstr "Izņe_mt fonētisko transkripciju"
 
-#: crates/desk-ui/src/commands.rs:2156 crates/desk-ui/src/review_bar.rs:88
+#: crates/desk-ui/src/commands.rs:2165 crates/desk-ui/src/review_bar.rs:88
 msgid "_Track Changes"
 msgstr "Izs_ekot izmaiņas"
 
-#: crates/desk-ui/src/commands.rs:2157
+#: crates/desk-ui/src/commands.rs:2166
 msgid "Acc_ept Change"
 msgstr "_Pieņemt izmaiņu"
 
-#: crates/desk-ui/src/commands.rs:2160
+#: crates/desk-ui/src/commands.rs:2169
 msgid "Re_ject Change"
 msgstr "N_oraidīt izmaiņu"
 
-#: crates/desk-ui/src/commands.rs:2163 crates/desk-ui/src/window.rs:5405
+#: crates/desk-ui/src/commands.rs:2172 crates/desk-ui/src/window.rs:5427
 msgid "_Accept All Changes"
 msgstr "Pieņemt _visas izmaiņas"
 
-#: crates/desk-ui/src/commands.rs:2164 crates/desk-ui/src/window.rs:5404
+#: crates/desk-ui/src/commands.rs:2173 crates/desk-ui/src/window.rs:5426
 msgid "_Reject All Changes"
 msgstr "No_raidīt visas izmaiņas"
 
-#: crates/desk-ui/src/commands.rs:2165
+#: crates/desk-ui/src/commands.rs:2174
 msgid "_Save a Copy as Final…"
 msgstr "_Saglabāt kopiju kā galīgo…"
 
-#: crates/desk-ui/src/commands.rs:2166
+#: crates/desk-ui/src/commands.rs:2175
 msgid "Convert _Quotes"
 msgstr "Pārveidot _pēdiņas"
 
-#: crates/desk-ui/src/commands.rs:2167
+#: crates/desk-ui/src/commands.rs:2176
 msgid "Make _Upper Case"
 msgstr "Pārveidot uz _lielajiem burtiem"
 
-#: crates/desk-ui/src/commands.rs:2168
+#: crates/desk-ui/src/commands.rs:2177
 msgid "Make _Lower Case"
 msgstr "Pārveidot uz _mazajiem burtiem"
 
-#: crates/desk-ui/src/commands.rs:2169
+#: crates/desk-ui/src/commands.rs:2178
 msgid "_Capitalize"
 msgstr "Lielie _sākumburti"
 
-#: crates/desk-ui/src/commands.rs:2171
+#: crates/desk-ui/src/commands.rs:2180
 msgid "_Rotate to Horizontal"
 msgstr "_Pagriezt horizontāli"
 
-#: crates/desk-ui/src/commands.rs:2172
+#: crates/desk-ui/src/commands.rs:2181
 msgid "Make Characters _Full Width"
 msgstr "P_ārveidot rakstzīmes pilnā platumā"
 
-#: crates/desk-ui/src/commands.rs:2173
+#: crates/desk-ui/src/commands.rs:2182
 msgid "Make Characters _Half Width"
 msgstr "Pārveidot _rakstzīmes pusplatumā"
 
-#: crates/desk-ui/src/commands.rs:2174
+#: crates/desk-ui/src/commands.rs:2183
 msgid "Use _None"
 msgstr "_Neizmantot nevienu"
 
-#: crates/desk-ui/src/commands.rs:2175
+#: crates/desk-ui/src/commands.rs:2184
 msgid "No character spacing"
 msgstr "Bez rakstzīmju atstatuma"
 
-#: crates/desk-ui/src/commands.rs:2177
+#: crates/desk-ui/src/commands.rs:2186
 msgid "Use _Default"
 msgstr "_Izmantot noklusējuma"
 
-#: crates/desk-ui/src/commands.rs:2178
+#: crates/desk-ui/src/commands.rs:2187
 msgid "Default baseline"
 msgstr "Noklusējuma bāzes līnija"
 
-#: crates/desk-ui/src/commands.rs:2180
+#: crates/desk-ui/src/commands.rs:2189
 msgid "_Raise"
 msgstr "_Pacelt"
 
-#: crates/desk-ui/src/commands.rs:2181
+#: crates/desk-ui/src/commands.rs:2190
 msgid "Raise the text"
 msgstr "Pacelt tekstu"
 
-#: crates/desk-ui/src/commands.rs:2183
+#: crates/desk-ui/src/commands.rs:2192
 msgid "_Lower"
 msgstr "_Nolaist"
 
-#: crates/desk-ui/src/commands.rs:2184
+#: crates/desk-ui/src/commands.rs:2193
 msgid "Lower the text"
 msgstr "Nolaist tekstu"
 
-#: crates/desk-ui/src/commands.rs:2188
+#: crates/desk-ui/src/commands.rs:2197
 msgid "Check Spelling While _Typing"
 msgstr "Pārbaudīt pareizrakstību _rakstot"
 
-#: crates/desk-ui/src/commands.rs:2192
+#: crates/desk-ui/src/commands.rs:2201
 msgid "Check _Grammar While Typing"
 msgstr "Pārbaudīt _gramatiku rakstot"
 
-#: crates/desk-ui/src/commands.rs:2196
+#: crates/desk-ui/src/commands.rs:2205
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "Meklēt _vārdnīcā un tēzaurā"
 
-#: crates/desk-ui/src/commands.rs:2198
+#: crates/desk-ui/src/commands.rs:2207
 msgid "Search the _Web"
 msgstr "Meklēt _tīmeklī"
 
-#: crates/desk-ui/src/commands.rs:2199
+#: crates/desk-ui/src/commands.rs:2208
 msgid "Search in Wi_kipedia"
 msgstr "_Meklēt Vikipēdijā"
 
-#: crates/desk-ui/src/commands.rs:2200
+#: crates/desk-ui/src/commands.rs:2209
 msgid "Show _Statistics"
 msgstr "Rādīt _statistiku"
 
-#: crates/desk-ui/src/commands.rs:2201
+#: crates/desk-ui/src/commands.rs:2210
 msgid "_Strikethrough"
 msgstr "Pārs_vītrojums"
 
-#: crates/desk-ui/src/commands.rs:2202
+#: crates/desk-ui/src/commands.rs:2211
 msgid "_Right to Left"
 msgstr "No _labās uz kreiso"
 
-#: crates/desk-ui/src/commands.rs:2203
+#: crates/desk-ui/src/commands.rs:2212
 msgid "Re_verse Column Order"
 msgstr "Ap_griezt sleju secību"
 
-#: crates/desk-ui/src/commands.rs:2204
+#: crates/desk-ui/src/commands.rs:2213
 msgid "_Decrease Indent"
 msgstr "Sama_zināt atkāpi"
 
-#: crates/desk-ui/src/commands.rs:2205
+#: crates/desk-ui/src/commands.rs:2214
 msgid "Decrease Indent Level"
 msgstr "Samazināt atkāpes līmeni"
 
-#: crates/desk-ui/src/commands.rs:2207
+#: crates/desk-ui/src/commands.rs:2216
 msgid "_Increase Indent"
 msgstr "_Palielināt atkāpi"
 
-#: crates/desk-ui/src/commands.rs:2208
+#: crates/desk-ui/src/commands.rs:2217
 msgid "Increase Indent Level"
 msgstr "Palielināt atkāpes līmeni"
 
-#: crates/desk-ui/src/commands.rs:2210
+#: crates/desk-ui/src/commands.rs:2219
 msgid "_Instant Alpha"
 msgstr "Ātrā al_fa"
 
-#: crates/desk-ui/src/commands.rs:2211
+#: crates/desk-ui/src/commands.rs:2220
 msgid "Restore _Colors"
 msgstr "Atjaunot _krāsas"
 
-#: crates/desk-ui/src/commands.rs:2212
+#: crates/desk-ui/src/commands.rs:2221
 msgid "Reapply _Defaults to Selection"
 msgstr "Atlasei atkal _lietot noklusējumus"
 
-#: crates/desk-ui/src/commands.rs:2215
+#: crates/desk-ui/src/commands.rs:2224
 msgid "Set as Default _Text Box Appearance"
 msgstr "Iestatīt kā noklusējuma _teksta lodziņa izskatu"
 
-#: crates/desk-ui/src/commands.rs:2218
+#: crates/desk-ui/src/commands.rs:2227
 msgid "Show Co_nnection Lines"
 msgstr "_Rādīt savienojuma līnijas"
 
-#: crates/desk-ui/src/commands.rs:2219
+#: crates/desk-ui/src/commands.rs:2228
 msgid "_First Slide"
 msgstr "Pirmais _slaids"
 
-#: crates/desk-ui/src/commands.rs:2220
+#: crates/desk-ui/src/commands.rs:2229
 msgid "_Last Slide"
 msgstr "Pēdē_jais slaids"
 
-#: crates/desk-ui/src/commands.rs:2221
+#: crates/desk-ui/src/commands.rs:2230
 msgid "_First Page"
 msgstr "_Pirmā lappuse"
 
-#: crates/desk-ui/src/commands.rs:2224
+#: crates/desk-ui/src/commands.rs:2233
 msgid "_Last Page"
 msgstr "Pēdē_jā lappuse"
 
-#: crates/desk-ui/src/commands.rs:2227
+#: crates/desk-ui/src/commands.rs:2236
 msgid "Zoom to Fit _Content"
 msgstr "Tuvināt, lai ietilptu _saturs"
 
-#: crates/desk-ui/src/commands.rs:2228
+#: crates/desk-ui/src/commands.rs:2237
 msgid "_Auto-Center"
 msgstr "_Automātiski centrēt"
 
-#: crates/desk-ui/src/commands.rs:2231
+#: crates/desk-ui/src/commands.rs:2240
 msgid "_Update Style from Selection"
 msgstr "_Atjaunināt stilu no atlases"
 
-#: crates/desk-ui/src/commands.rs:2233 crates/desk-ui/src/commands.rs:2304
+#: crates/desk-ui/src/commands.rs:2242 crates/desk-ui/src/commands.rs:2313
 msgid "_New Style from Selection"
 msgstr "_Jauns stils no atlases"
 
-#: crates/desk-ui/src/commands.rs:2234
+#: crates/desk-ui/src/commands.rs:2243
 msgid "Define as _Default Style"
 msgstr "Definēt kā _noklusējuma stilu"
 
-#: crates/desk-ui/src/commands.rs:2235 crates/desk-ui/src/commands.rs:2260
-#: crates/desk-ui/src/commands.rs:2277
+#: crates/desk-ui/src/commands.rs:2244 crates/desk-ui/src/commands.rs:2269
+#: crates/desk-ui/src/commands.rs:2286
 #: crates/desk-ui/src/object_styles_pane.rs:447
 #: crates/desk-ui/src/table_styles.rs:289
 msgid "_Rename Style…"
 msgstr "Pā_rdēvēt stilu…"
 
-#: crates/desk-ui/src/commands.rs:2236 crates/desk-ui/src/commands.rs:2261
+#: crates/desk-ui/src/commands.rs:2245 crates/desk-ui/src/commands.rs:2270
 #: crates/desk-ui/src/object_styles_pane.rs:448
 #: crates/desk-ui/src/table_styles.rs:290
 msgid "De_lete Style"
 msgstr "_Dzēst stilu"
 
-#: crates/desk-ui/src/commands.rs:2237
+#: crates/desk-ui/src/commands.rs:2246
 msgid "Copy Table Style"
 msgstr "Kopēt tabulas stilu"
 
-#: crates/desk-ui/src/commands.rs:2238 crates/desk-ui/src/undo_names.rs:85
+#: crates/desk-ui/src/commands.rs:2247 crates/desk-ui/src/undo_names.rs:85
 msgid "Paste Table Style"
 msgstr "Ielīmēt tabulas stilu"
 
-#: crates/desk-ui/src/commands.rs:2239 crates/desk-ui/src/undo_names.rs:40
+#: crates/desk-ui/src/commands.rs:2248 crates/desk-ui/src/undo_names.rs:40
 msgid "Create Table Style"
 msgstr "Izveidot tabulas stilu"
 
-#: crates/desk-ui/src/commands.rs:2242 crates/desk-ui/src/undo_names.rs:102
+#: crates/desk-ui/src/commands.rs:2251 crates/desk-ui/src/undo_names.rs:102
 msgid "Reapply Table Style to Selection"
 msgstr "Atlasei atkal lietot tabulas stilu"
 
-#: crates/desk-ui/src/commands.rs:2247 crates/desk-ui/src/table_styles.rs:285
+#: crates/desk-ui/src/commands.rs:2256 crates/desk-ui/src/table_styles.rs:285
 msgid "Clear _Overrides and Apply Style"
 msgstr "_Notīrīt izmaiņas un lietot stilu"
 
-#: crates/desk-ui/src/commands.rs:2252
+#: crates/desk-ui/src/commands.rs:2261
 #: crates/desk-ui/src/object_styles_pane.rs:441
 #: crates/desk-ui/src/table_styles.rs:286
 msgid "Re_define Style from Selection"
 msgstr "_Pārdefinēt stilu no atlases"
 
-#: crates/desk-ui/src/commands.rs:2257
+#: crates/desk-ui/src/commands.rs:2266
 #: crates/desk-ui/src/object_styles_pane.rs:445
 #: crates/desk-ui/src/table_styles.rs:287
 msgid "Create Style from _Image…"
 msgstr "_Izveidot stilu no attēla…"
 
-#: crates/desk-ui/src/commands.rs:2264
+#: crates/desk-ui/src/commands.rs:2273
 msgid "New _Paragraph Style from Selection…"
 msgstr "Jauns _rindkopas stils no atlases…"
 
-#: crates/desk-ui/src/commands.rs:2268
+#: crates/desk-ui/src/commands.rs:2277
 msgid "New _Character Style from Selection…"
 msgstr "Jauns rakstzīmju stils _no atlases…"
 
-#: crates/desk-ui/src/commands.rs:2270
+#: crates/desk-ui/src/commands.rs:2279
 msgid "New _List Style from Selection…"
 msgstr "Jauns _saraksta stils no atlases…"
 
-#: crates/desk-ui/src/commands.rs:2271
+#: crates/desk-ui/src/commands.rs:2280
 msgid "Show Only Styles in _Use"
 msgstr "Rādīt _tikai lietotos stilus"
 
-#: crates/desk-ui/src/commands.rs:2272
+#: crates/desk-ui/src/commands.rs:2281
 msgid "Re_define from Selection"
 msgstr "_Pārdefinēt no atlases"
 
-#: crates/desk-ui/src/commands.rs:2273
+#: crates/desk-ui/src/commands.rs:2282
 msgid "Clear O_verride"
 msgstr "Notīrīt izm_aiņas"
 
-#: crates/desk-ui/src/commands.rs:2274
+#: crates/desk-ui/src/commands.rs:2283
 msgid "_Select All Uses"
 msgstr "Atlasīt _visus lietojumus"
 
-#: crates/desk-ui/src/commands.rs:2275
+#: crates/desk-ui/src/commands.rs:2284
 msgid "Re_place All Uses…"
 msgstr "A_izstāt visus lietojumus…"
 
-#: crates/desk-ui/src/commands.rs:2276
+#: crates/desk-ui/src/commands.rs:2285
 msgid "_Following Paragraph Style…"
 msgstr "_Nākamās rindkopas stils…"
 
-#: crates/desk-ui/src/commands.rs:2278
+#: crates/desk-ui/src/commands.rs:2287
 msgid "_Delete Style…"
 msgstr "_Dzēst stilu…"
 
-#: crates/desk-ui/src/commands.rs:2282
+#: crates/desk-ui/src/commands.rs:2291
 msgid "D_uplicate"
 msgstr "_Dublēt"
 
-#: crates/desk-ui/src/commands.rs:2285
+#: crates/desk-ui/src/commands.rs:2294
 msgid "_One Page"
 msgstr "_Viena lappuse"
 
-#: crates/desk-ui/src/commands.rs:2286
+#: crates/desk-ui/src/commands.rs:2295
 msgid "_Two Pages"
 msgstr "_Divas lappuses"
 
-#: crates/desk-ui/src/commands.rs:2287
+#: crates/desk-ui/src/commands.rs:2296
 msgid "Unite Shapes"
 msgstr "Savienot figūras"
 
-#: crates/desk-ui/src/commands.rs:2288
+#: crates/desk-ui/src/commands.rs:2297
 msgid "Intersect Shapes"
 msgstr "Figūru šķēlums"
 
-#: crates/desk-ui/src/commands.rs:2289
+#: crates/desk-ui/src/commands.rs:2298
 msgid "Subtract Shapes"
 msgstr "Atņemt figūras"
 
-#: crates/desk-ui/src/commands.rs:2290
+#: crates/desk-ui/src/commands.rs:2299
 msgid "Exclude Shapes"
 msgstr "Izslēgt figūras"
 
-#: crates/desk-ui/src/commands.rs:2291
+#: crates/desk-ui/src/commands.rs:2300
 msgid "_Ignore Spelling"
 msgstr "Ignorēt pareizrakstīb_u"
 
-#: crates/desk-ui/src/commands.rs:2292
+#: crates/desk-ui/src/commands.rs:2301
 msgid "_Learn Spelling"
 msgstr "I_emācīties pareizrakstību"
 
-#: crates/desk-ui/src/commands.rs:2293
+#: crates/desk-ui/src/commands.rs:2302
 msgid "Never _Hyphenate"
 msgstr "Neka_d nedalīt"
 
-#: crates/desk-ui/src/commands.rs:2294
+#: crates/desk-ui/src/commands.rs:2303
 msgid "Allow _Hyphenation"
 msgstr "Atļaut _dalīšanu"
 
-#: crates/desk-ui/src/commands.rs:2295
+#: crates/desk-ui/src/commands.rs:2304
 msgid "Set Pass_word…"
 msgstr "Iestatīt pa_roli…"
 
-#: crates/desk-ui/src/commands.rs:2296
+#: crates/desk-ui/src/commands.rs:2305
 msgid "Change Pass_word…"
 msgstr "Mainīt pa_roli…"
 
-#: crates/desk-ui/src/commands.rs:2297
+#: crates/desk-ui/src/commands.rs:2306
 msgid "Page _Templates…"
 msgstr "Lappušu _veidnes…"
 
-#: crates/desk-ui/src/commands.rs:2298
+#: crates/desk-ui/src/commands.rs:2307
 msgid "_Reapply Page Template"
 msgstr "_Atkārtoti lietot lappuses veidni"
 
-#: crates/desk-ui/src/commands.rs:2301
+#: crates/desk-ui/src/commands.rs:2310
 msgid "_Mail Merge…"
 msgstr "_Vēstuļu sapludināšana…"
 
-#: crates/desk-ui/src/commands.rs:2306
+#: crates/desk-ui/src/commands.rs:2315
 msgid "_About {app}"
 msgstr "_Par {app}"
 
-#: crates/desk-ui/src/commands.rs:2309
+#: crates/desk-ui/src/commands.rs:2318
 msgid "_Zoom"
 msgstr "Tāl_ummaiņa"
 
-#: crates/desk-ui/src/commands.rs:2311
+#: crates/desk-ui/src/commands.rs:2320
 msgid "_Align Objects"
 msgstr "L_īdzināt objektus"
 
-#: crates/desk-ui/src/commands.rs:2312
+#: crates/desk-ui/src/commands.rs:2321
 msgid "Mask with S_hape"
 msgstr "Maskēt ar fig_ūru"
 
-#: crates/desk-ui/src/commands.rs:2313
+#: crates/desk-ui/src/commands.rs:2322
 msgid "_Author Color"
 msgstr "Autora kr_āsa"
 
-#: crates/desk-ui/src/commands.rs:2314
+#: crates/desk-ui/src/commands.rs:2323
 msgid "Change _Markup"
 msgstr "I_zmaiņu iezīmējums"
 
-#: crates/desk-ui/src/commands.rs:2316
+#: crates/desk-ui/src/commands.rs:2325
 msgid "S_hape"
 msgstr "Fi_gūra"
 
-#: crates/desk-ui/src/commands.rs:2317
+#: crates/desk-ui/src/commands.rs:2326
 msgid "_Table of Contents"
 msgstr "_Satura rādītājs"
 
-#: crates/desk-ui/src/commands.rs:2320
+#: crates/desk-ui/src/commands.rs:2329
 msgid "Previous or Next Place"
 msgstr "Iepriekšējā vai nākamā vieta"
 
-#: crates/desk-ui/src/commands.rs:2323
+#: crates/desk-ui/src/commands.rs:2332
 msgid "Navigate _By"
 msgstr "Pārvietoties pē_c"
 
-#: crates/desk-ui/src/commands.rs:2324
+#: crates/desk-ui/src/commands.rs:2333
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "Vārdu skaits"
 
-#: crates/desk-ui/src/commands.rs:2325
+#: crates/desk-ui/src/commands.rs:2334
 msgid "_Wrap"
 msgstr "A_plaušana"
 
-#: crates/desk-ui/src/commands.rs:2326
+#: crates/desk-ui/src/commands.rs:2335
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:135 crates/desk-ui/src/format_pane.rs:164
 #: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:571
@@ -5212,65 +5197,65 @@ msgstr "A_plaušana"
 msgid "Paragraph Style"
 msgstr "Rindkopas stils"
 
-#: crates/desk-ui/src/commands.rs:2327
+#: crates/desk-ui/src/commands.rs:2336
 msgid "C_haracter Style"
 msgstr "Raks_tzīmju stils"
 
-#: crates/desk-ui/src/commands.rs:2328
+#: crates/desk-ui/src/commands.rs:2337
 msgid "L_ist"
 msgstr "S_araksts"
 
-#: crates/desk-ui/src/commands.rs:2329
+#: crates/desk-ui/src/commands.rs:2338
 msgid "_Line Spacing"
 msgstr "_Rindstarpa"
 
-#: crates/desk-ui/src/commands.rs:2330
+#: crates/desk-ui/src/commands.rs:2339
 msgid "Col_umns"
 msgstr "_Slejas"
 
-#: crates/desk-ui/src/commands.rs:2331 crates/desk-ui/src/spelling_page.rs:56
+#: crates/desk-ui/src/commands.rs:2340 crates/desk-ui/src/spelling_page.rs:56
 msgid "Guesses"
 msgstr "Minējumi"
 
-#: crates/desk-ui/src/commands.rs:2332
+#: crates/desk-ui/src/commands.rs:2341
 msgid "Number _Format"
 msgstr "Skaitļa _formāts"
 
-#: crates/desk-ui/src/commands.rs:2333
+#: crates/desk-ui/src/commands.rs:2342
 msgid "Date and Time _Format"
 msgstr "Datuma un laika _formāts"
 
-#: crates/desk-ui/src/commands.rs:2334
+#: crates/desk-ui/src/commands.rs:2343
 msgid "Change _Field"
 msgstr "Mainī_t lauku"
 
-#: crates/desk-ui/src/commands.rs:2335
+#: crates/desk-ui/src/commands.rs:2344
 msgid "_Sender Field"
 msgstr "_Sūtītāja lauks"
 
-#: crates/desk-ui/src/commands.rs:2336
+#: crates/desk-ui/src/commands.rs:2345
 msgid "_Mail Merge Field"
 msgstr "_Vēstuļu sapludināšanas lauks"
 
-#: crates/desk-ui/src/commands.rs:2337 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:2346 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:187
 msgid "Populate With"
 msgstr "Aizpildīt ar"
 
-#: crates/desk-ui/src/commands.rs:2338
+#: crates/desk-ui/src/commands.rs:2347
 msgid "_Shortcut"
 msgstr "Ī_sinājumtaustiņš"
 
-#: crates/desk-ui/src/commands.rs:2486 crates/desk-ui/src/window.rs:6082
+#: crates/desk-ui/src/commands.rs:2495 crates/desk-ui/src/window.rs:6104
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Lappuses"
 
-#: crates/desk-ui/src/commands.rs:2487
+#: crates/desk-ui/src/commands.rs:2496
 msgid "Sheets and Tables"
 msgstr "Lapas un tabulas"
 
-#: crates/desk-ui/src/commands.rs:2488
+#: crates/desk-ui/src/commands.rs:2497
 msgid "Slides"
 msgstr "Slaidi"
 
@@ -5386,7 +5371,7 @@ msgstr "Komentārs: {author}"
 #: crates/desk-ui/src/drawing_bar.rs:101
 #: crates/desk-ui/src/language_region.rs:433
 #: crates/desk-ui/src/object_bar.rs:96 crates/desk-ui/src/record_dialog.rs:120
-#: crates/desk-ui/src/window.rs:6047
+#: crates/desk-ui/src/window.rs:6069
 msgid "_Done"
 msgstr "_Gatavs"
 
@@ -5395,7 +5380,7 @@ msgid "Highlight"
 msgstr "Izcēlums"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:754
-#: crates/desk-ui/src/undo_names.rs:316 crates/desk-ui/src/window.rs:6089
+#: crates/desk-ui/src/undo_names.rs:316 crates/desk-ui/src/window.rs:6111
 msgid "Table of Contents"
 msgstr "Satura rādītājs"
 
@@ -5693,7 +5678,7 @@ msgstr "Tālummaiņa"
 msgid "_Go to Slide"
 msgstr "_Doties uz slaidu"
 
-#: crates/desk-ui/src/document_controls.rs:441 crates/desk-ui/src/window.rs:282
+#: crates/desk-ui/src/document_controls.rs:441 crates/desk-ui/src/window.rs:285
 #: crates/desk-ui/src/window/access_keys.rs:65
 msgid "_Go to Page"
 msgstr "_Doties uz lappusi"
@@ -5751,7 +5736,7 @@ msgid "_Edit Drawing"
 msgstr "_Rediģēt zīmējumu"
 
 #: crates/desk-ui/src/drawing_pane.rs:36 crates/desk-ui/src/picture_pane.rs:80
-#: crates/desk-ui/src/window.rs:4647 crates/desk-ui/src/window.rs:4648
+#: crates/desk-ui/src/window.rs:4669 crates/desk-ui/src/window.rs:4670
 msgid "Edit"
 msgstr "Rediģēt"
 
@@ -5778,7 +5763,7 @@ msgstr "Beidzoties sākas no jauna"
 #: crates/desk-ui/src/drawing_pane.rs:60 crates/desk-ui/src/drawing_pane.rs:142
 #: crates/desk-ui/src/media_pane.rs:115 crates/desk-ui/src/media_pane.rs:428
 #: crates/desk-ui/src/model_pane.rs:74 crates/desk-ui/src/model_pane.rs:187
-#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4623
+#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4645
 #: crates/desk-ui/src/window/slides.rs:301
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "Play"
@@ -6495,7 +6480,7 @@ msgstr "EPUB grāmata"
 msgid "Word document"
 msgstr "Word dokuments"
 
-#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:3055
+#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:3077
 msgid "Save as Template"
 msgstr "Saglabāt kā veidni"
 
@@ -6511,18 +6496,18 @@ msgstr "Eksportēt kā EPUB"
 msgid "Export to Word"
 msgstr "Eksportēt kā Word"
 
-#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3669
+#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3691
 msgid "Replace {name}?"
 msgstr "Aizstāt {name}?"
 
-#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3671
+#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3693
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr ""
 "Datne ar šādu nosaukumu jau pastāv. Aizstājot tās saturs tiks pārrakstīts."
 
 #: crates/desk-ui/src/export.rs:561 crates/desk-ui/src/find.rs:326
-#: crates/desk-ui/src/window.rs:3152 crates/desk-ui/src/window.rs:3675
+#: crates/desk-ui/src/window.rs:3174 crates/desk-ui/src/window.rs:3697
 msgid "_Replace"
 msgstr "_Aizstāt"
 
@@ -6768,7 +6753,7 @@ msgstr "Grāmatas saturā uzskaitīti satura rādītāja stili"
 msgid "_Embed Fonts"
 msgstr "Iegult _fontus"
 
-#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:3061
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:3083
 msgid "_Save…"
 msgstr "_Saglabāt…"
 
@@ -6967,10 +6952,6 @@ msgstr "Iepriekšējais"
 #: crates/desk-ui/src/find.rs:338
 msgid "Next"
 msgstr "Nākamais"
-
-#: crates/desk-ui/src/find.rs:339
-msgid "Close"
-msgstr "Aizvērt"
 
 #: crates/desk-ui/src/find.rs:343 crates/desk-ui/src/find.rs:346
 msgid "Find Options"
@@ -7263,7 +7244,7 @@ msgstr "Aiz teksta"
 
 #: crates/desk-ui/src/format_pane.rs:118 crates/desk-ui/src/format_pane.rs:131
 #: crates/desk-ui/src/styles_drawer.rs:125
-#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3738
+#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3760
 msgid "Paragraph Styles"
 msgstr "Rindkopu stili"
 
@@ -7283,7 +7264,7 @@ msgstr "Rindkopas stils"
 
 #: crates/desk-ui/src/format_pane.rs:169
 #: crates/desk-ui/src/styles_drawer.rs:138
-#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3739
+#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3761
 msgid "Character Styles"
 msgstr "Rakstzīmju stili"
 
@@ -7813,12 +7794,12 @@ msgstr "Trīsdimensiju objekts"
 
 #: crates/desk-ui/src/inspector.rs:181 crates/desk-ui/src/outline_view.rs:741
 #: crates/desk-ui/src/shape_library.rs:77 crates/desk-ui/src/shortcuts.rs:18
-#: crates/desk-ui/src/window.rs:4656
+#: crates/desk-ui/src/window.rs:4678
 msgid "Objects"
 msgstr "Objekti"
 
 #: crates/desk-ui/src/inspector.rs:183 crates/desk-ui/src/links.rs:106
-#: crates/desk-ui/src/window.rs:898 crates/desk-ui/src/window.rs:4622
+#: crates/desk-ui/src/window.rs:907 crates/desk-ui/src/window.rs:4644
 #: crates/desk-ui/src/window/slides.rs:412
 msgid "Slide"
 msgstr "Slaids"
@@ -8446,39 +8427,39 @@ msgstr ""
 "Fonts {requested} nav instalēts, tāpēc tiek izmantots {used}; rindas var "
 "lūzt citur."
 
-#: crates/desk-ui/src/lib.rs:1044 crates/desk-ui/src/window.rs:1692
-#: crates/desk-ui/src/window.rs:3559
+#: crates/desk-ui/src/lib.rs:1048 crates/desk-ui/src/window.rs:1712
+#: crates/desk-ui/src/window.rs:3581
 msgid "Untitled"
 msgstr "Bez nosaukuma"
 
-#: crates/desk-ui/src/lib.rs:1047
+#: crates/desk-ui/src/lib.rs:1051
 msgid "Recover Unsaved Changes?"
 msgstr "Atgūt nesaglabātās izmaiņas?"
 
-#: crates/desk-ui/src/lib.rs:1053
+#: crates/desk-ui/src/lib.rs:1057
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr "{app} negaidīti aizvērās. Izmaiņas tika paturētas: {names}."
 
-#: crates/desk-ui/src/lib.rs:1055
+#: crates/desk-ui/src/lib.rs:1059
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr "{app} negaidīti aizvērās. Izmaiņas tika paturētas: {names}."
 
-#: crates/desk-ui/src/lib.rs:1061 crates/desk-ui/src/window.rs:4324
-#: crates/desk-ui/src/window.rs:4378
+#: crates/desk-ui/src/lib.rs:1065 crates/desk-ui/src/window.rs:4346
+#: crates/desk-ui/src/window.rs:4400
 msgid "_Discard"
 msgstr "A_tmest"
 
-#: crates/desk-ui/src/lib.rs:1062
+#: crates/desk-ui/src/lib.rs:1066
 msgid "_Recover"
 msgstr "_Atgūt"
 
-#: crates/desk-ui/src/lib.rs:1097
+#: crates/desk-ui/src/lib.rs:1101
 msgid "Open a Document"
 msgstr "Atvērt dokumentu"
 
-#: crates/desk-ui/src/lib.rs:1119
+#: crates/desk-ui/src/lib.rs:1123
 msgid "All Documents"
 msgstr "Visi dokumenti"
 
@@ -8741,7 +8722,7 @@ msgid "Bullets & Numbering"
 msgstr "Aizzīmes un numurēšana"
 
 #: crates/desk-ui/src/lists_pane.rs:412 crates/desk-ui/src/styles_drawer.rs:156
-#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3740
+#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3762
 msgid "List Styles"
 msgstr "Sarakstu stili"
 
@@ -9864,7 +9845,7 @@ msgid "Says what the picture shows, for those who cannot see it"
 msgstr "Pasaka, ko attēls rāda, tiem, kas to neredz"
 
 #: crates/desk-ui/src/picture_pane.rs:118 crates/desk-ui/src/reduce.rs:554
-#: crates/desk-ui/src/undo_names.rs:306 crates/desk-ui/src/window.rs:2639
+#: crates/desk-ui/src/undo_names.rs:306 crates/desk-ui/src/window.rs:2660
 msgid "Reduce File Size"
 msgstr "Samazināt datnes izmēru"
 
@@ -9987,7 +9968,7 @@ msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr "Ievietojot padara tās mazākas, tā, kā tās atskaņo tālruņi un planšetes"
 
-#: crates/desk-ui/src/preferences.rs:1157 crates/desk-ui/src/window.rs:4630
+#: crates/desk-ui/src/preferences.rs:1157 crates/desk-ui/src/window.rs:4652
 msgid "View"
 msgstr "Skats"
 
@@ -10612,7 +10593,7 @@ msgstr "Aizstāt filmu vai skaņu"
 msgid "Replace the 3D Object"
 msgstr "Aizstāt trīsdimensiju objektu"
 
-#: crates/desk-ui/src/replace_file.rs:106 crates/desk-ui/src/window.rs:1684
+#: crates/desk-ui/src/replace_file.rs:106 crates/desk-ui/src/window.rs:1704
 #: crates/desk-ui/src/window/format_actions.rs:511
 #: crates/desk-ui/src/window/objects.rs:333
 #: crates/desk-ui/src/window/objects.rs:366
@@ -11831,7 +11812,7 @@ msgid "Roman"
 msgstr "Romiešu"
 
 #: crates/desk-ui/src/styles_drawer.rs:123 crates/desk-ui/src/undo_names.rs:201
-#: crates/desk-ui/src/window.rs:6096
+#: crates/desk-ui/src/window.rs:6118
 msgid "Styles"
 msgstr "Stili"
 
@@ -11930,7 +11911,7 @@ msgstr "Nevar pārdēvēt stilu"
 msgid "Cannot Delete the Style"
 msgstr "Nevar dzēst stilu"
 
-#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3330
+#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3352
 #: crates/desk-ui/src/window/objects.rs:482
 msgid "Delete “{name}”?"
 msgstr "Dzēst „{name}“?"
@@ -11943,7 +11924,7 @@ msgstr ""
 "Stils, ko vēlaties dzēst, tiek izmantots dokumentā. Izvēlieties stilu, kas "
 "to aizstās."
 
-#: crates/desk-ui/src/styles_drawer.rs:757 crates/desk-ui/src/window.rs:3146
+#: crates/desk-ui/src/styles_drawer.rs:757 crates/desk-ui/src/window.rs:3168
 msgid "Replace “{name}”?"
 msgstr "Aizstāt „{name}“?"
 
@@ -12315,11 +12296,11 @@ msgstr "Lappušu sīktēli"
 msgid "{slide}, skipped"
 msgstr "{slide}, izlaists"
 
-#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:4063
+#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:4085
 msgid "Delete Page?"
 msgstr "Dzēst lappusi?"
 
-#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:4069
+#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:4091
 msgid "Delete Pages?"
 msgstr "Dzēst lappuses?"
 
@@ -12345,9 +12326,17 @@ msgstr[0] "Tiks dzēsta {n} sadaļa ar visām lappusēm."
 msgstr[1] "Tiks dzēstas {n} sadaļas ar visām lappusēm."
 msgstr[2] "Tiks dzēstas {n} sadaļas ar visām lappusēm."
 
+#: crates/desk-ui/src/undo_names.rs:20
+msgid "Add Column"
+msgstr "Pievienot kolonnu"
+
 #: crates/desk-ui/src/undo_names.rs:21
 msgid "Add Linked Text Box"
 msgstr "Pievienot saistītu teksta lodziņu"
+
+#: crates/desk-ui/src/undo_names.rs:22
+msgid "Add Row"
+msgstr "Pievienot rindu"
 
 #: crates/desk-ui/src/undo_names.rs:23
 msgid "Add to Thread"
@@ -12384,6 +12373,14 @@ msgstr "Diagrammas stils"
 #: crates/desk-ui/src/undo_names.rs:65
 msgid "Optimize Media"
 msgstr "Optimizēt multividi"
+
+#: crates/desk-ui/src/undo_names.rs:67
+msgid "Delete Column"
+msgstr "Dzēst kolonnu"
+
+#: crates/desk-ui/src/undo_names.rs:68
+msgid "Delete Row"
+msgstr "Dzēst rindu"
 
 #: crates/desk-ui/src/undo_names.rs:70
 msgid "Stop Skipping Slide"
@@ -12517,8 +12514,8 @@ msgstr "Notīrīt visas palīglīnijas"
 msgid "Paste Guides"
 msgstr "Ielīmēt palīglīnijas"
 
-#: crates/desk-ui/src/undo_names.rs:123 crates/desk-ui/src/window.rs:3698
-#: crates/desk-ui/src/window.rs:3727 crates/desk-ui/src/window.rs:3846
+#: crates/desk-ui/src/undo_names.rs:123 crates/desk-ui/src/window.rs:3720
+#: crates/desk-ui/src/window.rs:3749 crates/desk-ui/src/window.rs:3868
 msgid "Import Styles"
 msgstr "Importēt stilus"
 
@@ -13014,20 +13011,20 @@ msgstr "Dokumenta brīdinājumi"
 msgid "Loudness"
 msgstr "Skaļums"
 
-#: crates/desk-ui/src/window.rs:751 crates/desk-ui/src/window.rs:755
+#: crates/desk-ui/src/window.rs:760 crates/desk-ui/src/window.rs:764
 msgid "Leave Fullscreen"
 msgstr "Iziet no pilnekrāna"
 
-#: crates/desk-ui/src/window.rs:786
+#: crates/desk-ui/src/window.rs:795
 msgid ""
 "This app is at an early stage of development and cannot open documents yet."
 msgstr "Šī lietotne ir agrīnā izstrādes posmā un vēl nevar atvērt dokumentus."
 
-#: crates/desk-ui/src/window.rs:1348
+#: crates/desk-ui/src/window.rs:1368
 msgid "“{name}” Was Changed by Another Program"
 msgstr "„{name}“ mainīja cita programma"
 
-#: crates/desk-ui/src/window.rs:1349
+#: crates/desk-ui/src/window.rs:1369
 msgid ""
 "Desk stopped saving your changes in the file, so that it does not replace "
 "the other ones. Choose Save to save over the file or in a new file."
@@ -13035,11 +13032,11 @@ msgstr ""
 "Desk pārstāja saglabāt jūsu izmaiņas datnē, lai neaizstātu citas. "
 "Izvēlieties Saglabāt, lai pārrakstītu datni vai saglabātu jaunā."
 
-#: crates/desk-ui/src/window.rs:1402
+#: crates/desk-ui/src/window.rs:1422
 msgid "Cannot Keep the Original of {name}"
 msgstr "Nevar paturēt {name} oriģinālu"
 
-#: crates/desk-ui/src/window.rs:1404
+#: crates/desk-ui/src/window.rs:1424
 msgid ""
 "Desk could not keep a copy of the file as it was opened, so it will not save "
 "over the file on its own. Choose Save to save the changes in a file."
@@ -13047,34 +13044,34 @@ msgstr ""
 "Desk nevarēja paturēt datnes kopiju tādu, kāda tā tika atvērta, tāpēc pats "
 "to nepārrakstīs. Izvēlieties Saglabāt, lai saglabātu izmaiņas datnē."
 
-#: crates/desk-ui/src/window.rs:1468
+#: crates/desk-ui/src/window.rs:1488
 msgid "The save stopped before it ended."
 msgstr "Saglabāšana apstājās, pirms beidzās."
 
-#: crates/desk-ui/src/window.rs:1506 crates/desk-ui/src/window.rs:2686
-#: crates/desk-ui/src/window.rs:2785 crates/desk-ui/src/window.rs:2808
-#: crates/desk-ui/src/window.rs:3180 crates/desk-ui/src/window.rs:3213
-#: crates/desk-ui/src/window.rs:3376
+#: crates/desk-ui/src/window.rs:1526 crates/desk-ui/src/window.rs:2707
+#: crates/desk-ui/src/window.rs:2806 crates/desk-ui/src/window.rs:2829
+#: crates/desk-ui/src/window.rs:3202 crates/desk-ui/src/window.rs:3235
+#: crates/desk-ui/src/window.rs:3398
 msgid "Cannot save {name}"
 msgstr "Nevar saglabāt {name}"
 
-#: crates/desk-ui/src/window.rs:1690
+#: crates/desk-ui/src/window.rs:1710
 msgid "Untitled Presentation"
 msgstr "Prezentācija bez nosaukuma"
 
-#: crates/desk-ui/src/window.rs:2262
+#: crates/desk-ui/src/window.rs:2284
 msgid "Edit Page Template: {name}"
 msgstr "Rediģēt lappuses veidni: {name}"
 
-#: crates/desk-ui/src/window.rs:2446 crates/desk-ui/src/window/header.rs:384
+#: crates/desk-ui/src/window.rs:2467 crates/desk-ui/src/window/header.rs:384
 msgid "_View"
 msgstr "_Skats"
 
-#: crates/desk-ui/src/window.rs:2562
+#: crates/desk-ui/src/window.rs:2583
 msgid "Convert to Page Layout?"
 msgstr "Pārveidot par lappušu izkārtojumu?"
 
-#: crates/desk-ui/src/window.rs:2564
+#: crates/desk-ui/src/window.rs:2585
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -13082,27 +13079,27 @@ msgstr ""
 "Pamatteksts un objekti tā rindās tiek izņemti. Objekti, kas pārvietojas kopā "
 "ar tekstu, paliek savās vietās, piestiprināti savām lappusēm."
 
-#: crates/desk-ui/src/window.rs:2568
+#: crates/desk-ui/src/window.rs:2589
 msgid "_Convert"
 msgstr "_Pārveidot"
 
-#: crates/desk-ui/src/window.rs:2623 crates/desk-ui/src/window.rs:2683
+#: crates/desk-ui/src/window.rs:2644 crates/desk-ui/src/window.rs:2704
 msgid "File size reduced"
 msgstr "Datnes izmērs samazināts"
 
-#: crates/desk-ui/src/window.rs:2630
+#: crates/desk-ui/src/window.rs:2651
 msgid "Nothing could be made smaller"
 msgstr "Neko nevarēja samazināt"
 
-#: crates/desk-ui/src/window.rs:2638 crates/desk-ui/src/window.rs:6902
+#: crates/desk-ui/src/window.rs:2659 crates/desk-ui/src/window.rs:6929
 msgid "{name} copy"
 msgstr "{name} kopija"
 
-#: crates/desk-ui/src/window.rs:2699
+#: crates/desk-ui/src/window.rs:2720
 msgid "Edit Page Templates?"
 msgstr "Rediģēt lappušu veidnes?"
 
-#: crates/desk-ui/src/window.rs:2701
+#: crates/desk-ui/src/window.rs:2722
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -13110,15 +13107,15 @@ msgstr ""
 "Lappuses veidnes izmaiņa maina katru lappusi, kas to izmanto; lappuses patur "
 "to, kas ir to vietturos. Kad beidzat, noklikšķiniet uz Gatavs."
 
-#: crates/desk-ui/src/window.rs:2705
+#: crates/desk-ui/src/window.rs:2726
 msgid "_Edit Templates"
 msgstr "_Rediģēt veidnes"
 
-#: crates/desk-ui/src/window.rs:2876
+#: crates/desk-ui/src/window.rs:2898
 msgid "Cannot Keep the Version"
 msgstr "Nevar paturēt versiju"
 
-#: crates/desk-ui/src/window.rs:2894
+#: crates/desk-ui/src/window.rs:2916
 msgid ""
 "Another program changed the file after Desk opened it. Saving over it leaves "
 "out those changes. The file as it is now stays among its versions."
@@ -13127,7 +13124,7 @@ msgstr ""
 "izmaiņas tiek izlaistas. Datne tāda, kāda tā ir tagad, paliek starp tās "
 "versijām."
 
-#: crates/desk-ui/src/window.rs:2898
+#: crates/desk-ui/src/window.rs:2920
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -13137,96 +13134,96 @@ msgstr ""
 "Pārrakstot tiek izlaists tas, ko Desk nenolasīja. Datne tāda, kāda tā tika "
 "atvērta, paliek starp tās versijām."
 
-#: crates/desk-ui/src/window.rs:2902
+#: crates/desk-ui/src/window.rs:2924
 msgid "Save Over “{name}”?"
 msgstr "Pārrakstīt „{name}“?"
 
-#: crates/desk-ui/src/window.rs:2906 crates/desk-ui/src/window.rs:4380
+#: crates/desk-ui/src/window.rs:2928 crates/desk-ui/src/window.rs:4402
 msgid "Save as _New File"
 msgstr "Saglabāt kā _jaunu datni"
 
-#: crates/desk-ui/src/window.rs:2907 crates/desk-ui/src/window.rs:4379
+#: crates/desk-ui/src/window.rs:2929 crates/desk-ui/src/window.rs:4401
 msgid "Save _Over"
 msgstr "_Pārrakstīt"
 
-#: crates/desk-ui/src/window.rs:2979
+#: crates/desk-ui/src/window.rs:3001
 msgid "Cannot Keep the Changes"
 msgstr "Nevar paturēt izmaiņas"
 
-#: crates/desk-ui/src/window.rs:3037
+#: crates/desk-ui/src/window.rs:3059
 msgid "Save a Copy"
 msgstr "Saglabāt kopiju"
 
-#: crates/desk-ui/src/window.rs:3057
+#: crates/desk-ui/src/window.rs:3079
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr "Pievienojiet veidni veidņu izvēlei vai saglabājiet to kā datni."
 
-#: crates/desk-ui/src/window.rs:3062
+#: crates/desk-ui/src/window.rs:3084
 msgid "_Add to Template Chooser"
 msgstr "_Pievienot veidņu izvēlei"
 
-#: crates/desk-ui/src/window.rs:3082
+#: crates/desk-ui/src/window.rs:3104
 msgid "Add to Template Chooser"
 msgstr "Pievienot veidņu izvēlei"
 
-#: crates/desk-ui/src/window.rs:3084
+#: crates/desk-ui/src/window.rs:3106
 msgid "The template shows in My Templates of the template chooser."
 msgstr "Veidne tiek rādīta veidņu izvēles sadaļā „Manas veidnes“."
 
-#: crates/desk-ui/src/window.rs:3100
+#: crates/desk-ui/src/window.rs:3122
 msgid "_Add"
 msgstr "_Pievienot"
 
-#: crates/desk-ui/src/window.rs:3148
+#: crates/desk-ui/src/window.rs:3170
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr ""
 "„Manās veidnēs“ jau ir veidne ar šo nosaukumu. Aizstājot tā tiks pārrakstīta."
 
-#: crates/desk-ui/src/window.rs:3178
+#: crates/desk-ui/src/window.rs:3200
 msgid "Added “{name}” to My Templates"
 msgstr "„{name}“ pievienota „Manām veidnēm“"
 
-#: crates/desk-ui/src/window.rs:3210
+#: crates/desk-ui/src/window.rs:3232
 msgid "Saved {name}"
 msgstr "Saglabāts: {name}"
 
-#: crates/desk-ui/src/window.rs:3230
+#: crates/desk-ui/src/window.rs:3252
 msgid "There is no document."
 msgstr "Nav dokumenta."
 
-#: crates/desk-ui/src/window.rs:3256
+#: crates/desk-ui/src/window.rs:3278
 msgid "Rename Template"
 msgstr "Pārdēvēt veidni"
 
-#: crates/desk-ui/src/window.rs:3257
+#: crates/desk-ui/src/window.rs:3279
 msgid "Rename “{name}” in My Templates."
 msgstr "Pārdēvējiet „{name}“ sadaļā „Manas veidnes“."
 
-#: crates/desk-ui/src/window.rs:3306 crates/desk-ui/src/window.rs:3310
+#: crates/desk-ui/src/window.rs:3328 crates/desk-ui/src/window.rs:3332
 msgid "Cannot rename {name}"
 msgstr "Nevar pārdēvēt {name}"
 
-#: crates/desk-ui/src/window.rs:3307
+#: crates/desk-ui/src/window.rs:3329
 msgid "My Templates has a template of this name."
 msgstr "„Manās veidnēs“ jau ir veidne ar šo nosaukumu."
 
-#: crates/desk-ui/src/window.rs:3331
+#: crates/desk-ui/src/window.rs:3353
 msgid "The template goes to the trash."
 msgstr "Veidne tiek pārvietota uz miskasti."
 
-#: crates/desk-ui/src/window.rs:3351
+#: crates/desk-ui/src/window.rs:3373
 msgid "Cannot delete {name}"
 msgstr "Nevar dzēst {name}"
 
-#: crates/desk-ui/src/window.rs:3367
+#: crates/desk-ui/src/window.rs:3389
 msgid "{name} (Final)"
 msgstr "{name} (galīgā)"
 
-#: crates/desk-ui/src/window.rs:3368
+#: crates/desk-ui/src/window.rs:3390
 msgid "Save a Copy as Final"
 msgstr "Saglabāt kopiju kā galīgo"
 
-#: crates/desk-ui/src/window.rs:3377
+#: crates/desk-ui/src/window.rs:3399
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -13234,99 +13231,95 @@ msgstr ""
 "Galīgā kopija nevar aizstāt dokumentu, no kura tā izveidota. Izvēlieties "
 "citu nosaukumu vai mapi."
 
-#: crates/desk-ui/src/window.rs:3426
+#: crates/desk-ui/src/window.rs:3448
 msgid "Exported {name}"
 msgstr "Eksportēts: {name}"
 
-#: crates/desk-ui/src/window.rs:3429
+#: crates/desk-ui/src/window.rs:3451
 msgid "Cannot export {name}"
 msgstr "Nevar eksportēt {name}"
 
-#: crates/desk-ui/src/window.rs:3483
+#: crates/desk-ui/src/window.rs:3505
 msgid "Cannot print the document"
 msgstr "Nevar drukāt dokumentu"
 
-#: crates/desk-ui/src/window.rs:3563
+#: crates/desk-ui/src/window.rs:3585
 msgid "{name} (recovered)"
 msgstr "{name} (atgūts)"
 
-#: crates/desk-ui/src/window.rs:3728
+#: crates/desk-ui/src/window.rs:3750
 msgid "Choose the styles of “{name}” to import."
 msgstr "Izvēlieties „{name}“ stilus, ko importēt."
 
-#: crates/desk-ui/src/window.rs:3777
-msgid "_Select All"
-msgstr "Atlasīt _visu"
-
-#: crates/desk-ui/src/window.rs:3800
+#: crates/desk-ui/src/window.rs:3822
 msgid "Replace Duplicates"
 msgstr "Aizstāt dublikātus"
 
-#: crates/desk-ui/src/window.rs:3801
+#: crates/desk-ui/src/window.rs:3823
 msgid "Styles with the same names take the imported ones"
 msgstr "Stilus ar tādiem pašiem nosaukumiem aizstāj importētie"
 
-#: crates/desk-ui/src/window.rs:3817
+#: crates/desk-ui/src/window.rs:3839
 msgid "_Import"
 msgstr "_Importēt"
 
-#: crates/desk-ui/src/window.rs:3849
+#: crates/desk-ui/src/window.rs:3871
 msgid "Cannot Import the Styles"
 msgstr "Nevar importēt stilus"
 
-#: crates/desk-ui/src/window.rs:3878
+#: crates/desk-ui/src/window.rs:3900
 msgid "Cannot Follow Link"
 msgstr "Nevar sekot saitei"
 
-#: crates/desk-ui/src/window.rs:3879
+#: crates/desk-ui/src/window.rs:3901
 msgid "Save this document first: the link names a file from its folder."
 msgstr "Vispirms saglabājiet šo dokumentu: saite norāda uz datni no tā mapes."
 
-#: crates/desk-ui/src/window.rs:3962
+#: crates/desk-ui/src/window.rs:3984
 msgid "Merged Document"
 msgstr "Sapludināts dokuments"
 
-#: crates/desk-ui/src/window.rs:3968
+#: crates/desk-ui/src/window.rs:3990
 msgid "Cannot Merge"
 msgstr "Nevar sapludināt"
 
-#: crates/desk-ui/src/window.rs:4023
+#: crates/desk-ui/src/window.rs:4045
 msgid "Some content is hidden in Screen View"
 msgstr "Ekrāna skatā daļa satura ir paslēpta"
 
-#: crates/desk-ui/src/window.rs:4025
+#: crates/desk-ui/src/window.rs:4047
 msgid "Screen View is on"
 msgstr "Ekrāna skats ir ieslēgts"
 
-#: crates/desk-ui/src/window.rs:4031
+#: crates/desk-ui/src/window.rs:4053
 msgid "Screen View is off"
 msgstr "Ekrāna skats ir izslēgts"
 
-#: crates/desk-ui/src/window.rs:4064
+#: crates/desk-ui/src/window.rs:4086
 msgid "Everything on page {n} will be deleted."
 msgstr "Viss {n}. lappusē tiks dzēsts."
 
-#: crates/desk-ui/src/window.rs:4070
+#: crates/desk-ui/src/window.rs:4092
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr "Tiks dzēstas lappuses no {first} līdz {last} – šīs lappuses sadaļa."
 
-#: crates/desk-ui/src/window.rs:4134
+#: crates/desk-ui/src/window.rs:4156
 msgid "Cannot Revert"
 msgstr "Nevar atgriezt"
 
-#: crates/desk-ui/src/window.rs:4135
+#: crates/desk-ui/src/window.rs:4157
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "Dokumenta versija, kāda tā tika atvērta, vairs netiek glabāta."
 
-#: crates/desk-ui/src/window.rs:4222 crates/desk-ui/src/window.rs:4253
+#: crates/desk-ui/src/window.rs:4244 crates/desk-ui/src/window.rs:4275
 msgid "Cannot Restore the Version"
 msgstr "Nevar atjaunot versiju"
 
-#: crates/desk-ui/src/window.rs:4317 crates/desk-ui/src/window.rs:4374
+#: crates/desk-ui/src/window.rs:4339 crates/desk-ui/src/window.rs:4396
 msgid "Save Changes?"
 msgstr "Saglabāt izmaiņas?"
 
-#: crates/desk-ui/src/window.rs:4319
+#: crates/desk-ui/src/window.rs:4341
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
@@ -13334,7 +13327,7 @@ msgstr ""
 "„{name}“ ir nesaglabātas izmaiņas. Nesaglabātās izmaiņas tiks "
 "neatgriezeniski zaudētas."
 
-#: crates/desk-ui/src/window.rs:4366
+#: crates/desk-ui/src/window.rs:4388
 msgid ""
 "“{name}” contains unsaved changes, and another program changed the file "
 "after Desk opened it. Saving over it leaves out those changes, and saving as "
@@ -13344,7 +13337,7 @@ msgstr ""
 "kad Desk to atvēra. Pārrakstot šīs izmaiņas tiek izlaistas, bet saglabājot "
 "kā jaunu datni datne paliek, kāda ir."
 
-#: crates/desk-ui/src/window.rs:4370
+#: crates/desk-ui/src/window.rs:4392
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -13354,124 +13347,124 @@ msgstr ""
 "uzskaitīts Dokumenta brīdinājumos: pārrakstot tiek izlaists tas, ko Desk "
 "nenolasīja, bet saglabājot kā jaunu datni datne paliek, kāda ir."
 
-#: crates/desk-ui/src/window.rs:4645 crates/desk-ui/src/window.rs:4646
+#: crates/desk-ui/src/window.rs:4667 crates/desk-ui/src/window.rs:4668
 #: crates/desk-ui/src/window/header.rs:136
 #: crates/desk-ui/src/window/header.rs:147
 msgid "Main Menu"
 msgstr "Galvenā izvēlne"
 
-#: crates/desk-ui/src/window.rs:5398
+#: crates/desk-ui/src/window.rs:5420
 msgid "Turn Off Change Tracking"
 msgstr "Izslēgt izmaiņu izsekošanu"
 
-#: crates/desk-ui/src/window.rs:5400
+#: crates/desk-ui/src/window.rs:5422
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 "Lai izslēgtu izmaiņu izsekošanu, jāpieņem vai jānoraida visas izmaiņas."
 
-#: crates/desk-ui/src/window.rs:6033
+#: crates/desk-ui/src/window.rs:6055
 msgid ""
 "The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr "Ekrāns ir mazāks par 1280 × 720, tāpēc daļa loga var neietilpt"
 
-#: crates/desk-ui/src/window.rs:6039
+#: crates/desk-ui/src/window.rs:6061
 msgid "Some of the document might not show as it was made"
 msgstr "Daļa dokumenta var izskatīties citādi, nekā tā tika veidota"
 
-#: crates/desk-ui/src/window.rs:6040
+#: crates/desk-ui/src/window.rs:6062
 msgid "_See Warnings"
 msgstr "_Skatīt brīdinājumus"
 
-#: crates/desk-ui/src/window.rs:6046
+#: crates/desk-ui/src/window.rs:6068
 msgid "Edit Page Template"
 msgstr "Rediģēt lappuses veidni"
 
-#: crates/desk-ui/src/window.rs:6052
+#: crates/desk-ui/src/window.rs:6074
 msgid "This document is locked"
 msgstr "Šis dokuments ir slēgts"
 
-#: crates/desk-ui/src/window.rs:6053
+#: crates/desk-ui/src/window.rs:6075
 msgid "_Unlock"
 msgstr "_Atslēgt"
 
-#: crates/desk-ui/src/window.rs:6289
+#: crates/desk-ui/src/window.rs:6311
 msgid "_Look Up"
 msgstr "Uzm_eklēt"
 
-#: crates/desk-ui/src/window.rs:6296
+#: crates/desk-ui/src/window.rs:6318
 msgid "Su_bstitutions"
 msgstr "_Aizvietojumi"
 
-#: crates/desk-ui/src/window.rs:6304
+#: crates/desk-ui/src/window.rs:6326
 msgid "Add _Bookmark"
 msgstr "Pievienot g_rāmatzīmi"
 
-#: crates/desk-ui/src/window.rs:6322
+#: crates/desk-ui/src/window.rs:6344
 msgid "_Font"
 msgstr "_Fonts"
 
-#: crates/desk-ui/src/window.rs:6323 crates/desk-ui/src/window.rs:6922
+#: crates/desk-ui/src/window.rs:6345 crates/desk-ui/src/window.rs:6949
 msgid "C_haracter Spacing"
 msgstr "Rakstz_īmju atstatums"
 
-#: crates/desk-ui/src/window.rs:6324 crates/desk-ui/src/window.rs:6923
+#: crates/desk-ui/src/window.rs:6346 crates/desk-ui/src/window.rs:6950
 msgid "Baseli_ne"
 msgstr "_Bāzes līnija"
 
-#: crates/desk-ui/src/window.rs:6325 crates/desk-ui/src/window.rs:6981
+#: crates/desk-ui/src/window.rs:6347 crates/desk-ui/src/window.rs:7008
 msgid "_Transformations"
 msgstr "Pārveido_jumi"
 
-#: crates/desk-ui/src/window.rs:6363
+#: crates/desk-ui/src/window.rs:6385
 msgid "Add _Link…"
 msgstr "Ie_vietot saiti…"
 
-#: crates/desk-ui/src/window.rs:6463
+#: crates/desk-ui/src/window.rs:6485
 #, c-format
 msgid "Add Cate_gory for “%s”"
 msgstr "Pievienot kategoriju _laukam “%s”"
 
-#: crates/desk-ui/src/window.rs:6465
+#: crates/desk-ui/src/window.rs:6487
 msgid "P_aste Style"
 msgstr "Iel_īmēt stilu"
 
-#: crates/desk-ui/src/window.rs:6466
+#: crates/desk-ui/src/window.rs:6488
 msgid "Loc_k"
 msgstr "Sl_ēgt"
 
-#: crates/desk-ui/src/window.rs:6467
+#: crates/desk-ui/src/window.rs:6489
 msgid "Send to _Back"
 msgstr "Novie_tot fonā"
 
-#: crates/desk-ui/src/window.rs:6468
+#: crates/desk-ui/src/window.rs:6490
 msgid "Add Header Row _Above"
 msgstr "Pievienot galvenes rindu _virs"
 
-#: crates/desk-ui/src/window.rs:6469
+#: crates/desk-ui/src/window.rs:6491
 msgid "Add Header Row _Below"
 msgstr "Pievienot galvenes _rindu zem"
 
-#: crates/desk-ui/src/window.rs:6470
+#: crates/desk-ui/src/window.rs:6492
 msgid "Add Header Column B_efore"
 msgstr "Pi_evienot galvenes kolonnu pirms"
 
-#: crates/desk-ui/src/window.rs:6471
+#: crates/desk-ui/src/window.rs:6493
 msgid "Add Header Column A_fter"
 msgstr "P_ievienot galvenes kolonnu pēc"
 
-#: crates/desk-ui/src/window.rs:6525
+#: crates/desk-ui/src/window.rs:6547
 msgid "Auto_fill Cells"
 msgstr "Automātiski aizpildīt _šūnas"
 
-#: crates/desk-ui/src/window.rs:6720
+#: crates/desk-ui/src/window.rs:6747
 msgid "Change Back to “{word}”"
 msgstr "Atgriezt uz “{word}”"
 
-#: crates/desk-ui/src/window.rs:6721
+#: crates/desk-ui/src/window.rs:6748
 msgid "Never Correct “{word}”"
 msgstr "Nekad nelabot “{word}”"
 
-#: crates/desk-ui/src/window.rs:7045
+#: crates/desk-ui/src/window.rs:7072
 msgid "Show _Spelling and Grammar"
 msgstr "Rādīt _pareizrakstību un gramatiku"
 
@@ -13872,6 +13865,18 @@ msgid ""
 msgstr ""
 "Desk Writer atver OpenDocument tekstus (.odt), Pages dokumentus (.pages) un "
 "Word dokumentus (.docx)."
+
+#~ msgid "Series in Rows"
+#~ msgstr "Sērijas rindās"
+
+#~ msgid "Series in Columns"
+#~ msgstr "Sērijas kolonnās"
+
+#~ msgid "Row"
+#~ msgstr "Rinda"
+
+#~ msgid "Done"
+#~ msgstr "Gatavs"
 
 #~ msgid "Series Color"
 #~ msgstr "Sērijas krāsa"

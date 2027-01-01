@@ -17,7 +17,7 @@ use super::TextEditor;
 use super::objects::{find, hit};
 use crate::frozen::FrozenTable;
 use crate::i18n::tr;
-use crate::reference_tabs::{ReferenceTabs, Side};
+use crate::reference_tabs::{ReferenceTabs, Samples, Side};
 
 /// The surfaces as they are kept and as they are drawn, to tell which one
 /// an undo changed.
@@ -108,6 +108,22 @@ impl TextEditor {
         });
     }
 
+    /// The samples that the bars show.
+    #[cfg(test)]
+    pub(crate) fn samples(&self) -> Option<std::rc::Rc<Samples>> {
+        self.state.borrow().samples.clone()
+    }
+
+    /// Shows the colors of series beside the bars of the table, which is that of
+    /// the data of a chart (C5-chart-data AC-4).
+    pub(crate) fn show_samples(&self, samples: Samples) {
+        let samples = Some(std::rc::Rc::new(samples));
+        if self.state.borrow().samples != samples {
+            self.state.borrow_mut().samples = samples;
+            self.show_reference_tabs();
+        }
+    }
+
     /// Shows the reference tabs of the table whose cells are selected, or
     /// takes them away (T058). The name of the table goes up to leave them
     /// their room.
@@ -122,6 +138,9 @@ impl TextEditor {
                 let object = state.editor.document().objects().get(cells.id);
                 let areas = object.and_then(|object| state.areas_of(object));
                 tabs.others = areas.unwrap_or_default().split_off(1);
+            }
+            if let Some(tabs) = &mut tabs {
+                tabs.samples.clone_from(&state.samples);
             }
             let named = |id| {
                 find(&state.layout, id)
@@ -311,6 +330,7 @@ fn reference_tabs(
         hover: None,
         side: Side::default(),
         hint: None,
+        samples: None,
     };
     tabs.range = tabs.around(lit)?;
     tabs.start = tabs.around(table.selection_area(cells.anchor, cells.anchor))?;

@@ -248,6 +248,12 @@ impl TextEditor {
         self.state.borrow().typed_cell().is_some()
     }
 
+    /// Whether Escape ends something here: a cell or a formula being typed, or
+    /// a drag of the bars.
+    pub(crate) fn takes_escape(&self) -> bool {
+        self.types_in_cell() || self.formula_open() || self.state.borrow().bar_drag.is_some()
+    }
+
     /// Edits the text of the focused cell where it is: with the cursor at the
     /// end of it, or with `typed` in place of it. A formula has its own editor.
     pub fn edit_cell(&self, typed: Option<&str>) {

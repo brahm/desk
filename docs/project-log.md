@@ -4350,6 +4350,37 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Keep a linked text box after one box alone (B-360) (#717)
+
+##### What this changes
+
+A text box that leaves a group no longer goes on in a box that another one took meanwhile. Before, two boxes went on in the same one. When no other box took it, the link comes back with the box.
+
+##### Inventory rows and decisions
+
+- B-360 is new and closes here. The random test of the edits of objects found it.
+
+##### Decisions assumed
+
+- The box that took the next one last keeps it. What iWork does there waits for the next reading on the Mac.
+
+##### How it was tested
+
+- A test links the boxes in that order, breaks the group and checks each chain. It failed before the change.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass on the branch with this change.
+
+##### Risk of merging
+
+- Low. Only the break of a group with linked boxes changes.
+
+##### Left undone
+
+- Nothing.
+
+##### Records updated
+
+- The backlog.
+
 #### Draw variable fonts at the weight of the text (B-359) (#716)
 
 ##### What this changes
