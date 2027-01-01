@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Show the cells of a sheet in charts of LibreOffice files (#744)
+
+##### What this changes
+
+A chart of a spreadsheet shows the cells of its tables, but its ODF object had their values alone. LibreOffice kept the old chart when a cell changed. The object now names the cells, and the chart follows them there.
+
+Desk reads the cells of a chart of another program too. The chart follows the table that has them, on its sheet or on another one, and keeps its values when no table has them.
+
+A chart whose series are the rows of a sheet had wrong values, and this is fixed.
+
+##### Inventory rows and decisions
+
+- B-357 closes.
+- AC-12 of docs/specs/T117-charts-of-cells.md.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- Tests write and read charts of cells: categories, names, slices, points, sizes, and a chart on another sheet.
+- A cell changed in LibreOffice 24.2 changes the chart there.
+- The test `b_357_the_cells_that_charts_name_have_a_limit`.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Medium. The objects of charts in spreadsheets are written another way. Desk reads its own data first, so its files open as before.
+
+##### Left undone
+
+- LibreOffice loses the amounts of error bars beside the cells of a sheet. A chart that has one for each point goes with its values and does not follow the cells.
+
+##### Records updated
+
+- docs/odf-extensions.md, the specification and the backlog.
+
 #### Write bubbles, error amounts and pictures of a chart for others (#743)
 
 ##### What this changes

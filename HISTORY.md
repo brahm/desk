@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Show the cells of a sheet in charts of LibreOffice files (#744)
 * Write bubbles, error amounts and pictures of a chart for others (#743)
 * Read the look of the charts of other programs (#742)
 * Read the sections of LibreOffice with their pages (#741)
