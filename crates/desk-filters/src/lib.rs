@@ -24,6 +24,7 @@ mod iwork;
 mod numbers;
 pub mod odt;
 pub mod pages;
+mod paths;
 pub mod picture;
 mod sections;
 
