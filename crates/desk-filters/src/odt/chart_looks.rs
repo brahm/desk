@@ -12,13 +12,13 @@ use desk_chart::{
     SeriesFill, SeriesKind, SeriesStyle, Symbol, TickPlace, TrendKind, Trendline, ValueAxis,
     darker, error_lengths,
 };
-use desk_model::Rgba;
+use desk_model::{Picture, Rgba};
 use desk_odf as odf;
 use desk_table::{Border, CellFill, Format, LineStyle, Locale, Negative};
 
 use super::data_styles;
 use super::formats::odf_color;
-use super::objects::{odf_advanced_gradient, odf_gradient};
+use super::objects::{fill_with_image, odf_advanced_gradient, odf_gradient};
 
 /// The color of the lines of the axes.
 const AXIS: Rgba = Rgba::rgb(0x77, 0x76, 0x7b);
@@ -35,6 +35,8 @@ struct Looks<'a> {
     /// Its width and its height in points.
     size: (f64, f64),
     locale: &'a Locale,
+    /// The path of each picture of the chart in its folder.
+    pictures: &'a [String],
     out: odf::ChartLooks,
 }
 
@@ -45,12 +47,14 @@ pub(super) fn export(
     chart: &Chart,
     size: (f64, f64),
     locale: &Locale,
+    pictures: &[String],
     series: &[(usize, Option<usize>)],
 ) -> (odf::ChartLooks, Vec<odf::SeriesLook>) {
     let mut looks = Looks {
         chart,
         size,
         locale,
+        pictures,
         out: odf::ChartLooks::default(),
     };
     looks.whole();
@@ -113,8 +117,24 @@ impl Looks<'_> {
         out
     }
 
-    /// Gives a graphic a fill, of an opacity in percent. A picture and a
-    /// texture go as one color.
+    /// The name of a picture of the chart among those of its fills.
+    fn image(&mut self, picture: &Picture) -> Option<String> {
+        let at = self.chart.pictures().position(|own| own == picture)?;
+        let href = self.pictures.get(at)?;
+        let images = &mut self.out.fill_images;
+        if let Some(known) = images.iter().find(|image| image.href == *href) {
+            return Some(known.name.clone());
+        }
+        let name = format!("Image_{}", images.len() + 1);
+        images.push(odf::FillImage {
+            name: name.clone(),
+            href: href.clone(),
+        });
+        Some(name)
+    }
+
+    /// Gives a graphic a fill, of an opacity in percent. A texture goes as one
+    /// color.
     fn fill(&mut self, g: &mut odf::GraphicProperties, fill: &SeriesFill, one: Rgba, opacity: f64) {
         if fill.as_fill().is_none() {
             g.fill = Some("none".into());
@@ -135,6 +155,10 @@ impl Looks<'_> {
             g.fill = Some("gradient".into());
             g.fill_gradient_name = Some(gradient.name.clone());
             self.out.gradients.push(gradient);
+        } else if let SeriesFill::Fill(CellFill::Image { picture, mode, .. }) = fill
+            && let Some(name) = self.image(picture)
+        {
+            fill_with_image(g, name, picture, *mode);
         } else {
             g.fill = Some("solid".into());
             opaque *= f64::from(one.a) / 255.0;
@@ -298,9 +322,11 @@ impl Looks<'_> {
     fn kind_of(&self, s: usize) -> SeriesKind {
         match self.chart.kind {
             ChartKind::Mixed | ChartKind::TwoAxis => self.chart.style(s).kind,
-            ChartKind::Line | ChartKind::Scatter | ChartKind::Bubble => SeriesKind::Line,
+            ChartKind::Line | ChartKind::Scatter => SeriesKind::Line,
             ChartKind::Radar if self.chart.radar.style == RadarStyle::Line => SeriesKind::Line,
-            ChartKind::Radar | ChartKind::Area | ChartKind::StackedArea => SeriesKind::Area,
+            ChartKind::Radar | ChartKind::Area | ChartKind::StackedArea | ChartKind::Bubble => {
+                SeriesKind::Area
+            }
             _ => SeriesKind::Column,
         }
     }
@@ -461,8 +487,8 @@ impl Looks<'_> {
                     (false, style.errors.as_ref(), s),
                 ];
                 for (along_x, errors, values) in both {
-                    let look = errors.and_then(|errors| self.errors(errors, values));
-                    out.errors.extend(look.map(|look| (along_x, look.into())));
+                    let look = errors.map(|errors| self.errors(errors, values, along_x));
+                    out.errors.extend(look);
                 }
             }
         }
@@ -623,9 +649,9 @@ impl Looks<'_> {
         (look.into(), Some(caption))
     }
 
-    /// Error bars of the values of a series; none for those of amounts of
-    /// their own, which need cells in the data (B-354).
-    fn errors(&mut self, errors: &ErrorBars, s: usize) -> Option<odf::ChartLook> {
+    /// Error bars of the values of a series.
+    fn errors(&mut self, errors: &ErrorBars, s: usize, along_x: bool) -> odf::ErrorLook {
+        let mut amounts = None;
         let mut look = self.ruled(&errors.line);
         let own = &mut look.chart;
         let mut constant = |amount: f64| {
@@ -649,14 +675,22 @@ impl Looks<'_> {
             }
             ErrorAmount::StandardDeviation(_) => "standard-deviation",
             ErrorAmount::StandardError => "standard-error",
-            ErrorAmount::Custom(_) => return None,
+            ErrorAmount::Custom(own) => {
+                let up = own.iter().map(|(up, _)| Some(up.0)).collect();
+                amounts = Some([up, own.iter().map(|(_, down)| Some(down.0)).collect()]);
+                "cell-range"
+            }
         };
         own.push(("chart:error-category", kind.to_owned()));
         let up = errors.direction != ErrorDirection::Negative;
         let down = errors.direction != ErrorDirection::Positive;
         own.push(("chart:error-upper-indicator", flag(up)));
         own.push(("chart:error-lower-indicator", flag(down)));
-        Some(look)
+        odf::ErrorLook {
+            along_x,
+            look: look.into(),
+            amounts,
+        }
     }
 }
 

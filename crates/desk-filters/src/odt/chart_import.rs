@@ -13,19 +13,22 @@ use desk_chart::{
     RadarStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, TickPlace, TrendKind,
     Trendline, darker,
 };
+use desk_model::Picture;
 use desk_odf as odf;
 use desk_table::{Border, CellFill, Format, LineStyle, Locale, Num, Rgba};
 
 use super::data_styles::{self, DateForms};
 use super::formats::rgba;
-use super::objects::model_gradient;
+use super::objects::{image_mode, model_gradient};
 
 /// A chart of the model from ODF: what Desk wrote of it, or what the
-/// standard keeps.
+/// standard keeps, whose pictures `picture` gives by their path in the folder
+/// of the chart.
 pub(super) fn import_chart(
     desk: Option<&str>,
     odf_chart: Option<&odf::ChartDocument>,
     locale: &Locale,
+    picture: &dyn Fn(&str) -> Option<Picture>,
 ) -> Option<Chart> {
     // What Desk wrote, when its data has a value for each row and column.
     if let Some(chart) = desk
@@ -72,6 +75,10 @@ pub(super) fn import_chart(
             .iter()
             .map(|own| (&*own.name, own))
             .collect(),
+        images: (looks.fill_images.iter())
+            .map(|own| (&*own.name, &*own.href))
+            .collect(),
+        picture,
         formats: RefCell::default(),
         forms: OnceCell::new(),
         chart: &mut chart,
@@ -195,6 +202,9 @@ struct Reading<'a> {
     numbers: HashMap<&'a str, &'a odf::DataStyle>,
     dashes: HashMap<&'a str, &'a odf::StrokeDash>,
     gradients: HashMap<&'a str, &'a odf::Gradient>,
+    /// The paths of the pictures by their names, and what reads one.
+    images: HashMap<&'a str, &'a str>,
+    picture: &'a dyn Fn(&str) -> Option<Picture>,
     /// What the data styles say, as each series can name the same one.
     formats: RefCell<HashMap<&'a str, Option<Format>>>,
     forms: OnceCell<DateForms>,
@@ -236,8 +246,18 @@ impl<'a> Reading<'a> {
             let name = g.fill_gradient_name.as_deref()?;
             self.gradients.get(name).map(|own| model_gradient(own))
         };
+        let image = || {
+            let picture = (self.picture)(self.images.get(g.fill_image_name.as_deref()?)?)?;
+            let mode = image_mode(g, &picture);
+            Some(CellFill::Image {
+                picture,
+                mode,
+                tint: None,
+            })
+        };
         let color = || g.fill_color.map(|color| CellFill::Color(rgba(color)));
         match g.fill.as_deref() {
+            Some("bitmap") => image().or_else(color),
             Some("none") => Some(CellFill::NOTHING),
             Some("gradient") => gradient().or_else(color),
             _ => color(),
@@ -515,8 +535,8 @@ impl<'a> Reading<'a> {
                 self.chart.series[s].trend = self.trend(trend, caption.as_ref(), color);
             }
             if kind.has_error_bars() {
-                for (along_x, errors) in &look.errors {
-                    let along_x = *along_x && kind.has_x_values();
+                for errors in &look.errors {
+                    let along_x = errors.along_x && kind.has_x_values();
                     let values = if along_x { one.x_values.as_ref() } else { None };
                     let bars = self.errors(errors, values.unwrap_or(&one.values));
                     let style = &mut self.chart.series[s];
@@ -675,7 +695,8 @@ impl<'a> Reading<'a> {
     }
 
     /// Error bars, of values that some of their kinds are as long as.
-    fn errors(&self, look: &odf::ChartLook, values: &[Option<f64>]) -> Option<ErrorBars> {
+    fn errors(&self, errors: &odf::ErrorLook, values: &[Option<f64>]) -> Option<ErrorBars> {
+        let look = &*errors.look;
         let line = self.line(look)?;
         let known = || values.iter().flatten().copied();
         let limit = || {
@@ -687,6 +708,14 @@ impl<'a> Reading<'a> {
             "percentage" => ErrorAmount::Percent(Num(number(look, "chart:error-percentage")?)),
             "standard-deviation" => ErrorAmount::StandardDeviation(Num(1.0)),
             "standard-error" => ErrorAmount::StandardError,
+            "cell-range" => {
+                let [up, down] = errors.amounts.as_ref()?;
+                let points = up.len().max(down.len()).min(values.len());
+                let at = |amounts: &[Option<f64>], i: usize| {
+                    Num(amounts.get(i).copied().flatten().unwrap_or(0.0))
+                };
+                ErrorAmount::Custom((0..points).map(|i| (at(up, i), at(down, i))).collect())
+            }
             // A part of the greatest value.
             "error-margin" => {
                 let most = known().fold(0.0_f64, |most, value| most.max(value.abs()));

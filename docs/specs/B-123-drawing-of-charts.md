@@ -92,6 +92,9 @@ In other programs (B-352):
   says: the axes with their titles, marks, gridlines, numbers and scale, the text of each
   part, the plot, and the fills, lines, marks, labels, error bars and trendlines of the
   series, or the slices. What the file leaves out, as LibreOffice does, is as ODF says.
+- AC-26. The chart object has the sizes of the bubbles and the amounts of error bars that
+  each point has of its own. It has the pictures that fill a series, the plot or the legend,
+  each once in its folder. Desk reads all of them there.
 
 ## Decided on the record
 

@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Read the look of the charts of other programs (#742)
+
+##### What this changes
+
+A chart in a file of LibreOffice opened with the colors of its series and nothing else of its look. Desk now reads its axes, gridlines, numbers, texts, legend, plot, fills, lines, marks, labels, error bars, trendlines and slices.
+
+Mixed, 2-axis and bubble charts, and stacks of percentages, are read as what they are. What Desk has no place for takes the nearest.
+
+A saved fill may hold a gradient of 100 colors, as the gradient bar does. The limit was 64.
+
+##### Inventory rows and decisions
+
+- B-355 closes.
+- AC-25 of docs/specs/B-123-drawing-of-charts.md.
+- S-044 and S-045 are fixed in this change (denial of service, crates/desk-odf and crates/desk-filters).
+
+##### Decisions assumed
+
+- D-277: the look of the file, drawn by the rules of Desk. The legend is above the plot, the first bar at the top, the slices go clockwise, and nothing is behind the whole chart.
+
+##### How it was tested
+
+- Tests write each part of the look, take the data of Desk out of the file and read the rest, as another program would leave it.
+- LibreOffice rewrote 36 charts of Desk, and they look as those of Desk do. The points of a filled radar have no marks there.
+- Tests for both limits, and for the time of a chart of 20,000 series.
+- A chart of 600 series over 10,000 rows keeps them all. The values were counted twice, and the test failed before the fix.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Medium. Charts of other programs look different from before. Charts of Desk are read from their own data and do not change.
+
+##### Left undone
+
+- Bubbles, amounts of error bars and pictures in the object of a chart are B-354 (C6), the next part.
+
+##### Records updated
+
+- D-277, the specification, the security register and the backlog.
+
 #### Read the sections of LibreOffice with their pages (#741)
 
 ##### What this changes

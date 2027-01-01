@@ -3,7 +3,7 @@
 
 //! The zip package of a text document.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::io::{Cursor, Read, Write};
 
 use zip::result::ZipError;
@@ -180,7 +180,7 @@ fn read_package(
         .map(crate::read::view_settings)
         .unwrap_or_default();
     // The pictures that the lists link to inside the package.
-    let mut hrefs: Vec<String> = document
+    let mut hrefs: BTreeSet<String> = document
         .list_styles
         .iter()
         .chain(&document.automatic_list_styles)
@@ -203,8 +203,6 @@ fn read_package(
                 .map(|image| image.href.clone()),
         )
         .collect();
-    hrefs.sort();
-    hrefs.dedup();
     // Where each file is, by its name: the zip walks over all of them to
     // find that it has no file of a name (S-028).
     let places: HashMap<String, usize> = archive
@@ -218,7 +216,7 @@ fn read_package(
             .or_else(|| places.get(name).copied())
     };
     let mut unread = Vec::new();
-    for href in hrefs {
+    while let Some(href) = hrefs.pop_first() {
         if href.contains("://") || href.starts_with('/') {
             unread.push((href, Unread::Outside));
             continue;
@@ -235,6 +233,14 @@ fn read_package(
             if let Some(content) = content.and_then(text) {
                 let styles = stream("styles.xml", left)?.flatten().and_then(text);
                 if let Ok(Some(chart)) = crate::chart::read_chart(&content, styles.as_deref()) {
+                    // Its pictures are in its folder, after it in the order.
+                    for image in chart.looks.iter().flat_map(|looks| &looks.fill_images) {
+                        let own = image.href.strip_prefix("./").unwrap_or(&image.href);
+                        let own = format!("{folder}/{own}");
+                        if place(&archive, &own).is_some() {
+                            hrefs.insert(own);
+                        }
+                    }
                     document.charts.push((href.clone(), chart));
                 } else if let Ok(Some(mathml)) = crate::formula::read_formula(&content) {
                     // An equation (W104).
