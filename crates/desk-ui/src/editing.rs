@@ -52,6 +52,7 @@ mod chart_names_test;
 mod chart_parts;
 #[cfg(test)]
 mod chart_parts_test;
+pub(crate) mod chart_references;
 pub(crate) mod chart_series;
 #[cfg(test)]
 mod chart_series_test;
@@ -403,6 +404,8 @@ struct State {
     raised_name: Option<(desk_model::NodeId, f32)>,
     /// A drag of the bars of a table (B-122).
     bar_drag: Option<table_bars::BarDrag>,
+    /// The chart whose cells are being chosen (C5-chart-references).
+    chart_references: Option<chart_references::ChartReferences>,
     /// The colors of the series beside the bars, in the table of the data of a
     /// chart.
     samples: Option<Rc<crate::reference_tabs::Samples>>,
@@ -712,6 +715,7 @@ impl TextEditor {
                 more_cells: None,
                 raised_name: None,
                 bar_drag: None,
+                chart_references: None,
                 samples: None,
                 on_bar_menu: None,
                 formula_editor: None,

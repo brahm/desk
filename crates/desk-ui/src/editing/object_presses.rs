@@ -161,6 +161,9 @@ impl TextEditor {
             }
             self.close_cell_editor(true);
         }
+        if self.press_for_references(page, px, py, presses) {
+            return true;
+        }
         let scale = self.view.scale();
         let reach = (REACH / scale) as f32;
         let shift = modifiers.contains(gdk::ModifierType::SHIFT_MASK);

@@ -128,7 +128,15 @@ impl TextEditor {
     /// takes them away (T058). The name of the table goes up to leave them
     /// their room.
     pub(super) fn show_reference_tabs(&self) {
-        let cells = self.shown_cells();
+        let mut plotted = self.plotted_lines();
+        let cells = self.shown_cells().or_else(|| {
+            let (id, _) = plotted.as_ref()?;
+            Some(super::tables::CellSelection {
+                id: *id,
+                anchor: (0, 0),
+                focus: (0, 0),
+            })
+        });
         let typing = self.types_in_cell();
         let raise = crate::reference_tabs::raise(self.view.scale()) as f32;
         let (tabs, pages) = {
@@ -141,6 +149,7 @@ impl TextEditor {
             }
             if let Some(tabs) = &mut tabs {
                 tabs.samples.clone_from(&state.samples);
+                tabs.plotted = plotted.take().map(|(_, plotted)| plotted);
             }
             let named = |id| {
                 find(&state.layout, id)
@@ -331,6 +340,7 @@ fn reference_tabs(
         side: Side::default(),
         hint: None,
         samples: None,
+        plotted: None,
     };
     tabs.range = tabs.around(lit)?;
     tabs.start = tabs.around(table.selection_area(cells.anchor, cells.anchor))?;

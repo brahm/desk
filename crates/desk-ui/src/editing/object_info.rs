@@ -223,9 +223,9 @@ impl TextEditor {
                     into.sounds += count(media.is_sound());
                 }
                 ObjectKind::Table(_) => into.tables += 1,
-                ObjectKind::Chart(chart) => {
+                ObjectKind::Chart(_) => {
                     into.charts += 1;
-                    into.chart_data += count(chart.cells.is_none() && !o.locked);
+                    into.chart_data += count(!o.locked);
                 }
                 ObjectKind::Equation(_) => into.equations += 1,
                 _ => {}

@@ -165,7 +165,7 @@ pub struct State {
     pub tables: usize,
     /// The charts among them.
     pub charts: usize,
-    /// The unlocked ones among these that have data of their own.
+    /// The unlocked ones among these.
     pub chart_data: usize,
     /// The document is a text, and no spreadsheet or presentation.
     pub writes: bool,
@@ -338,7 +338,7 @@ pub enum When {
     Movie,
     /// One equation and nothing else is selected: Edit Equation….
     EditEquation,
-    /// One chart that may change, with data of its own: Edit Chart Data.
+    /// One chart that may change: Edit Chart Data.
     ChartData,
     /// One image, or an image and a shape that can become its mask, are
     /// selected: Edit Mask.

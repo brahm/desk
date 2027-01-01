@@ -10,10 +10,10 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use gtk::{gdk, glib};
+use gtk::{gdk, gio, glib};
 
-use desk_ui::TextEditor;
 use desk_ui::i18n::tr;
+use desk_ui::{TextEditor, plot_names};
 
 use crate::results::Results;
 
@@ -242,6 +242,136 @@ impl FormulaBar {
     }
 }
 
+/// The bar at the foot of the sheet while the cells of a chart are chosen: what
+/// its series are, a hint and Done (NGRF-04, C5-chart-references AC-2).
+pub(super) struct ReferencesBar {
+    pub widget: gtk::Revealer,
+    plot: gtk::MenuButton,
+    menu: gio::Menu,
+    actions: gio::SimpleActionGroup,
+    of: Rc<RefCell<Option<TextEditor>>>,
+    /// Whether the menu has Share X Values.
+    shares: Cell<bool>,
+}
+
+impl ReferencesBar {
+    pub fn new() -> Self {
+        let of: Rc<RefCell<Option<TextEditor>>> = Rc::default();
+        let actions = gio::SimpleActionGroup::new();
+        let editor = of.clone();
+        let plot = gio::SimpleAction::new_stateful(
+            "plot",
+            Some(glib::VariantTy::STRING),
+            &"rows".to_variant(),
+        );
+        plot.connect_activate(move |_, target| {
+            let rows = target.and_then(|target| target.str()) == Some("rows");
+            let editor = editor.borrow().clone();
+            if let Some(editor) = editor {
+                editor.plot_references(rows);
+            }
+        });
+        actions.add_action(&plot);
+        let editor = of.clone();
+        let share = gio::SimpleAction::new_stateful("share-x", None, &false.to_variant());
+        share.connect_activate(move |action, _| {
+            let shared = action.state().and_then(|state| state.get::<bool>());
+            let editor = editor.borrow().clone();
+            if let Some(editor) = editor {
+                editor.share_x_of_references(shared != Some(true));
+            }
+        });
+        actions.add_action(&share);
+        let menu = gio::Menu::new();
+        let ways = gio::Menu::new();
+        for (name, way) in plot_names().iter().zip(["rows", "columns"]) {
+            ways.append(Some(name), Some(&format!("references.plot::{way}")));
+        }
+        menu.append_section(None, &ways);
+        let bar = gtk::Box::builder()
+            .spacing(10)
+            .css_classes(["toolbar"])
+            .accessible_role(gtk::AccessibleRole::Toolbar)
+            .build();
+        desk_ui::labelled(&bar, &tr("Cells of the Chart"));
+        let plot = gtk::MenuButton::builder()
+            .menu_model(&menu)
+            .always_show_arrow(true)
+            .direction(gtk::ArrowType::Up)
+            .tooltip_text(tr("What a Series Is"))
+            .css_classes(["flat"])
+            .build();
+        bar.append(&plot);
+        let hint = gtk::Label::builder()
+            .label(tr(
+                "Drag over cells to add a series, or drag the dots of one to change its cells",
+            ))
+            .hexpand(true)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .css_classes(["dimmed"])
+            .build();
+        bar.append(&hint);
+        let done = gtk::Button::builder()
+            .label(tr("Done"))
+            .css_classes(["suggested-action"])
+            .build();
+        let editor = of.clone();
+        done.connect_clicked(move |_| {
+            let editor = editor.borrow().clone();
+            if let Some(editor) = editor {
+                editor.finish_chart_references();
+            }
+        });
+        bar.append(&done);
+        bar.insert_action_group("references", Some(&actions));
+        let widget = gtk::Revealer::builder()
+            .child(&bar)
+            .transition_type(gtk::RevealerTransitionType::SlideUp)
+            .build();
+        Self {
+            widget,
+            plot,
+            menu,
+            actions,
+            of,
+            shares: Cell::default(),
+        }
+    }
+
+    /// Shows the bar while an editor chooses the cells of a chart.
+    pub fn show(&self, editor: &TextEditor) {
+        let shown = editor.references_plot();
+        self.widget.set_reveal_child(shown.is_some());
+        self.widget.set_can_target(shown.is_some());
+        let Some((rows, share)) = shown else {
+            // It would keep the document of a tab that closed.
+            self.of.replace(None);
+            return;
+        };
+        self.of.replace(Some(editor.clone()));
+        let [by_rows, by_columns] = plot_names();
+        self.plot
+            .set_label(if rows { &by_rows } else { &by_columns });
+        let set = |name: &str, state: glib::Variant| {
+            let action = self.actions.lookup_action(name);
+            if let Some(action) = action.and_downcast::<gio::SimpleAction>() {
+                action.set_state(&state);
+            }
+        };
+        set("plot", if rows { "rows" } else { "columns" }.to_variant());
+        set("share-x", share.unwrap_or_default().to_variant());
+        if self.shares.replace(share.is_some()) != share.is_some() {
+            if share.is_some() {
+                let more = gio::Menu::new();
+                more.append(Some(&tr("Share X Values")), Some("references.share-x"));
+                self.menu.append_section(None, &more);
+            } else {
+                self.menu.remove(1);
+            }
+        }
+    }
+}
+
 /// The bar at the bottom of window M+ (NGNM-13, step 4 of M+): the +
 /// button and the switcher of the sheets at the start, and at the end the
 /// results (NINT-13). The zoom floats over the sheet, as in Desk Writer
@@ -298,19 +428,33 @@ impl BottomBar {
     }
 
     /// Shows the sheets in the switcher, with the one in sight chosen. The
-    /// tooltip of each says where it is among them.
-    pub fn show_sheets(&self, names: &[String], current: usize) {
+    /// tooltip of each says where it is among them. Those of `dots` have a dot
+    /// after their names, as they have cells of the chart whose cells are being
+    /// chosen (C5-chart-references AC-4).
+    pub fn show_sheets(&self, names: &[String], current: usize, dots: &[usize]) {
+        let label = |index: usize| {
+            let dot = if dots.contains(&index) { " •" } else { "" };
+            format!("{}{dot}", names[index])
+        };
+        let labels: Vec<String> = (0..names.len()).map(label).collect();
         let shown: Vec<String> = (0..self.sheets.n_toggles())
             .filter_map(|i| self.sheets.toggle(i))
             .map(|t| t.label().map(|l| l.to_string()).unwrap_or_default())
             .collect();
-        if shown != names {
+        if shown.len() == labels.len() {
+            for (index, label) in labels.iter().enumerate() {
+                if let Some(toggle) = self.sheets.toggle(index as u32) {
+                    toggle.set_label(Some(label));
+                    toggle.set_tooltip(&position_label(&names[index], index, names.len()));
+                }
+            }
+        } else {
             self.sheets.remove_all();
             for (index, name) in names.iter().enumerate() {
                 self.sheets.add(
                     adw::Toggle::builder()
                         .name(index.to_string())
-                        .label(name)
+                        .label(&labels[index])
                         .tooltip(position_label(name, index, names.len()))
                         .build(),
                 );

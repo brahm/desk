@@ -34,6 +34,8 @@ const REFERENCE_HANDLE: f64 = 4.0;
 pub(crate) struct ReferenceMark {
     pub(crate) at: SpanRect,
     pub(crate) color: (u8, u8, u8),
+    /// Whether the cells are tinted, and not only outlined.
+    pub(crate) tint: bool,
     /// Whether the dots at two of its corners change the cells.
     pub(crate) handles: bool,
 }
@@ -2404,8 +2406,10 @@ fn draw_reference_marks(
             (at.x1 - at.x0) * scale - 2.0,
             (at.y1 - at.y0) * scale - 2.0,
         );
-        cr.set_source_rgba(r, g, b, 0.22);
-        cr.fill_preserve().ok();
+        if mark.tint {
+            cr.set_source_rgba(r, g, b, 0.22);
+            cr.fill_preserve().ok();
+        }
         cr.set_source_rgb(r, g, b);
         cr.set_line_width(2.0);
         cr.stroke().ok();

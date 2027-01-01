@@ -111,8 +111,6 @@ pub struct ChartGroups {
     pub(crate) caption: rows::SwitchRow,
     legend: rows::SwitchRow,
     share_x: rows::SwitchRow,
-    /// The button that opens the data, off for a chart of cells.
-    data: rows::ActionRow,
     updating: Cell<bool>,
 }
 
@@ -247,7 +245,6 @@ impl ChartGroups {
             caption,
             legend,
             share_x,
-            data,
             updating: Cell::new(false),
         });
         this.connect(&editor);
@@ -509,7 +506,6 @@ impl ChartGroups {
         set_switch(&self.legend, chart.legend);
         self.share_x.set_visible(chart.kind.has_x_values());
         set_switch(&self.share_x, chart.share_x);
-        self.data.set_sensitive(chart.cells.is_none());
         self.show_interactive(&chart);
         self.updating.set(false);
     }

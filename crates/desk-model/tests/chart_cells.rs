@@ -379,3 +379,132 @@ fn t117_a_chart_reads_so_many_cells() {
     cells.series[0].values = vec!["Sales::B2:B50001".into(); 21];
     assert_eq!(own(cells), first);
 }
+
+/// The chart of an object as the mode of its references leaves it.
+fn put(editor: &mut Editor, id: NodeId, chart: Option<Chart>) {
+    let mut object = editor.document().objects().get(id).unwrap().clone();
+    object.kind = ObjectKind::Chart(Arc::new(chart.expect("a chart with other cells")));
+    let replace = |edit: &mut Edit| edit.replace_object(object);
+    editor.edit("Edit Chart Data", replace).unwrap();
+}
+
+/// T117, C5-chart-references AC-5, AC-7 and AC-10: cells enter a chart as series
+/// and leave it, and the looks of the others stay.
+#[test]
+fn t117_cells_enter_a_chart_and_leave_it() {
+    let (mut editor, sheet, table) = sales();
+    let area = |a, b| (table, Area::between(a, b));
+    let id = chart(&mut editor, sheet, &[area((1, 1), (3, 1))]);
+    assert!(!editor.document().chart_plots_rows(id));
+    // One column more, that has its color by its place, and then a mark.
+    let more = editor
+        .document()
+        .chart_with_more(id, &[area((1, 3), (3, 3))]);
+    put(&mut editor, id, more);
+    assert_eq!(
+        shown(&editor, id),
+        "Jan Feb Mar | Green: 10 11 12 | White: 30 31 32"
+    );
+    let colors: Vec<_> = (0..2).map(|s| kept(&editor, id).style(s).color()).collect();
+    let series = editor.document().chart_references(id);
+    assert_eq!(series.len(), 2);
+    assert_eq!(series[1].name, Some((table, Area::cell(0, 3))));
+    assert_eq!(series[1].values, [Some(area((1, 3), (3, 3)))]);
+    // The same cells again are no new series.
+    let again = editor
+        .document()
+        .chart_with_more(id, &[area((1, 1), (3, 1))]);
+    assert!(again.is_none());
+    // The one that stays keeps the color that it showed.
+    let less = editor.document().chart_without(id, 0);
+    put(&mut editor, id, less);
+    assert_eq!(shown(&editor, id), "Jan Feb Mar | White: 30 31 32");
+    assert_eq!(kept(&editor, id).style(0).color(), colors[1]);
+    assert!(editor.document().chart_without(id, 1).is_none());
+    // Without any, it takes the next cells, the other way too.
+    let none = editor.document().chart_without(id, 0);
+    put(&mut editor, id, none);
+    assert_eq!(shown(&editor, id), "");
+    assert!(editor.document().chart_references(id).is_empty());
+    let more = editor
+        .document()
+        .chart_with_more(id, &[area((2, 1), (2, 3))]);
+    put(&mut editor, id, more);
+    assert_eq!(shown(&editor, id), "Green Black White | Feb: 11 21 31");
+    assert!(editor.document().chart_plots_rows(id));
+}
+
+/// T117, C5-chart-references AC-9: a series takes more or fewer cells, and the
+/// names of the categories go along with the first.
+#[test]
+fn t117_a_series_takes_more_and_fewer_cells() {
+    let (mut editor, sheet, table) = sales();
+    let area = |a, b| (table, Area::between(a, b));
+    let id = chart(
+        &mut editor,
+        sheet,
+        &[area((1, 1), (2, 1)), area((1, 2), (2, 2))],
+    );
+    assert_eq!(shown(&editor, id), "Jan Feb | Green: 10 11 | Black: 20 21");
+    let more = editor
+        .document()
+        .chart_with_values(id, (0, 0), area((1, 1), (3, 1)));
+    put(&mut editor, id, more);
+    assert_eq!(
+        shown(&editor, id),
+        "Jan Feb Mar | Green: 10 11 12 | Black: 20 21 -"
+    );
+    let less = editor
+        .document()
+        .chart_with_values(id, (1, 0), area((2, 2), (2, 2)));
+    put(&mut editor, id, less);
+    assert_eq!(
+        shown(&editor, id),
+        "Jan Feb Mar | Green: 10 11 12 | Black: 21 - -"
+    );
+    // A cell of another line is no cell of the series.
+    let across = editor
+        .document()
+        .chart_with_values(id, (1, 0), area((1, 1), (3, 2)));
+    assert!(across.is_none());
+}
+
+/// T117, C5-chart-references AC-11: the same cells the other way, and back.
+#[test]
+fn t117_rows_or_columns_are_the_series_of_the_same_cells() {
+    let (mut editor, sheet, table) = sales();
+    let id = chart(
+        &mut editor,
+        sheet,
+        &[(table, Area::between((1, 1), (3, 2)))],
+    );
+    let rows = editor.document().chart_plotted(id, true);
+    put(&mut editor, id, rows);
+    assert_eq!(
+        shown(&editor, id),
+        "Green Black | Jan: 10 20 | Feb: 11 21 | Mar: 12 22"
+    );
+    assert!(editor.document().chart_plots_rows(id));
+    let columns = editor.document().chart_plotted(id, false);
+    put(&mut editor, id, columns);
+    assert_eq!(shown(&editor, id), MARCH);
+}
+
+/// T117, C5-chart-references AC-1: the cells take the place of the data that a
+/// chart of a sheet has of its own, and those of another sheet enter it too.
+#[test]
+fn t117_a_chart_with_data_of_its_own_takes_cells() {
+    let (mut editor, sheet, table) = sales();
+    let own = ObjectKind::Chart(Arc::new(Chart::new(ChartKind::Column)));
+    let id = add(&mut editor, own, Anchor::Sheet(sheet));
+    assert!(editor.document().chart_references(id).is_empty());
+    let area = (table, Area::between((1, 1), (3, 1)));
+    let new = editor.document().chart_with_more(id, &[area]);
+    put(&mut editor, id, new);
+    assert_eq!(shown(&editor, id), "Jan Feb Mar | Green: 10 11 12");
+    // In a document of text there are no cells to choose.
+    let mut text = Editor::new(Document::new_page_layout());
+    let own = ObjectKind::Chart(Arc::new(Chart::new(ChartKind::Column)));
+    let id = add(&mut text, own, Anchor::Page(0));
+    assert!(text.document().chart_with_more(id, &[area]).is_none());
+}

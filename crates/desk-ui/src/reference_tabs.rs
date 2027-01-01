@@ -123,6 +123,17 @@ pub(crate) struct Samples {
     pub colors: Vec<Option<Rgba>>,
 }
 
+/// The series of the chart whose cells are being chosen, in the table that shows
+/// its tabs: nothing is selected in it, and it has no round buttons and no dots
+/// (C5-chart-references AC-6).
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct Plotted {
+    /// Whether the rows are the series, and not the columns.
+    pub rows: bool,
+    /// The lines that are series: where each is, its color and which series.
+    pub lines: Vec<(u32, Rgba, usize)>,
+}
+
 /// The tabs of a table on a page, in points.
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct ReferenceTabs {
@@ -153,6 +164,8 @@ pub(crate) struct ReferenceTabs {
     pub hint: Option<Box>,
     /// The colors of its series, for the table of the data of a chart.
     pub samples: Option<Rc<Samples>>,
+    /// The series of a chart, while its cells are being chosen.
+    pub plotted: Option<Plotted>,
 }
 
 impl ReferenceTabs {
@@ -184,7 +197,7 @@ impl ReferenceTabs {
 
     /// The middle of each round button.
     fn buttons(&self, scale: f64) -> Option<[(Part, (f64, f64)); 4]> {
-        if self.samples.is_some() {
+        if self.samples.is_some() || self.plotted.is_some() {
             return None;
         }
         let (left, top, right, bottom) = self.grid()?;
@@ -203,7 +216,8 @@ impl ReferenceTabs {
     /// The middle of each dot: none while a text is edited, or with cells
     /// selected in other places.
     fn dots(&self) -> Vec<(Part, (f64, f64))> {
-        if self.typing || !self.others.is_empty() || self.samples.is_some() {
+        let alone = self.others.is_empty() && self.samples.is_none() && self.plotted.is_none();
+        if self.typing || !alone {
             return Vec::new();
         }
         let (x0, y0, x1, y1) = self.range;
@@ -238,11 +252,13 @@ impl ReferenceTabs {
         if let Some(button) = buttons.and_then(|all| near(&all, BUTTON + 1.0)) {
             return Some(button);
         }
+        // The lines keep their sizes while the cells of a chart are chosen.
         let reach = EDGE_REACH / scale;
+        let sizes = self.plotted.is_none();
         if (top - COLUMN_TAB / scale..top).contains(&y) {
             // The edge after a column is at its left when they go that way.
             let after = |c: &(f64, f64)| if self.rtl { c.0 } else { c.1 };
-            if let Some(at) = nearest(self.columns.iter().map(after), x, reach) {
+            if let Some(at) = nearest(self.columns.iter().map(after), x, reach).filter(|_| sizes) {
                 return Some(Part::ColumnEdge(at));
             }
             let at = (left..right).contains(&x).then(|| self.column_at(x))?;
@@ -255,7 +271,7 @@ impl ReferenceTabs {
         }
         let bar = (left - self.row_tab() / scale, left - GAP / scale);
         if (bar.0..left).contains(&x) {
-            if let Some(at) = nearest(self.rows.iter().map(|r| r.1), y, reach) {
+            if let Some(at) = nearest(self.rows.iter().map(|r| r.1), y, reach).filter(|_| sizes) {
                 return Some(Part::RowEdge(at));
             }
             let at = (top..bottom).contains(&y).then(|| self.row_at(y))?;
@@ -331,25 +347,28 @@ impl ReferenceTabs {
         // The other cells of the range, tinted.
         let fill = |(x0, y0, x1, y1): Box| cr.rectangle(x0, y0, x1 - x0, y1 - y0);
         let (r, g, b) = ACCENT;
-        cr.set_source_rgba(r, g, b, 0.14);
-        cr.set_fill_rule(gtk::cairo::FillRule::EvenOdd);
-        fill(self.range);
-        fill(self.start);
-        boxes().for_each(fill);
-        cr.fill().ok();
-        cr.set_fill_rule(gtk::cairo::FillRule::Winding);
-        cr.set_source_rgb(r, g, b);
-        cr.set_line_width(2.0 * px);
-        fill(self.range);
-        boxes().for_each(fill);
-        cr.stroke().ok();
+        let selects = self.plotted.is_none();
+        if selects {
+            cr.set_source_rgba(r, g, b, 0.14);
+            cr.set_fill_rule(gtk::cairo::FillRule::EvenOdd);
+            fill(self.range);
+            fill(self.start);
+            boxes().for_each(fill);
+            cr.fill().ok();
+            cr.set_fill_rule(gtk::cairo::FillRule::Winding);
+            cr.set_source_rgb(r, g, b);
+            cr.set_line_width(2.0 * px);
+            fill(self.range);
+            boxes().for_each(fill);
+            cr.stroke().ok();
+        }
         // The bars.
         cr.set_source_rgb(0.902, 0.910, 0.933);
         fill((left, top - column_tab, right, top - gap));
         fill((left - row_tab, top, left - gap, bottom));
         cr.fill().ok();
         cr.set_source_rgb(0.706, 0.800, 0.925);
-        for area in areas() {
+        for area in areas().filter(|_| selects) {
             let columns = self.columns.get(area.col as usize..area.col_end() as usize);
             for &(x0, x1) in columns.unwrap_or_default() {
                 fill((x0, top - column_tab, x1, top - gap));
@@ -388,6 +407,7 @@ impl ReferenceTabs {
         }
         self.draw_buttons(cr, scale);
         self.draw_samples(cr, scale);
+        self.draw_plotted(cr, scale);
         if let Some(hint) = self.hint {
             cr.set_source_rgb(r, g, b);
             cr.set_line_width(2.0 * px);
@@ -433,6 +453,40 @@ impl ReferenceTabs {
             let (x, y) = (x + SAMPLE_GAP * px, y - SAMPLE / 2.0 * px);
             crate::trim_bar::rounded(cr, (x, y, SAMPLE * px, SAMPLE * px), 2.0 * px);
             cr.fill().ok();
+        }
+    }
+
+    /// Draws the letter or the number of each series in its color, with the
+    /// arrow of its menu.
+    fn draw_plotted(&self, cr: &Context, scale: f64) {
+        let Some((plotted, (left, top, ..))) = self.plotted.as_ref().zip(self.grid()) else {
+            return;
+        };
+        let px = 1.0 / scale;
+        let gap = GAP * px;
+        for (line, color, _) in &plotted.lines {
+            let (name, across, (y0, y1)) = if plotted.rows {
+                let Some(down) = self.rows.get(*line as usize) else {
+                    continue;
+                };
+                let across = (left - self.row_tab() * px, left - gap);
+                ((line + 1).to_string(), across, *down)
+            } else {
+                let Some(across) = self.columns.get(*line as usize) else {
+                    continue;
+                };
+                let down = (top - COLUMN_TAB * px, top - gap);
+                (CellRef::column_name(*line), *across, down)
+            };
+            let [r, g, b] = [color.r, color.g, color.b].map(|part| f64::from(part) / 255.0);
+            cr.set_source_rgb(r, g, b);
+            cr.rectangle(across.0, y0, across.1 - across.0, y1 - y0);
+            cr.fill().ok();
+            // White on a dark color, and black on a light one.
+            let light = 0.299 * r + 0.587 * g + 0.114 * b > 0.6;
+            let ink = if light { 0.0 } else { 1.0 };
+            cr.set_source_rgb(ink, ink, ink);
+            self.name(cr, &name, across, f64::midpoint(y0, y1), (true, scale));
         }
     }
 
@@ -548,6 +602,7 @@ mod tests {
             side: Side::Bottom,
             hint: None,
             samples: None,
+            plotted: None,
         }
     }
 
