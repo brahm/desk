@@ -78,9 +78,10 @@ pub use error::OdfError;
 pub use formula::{FORMULA_TYPE, MATHML, read_formula};
 pub use package::{
     MAX_STREAM, MEDIA_TYPE, SPREADSHEET_TEMPLATE_TYPE, TEMPLATE_MEDIA_TYPE, THUMBNAIL, is_template,
-    read_odp_document, read_ods_document, read_odt, thumbnail, thumbnail_at,
-    write_odp_with_thumbnail, write_ods_with_thumbnail, write_odt, write_odt_with_thumbnail,
-    write_otp_with_thumbnail, write_ots_with_thumbnail, write_ott_with_thumbnail,
+    most_files, read_odp_document, read_ods_document, read_odt, read_odt_within, thumbnail,
+    thumbnail_at, write_odp_with_thumbnail, write_ods_with_thumbnail, write_odt,
+    write_odt_with_thumbnail, write_otp_with_thumbnail, write_ots_with_thumbnail,
+    write_ott_with_thumbnail,
 };
 pub use read::read_streams;
 pub use sheet::{

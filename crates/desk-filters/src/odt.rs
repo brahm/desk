@@ -2010,8 +2010,9 @@ fn import_captures(
         return Ok(document);
     }
     let mut read = Vec::new();
+    let mut left = odf::most_files(source.captures.iter().map(Vec::len).sum());
     for bytes in &source.captures {
-        let Ok(mut nested) = odf::read_odt(bytes) else {
+        let Ok(mut nested) = odf::read_odt_within(bytes, &mut left) else {
             continue;
         };
         // Pages captured in captured pages are not read.

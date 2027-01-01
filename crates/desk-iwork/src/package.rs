@@ -23,6 +23,28 @@ pub const INDEX_GZ: &str = "index.xml.gz";
 /// cannot take all the memory.
 pub const MAX_INDEX: u64 = 256 << 20;
 
+/// The most bytes that the pictures and movies of a package of this size
+/// may take together, uncompressed, for the same reason. Those of a
+/// person are compressed already, and grow little.
+pub(crate) fn most_files(package: u64) -> u64 {
+    (512 << 20).max(package.saturating_mul(4))
+}
+
+/// What the files of a package folder may take together. Its links can
+/// name one file many times.
+pub(crate) const MOST_IN_FOLDER: u64 = 2 << 30;
+
+/// Reads a file of at most [`MAX_INDEX`] bytes and of what is `left`,
+/// from which it takes its size.
+fn within(reader: impl Read, left: &mut u64) -> Option<Vec<u8>> {
+    let most = MAX_INDEX.min(*left);
+    let mut bytes = Vec::new();
+    let read = reader.take(most + 1).read_to_end(&mut bytes);
+    let size = bytes.len() as u64;
+    *left = left.saturating_sub(size);
+    (read.is_ok() && size <= most).then_some(bytes)
+}
+
 const ZIP_MAGIC: &[u8] = b"PK\x03\x04";
 const GZIP_MAGIC: &[u8] = &[0x1f, 0x8b];
 
@@ -130,8 +152,12 @@ fn inside(name: &str) -> bool {
 }
 
 /// A file of an open flat file, by its path in the package, at most
-/// [`MAX_INDEX`] bytes; `None` when there is none.
-pub(crate) fn zip_file<R: Read + Seek>(archive: &mut ZipArchive<R>, name: &str) -> Option<Vec<u8>> {
+/// [`MAX_INDEX`] bytes and what is `left`; `None` when there is none.
+pub(crate) fn zip_file<R: Read + Seek>(
+    archive: &mut ZipArchive<R>,
+    name: &str,
+    left: &mut u64,
+) -> Option<Vec<u8>> {
     if !inside(name) {
         return None;
     }
@@ -141,7 +167,7 @@ pub(crate) fn zip_file<R: Read + Seek>(archive: &mut ZipArchive<R>, name: &str) 
         .filter_map(|path| path.ok().map(|path| path.into_owned()))
         .filter(|path| zip_name_is(path, name))
         .min_by_key(String::len)?;
-    limited(archive.by_name(&path).ok()?).ok()
+    within(archive.by_name(&path).ok()?, left)
 }
 
 /// Whether a package folder has a file at this path that
@@ -166,6 +192,13 @@ pub(crate) fn zip_name_is(path: &str, name: &str) -> bool {
 /// as a picture to any file of the user, such as a key, which would come
 /// into the document and leave with it when it is saved and sent.
 pub fn read_file_at(package: &Path, name: &str) -> Option<Vec<u8>> {
+    let mut left = MAX_INDEX;
+    read_file_within(package, name, &mut left)
+}
+
+/// A file of a package folder, as [`read_file_at`], of at most what is
+/// `left`.
+pub(crate) fn read_file_within(package: &Path, name: &str, left: &mut u64) -> Option<Vec<u8>> {
     if !inside(name) {
         return None;
     }
@@ -174,7 +207,7 @@ pub fn read_file_at(package: &Path, name: &str) -> Option<Vec<u8>> {
     if !path.starts_with(&root) {
         return None;
     }
-    limited(fs::File::open(path).ok()?).ok()
+    within(fs::File::open(path).ok()?, left)
 }
 
 #[cfg(test)]
@@ -221,6 +254,26 @@ mod tests {
         assert!(matches!(read_index(&bytes), Err(IworkError::Missing(_))));
     }
 
+    #[test]
+    fn the_files_of_a_package_share_what_they_may_take() {
+        // B-185: each was bounded alone, and a package of many small files
+        // that grow took all the memory.
+        let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+        for name in ["a.png", "b.png", "c.png"] {
+            zip.start_file(name, SimpleFileOptions::default()).unwrap();
+            zip.write_all(&[0; 1000]).unwrap();
+        }
+        let bytes = zip.finish().unwrap().into_inner();
+        let mut archive = ZipArchive::new(Cursor::new(&bytes[..])).unwrap();
+        let mut left = 2500;
+        let mut size = |name| zip_file(&mut archive, name, &mut left).map(|f| f.len());
+        assert_eq!(size("a.png"), Some(1000));
+        assert_eq!(size("b.png"), Some(1000));
+        assert_eq!(size("c.png"), None);
+        assert_eq!(most_files(10), 512 << 20);
+        assert_eq!(most_files(1 << 30), 4 << 30);
+    }
+
     #[cfg(unix)]
     #[test]
     fn a_link_out_of_a_package_folder_is_not_followed() {
@@ -234,6 +287,10 @@ mod tests {
         std::os::unix::fs::symlink(dir.join("secret"), package.join("out.png")).unwrap();
         std::os::unix::fs::symlink("Contents/inside.png", package.join("in.png")).unwrap();
         assert_eq!(read_file_at(&package, "out.png"), None);
+        // The names of one file take its size each time (B-185).
+        let mut left = 5;
+        assert!(read_file_within(&package, "in.png", &mut left).is_some());
+        assert!(read_file_within(&package, "./in.png", &mut left).is_none());
         std::os::unix::fs::symlink(dir.join("secret"), package.join("index.xml")).unwrap();
         assert!(read_index_at(&package).is_err());
         assert_eq!(

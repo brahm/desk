@@ -147,7 +147,8 @@ pub struct TextDocument {
 pub enum Unread {
     /// The package has no such file.
     Missing,
-    /// The file is larger than [`crate::package::MAX_STREAM`].
+    /// The file is larger than [`crate::package::MAX_STREAM`], or the
+    /// files before it took all that they may ([`crate::most_files`]).
     TooLarge,
     /// The link leaves the package, which is never followed.
     Outside,
