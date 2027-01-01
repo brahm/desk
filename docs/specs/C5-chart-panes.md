@@ -262,3 +262,10 @@ history and shows at once, on a page, a sheet and a slide.
   Trendline or Reference Line. All have the group Shadow. They change the line chosen alone. A
   new trendline is a solid line of 2 points, and a new reference line one of 1.75 points. The
   lines of older files keep their look.
+
+## A fill dragged onto one series
+
+- AC-66. A drag from a picture of Chart Colors takes the fill under the pointer, as in iWork '09
+  (GRF-11). The picture is that of a set, or of the colors of the chart. Over a series or a slice
+  of the selected chart, that one shows the fill, and a drop gives it in one step. The others keep
+  theirs. A drop beside the series, or on a locked chart, does nothing.

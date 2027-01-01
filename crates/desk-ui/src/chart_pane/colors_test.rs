@@ -4,8 +4,9 @@
 //! Chart Colors, on the three surfaces (C5-chart-panes).
 
 use adw::prelude::*;
-use desk_model::chart::{ChartKind, SeriesFill};
+use desk_model::chart::{ChartKind, Collection, SeriesFill};
 
+use super::colors::fill_at;
 use super::pane_test::{Pane, chart, control, pages, until};
 use crate::editing::surfaces_test::{changes, drawn, on_every_surface};
 
@@ -110,4 +111,16 @@ fn t126_a_set_of_colors_shows_under_the_pointer_and_goes_to_every_series() {
             window.destroy();
         });
     });
+}
+
+#[test]
+fn t126_grf_11_a_drag_takes_the_fill_under_the_pointer() {
+    // C5-chart-panes AC-66: a picture has a stripe for each of the first six.
+    let fills: Vec<SeriesFill> = (0..8).map(|i| Collection::Default.fill(i)).collect();
+    assert_eq!(fill_at(&fills, 0.0).as_ref(), fills.first());
+    assert_eq!(fill_at(&fills, 0.49).as_ref(), fills.get(2));
+    assert_eq!(fill_at(&fills, 0.5).as_ref(), fills.get(3));
+    assert_eq!(fill_at(&fills, 1.0).as_ref(), fills.get(5));
+    assert_eq!(fill_at(&fills[..2], 0.6).as_ref(), fills.get(1));
+    assert_eq!(fill_at(&[], 0.5), None);
 }

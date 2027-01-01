@@ -41,6 +41,9 @@ mod cell_typing;
 mod changes;
 #[cfg(test)]
 mod chart_cells_test;
+pub(crate) mod chart_fills;
+#[cfg(test)]
+mod chart_fills_test;
 mod chart_looks;
 mod chart_parts;
 #[cfg(test)]
@@ -722,6 +725,7 @@ impl TextEditor {
         this.connect_pointer();
         this.connect_drop();
         this.connect_calculation_drop();
+        this.connect_fill_drop();
         this.connect_input_method();
         this.start_blinking();
         this.show_link_addresses();

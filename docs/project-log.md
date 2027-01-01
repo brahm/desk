@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2026-12-31
 
+#### Choose the error bars and the lines of a chart with a click (T124, T125) (#713)
+
+##### What this changes
+
+A click on error bars, on a trendline or on a reference line of the selected chart chooses it. It is the same in the three apps.
+
+- The Inspector shows a tab for the line chosen, with its kind, its color, its width and its shadow. Error bars also have what they end in.
+- Each line has a round handle on each end. Delete takes it away, and Escape goes back to the chart.
+- New trendlines are solid and 2 points wide, and new reference lines solid and 1.75 points wide. These are the widths of Pages 16.0. The lines of older files keep their look.
+- The end of a line called Bar is now called Crossbar. In several languages it had the word for a bar chart.
+
+##### Inventory rows and decisions
+
+- T124 and T125 gain tests that cite them. PS-1490 and PS-1568 to PS-1570 of the survey of Pages now say same.
+
+##### Decisions assumed
+
+- D-263: which bars are one part, what stands for the handles where a part has more than 50 lines, and the look of new lines. The next reading of iWork 16.0 on the Mac checks whether they are solid.
+
+##### How it was tested
+
+- Tests on a page, a sheet and a slide click each sort of line, delete it, undo it and use the rows of its tab.
+- Tests of the drawing change each line of a chart of points and of one of bars, and see that the others stay.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+- The pictures of the three tabs were compared with their mockups.
+
+##### Risk of merging
+
+- Low. The model of the chart gains no field. The first look of new lines changes.
+
+##### Left undone
+
+- A fill dragged onto one series, and the title typed in where it stands, are the next pieces of part 5 of phase C5 (B-123).
+- The parts of a chart chosen with the keyboard alone wait for part 9 of phase C5 (B-358).
+
+##### Records updated
+
+- The decisions, the specification of the panes, the survey of Pages, both manuals, the drawing of the mockup of the error bars and the translations.
+
 #### Choose the labels of a chart with a click (T121, GRF-08) (#712)
 
 ##### What this changes
