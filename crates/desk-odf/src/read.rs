@@ -6,6 +6,7 @@
 use std::collections::HashMap;
 
 use crate::PageFill;
+use crate::budget::MAX_MASTER_BYTES;
 use crate::error::OdfError;
 use crate::ns::{
     CONFIG, DC, DESK, DRAW, FO, LOEXT, META, OFFICE, STYLE, SVG, TABLE, TEXT, XLINK, XML,
@@ -15,9 +16,9 @@ use crate::text::{
     DropCap, DropCapBackground, Family, Field, HeaderFooter, HeaderFooterStyle, LINE_BREAK,
     LeaderStyle, Line, LineColor, LineHeight, ListLabel, ListLevelStyle, ListMember, ListStyle,
     MasterPage, Meta, Note, NotesConfiguration, PageLayout, Paragraph, ParagraphProperties,
-    Properties, SectionStart, SectionStyle, Span, Style, StyleShortcut, TabStop, TabType,
+    Properties, STANDARD, SectionStart, SectionStyle, Span, Style, StyleShortcut, TabStop, TabType,
     TextAlign, TextDocument, TextPosition, TextProperties, TextSettings, TextShadow, TextTransform,
-    TocLevel, Weight, WritingMode,
+    TocLevel, Weight, WritingMode, master_page_of,
 };
 use crate::units::{Color, Length, parse_percent};
 use crate::xml::{self, Element, Node};
@@ -105,7 +106,6 @@ pub fn read_streams(
             text.script = of_cells.script;
             text.country = of_cells.country;
         }
-        document.page_layout = page_layout(styles).unwrap_or_default();
         if let Some(automatic) = styles.child(OFFICE, "automatic-styles") {
             document
                 .master_styles
@@ -116,19 +116,6 @@ pub fn read_streams(
             document
                 .master_data_styles
                 .extend(automatic.elements().filter_map(crate::data_style::read));
-        }
-        if let Some(master) = master_page(styles) {
-            document.master = read_master(styles, master);
-            let name = master.attr(STYLE, "name");
-            if let Some(masters) = styles.child(OFFICE, "master-styles") {
-                document.masters = masters
-                    .children_named(STYLE, "master-page")
-                    .filter(|m| m.attr(STYLE, "name") != name)
-                    .filter_map(|m| {
-                        Some((m.attr(STYLE, "name")?.to_owned(), read_master(styles, m)))
-                    })
-                    .collect();
-            }
         }
     }
     if let Some(automatic) = content.child(OFFICE, "automatic-styles") {
@@ -170,6 +157,9 @@ pub fn read_streams(
         // Insertions and deletions whose marks the reader of the
         // document does not find are counted there, as left out.
         left_out(text, true, &mut document.skipped);
+    }
+    if let Some(styles) = &styles {
+        read_masters(styles, &mut document);
     }
     if let Some(presentation) = content
         .child(OFFICE, "body")
@@ -336,10 +326,7 @@ impl Reader {
             parent: element.attr(STYLE, "parent-style-name").map(str::to_owned),
             next: element.attr(STYLE, "next-style-name").map(str::to_owned),
             list_style: element.attr(STYLE, "list-style-name").map(str::to_owned),
-            master_page: element
-                .attr(STYLE, "master-page-name")
-                .filter(|n| !n.is_empty())
-                .map(str::to_owned),
+            master_page: element.attr(STYLE, "master-page-name").map(str::to_owned),
             properties,
         })
     }
@@ -1107,13 +1094,65 @@ fn visit(e: &Element, f: &mut impl FnMut(&Element)) {
     }
 }
 
-/// The master page "Standard", or the first one.
-fn master_page(styles: &Element) -> Option<&Element> {
-    let masters = styles.child(OFFICE, "master-styles")?;
-    masters
-        .children_named(STYLE, "master-page")
-        .find(|m| m.attr(STYLE, "name") == Some("Standard"))
-        .or_else(|| masters.child(STYLE, "master-page"))
+/// Reads the master pages. The one of the document is that which the first
+/// paragraph of the body starts, else "Standard", else the first one.
+fn read_masters(styles: &Element, document: &mut TextDocument) {
+    let masters: Vec<&Element> = styles
+        .child(OFFICE, "master-styles")
+        .into_iter()
+        .flat_map(|e| e.children_named(STYLE, "master-page"))
+        .collect();
+    let mut places: HashMap<&str, usize> = HashMap::new();
+    for (place, master) in masters.iter().enumerate() {
+        if let Some(name) = master.attr(STYLE, "name") {
+            places.entry(name).or_insert(place);
+        }
+    }
+    let of_body = document.body.first().and_then(|paragraph| {
+        master_page_of(paragraph.style.as_deref()?, |name| {
+            document.style(Family::Paragraph, name)
+        })
+    });
+    let first = of_body
+        .and_then(|name| places.get(name))
+        .or_else(|| places.get(STANDARD))
+        .copied()
+        .unwrap_or_default();
+    let Some(master) = masters.get(first) else {
+        return;
+    };
+    let first_name = master.attr(STYLE, "name");
+    // The master page of the pages after the first one, when another.
+    let next = |master: &Element| {
+        let name = master.attr(STYLE, "next-style-name")?;
+        let next = places.get(name).copied();
+        next.filter(|_| master.attr(STYLE, "name") != Some(name))
+    };
+    let of_pages = next(master).and_then(|place| masters.get(place));
+    let layout = page_layout(styles, of_pages.unwrap_or(master));
+    let read: Vec<MasterPage> = masters.iter().map(|m| read_master(styles, m)).collect();
+    // What the pages that others follow copy of those has a limit (S-031).
+    let mut left = MAX_MASTER_BYTES;
+    let mut join = |master: &Element, page: &MasterPage| {
+        let after = read.get(next(master)?)?;
+        left = left.checked_sub(after.weight.0)?;
+        Some(page.followed_by(after))
+    };
+    let joined: Vec<Option<MasterPage>> = (masters.iter().zip(&read))
+        .map(|(master, page)| join(master, page))
+        .collect();
+    let pages = read.into_iter().zip(joined);
+    for (place, (master, (page, joined))) in masters.iter().zip(pages).enumerate() {
+        let page = joined.unwrap_or(page);
+        let name = master.attr(STYLE, "name");
+        if place == first {
+            document.master = page;
+        } else if let Some(name) = name.filter(|_| name != first_name) {
+            document.masters.push((name.to_owned(), page));
+        }
+    }
+    document.page_layout = layout.unwrap_or_default();
+    document.master_name = first_name.filter(|n| *n != STANDARD).map(str::to_owned);
 }
 
 /// The properties of the page layout of a master page.
@@ -1263,9 +1302,8 @@ fn header_footer_style(layout: &Element, name: &str, spacing: &str) -> Option<He
     })
 }
 
-/// The page layout of the master page "Standard", or of the first one.
-fn page_layout(styles: &Element) -> Option<PageLayout> {
-    let master = master_page(styles)?;
+/// The page layout of a master page.
+fn page_layout(styles: &Element, master: &Element) -> Option<PageLayout> {
     let name = master.attr(STYLE, "page-layout-name")?;
     let layout = styles
         .child(OFFICE, "automatic-styles")?

@@ -15,6 +15,9 @@ use crate::units::{Color, Length};
 /// U+2028 LINE SEPARATOR, as in the Desk model.
 pub const LINE_BREAK: char = '\u{2028}';
 
+/// The master page that a document starts in, unless it says another.
+pub(crate) const STANDARD: &str = "Standard";
+
 /// A text document.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct TextDocument {
@@ -83,6 +86,8 @@ pub struct TextDocument {
     pub section_styles: Vec<SectionStyle>,
     /// The headers and footers of the master page.
     pub master: MasterPage,
+    /// Its name, when it is not "Standard".
+    pub master_name: Option<String>,
     /// The other master pages, by name, with the same page layout: the
     /// headers and footers of later sections.
     pub masters: Vec<(String, MasterPage)>,
@@ -570,6 +575,29 @@ impl TextDocument {
             .chain(&self.styles)
             .find(|s| s.family == family && s.name == name)
     }
+
+    /// The name of the master page of the document.
+    pub fn master_name(&self) -> &str {
+        self.master_name.as_deref().unwrap_or(STANDARD)
+    }
+}
+
+/// The master page that a paragraph style of ODF starts, or those it comes
+/// from, found by `style`.
+pub fn master_page_of<'a>(
+    name: &str,
+    style: impl Fn(&str) -> Option<&'a Style>,
+) -> Option<&'a str> {
+    let mut style_of = style(name);
+    // shortcut: the 32 nearest styles, when a file nests more of them
+    for _ in 0..32 {
+        let own = style_of?;
+        if let Some(master) = &own.master_page {
+            return Some(master.as_str()).filter(|name| !name.is_empty());
+        }
+        style_of = own.parent.as_deref().and_then(&style);
+    }
+    None
 }
 
 /// The document information.
@@ -630,7 +658,8 @@ pub struct Style {
     /// `style:list-style-name`, of a paragraph style: empty for no list.
     pub list_style: Option<String>,
     /// `style:master-page-name`, of a paragraph style: the master page
-    /// that a paragraph of it starts, on a new page.
+    /// that a paragraph of it starts, on a new page. An empty name says
+    /// that it starts none, whatever the style it comes from.
     pub master_page: Option<String>,
     /// Properties of the properties elements.
     pub properties: Properties,
@@ -1239,6 +1268,37 @@ impl TextDocument {
 }
 
 impl MasterPage {
+    /// This page for the first page of a section, with `next` for those
+    /// after it (`style:next-style-name`), whose objects are those of all.
+    pub(crate) fn followed_by(&self, next: &MasterPage) -> MasterPage {
+        // A first page without a header of its own shows none.
+        let first = |own: &Option<HeaderFooter>, always: &Option<HeaderFooter>| {
+            let shown = own.iter().chain(always).find(|part| part.display);
+            Some(HeaderFooter {
+                display: true,
+                ..shown.cloned().unwrap_or_default()
+            })
+        };
+        MasterPage {
+            header_first: first(&self.header_first, &self.header),
+            footer_first: first(&self.footer_first, &self.footer),
+            weight: Weight(self.weight.0.saturating_add(next.weight.0)),
+            ..next.clone()
+        }
+    }
+
+    /// Whether the first page of a section, and whether its left pages,
+    /// have a header or a footer of their own.
+    pub fn varies(&self) -> (bool, bool) {
+        let shown = |a: &Option<HeaderFooter>, b: &Option<HeaderFooter>| {
+            a.iter().chain(b).any(|part| part.display)
+        };
+        (
+            shown(&self.header_first, &self.footer_first),
+            shown(&self.header_left, &self.footer_left),
+        )
+    }
+
     /// The paragraphs of its headers and footers.
     pub fn paragraphs(&self) -> impl Iterator<Item = &Paragraph> {
         [

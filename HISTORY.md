@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Share the bytes of a picture with the file, and save captured pages fast (#740)
 * Open Word files of many parts in time in proportion (#739)
 * Convert the shapes and pictures of Office in modules of their own (#738)
 * Use the crates already present for base64 and LZW (#737)

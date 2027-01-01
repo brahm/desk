@@ -882,16 +882,16 @@ fn import_page_templates<'a>(
 /// `section` (INT-05), read with the styles of `styles.xml`; and those
 /// that move with the paragraphs of its headers and footers, which Desk
 /// puts on the master too, below the top of the header or the footer by
-/// `offset`, as `framed` gives them.
+/// `offset`, on the pages of that one, as `framed` gives them.
 pub(in crate::odt) fn import_master_objects(
     source: &Source<'_>,
     master: &odf::MasterPage,
     section: Option<NodeId>,
-    framed: &[(Vec<odf::DrawObject>, f64)],
+    framed: &[(Vec<odf::DrawObject>, f64, desk_model::MarginPages)],
     document: &mut Document,
     paragraph: &mut ReadParagraph<'_>,
 ) -> Result<(), FilterError> {
-    let on_page = master
+    let on_page: Vec<odf::DrawObject> = master
         .objects
         .iter()
         .map(|o| odf::DrawObject {
@@ -900,8 +900,8 @@ pub(in crate::odt) fn import_master_objects(
             ..o.clone()
         })
         .collect();
-    let mut parts: Vec<(Vec<odf::DrawObject>, bool, f64)> = vec![(on_page, false, 0.0)];
-    for (frames, offset) in framed {
+    let mut parts = vec![(on_page, None, 0.0)];
+    for (frames, offset, pages) in framed {
         let frames = frames
             .iter()
             // Those in the line of the text are not read yet.
@@ -911,12 +911,12 @@ pub(in crate::odt) fn import_master_objects(
                 ..o.clone()
             })
             .collect();
-        parts.push((frames, true, *offset));
+        parts.push((frames, Some(*pages), *offset));
     }
     let first = document.body().get(0).map(Paragraph::id);
-    for (objects, in_text, offset) in parts {
+    for (objects, of_text, offset) in parts {
         let before = document.objects().len();
-        let anchor = first.filter(|_| in_text);
+        let anchor = first.filter(|_| of_text.is_some());
         let objects = objects.iter().map(|o| (o, anchor)).collect();
         place_objects(source, document, objects, &HashMap::new(), paragraph)?;
         let added = document.objects().from(before);
@@ -926,8 +926,8 @@ pub(in crate::odt) fn import_master_objects(
             if object.anchor == Anchor::InText {
                 continue;
             }
-            let pages = match object.anchor {
-                Anchor::Master(_, pages) => pages,
+            let pages = match (of_text, object.anchor) {
+                (Some(pages), _) | (None, Anchor::Master(_, pages)) => pages,
                 _ => desk_model::MarginPages::Default,
             };
             object.anchor = Anchor::Master(section, pages);

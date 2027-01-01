@@ -198,9 +198,10 @@ fn finish_streams(document: &TextDocument, fonts: &BTreeSet<&str>, content: Stri
     for style in &document.master_list_styles {
         write_list_style(&mut w, style);
     }
-    let masters: Vec<(&str, &MasterPage)> = std::iter::once(("Standard", &document.master))
-        .chain(document.masters.iter().map(|(n, m)| (n.as_str(), m)))
-        .collect();
+    let masters: Vec<(&str, &MasterPage)> =
+        std::iter::once((document.master_name(), &document.master))
+            .chain(document.masters.iter().map(|(n, m)| (n.as_str(), m)))
+            .collect();
     // A master page with a background fills its pages with a drawing
     // page style, as ODF 1.3 does, and has a page layout of its own with
     // the color for older programs (W098).

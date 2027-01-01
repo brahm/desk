@@ -8097,3 +8097,191 @@ fn est_20_captured_pages_of_older_files_leave_changes_out() {
     let texts: Vec<String> = read.document().body().iter().map(|p| p.text()).collect();
     assert_eq!(texts, ["", "Kept"]);
 }
+
+/// A document of another program from its page layouts, its master pages,
+/// its common styles, its automatic ones and its body.
+fn other_pages(
+    layouts: &str,
+    masters: &str,
+    common: &str,
+    automatic: &str,
+    body: &str,
+) -> Document {
+    const NS: &str = r#"xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+  xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+  xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+  xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+  xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+  xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3""#;
+    let content = format!(
+        "<office:document-content {NS}><office:automatic-styles>{automatic}</office:automatic-styles><office:body><office:text>{body}</office:text></office:body></office:document-content>"
+    );
+    let styles = format!(
+        "<office:document-styles {NS}><office:styles>{common}</office:styles><office:automatic-styles>{layouts}</office:automatic-styles><office:master-styles>{masters}</office:master-styles></office:document-styles>"
+    );
+    import(&desk_odf::read_streams(&content, Some(&styles), None).unwrap()).unwrap()
+}
+
+/// A master page of LibreOffice whose parts hold a text each.
+fn other_master(name: &str, attributes: &str, parts: &[(&str, &str)]) -> String {
+    let parts: String = parts
+        .iter()
+        .map(|(part, text)| format!("<style:{part}><text:p>{text}</text:p></style:{part}>"))
+        .collect();
+    format!(r#"<style:master-page style:name="{name}" {attributes}>{parts}</style:master-page>"#)
+}
+
+/// A paragraph style that starts a master page.
+fn starts_page(name: &str, master: &str) -> String {
+    format!(
+        r#"<style:style style:name="{name}" style:family="paragraph" style:master-page-name="{master}"/>"#
+    )
+}
+
+/// The texts that a section shows in its first, left and other pages.
+fn margin_texts(document: &Document, index: usize, kind: desk_model::MarginKind) -> [String; 3] {
+    use desk_model::MarginPlace;
+    let margins = document.section_headers_footers(document.headers_section(index));
+    let (_, section) = document.section_at(index);
+    [(true, false), (false, true), (false, false)].map(|(first, left)| {
+        let place = MarginPlace::of_page(
+            kind,
+            first,
+            left,
+            section.first_page_different,
+            section.left_right_different,
+        );
+        margins.get(place).iter().map(|p| p.text()).collect()
+    })
+}
+
+/// EST-16: a section of LibreOffice that goes back to the first master page
+/// has the headers of that page, on a new page (B-309).
+#[test]
+fn est_16_a_section_goes_back_to_the_first_master_page() {
+    use desk_model::MarginKind::Header;
+    let document = other_pages(
+        "",
+        &(other_master("Standard", "", &[("header", "Upright")])
+            + &other_master("Landscape", "", &[("header", "Wide")])),
+        "",
+        &(starts_page("P1", "Landscape") + &starts_page("P2", "Standard")),
+        r#"<text:p>One</text:p><text:p text:style-name="P1">Two</text:p><text:p text:style-name="P2">Three</text:p>"#,
+    );
+    assert_eq!(document.section_ranges(), [0..1, 1..2, 2..3]);
+    let headers = [0, 1, 2].map(|i| margin_texts(&document, i, Header)[2].clone());
+    assert_eq!(headers, ["Upright", "Wide", "Upright"]);
+}
+
+/// EST-16: the pages of a document of LibreOffice are those of the master
+/// page that its first paragraph names, and a page that another follows is
+/// the first one of its section.
+#[test]
+fn est_16_the_first_section_is_that_of_the_page_it_names() {
+    use desk_model::MarginKind::{Footer, Header};
+    let layout = |name: &str, width: u32| {
+        format!(
+            r#"<style:page-layout style:name="{name}"><style:page-layout-properties fo:page-width="{width}pt" fo:page-height="700pt"/></style:page-layout>"#
+        )
+    };
+    let layouts = layout("pm1", 500) + &layout("pm2", 900);
+    let masters = other_master(
+        "Standard",
+        r#"style:page-layout-name="pm1""#,
+        &[("header", "All"), ("footer", "Foot")],
+    ) + &other_master("Landscape", r#"style:page-layout-name="pm2""#, &[])
+        + &other_master(
+            "First_20_Page",
+            r#"style:page-layout-name="pm2" style:next-style-name="Standard""#,
+            &[("footer", "Cover")],
+        );
+    let of_page = |master: &str| {
+        other_pages(
+            &layouts,
+            &masters,
+            "",
+            &(starts_page("P1", master) + &starts_page("P2", "First_20_Page")),
+            r#"<text:p text:style-name="P1">One</text:p><text:p text:style-name="P2">Two</text:p>"#,
+        )
+    };
+    let wide = of_page("Landscape");
+    assert_eq!(wide.page_setup().width.to_pt(), 900.0);
+    assert_eq!(margin_texts(&wide, 0, Header), ["", "", ""]);
+    // The second section shows its headers, which the first has none of.
+    assert!(wide.page_setup().headers && wide.page_setup().footers);
+    let cover = of_page("First_20_Page");
+    assert_eq!(cover.page_setup().width.to_pt(), 500.0);
+    for (document, index) in [(&cover, 0), (&cover, 1), (&wide, 1)] {
+        assert_eq!(margin_texts(document, index, Header), ["", "All", "All"]);
+        assert_eq!(
+            margin_texts(document, index, Footer),
+            ["Cover", "Foot", "Foot"]
+        );
+    }
+    // Saved and opened again, they stay.
+    let again = read_odt(&write_odt(&cover).unwrap()).unwrap();
+    for index in [0, 1] {
+        assert_eq!(margin_texts(&again, index, Header), ["", "All", "All"]);
+        assert_eq!(
+            margin_texts(&again, index, Footer),
+            ["Cover", "Foot", "Foot"]
+        );
+    }
+}
+
+/// EST-16: a header alone may be different in the left pages, in any
+/// section, and its objects show there alone. The first pages have a footer
+/// of their own when they have a header, empty when the file has none, as
+/// LibreOffice shows them.
+#[test]
+fn est_16_left_pages_of_other_programs_keep_the_footer_of_all() {
+    use desk_model::MarginKind::{Footer, Header};
+    use desk_model::{Anchor, MarginPages};
+    let mark = r#"Left<draw:rect text:anchor-type="paragraph" svg:x="3pt" svg:y="2pt" svg:width="4pt" svg:height="4pt"/>"#;
+    let parts = [
+        ("header", "Right"),
+        ("header-first", "First"),
+        ("header-left", mark),
+        ("footer", "Foot"),
+    ];
+    let document = other_pages(
+        "",
+        &(other_master("Standard", "", &parts) + &other_master("Other", "", &parts)),
+        "",
+        &starts_page("P1", "Other"),
+        r#"<text:p>One</text:p><text:p text:style-name="P1">Two</text:p>"#,
+    );
+    let mut anchors = Vec::new();
+    for index in [0, 1] {
+        assert_eq!(
+            margin_texts(&document, index, Header),
+            ["First", "Left", "Right"]
+        );
+        assert_eq!(margin_texts(&document, index, Footer), ["", "Foot", "Foot"]);
+        anchors.push(Anchor::Master(
+            document.headers_section(index),
+            MarginPages::Left,
+        ));
+    }
+    let found: Vec<Anchor> = document.objects().iter().map(|o| o.anchor).collect();
+    assert_eq!(found, anchors);
+}
+
+/// EST-16: a paragraph starts the master page of the style it comes from,
+/// unless its own style says that it starts none.
+#[test]
+fn est_16_a_common_style_starts_a_master_page() {
+    let own = |name: &str, says: &str| {
+        format!(
+            r#"<style:style style:name="{name}" style:family="paragraph" style:parent-style-name="Chapter"{says}/>"#
+        )
+    };
+    let document = other_pages(
+        "",
+        &(other_master("Standard", "", &[]) + &other_master("Chapters", "", &[])),
+        &starts_page("Chapter", "Chapters"),
+        &(own("P1", "") + &own("P2", r#" style:master-page-name="""#)),
+        r#"<text:p>One</text:p><text:p text:style-name="Chapter">Two</text:p><text:p text:style-name="P1">Three</text:p><text:p text:style-name="P2">Four</text:p>"#,
+    );
+    assert_eq!(document.section_ranges(), [0..1, 1..2, 2..4]);
+}
