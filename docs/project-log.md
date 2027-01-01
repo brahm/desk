@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Export a PDF with no empty page at its end (W173, SF-15) (#734)
+
+##### What this changes
+
+The PDF that Desk exports with the tags for screen readers, which is the default, had three faults.
+
+- There was an empty page after the last one. The elements are now written at the end of the last page.
+- A page with a background of its own, or under a shape as large as the page, stopped the export with an error: Cairo took the color that covers the page as a new start, and forgot the tag that it had begun. An empty line in the path avoids that.
+- A file with shapes or pictures did not say that it is tagged. It does now.
+
+##### Inventory rows and decisions
+
+- W173 and SF-15 stay done. The faults were found while the PDF of Desk Tables was written (T195).
+- B-414 is new, for phase X1: in the files that Cairo 1.18.4 writes, only the text has its mark, and not the figures and the decorations.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A new test exports a page under a color and a page under a shape. It failed before the change with the error of Cairo, and now finds one page, its text and the mark of a tagged file.
+- The tests of the PDF and of its tags pass.
+
+##### Risk of merging
+
+- Low. What is drawn on the screen does not change.
+
+##### Left undone
+
+- B-414: the marks of the figures and of the decorations.
+
+##### Records updated
+
+- The backlog.
+
 #### Split the ODF filter by subject and write its texts in one way (#733)
 
 ##### What this changes
