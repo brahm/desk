@@ -4350,6 +4350,40 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Draw variable fonts at the weight of the text (B-359) (#716)
+
+##### What this changes
+
+Bold text shows in Adwaita Sans, the font of GNOME, and in every other font whose one file holds all the weights. Desk set such text at the bold width and drew the regular letters.
+
+- The page and the PDF draw each text at its weight.
+- The dots of a leader, the hyphen at the end of a line and the drop cap are measured at that weight too.
+
+##### Inventory rows and decisions
+
+- B-359 closes. W050 has a test that cites it and leaves the list of the old items.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A small variable font of our own, whose letters are rectangles, tests the width of the ink on the page and in a PDF, with one weight and with two on the same page. Another test measures the dots of a leader. Both failed before the change.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass on the branch with this change.
+
+##### Risk of merging
+
+- Low. Text in fonts with a file for each weight is drawn as before. Text in a variable font at a weight other than the regular one changes its look, which is the fix.
+
+##### Left undone
+
+- Nothing. A font that has no bold letters is still drawn without them, as before.
+
+##### Records updated
+
+- The backlog, the validation table of the code and the list of the test fonts.
+
 #### Type the title of a chart, and its names, where they stand (T121) (#715)
 
 ##### What this changes

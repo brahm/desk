@@ -316,3 +316,37 @@ proptest! {
         }
     }
 }
+
+/// Found by the test above: a box in a group kept its link to a box that
+/// another one was linked to meanwhile, and both went on in it once the group
+/// was broken (OBJ-15, B-360).
+#[test]
+fn b360_a_box_goes_on_from_one_box_alone_after_a_group_is_broken() {
+    let mut editor = Editor::new(Document::new_word_processing());
+    for _ in 0..4 {
+        let add = |edit: &mut Edit| run(edit, &Action::AddTextBox(0));
+        editor.edit("Add", add).unwrap();
+    }
+    let ids: Vec<NodeId> = editor.document().objects().iter().map(|o| o.id).collect();
+    let [first, second, other, third] = ids[..] else {
+        panic!("{ids:?}");
+    };
+    let change = |edit: &mut Edit| {
+        edit.link_text_box(first, second)?;
+        let group = edit.group_objects(&[first, other])?;
+        edit.link_text_box(third, second)?;
+        edit.ungroup_objects(&[group.unwrap()]).map(drop)
+    };
+    editor.edit("Change", change).unwrap();
+    let document = editor.document();
+    found_as_in_a_walk(document);
+    assert_eq!(document.text_box_head(second), third);
+    assert_eq!(document.text_box_chain(first), [first]);
+    // With no other box taken, the link comes back with the box.
+    let again = |edit: &mut Edit| {
+        let group = edit.group_objects(&[third, other])?;
+        edit.ungroup_objects(&[group.unwrap()]).map(drop)
+    };
+    editor.edit("Again", again).unwrap();
+    assert_eq!(editor.document().text_box_chain(third), [third, second]);
+}

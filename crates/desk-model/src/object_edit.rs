@@ -1115,6 +1115,12 @@ impl Edit {
             self.remove_object(group.id)?;
             for (i, mut member) in group.loosened().into_iter().enumerate() {
                 member.untrack();
+                // While it was in the group another box may have taken the
+                // one after it, which goes on from one box alone.
+                if let ObjectKind::TextBox(text) = &mut member.kind {
+                    let before = self.document().objects().boxes_before();
+                    text.next = text.next.filter(|next| !before.contains_key(next));
+                }
                 freed.push(member.id);
                 self.insert_object(index + i, member)?;
             }
