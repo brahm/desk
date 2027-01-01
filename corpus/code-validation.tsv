@@ -184,7 +184,7 @@ T003	numbers	Done	B1	SF-05	Shell	3	0	0	0	refactor	The sidebar is shared. The Ins
 T004	numbers	Done	C4	SF-67	Tables and Slides	2	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Formula bar
 T005	numbers	Done	B1	SF-05	Shell	12	2	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-136 B-152 B-165	Inspector
 T006	numbers	Done	B1	SF-05	Shell	2	1	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-136 B-152 B-165	Sheets pane (sidebar)
-T007	numbers	Done	C4	SF-46	Table	2	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Styles pane (sidebar)
+T007	numbers	Done	C4	SF-46	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Styles pane (sidebar)
 T008	numbers	Done	C4	SF-53	Table	4	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Instant calculations
 T010	numbers	Done	C4	SF-54	Table	5	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Function Browser
 T011	numbers	Done	C2	SF-28	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media Browser 🌐💲 (in 15)
@@ -212,7 +212,7 @@ T037	numbers	Done	C1	SF-13	Documents	1	0	0	0	refactor	The three apps give their 
 T038	numbers	Partial	T1	SF-62	Tables	7	2	0	6	adjust	Differ or are absent: NS-0081 Sheet; NS-1391 Add a new sheet.	B-136	Several sheets per spreadsheet
 T039	numbers	Done	done	SF-62	Tables	10	2	3	1	adjust	Differ or are absent: NS-0293 The Format sidebar shows Sheet: Sheet Name; Background Color; Tab Colo; NS-1159 The tab of the sheet: Cut Sheet, Copy Sheet, Paste Sheet.	B-136	Rename, duplicate, delete, reorder sheets
 T050	numbers	Done	done	SF-62	Tables	0	1	0	0	adjust	Differ or are absent: NS-1104 The circle at the top left corner selects and moves the table.	B-136	Several free tables on a sheet
-T051	numbers	Done	C4	SF-46	Table	8	0	0	0	review	The inventory asks for a second look: the target changed.	-	Insert table
+T051	numbers	Done	C4	SF-46	Table	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Insert table
 T053	numbers	Done	C4	SF-46	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Create a table from cells
 T054	numbers	Done	C4	SF-46	Table	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Header and footer rows and columns
 T055	numbers	Done	C4	SF-46	Table	6	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Freeze headers
@@ -242,7 +242,7 @@ T082	numbers	Done	C4	SF-46	Table	1	0	0	0	reusable	Every row of the survey that c
 T083	numbers	Done	C4	SF-46	Table	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Wrap text in the cell
 T084	numbers	Done	C4	SF-51	Table	16	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Automatic, number, currency, percentage, date and time, duration, fraction, scientific and text formats
 T085	numbers	Done	C4	SF-51	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Numeral system (bases 2 to 36, two's complement)
-T086	numbers	Done	C4	SF-51	Table	16	0	0	0	review	The inventory asks for a second look: the target changed.	-	Custom formats
+T086	numbers	Done	C4	SF-51	Table	16	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Custom formats
 T087	numbers	Done	C4	SF-51	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Full list of currencies
 T088	numbers	Done	C4	SF-51	Table	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Checkbox, slider, stepper, pop-up menu
 T089	numbers	Done	C4	SF-51	Table	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Star rating
@@ -410,11 +410,11 @@ S118	keynote	Done	C2	SF-28	Canvas	3	0	0	0	reusable	Every row of the survey that 
 S121	keynote	Done	C2	SF-28	Canvas	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media formats
 S122	keynote	Done	C4	SF-46	Table	5	0	1	0	review	Not run on screen: KS-1396 A table pasted from Pages or Numbers becomes a table of Keynote, and c.	B-161	Insert table
 S123	keynote	Done	C4	SF-48	Table	77	1	1	0	adjust	Differ or are absent: KS-1263 Select the table name.	B-136 B-161	Rows, columns, headers, footer
-S124	keynote	Done	C4	SF-47	Table	6	0	0	0	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Merge and split cells
-S125	keynote	Done	C4	SF-51	Table	15	0	0	0	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Cell formats
+S124	keynote	Done	C4	SF-47	Table	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Merge and split cells
+S125	keynote	Done	C4	SF-51	Table	15	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Cell formats
 S126	keynote	Done	C4	SF-53	Table	18	0	1	0	review	Not run on screen: KS-0406 The formula editor of a cell and the Functions browser.	B-161	Formulas and functions 🌐 (in 15)
-S127	keynote	Done	C4	SF-52	Table	9	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Conditional highlighting, sort, fill
-S128	keynote	Done	C4	SF-46	Table	6	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Table title, lock table, bidi direction
+S127	keynote	Done	C4	SF-52	Table	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Conditional highlighting, sort, fill
+S128	keynote	Done	C4	SF-46	Table	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Table title, lock table, bidi direction
 S129	keynote	Done	C5	SF-55	Chart	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Types
 S130	keynote	Done	C5	SF-55	Chart	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Interactive chart
 S131	keynote	Done	C5	SF-57	Chart	13	0	0	1	review	The inventory asks for a second look: the window changes (D-008).	-	Data

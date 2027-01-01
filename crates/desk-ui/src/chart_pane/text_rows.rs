@@ -117,7 +117,7 @@ pub(super) fn chart_font(controls: &Rc<Controls>) -> rows::Group {
     font(controls, &group, &part);
     let reset = gtk::Button::builder()
         .label(tr("Use Chart Font"))
-        .margin_top(6)
+        .margin_top(12)
         .build();
     let own = chosen.clone();
     let clear = controls.changes(NAME, move |chart, ()| chart.clear_text(own.get()));

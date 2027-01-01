@@ -103,7 +103,7 @@ impl ChartType {
     }
 
     /// The types of a form.
-    fn all(form: Form) -> impl Iterator<Item = Self> {
+    pub(crate) fn all(form: Form) -> impl Iterator<Item = Self> {
         let types = KINDS
             .iter()
             .map(move |(kind, ..)| Self { kind: *kind, form });
@@ -224,8 +224,11 @@ impl ChartType {
         let look = look.clone();
         let list = OnceCell::new();
         move |_, cr, width, height| {
+            // Laid out at one size, since the margins of a chart do not shrink
+            // with it.
+            let (full, tall) = (f64::from(SIZE.0), f64::from(SIZE.1));
             let list = list.get_or_init(|| {
-                let (width, height) = (f64::from(width) * SCALE, f64::from(height) * SCALE);
+                let (width, height) = (full * SCALE, tall * SCALE);
                 let chart = self.example(&look);
                 let no_text = |_: &str, _: f32| 0.0;
                 let locale = Locale::default();
@@ -241,8 +244,9 @@ impl ChartType {
             });
             let (width, height) = (f64::from(width), f64::from(height));
             cr.translate(width / 2.0, height / 2.0);
-            cr.scale(zoom / SCALE, zoom / SCALE);
-            cr.translate(-width / 2.0 * SCALE, -height / 2.0 * SCALE);
+            let zoom = zoom * (width / full).min(height / tall) / SCALE;
+            cr.scale(zoom, zoom);
+            cr.translate(-full / 2.0 * SCALE, -tall / 2.0 * SCALE);
             crate::ready::paint(cr, list);
         }
     }

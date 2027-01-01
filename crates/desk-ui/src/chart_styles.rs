@@ -21,8 +21,8 @@ use crate::i18n::{n_, tr};
 use crate::object_styles_pane::{Sampled, Samples, StylePicker, head, said_of, style_name};
 use crate::rows;
 
-/// The size of a sample of a style, in pixels.
-const SIZE: (i32, i32) = (74, 46);
+/// The size of the chart of a sample, in pixels, without the paper around it.
+const SIZE: (i32, i32) = (62, 36);
 
 /// A chart style, with the type of chart that its sample is.
 #[derive(Clone, PartialEq)]
@@ -43,8 +43,10 @@ impl Sampled for Sample {
 
     fn button(&self) -> gtk::ToggleButton {
         let name = style_name(&self.style.name);
+        let picture = self.of.picture(&self.style.look, SIZE);
+        picture.add_css_class("desk-chart-sample");
         let button = gtk::ToggleButton::builder()
-            .child(&self.of.picture(&self.style.look, SIZE))
+            .child(&picture)
             .tooltip_text(&name)
             .css_classes(["flat", "desk-fill"])
             .build();

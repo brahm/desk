@@ -848,6 +848,7 @@ fn load_css() {
          .desk-shapes > row { padding: 0; background: none; }\n\
          .desk-guesses > row:selected { background: none; color: inherit; }\n\
          .desk-rule-look { border-radius: 6px; }\n\
+         .desk-chart-sample { background: white; border-radius: 6px; padding: 5px 6px; }\n\
          .desk-chart-name { min-height: 0; padding-top: 4px; padding-bottom: 4px; \
          background-color: var(--popover-bg-color); color: var(--popover-fg-color); }\n\
          .desk-chart-data { border-radius: 999px; padding: 2px 12px; min-height: 0; \

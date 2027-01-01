@@ -603,6 +603,13 @@ impl ComboRow {
         &self.dropdown
     }
 
+    /// Lets the button show names of up to so many letters whole, in a row
+    /// whose title is short.
+    pub fn set_name_chars(&self, chars: i32) {
+        self.dropdown
+            .set_factory(Some(&crate::formatting::label_factory(Some(chars))));
+    }
+
     /// Lists some names. A list that has them stays as it is: a new one would
     /// tell of another choice, and a row that fills its list when a choice is
     /// made would never end.

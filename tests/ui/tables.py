@@ -380,7 +380,7 @@ def main():
         press("Return")
         wait_for("the value of the formula", lambda: selected(app, "Sheet 1") == "Table 1, B2: 60")
         wait_for("the formula in the bar", lambda: typed_in_bar() == "=B1×2")
-        check("the formula bar shows and takes the content of the cell (T103)", True)
+        check("the formula bar shows and takes the content of the cell (T004, T103)", True)
         type_text("=1+")
         wait_for("the editor again", lambda: showing_named(app, "Formula Editor"))
         # A long formula takes more lines (T103 AC-2).

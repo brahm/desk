@@ -133,16 +133,8 @@ impl ChartGroups {
         let legend = switch(n_("Legend"));
         // The shapes of Pages 15.4 (W141, W142).
         let share_x = switch(n_("Share X Values"));
-        let edit = gtk::Button::builder()
-            .label(tr("Edit Data"))
-            .action_name("win.edit-chart-data")
-            .valign(gtk::Align::Center)
-            .build();
-        let data = rows::ActionRow::builder()
-            .title(tr("Chart Data"))
-            .activatable_widget(&edit)
-            .build();
-        data.add_suffix(&edit);
+        let data = rows::command(&tr("Chart Data"), &tr("Edit Data"));
+        data.set_action_name(Some("win.edit-chart-data"));
         let chart = rows::Group::builder().title(tr("Chart")).build();
         chart.add(&chart_tab::chart_type(&controls_of));
         chart.add(&data);

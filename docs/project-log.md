@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Give Chart Type to charts selected with other objects, and close B-123 (T121) (#727)
+
+##### What this changes
+
+Search Commands has Chart Type, and the rows of the charts in the inventory are done.
+
+- Pages has Chart Type on when a chart is selected with a table or an image. Search Commands now has it with the 26 types. It changes each chart of the selection that is not locked, in one step.
+- The rows of the surveys of Pages, Numbers and Keynote about the charts name their tests.
+
+##### Inventory rows and decisions
+
+- T121, T122, T124, T126, T128, T131 and S132 are done, and B-123 is closed.
+- B-363 is new: what Reduce File Size does to the pictures that fill a shape, a cell, a chart or a style. It is of every kind of fill, and waits for a reading on the Mac.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A test changes a chart into another type with a text box selected too, in the window of each app, and undoes it in one step.
+- The test that compares the state of the menus with that read in Pages covers the five rows of Chart Type.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. A command is added, and no other changes.
+
+##### Left undone
+
+- B-363 goes to phase W7.
+
+##### Records updated
+
+- The specification, the inventory, the surveys, the shared functions, the backlog and the 39 translations.
+
 #### Turn a chart in 3D on the page, and draw each angle (T129, S134, PS-1549) (#726)
 
 ##### What this changes
