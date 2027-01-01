@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Keep the whole look of a chart in its styles (T127, S133, W080, NS-1729) (#723)
+
+##### What this changes
+
+A chart style keeps the whole look of a chart, and has a name.
+
+- A new document has twelve styles, on two pages of samples. Each sample is a chart of the type of the selected one.
+- The first row of the group has the name of the style of the chart. An asterisk says that the chart looks otherwise.
+- Its menu has the commands of the other styles: Copy and Paste Style, Apply, Redefine, Create Style, Create Style from Image and Delete Style. Each sample has the last ones too.
+- Create Style asks whether the style takes the looks of all the series or only of those shown.
+- A sample moves with a drag, or with Alt and an arrow.
+- The file keeps the names, the looks and their pictures. Files of an older Desk open with their styles.
+
+##### Inventory rows and decisions
+
+- T127 and S133 are Done. The note of W080 changed.
+- KXVI-58 of the matrix, and eight rows of the surveys.
+- D-271 is new. B-298 is closed.
+
+##### Decisions assumed
+
+- D-271: what a style keeps, the names of the twelve styles, and that the charts of a style do not change with it.
+
+##### How it was tested
+
+- Three tests of the look on each of the 14 kinds of chart, and tests of the styles in the document and in the file.
+- Four widget tests run on a page, a sheet and a slide, and one runs in the window of each app.
+- The styles were seen in the real Desk Tables and Desk Writer.
+- The unit and widget tests, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass. So do all the UI test files, run for the first time on the top of the whole stack.
+- A test that hung before the fix gives a style a name without a number twice, as a translation could. The tests of the styles in desk-model and its clippy ran again after the fix.
+
+##### Risk of merging
+
+- Low. A chart style of an older file has only fills and a text, so it gives a chart the rest of the look of a new one.
+
+##### Left undone
+
+- Reduce File Size does not see the pictures of charts and of chart styles, as those of the other fills. A later part of this phase gives it a row of the backlog.
+
+##### Records updated
+
+- The decisions, the specification, the inventory, the matrix, the surveys, the backlog, the page of the extensions of ODF, the plan of the phase and the 39 translations.
+
 #### Write the cells and the place of a series in the Inspector (T117, NGRF-07) (#722)
 
 ##### What this changes
