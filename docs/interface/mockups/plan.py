@@ -711,7 +711,8 @@ def inspector_width(app, level, context):
     """332 px for text in Writer, 372 px with the tabs of an object and in
     Slides, and 404 px when the names of three levels or four tabs need it
     (D-065)."""
-    if app == 'tables' or context in ('table', 'chart') or (app == 'writer' and level == DOCUMENT):
+    four = context == 'table' or context == 'chart' and len(charts.tabs()) > 3
+    if app == 'tables' and context != 'chart' or four or (app == 'writer' and level == DOCUMENT):
         return 404
     if app == 'slides' or level == DOCUMENT or context != 'text':
         return proposals.WIDE_W
