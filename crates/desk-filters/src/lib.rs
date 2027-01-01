@@ -24,6 +24,7 @@ mod iwork;
 mod merge;
 mod numbers;
 pub mod odt;
+mod office;
 pub mod pages;
 mod paths;
 pub mod picture;

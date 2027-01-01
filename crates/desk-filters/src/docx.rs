@@ -22,13 +22,15 @@ use desk_model::{
     Alignment, Anchor, Baseline, BorderStyle, Capitalization, ChangeKind, CharAttrs, CharFormat,
     Direction, Document, Field, FontWeight, LabelFollow, Length, LineColor, LineSpacing, LineStyle,
     ListLabel, ListLevel, MarginField, MarginKind, MarginPages, MarginPlace, NodeId, NoteFormat,
-    NoteKind, NoteNumbering, NumberFormat, ObjectKind, ParaAttrs, ParaFormat, Paragraph,
-    PictureFormat, Rgba, Run, SectionStart, Start, Style, StyleId, TabAlignment, TabLeader, Wrap,
+    NoteKind, NoteNumbering, NumberFormat, ObjectKind, ParaAttrs, ParaFormat, Paragraph, Rgba, Run,
+    SectionStart, Start, Style, StyleId, TabAlignment, TabLeader, Wrap,
 };
 use desk_ooxml as w;
 
 use crate::FilterError;
 use crate::numbers;
+use crate::office::units::{emu, rgb};
+use crate::office::{pictures, shapes};
 
 /// What the caller gives that the model alone does not: pictures of
 /// objects as they look, and where the pages start.
@@ -75,15 +77,6 @@ fn twips(length: Length) -> i32 {
 
 fn utwips(length: Length) -> u32 {
     twips(length).max(0) as u32
-}
-
-/// Points as EMU, of which a point has 12 700.
-fn emu(length: Length) -> i64 {
-    (length.to_pt() * 12_700.0).round() as i64
-}
-
-fn rgb(color: Rgba) -> w::Rgb {
-    w::Rgb(color.r, color.g, color.b)
 }
 
 /// The switch of a field that writes its number as `format` does.
@@ -495,184 +488,6 @@ impl<'a> Exporter<'a> {
         props
     }
 
-    fn media(&mut self, data: Vec<u8>, jpeg: bool) -> usize {
-        let (extension, content_type) = if jpeg {
-            ("jpeg", "image/jpeg")
-        } else {
-            ("png", "image/png")
-        };
-        if let Some(at) = self
-            .out
-            .media
-            .iter()
-            .position(|m| m.data == data && m.extension == extension)
-        {
-            return at;
-        }
-        self.out.media.push(w::Media {
-            extension,
-            content_type,
-            data,
-        });
-        self.out.media.len() - 1
-    }
-
-    /// The picture of an object, as it is when Word can show it so, or
-    /// as the caller draws it.
-    fn object_media(&mut self, object: &desk_model::Object) -> Option<usize> {
-        let plain = object.picture.is_plain()
-            && object.style.stroke.is_none()
-            && object.style.shadow.is_none()
-            && object.style.frame.is_none()
-            && object.style.opacity == 100
-            && object.rotation == 0
-            && !object.flip_horizontal
-            && !object.flip_vertical;
-        let own = match &object.kind {
-            ObjectKind::Image(picture) => match picture.format() {
-                PictureFormat::Png => Some((picture.data().to_vec(), false)),
-                PictureFormat::Jpeg => Some((picture.data().to_vec(), true)),
-                _ => None,
-            },
-            _ => None,
-        };
-        if plain && let Some((data, jpeg)) = own {
-            return Some(self.media(data, jpeg));
-        }
-        if let Some(png) = (self.extras.picture)(object.id) {
-            return Some(self.media(png, false));
-        }
-        own.map(|(data, jpeg)| self.media(data, jpeg))
-    }
-
-    /// An object as a shape or a text box of Word, when Word can show it
-    /// so: a shape it has, filled with a color or not, with a solid
-    /// outline or none, no effects, and text in one column with no
-    /// objects in it (W172). Others go as pictures, which show them as
-    /// they are: arrows and callouts too, whose heads and tails Word draws
-    /// otherwise.
-    fn word_shape(&mut self, object: &desk_model::Object) -> Option<w::Shape> {
-        use desk_model::{Fill, LineEnd, Shape, VerticalAlignment};
-        let style = &object.style;
-        if style.shadow.is_some()
-            || style.reflection.is_some()
-            || style.frame.is_some()
-            || style.opacity != 100
-        {
-            return None;
-        }
-        let fill = match &style.fill {
-            None => None,
-            Some(Fill::Color(c)) if c.a == 255 => Some(rgb(*c)),
-            Some(_) => return None,
-        };
-        let line = match &style.stroke {
-            None => None,
-            Some(s)
-                if s.style == BorderStyle::Solid
-                    && s.start == LineEnd::None
-                    && s.end == LineEnd::None
-                    && s.color.a == 255 =>
-            {
-                Some((rgb(s.color), emu(s.width)))
-            }
-            Some(_) => return None,
-        };
-        let mut flip_vertical = object.flip_vertical;
-        let mut adjust = Vec::new();
-        let size = object.frame.width.to_pt().min(object.frame.height.to_pt());
-        let (geometry, text_box, text) = match &object.kind {
-            ObjectKind::TextBox(text) => ("rect", true, Some(text)),
-            ObjectKind::Shape(shape) => {
-                let geometry = match shape {
-                    Shape::Rectangle => "rect",
-                    Shape::RoundedRectangle { radius } => {
-                        // The corners, in parts of 100 000 of the shorter
-                        // side.
-                        let part = if size > 0.0 {
-                            (radius.to_pt() / size * 100_000.0).round() as i64
-                        } else {
-                            0
-                        };
-                        adjust.push(("adj".to_owned(), part.clamp(0, 50_000)));
-                        "roundRect"
-                    }
-                    Shape::Ellipse => "ellipse",
-                    Shape::Line { rising } => {
-                        flip_vertical ^= *rising;
-                        "line"
-                    }
-                    Shape::Star { points, inner } => {
-                        // The inner radius, in parts of 50 000 of the
-                        // outer.
-                        adjust.push(("adj".to_owned(), i64::from(*inner).clamp(0, 10_000) * 5));
-                        match points {
-                            4 => "star4",
-                            5 => "star5",
-                            6 => "star6",
-                            8 => "star8",
-                            12 => "star12",
-                            24 => "star24",
-                            _ => return None,
-                        }
-                    }
-                    Shape::RegularPolygon { sides: 5 } => "pentagon",
-                    Shape::RegularPolygon { sides: 6 } => "hexagon",
-                    Shape::RegularPolygon { sides: 8 } => "octagon",
-                    shape if *shape == Shape::triangle() => "triangle",
-                    _ => return None,
-                };
-                if geometry == "line" && object.text.is_some() {
-                    return None;
-                }
-                (geometry, false, object.text.as_ref())
-            }
-            _ => return None,
-        };
-        // Text in columns or going on in another box, or with objects in
-        // it, which a shape of Word does not hold as Desk has them.
-        if let Some(text) = text
-            && (text.columns.count > 1
-                || text.next.is_some()
-                || text.thread
-                || text.paragraphs.iter().any(|p| {
-                    p.runs()
-                        .any(|r| matches!(r.attrs.field, Some(Some(Field::ObjectMark { .. }))))
-                }))
-        {
-            return None;
-        }
-        let mut blocks = Vec::new();
-        if let Some(text) = text {
-            let mut open = Open::default();
-            for paragraph in text.paragraphs.iter() {
-                let (p, _) = self.paragraph(paragraph, Story::Shape, &mut open);
-                blocks.push(w::Block::Paragraph(p));
-            }
-            self.close_open(&mut open, &mut blocks);
-        }
-        let inset = text.map_or(0, |t| emu(t.inset));
-        Some(w::Shape {
-            geometry: geometry.to_owned(),
-            adjust,
-            text_box,
-            fill,
-            line,
-            // Desk turns counterclockwise in hundredths of a degree.
-            rotation: (-i64::from(object.rotation) * 600).rem_euclid(21_600_000),
-            flip_horizontal: object.flip_horizontal,
-            flip_vertical,
-            insets: (inset, inset, inset, inset),
-            anchor: match text.map(|t| t.vertical) {
-                Some(VerticalAlignment::Middle) => w::TextAnchor::Middle,
-                Some(VerticalAlignment::Bottom) => w::TextAnchor::Bottom,
-                _ => w::TextAnchor::Top,
-            },
-            vertical: text.is_some_and(|t| t.top_to_bottom),
-            text: blocks,
-        })
-    }
-
     /// Where in the text of its paragraph an object that is pinned past
     /// the start of it goes: before the last character of the line of its
     /// pin, for Word to take that line (B-313).
@@ -692,12 +507,22 @@ impl<'a> Exporter<'a> {
             return;
         };
         let object = object.clone();
-        let content = match self.word_shape(&object) {
-            Some(shape) => w::DrawingContent::Shape(Box::new(shape)),
-            None => match self.object_media(&object) {
-                Some(media) => w::DrawingContent::Picture(media),
-                None => return,
-            },
+        let content = if let Some((mut shape, text)) = shapes::write(&object) {
+            if let Some(text) = text {
+                let mut open = Open::default();
+                for paragraph in text.paragraphs.iter() {
+                    let (p, _) = self.paragraph(paragraph, Story::Shape, &mut open);
+                    shape.text.push(w::Block::Paragraph(p));
+                }
+                self.close_open(&mut open, &mut shape.text);
+            }
+            w::DrawingContent::Shape(Box::new(shape))
+        } else {
+            let drawn = || (self.extras.picture)(object.id);
+            let Some((data, jpeg)) = pictures::of_object(&object, drawn) else {
+                return;
+            };
+            w::DrawingContent::Picture(pictures::put(&mut self.out.media, data, jpeg))
         };
         let size = (emu(object.frame.width), emu(object.frame.height));
         let placement = if inline {

@@ -121,9 +121,8 @@ do not yet share the window.
   keeps whole copies of the workbook, outside `desk-model`.
 - The text editor is made from the paged view, so it does not work in a
   cell of a sheet.
-- The filters convert the objects and the tables of Microsoft Office
-  inside the modules of the documents of Word (`docx.rs` and
-  `docx_read.rs`). Those of ODF and of iWork have modules of their own.
+- The filters convert the objects of ODF, of iWork and of Microsoft Office
+  in modules that the three apps use (`odt/objects`, `iwork` and `office`).
 - Already shared and right: the frame of tabs, the navigation sidebar,
   Search Commands, and the object panes, which keep nothing of the page.
 
