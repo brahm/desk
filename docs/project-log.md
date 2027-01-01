@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Share the bytes of a picture with the file, and save captured pages fast (#740)
+
+##### What this changes
+
+A picture was copied when its file was read and again at each save. The package, the document and the exports to Word and EPUB now share the same bytes.
+
+Each captured page was written from a copy of the whole document, whose text was then deleted. The copy starts empty now, and saving takes the time that the captured pages ask for.
+
+A page captured with tracked changes showed the deleted text as normal text, once inserted from a file. Captured pages keep the text with the changes accepted, and no comment. This holds for the files of older versions too.
+
+##### Inventory rows and decisions
+
+- B-210 closes.
+- EST-20 has two more tests.
+
+##### Decisions assumed
+
+- D-275: captured pages have no tracked change and no comment.
+
+##### How it was tested
+
+- A test checks that the document and the package have the same bytes in memory.
+- A test saves 3,000 paragraphs with 20 captured pages, against 100 paragraphs.
+- Tests capture pages with a deletion and a comment, and read a file of an older version.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. Who captured pages to keep their changes no longer finds them there.
+
+##### Left undone
+
+- What Pages does with changes in captured pages was not read on the Mac. The point is in the list of readings.
+
+##### Records updated
+
+- docs/odf-extensions.md, D-275 and the backlog.
+
 #### Open Word files of many parts in time in proportion (#739)
 
 ##### What this changes
