@@ -5,6 +5,7 @@
 //! again.
 
 use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
 
 use desk_model::{
     Document, LIST_LEVELS, LabelFollow, Length, ListLabel, ListLevel, ListStyle, ParaAttrs,
@@ -166,7 +167,7 @@ impl ListOverrides {
         &mut self,
         style: &ListStyle,
         names: &HashMap<StyleId, String>,
-        pictures: &mut Vec<(String, Vec<u8>)>,
+        pictures: &mut Vec<(String, Arc<[u8]>)>,
     ) -> String {
         let Some(copies) = &self.copies else {
             return names[&style.id].clone();
@@ -187,8 +188,8 @@ impl ListOverrides {
         &mut self,
         styles: &desk_model::Styles,
         item: &desk_model::ListItem,
-        own: Option<std::sync::Arc<ListLevel>>,
-        pictures: &mut Vec<(String, Vec<u8>)>,
+        own: Option<Arc<ListLevel>>,
+        pictures: &mut Vec<(String, Arc<[u8]>)>,
     ) -> Option<String> {
         let own = own?;
         let style = styles.list(item.style)?;
@@ -210,7 +211,7 @@ impl ListOverrides {
     pub(super) fn add(
         &mut self,
         style: &ListStyle,
-        pictures: &mut Vec<(String, Vec<u8>)>,
+        pictures: &mut Vec<(String, Arc<[u8]>)>,
     ) -> String {
         let name = format!("{}{}", self.prefix, self.styles.len() + 1);
         let mut written = odf_list_style(style, name.clone(), pictures);
@@ -261,7 +262,7 @@ impl<'a> StoryLists<'a> {
         paragraph: &Paragraph,
         names: &HashMap<StyleId, String>,
         overrides: &mut ListOverrides,
-        pictures: &mut Vec<(String, Vec<u8>)>,
+        pictures: &mut Vec<(String, Arc<[u8]>)>,
     ) -> Option<odf::ListMember> {
         let item = self.items.next().flatten();
         let first = self.previous != item.as_ref().map(|item| item.style);
@@ -297,7 +298,7 @@ pub(super) fn list_style_name(own: &ParaAttrs, names: &HashMap<StyleId, String>)
 pub(super) fn odf_list_style(
     style: &ListStyle,
     name: String,
-    pictures: &mut Vec<(String, Vec<u8>)>,
+    pictures: &mut Vec<(String, Arc<[u8]>)>,
 ) -> odf::ListStyle {
     let display_name = (name != *style.name).then(|| style.name.to_string());
     let levels = style
@@ -318,18 +319,12 @@ pub(super) fn odf_list_style(
             let label = match &level.label {
                 ListLabel::None => number("", "", "", false),
                 ListLabel::Image(picture) => {
-                    let href = match pictures.iter().find(|(_, b)| b == picture.data()) {
-                        Some((href, _)) => href.clone(),
-                        None => {
-                            let href = format!(
-                                "Pictures/bullet{}.{}",
-                                pictures.len() + 1,
-                                picture.format().extension()
-                            );
-                            pictures.push((href.clone(), picture.data().to_vec()));
-                            href
-                        }
-                    };
+                    let href = crate::picture::put(
+                        pictures,
+                        "Pictures/bullet",
+                        picture.format().extension(),
+                        picture.shared_data(),
+                    );
                     let height = f64::from(level.size) / 100.0 * LABEL_FIXED_BASE;
                     odf::ListLabel::Image {
                         href,

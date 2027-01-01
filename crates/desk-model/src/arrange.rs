@@ -10,6 +10,7 @@
 //! them on the paragraph that starts them. When a section becomes the
 //! first, or stops being it, its settings move between the two.
 
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::ops::Range;
 use std::sync::Arc;
@@ -199,7 +200,54 @@ pub struct CapturedPages {
     pub pages: SectionsClip,
 }
 
+impl CapturedPages {
+    /// A document of their own, titled with their name, as a file keeps
+    /// them: the styles, the page and the settings of the `source` they were
+    /// captured in, an empty first section, then theirs. `pages` finds the
+    /// pages of its sections, for the objects on them.
+    pub fn document(&self, source: &Document, pages: SectionPages) -> Result<Document, ModelError> {
+        let mut document = source.clone();
+        let style = document.styles().default_paragraph();
+        let first = Paragraph::new(document.new_id(), style);
+        let flow = document.flow_mut()?;
+        *flow = crate::PagedFlow {
+            page: flow.page,
+            body: crate::TextFlow::new(first),
+            margins: Default::default(),
+            section_margins: Default::default(),
+            backgrounds: Default::default(),
+            captures: Default::default(),
+            page_templates: Default::default(),
+            notes: Default::default(),
+            comments: Default::default(),
+            changes: Default::default(),
+            objects: Default::default(),
+        };
+        document.apply(Op::SetMetadata {
+            metadata: crate::Metadata {
+                title: self.name.to_string(),
+                ..source.metadata().clone()
+            },
+        })?;
+        document.transact("Capture Pages", |edit| {
+            edit.know_pages(pages);
+            edit.paste_sections(1, &self.pages).map(drop)
+        })?;
+        Ok(document)
+    }
+}
+
 impl Document {
+    /// The document that pages are captured from: a copy as final when it
+    /// has tracked changes or comments, as those stay with the text they
+    /// are on.
+    pub fn to_capture(&self) -> Result<Cow<'_, Document>, ModelError> {
+        if self.changes().iter().next().is_none() && self.comments().iter().next().is_none() {
+            return Ok(Cow::Borrowed(self));
+        }
+        self.final_copy().map(Cow::Owned)
+    }
+
     /// The paragraphs of the body that each section holds, by index.
     pub fn section_ranges(&self) -> Vec<Range<usize>> {
         let body = self.body();
@@ -497,8 +545,13 @@ impl Edit {
 
     /// The section of each page; none when no one said how to find them.
     pub(crate) fn section_pages(&self) -> Vec<usize> {
+        self.section_pages_of(self.document())
+    }
+
+    /// The section of each page of a copy of the document.
+    pub(crate) fn section_pages_of(&self, document: &Document) -> Vec<usize> {
         match self.pages {
-            Some(pages) if self.document().has_objects_on_pages() => pages(self.document()),
+            Some(pages) if document.has_objects_on_pages() => pages(document),
             _ => Vec::new(),
         }
     }
@@ -1132,5 +1185,62 @@ mod tests {
         let same = clip.restyled(&|id| id);
         assert_eq!(same, clip);
         assert!(clip.first_paragraphs().all(|p| p.style() == style));
+    }
+
+    /// EST-20, D-275: the pages captured have no tracked change and no
+    /// comment, which stay with the text they are on.
+    #[test]
+    fn est_20_pages_captured_leave_changes_and_comments_out() {
+        let mut document = three();
+        document
+            .transact("Set up", |edit| {
+                let second = edit.document().body().get(1).unwrap().id();
+                let at = edit.insert_text(Position::new(second, 1), " and gone")?;
+                let comment = crate::Comment {
+                    id: edit.new_id(),
+                    author: "Ana".into(),
+                    date: None,
+                    text: "A comment".into(),
+                    replies: [].into(),
+                    surface: None,
+                };
+                edit.add_comment(Position::new(second, 0), at, comment)?;
+                edit.set_text_settings(crate::TextSettings {
+                    tracking: crate::Tracking::On,
+                    ..edit.document().text_settings().clone()
+                })
+            })
+            .unwrap();
+        let mut editor = crate::Editor::new(document);
+        editor
+            .edit("Delete", |edit| {
+                // The end of the second section, then all of the third.
+                let body = edit.document().body();
+                let (second, third) = (body.get(1).unwrap().id(), body.get(2).unwrap().id());
+                edit.delete(Position::new(second, 1), Position::new(third, 1))?;
+                edit.capture_pages("Second", &[1])?;
+                // The section that the deletion takes has no pages to capture.
+                edit.capture_pages("Third", &[2])
+            })
+            .unwrap();
+        let mut document = editor.into_document();
+        assert_eq!(document.captured_pages().len(), 1);
+        assert_eq!(document.changes().iter().count(), 1);
+        document
+            .transact("Insert", |edit| {
+                edit.insert_captured_pages("Second", 3).map(drop)
+            })
+            .unwrap();
+        assert_eq!(texts(&document), ["A", "B and gone", "C", "B"]);
+        let inserted = document.body().get(3).unwrap();
+        let marked = |run: &Run| run.attrs.change.is_some() || run.attrs.comments.is_some();
+        assert!(!inserted.runs().any(marked));
+        // In a file, they are a document of their own, with an empty first
+        // section and nothing else of the one they were captured in.
+        let captured = &document.captured_pages()[0];
+        let alone = captured.document(&document, |_| Vec::new()).unwrap();
+        assert_eq!(texts(&alone), ["", "B"]);
+        assert_eq!(alone.metadata().title, "Second");
+        assert!(alone.changes().iter().next().is_none());
     }
 }

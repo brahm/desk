@@ -6,6 +6,7 @@
 //! image bullets in, and GIF, converted to PNG.
 
 use std::io::Cursor;
+use std::sync::Arc;
 
 use desk_model::Picture;
 
@@ -123,6 +124,23 @@ pub(crate) fn note_stands_for(path: &str, picture: &Picture) {
     });
 }
 
+/// The path of a file among those of a package, added when it is not
+/// there: `start`, its number and its extension.
+pub(crate) fn put(
+    files: &mut Vec<(String, Arc<[u8]>)>,
+    start: &str,
+    extension: &str,
+    data: Arc<[u8]>,
+) -> String {
+    // Two that share their bytes are equal without a look at them.
+    if let Some((path, _)) = files.iter().find(|(_, known)| *known == data) {
+        return path.clone();
+    }
+    let path = format!("{start}{}.{extension}", files.len() + 1);
+    files.push((path.clone(), data));
+    path
+}
+
 /// Whether these bytes start as a picture, a movie or a sound of a format
 /// that Desk opens on this computer.
 pub(crate) fn is_known(bytes: &[u8]) -> bool {
@@ -140,12 +158,12 @@ pub(crate) fn is_known(bytes: &[u8]) -> bool {
 
 /// The picture at `path` of a package, from its `bytes`, scaled as
 /// [`picture_within`] scales it; read once while a [`ReadOnce`] lives.
-pub(crate) fn picture_of(path: &str, bytes: &[u8], max_side: u32) -> Option<Picture> {
+pub(crate) fn picture_of(path: &str, bytes: &Arc<[u8]>, max_side: u32) -> Option<Picture> {
     let key = (path.to_owned(), max_side);
     if let Some(known) = READ.with(|read| read.borrow().as_ref()?.get(&key).cloned()) {
         return known;
     }
-    let picture = picture_within(bytes, max_side);
+    let picture = picture_within(Arc::clone(bytes), max_side);
     READ.with(|read| {
         if let Some(read) = read.borrow_mut().as_mut() {
             read.insert(key, picture.clone());
@@ -156,7 +174,7 @@ pub(crate) fn picture_of(path: &str, bytes: &[u8], max_side: u32) -> Option<Pict
 
 /// A picture from the bytes of a PNG or TIFF file, or `None` when they are
 /// neither or cannot be read.
-pub fn picture(bytes: &[u8]) -> Option<Picture> {
+pub fn picture(bytes: impl Into<Arc<[u8]>>) -> Option<Picture> {
     picture_within(bytes, MAX_SIDE)
 }
 
@@ -168,27 +186,29 @@ pub fn scaled_when_read(bytes: &[u8]) -> bool {
 
 /// A picture from the bytes of a PNG, JPEG, PDF, SVG, HEIC, TIFF or GIF
 /// file, a TIFF or GIF one scaled down to fit `max_side`, or `None` when
-/// they are none of those or cannot be read.
-pub fn picture_within(bytes: &[u8], max_side: u32) -> Option<Picture> {
-    if let Some(picture) = Picture::from_png(bytes.to_vec()) {
+/// they are none of those or cannot be read. One kept as it is shares the
+/// bytes given.
+pub fn picture_within(bytes: impl Into<Arc<[u8]>>, max_side: u32) -> Option<Picture> {
+    let bytes = bytes.into();
+    if let Some(picture) = Picture::from_png(Arc::clone(&bytes)) {
         return Some(picture);
     }
     if bytes.starts_with(&[0xFF, 0xD8]) {
-        return Picture::from_jpeg(bytes.to_vec());
+        return Picture::from_jpeg(bytes);
     }
     if bytes.starts_with(b"%PDF-") {
         return from_pdf(bytes);
     }
     if bytes.starts_with(b"II*\0") || bytes.starts_with(b"MM\0*") {
-        return from_tiff(bytes, max_side.max(1));
+        return from_tiff(&bytes, max_side.max(1));
     }
     if bytes.starts_with(b"GIF8") {
-        return from_gif(bytes, max_side.max(1));
+        return from_gif(&bytes, max_side.max(1));
     }
-    if desk_model::is_heif(bytes) {
+    if desk_model::is_heif(&bytes) {
         return from_heic(bytes);
     }
-    if desk_model::is_svg(bytes) {
+    if desk_model::is_svg(&bytes) {
         return from_svg(bytes);
     }
     None
@@ -196,9 +216,9 @@ pub fn picture_within(bytes: &[u8], max_side: u32) -> Option<Picture> {
 
 /// An SVG file, measured by librsvg, which loads nothing from outside it
 /// (W108).
-fn from_svg(bytes: &[u8]) -> Option<Picture> {
-    let (width, height) = svg_size(bytes)?;
-    Picture::from_svg(bytes.to_vec(), width, height)
+fn from_svg(bytes: Arc<[u8]>) -> Option<Picture> {
+    let (width, height) = svg_size(&bytes)?;
+    Picture::from_svg(bytes, width, height)
 }
 
 /// The size of an SVG file in pixels of 96 to the inch: the one it
@@ -215,8 +235,8 @@ fn svg_size(bytes: &[u8]) -> Option<(f64, f64)> {
 }
 
 /// A HEIC or HEIF file, measured by libheif, with its turns (W108).
-fn from_heic(bytes: &[u8]) -> Option<Picture> {
-    let context = libheif_rs::HeifContext::read_from_bytes(bytes).ok()?;
+fn from_heic(bytes: Arc<[u8]>) -> Option<Picture> {
+    let context = libheif_rs::HeifContext::read_from_bytes(&bytes).ok()?;
     let handle = context.primary_image_handle().ok()?;
     let (width, height) = (handle.width(), handle.height());
     fits(width, height).then_some(())?;
@@ -229,7 +249,7 @@ fn from_heic(bytes: &[u8]) -> Option<Picture> {
     if decoders == 0 {
         return None;
     }
-    Picture::from_heic(bytes.to_vec(), width, height)
+    Picture::from_heic(Arc::clone(&bytes), width, height)
 }
 
 /// The largest side of the PNG that stands for an SVG or HEIC picture in
@@ -388,11 +408,11 @@ fn heic_png(bytes: &[u8]) -> Option<Picture> {
 }
 
 /// The first page of a PDF file, measured by Poppler.
-fn from_pdf(bytes: &[u8]) -> Option<Picture> {
-    let data = glib::Bytes::from(bytes);
+fn from_pdf(bytes: Arc<[u8]>) -> Option<Picture> {
+    let data = glib::Bytes::from(&*bytes);
     let document = poppler::Document::from_bytes(&data, None).ok()?;
     let (width, height) = document.page(0)?.size();
-    Picture::from_pdf(bytes.to_vec(), width, height)
+    Picture::from_pdf(bytes, width, height)
 }
 
 /// The first frame of a GIF file as 8-bit RGBA, scaled down to fit
@@ -536,18 +556,18 @@ mod tests {
 
     #[test]
     fn lst_03_tiff_pictures_become_png() {
-        let picture = picture(&tiff(4, 2)).unwrap();
+        let picture = picture(tiff(4, 2)).unwrap();
         assert_eq!((picture.width(), picture.height()), (4, 2));
         // A large one is scaled down to fit.
-        let large = picture_of(&tiff(600, 300));
+        let large = picture_of(tiff(600, 300));
         assert_eq!((large.width(), large.height()), (200, 100));
         // PNG stays as it is.
         let again = super::picture(large.data()).unwrap();
         assert_eq!(again, large);
-        assert!(super::picture(b"not a picture").is_none());
+        assert!(super::picture(&b"not a picture"[..]).is_none());
     }
 
-    fn picture_of(bytes: &[u8]) -> Picture {
+    fn picture_of(bytes: Vec<u8>) -> Picture {
         picture(bytes).unwrap()
     }
 
@@ -575,9 +595,9 @@ mod tests {
         // A few dozen bytes that declare 65535 × 65535 pixels: the
         // screen was allocated at once, and its size overflowed u32
         // (review RV, batch 1).
-        assert!(picture(&gif(65535, 65535)).is_none());
+        assert!(picture(gif(65535, 65535)).is_none());
         // A small one keeps its frame, placed on the screen.
-        let small = picture_of(&gif(3, 2));
+        let small = picture_of(gif(3, 2));
         assert_eq!((small.width(), small.height()), (3, 2));
     }
 
@@ -585,7 +605,7 @@ mod tests {
     fn a_wide_picture_scaled_by_a_large_factor_is_converted() {
         // A 70000 × 2 TIFF scaled to one pixel sums 140000 pixels, which
         // overflowed u32 when weighed by their opacity.
-        let wide = picture_within(&tiff(70000, 2), 1).unwrap();
+        let wide = picture_within(tiff(70000, 2), 1).unwrap();
         assert_eq!((wide.width(), wide.height()), (1, 1));
     }
 }

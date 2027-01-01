@@ -116,7 +116,7 @@ fn log_files(source: &odf::TextDocument, read: &crate::picture::ReadOnce, log: &
     let files: std::collections::HashMap<&str, &[u8]> = source
         .pictures
         .iter()
-        .map(|(path, bytes)| (path.as_str(), bytes.as_slice()))
+        .map(|(path, bytes)| (path.as_str(), &**bytes))
         .collect();
     let unread = read.unread().into_iter().map(|path| {
         let known = files

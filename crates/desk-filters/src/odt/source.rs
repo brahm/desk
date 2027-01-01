@@ -30,7 +30,7 @@ pub(super) struct Source<'a> {
     pub(super) gradients_by_name: HashMap<&'a str, &'a odf::Gradient>,
     pub(super) dashes_by_name: HashMap<&'a str, &'a odf::StrokeDash>,
     pub(super) fill_images_by_name: HashMap<&'a str, &'a odf::FillImage>,
-    pub(super) files: HashMap<&'a str, (&'a str, &'a [u8])>,
+    pub(super) files: HashMap<&'a str, (&'a str, &'a Arc<[u8]>)>,
     pub(super) charts_by_name: HashMap<&'a str, &'a odf::ChartDocument>,
     pub(super) formulas_by_name: HashMap<&'a str, &'a str>,
     pub(super) data_by_name: HashMap<&'a str, &'a odf::DataStyle>,
@@ -86,7 +86,7 @@ impl<'a> Source<'a> {
                 document
                     .pictures
                     .iter()
-                    .map(|(path, bytes)| (path_of(path), (path.as_str(), bytes.as_slice()))),
+                    .map(|(path, bytes)| (path_of(path), (path.as_str(), bytes))),
             ),
             charts_by_name: named(document.charts.iter().map(|(href, c)| (href.as_str(), c))),
             formulas_by_name: named(
@@ -191,7 +191,7 @@ impl<'a> Source<'a> {
 
     /// A picture, a movie, a sound or a model of the package, with its
     /// path there.
-    pub(super) fn file(&self, href: &str) -> Option<(&'a str, &'a [u8])> {
+    pub(super) fn file(&self, href: &str) -> Option<(&'a str, &'a Arc<[u8]>)> {
         self.files.get(path_of(href)).copied()
     }
 }

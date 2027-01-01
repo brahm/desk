@@ -274,65 +274,32 @@ impl<'a> Exporter<'a> {
     /// The path of a movie or a sound in the package, added when it is
     /// not there.
     fn media(&mut self, media: &Media) -> String {
-        if let Some((href, _)) = self
-            .stories
-            .pictures
-            .iter()
-            .find(|(_, b)| b == media.data())
-        {
-            return href.clone();
-        }
-        let href = format!(
-            "Media/object{}.{}",
-            self.stories.pictures.len() + 1,
-            media.format().extension()
-        );
-        self.stories
-            .pictures
-            .push((href.clone(), media.data().to_vec()));
-        href
+        crate::picture::put(
+            &mut self.stories.pictures,
+            "Media/object",
+            media.format().extension(),
+            media.shared_data(),
+        )
     }
 
     /// The path of a 3D model in the package, added when it is not there.
     fn model(&mut self, model: &Model3d) -> String {
-        if let Some((href, _)) = self
-            .stories
-            .pictures
-            .iter()
-            .find(|(_, b)| b == model.data())
-        {
-            return href.clone();
-        }
-        let href = format!(
-            "Models/object{}.{}",
-            self.stories.pictures.len() + 1,
-            model.format().extension()
-        );
-        self.stories
-            .pictures
-            .push((href.clone(), model.data().to_vec()));
-        href
+        crate::picture::put(
+            &mut self.stories.pictures,
+            "Models/object",
+            model.format().extension(),
+            model.shared_data(),
+        )
     }
 
     /// The path of a picture in the package, added when it is not there.
     pub(super) fn picture(&mut self, picture: &desk_model::Picture) -> String {
-        if let Some((href, _)) = self
-            .stories
-            .pictures
-            .iter()
-            .find(|(_, b)| b == picture.data())
-        {
-            return href.clone();
-        }
-        let href = format!(
-            "Pictures/object{}.{}",
-            self.stories.pictures.len() + 1,
-            picture.format().extension()
-        );
-        self.stories
-            .pictures
-            .push((href.clone(), picture.data().to_vec()));
-        href
+        crate::picture::put(
+            &mut self.stories.pictures,
+            "Pictures/object",
+            picture.format().extension(),
+            picture.shared_data(),
+        )
     }
 
     /// An object as an ODF drawing object, its frame moved by `dx`, as

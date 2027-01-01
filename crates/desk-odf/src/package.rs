@@ -246,7 +246,7 @@ fn read_package(
             continue;
         };
         match file_within(file, left)? {
-            Some(bytes) => document.pictures.push((href, bytes)),
+            Some(bytes) => document.pictures.push((href, bytes.into())),
             None => unread.push((href, Unread::TooLarge)),
         }
     }
@@ -522,7 +522,7 @@ fn manifest(
     media_type: &str,
     thumbnail: bool,
     settings: bool,
-    pictures: &[(String, Vec<u8>)],
+    pictures: &[(String, std::sync::Arc<[u8]>)],
     charts: &[(String, crate::chart::ChartDocument)],
     formulas: &[(String, String)],
     captures: usize,

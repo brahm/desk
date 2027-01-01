@@ -750,3 +750,41 @@ fn a_long_chain_of_answers_in_a_word_file_opens() {
         .collect();
     assert_eq!(answers, [29_999]);
 }
+
+/// B-210: the pages captured in a long document, each written as a document
+/// of its own, take the time that they ask for, and not that of the document
+/// for each.
+#[test]
+fn captured_pages_of_a_long_document_are_saved_in_time() {
+    use desk_model::{Document, Editor, Op, ParaAttrs, Paragraph, Run, Section, Start};
+    let save = |paragraphs: usize| {
+        let mut document = Document::new_word_processing();
+        let style = document.styles().default_paragraph();
+        for index in 1..=paragraphs {
+            let mut attrs = ParaAttrs::default();
+            if index == 1 {
+                let section = Start::Section(Section::default(), desk_model::Layout::default());
+                attrs.start = Some(Some(std::sync::Arc::new(section)));
+            }
+            let runs = [Run::new("Text")];
+            let paragraph = Paragraph::from_runs(document.new_id(), style, attrs, runs).unwrap();
+            document
+                .apply(Op::InsertParagraph { index, paragraph })
+                .unwrap();
+        }
+        let mut editor = Editor::new(document);
+        editor
+            .edit("Capture Pages", |edit| {
+                (0..20).try_for_each(|name| edit.capture_pages(&format!("Page {name}"), &[0]))
+            })
+            .unwrap();
+        let started = Instant::now();
+        desk_filters::write_odt(editor.document()).unwrap();
+        started.elapsed()
+    };
+    let (few, many) = (save(100), save(3000));
+    assert!(
+        many < few * 10 + Duration::from_secs(1),
+        "{many:?} against {few:?}"
+    );
+}

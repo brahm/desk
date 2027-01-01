@@ -2993,7 +2993,7 @@ fn obj_01_jpeg_and_pdf_pictures_keep_their_format_in_odt() {
     let mut jpeg = vec![0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x04, 0, 0];
     jpeg.extend_from_slice(&[0xFF, 0xC0, 0x00, 0x11, 8, 0, 9, 0, 17, 3]);
     let jpeg = Picture::from_jpeg(jpeg).unwrap();
-    let pdf = desk_filters::picture::picture_within(&one_page_pdf(30, 20), 256).unwrap();
+    let pdf = desk_filters::picture::picture_within(one_page_pdf(30, 20), 256).unwrap();
     assert_eq!(pdf.format(), PictureFormat::Pdf);
     assert_eq!((pdf.width(), pdf.height()), (30, 20));
     let mut editor = desk_model::Editor::new(Document::new_word_processing());
@@ -3064,7 +3064,7 @@ fn obj_01_gif_pictures_become_png() {
         frame.buffer = std::borrow::Cow::Borrowed(&[0, 0, 0, 0, 1, 1, 1, 1]);
         encoder.write_frame(&frame).unwrap();
     }
-    let picture = desk_filters::picture::picture_within(&gif, 256).unwrap();
+    let picture = desk_filters::picture::picture_within(gif, 256).unwrap();
     assert_eq!(picture.format(), desk_model::PictureFormat::Png);
     assert_eq!((picture.width(), picture.height()), (4, 2));
 }
@@ -3902,7 +3902,7 @@ fn obj_18_movies_of_other_programs_are_read() {
     let mut source = desk_odf::read_streams(content, None, None).unwrap();
     source
         .pictures
-        .push(("Media/song.mp3".into(), b"ID3\x04\0\0\0\0\0\0".to_vec()));
+        .push(("Media/song.mp3".into(), (*b"ID3\x04\0\0\0\0\0\0").into()));
     let document = import(&source).unwrap();
     let desk_model::ObjectKind::Media(media) = &document.objects().iter().next().unwrap().kind
     else {
@@ -7070,23 +7070,23 @@ fn w108_svg_and_heic_pictures_are_read_as_they_are() {
     assert_eq!((svg.width(), svg.height()), (40, 30));
     // One that declares no size takes that of its view box.
     let boxed = br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8"/>"#;
-    let boxed = desk_filters::picture::picture_within(boxed, 256).unwrap();
+    let boxed = desk_filters::picture::picture_within(&boxed[..], 256).unwrap();
     assert_eq!((boxed.width(), boxed.height()), (12, 8));
-    let heic = desk_filters::picture::picture_within(&heic(), 256).unwrap();
+    let heic = desk_filters::picture::picture_within(heic(), 256).unwrap();
     assert_eq!(heic.format(), PictureFormat::Heic);
     assert_eq!((heic.width(), heic.height()), (64, 48));
     // A file that only looks like one is refused.
-    assert!(desk_filters::picture::picture_within(b"<svg", 256).is_none());
+    assert!(desk_filters::picture::picture_within(&b"<svg"[..], 256).is_none());
     let mut broken = heic.data()[..40].to_vec();
     broken.resize(80, 0);
-    assert!(desk_filters::picture::picture_within(&broken, 256).is_none());
+    assert!(desk_filters::picture::picture_within(broken, 256).is_none());
 }
 
 #[test]
 fn w108_svg_and_heic_pictures_go_to_odt_with_a_png_for_other_programs() {
     use desk_model::{Frame, Object, ObjectKind, Picture, PictureFormat};
     let svg = desk_filters::picture::picture_within(SVG, 256).unwrap();
-    let heic = desk_filters::picture::picture_within(&heic(), 256).unwrap();
+    let heic = desk_filters::picture::picture_within(heic(), 256).unwrap();
     let mut editor = desk_model::Editor::new(Document::new_word_processing());
     editor
         .edit("Pictures", |edit| {
@@ -8020,4 +8020,80 @@ fn t127_the_chart_styles_of_an_older_file_are_read() {
     source.text_settings.chart_styles = Some(vec![line("{}")]);
     let document = import(&source).unwrap();
     assert_eq!(document.chart_styles().len(), 12, "those of a new document");
+}
+
+/// B-210: a document shares the bytes of its pictures with the package it is
+/// read from and the one it is written to, and does not copy them.
+#[test]
+fn the_bytes_of_a_picture_are_shared_with_the_package() {
+    use std::sync::Arc;
+    let png =
+        include_bytes!("../../../corpus/fixtures/pages/obj-18-audio-video.pages/desk-pattern.png");
+    let frame = r#"<draw:frame svg:width="1cm" svg:height="1cm" text:anchor-type="as-char"><draw:image xlink:href="Pictures/a.png"/></draw:frame>"#;
+    let source = desk_odf::read_odt(&odt_with(frame, &[("Pictures/a.png", png)])).unwrap();
+    let document = import(&source).unwrap();
+    let object = document.objects().iter().next().unwrap();
+    let desk_model::ObjectKind::Image(picture) = &object.kind else {
+        panic!();
+    };
+    let shared = |package: &desk_odf::TextDocument| {
+        let [(_, bytes)] = &package.pictures[..] else {
+            panic!();
+        };
+        Arc::ptr_eq(bytes, &picture.shared_data())
+    };
+    assert!(shared(&source));
+    assert!(shared(&export(&document)));
+}
+
+/// EST-20, D-275: the pages captured in a file of an older Desk come without
+/// the tracked changes that it kept in them.
+#[test]
+fn est_20_captured_pages_of_older_files_leave_changes_out() {
+    use desk_model::{Editor, Position, Section, Start};
+    let mut editor = Editor::new(Document::new_word_processing());
+    editor
+        .edit("Setup", |edit| {
+            let at = edit.split_paragraph(edit.document().end())?;
+            let section = Start::Section(Section::default(), desk_model::Layout::default());
+            let attrs = ParaAttrs {
+                start: Some(Some(std::sync::Arc::new(section))),
+                ..ParaAttrs::default()
+            };
+            edit.set_paragraph_attrs(at, at, &attrs)?;
+            edit.insert_text(at, "Kept gone")?;
+            edit.set_metadata(desk_model::Metadata {
+                title: "Old".into(),
+                ..Default::default()
+            })?;
+            edit.set_text_settings(desk_model::TextSettings {
+                tracking: desk_model::Tracking::On,
+                ..edit.document().text_settings().clone()
+            })
+        })
+        .unwrap();
+    editor
+        .edit("Delete", |edit| {
+            let end = edit.document().end();
+            edit.delete(Position::new(end.paragraph, 4), end)
+        })
+        .unwrap();
+    assert_eq!(editor.document().changes().iter().count(), 1);
+    let captured = desk_filters::write_odt(editor.document()).unwrap();
+    let bytes = desk_filters::write_odt(&Document::new_word_processing()).unwrap();
+    let mut package = zip::ZipWriter::new_append(std::io::Cursor::new(bytes)).unwrap();
+    package
+        .start_file(
+            "Desk/Captures/1.odt",
+            zip::write::SimpleFileOptions::default(),
+        )
+        .unwrap();
+    std::io::Write::write_all(&mut package, &captured).unwrap();
+    let mut read = Editor::new(read_odt(&package.finish().unwrap().into_inner()).unwrap());
+    read.edit("Insert", |edit| {
+        edit.insert_captured_pages("Old", 1).map(drop)
+    })
+    .unwrap();
+    let texts: Vec<String> = read.document().body().iter().map(|p| p.text()).collect();
+    assert_eq!(texts, ["", "Kept"]);
 }

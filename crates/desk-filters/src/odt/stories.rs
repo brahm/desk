@@ -5,6 +5,7 @@
 //! headers and footers, and the text of the objects and of the cells.
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use desk_model::{Document, ParaAttrs, ParaFormatting, Paragraph, Run, StyleId};
 use desk_odf as odf;
@@ -41,7 +42,7 @@ pub(super) struct Stories<'a> {
     pub(super) comments: &'a CommentMarks,
     pub(super) automatic: Automatic,
     pub(super) prefixes: Prefixes,
-    pub(super) pictures: Vec<(String, Vec<u8>)>,
+    pub(super) pictures: Vec<(String, Arc<[u8]>)>,
     /// The gradients and pictures that fill letters.
     pub(super) fills: TextFills,
     /// The list styles of the items with levels of their own.

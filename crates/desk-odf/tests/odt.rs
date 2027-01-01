@@ -510,7 +510,7 @@ fn full_document() -> TextDocument {
         data_styles: data_styles(),
         master_data_styles: data_styles(),
         common_data_styles: Vec::new(),
-        pictures: vec![("Pictures/bullet1.png".into(), b"\x89PNG picture".to_vec())],
+        pictures: vec![("Pictures/bullet1.png".into(), (*b"\x89PNG picture").into())],
         section_styles: Vec::new(),
         masters: vec![(
             "Desk1".into(),

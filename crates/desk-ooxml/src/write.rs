@@ -5,6 +5,7 @@
 //! WordprocessingML, their relationships and the content types, in a zip
 //! container, as ECMA-376 part 2 (Open Packaging Conventions) puts them.
 
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::collections::hash_map::Entry;
 use std::io::{Cursor, Write};
@@ -1437,10 +1438,10 @@ fn app_xml() -> String {
 
 /// Writes a document as the bytes of a `.docx` file.
 pub fn write_docx(d: &WordDocument) -> Result<Vec<u8>, OoxmlError> {
-    let mut parts: Vec<(String, Vec<u8>)> = Vec::new();
+    let mut parts: Vec<(String, Cow<'_, [u8]>)> = Vec::new();
     let mut overrides: Vec<(String, String)> = Vec::new();
     let mut drawings = 0u32;
-    let add = |parts: &mut Vec<(String, Vec<u8>)>,
+    let add = |parts: &mut Vec<(String, Cow<'_, [u8]>)>,
                overrides: &mut Vec<(String, String)>,
                name: String,
                kind: Option<&str>,
@@ -1448,7 +1449,7 @@ pub fn write_docx(d: &WordDocument) -> Result<Vec<u8>, OoxmlError> {
         if let Some(kind) = kind {
             overrides.push((format!("/{name}"), kind.to_owned()));
         }
-        parts.push((name, data));
+        parts.push((name, data.into()));
     };
     let rels_of = |name: &str| {
         let (folder, file) = name.rsplit_once('/').unwrap_or(("", name));
@@ -1601,7 +1602,7 @@ pub fn write_docx(d: &WordDocument) -> Result<Vec<u8>, OoxmlError> {
         }
         parts.push((
             format!("word/media/image{}.{}", index + 1, media.extension),
-            media.data.clone(),
+            Cow::Borrowed(&*media.data),
         ));
     }
     add(
