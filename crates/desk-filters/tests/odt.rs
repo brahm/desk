@@ -8285,3 +8285,65 @@ fn est_16_a_common_style_starts_a_master_page() {
     );
     assert_eq!(document.section_ranges(), [0..1, 1..2, 2..4]);
 }
+
+/// W098, EST-16: a table of LibreOffice that is a line of the text by itself has in its
+/// own style the break before it and the master page that starts there (B-369).
+#[test]
+fn est_16_a_table_starts_a_page_as_a_paragraph_does() {
+    use desk_model::MarginKind::Header;
+    let style = |name: &str, master: &str, properties: &str| {
+        format!(
+            r#"<style:style style:name="{name}" style:family="table" {master}><style:table-properties {properties}/></style:style>"#
+        )
+    };
+    let table = |name: &str| {
+        format!(
+            r#"<t:table xmlns:t="urn:oasis:names:tc:opendocument:xmlns:table:1.0" t:style-name="{name}"><t:table-column/><t:table-row><t:table-cell><text:p>{name}</text:p></t:table-cell></t:table-row></t:table>"#
+        )
+    };
+    let landscape = r#"style:master-page-name="Landscape""#;
+    let read = |body: &str| {
+        other_pages(
+            "",
+            &(other_master("Standard", "", &[("header", "Upright")])
+                + &other_master("Landscape", "", &[("header", "Wide")])),
+            "",
+            &[
+                style("Plain", "", ""),
+                style("Page", "", r#"fo:break-before="page""#),
+                style("Column", "", r#"fo:break-before="column""#),
+                style("Master", landscape, r#"style:page-number="5""#),
+            ]
+            .concat(),
+            body,
+        )
+    };
+    let body = ["Plain", "Page", "Column", "Master"]
+        .map(table)
+        .join("<text:p/>");
+    let document = read(&format!("<text:p>One</text:p>{body}<text:p/>"));
+    let tables: Vec<_> = (document.body().iter().map(|p| p.attrs().clone()))
+        .skip(1)
+        .step_by(2)
+        .collect();
+    let breaks: Vec<_> = (tables.iter())
+        .map(|attrs| (attrs.page_break_before, attrs.column_break_before))
+        .collect();
+    let none = (None, None);
+    assert_eq!(breaks, [none, (Some(true), None), (None, Some(true)), none]);
+    // The master page starts a section, which numbers its pages from 5.
+    assert_eq!(document.section_ranges(), [0..7, 7..9]);
+    assert_eq!(document.section_at(7).1.first_number, Some(5));
+    let headers = [0, 7].map(|i| margin_texts(&document, i, Header)[2].clone());
+    assert_eq!(headers, ["Upright", "Wide"]);
+
+    // The first line of the text says which page is the first.
+    let document = read(&table("Master"));
+    assert_eq!(margin_texts(&document, 0, Header)[2], "Wide");
+
+    // Saved and opened again, the breaks stay.
+    let document = read(&format!("<text:p>One</text:p>{}<text:p/>", table("Page")));
+    let again = read_odt(&write_odt(&document).unwrap()).unwrap();
+    let line = again.body().iter().nth(1).unwrap();
+    assert_eq!(line.attrs().page_break_before, Some(true));
+}

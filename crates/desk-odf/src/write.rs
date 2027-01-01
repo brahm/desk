@@ -976,6 +976,21 @@ fn border_value(border: Border) -> String {
     }
 }
 
+/// Writes the break before a paragraph or a table, and the number of the page
+/// that it starts.
+pub(crate) fn write_break(w: &mut Writer, before: Option<Break>, page_number: Option<Option<u32>>) {
+    let name = before.map(|before| match before {
+        Break::Auto => "auto",
+        Break::Page => "page",
+        Break::Column => "column",
+    });
+    w.attr_opt("fo:break-before", name);
+    if let Some(number) = page_number {
+        let number = number.map_or_else(|| "auto".to_owned(), |number| number.to_string());
+        w.attr("style:page-number", &number);
+    }
+}
+
 fn len(w: &mut Writer, name: &str, value: Option<Length>) {
     if let Some(value) = value {
         w.attr(name, &value.to_string());
@@ -1018,25 +1033,7 @@ fn paragraph_attrs(w: &mut Writer, p: &ParagraphProperties) {
     len(w, "fo:margin-left", p.margin_left);
     len(w, "fo:margin-right", p.margin_right);
     len(w, "fo:text-indent", p.text_indent);
-    if let Some(b) = p.break_before {
-        w.attr(
-            "fo:break-before",
-            match b {
-                Break::Auto => "auto",
-                Break::Page => "page",
-                Break::Column => "column",
-            },
-        );
-    }
-    match p.page_number {
-        Some(Some(n)) => {
-            w.attr("style:page-number", &n.to_string());
-        }
-        Some(None) => {
-            w.attr("style:page-number", "auto");
-        }
-        None => {}
-    }
+    write_break(w, p.break_before, p.page_number);
     let always = |v: bool| if v { "always" } else { "auto" };
     if let Some(v) = p.keep_with_next {
         w.attr("fo:keep-with-next", always(v));

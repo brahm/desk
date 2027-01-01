@@ -59,10 +59,19 @@ impl<'a> MasterCopies<'a> {
     }
 }
 
-/// The automatic style of a paragraph.
-fn own_style<'f>(source: &Source<'f>, paragraph: &odf::Paragraph) -> Option<&'f odf::Style> {
-    let name = paragraph.style.as_deref()?;
-    source.automatic(odf::Family::Paragraph, name)
+/// The break before a paragraph and the number that its page starts at, from
+/// its automatic style or that of the table in its place.
+fn own_break(source: &Source<'_>, paragraph: &odf::Paragraph) -> (Option<odf::Break>, Option<u32>) {
+    let style = paragraph.starting_style();
+    let style = style.and_then(|(family, name)| source.automatic(family, name));
+    let Some(style) = style else {
+        return (None, None);
+    };
+    let (own, table) = (&style.properties.paragraph, &style.properties.table);
+    (
+        own.break_before.or(table.break_before),
+        own.page_number.or(table.page_number).flatten(),
+    )
 }
 
 /// The master page that an ODF paragraph of the body starts, with its name.
@@ -70,8 +79,8 @@ fn master_of<'f>(
     source: &Source<'f>,
     paragraph: &odf::Paragraph,
 ) -> Option<(&'f str, &'f odf::MasterPage)> {
-    let style = |name: &str| source.style(odf::Family::Paragraph, name);
-    let name = odf::master_page_of(paragraph.style.as_deref()?, style)?;
+    let (family, style) = paragraph.starting_style()?;
+    let name = odf::master_page_of(style, |name| source.style(family, name))?;
     Some((name, source.master_page(name)?))
 }
 
@@ -102,8 +111,7 @@ fn page_layout(source: &odf::TextDocument, setup: &PageSetup) -> Layout {
 
 /// The number that the pages start at from a paragraph, from its own style.
 fn first_number(source: &Source<'_>, paragraph: &odf::Paragraph) -> Option<u32> {
-    let style = own_style(source, paragraph)?;
-    style.properties.paragraph.page_number.flatten()
+    own_break(source, paragraph).1
 }
 
 /// The section of a paragraph that only numbers its pages again.
@@ -233,6 +241,12 @@ pub(super) fn placed(
             target,
             scope: toc_scope(source, written.toc_scope.as_deref()),
         }));
+    }
+    if written.style.is_none() {
+        // A line that a table is has the break in the style of the table.
+        let (before, _) = own_break(source, written);
+        attrs.page_break_before = (before == Some(odf::Break::Page)).then_some(true);
+        attrs.column_break_before = (before == Some(odf::Break::Column)).then_some(true);
     }
     if let Some(start) = start {
         if matches!(start, Start::Section(..)) {
@@ -398,14 +412,11 @@ impl Sections<'_, '_> {
     /// `index`, whose id is `id`.
     fn start(&mut self, index: usize, paragraph: &odf::Paragraph, id: NodeId) -> Option<Start> {
         let source = self.source;
-        let own = own_style(source, paragraph);
-        let number = first_number(source, paragraph);
+        let (before, number) = own_break(source, paragraph);
         // A master page other than the one of the first section gives the
         // section headers and footers of its own (EST-16).
         let master = (index > 0).then(|| master_of(source, paragraph)).flatten();
-        let breaks = own.is_some_and(|s| {
-            master.is_some() || s.properties.paragraph.break_before == Some(odf::Break::Page)
-        });
+        let breaks = master.is_some() || before == Some(odf::Break::Page);
         let start = match &paragraph.section {
             Some(_) => written_start(source, paragraph, &self.body.setup),
             // A page that numbers its pages again starts a section.

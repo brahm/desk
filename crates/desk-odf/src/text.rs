@@ -1350,6 +1350,25 @@ impl Paragraph {
     pub fn text(&self) -> String {
         self.spans.iter().map(|s| s.text.as_str()).collect()
     }
+
+    /// The family and the name of the style that says which page starts at
+    /// the paragraph: its own, or that of the table that is a line of the text
+    /// by itself.
+    pub fn starting_style(&self) -> Option<(Family, &str)> {
+        if let Some(style) = &self.style {
+            return Some((Family::Paragraph, style));
+        }
+        let [span] = self.spans.as_slice() else {
+            return None;
+        };
+        let Some(Field::Object(object)) = &span.field else {
+            return None;
+        };
+        match &object.kind {
+            crate::draw::DrawKind::Table(table) => Some((Family::Table, table.style.as_deref()?)),
+            _ => None,
+        }
+    }
 }
 
 /// A piece of a paragraph with one text style, or none.
