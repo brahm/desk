@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Keep the Close button of a narrow window in sight (B-361) (#719)
+
+##### What this changes
+
+The Close button stays whole in a narrow window that has Minimize and Maximize beside it, as Ubuntu and other desktops set.
+
+- Find and the Add button leave the header bar below 495 px, where they left it below 400 px.
+- Each of the two buttons adds 28 px to the least width of a window. With Close alone it stays at 360 px.
+
+##### Inventory rows and decisions
+
+- B-361 is new and closes here. It is a fault from phase C1, in GNM-01.
+- D-267 is new and changes a width of D-070.
+
+##### Decisions assumed
+
+- D-267: the width of 495 px and the least width that grows. The approved pictures at 500 and at 360 px stay as they are.
+
+##### How it was tested
+
+- The UI scenario of narrow windows now runs Desk Writer and Desk Slides with the three buttons, down to the least width. It found Close cut at 450 px before the change.
+- A widget test checks the least width with one and with three buttons.
+- The unit and widget tests, the other UI scenarios of tables and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. Only windows narrower than 495 px change.
+
+##### Left undone
+
+- Nothing.
+
+##### Records updated
+
+- The decisions, the backlog, the page on the interface and the two specifications of the shared window. The 39 translations have the new places of their texts.
+
 #### Edit the data of a chart in a panel under the document (B-217, S131) (#718)
 
 ##### What this changes
