@@ -12,6 +12,7 @@ use desk_model::table::Area;
 use desk_model::{NodeId, Object, ObjectKind, Table};
 
 use super::TextEditor;
+use super::cell_drag::SLOP;
 use super::tables::CellSelection;
 
 /// The parts of an area that another leaves, with the merged cells whole.
@@ -90,6 +91,28 @@ impl TextEditor {
         }
         self.show_cells();
         self.selection_changed();
+    }
+
+    /// Selects the cells from the one pressed to the one under the pointer,
+    /// `by` pixels from the press at `from`. Whether the press was on a cell to
+    /// select (TAB-07, B-362).
+    pub(super) fn sweep_cells(&self, from: (f64, f64), by: (f64, f64)) -> bool {
+        let Some(id) = self.state.borrow().cell_sweep else {
+            return false;
+        };
+        let Some(mut cells) = self.selected_cells().filter(|cells| cells.id == id) else {
+            return false;
+        };
+        if by.0.hypot(by.1) < SLOP && cells.focus == cells.anchor {
+            return true;
+        }
+        let under = self.cell_of_table_under(id, from.0 + by.0, from.1 + by.1);
+        if let Some(focus) = under.filter(|focus| *focus != cells.focus) {
+            cells.focus = focus;
+            self.extend_cells(cells);
+            self.show_in_sight(id, Some(focus));
+        }
+        true
     }
 
     /// Adds cells to those selected in a table, or takes them away when all
@@ -333,6 +356,54 @@ mod tests {
                 let (table, areas) = editor.table_areas(false).unwrap();
                 let merged = areas.iter().find(|area| area.contains(1, 2)).unwrap();
                 assert_eq!(*merged, table.span(0, 2));
+            });
+        });
+    }
+
+    /// AC-26 of docs/specs/B-122-rows-columns-bars.md (T074, S123).
+    #[test]
+    fn b362_tab_07_t074_s123_a_drag_over_cells_selects_them() {
+        crate::with_gtk(|| {
+            on_every_surface(|editor, surface| {
+                editor.insert_table_of(None, Some(TableKind::Plain));
+                let id = last(editor);
+                editor.select_cell(id, (0, 0));
+                let at = |cell| {
+                    let (page, x, y) = super::super::formula_test::middle(editor, id, cell);
+                    editor.view.to_area(page, x.into(), y.into()).unwrap()
+                };
+                let sweep = |from, to| {
+                    let ((x0, y0), (x1, y1)) = (at(from), at(to));
+                    let taken = editor.sweep_cells((x0, y0), (x1 - x0, y1 - y0));
+                    editor.state.borrow_mut().cell_sweep = None;
+                    taken
+                };
+                press(editor, id, (1, 1), (false, false));
+                assert!(sweep((1, 1), (3, 2)), "on a {surface}");
+                assert_eq!(areas(editor), [(1, 1, 3, 2)]);
+                // A hand that trembles selects the cell alone.
+                press(editor, id, (0, 0), (false, false));
+                let (x, y) = at((0, 0));
+                assert!(editor.sweep_cells((x, y), (2.0, 2.0)));
+                assert_eq!(areas(editor), [(0, 0, 1, 1)]);
+                // So does one that comes back to where it was pressed.
+                let (x1, y1) = at((1, 1));
+                assert!(editor.sweep_cells((x, y), (x1 - x, y1 - y)));
+                assert_eq!(areas(editor), [(0, 0, 2, 2)]);
+                assert!(editor.sweep_cells((x, y), (2.0, 2.0)));
+                assert_eq!(areas(editor), [(0, 0, 1, 1)]);
+                // With Ctrl, the cells join those selected.
+                press(editor, id, (2, 1), CONTROL);
+                assert!(sweep((2, 1), (3, 1)));
+                assert_eq!(areas(editor), [(2, 1, 2, 1), (0, 0, 1, 1)]);
+                // A cell taken away, and one selected already, start none.
+                press(editor, id, (3, 1), CONTROL);
+                assert!(!sweep((3, 1), (3, 2)));
+                press(editor, id, (1, 1), (false, false));
+                editor.state.borrow_mut().cell_sweep = None;
+                press(editor, id, (1, 1), (false, false));
+                assert!(!sweep((1, 1), (3, 2)));
+                assert_eq!(areas(editor), [(1, 1, 1, 1)]);
             });
         });
     }

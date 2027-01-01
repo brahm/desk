@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Choose the cells of a chart on the sheet (T117, NGRF-04, NGRF-05) (#720)
+
+##### What this changes
+
+The mode Edit Data References of Numbers 16.0: the cells of a chart are marked on their tables, and the pointer changes them.
+
+- A drag over cells of any table and any sheet adds a series for each row or column. A press on a header, a letter or a number adds the whole line.
+- The dots of a series take more or fewer cells. The arrow on its letter or number has Delete Series.
+- A bar over the tabs of the sheets has Plot Rows as Series, Plot Columns as Series, Share X Values, a hint and Done. The tab of each sheet with cells of the chart has a dot.
+- Each change is one step of the history, and the chart shows it at once.
+
+##### Inventory rows and decisions
+
+- T117 stays Started. The cells of each series in the Inspector come in a later part.
+- NGRF-04 and NGRF-05 of the matrix, and seven rows of the survey of Numbers.
+- D-268 is new.
+
+##### Decisions assumed
+
+- D-268: where the guide of Numbers does not say how the mode answers. The next reading on the Mac checks it.
+
+##### How it was tested
+
+- Eight widget tests on a sheet run each criterion of C5-chart-references, and four tests of the model run the changes of the cells.
+- The UI scenario of Desk Tables opens the mode, reads the dot of the tab, and leaves it with Done and with Escape.
+- The mode was seen in the real app beside its picture (tables/564).
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. Only charts of Desk Tables have cells. Desk Writer and Desk Slides keep the panel of the data.
+
+##### Left undone
+
+- The cells of a series in the Inspector (NGRF-07) come in a later part of C5.
+- Hidden data of a chart (T118, B-356) stays in T2.
+
+##### Records updated
+
+- The decisions, the plan of phase C5, two specifications, the component table, the inventory, the survey and the 39 translations.
+
 #### Keep the Close button of a narrow window in sight (B-361) (#719)
 
 ##### What this changes
