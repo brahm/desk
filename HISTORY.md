@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Plan phase C6 and limit what the files of a package may take (#731)
 * Draw the charts of the mockups as they were built (#730)
 * Fix what the audits of phases C4 and C5 found (#729)
 * Bring the panes of charts and tables to their mockups (#728)

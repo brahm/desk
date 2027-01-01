@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Plan phase C6 and limit what the files of a package may take (#731)
+
+##### What this changes
+
+Phase C6, the files of other suites, starts here, with its plan and its first part.
+
+- docs/phases/C6.md says what is missing, the order of the parts and how each is checked. The phase starts while C4 and C5 wait for the maker.
+- The files of one package now share a limit: 512 MB, or four times the size of the package when that is more. It covers the pictures, the movies, the charts, the equations and the captured pages of ODF, and the files of an iWork package.
+- A package folder of iWork may take 2 GB, as its links can name one file many times.
+
+##### Inventory rows and decisions
+
+- B-185 and B-186 close, with the findings S-007 and S-010 (medium, resource and file handling, crates/desk-iwork and crates/desk-odf).
+- Four rows are new. B-365 and B-366 are the charts of the files of Pages and of Word, for C6. B-367 is Word 97, RTF, plain text and AppleWorks, for W7. B-368 is the previews in Files and the search of the system, for W7.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A test of each reader gives a package less room than its files need, and checks which files are left out.
+- The same tests check that a large package has more room.
+- The unit and widget tests, all the UI tests, the build of the fuzz targets and clippy of Rust 1.101 pass. They ran on the four first parts of the phase together.
+
+##### Risk of merging
+
+- Low. A file of a person holds pictures that are compressed already, and grow little. Past the limit a picture is left out, and nothing else changes.
+
+##### Left undone
+
+- Charts of Pages and Word files wait for later parts of C6 (B-365, B-366).
+- Other formats and the previews in Files are in W7 (B-367, B-368). They were of phase 10 of the first plan, and no row had taken them.
+
+##### Records updated
+
+- The plan of the phase, the dashboard, the backlog and the security register.
+
 #### Draw the charts of the mockups as they were built (#730)
 
 ##### What this changes

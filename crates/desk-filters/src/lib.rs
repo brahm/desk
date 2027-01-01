@@ -19,6 +19,7 @@ pub mod docx_read;
 pub mod epub;
 pub mod files;
 pub mod html;
+mod iwork;
 mod numbers;
 pub mod odt;
 pub mod pages;

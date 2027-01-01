@@ -14,9 +14,9 @@
 //! takes it from its parent. The field numbers are those that the import
 //! filter of LibreOffice reads (D-011).
 
-use super::{Reader, color};
+use super::text::{Reader, color};
+use crate::drawables::{ObjectShadow, ShadowKind};
 use crate::iwa::proto::Message;
-use crate::pages::{ObjectShadow, ShadowKind};
 use crate::sf::{Color, Properties, Stroke, StrokePattern, Value};
 
 /// The types of the styles of objects.

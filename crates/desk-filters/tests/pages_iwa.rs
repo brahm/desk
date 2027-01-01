@@ -10,7 +10,7 @@ use std::io::Write;
 
 use desk_filters::log::{Content, Warning};
 use desk_filters::{read_pages, read_pages_at, read_pages_logged};
-use desk_iwork::iwa::pages::kind;
+use desk_iwork::iwa::kind;
 use desk_iwork::iwa::{Writer, write_archive};
 use desk_model::table::CellText;
 use desk_model::{Alignment, Field, Length, LineSpacing, StyleFamily};
@@ -587,7 +587,7 @@ fn placement(x: f32, y: f32, w: f32, h: f32) -> Writer {
 
 #[test]
 fn w169_objects_on_the_pages_and_in_the_text_are_read() {
-    use desk_iwork::iwa::pages::object;
+    use desk_iwork::iwa::object;
     use desk_model::{Anchor, ObjectKind};
     // A picture on the first page and a group of a shape on the second,
     // a text box in the line of the text, and a table, which is left out.
@@ -712,7 +712,7 @@ fn w169_objects_on_the_pages_and_in_the_text_are_read() {
 
 #[test]
 fn w169_the_text_of_objects_is_read_as_their_own() {
-    use desk_iwork::iwa::pages::object;
+    use desk_iwork::iwa::object;
     use desk_model::{MarginKind, MarginPages, MarginPlace, ObjectKind};
     // A text box on the page with a note in its text, which is not a
     // note of the body, and a text box in the line of a header.
@@ -794,7 +794,7 @@ fn w169_the_text_of_objects_is_read_as_their_own() {
 
 #[test]
 fn w169_groups_that_name_the_same_objects_again_stop() {
-    use desk_iwork::iwa::pages::object;
+    use desk_iwork::iwa::object;
     // Eight levels of groups, each naming the next a hundred times.
     let mut objects = vec![
         (
@@ -834,7 +834,7 @@ fn w169_groups_that_name_the_same_objects_again_stop() {
 
 #[test]
 fn w169_tables_are_read_with_what_their_cells_hold() {
-    use desk_iwork::iwa::pages::{object, table};
+    use desk_iwork::iwa::{object, table};
     use desk_model::ObjectKind;
     use desk_model::table::{Content, Num};
     // A table of two rows and three columns, on the page: a text, a
@@ -962,7 +962,7 @@ fn w169_tables_are_read_with_what_their_cells_hold() {
 
 #[test]
 fn w169_objects_have_the_look_of_their_styles() {
-    use desk_iwork::iwa::pages::{object, style};
+    use desk_iwork::iwa::{object, style};
     use desk_model::Fill;
     let rgb = |r: f32, g: f32, b: f32| Writer::new().float(3, r).float(4, g).float(5, b);
     // A shape whose style fills it red, with an opacity of a half, and
@@ -1048,7 +1048,7 @@ fn w169_objects_have_the_look_of_their_styles() {
 
 #[test]
 fn b098_contact_and_curved_shadows_are_read() {
-    use desk_iwork::iwa::pages::{object, style};
+    use desk_iwork::iwa::{object, style};
     use desk_model::ShadowKind;
     // The shadow of the style of a shape, as Pages 15.4 saves its kinds:
     // 7 is the kind, 9 → 2 the sine of the angle a contact shadow is seen
@@ -1114,7 +1114,7 @@ fn b098_contact_and_curved_shadows_are_read() {
 
 #[test]
 fn w169_tables_have_the_look_of_their_styles() {
-    use desk_iwork::iwa::pages::{object, table};
+    use desk_iwork::iwa::{object, table};
     use desk_model::ObjectKind;
     use desk_model::table::{CellFill, Rgba, VAlign};
     let rgb = |r: f32, g: f32, b: f32| Writer::new().float(3, r).float(4, g).float(5, b);
@@ -1301,7 +1301,7 @@ fn w169_tables_have_the_look_of_their_styles() {
 
 #[test]
 fn b092_merged_cells_and_text_that_does_not_wrap_are_read() {
-    use desk_iwork::iwa::pages::{object, table};
+    use desk_iwork::iwa::{object, table};
     use desk_model::ObjectKind;
     use desk_model::table::Area;
     // A table of four rows and three columns, as Pages 15.4 saves its

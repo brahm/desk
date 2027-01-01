@@ -27,12 +27,15 @@
 #![deny(clippy::indexing_slicing, clippy::unwrap_used)]
 #![cfg_attr(test, allow(clippy::indexing_slicing, clippy::unwrap_used))]
 
+pub mod drawables;
 mod error;
 pub mod iwa;
 pub mod ns;
 mod package;
 pub mod pages;
 pub mod sf;
+pub mod tables;
+pub mod text;
 mod xml;
 
 use std::path::Path;

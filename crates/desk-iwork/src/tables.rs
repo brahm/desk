@@ -24,7 +24,7 @@ use crate::xml::Element;
 /// The styles that tables refer to by identifier, by the local name of
 /// their element and their identifier: cell, paragraph, layout, vector
 /// and table styles.
-pub(super) type Styles<'a> = HashMap<(&'a str, &'a str), &'a Element>;
+pub(crate) type Styles<'a> = HashMap<(&'a str, &'a str), &'a Element>;
 
 /// How many parent styles are followed, so that a cycle ends.
 const MAX_PARENTS: usize = 16;
@@ -253,7 +253,7 @@ const MAX_LINES: usize = 10_000;
 const MAX_GRID: usize = 100_000;
 
 /// Reads a table from its `sf:tabular-info` or `sf:tabular-model`.
-pub(super) fn read(ids: &Ids<'_>, styles: &Styles<'_>, element: &Element) -> Option<Table> {
+pub(crate) fn read(ids: &Ids<'_>, styles: &Styles<'_>, element: &Element) -> Option<Table> {
     let element = ids.deref(element);
     let model = if element.name.is(SF, "tabular-model") {
         element

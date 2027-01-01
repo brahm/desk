@@ -4,8 +4,10 @@
 //! Files made to make Desk do far more work than their size, found by
 //! the security audit of phase SA.
 
+use desk_iwork::drawables::DrawableKind;
 use desk_iwork::iwa::{Archive, Writer, write_archive};
-use desk_iwork::pages::{CellContent, DrawableKind, parse_pages};
+use desk_iwork::pages::parse_pages;
+use desk_iwork::tables::CellContent;
 
 /// S-008: one model of a table that a thousand objects name is not read
 /// as a thousand full tables: the cells of all the tables of a document

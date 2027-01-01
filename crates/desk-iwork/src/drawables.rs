@@ -12,9 +12,11 @@
 
 use std::collections::HashMap;
 
-use super::{PagesDocument, Paragraph, read_block};
 use crate::ns::{SF, SFA, SL};
+use crate::pages::PagesDocument;
 use crate::sf::{Guard, Ids, Properties};
+use crate::tables::{self, Table};
+use crate::text::{Paragraph, read_block};
 use crate::xml::Element;
 
 /// Where a floating object is.
@@ -220,7 +222,7 @@ pub enum DrawableKind {
         volume: f64,
     },
     /// A table (`sf:tabular-info`).
-    Table(Box<super::Table>),
+    Table(Box<Table>),
     /// A 3D object of the current Pages, by the path of its USDZ file in
     /// the package (B-088).
     Model {
@@ -462,7 +464,7 @@ struct Reader<'a, 'b> {
     /// The graphic styles with an identifier.
     graphic_styles: HashMap<&'a str, &'a Element>,
     /// The styles that tables refer to, by element and identifier.
-    table_styles: super::tables::Styles<'a>,
+    table_styles: tables::Styles<'a>,
     /// The elements the reader does not read, by name, with how many.
     skipped: Vec<(String, usize)>,
     /// Stops references that lead back to a group being read.
@@ -726,7 +728,7 @@ impl<'a> Reader<'a, '_> {
                 DrawableKind::Group(objects)
             }
             "media" => media(self.ids, element),
-            "tabular-info" => match super::tables::read(self.ids, &self.table_styles, element) {
+            "tabular-info" => match tables::read(self.ids, &self.table_styles, element) {
                 Some(table) => DrawableKind::Table(Box::new(table)),
                 None => DrawableKind::Other("tabular-info".to_owned()),
             },
@@ -761,7 +763,7 @@ impl<'a> Reader<'a, '_> {
 
 /// Reads the floating objects of a document, and links its text boxes.
 /// Returns the elements it could not read, by name, with how many.
-pub(super) fn read(
+pub(crate) fn read(
     ids: &Ids<'_>,
     root: &Element,
     document: &mut PagesDocument,
@@ -771,7 +773,7 @@ pub(super) fn read(
         .filter(|e| e.name.is(SF, "graphic-style"))
         .filter_map(|e| Some((e.attr(SF, "ident")?, e)))
         .collect();
-    let mut table_styles = super::tables::Styles::new();
+    let mut table_styles = tables::Styles::new();
     for e in root.descendants().filter(|e| {
         matches!(
             e.name.local.as_str(),

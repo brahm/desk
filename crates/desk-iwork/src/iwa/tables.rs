@@ -32,10 +32,10 @@
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use super::Reader;
+use super::text::Reader;
 use crate::iwa::proto::Message;
-use crate::pages::{CellContent, CellLook, Table, TableCell};
 use crate::sf::{Stroke, StrokePattern, Value};
+use crate::tables::{CellContent, CellLook, Table, TableCell};
 
 /// The types of the objects of tables.
 pub mod table {
@@ -605,7 +605,7 @@ impl<'a> Reader<'a> {
             .flat_map(|id| self.chain(id, super::kind::PARAGRAPH_STYLE));
         for style in paragraphs {
             if let Some(character) = style.message(11) {
-                super::character_properties(character, &mut look.text.0);
+                super::text::character_properties(character, &mut look.text.0);
             }
             if let Some(paragraph) = style.message(12) {
                 // A cell aligns its text naturally (4) by the kind of its
@@ -615,7 +615,7 @@ impl<'a> Reader<'a> {
                         .0
                         .push(("alignment".to_owned(), Value::Number(4.0)));
                 }
-                super::paragraph_properties(paragraph, &mut look.text.0);
+                super::text::paragraph_properties(paragraph, &mut look.text.0);
             }
         }
         look
