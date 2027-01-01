@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Read the look of the charts of other programs (#742)
 * Read the sections of LibreOffice with their pages (#741)
 * Share the bytes of a picture with the file, and save captured pages fast (#740)
 * Open Word files of many parts in time in proportion (#739)
