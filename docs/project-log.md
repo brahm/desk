@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Select the cells that a drag goes over (TAB-07, B-362) (#721)
+
+##### What this changes
+
+A drag over the cells of a table selects them, also when it starts on a cell that is not selected.
+
+- With Ctrl held, the cells join those selected.
+- The page scrolls along with the pointer.
+- A drag from a selected cell still moves the cells.
+
+##### Inventory rows and decisions
+
+- B-362 is new and closes here. Only the dots and Shift selected a range before (TAB-07, T074, S123).
+- D-269 is new.
+
+##### Decisions assumed
+
+- D-269: a drag from a cell that is not selected selects, as the spreadsheets of GNOME do. The next reading on the Mac checks what iWork does.
+
+##### How it was tested
+
+- A new widget test runs the drag on a page, a sheet and a slide: a range, a hand that trembles, a pointer that comes back, Ctrl, and a cell that is already selected.
+- The drag was seen in the real Desk Tables: from B2 to C4 it selects the six cells.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 passed before the fix of the review. The test of the drag passed after it.
+
+##### Risk of merging
+
+- Low. A drag that starts on a selected cell does what it did.
+
+##### Left undone
+
+- Nothing.
+
+##### Records updated
+
+- The decisions, the backlog and the specification of the rows, the columns and the bars.
+
 #### Choose the cells of a chart on the sheet (T117, NGRF-04, NGRF-05) (#720)
 
 ##### What this changes
