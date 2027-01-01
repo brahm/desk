@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Edit the data of a chart in a panel under the document (B-217, S131) (#718)
 * Keep a linked text box after one box alone (B-360) (#717)
 * Draw variable fonts at the weight of the text (B-359) (#716)
 * Type the title of a chart, and its names, where they stand (T121) (#715)

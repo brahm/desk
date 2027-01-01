@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Edit the data of a chart in a panel under the document (B-217, S131) (#718)
+
+##### What this changes
+
+The data of a chart are edited in a panel under the document, in place of a dialog that covered the chart. This is the sixth part of phase C5.
+
+- The panel is a table: names in the first row and the first column, letters and numbers around them, and a sample of its color beside each series.
+- Each change shows in the chart at once. Undo and Redo work in the panel.
+- Rows as Series and Columns as Series are two buttons over the table. The menus of the letters and the numbers insert, cut, copy, paste and delete rows and columns, and a drag moves them.
+- A series keeps its look when others are added, deleted or moved.
+- A button below the selected chart opens the panel, as in iWork, and so do the Chart tab, the menu of the chart and a double click. The chart scrolls into sight above it.
+
+##### Inventory rows and decisions
+
+- S131 and W142 are done, with tests on a page, a sheet and a slide. B-217 closes: the data have no reading of pasted text of their own any more.
+- D-266 is new.
+
+##### Decisions assumed
+
+- D-266: a value takes numbers, dates and durations, another text leaves the cell empty, and a formula leaves its result. The panel has no key of its own, as the one of iWork duplicates the document in Desk. The next reading on the Mac checks these.
+
+##### How it was tested
+
+- Tests of the model turn the data into the table and back, with series in rows and in columns, dates, and rows deleted or moved.
+- Tests of the panel on a page, a sheet and a slide type, undo, move, delete, paste and close it. One in a window of each app checks its place and its commands.
+- The panel was opened and used in the three apps with a pointer and keys, also in a window 420 px wide.
+- The unit and widget tests, the UI scenarios of tables, narrow windows and window menus, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. The file format does not change.
+
+##### Left undone
+
+- In Desk Tables, a chart of cells has no panel. Its cells are chosen on the sheet, in part 7 of phase C5, which comes next. Until then Edit Data is off for it.
+
+##### Records updated
+
+- The decisions, the backlog, the specification of the panel, the table of components, the surveys of Pages and Keynote, the inventory, both manuals and the 39 translations.
+
 #### Keep a linked text box after one box alone (B-360) (#717)
 
 ##### What this changes
