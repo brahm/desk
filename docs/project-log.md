@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Turn a chart in 3D on the page, and draw each angle (T129, S134, PS-1549) (#726)
+
+##### What this changes
+
+A chart in 3D turns on the page, as in iWork.
+
+- A selected chart in 3D has in its middle the round handle that a 3D object has. A drag to a side changes Rotation Y, and a drag up or down changes Rotation X. The page shows it during the drag, which is one step.
+- Rotation Y did nothing between -20 and 20 degrees, and a chart seen from its left showed its right side. Each degree now changes the drawing, and each box covers the side of the one behind it.
+- A pie in 3D lies, so Rotation Y turns it around its middle.
+- The handle does not show on a locked chart, or while a part of the chart is chosen.
+
+##### Inventory rows and decisions
+
+- T129 and S134 are done, with NS-0485, KS-0973 and PS-1549 of the surveys. D-274 is new.
+
+##### Decisions assumed
+
+- D-274: the handle, how fast it turns the chart, how far, and what Rotation Y does to a pie.
+
+##### How it was tested
+
+- A test drags the handle on a page, a sheet and a slide. Another draws the eight kinds in 3D at each degree, and one checks that no side is drawn over the front of a box before it.
+- Pictures of six kinds at six angles were looked at.
+- The unit and widget tests, the UI scenarios, random actions on documents, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. A chart with the angles of a new one looks as before. One with another Rotation Y looks as its angle says.
+
+##### Left undone
+
+- How far a chart turns in iWork 16.0, and what Rotation Y does there to a pie, wait for the next reading on the Mac.
+
+##### Records updated
+
+- The decisions, the specification, the inventory, the surveys, the shared functions and the 39 translations, where only the line numbers change.
+
 #### Choose the parts of a chart with the keyboard (B-358, T121, T122) (#725)
 
 ##### What this changes
