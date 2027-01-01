@@ -51,7 +51,10 @@ impl TextEditor {
         {
             return Some("default");
         }
-        if self.model_turn_at(page, px, py).is_some() || self.control_at(page, px, py).is_some() {
+        if self.model_turn_at(page, px, py).is_some()
+            || self.on_scene_handle(page, (px, py))
+            || self.control_at(page, px, py).is_some()
+        {
             return Some("grab");
         }
         if self.in_typed_cell(page, px, py) {
@@ -182,6 +185,9 @@ impl TextEditor {
             return true;
         }
         if presses == 1 && !shift && !control && self.press_model_handle(page, px, py) {
+            return true;
+        }
+        if presses == 1 && !shift && !control && self.press_scene_handle(page, (px, py)) {
             return true;
         }
         if presses == 1 && !shift && !control && self.press_shape_control(page, px, py) {

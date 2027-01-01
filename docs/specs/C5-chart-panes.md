@@ -289,3 +289,16 @@ history and shows at once, on a page, a sheet and a slide.
   reference lines, and each series with its labels, its error bars and its trendline. The sums
   of a stack are last. Only what the chart draws is there, and all that a click can choose.
 - AC-72. The screen reader says the name of each part. The keys do nothing to a locked chart.
+
+## A chart in 3D turned on the page
+
+- AC-73. A selected chart in 3D has in its middle the round handle of a 3D object. A drag to
+  a side changes Rotation Y, with the front going the way of the pointer, and a drag up or
+  down changes Rotation X. Both stay within what the Chart tab gives.
+- AC-74. The chart turns on the page during the drag, which is one step. A press alone changes
+  nothing.
+- AC-75. The handle does not show on a locked chart, on one in 2D, or while a part of the
+  chart is chosen.
+- AC-76. Each degree changes the drawing. From the left, the boxes and the ribbons show their
+  left side, the wall behind them goes to the left, and each covers the side of the one
+  behind it. A pie in 3D lies, so Rotation Y turns it around its middle.
