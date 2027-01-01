@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Split the ODF filter by subject and write its texts in one way (#733)
+
+##### What this changes
+
+The reader and the writer of ODF were two functions of 990 and 710 lines in one file. Each subject has its module now.
+
+- One writer gives their paragraphs to the body, the notes, the headers, the footers, the objects and the cells. Four copies of that code had drifted.
+- Hyphenation set on a paragraph of a note, a header, a footer or a text box was lost on saving. It is kept now.
+- The automatic styles and the gradients are found by an index. A document of 6,000 looks took 15 s to save in a debug build, and takes 1.5.
+
+##### Inventory rows and decisions
+
+- B-308 closes. B-211 goes on in the next part.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- The files that the tests write were compared with those of the version before. All are the same but four, which hold random names and the time.
+- A new test saves hyphenation in a note, a header and a text box.
+- A clock compares a document of 750 looks with one of 6,000, which takes eight times as long. The test fails at twenty. The automatic review asked for the tighter limit.
+- The unit and widget tests, all the UI tests, the build of the fuzz targets and clippy of Rust 1.101 pass. They ran on the four first parts of the phase together.
+
+##### Risk of merging
+
+- Medium, as every document is read and saved by this code. The comparison of the files lowers it.
+
+##### Left undone
+
+- The objects of ODF are still one file of 5,200 lines, which the next part divides (B-211).
+
+##### Records updated
+
+- The backlog.
+
 #### Share between the apps what a file of iWork converts (#732)
 
 ##### What this changes

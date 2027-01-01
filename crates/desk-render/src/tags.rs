@@ -486,7 +486,7 @@ impl Structure {
         out
     }
 
-    /// Writes the elements after the last page.
+    /// Writes the elements, at the end of the last page.
     pub fn write(&self, cr: &cairo::Context) {
         if !self.nodes.is_empty() {
             self.write_node(cr, 0);
@@ -522,6 +522,9 @@ impl Structure {
             .get(b"StructTreeRoot")
             .and_then(lopdf::Object::as_reference)
         {
+            // Cairo does not say that a file with artifacts is tagged.
+            let marks = lopdf::Dictionary::from_iter([("Marked", true.into())]);
+            catalog.set("MarkInfo", marks);
             self.complete(&mut file, root).map_err(failed)?;
         }
         let mut out = Vec::new();
