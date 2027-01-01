@@ -579,8 +579,70 @@ impl Pieces {
 /// regions of their own in ODF, which share a name (B-073).
 type ChangeKey = (odf::ChangeKind, String, Result<String, u32>);
 
+/// A comment as ODF has it.
+fn annotation(comment: &w::Comment) -> odf::Annotation {
+    let mut text = String::new();
+    for (i, paragraph) in comment.content.iter().enumerate() {
+        if i > 0 {
+            text.push('\n');
+        }
+        plain_text(&paragraph.content, &mut text);
+    }
+    odf::Annotation {
+        name: Some(format!("wComment{}", comment.id)),
+        parent: comment.parent.map(|p| format!("wComment{p}")),
+        creator: (!comment.author.is_empty()).then(|| comment.author.clone()),
+        date: comment.date.clone(),
+        text: text.trim_end_matches('\n').to_owned(),
+    }
+}
+
+/// The parts of a document that its text names, by their identifiers: the
+/// first one where two have the same.
+struct Parts<'a> {
+    styles: HashMap<&'a str, &'a w::Style>,
+    /// The default paragraph style.
+    default: Option<&'a w::Style>,
+    footnotes: HashMap<u32, &'a w::Note>,
+    endnotes: HashMap<u32, &'a w::Note>,
+    comments: HashMap<u32, &'a w::Comment>,
+    /// The comments that answer each comment, in their order.
+    replies: HashMap<u32, Vec<u32>>,
+}
+
+impl<'a> Parts<'a> {
+    fn new(word: &'a w::WordDocument) -> Self {
+        let notes = |notes: &'a [w::Note]| notes.iter().rev().map(|n| (n.id, n)).collect();
+        let mut replies: HashMap<u32, Vec<u32>> = HashMap::new();
+        for comment in &word.comments {
+            if let Some(parent) = comment.parent {
+                replies.entry(parent).or_default().push(comment.id);
+            }
+        }
+        Self {
+            styles: word.styles.iter().rev().map(|s| (&*s.id, s)).collect(),
+            default: word
+                .styles
+                .iter()
+                .find(|s| s.kind == w::StyleKind::Paragraph && s.default),
+            footnotes: notes(&word.footnotes),
+            endnotes: notes(&word.endnotes),
+            comments: word.comments.iter().rev().map(|c| (c.id, c)).collect(),
+            replies,
+        }
+    }
+
+    /// A style and those that it is based on, a few levels up.
+    fn style_and_bases(&self, id: Option<&str>) -> impl Iterator<Item = &'a w::Style> {
+        let first = id.and_then(|id| self.styles.get(id).copied());
+        let base = |s: &&'a w::Style| s.based_on.as_deref().and_then(|id| self.styles.get(id));
+        std::iter::successors(first, move |s| base(s).copied()).take(32)
+    }
+}
+
 struct Converter<'a> {
     word: &'a w::WordDocument,
+    parts: Parts<'a>,
     out: odf::TextDocument,
     log: ImportLog,
     /// The automatic styles made, by their content and the part of the
@@ -588,16 +650,19 @@ struct Converter<'a> {
     automatic: HashMap<String, String>,
     /// How many styles were made, for their names.
     made: usize,
+    /// The places of those of the text among its automatic styles, by name.
+    style_places: HashMap<String, usize>,
     /// The names in ODF of the paragraph styles of Word, by identifier.
     paragraph_names: HashMap<String, String>,
     /// The names in ODF of the character styles of Word, by identifier.
     text_names: HashMap<String, String>,
     /// The pictures put in the package.
     pictures: pictures::Taken,
-    /// The changes, by key, for the names of their regions.
-    changes: Vec<ChangeKey>,
-    /// The change of each region, by its identifier.
-    regions: HashMap<String, usize>,
+    /// The number of each change, by key, for the names of their regions.
+    changes: HashMap<ChangeKey, usize>,
+    /// The place of each region and the number of its change, by its
+    /// identifier.
+    regions: HashMap<String, (usize, usize)>,
     /// The regions that are deletions.
     deletions: HashSet<String>,
     /// The bookmarks open, by identifier, with their names.
@@ -638,14 +703,16 @@ impl<'a> Converter<'a> {
         }
         Self {
             word,
+            parts: Parts::new(word),
             out: odf::TextDocument::default(),
             log: ImportLog::default(),
             automatic: HashMap::new(),
             made: 0,
+            style_places: HashMap::new(),
             paragraph_names: HashMap::new(),
             text_names: HashMap::new(),
             pictures: pictures::Taken::default(),
-            changes: Vec::new(),
+            changes: HashMap::new(),
             regions: HashMap::new(),
             deletions: HashSet::new(),
             bookmarks: Vec::new(),
@@ -714,6 +781,8 @@ impl<'a> Converter<'a> {
         if self.margin {
             self.out.master_styles.push(style);
         } else {
+            let place = self.out.automatic_styles.len();
+            self.style_places.insert(name.clone(), place);
             self.out.automatic_styles.push(style);
         }
         name
@@ -743,17 +812,13 @@ impl<'a> Converter<'a> {
 
     fn styles(&mut self) {
         let word = self.word;
-        let default = word
-            .styles
-            .iter()
-            .find(|s| s.kind == w::StyleKind::Paragraph && s.default)
-            .map(|s| s.id.clone());
+        let default = self.parts.default.map(|s| &s.id);
         let mut used = HashSet::new();
         used.insert("Standard".to_owned());
         for style in &word.styles {
             match style.kind {
                 w::StyleKind::Paragraph => {
-                    let name = if Some(&style.id) == default.as_ref() {
+                    let name = if Some(&style.id) == default {
                         "Standard".to_owned()
                     } else {
                         let mut name = style.id.clone();
@@ -992,41 +1057,23 @@ impl<'a> Converter<'a> {
     /// own `w:bidi`, that of the styles it is based on, or the defaults;
     /// no style is the default paragraph style (W071).
     fn style_rtl(&self, id: Option<&str>) -> bool {
-        let styles = &self.word.styles;
-        let mut next = id.or_else(|| {
-            styles
-                .iter()
-                .find(|s| s.default && s.kind == w::StyleKind::Paragraph)
-                .map(|s| s.id.as_str())
-        });
-        for _ in 0..32 {
-            let Some(style) = next.and_then(|id| styles.iter().find(|s| s.id == id)) else {
-                break;
-            };
-            if let Some(bidi) = style.paragraph.bidi {
-                return bidi;
-            }
-            next = style.based_on.as_deref();
-        }
-        self.word.defaults.1.bidi == Some(true)
+        let id = id.or(self.parts.default.map(|s| &*s.id));
+        self.parts
+            .style_and_bases(id)
+            .find_map(|s| s.paragraph.bidi)
+            .or(self.word.defaults.1.bidi)
+            .unwrap_or(false)
     }
 
     /// Whether a paragraph style of Word, or one it is based on, sets the
     /// left indent or that of the first line.
     fn style_indents(&self, id: Option<&str>) -> (bool, bool) {
-        let mut left = false;
-        let mut first = false;
-        let mut next = id;
-        for _ in 0..32 {
-            let Some(style) = next.and_then(|id| self.word.styles.iter().find(|s| s.id == id))
-            else {
-                break;
-            };
-            left |= style.paragraph.left.is_some();
-            first |= style.paragraph.first_line.is_some();
-            next = style.based_on.as_deref();
-        }
-        (left, first)
+        self.parts
+            .style_and_bases(id)
+            .fold((false, false), |(left, first), s| {
+                let p = &s.paragraph;
+                (left | p.left.is_some(), first | p.first_line.is_some())
+            })
     }
 
     /// The body, by sections.
@@ -1247,13 +1294,10 @@ impl<'a> Converter<'a> {
     /// Gives a paragraph a style of its own over the one it has.
     fn restyle(&mut self, paragraph: &mut odf::Paragraph, change: impl FnOnce(&mut odf::Style)) {
         let name = paragraph.style.clone();
-        let automatic = name.as_deref().and_then(|name| {
-            self.out
-                .automatic_styles
-                .iter()
-                .find(|s| s.family == odf::Family::Paragraph && s.name == name)
-                .cloned()
-        });
+        let automatic = name
+            .as_ref()
+            .and_then(|name| self.style_places.get(name))
+            .and_then(|&at| self.out.automatic_styles.get(at).cloned());
         let mut style = automatic.unwrap_or_else(|| odf::Style {
             family: odf::Family::Paragraph,
             parent: Some(name.unwrap_or_else(|| "Standard".to_owned())),
@@ -1266,8 +1310,8 @@ impl<'a> Converter<'a> {
             style.list_style.clone(),
             style.properties.clone(),
         );
-        if let Some(made) = self.out.automatic_styles.iter_mut().find(|s| s.name == new) {
-            made.master_page = style.master_page;
+        if let Some(&at) = self.style_places.get(&new) {
+            self.out.automatic_styles[at].master_page = style.master_page;
         }
         paragraph.style = Some(new);
     }
@@ -1450,34 +1494,30 @@ impl<'a> Converter<'a> {
             revision.author.clone(),
             revision.date.clone().ok_or(revision.id),
         );
-        let change = match self.changes.iter().position(|k| *k == key) {
-            Some(at) => at,
-            None => {
-                self.changes.push(key);
-                self.changes.len() - 1
-            }
-        };
+        let next = self.changes.len() + 1;
+        let change = *self.changes.entry(key).or_insert(next);
         let current = pieces.current();
         if let Some(odf::Span {
             field: Some(odf::Field::ChangeEnd { id }),
             ..
         }) = current.spans.last()
-            && self.regions.get(id) == Some(&change)
+            && self.regions.get(id).is_some_and(|r| r.1 == change)
         {
             let id = id.clone();
             current.spans.pop();
             return id;
         }
-        let id = format!("wct{}", self.out.tracked_changes.len() + 1);
+        let place = self.out.tracked_changes.len();
+        let id = format!("wct{}", place + 1);
         self.out.tracked_changes.push(odf::ChangedRegion {
             id: id.clone(),
             kind,
             creator: (!revision.author.is_empty()).then(|| revision.author.clone()),
             date: revision.date.clone(),
-            change_name: Some(format!("wChange{}", change + 1)),
+            change_name: Some(format!("wChange{change}")),
             ..odf::ChangedRegion::default()
         });
-        self.regions.insert(id.clone(), change);
+        self.regions.insert(id.clone(), (place, change));
         if kind == odf::ChangeKind::Deletion {
             self.deletions.insert(id.clone());
         }
@@ -1488,35 +1528,18 @@ impl<'a> Converter<'a> {
     /// A comment where its text starts, with the replies that have no
     /// place of their own.
     fn annotation(&mut self, pieces: &mut Pieces, id: u32) {
-        let word = self.word;
-        let Some(comment) = word.comments.iter().find(|c| c.id == id) else {
-            return;
-        };
-        if !self.comments_put.insert(id) {
-            return;
-        }
-        let mut text = String::new();
-        for (i, paragraph) in comment.content.iter().enumerate() {
-            if i > 0 {
-                text.push('\n');
+        // Not by recursion: a file may answer each comment with the next.
+        let mut next = vec![id];
+        while let Some(id) = next.pop() {
+            let Some(comment) = self.parts.comments.get(&id).copied() else {
+                continue;
+            };
+            if !self.comments_put.insert(id) {
+                continue;
             }
-            plain_text(&paragraph.content, &mut text);
-        }
-        pieces.push(mark(odf::Field::Annotation(Box::new(odf::Annotation {
-            name: Some(format!("wComment{id}")),
-            parent: comment.parent.map(|p| format!("wComment{p}")),
-            creator: (!comment.author.is_empty()).then(|| comment.author.clone()),
-            date: comment.date.clone(),
-            text: text.trim_end_matches('\n').to_owned(),
-        }))));
-        let replies: Vec<u32> = word
-            .comments
-            .iter()
-            .filter(|c| c.parent == Some(id) && !self.comments_marked.contains(&c.id))
-            .map(|c| c.id)
-            .collect();
-        for reply in replies {
-            self.annotation(pieces, reply);
+            pieces.push(mark(odf::Field::Annotation(Box::new(annotation(comment)))));
+            let replies = self.parts.replies.get(&id).into_iter().flatten();
+            next.extend(replies.rev().filter(|r| !self.comments_marked.contains(r)));
         }
     }
 
@@ -1634,18 +1657,17 @@ impl<'a> Converter<'a> {
         style: &Option<String>,
         link: Option<&str>,
     ) {
-        let word = self.word;
         let notes = if endnote {
-            &word.endnotes
+            &self.parts.endnotes
         } else {
-            &word.footnotes
+            &self.parts.footnotes
         };
         // A note inside a note has nowhere to go in ODF, and following it
         // could recurse without end on a note that names itself.
         if self.in_note {
             return;
         }
-        let Some(note) = notes.iter().find(|n| n.id == id) else {
+        let Some(note) = notes.get(&id).copied() else {
             return;
         };
         self.notes += 1;
@@ -2177,8 +2199,8 @@ impl<'a> Converter<'a> {
         }
         out.extend(current);
         for (id, paragraph) in taken_by {
-            if let Some(region) = self.out.tracked_changes.iter_mut().find(|r| r.id == id) {
-                region.deleted.push(paragraph);
+            if let Some(&(place, _)) = self.regions.get(&id) {
+                self.out.tracked_changes[place].deleted.push(paragraph);
             }
         }
         out

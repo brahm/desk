@@ -4350,6 +4350,37 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Convert the shapes and pictures of Office in modules of their own (#738)
+
+##### What this changes
+
+The shapes and the pictures of Word were converted inside its reader and its writer. The module `office` of desk-filters has them now, both ways, with the lengths and the colors of DrawingML. PowerPoint and Excel draw with the same markup, and their filters can use it.
+
+##### Inventory rows and decisions
+
+- B-171 closes.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- The Word files made of the 149 documents of the corpus are byte for byte those of before.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy of Rust 1.101 pass.
+
+##### Risk of merging
+
+- Low. No behaviour changes.
+
+##### Left undone
+
+- Nothing.
+
+##### Records updated
+
+- docs/shared-components.md, corpus/shared-functions.tsv and the backlog.
+
 #### Use the crates already present for base64 and LZW (#737)
 
 ##### What this changes

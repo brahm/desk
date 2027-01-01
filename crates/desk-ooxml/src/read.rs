@@ -840,6 +840,8 @@ impl Reader<'_> {
         if let Some(name) = Self::part_of(rels, "commentsExtended")
             && let Some(root) = self.package.xml(&name)?
         {
+            let comments = self.doc.comments.iter().enumerate().rev();
+            let places: HashMap<u32, usize> = comments.map(|(at, c)| (c.id, at)).collect();
             for ex in root.children_named("w15:commentEx") {
                 let (Some(para), Some(parent)) =
                     (ex.attr("w15:paraId"), ex.attr("w15:paraIdParent"))
@@ -852,7 +854,9 @@ impl Reader<'_> {
                     continue;
                 };
                 if id != parent
-                    && let Some(c) = self.doc.comments.iter_mut().find(|c| c.id == id)
+                    && let Some(c) = places
+                        .get(&id)
+                        .and_then(|&at| self.doc.comments.get_mut(at))
                 {
                     c.parent = Some(parent);
                 }
