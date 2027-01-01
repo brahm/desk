@@ -657,12 +657,14 @@ impl Painter {
                         f64::from(*width),
                         f64::from(*height),
                     );
+                    self.keep_tags(cr)?;
                     cr.fill()?;
                 }
                 Item::Path { path, fill, stroke } => {
                     cr.new_path();
                     trace(cr, path);
                     if let Some(paint) = fill {
+                        self.keep_tags(cr)?;
                         if let Paint::Image {
                             picture,
                             rect,
@@ -818,6 +820,22 @@ impl Painter {
         self.structure = structure;
         cr.tag_end(tag);
         Ok(true)
+    }
+
+    /// Keeps the tags begun on a page when what is filled next covers it: cairo takes a
+    /// box that covers the page as its new start, and forgets what came before. An
+    /// empty line makes the path no box.
+    fn keep_tags(&self, cr: &Context) -> Result<(), RenderError> {
+        if self.screen.is_some() {
+            return Ok(());
+        }
+        let (left, top, right, bottom) = cr.clip_extents()?;
+        let (x0, y0, x1, y1) = cr.fill_extents()?;
+        if x0 <= left && y0 <= top && x1 >= right && y1 >= bottom {
+            cr.move_to(x0, y0);
+            cr.line_to(x0, y0);
+        }
+        Ok(())
     }
 
     /// Paints items upside down below where they draw, mirrored at their
@@ -1127,7 +1145,7 @@ impl Painter {
             .collect();
         // A name is placed once, where it first is: cairo keeps the last.
         let mut placed = std::collections::HashSet::new();
-        for page in pages {
+        for (at, page) in pages.iter().enumerate() {
             surface.set_size(f64::from(page.width), f64::from(page.height))?;
             self.paint(&cr, page)?;
             if let Some(structure) = &mut self.structure {
@@ -1159,10 +1177,12 @@ impl Painter {
                     structure.link(link.path.as_ref());
                 }
             }
+            // The elements are written on the last page: after it, they would be on
+            // one more, an empty one.
+            if let Some(structure) = (self.structure.as_ref()).filter(|_| at + 1 == pages.len()) {
+                structure.write(&cr);
+            }
             cr.show_page()?;
-        }
-        if let Some(structure) = &self.structure {
-            structure.write(&cr);
         }
         // The outline, each entry under the last one of a level above it.
         let mut parents: Vec<(usize, i32)> = Vec::new();

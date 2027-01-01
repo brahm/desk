@@ -402,3 +402,28 @@ fn b122_ac19_t088_the_controls_of_cells_say_their_value() {
         .collect();
     assert_eq!(said, ["☑", "☐", "3.5 ★", "#DIV/0!"]);
 }
+
+/// A color or a shape that covers the page does not take the tags begun before it away,
+/// and the elements take no page of their own.
+#[test]
+fn sf_15_a_page_covered_by_a_color_is_tagged() {
+    let red = Some(desk_model::Fill::Color(desk_model::Rgba::rgb(255, 0, 0)));
+    let background = typed("Under the color", |edit| {
+        edit.set_section_background(None, red.clone())
+    });
+    let shape = typed("Under the shape", |edit| {
+        let mut object = placed(edit, ObjectKind::Shape(Shape::Rectangle), (0.0, 0.0));
+        let page = PageSetup::a4();
+        object.frame = Frame::from_pt(0.0, 0.0, page.width.to_pt(), page.height.to_pt());
+        object.style.fill = red.clone();
+        edit.add_object(object)
+    });
+    for (document, text) in [(background, "Under the color"), (shape, "Under the shape")] {
+        let pdf = export(&document, &Printed::default(), false, None);
+        assert!(structure(&pdf).contains(text), "{text}");
+        let file = lopdf::Document::load_mem(&pdf).unwrap();
+        assert_eq!(file.get_pages().len(), 1, "{text}");
+        let marks = file.catalog().unwrap().get(b"MarkInfo").unwrap();
+        assert!(marks.as_dict().unwrap().has(b"Marked"), "{text}");
+    }
+}
