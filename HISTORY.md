@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Split the objects of ODF by subject (#735)
 * Export a PDF with no empty page at its end (W173, SF-15) (#734)
 * Split the ODF filter by subject and write its texts in one way (#733)
 * Share between the apps what a file of iWork converts (#732)

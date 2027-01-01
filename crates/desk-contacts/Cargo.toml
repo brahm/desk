@@ -10,11 +10,7 @@ publish.workspace = true
 
 [dependencies]
 desk-model.workspace = true
-desk-odf.workspace = true
 encoding_rs.workspace = true
-
-[dev-dependencies]
-zip.workspace = true
 
 [lints]
 workspace = true

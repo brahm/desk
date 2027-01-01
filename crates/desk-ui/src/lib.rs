@@ -264,6 +264,9 @@ pub struct Opener {
     /// Writes a document as an EPUB book, for File > Export To > EPUB
     /// (W032, W174); none when the app does not export to EPUB.
     pub epub: Option<EpubFn>,
+    /// Reads the tables of a spreadsheet of ODF, as the source of a mail
+    /// merge (MAL-05); none when the app merges no mail.
+    pub merge_tables: Option<MergeTablesFn>,
     /// The kind of template it saves, for File > Save as Template and My
     /// Templates of the template chooser (W023, DOC-13); none when the app
     /// saves no templates.
@@ -439,6 +442,20 @@ static OBJECTS_FORMAT: std::sync::OnceLock<ObjectsFormat> = std::sync::OnceLock:
 /// says.
 pub(crate) fn objects_format() -> Option<ObjectsFormat> {
     OBJECTS_FORMAT.get().copied()
+}
+
+/// Reads the tables of a spreadsheet of ODF, of the bytes of its package
+/// or of its flat XML.
+pub type MergeTablesFn = fn(&[u8]) -> Result<Vec<desk_model::MergeTable>, String>;
+
+static MERGE_TABLES: std::sync::OnceLock<MergeTablesFn> = std::sync::OnceLock::new();
+
+/// Reads the tables of a spreadsheet with the filter that the app gave.
+pub(crate) fn merge_tables(bytes: &[u8]) -> Result<Vec<desk_model::MergeTable>, String> {
+    MERGE_TABLES.get().map_or_else(
+        || Err("no filter reads spreadsheets".into()),
+        |read| read(bytes),
+    )
 }
 
 /// Writes a document as the bytes of a file, with a preview of its first
@@ -723,6 +740,9 @@ pub fn run(profile: &'static Profile) -> gtk::glib::ExitCode {
     register_icons();
     if let Some(format) = opener.and_then(|o| o.objects) {
         let _ = OBJECTS_FORMAT.set(format);
+    }
+    if let Some(read) = opener.and_then(|o| o.merge_tables) {
+        let _ = MERGE_TABLES.set(read);
     }
     let mut flags = gio::ApplicationFlags::empty();
     if opener.is_some() {

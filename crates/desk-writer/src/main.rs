@@ -91,6 +91,7 @@ const OPENER: Opener = Opener {
     }),
     word: Some(word),
     epub: Some(epub),
+    merge_tables: Some(|bytes| desk_filters::merge_tables(bytes).map_err(|e| e.to_string())),
     template: Some(desk_ui::TemplateFormat {
         name: n_("OpenDocument Text Template"),
         extension: "ott",

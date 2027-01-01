@@ -262,7 +262,7 @@ fn sf13_ac2_other_programs_read_a_grid_with_named_tables() {
     let bytes = write_ods_with_thumbnail(&document, None).unwrap();
     let source = odf::read_ods_document(&bytes).unwrap();
     // Each sheet is a table:table, as the mail merge reads it.
-    let sheets = odf::read_ods(&bytes).unwrap();
+    let sheets = odf::read_package_sheets(&bytes).unwrap();
     let names: Vec<&str> = sheets.iter().map(|s| s.name.as_str()).collect();
     assert_eq!(names, ["Sheet 1", "Sheet 2"]);
     // The first table, then an empty row, then the second.

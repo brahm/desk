@@ -85,8 +85,8 @@ pub use package::{
 };
 pub use read::read_streams;
 pub use sheet::{
-    MAX_SHEET_ROWS, MAX_SHEETS, NamedRange, SPREADSHEET_TYPE, Sheet, SheetBody, read_ods,
-    read_sheets,
+    MAX_SHEET_ROWS, MAX_SHEETS, NamedRange, SPREADSHEET_TYPE, Sheet, SheetBody,
+    read_package_sheets, read_sheets,
 };
 pub use slides::{
     MAX_SLIDES, PRESENTATION_TEMPLATE_TYPE, PRESENTATION_TYPE, SlideBody, slide_name,

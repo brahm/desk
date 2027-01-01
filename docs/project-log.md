@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Split the objects of ODF by subject (#735)
+
+##### What this changes
+
+The reader and the writer of the objects of ODF were one file of 5,200 lines. They are now nine modules: looks, pictures, shapes, places, in_text, captions, drawings, read and write.
+
+The paths of SVG, which the files of iWork use too, are a module of the crate.
+
+A fault that the fuzzer found in the reader of formulas is fixed too. A name that ends as the DURATION of OpenFormula, such as `$$DURATION`, was read as another name.
+
+##### Inventory rows and decisions
+
+- Part of B-211, which closes in the next part.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A script compared the lines removed with the lines added, and only paths, imports and the breaks of lines differ.
+- The files that the tests write are the same as before the division of the filter, but for random names and the time.
+- The unit and widget tests, all the UI tests, the build of the fuzz targets and clippy of Rust 1.101 pass.
+- The test of the names of functions has two more names. It failed before the fix.
+
+##### Risk of merging
+
+- Low. Only the reading of such a name changes, and no function has one.
+
+##### Left undone
+
+- The check of the links between crates and the tables of a mail merge, which are the next part (B-211, B-212).
+
+##### Records updated
+
+- docs/shared-components.md names the new files.
+
 #### Export a PDF with no empty page at its end (W173, SF-15) (#734)
 
 ##### What this changes

@@ -64,9 +64,10 @@ flowchart TB
 ## 3. Crates
 
 Today. One Cargo workspace; an arrow means "depends on". The CI enforces
-two rules (`ci/check-deps.sh`): only `desk-ui` and the three apps use GTK,
-and the MPL-2.0 libraries (`desk-odf`, `desk-iwork`, `desk-formula`,
-`desk-3d`, `desk-ooxml`) use no other Desk crate, so that other programs can reuse them.
+three rules (`ci/check-deps.sh`): only `desk-ui` and the three apps use GTK,
+the MPL-2.0 libraries (`desk-odf`, `desk-iwork`, `desk-formula`,
+`desk-3d`, `desk-ooxml`) use no other Desk crate, so that other programs can
+reuse them, and a crate depends only on those that this picture leads it to.
 
 ```mermaid
 flowchart TB
@@ -98,7 +99,7 @@ flowchart TB
         ooxml[desk-ooxml · MPL<br>Word documents]
     end
     writer & tables & slides --> ui & filters
-    contacts --> model & odf
+    contacts --> model
     ui --> render & layout & text & model & lang & contacts
     convert --> filters & render & layout
     testkit --> filters & render & layout

@@ -31,7 +31,8 @@ fuzz_target!(|data: &[u8]| {
         },
     ];
     for source in &sources {
-        let Ok(records) = read_source(source, |_| Ok(data)) else {
+        let tables = |bytes: &[u8]| desk_filters::merge_tables(bytes).map_err(|e| e.to_string());
+        let Ok(records) = read_source(source, |_| Ok(data), tables) else {
             continue;
         };
         for row in &records.rows {

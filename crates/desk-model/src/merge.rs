@@ -37,6 +37,18 @@ pub enum MergeSource {
     },
 }
 
+/// A table of a spreadsheet as the source of a mail merge reads it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct MergeTable {
+    /// Its name.
+    pub name: String,
+    /// The text of the cells of its rows, without the empty ones at the end
+    /// of each row and of the table.
+    pub rows: Vec<Vec<String>>,
+    /// Whether rows or cells were left out, past the limits of a table.
+    pub truncated: bool,
+}
+
 impl MergeSource {
     /// The file of the source, when it is one.
     pub fn file(&self) -> Option<&str> {

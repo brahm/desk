@@ -8109,6 +8109,7 @@ mod tests {
             objects: None,
             word: None,
             epub: None,
+            merge_tables: None,
             template: None,
         };
         const SLIDES: Profile = Profile {
@@ -8809,6 +8810,7 @@ mod tests {
             objects: None,
             word: None,
             epub: None,
+            merge_tables: None,
             template: None,
         };
         const TABLES: Profile = Profile {

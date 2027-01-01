@@ -168,6 +168,7 @@ const OPENER: Opener = Opener {
     objects: None,
     word: None,
     epub: None,
+    merge_tables: None,
     template: Some(TemplateFormat {
         name: n_("OpenDocument Spreadsheet Template"),
         extension: "ots",

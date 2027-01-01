@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-27 13:37+0000\n"
+"POT-Creation-Date: 2026-12-27 15:09+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Catalan\n"
@@ -22,65 +22,65 @@ msgstr ""
 msgid "OpenDocument Presentation"
 msgstr "Presentació OpenDocument"
 
-#: crates/desk-slides/src/main.rs:37
+#: crates/desk-slides/src/main.rs:38
 msgid "OpenDocument Presentation Template"
 msgstr "Plantilla de presentació OpenDocument"
 
-#: crates/desk-slides/src/main.rs:42
+#: crates/desk-slides/src/main.rs:43
 msgid "Choose a Theme"
 msgstr "Trieu un tema"
 
-#: crates/desk-slides/src/main.rs:43
+#: crates/desk-slides/src/main.rs:44
 msgid "Start a new presentation, or open an OpenDocument presentation."
 msgstr "Comenceu una presentació nova o obriu una presentació OpenDocument."
 
-#: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/main.rs:181
+#: crates/desk-slides/src/main.rs:47 crates/desk-tables/src/main.rs:182
 #: crates/desk-ui/src/object_styles_pane.rs:33
 #: crates/desk-ui/src/shape_library.rs:75 crates/desk-ui/src/templates.rs:227
 msgid "Basic"
 msgstr "Bàsic"
 
-#: crates/desk-slides/src/main.rs:49 crates/desk-ui/src/style_looks.rs:53
+#: crates/desk-slides/src/main.rs:50 crates/desk-ui/src/style_looks.rs:53
 msgid "White"
 msgstr "Blanc"
 
-#: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:643
+#: crates/desk-slides/src/main.rs:62 crates/desk-tables/src/area.rs:643
 #: crates/desk-tables/src/inspector.rs:132
-#: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:189
-#: crates/desk-tables/src/main.rs:199 crates/desk-ui/src/formatting.rs:479
+#: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:190
+#: crates/desk-tables/src/main.rs:200 crates/desk-ui/src/formatting.rs:479
 #: crates/desk-ui/src/inspector.rs:185 crates/desk-ui/src/inspector.rs:224
-#: crates/desk-ui/src/links.rs:105 crates/desk-writer/src/main.rs:234
+#: crates/desk-ui/src/links.rs:105 crates/desk-writer/src/main.rs:235
 msgid "Sheet"
 msgstr "Full"
 
-#: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:643
-#: crates/desk-tables/src/main.rs:189 crates/desk-tables/src/main.rs:199
+#: crates/desk-slides/src/main.rs:62 crates/desk-tables/src/area.rs:643
+#: crates/desk-tables/src/main.rs:190 crates/desk-tables/src/main.rs:200
 #: crates/desk-ui/src/editing/sheets.rs:66
 #: crates/desk-ui/src/editing/tables.rs:499
 #: crates/desk-ui/src/formatting.rs:509 crates/desk-ui/src/inspector.rs:164
-#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:147
-#: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
+#: crates/desk-ui/src/mail_merge.rs:263 crates/desk-ui/src/table_pane.rs:147
+#: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:235
 msgid "Table"
 msgstr "Taula"
 
-#: crates/desk-slides/src/main.rs:64
+#: crates/desk-slides/src/main.rs:65
 msgid "Desk Slides opens OpenDocument presentations (.odp)."
 msgstr "Desk Slides obre presentacions OpenDocument (.odp)."
 
-#: crates/desk-slides/src/main.rs:99
+#: crates/desk-slides/src/main.rs:100
 msgid "Fit Slide"
 msgstr "Ajusta a la diapositiva"
 
-#: crates/desk-slides/src/main.rs:106
+#: crates/desk-slides/src/main.rs:107
 #: crates/desk-ui/src/document_controls.rs:439
 msgid "Go to Slide"
 msgstr "Vés a la diapositiva"
 
-#: crates/desk-slides/src/main.rs:111
+#: crates/desk-slides/src/main.rs:112
 msgid "Slide…"
 msgstr "Diapositiva…"
 
-#: crates/desk-slides/src/main.rs:114
+#: crates/desk-slides/src/main.rs:115
 msgid "Power_Point…"
 msgstr "Power_Point…"
 
@@ -500,26 +500,26 @@ msgstr "Mou al full _següent"
 msgid "OpenDocument Spreadsheet"
 msgstr "Full de càlcul OpenDocument"
 
-#: crates/desk-tables/src/main.rs:172
+#: crates/desk-tables/src/main.rs:173
 msgid "OpenDocument Spreadsheet Template"
 msgstr "Plantilla de full de càlcul OpenDocument"
 
-#: crates/desk-tables/src/main.rs:177 crates/desk-writer/src/main.rs:100
+#: crates/desk-tables/src/main.rs:178 crates/desk-writer/src/main.rs:101
 msgid "Choose a Template"
 msgstr "Trieu una plantilla"
 
-#: crates/desk-tables/src/main.rs:178
+#: crates/desk-tables/src/main.rs:179
 msgid "Start a new spreadsheet, or open an OpenDocument spreadsheet."
 msgstr "Comenceu un full de càlcul nou o obriu un full de càlcul OpenDocument."
 
-#: crates/desk-tables/src/main.rs:184
+#: crates/desk-tables/src/main.rs:185
 #: crates/desk-ui/src/cell_format_pane/items.rs:62
 #: crates/desk-ui/src/preferences.rs:1567 crates/desk-ui/src/templates.rs:231
 #: crates/desk-ui/src/window/slides.rs:414
 msgid "Blank"
 msgstr "En blanc"
 
-#: crates/desk-tables/src/main.rs:202
+#: crates/desk-tables/src/main.rs:203
 msgid "Desk Tables opens OpenDocument spreadsheets (.ods)."
 msgstr "Desk Tables obre fulls de càlcul OpenDocument (.ods)."
 
@@ -1708,7 +1708,7 @@ msgstr "Mostra"
 #: crates/desk-ui/src/format_pane.rs:302 crates/desk-ui/src/format_pane.rs:338
 #: crates/desk-ui/src/format_pane.rs:344 crates/desk-ui/src/format_pane.rs:442
 #: crates/desk-ui/src/formatting.rs:1845 crates/desk-ui/src/graphic_pane.rs:192
-#: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:153
+#: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:157
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
@@ -5396,7 +5396,7 @@ msgstr "Camp del _remitent"
 msgid "_Mail Merge Field"
 msgstr "Camp de _combinació"
 
-#: crates/desk-ui/src/commands.rs:2388 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:2388 crates/desk-ui/src/mail_merge.rs:259
 #: crates/desk-ui/src/undo_names.rs:187
 msgid "Populate With"
 msgstr "Emplena amb"
@@ -5926,7 +5926,7 @@ msgstr "Reprodueix"
 
 #: crates/desk-ui/src/drawing_pane.rs:60
 #: crates/desk-ui/src/equation_editor.rs:110
-#: crates/desk-ui/src/mail_merge.rs:277
+#: crates/desk-ui/src/mail_merge.rs:281
 msgid "Preview"
 msgstr "Previsualització"
 
@@ -7136,7 +7136,7 @@ msgstr "Següent"
 msgid "Find Options"
 msgstr "Opcions de cerca"
 
-#: crates/desk-ui/src/find.rs:598 crates/desk-ui/src/mail_merge.rs:774
+#: crates/desk-ui/src/find.rs:598 crates/desk-ui/src/mail_merge.rs:778
 msgid "{n} of {count}"
 msgstr "{n} de {count}"
 
@@ -8575,7 +8575,7 @@ msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr ""
 "Cal el visualitzador d’ajuda de l’escriptori, el Yelp, per a llegir la guia."
 
-#: crates/desk-ui/src/lib.rs:686
+#: crates/desk-ui/src/lib.rs:703
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -8583,7 +8583,7 @@ msgstr ""
 "El tipus de lletra {requested} no està instal·lat, així que s’utilitza "
 "{used}, que té les mateixes mètriques."
 
-#: crates/desk-ui/src/lib.rs:689
+#: crates/desk-ui/src/lib.rs:706
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -8591,7 +8591,7 @@ msgstr ""
 "El tipus de lletra {requested} no està instal·lat, així que s’utilitza "
 "{used}, que s’hi assembla; les línies poden partir-se en altres punts."
 
-#: crates/desk-ui/src/lib.rs:692
+#: crates/desk-ui/src/lib.rs:709
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -8599,43 +8599,43 @@ msgstr ""
 "El tipus de lletra {requested} no està instal·lat, així que s’utilitza "
 "{used}; les línies poden partir-se en altres punts."
 
-#: crates/desk-ui/src/lib.rs:1051 crates/desk-ui/src/window.rs:1715
+#: crates/desk-ui/src/lib.rs:1071 crates/desk-ui/src/window.rs:1715
 #: crates/desk-ui/src/window.rs:3586
 msgid "Untitled"
 msgstr "Sense títol"
 
-#: crates/desk-ui/src/lib.rs:1054
+#: crates/desk-ui/src/lib.rs:1074
 msgid "Recover Unsaved Changes?"
 msgstr "Voleu recuperar els canvis no desats?"
 
-#: crates/desk-ui/src/lib.rs:1060
+#: crates/desk-ui/src/lib.rs:1080
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} s’ha tancat de manera inesperada. S’han conservat els canvis d’aquest "
 "document: {names}."
 
-#: crates/desk-ui/src/lib.rs:1062
+#: crates/desk-ui/src/lib.rs:1082
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} s’ha tancat de manera inesperada. S’han conservat els canvis d’aquests "
 "documents: {names}."
 
-#: crates/desk-ui/src/lib.rs:1068 crates/desk-ui/src/window.rs:4351
+#: crates/desk-ui/src/lib.rs:1088 crates/desk-ui/src/window.rs:4351
 #: crates/desk-ui/src/window.rs:4405
 msgid "_Discard"
 msgstr "_Descarta"
 
-#: crates/desk-ui/src/lib.rs:1069
+#: crates/desk-ui/src/lib.rs:1089
 msgid "_Recover"
 msgstr "_Recupera"
 
-#: crates/desk-ui/src/lib.rs:1104
+#: crates/desk-ui/src/lib.rs:1124
 msgid "Open a Document"
 msgstr "Obre un document"
 
-#: crates/desk-ui/src/lib.rs:1126
+#: crates/desk-ui/src/lib.rs:1146
 msgid "All Documents"
 msgstr "Tots els documents"
 
@@ -8977,139 +8977,139 @@ msgstr "_Més camps"
 msgid "Full Name"
 msgstr "Nom complet"
 
-#: crates/desk-ui/src/mail_merge.rs:124
+#: crates/desk-ui/src/mail_merge.rs:128
 msgid "Choose where the data come from first."
 msgstr "Trieu primer d’on vénen les dades."
 
-#: crates/desk-ui/src/mail_merge.rs:128 crates/desk-ui/src/mail_merge.rs:759
+#: crates/desk-ui/src/mail_merge.rs:132 crates/desk-ui/src/mail_merge.rs:763
 msgid "The source has no records."
 msgstr "La font no té registres."
 
-#: crates/desk-ui/src/mail_merge.rs:140
+#: crates/desk-ui/src/mail_merge.rs:144
 msgid "The contacts of the desktop cannot be read."
 msgstr "No es poden llegir els contactes de l’escriptori."
 
-#: crates/desk-ui/src/mail_merge.rs:141
+#: crates/desk-ui/src/mail_merge.rs:145
 msgid "The file is too large."
 msgstr "El fitxer és massa gran."
 
-#: crates/desk-ui/src/mail_merge.rs:142
+#: crates/desk-ui/src/mail_merge.rs:146
 msgid "The file is not a vCard, ODS or CSV file."
 msgstr "El fitxer no és un fitxer vCard, ODS ni CSV."
 
-#: crates/desk-ui/src/mail_merge.rs:144
+#: crates/desk-ui/src/mail_merge.rs:148
 msgid "The spreadsheet has no table named “{name}”."
 msgstr "El full de càlcul no té cap taula anomenada «{name}»."
 
-#: crates/desk-ui/src/mail_merge.rs:146
+#: crates/desk-ui/src/mail_merge.rs:150
 msgid "The file cannot be read."
 msgstr "No es pot llegir el fitxer."
 
-#: crates/desk-ui/src/mail_merge.rs:154
+#: crates/desk-ui/src/mail_merge.rs:158
 msgid "All Contacts"
 msgstr "Tots els contactes"
 
-#: crates/desk-ui/src/mail_merge.rs:187
+#: crates/desk-ui/src/mail_merge.rs:191
 msgid "More _Fields"
 msgstr "_Més camps"
 
-#: crates/desk-ui/src/mail_merge.rs:220
+#: crates/desk-ui/src/mail_merge.rs:224
 msgid "Choose"
 msgstr "Tria"
 
-#: crates/desk-ui/src/mail_merge.rs:263 crates/desk-ui/src/undo_names.rs:19
+#: crates/desk-ui/src/mail_merge.rs:267 crates/desk-ui/src/undo_names.rs:19
 msgid "Add"
 msgstr "Afegeix"
 
-#: crates/desk-ui/src/mail_merge.rs:267
+#: crates/desk-ui/src/mail_merge.rs:271
 msgid "Add Merge Field"
 msgstr "Afegeix un camp de combinació"
 
-#: crates/desk-ui/src/mail_merge.rs:271
+#: crates/desk-ui/src/mail_merge.rs:275
 msgid "Match…"
 msgstr "Fes coincidir…"
 
-#: crates/desk-ui/src/mail_merge.rs:275 crates/desk-ui/src/mail_merge.rs:720
+#: crates/desk-ui/src/mail_merge.rs:279 crates/desk-ui/src/mail_merge.rs:724
 msgid "Match Fields"
 msgstr "Fes coincidir els camps"
 
-#: crates/desk-ui/src/mail_merge.rs:280 crates/desk-ui/src/mail_merge.rs:291
+#: crates/desk-ui/src/mail_merge.rs:284 crates/desk-ui/src/mail_merge.rs:295
 msgid "Previous Record"
 msgstr "Registre anterior"
 
-#: crates/desk-ui/src/mail_merge.rs:286 crates/desk-ui/src/mail_merge.rs:292
+#: crates/desk-ui/src/mail_merge.rs:290 crates/desk-ui/src/mail_merge.rs:296
 msgid "Next Record"
 msgstr "Registre següent"
 
-#: crates/desk-ui/src/mail_merge.rs:299
+#: crates/desk-ui/src/mail_merge.rs:303
 msgid "Record"
 msgstr "Registre"
 
-#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:189
+#: crates/desk-ui/src/mail_merge.rs:308 crates/desk-ui/src/table_pane.rs:189
 msgid "Merge"
 msgstr "Combina"
 
-#: crates/desk-ui/src/mail_merge.rs:309
+#: crates/desk-ui/src/mail_merge.rs:313
 msgid "Mail Merge"
 msgstr "Combinació de correspondència"
 
-#: crates/desk-ui/src/mail_merge.rs:427
+#: crates/desk-ui/src/mail_merge.rs:431
 msgid "vCard Files"
 msgstr "Fitxers vCard"
 
-#: crates/desk-ui/src/mail_merge.rs:432
+#: crates/desk-ui/src/mail_merge.rs:436
 msgid "Spreadsheets"
 msgstr "Fulls de càlcul"
 
-#: crates/desk-ui/src/mail_merge.rs:443
+#: crates/desk-ui/src/mail_merge.rs:447
 msgid "Choose a vCard File"
 msgstr "Trieu un fitxer vCard"
 
-#: crates/desk-ui/src/mail_merge.rs:445
+#: crates/desk-ui/src/mail_merge.rs:449
 msgid "Choose a Spreadsheet"
 msgstr "Trieu un full de càlcul"
 
-#: crates/desk-ui/src/mail_merge.rs:530
+#: crates/desk-ui/src/mail_merge.rs:534
 msgid "Only the first records of the source are used."
 msgstr "Només s’utilitzen els primers registres de la font."
 
-#: crates/desk-ui/src/mail_merge.rs:628
+#: crates/desk-ui/src/mail_merge.rs:632
 msgid "Same Name"
 msgstr "El mateix nom"
 
-#: crates/desk-ui/src/mail_merge.rs:664
+#: crates/desk-ui/src/mail_merge.rs:668
 msgid "The document has no merge fields."
 msgstr "El document no té camps de combinació."
 
-#: crates/desk-ui/src/mail_merge.rs:669 crates/desk-ui/src/undo_names.rs:202
+#: crates/desk-ui/src/mail_merge.rs:673 crates/desk-ui/src/undo_names.rs:202
 msgid "Substitute Closest Match"
 msgstr "Substitueix per la coincidència més propera"
 
-#: crates/desk-ui/src/mail_merge.rs:671
+#: crates/desk-ui/src/mail_merge.rs:675
 msgid "A field with no data takes that of the field closest to it"
 msgstr "Un camp sense dades pren les del camp més proper"
 
-#: crates/desk-ui/src/mail_merge.rs:693
+#: crates/desk-ui/src/mail_merge.rs:697
 msgid "Choose the field of the source that fills each merge field."
 msgstr "Trieu el camp de la font que emplena cada camp de combinació."
 
-#: crates/desk-ui/src/mail_merge.rs:843
+#: crates/desk-ui/src/mail_merge.rs:847
 msgid "_All Contacts"
 msgstr "_Tots els contactes"
 
-#: crates/desk-ui/src/mail_merge.rs:847
+#: crates/desk-ui/src/mail_merge.rs:851
 msgid "Contacts"
 msgstr "Contactes"
 
-#: crates/desk-ui/src/mail_merge.rs:849
+#: crates/desk-ui/src/mail_merge.rs:853
 msgid "_vCard File…"
 msgstr "Fitxer _vCard…"
 
-#: crates/desk-ui/src/mail_merge.rs:850
+#: crates/desk-ui/src/mail_merge.rs:854
 msgid "_Spreadsheet…"
 msgstr "_Full de càlcul…"
 
-#: crates/desk-ui/src/mail_merge.rs:853
+#: crates/desk-ui/src/mail_merge.rs:857
 msgid "_Remove Source"
 msgstr "_Elimina la font"
 
@@ -14081,17 +14081,17 @@ msgstr "Documents del Pages"
 msgid "Word Documents"
 msgstr "Documents del Word"
 
-#: crates/desk-writer/src/main.rs:95
+#: crates/desk-writer/src/main.rs:96
 msgid "OpenDocument Text Template"
 msgstr "Plantilla de text OpenDocument"
 
-#: crates/desk-writer/src/main.rs:101
+#: crates/desk-writer/src/main.rs:102
 msgid "Start a new document, or open an OpenDocument text or a Pages document."
 msgstr ""
 "Comenceu un document nou, o obriu un text OpenDocument o un document del "
 "Pages."
 
-#: crates/desk-writer/src/main.rs:236
+#: crates/desk-writer/src/main.rs:237
 msgid ""
 "Desk Writer opens OpenDocument texts (.odt), Pages documents (.pages) and "
 "Word documents (.docx)."
