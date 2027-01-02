@@ -7,12 +7,13 @@
 use std::sync::Arc;
 
 use desk_model::{
-    CharAttrs, Document, FIELD_CHARACTER, Field, MarginPlace, ParaAttrs, StyleFamily,
+    CharAttrs, Document, FIELD_CHARACTER, Field, MarginPlace, ParaAttrs, Story, StyleFamily,
 };
 
 use crate::fields::today;
 use crate::text_nav::{Selection, Spot};
 
+use super::stories::story_pages;
 use super::{TextEditor, at_spot};
 
 /// A field that Insert puts at the cursor (EST-27).
@@ -236,7 +237,8 @@ impl TextEditor {
 
     /// Puts the mark of a new note at the cursor, or in place of the
     /// selection, with an empty note (EST-13). The note takes the Footnote
-    /// Text style when the document has one.
+    /// Text style when the document has one. The cursor goes to the note,
+    /// where a page shows it (PS-2083).
     pub fn insert_note(&self) {
         if self.story().is_some() {
             // Not in headers, footers and notes, as in Pages.
@@ -248,6 +250,7 @@ impl TextEditor {
             return;
         }
         let pending = self.state.borrow_mut().pending.take();
+        let mut made = None;
         let result = {
             let mut state = self.state.borrow_mut();
             state.editor.edit("Insert Note", |edit| {
@@ -286,10 +289,18 @@ impl TextEditor {
                         paragraphs: vec![paragraph].into(),
                     }),
                 )?;
+                made = Some(Story::Note(note));
                 Ok(Spot::of(edit.document(), after))
             })
         };
         self.finish_edit(before, result);
+        let shown = made.filter(|&story| {
+            let state = self.state.borrow();
+            story_pages(&state.layout).iter().any(|(s, _)| *s == story)
+        });
+        if shown.is_some() {
+            self.go_to_story(shown);
+        }
     }
 
     /// Sets the text of a note from the text of its row in the Inspector,

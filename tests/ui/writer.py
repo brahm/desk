@@ -2345,7 +2345,7 @@ def saved_part(letter, part, pattern):
 
 
 def master_objects(work):
-    """Arrange, Move to Section Master puts a shape on the master of its
+    """Arrange, Move Object to Section Layout puts a shape on the master of its
     section, saved in the master page; it is selected again only once
     master objects are made selectable, and goes back to the page with
     Move to Page (INT-05, EST-21)."""
@@ -3686,9 +3686,16 @@ def add_page_and_new_style(work):
             "Add Page is in the header bar, with the sidebar closed (GNM-12)",
             extents(add).y < extents(document).y,
         )
+        before = text_of(document)
         pressed(add)
-        wait_for("the new page", lambda: text_of(document).startswith("\n"))
-        check("Add Page adds a blank page to a word processing document (GNM-12)", True)
+        # After the page of the cursor, whose last paragraph may go on.
+        wait_for("the new page", lambda: len(text_of(document)) > len(before))
+        after, caret = text_of(document), caret_of(document)
+        check(
+            "Add Page adds a blank page to a word processing document (GNM-12)",
+            after[caret - 1 : caret + 1] == "\n\n"
+            and after.replace("\n", "") == before.replace("\n", ""),
+        )
         activate("screen-view")
         wait_for(
             "Add Page to turn off in Screen View",
@@ -3757,9 +3764,8 @@ def add_page_and_new_style(work):
             ["xdotool", "search", "--sync", "--name", name, "windowfocus", "--sync"],
             check=True,
         )
-        # The paragraph of the style, alone: the page added before is a
-        # paragraph of another style.
-        press("ctrl+End", "shift+Home", "ctrl+b")
+        # A paragraph with text: that of the page added before has none.
+        press("ctrl+Home", "shift+End", "ctrl+b")
         update = wait_for("Update beside the style", lambda: popover_button(app, "Update"))
         check("Update shows when the text differs from its style (STY-06)", True)
         pressed(update)
@@ -3806,7 +3812,7 @@ def sidebar_pages(work):
         wait_for("the styles in the sidebar", lambda: shown_pages() == ["styles"])
         wait_for("the paragraph styles", lambda: showing_named(app, "Paragraph Styles"))
         check("Ctrl+Shift+T shows the Styles page of the sidebar, not a drawer (INT-18)", True)
-        activate("comments")
+        press("ctrl+shift+alt+c")
         wait_for("the comments in the sidebar", lambda: shown_pages() == ["comments"])
         check(
             "the Comments page takes the place of the styles",
@@ -3865,6 +3871,20 @@ def sidebar_pages(work):
         press("Escape")
         wait_for("the bubble to go", lambda: showing_named(app, "Why landscape?") is None)
         check("and Escape takes the bubble away", True)
+        # B-127, B-129: the keys that Pages has for the changes.
+        activate("track-changes")
+        press("ctrl+End")
+        type_text(" kept")
+        press("ctrl+Home", "ctrl+alt+k", "ctrl+alt+k")
+        wait_for("the change selected", lambda: action_enabled("accept-change"))
+        check("Next Comment stops at a change too (REV-04)", True)
+        press("ctrl+alt+a", "ctrl+s")
+        wait_for(
+            "the change accepted",
+            lambda: saved_content(letter, r" kept")
+            and not saved_content(letter, r"<text:insertion"),
+        )
+        check("Ctrl+Alt+A accepts the change (REV-06)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)
@@ -4249,9 +4269,11 @@ def object_styles(work):
 
         # The keyboard moves the sample that has the focus, and a drag any.
         def place_of_the_new_style():
-            return [n.get_name() for n in style_samples(app)].index("Style")
+            names = [n.get_name() for n in style_samples(app)]
+            # The samples are made again while one moves.
+            return names.index("Style") if "Style" in names else None
 
-        last = place_of_the_new_style()
+        last = wait_for("the sample in its place", place_of_the_new_style)
         press("alt+Left")
         wait_for("the sample a place before", lambda: place_of_the_new_style() == last - 1)
         press("alt+Left")
@@ -4260,7 +4282,7 @@ def object_styles(work):
         time.sleep(0.5)
         ends = [middle_of(style_samples(app)[place], "ObjectStyles.odt") for place in (last - 2, 0)]
         drag(app, *ends)
-        wait_for("the sample dropped by the first", lambda: place_of_the_new_style() <= 1)
+        wait_for("the sample dropped by the first", lambda: place_of_the_new_style() in (0, 1))
         check("a drag moves a sample (B-300)", True)
     finally:
         writer.terminate()

@@ -316,7 +316,7 @@ def slides():
         wait_for("the commands", lambda: app.shown("Commands") and app.shown("Light Table"))
         listed = {n.get_name() for n in walk(app.tree) if n.get_role() == Atspi.Role.LABEL}
         check("Search Commands has the commands of a presentation", "Light Table" in listed)
-        writers = {"Move to Section Master", "Move to Page", "Make Master Objects Selectable", "Around",
+        writers = {"Move Object to Section Layout", "Move to Page", "Make Layout Objects Selectable", "Around",
                    "Add Linked Text Box", "Save a Copy as Final…", "Screen View",
                    "Show invisibles (breaks and spaces)", "Fit Width", "Two Pages"} & listed
         check(f"and none of a document of text (KS-0276): {writers}", not writers)

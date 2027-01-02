@@ -80,7 +80,7 @@ impl TextEditor {
 
     /// Moves the selected floating objects to the master of the section
     /// of their page, where they stay as they are and show on every page
-    /// of the section (EST-21): "Move Objects to Section Master".
+    /// of the section (EST-21): "Move Object to Section Layout".
     pub fn move_objects_to_master(&self) {
         let placed: Vec<(NodeId, Anchor, Frame)> = {
             let state = self.state.borrow();
@@ -105,7 +105,7 @@ impl TextEditor {
                 })
                 .collect()
         };
-        self.move_objects("Move to Section Master", placed);
+        self.move_objects("Move to Section Layout", placed);
     }
 
     /// Moves the selected objects of a master to the page where they are

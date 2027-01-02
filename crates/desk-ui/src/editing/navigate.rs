@@ -148,7 +148,7 @@ impl TextEditor {
                 true
             });
         }
-        // A comment is selected, as Next Comment does.
+        // A comment is selected, with its text.
         if kind == Navigate::Comment {
             return self.go_to_comment(forward).is_some();
         }

@@ -394,7 +394,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 139] = [
+const DOCUMENT_ACTIONS: [&str; 137] = [
     "outline",
     "screen-view",
     "text-size",
@@ -504,8 +504,6 @@ const DOCUMENT_ACTIONS: [&str; 139] = [
     "reject-change",
     "accept-all-changes",
     "reject-all-changes",
-    "next-review-item",
-    "previous-review-item",
     "insert-toc",
     "insert-toc-in",
     "update-toc",
@@ -870,6 +868,18 @@ impl DocumentWindow {
             .css_classes(["desk-comment-popover"])
             .build();
         bubble_popover.set_parent(view.area());
+        // A popover that hides by itself holds the keys of the window, so
+        // those that go from comment to comment are its own as well.
+        let keys = gtk::ShortcutController::new();
+        for action in ["win.next-comment", "win.previous-comment"] {
+            for key in commands::shared(action).map_or(&[][..], |c| c.keys) {
+                keys.add_shortcut(gtk::Shortcut::new(
+                    gtk::ShortcutTrigger::parse_string(key),
+                    Some(gtk::NamedAction::new(action)),
+                ));
+            }
+        }
+        bubble_popover.add_controller(keys);
         // The pages keep no child of their own when they go.
         let child = bubble_popover.clone();
         view.area().connect_destroy(move |_| child.unparent());
@@ -5228,10 +5238,23 @@ impl DocumentWindow {
             let weak = Rc::downgrade(self);
             action.connect_activate(move |_, _| {
                 let Some(this) = weak.upgrade() else { return };
-                this.reveal_comments();
-                match this.editor().and_then(|e| e.go_to_comment(forward)) {
-                    Some(id) if !this.nav_shows("comments") => this.show_bubble(id),
-                    Some(_) => {}
+                match this.editor().and_then(|e| e.go_to_review_item(forward)) {
+                    Some(crate::editing::ReviewItem::Comment(id)) => {
+                        this.reveal_comments();
+                        if !this.nav_shows("comments") {
+                            this.show_bubble(id);
+                        }
+                    }
+                    Some(crate::editing::ReviewItem::Change(_)) => {
+                        // At the change selected, in the colour of its
+                        // author (REV-04), in place of the bubble of the
+                        // comment before it.
+                        this.bubble_popover.popdown();
+                        match this.current_change_bubble() {
+                            Some(bubble) => this.change_bubble.show(&bubble, &this.view),
+                            None => this.change_bubble.hide(),
+                        }
+                    }
                     None => this.window().error_bell(),
                 }
             });
@@ -5389,31 +5412,6 @@ impl DocumentWindow {
                     .is_none_or(|e| e.resolve_all_changes(accept) == 0)
                 {
                     this.window().error_bell();
-                }
-            });
-            self.actions.add_action(&action);
-        }
-        for (name, forward) in [("next-review-item", true), ("previous-review-item", false)] {
-            let action = gio::SimpleAction::new(name, None);
-            let weak = Rc::downgrade(self);
-            action.connect_activate(move |_, _| {
-                let Some(this) = weak.upgrade() else { return };
-                match this.editor().and_then(|e| e.go_to_review_item(forward)) {
-                    Some(crate::editing::ReviewItem::Comment(id))
-                        if !this.nav_shows("comments") =>
-                    {
-                        this.show_bubble(id);
-                    }
-                    Some(crate::editing::ReviewItem::Change(_)) => {
-                        // At the change selected, in the colour of its
-                        // author (REV-04).
-                        match this.current_change_bubble() {
-                            Some(bubble) => this.change_bubble.show(&bubble, &this.view),
-                            None => this.change_bubble.hide(),
-                        }
-                    }
-                    Some(_) => {}
-                    None => this.window().error_bell(),
                 }
             });
             self.actions.add_action(&action);

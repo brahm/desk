@@ -10,7 +10,6 @@ impl DocumentWindow {
     /// tables of contents.
     pub(super) fn add_insert_actions(self: &Rc<Self>) {
         for (name, kind) in [
-            ("add-page", BreakKind::Page),
             ("insert-page-break", BreakKind::Page),
             ("insert-column-break", BreakKind::Column),
             ("insert-layout-break", BreakKind::Layout),
@@ -25,6 +24,15 @@ impl DocumentWindow {
             });
             self.actions.add_action(&action);
         }
+
+        let page = gio::SimpleAction::new("add-page", None);
+        let weak = Rc::downgrade(self);
+        page.connect_activate(move |_, _| {
+            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                editor.add_page();
+            }
+        });
+        self.actions.add_action(&page);
 
         for (name, kind) in [
             ("insert-page-number", FieldKind::PageNumber),

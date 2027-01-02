@@ -81,12 +81,12 @@ impl ChangeBubbleView {
         });
         let previous = arrow(
             "go-previous-symbolic",
-            "win.previous-review-item",
+            "win.previous-comment",
             &tr("Previous Comment or Change"),
         );
         let next = arrow(
             "go-next-symbolic",
-            "win.next-review-item",
+            "win.next-comment",
             &tr("Next Comment or Change"),
         );
         self.content.append(&crate::comments_page::heading(

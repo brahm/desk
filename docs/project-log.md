@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Fix what the audits of phase C6 found (#758)
+
+##### What this changes
+
+The two audits of phase C6 read the code of the phase, and this change fixes what they found.
+
+- A small Word file could make its charts take all the memory (S-048). The looks, the names and the codes of the charts now share the limit of their values.
+- A text with thousands of sections took a time that grew with their square to open and to save (S-049). 8,000 sections with a background took 15.6 s to open; now they are saved and opened in less than 2.7 s.
+- The layout of the pages finds the objects of each paragraph at once. A text of 24,000 shapes makes its PDF in 7 s in place of 23.
+- The sheet inside a chart sent to Word is written faster when one column is much longer than the others.
+
+##### Inventory rows and decisions
+
+- No row of the inventory changes, and phase C6 stays open.
+- B-376 is new.
+- S-048 and S-049 are in the security register, fixed.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The tests of S-048 and S-049 failed before the fix.
+- A clock went over 31 kinds of files with 1,500 and 6,000 parts of one kind.
+- 60 random documents went to Word and back twice.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. The layout of pages with objects goes through new code, and the tests of the layout cover it.
+
+##### Left undone
+
+- A comment beside a table leaves an empty paragraph before the table in Word: B-376, moved from C6 to W7.
+- Phase C6 closes after the readings on the Mac and on the Lion virtual machine: B-288, B-314, B-328, B-331, B-365 and B-373.
+
+##### Records updated
+
+- The report of the audit, the security register and the backlog.
+
 #### Record the clips of the Writer manual again (B-260) (#757)
 
 ##### What this changes
