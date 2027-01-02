@@ -12,7 +12,7 @@ use desk_model::{Document, Editor, Object, ObjectKind, Table};
 use desk_odf as odf;
 use desk_table::{
     Border, BorderSet, CellFill, CellRef, Condition, Content, DateUnit, Format, FromToday,
-    LineStyle, Num, Operand, Rgba, Rule, RuleKind, RuleStyle, now,
+    LineStyle, Num, Operand, Rgba, Rule, RuleKind, RuleStyle, TableName, now,
 };
 
 const RED: Rgba = Rgba::rgb(0xf6, 0x61, 0x51);
@@ -251,6 +251,123 @@ fn b122_ac12_t090_each_rule_goes_to_odf_and_comes_back() {
         }
     }
     save("rules-filled", &spreadsheet(filled));
+}
+
+/// T090 (B-122-look-of-tables AC-32, NS-0408): a rule that names a cell of
+/// another table goes to ODF by the sheet and the place of the cell there.
+#[test]
+fn b348_t090_a_rule_of_another_table_goes_to_odf_and_comes_back() {
+    let than = |sheet: Option<&str>, table: &str, cell: &str| {
+        let sheet = sheet.map(str::to_owned);
+        let table = table.to_owned();
+        Operand::Of(TableName { sheet, table }, CellRef::parse(cell).unwrap())
+    };
+    let rule = |than| Rule {
+        kind: RuleKind::Number,
+        condition: Condition::Greater(than),
+        style: RuleStyle {
+            fill: Some(RED),
+            ..RuleStyle::default()
+        },
+    };
+    let mut table = Table::new(4, 4);
+    table.name = "Rules".into();
+    let named = [
+        than(None, "Limits", "B2"),
+        than(Some("It's [2] 1"), "Far", "$B$1"),
+        than(None, "Gone", "B2"),
+    ];
+    for (c, named) in (0u32..).zip(named) {
+        let rules: Arc<[Rule]> = Arc::from([rule(named)]);
+        for r in 0..4 {
+            let cell = table.cell_mut(r, c);
+            cell.content = Content::Number(Num(f64::from(r) * 2.0));
+            cell.rules = desk_table::moved_rules(&rules, 0, i64::from(r) - 1);
+        }
+    }
+    let mut limits = Table::new(5, 2);
+    limits.name = "Limits".into();
+    for r in 0..5 {
+        limits.cell_mut(r, 1).content = Content::Number(Num(f64::from(r) + 1.0));
+    }
+    let mut far = Table::new(1, 2);
+    far.name = "Far".into();
+    far.cell_mut(0, 1).content = Content::Number(Num(3.0));
+
+    let mut editor = Editor::new(spreadsheet(table));
+    let object = editor.document().objects().iter().next().unwrap().clone();
+    editor
+        .edit("Test", |edit| {
+            edit.replace_object(Object {
+                kind: ObjectKind::Table(Arc::new(limits)),
+                ..object.clone()
+            })?;
+            edit.add_sheet(None, "It's [2]", "Far")?;
+            Ok(())
+        })
+        .unwrap();
+    let last = editor.document().objects().iter().last().unwrap().clone();
+    editor
+        .edit("Test", |edit| {
+            edit.replace_object(Object {
+                kind: ObjectKind::Table(Arc::new(far)),
+                ..last
+            })
+        })
+        .unwrap();
+    let document = editor.document();
+    let bytes = save("rules-of-tables", document);
+    let source = odf::read_ods_document(&bytes).unwrap();
+    let maps = |style: &odf::Style| style.properties.table.maps.clone();
+    let mut conditions: Vec<String> = source
+        .automatic_styles
+        .iter()
+        .flat_map(maps)
+        .map(|map| map.condition)
+        .collect();
+    conditions.sort();
+    // An empty row is between the two tables of the first sheet, and the
+    // header of a table has a style of its own.
+    let limits = "[$'Rob''s sheet 1'.B";
+    let far = "[$'It''s [2] 1'.$B$1]";
+    assert_eq!(
+        conditions,
+        [
+            format!("is-true-formula(AND(ISNUMBER([.A7]);[.A7]>{limits}1]))"),
+            format!("is-true-formula(AND(ISNUMBER([.A8]);[.A8]>{limits}2]))"),
+            format!("is-true-formula(AND(ISNUMBER([.B7]);[.B7]>{far}))"),
+            format!("is-true-formula(AND(ISNUMBER([.B8]);[.B8]>{far}))"),
+        ]
+    );
+
+    let source = {
+        let mut source = source;
+        for range in &mut source.named_ranges {
+            range.desk = None;
+        }
+        source
+    };
+    let read = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    let ObjectKind::Table(came) = &read.objects().iter().next().unwrap().kind else {
+        panic!("a table");
+    };
+    // The cells of one sheet of another program are one table.
+    let of = |r: u32, c: u32| came.cell(6 + r, c).rules[0].condition.operands()[0].clone();
+    assert_eq!(of(1, 0), Operand::Cell(CellRef::parse("B2").unwrap()));
+    assert_eq!(of(3, 0), Operand::Cell(CellRef::parse("B4").unwrap()));
+    assert_eq!(of(2, 1), than(Some("It's [2] 1"), "Table 1", "$B$1"));
+    let values = read.table_values(came, now(), &read.locale());
+    let red = |c| (0..4).map(move |r| (r, c));
+    let holds = |(r, c): (u32, u32)| came.rule_style(&values, 6 + r, c).fill.is_some();
+    // 0, 2, 4 and 6 over 1, 2, 3 and 4, and over 3.
+    assert_eq!(
+        red(0).map(holds).collect::<Vec<_>>(),
+        [false, false, true, true]
+    );
+    assert_eq!(
+        red(1).map(holds).collect::<Vec<_>>(),
+        [false, false, true, true]
+    );
 }
 
 /// T090: the cells of one rule share a style, and what a file has beside the

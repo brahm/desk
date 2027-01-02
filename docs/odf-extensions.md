@@ -761,6 +761,10 @@ document.
   takes the whole look from the first that holds, and dates, lengths of time
   and true or false for numbers. Desk reads the same conditions back from a
   file with no JSON, and leaves out those that are none of its tests.
+  A cell of another table (B-348, D-286) is an operand `Of` with the name of the
+  sheet, or none, the name of the table and the cell. In the condition it is a
+  cell of its sheet, as `[$Sheet2.B5]`. A Desk from before it reads the table
+  from the cells of ODF.
   The lines of the look of a table (T065, D-227) are under `lines` of its
   `style`: seven of them, each with its `border` and whether it is `shown`.
   The rows keep the lines `above`, `left` and `below` of their cells: `true`

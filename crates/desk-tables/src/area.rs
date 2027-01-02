@@ -437,10 +437,13 @@ impl SheetsArea {
         });
     }
 
-    /// Shows the sheet at `index`, with nothing selected on it.
+    /// Shows the sheet at `index`, with nothing selected on it. While a formula
+    /// or a rule waits for a cell, which may be there, its own stays selected.
     fn show_sheet(&self, index: usize) {
         self.menu_target.set(None);
-        if let Some(editor) = self.editor() {
+        if let Some(editor) = self.editor()
+            && !(editor.formula_open() || editor.waits_for_cell())
+        {
             editor.select_objects(Vec::new());
         }
         self.view.turn_to(index);

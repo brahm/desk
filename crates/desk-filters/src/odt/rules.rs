@@ -9,7 +9,7 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-use desk_formula::CellRef;
+use desk_formula::{CellRef, Formula};
 use desk_model::Table;
 use desk_odf as odf;
 use desk_table::{
@@ -150,6 +150,11 @@ fn value(operand: &Operand) -> Option<String> {
         Operand::Text(text) if text.is_empty() => return None,
         Operand::Text(text) => format!("\"{}\"", text.replace('"', "\"\"")),
         Operand::Cell(cell) => format!("[.{cell}]"),
+        Operand::Of(..) => {
+            let expr = operand.reference()?;
+            let formula = Formula { expr }.to_odf();
+            formula.trim_start_matches("of:=").to_owned()
+        }
         Operand::Deleted => return None,
     })
 }
@@ -241,6 +246,21 @@ fn take_value(text: &mut &str) -> Option<Operand> {
         let cell = CellRef::parse(cell)?;
         *text = rest;
         return Some(Operand::Cell(cell));
+    }
+    if text.starts_with('[') {
+        // A quoted name of a sheet can have any character.
+        let mut quoted = false;
+        let end = text.find(|c| {
+            quoted ^= c == '\'';
+            c == ']' && !quoted
+        })?;
+        let (cell, rest) = text.split_at_checked(end + 1)?;
+        let formula = Formula::parse_odf(&format!("={cell}")).ok()?;
+        *text = rest;
+        return match Operand::of_reference(&formula.expr) {
+            Operand::Deleted => None,
+            cell => Some(cell),
+        };
     }
     if let Some(mut rest) = text.strip_prefix('"') {
         let mut value = String::new();
@@ -457,17 +477,20 @@ fn told_from(rules: &[Rule], at: CellRef) -> Vec<Rule> {
     let mut rules = rules.to_vec();
     for rule in &mut rules {
         for operand in rule.condition.operands_mut() {
-            if let Operand::Cell(cell) = *operand {
-                let from = |own: u32, at: u32, stays: bool| match stays {
-                    true => format!("${own}"),
-                    false => (i64::from(own) - i64::from(at)).to_string(),
-                };
-                *operand = Operand::Text(format!(
-                    "\u{0}{},{}",
-                    from(cell.col, at.col, cell.col_abs),
-                    from(cell.row, at.row, cell.row_abs)
-                ));
-            }
+            let (table, cell) = match operand {
+                Operand::Cell(cell) => (None, *cell),
+                Operand::Of(table, cell) => (Some(&*table), *cell),
+                _ => continue,
+            };
+            let from = |own: u32, at: u32, stays: bool| match stays {
+                true => format!("${own}"),
+                false => (i64::from(own) - i64::from(at)).to_string(),
+            };
+            *operand = Operand::Text(format!(
+                "\u{0}{},{},{table:?}",
+                from(cell.col, at.col, cell.col_abs),
+                from(cell.row, at.row, cell.row_abs)
+            ));
         }
     }
     rules
@@ -483,7 +506,15 @@ pub(super) fn export(
     sheet: &str,
     top: u32,
 ) {
-    let week_starts = exporter.stories.document.locale().week.0;
+    let document = exporter.stories.document;
+    let week_starts = document.locale().week.0;
+    // The cells of the other tables, in their sheets.
+    let mut others = table.has_links().then(|| {
+        (
+            document.formula_cells(table),
+            super::sheets::places(document),
+        )
+    });
     let mut styles: HashMap<(String, Vec<Rule>), String> = HashMap::new();
     for (r, row) in (0u32..).zip(rows) {
         for (c, cell) in (0u32..).zip(&mut row.cells) {
@@ -512,8 +543,16 @@ pub(super) fn export(
                 .filter_map(|rule| {
                     let mut rule = rule.clone();
                     for operand in rule.condition.operands_mut() {
-                        if let Operand::Cell(cell) = operand {
-                            cell.row = cell.row.checked_add(top)?;
+                        match operand {
+                            Operand::Cell(cell) => cell.row = cell.row.checked_add(top)?,
+                            Operand::Of(..) => {
+                                let (cells, places) = others.as_mut()?;
+                                let expr = operand.reference()?;
+                                let named = cells.of(&Formula { expr });
+                                let placed = super::sheets::in_sheets(&named, places);
+                                *operand = Operand::of_reference(&placed.expr);
+                            }
+                            _ => {}
                         }
                     }
                     Some(odf::CellMap {
@@ -605,11 +644,17 @@ impl<'a> ReadRules<'a> {
             .entry(&style.name)
             .or_insert_with(|| {
                 let base = maps.iter().find_map(|map| map.base.as_ref());
-                let base = base.map_or(CellRef::new(col, row), |(_, row, col)| {
-                    CellRef::new(*col, *row)
-                });
+                let (sheet, base) = match base {
+                    Some((sheet, row, col)) => (sheet.as_str(), CellRef::new(*col, *row)),
+                    None => ("", CellRef::new(col, row)),
+                };
                 let rules = maps.iter().take(MOST_RULES).filter_map(|map| {
-                    let (kind, condition) = read(&map.condition, base)?;
+                    let (kind, mut condition) = read(&map.condition, base)?;
+                    for operand in condition.operands_mut() {
+                        if let Operand::Of(on, cell) = operand {
+                            *operand = source.charts.operand(sheet, &on.table, *cell)?;
+                        }
+                    }
                     let style = look_of(source, &map.style);
                     (style != RuleStyle::default()).then_some(Rule {
                         kind,
@@ -623,11 +668,25 @@ impl<'a> ReadRules<'a> {
         let away = |to: u32, from: u32| i64::from(to) - i64::from(from);
         let own = moved_rules(rules, away(col, base.col), away(row, base.row));
         if !std::sync::Arc::ptr_eq(&own, rules) {
-            let left = source.rules_left.get().checked_sub(own.len())?;
+            let left = source.rules_left.get().checked_sub(weight(&own))?;
             source.rules_left.set(left);
         }
         Some(own)
     }
+}
+
+/// How many rules some rules count as, each as one and as what its texts take.
+fn weight(rules: &[Rule]) -> usize {
+    let text = |operand: &Operand| match operand {
+        Operand::Text(text) => text.len(),
+        Operand::Of(name, _) => name.table.len() + name.sheet.as_ref().map_or(0, String::len),
+        _ => 0,
+    };
+    let of = |rule: &Rule| {
+        let texts: usize = rule.condition.operands().into_iter().map(text).sum();
+        1 + texts / size_of::<Rule>()
+    };
+    rules.iter().map(of).sum()
 }
 
 /// What a style of cells changes, itself or by its parents, as a rule does.
@@ -684,12 +743,20 @@ mod tests {
                 style("Red", Vec::new(), Some(odf_color(desk_table::Rgba::BLACK))),
                 style("Own", named, None),
                 style("Same", vec![map("cell-content()>5")], None),
+                style(
+                    "Long",
+                    vec![
+                        map("cell-content()>[.B1]"),
+                        map(&format!("cell-content()=\"{}\"", "a".repeat(10_000))),
+                    ],
+                    None,
+                ),
             ],
             ..odf::TextDocument::default()
         };
         let source = crate::odt::source::Source::new(&document);
-        let [_, own, same] = &document.automatic_styles[..] else {
-            panic!("three styles");
+        let [_, own, same, long] = &document.automatic_styles[..] else {
+            panic!("four styles");
         };
         source.rules_left.set(5);
         let mut read = ReadRules::default();
@@ -697,5 +764,10 @@ mod tests {
         let counts: Vec<_> = (0..5).map(|row| count(own, row)).collect();
         assert_eq!(counts, [Some(2), Some(2), None, None, None]);
         assert_eq!(count(same, 9), Some(1));
+        // S-050: a long text counts as what it takes.
+        source.rules_left.set(10 + 10_000 / size_of::<Rule>());
+        let mut read = ReadRules::default();
+        let mut count = |row| read.of(&source, long, (row, 0)).map(|rules| rules.len());
+        assert_eq!((count(0), count(1)), (Some(2), None));
     }
 }

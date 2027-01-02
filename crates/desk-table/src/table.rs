@@ -831,7 +831,7 @@ impl<T: CellText> Table<T> {
             for (cell, repeated) in cells.iter_mut().zip(&repeated) {
                 cell.comment = None;
                 let delta = i64::from(at + k) - i64::from(model_row);
-                cell.rules = crate::conditional::map_rule_cells(&cell.rules, &mut |r| {
+                cell.rules = crate::conditional::copied_rules(&cell.rules, (0, delta), &mut |r| {
                     copied_ref(r, Axis::Rows, at, count, delta)
                 });
                 if let Some(f) = repeated
@@ -937,7 +937,7 @@ impl<T: CellText> Table<T> {
                 let mut cell = model[r].clone();
                 cell.comment = None;
                 let delta = i64::from(at + k) - i64::from(model_col);
-                cell.rules = crate::conditional::map_rule_cells(&cell.rules, &mut |x| {
+                cell.rules = crate::conditional::copied_rules(&cell.rules, (delta, 0), &mut |x| {
                     copied_ref(x, Axis::Columns, at, count, delta)
                 });
                 cell

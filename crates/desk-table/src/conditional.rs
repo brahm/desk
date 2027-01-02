@@ -4,7 +4,11 @@
 //! Conditional formatting: rules that change how a cell looks by its
 //! value (TAB-21, T090).
 
-use desk_formula::{CellRef, Value, date_from_days, days_from_date};
+use std::sync::Arc;
+
+use desk_formula::{
+    CellRef, ErrorKind, Expr, Formula, TableName, Value, date_from_days, days_from_date,
+};
 
 use crate::cell::{Num, Rgba};
 
@@ -17,6 +21,11 @@ pub enum Operand {
     Text(String),
     /// The value of a cell of the same table.
     Cell(#[serde(with = "cell_ref")] CellRef),
+    /// The value of a cell of another table (T090, NS-0408).
+    Of(
+        #[serde(with = "table_name")] TableName,
+        #[serde(with = "cell_ref")] CellRef,
+    ),
     /// A cell that was deleted with its row or column: no rule that
     /// compares with it applies.
     Deleted,
@@ -39,6 +48,53 @@ mod cell_ref {
             col_abs,
             row_abs,
         })
+    }
+}
+
+/// The name of a table, saved as that of its sheet, if any, and its own.
+mod table_name {
+    use desk_formula::TableName;
+    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+    pub fn serialize<S: Serializer>(name: &TableName, s: S) -> Result<S::Ok, S::Error> {
+        (&name.sheet, &name.table).serialize(s)
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<TableName, D::Error> {
+        let (sheet, table) = Deserialize::deserialize(d)?;
+        Ok(TableName { sheet, table })
+    }
+}
+
+impl Operand {
+    /// The part of a formula that names the cell; none for a value.
+    pub fn reference(&self) -> Option<Expr> {
+        Some(match self {
+            Self::Number(_) | Self::Text(_) => return None,
+            Self::Cell(cell) => Expr::Cell(*cell),
+            Self::Of(table, cell) => Expr::Of(Box::new(table.clone()), Box::new(Expr::Cell(*cell))),
+            Self::Deleted => Expr::Error(ErrorKind::Reference),
+        })
+    }
+
+    /// The cell that a part of a formula names. Any other part names none, as
+    /// that of a deleted one.
+    pub fn of_reference(part: &Expr) -> Self {
+        match part {
+            Expr::Cell(cell) => Self::Cell(*cell),
+            Expr::Of(table, part) => match **part {
+                Expr::Cell(cell) => Self::Of(TableName::clone(table), cell),
+                _ => Self::Deleted,
+            },
+            _ => Self::Deleted,
+        }
+    }
+
+    /// The address of the cell, as a formula has it, such as `Table 2::B2`;
+    /// none for a value.
+    pub fn address(&self) -> Option<String> {
+        let expr = self.reference()?;
+        Some(Formula { expr }.to_string().split_off(1))
     }
 }
 
@@ -316,21 +372,42 @@ impl Condition {
     }
 }
 
-/// The rules with the cells their operands name changed by `f`, as a
+/// Whether rules compare with cells, of their table or of others.
+pub(crate) fn name_cells(rules: &[Rule]) -> bool {
+    let mut operands = rules.iter().flat_map(|rule| rule.condition.operands());
+    operands.any(|o| matches!(o, Operand::Cell(_) | Operand::Of(..)))
+}
+
+/// The rules with the cells of their table that they name changed by `f`, as a
 /// formula's references are when rows or columns are added or deleted, or
 /// the cell is copied or moved; a cell `f` gives none for was deleted.
 /// The same rules when none names a cell.
 pub(crate) fn map_rule_cells(
-    rules: &std::sync::Arc<[Rule]>,
+    rules: &Arc<[Rule]>,
     f: &mut dyn FnMut(CellRef) -> Option<CellRef>,
-) -> std::sync::Arc<[Rule]> {
-    let names_cells = rules.iter().any(|rule| {
-        rule.condition
-            .operands()
-            .iter()
-            .any(|o| matches!(o, Operand::Cell(_)))
-    });
-    if !names_cells {
+) -> Arc<[Rule]> {
+    map_operands(rules, &mut |operand| match operand {
+        Operand::Cell(cell) => Some(f(*cell).map_or(Operand::Deleted, Operand::Cell)),
+        _ => None,
+    })
+}
+
+/// The rules with what names their cells changed by `f`, as those of a formula
+/// that follows the tables that it reads.
+pub fn map_rule_references(rules: &Arc<[Rule]>, f: &mut dyn FnMut(Expr) -> Expr) -> Arc<[Rule]> {
+    map_operands(rules, &mut |operand| match operand {
+        Operand::Cell(_) | Operand::Of(..) => Some(Operand::of_reference(&f(operand.reference()?))),
+        _ => None,
+    })
+}
+
+/// The rules with some of their operands changed by `f`; the same ones when
+/// none names a cell.
+fn map_operands(
+    rules: &Arc<[Rule]>,
+    f: &mut dyn FnMut(&Operand) -> Option<Operand>,
+) -> Arc<[Rule]> {
+    if !name_cells(rules) {
         return rules.clone();
     }
     rules
@@ -338,8 +415,8 @@ pub(crate) fn map_rule_cells(
         .map(|rule| {
             let mut rule = rule.clone();
             for operand in rule.condition.operands_mut() {
-                if let Operand::Cell(r) = *operand {
-                    *operand = f(r).map_or(Operand::Deleted, Operand::Cell);
+                if let Some(changed) = f(operand) {
+                    *operand = changed;
                 }
             }
             rule
@@ -349,8 +426,28 @@ pub(crate) fn map_rule_cells(
 
 /// The rules of a cell in another so many columns and rows away: the cells
 /// that they name move along, but for the columns and rows that stay.
-pub fn moved_rules(rules: &std::sync::Arc<[Rule]>, cols: i64, rows: i64) -> std::sync::Arc<[Rule]> {
-    map_rule_cells(rules, &mut |r| r.moved(cols, rows))
+pub fn moved_rules(rules: &Arc<[Rule]>, cols: i64, rows: i64) -> Arc<[Rule]> {
+    copied_rules(rules, (cols, rows), &mut |r| r.moved(cols, rows))
+}
+
+/// The same for a cell that a new row or column copies, where `own` says what
+/// becomes of the cells of its table.
+pub(crate) fn copied_rules(
+    rules: &Arc<[Rule]>,
+    (cols, rows): (i64, i64),
+    own: &mut dyn FnMut(CellRef) -> Option<CellRef>,
+) -> Arc<[Rule]> {
+    map_operands(rules, &mut |operand| {
+        let moved = match operand {
+            Operand::Cell(cell) => own(*cell).map(Operand::Cell),
+            Operand::Of(table, cell) => {
+                let cell = cell.moved(cols, rows);
+                cell.map(|cell| Operand::Of(table.clone(), cell))
+            }
+            _ => return None,
+        };
+        Some(moved.unwrap_or(Operand::Deleted))
+    })
 }
 
 /// What checking `rules` against `value` costs, apart from the cells they
@@ -441,8 +538,8 @@ impl Rule {
     }
 
     /// Whether the rule holds for a cell, with `cell` giving the values of
-    /// the cells that the operands name.
-    pub fn holds(&self, tested: &Tested<'_>, cell: &dyn Fn(CellRef) -> Value) -> bool {
+    /// the operands that are cells.
+    pub fn holds(&self, tested: &Tested<'_>, cell: &dyn Fn(&Operand) -> Value) -> bool {
         let of_its_kind = match self.kind {
             RuleKind::Any | RuleKind::Cell => true,
             RuleKind::Number => matches!(tested.value, Value::Number(_)),
@@ -455,7 +552,7 @@ impl Rule {
 }
 
 impl Condition {
-    fn holds(&self, tested: &Tested<'_>, kind: RuleKind, cell: &dyn Fn(CellRef) -> Value) -> bool {
+    fn holds(&self, tested: &Tested<'_>, kind: RuleKind, cell: &dyn Fn(&Operand) -> Value) -> bool {
         // A rule whose cell was deleted no longer applies, "not equal"
         // included, nor does one whose value was not typed yet.
         let none = |o: &&Operand| match o {
@@ -470,8 +567,8 @@ impl Condition {
         let operand = |o: &Operand| match o {
             Operand::Number(n) => Value::Number(n.0),
             Operand::Text(t) => Value::Text(t.clone()),
-            Operand::Cell(r) => cell(*r),
-            Operand::Deleted => Value::Error(desk_formula::ErrorKind::Reference),
+            Operand::Cell(_) | Operand::Of(..) => cell(o),
+            Operand::Deleted => Value::Error(ErrorKind::Reference),
         };
         // The days of two dates are compared, and not their times.
         let whole = |n: f64| match kind {
@@ -507,7 +604,11 @@ impl Condition {
         let away = |count: u32, unit, ago| FromToday { count, unit, ago }.day(today);
         match self {
             Self::Equal(o) => cmp(o) == Some(Equal),
-            Self::NotEqual(o) => cmp(o) != Some(Equal) && !matches!(value, Value::Empty),
+            Self::NotEqual(o) => {
+                // A table that is no longer there has no cell to compare with.
+                let gone = matches!(operand(o), Value::Error(ErrorKind::Reference));
+                cmp(o) != Some(Equal) && !matches!(value, Value::Empty) && !gone
+            }
             Self::Greater(o) => cmp(o) == Some(Greater),
             Self::GreaterOrEqual(o) => matches!(cmp(o), Some(Greater | Equal)),
             Self::Less(o) => cmp(o) == Some(Less),
@@ -562,7 +663,7 @@ impl Condition {
 
 /// The look that the rules give a value: for each attribute, that of the
 /// first rule that applies and sets it.
-pub fn apply(rules: &[Rule], tested: &Tested<'_>, cell: &dyn Fn(CellRef) -> Value) -> RuleStyle {
+pub fn apply(rules: &[Rule], tested: &Tested<'_>, cell: &dyn Fn(&Operand) -> Value) -> RuleStyle {
     let mut out = RuleStyle::default();
     for rule in rules {
         if rule.holds(tested, cell) {
@@ -781,7 +882,7 @@ mod tests {
                 },
             },
         ];
-        let cell = |_r: CellRef| Value::Number(100.0);
+        let cell = |_: &Operand| Value::Number(100.0);
         let s = apply(&rules, &tested(&Value::Number(20.0), 0.0), &cell);
         assert_eq!(s.text_color, Some(red));
         assert_eq!(s.bold, Some(true));
@@ -906,5 +1007,55 @@ mod tests {
         assert!(!holds(RuleKind::Any, deleted, Value::Number(1.0), 0.0));
         let between = Condition::Between(Operand::Number(Num(0.0)), Operand::Deleted);
         assert!(!holds(RuleKind::Any, between, Value::Number(1.0), 0.0));
+    }
+
+    /// T090 (B-122-look-of-tables AC-32, NS-0408): a rule that compares with a
+    /// cell of another table is copied with it, as a formula is, and is saved.
+    #[test]
+    fn b348_t090_a_rule_names_a_cell_of_another_table() {
+        use crate::{Area, FillDirection, Table};
+        let read = |text: &str| Operand::of_reference(&Formula::parse(text).unwrap().expr);
+        let of = |address: &str| {
+            let operand = read(address);
+            assert_eq!(operand.address().as_deref(), Some(address));
+            operand
+        };
+        for none in ["12", "Table 2", "Table 2::B2:B3", "Table 2::B", "B2+1"] {
+            assert_eq!(read(none), Operand::Deleted, "{none}");
+        }
+        assert_eq!(of("$B$2"), Operand::Cell(CellRef::parse("$B$2").unwrap()));
+        assert_eq!(Operand::Number(Num(1.0)).address(), None);
+        let rule = |address| Rule {
+            kind: RuleKind::Number,
+            condition: Condition::Greater(of(address)),
+            style: RuleStyle::default(),
+        };
+        let mut t: Table<String> = Table::new(4, 4);
+        t.set_header_rows(0).unwrap();
+        t.set_header_cols(0).unwrap();
+        t.cell_mut(1, 1).rules = Arc::from([rule("My Sheet::'A::B'::B$2"), rule("Table 2::B2")]);
+        let named = |t: &Table<String>, r, c| -> Vec<String> {
+            let rules = t.cell(r, c).rules.iter();
+            let operands = rules.flat_map(|rule| rule.condition.operands());
+            operands.filter_map(Operand::address).collect()
+        };
+        t.fill(Area::cell(1, 1), FillDirection::Down, 1);
+        assert_eq!(named(&t, 2, 1), ["My Sheet::'A::B'::B$2", "Table 2::B3"]);
+        // A row and a column added take the rules of those beside them, and the
+        // cells of the other table stay for those that were there.
+        t.insert_rows(3, 1).unwrap();
+        assert_eq!(named(&t, 3, 1), ["My Sheet::'A::B'::B$2", "Table 2::B4"]);
+        t.insert_cols(2, 1).unwrap();
+        assert_eq!(named(&t, 1, 2), ["My Sheet::'A::B'::C$2", "Table 2::C2"]);
+        t.insert_rows(0, 1).unwrap();
+        assert_eq!(named(&t, 2, 1), ["My Sheet::'A::B'::B$2", "Table 2::B2"]);
+        let gone = moved_rules(&t.cell(2, 1).rules, -2, 0);
+        assert!(
+            gone.iter()
+                .all(|r| r.condition == Condition::Greater(Operand::Deleted))
+        );
+        let json = serde_json::to_string(&t.cell(2, 1).rules).unwrap();
+        let read: Arc<[Rule]> = serde_json::from_str(&json).unwrap();
+        assert_eq!(read, t.cell(2, 1).rules);
     }
 }

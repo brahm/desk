@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use desk_table::{
     Area, Axis, Book, BookTable, CellRef, Content, ErrorKind, Expr, Formula, LineChange, Locale,
-    MAX_CELLS, Names, Reason, TableName, Values, calculation, cells_text, now,
+    MAX_CELLS, Names, Reason, TableName, Values, calculation, cells_text, map_rule_references, now,
 };
 
 use crate::chart_cells::{ChartAt, charts_of};
@@ -747,6 +747,23 @@ impl Edit {
                 if new != *text {
                     let table = table.get_or_insert_with(|| Table::clone(held.table));
                     table.set_content(row, col, Content::Formula(new));
+                }
+            }
+            // The rules of the cells follow theirs in the same way.
+            for (row, col) in held.table.cells_with_references() {
+                let went = gets.and_then(|carried| {
+                    let (row, col) = carried.source((row, col))?;
+                    let old = old_places.get(&carried.from).copied()?;
+                    Some((was.held.get(old)?.table.get(row, col)?, old))
+                });
+                let own = held.table.cell(row, col);
+                let (kept, old) = went.unwrap_or((own, old));
+                let new = map_rule_references(&kept.rules, &mut |expr| {
+                    follow(&Formula { expr }, old).expr
+                });
+                if new != own.rules {
+                    let table = table.get_or_insert_with(|| Table::clone(held.table));
+                    table.cell_mut(row, col).rules = new;
                 }
             }
             changed.extend(table.map(|table| (held.id, Arc::new(table))));

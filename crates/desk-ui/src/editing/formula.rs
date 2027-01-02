@@ -1056,14 +1056,7 @@ impl TextEditor {
                 (id, (at, 0), Some(Axis::Rows))
             }
             _ => {
-                let state = self.state.borrow();
-                let objects = state.layout.pages.get(page).map(|page| &page.objects);
-                let placed = objects.and_then(|objects| table_at(objects, x, y));
-                let found = placed.and_then(|placed| {
-                    let (x, y) = placed.to_frame(x, y);
-                    Some((placed.object.id, placed.table.as_ref()?.cell_at(x, y)?))
-                });
-                let Some((id, cell)) = found else {
+                let Some((id, cell)) = self.cell_at_point(page, x, y) else {
                     return false;
                 };
                 (id, cell, None)
@@ -1079,6 +1072,19 @@ impl TextEditor {
         let cells = stretched(&table, id, start, cell, whole);
         self.pick_cells(cells, whole, true, last);
         true
+    }
+
+    /// The cell of a table at a point of a page, with its table.
+    pub(super) fn cell_at_point(
+        &self,
+        page: usize,
+        x: f32,
+        y: f32,
+    ) -> Option<(NodeId, (u32, u32))> {
+        let state = self.state.borrow();
+        let placed = table_at(&state.layout.pages.get(page)?.objects, x, y)?;
+        let (x, y) = placed.to_frame(x, y);
+        Some((placed.object.id, placed.table.as_ref()?.cell_at(x, y)?))
     }
 
     /// The cell of a table under a point of the area, or the nearest one past

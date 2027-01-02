@@ -13,7 +13,7 @@ use std::collections::HashMap;
 use desk_formula::{CellRef, ErrorKind, Expr, Formula, TableName};
 use desk_model::{Anchor, CellsAt, Chart, Document, NodeId, Object, ObjectKind, Shape};
 use desk_odf as odf;
-use desk_table::Area;
+use desk_table::{Area, Operand};
 
 use super::objects::Exporter;
 
@@ -297,7 +297,8 @@ pub(super) fn in_sheets(formula: &Formula, places: &HashMap<(String, String), u3
     })
 }
 
-/// What the charts of a spreadsheet find the cells of its tables with.
+/// What the charts and the rules of a spreadsheet find the cells of its tables
+/// with.
 #[derive(Default)]
 pub(super) struct ChartSheets {
     areas: Areas,
@@ -308,8 +309,8 @@ pub(super) struct ChartSheets {
     left: Cell<usize>,
 }
 
-/// What finding the cells of the charts of a document costs at most, in bytes
-/// of their references and in tables looked at.
+/// What finding the cells of the charts and of the rules of a document costs at
+/// most, in bytes of their references and in tables looked at.
 const MOST_FOUND: usize = 1 << 24;
 
 impl ChartSheets {
@@ -337,6 +338,28 @@ impl ChartSheets {
             charts,
             left: Cell::new(MOST_FOUND),
         }
+    }
+
+    /// What Desk compares with, for a rule on a sheet that names a cell of the
+    /// sheet `on`; none when no table has it.
+    pub(super) fn operand(&self, here: &str, on: &str, cell: CellRef) -> Option<Operand> {
+        if on.to_lowercase() == here.to_lowercase() {
+            return Some(Operand::Cell(cell));
+        }
+        let tables = self.areas.0.get(&on.to_lowercase()).map_or(0, Vec::len);
+        let left = self.left.get().checked_sub(on.len() + tables)?;
+        self.left.set(left);
+        let (area, table) = self.areas.at(on, cell.row, cell.col)?;
+        let name = TableName {
+            sheet: Some(on.to_owned()),
+            table: table.clone(),
+        };
+        let cell = CellRef {
+            col: cell.col.checked_sub(area.col)?,
+            row: cell.row.checked_sub(area.row)?,
+            ..cell
+        };
+        Some(Operand::Of(name, cell))
     }
 
     /// The reference that Desk has for some cells that the chart at a path

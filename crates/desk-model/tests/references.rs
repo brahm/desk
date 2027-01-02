@@ -437,3 +437,95 @@ fn t103_the_editor_of_formulas_knows_what_is_named() {
     let mut names = editor.document().formula_names(prices).unwrap();
     assert_eq!(names.naming(sum, Area::cell(1, 1), None), None);
 }
+
+/// B-122-look-of-tables AC-32, NS-0408: a rule that compares with a cell of
+/// another table follows it as a formula does, and looks at what it shows.
+// T090 AC-32.
+#[test]
+fn b348_t090_a_rule_reads_a_cell_of_another_table() {
+    use desk_model::table::{Area, Condition, Formula, Operand, Rule, RuleKind, RuleStyle};
+    let rule = |cell: &str| Rule {
+        kind: RuleKind::Number,
+        condition: Condition::Greater(Operand::of_reference(&Formula::parse(cell).unwrap().expr)),
+        style: RuleStyle {
+            bold: Some(true),
+            ..RuleStyle::default()
+        },
+    };
+    // The cell that the rule of a cell names, and whether it applies.
+    let seen = |editor: &Editor, id: NodeId, (row, col): (u32, u32)| {
+        let table = table(editor, id);
+        let values = editor.document().table_values(table, 0.0, &Locale::en_us());
+        let operands = table.cell(row, col).rules[0].condition.operands();
+        let named = operands[0].address().unwrap();
+        (
+            named,
+            table.rule_style(&values, row, col).bold == Some(true),
+        )
+    };
+    let is = |cell: &str, applies: bool| (cell.to_owned(), applies);
+    for (name, mut editor, prices, sum) in documents() {
+        write(&mut editor, sum, 1, 1, "15");
+        write(&mut editor, sum, 2, 1, "15");
+        change(&mut editor, sum, |t| {
+            t.cell_mut(1, 1).rules = Arc::from([rule("Prices::B2")]);
+            t.fill(Area::cell(1, 1), desk_model::table::FillDirection::Down, 1);
+        });
+        assert_eq!(seen(&editor, sum, (1, 1)), is("Prices::B2", true), "{name}");
+        assert_eq!(
+            seen(&editor, sum, (2, 1)),
+            is("Prices::B3", false),
+            "{name}"
+        );
+        // What a formula there gives counts, also one that reads this table.
+        write(&mut editor, prices, 1, 1, "=Sum::B2+1");
+        assert_eq!(
+            seen(&editor, sum, (1, 1)),
+            is("Prices::B2", false),
+            "{name}"
+        );
+        editor.undo().unwrap();
+        change(&mut editor, prices, |t| t.insert_rows(1, 1).unwrap());
+        assert_eq!(seen(&editor, sum, (1, 1)), is("Prices::B3", true), "{name}");
+        change(&mut editor, prices, |t| t.name = "Shop: tea".into());
+        let named = is("'Shop: tea'::B3", true);
+        assert_eq!(seen(&editor, sum, (1, 1)), named, "{name}");
+        // A row deleted takes the cell, and the rule applies no more.
+        change(&mut editor, prices, |t| t.delete_rows(2, 1).unwrap());
+        assert_eq!(seen(&editor, sum, (1, 1)), is("#REF!", false), "{name}");
+        assert_eq!(seen(&editor, sum, (2, 1)).0, "'Shop: tea'::B3", "{name}");
+        editor.undo().unwrap();
+        assert_eq!(seen(&editor, sum, (1, 1)), named, "{name}");
+        // A table deleted leaves its name, until Undo.
+        let delete = |edit: &mut desk_model::Edit| edit.remove_object(prices);
+        editor.edit("Delete", delete).unwrap();
+        let gone = is("'Shop: tea'::B3", false);
+        assert_eq!(seen(&editor, sum, (1, 1)), gone, "{name}");
+        editor.undo().unwrap();
+        assert_eq!(seen(&editor, sum, (1, 1)), named, "{name}");
+
+        // A cell that goes to another table keeps comparing with the same one,
+        // and one compared with is followed there.
+        change(&mut editor, sum, |t| {
+            t.cell_mut(3, 1).rules = Arc::from([rule("B2")]);
+        });
+        let went = Area::cell(1, 1);
+        let (from, to) = (table(&editor, sum), table(&editor, prices));
+        let cell = from.cell(1, 1).clone();
+        let (mut from, mut to) = (from.clone(), to.clone());
+        *from.cell_mut(1, 1) = from.cell(1, 1).cleared();
+        *to.cell_mut(5, 2) = cell;
+        let put = |edit: &mut desk_model::Edit| {
+            for (id, table) in [(sum, from), (prices, to)] {
+                let mut object = edit.document().objects().get(id).unwrap().clone();
+                object.kind = ObjectKind::Table(Arc::new(table));
+                edit.replace_object(object)?;
+            }
+            edit.carry_formulas(sum, went, prices, (5, 2));
+            Ok(())
+        };
+        editor.edit("Drag Cells", put).unwrap();
+        assert_eq!(seen(&editor, prices, (5, 2)), is("B3", true), "{name}");
+        assert_eq!(seen(&editor, sum, (3, 1)).0, "'Shop: tea'::C6", "{name}");
+    }
+}

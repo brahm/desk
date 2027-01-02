@@ -164,6 +164,9 @@ impl TextEditor {
             }
             self.close_cell_editor(true);
         }
+        if self.press_for_rule(page, px, py) {
+            return true;
+        }
         if self.press_for_references(page, px, py, presses) {
             return true;
         }
