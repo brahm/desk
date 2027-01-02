@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Follow the tables of iWork as they were read on the Mac (#760)
 * Give the structure and the review of a text the keys and names of Pages (#759)
 * Fix what the audits of phase C6 found (#758)
 * Record the clips of the Writer manual again (B-260) (#757)

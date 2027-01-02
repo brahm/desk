@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Follow the tables of iWork as they were read on the Mac (#760)
+
+##### What this changes
+
+The tables of Numbers, Pages and Keynote 16.0 were read on the maker's Mac on 27 December. Where Desk did another thing, it now does the same.
+
+- Several cells pasted over an area of several repeat until they fill it.
+- Delete takes the comment of a cell with its content.
+- In a spreadsheet, Tab or Return after typing at the end of a table keeps the text. Only a second one adds a column or a row.
+- Fit Width to Content keeps the lines as they wrap.
+- Delete Row and Delete Column work with the whole table selected, and take the last row or column. Add Row and Add Column put theirs after the headers or at the end.
+- A table of a page or a slide keeps its width when a column goes. One of a slide keeps its height when rows come or go.
+
+##### Inventory rows and decisions
+
+- W128 and S123 follow the reading, and B-161 closes.
+- Decision D-285, which changes parts of D-237 and D-238.
+
+##### Decisions assumed
+
+- D-285: Pages stands for Desk Writer where only Keynote was read, and a formula always follows a cell dragged to another table.
+
+##### How it was tested
+
+- New tests repeat a paste in an area, delete the last row and column of a whole table on the three surfaces, and keep the heights of a slide.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy ran on this part together with the two after it. The share of the heights changed after that run, and the tests of the tables passed again.
+- The automatic review found three points, all fixed. D-237 and D-238 no longer say what D-285 changed. Add Row no longer touches the heights of a slide table that is not laid out, which no test reaches. Delete Row and Delete Column are off for a whole table of one row or one column, and a test has it. The tests of these commands passed again.
+
+##### Risk of merging
+
+- Medium. A paste over a selected area and the key at the end of a table act in another way than before. One undo takes each back.
+
+##### Left undone
+
+- The second reading of the same day, with more points of the tables, comes in a part of its own.
+
+##### Records updated
+
+- The specifications of the rows, the keys and the copies, the surveys of Pages and Keynote, the backlog and D-285.
+
 #### Give the structure and the review of a text the keys and names of Pages (#759)
 
 ##### What this changes
