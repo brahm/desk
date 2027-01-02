@@ -4350,6 +4350,39 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Open the colors of iWork '09 files with the tones of Pages (B-371) (#754)
+
+##### What this changes
+
+The files of iWork '09 give a color with the curve of the screens of older Macs. Desk took it as a color of a screen of today, so shapes, text, tables and charts opened darker than Pages shows them. The colors are converted now.
+
+##### Inventory rows and decisions
+
+- B-371 closes.
+- B-373 is new: colors for print.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A test compares seven colors and a gray with what Pages prints. Each agrees to a part in two thousand.
+- The tests that open documents of the project expect the printed colors now, and so does the comparison case of the color of text.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. Every color of a file of iWork '09 changes, and nothing else does.
+
+##### Left undone
+
+- Colors for print stay as they were (B-373). They need documents made on the Lion virtual machine.
+
+##### Records updated
+
+- The backlog and docs/phases/C6.md.
+
 #### Open the charts of Pages '09 files (B-365) (#753)
 
 ##### What this changes
