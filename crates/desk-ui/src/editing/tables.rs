@@ -288,6 +288,11 @@ impl TextEditor {
     /// first row and its first column hold something to fill with.
     pub fn selected_cell_state(&self, into: &mut crate::commands::State) {
         let Some(cells) = self.shown_cells() else {
+            // A table selected whole keeps its only row and its only column.
+            if let Some((table, _)) = self.table_selection() {
+                into.every_row = table.rows() == 1;
+                into.every_column = table.cols() == 1;
+            }
             return;
         };
         let state = self.state.borrow();
@@ -931,11 +936,20 @@ impl TextEditor {
 
     /// Adds rows above or below the selected ones (TAB-10).
     pub fn add_rows(&self, below: bool) {
+        self.leave_cell_for_change();
         let one = self.selected_cells().is_none();
+        let heights = self.heights_to_keep();
         self.rearrange_table("Add Row", |table, cells| {
             let area = cells.area(table);
-            let at = if below { area.row_end() } else { area.row };
+            // Those of a table selected whole go in its body.
+            let at = match (one, below) {
+                (true, true) => table.body_end(),
+                (true, false) => table.header_rows(),
+                (false, true) => area.row_end(),
+                (false, false) => area.row,
+            };
             let count = if one { 1 } else { area.rows };
+            let rows = table.rows();
             let headers = table.header_rows();
             // One after the last header is a header too.
             let header = below && at == headers && !one;
@@ -945,15 +959,30 @@ impl TextEditor {
                 cells.anchor.0 += count;
                 cells.focus.0 += count;
             }
+            if let Some(mut heights) = heights.filter(|_| table.rows() > rows) {
+                // The new rows are as high as the one beside them, before all
+                // of them share the height that the table had.
+                let total = heights.iter().map(|height| u64::from(*height)).sum();
+                let beside = if below { at.saturating_sub(1) } else { at };
+                let new = heights.get(beside.min(rows - 1) as usize).copied();
+                let at = (at as usize).min(heights.len());
+                heights.splice(at..at, vec![new.unwrap_or_default(); count as usize]);
+                table.share_height(&heights, total);
+            }
         });
     }
 
     /// Adds columns before or after the selected ones (TAB-10).
     pub fn add_cols(&self, after: bool) {
+        self.leave_cell_for_change();
         let one = self.selected_cells().is_none();
         self.rearrange_table("Add Column", |table, cells| {
             let area = cells.area(table);
-            let at = if after { area.col_end() } else { area.col };
+            let at = match (one, after) {
+                (true, false) => table.header_cols(),
+                (_, true) => area.col_end(),
+                (false, false) => area.col,
+            };
             let count = if one { 1 } else { area.cols };
             let headers = table.header_cols();
             let header = after && at == headers && !one;

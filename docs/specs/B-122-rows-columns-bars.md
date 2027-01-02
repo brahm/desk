@@ -27,14 +27,17 @@ draw them (D-205).
   column or last column, or from the row above or the column before them
   (NS-0138 to NS-0140). Each command is off when what it copies is empty or
   is not there.
-- AC-4. Fit Width to Content gives each selected column the width of its
-  longest text in one line. Fit Height to Content takes away the height given
+- AC-4. Fit Width to Content gives each selected column the width of the
+  longest line of its text as it wraps now. Fit Height to Content takes away the height given
   to a row beyond its text (NS-0123, NS-0124). Rows and columns with nothing
   in them stay as they are. Distribute Rows Evenly shares the height that the
   rows show (NS-0125).
 - AC-5. Merge Cells, Unmerge Cells, Delete Row and Delete Column have keys.
-  Add Row and Add Column add as many as are selected, and one at the edge
-  when the whole table is selected.
+  Add Row and Add Column add as many as are selected. With the whole table
+  selected they add one, after the headers or at the end of the body, and
+  Delete Row and Delete Column take the last one. A table of a page or of a
+  slide keeps its width when a column is deleted, and one of a slide keeps its
+  height when rows are added or deleted (D-285).
   Insert Current Date and Insert Current Time put a date in the cell (NS-0142,
   NS-0143). Wrap Text says whether the cells wrap, and Reverse Table Direction
   turns the table (NS-0147, NS-0148).

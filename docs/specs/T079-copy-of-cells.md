@@ -21,7 +21,9 @@ inventory: T079 and T080.
   in any table of the app. The table gets rows and columns where they need them.
 - AC-3. One cell copied goes in every cell selected, in several places too. Cells
   copied in several places keep the distance between them, and the cells between
-  them stay as they were.
+  them stay as they were. Several cells copied over an area of several fill it and
+  no more: they repeat in it, and what is left over is cut. 2 by 2 cells with 1, 2,
+  3 and 4 give 1 2 1, 3 4 3 and 1 2 1 in 3 by 3 (NS-0044).
 - AC-4. The references of a pasted formula move as far as the formula did, but not
   those with a $. A name of another table stays.
 - AC-5. Merged cells come merged, and those they land on part.
@@ -53,12 +55,13 @@ inventory: T079 and T080.
 
 ### Delete and Clear
 
-- AC-16. Delete empties the selected cells and leaves their format, their look and
-  their comment. Clear, in the menu of cells, leaves them as new cells.
+- AC-16. Delete empties the selected cells, takes their comment away and leaves
+  their format and their look. Clear, in the menu of cells, leaves them as new
+  cells.
 
 ## Decided on the record
 
-D-237 has what no guide says.
+D-237 has what no guide says, and D-285 what Numbers 16.0 showed on 27 December.
 
 ## Not here
 

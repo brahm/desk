@@ -55,9 +55,8 @@ fn t079_ncel_10_cells_are_pasted_with_their_formulas() {
         assert_eq!(source(editor, total, 2, 1), "20", "{surface}");
         assert_eq!(source(editor, total, 3, 1), "=SUM(B2:B3)", "{surface}");
         assert_eq!(fill_of(editor, total, 3, 2), RED, "{surface}");
-        // Past the end, the table grows, and a selection dragged backwards
-        // takes them from its first cell.
-        select_cells(editor, total, (rows - 1, cols - 1), (rows - 2, cols - 1));
+        // Past the end, the table grows.
+        select_cells(editor, total, (rows - 2, cols - 1), (rows - 2, cols - 1));
         editor.paste();
         assert_eq!(sizes(total), (rows + 1, cols + 1), "{surface}");
         assert_eq!(
@@ -181,6 +180,38 @@ fn t079_copied_rows_and_columns_go_over_no_cell() {
     });
 }
 
+/// T079 AC-3: several cells copied repeat in an area of several cells, where
+/// what is left over is cut.
+#[test]
+fn t079_ns_0044_cells_repeat_in_the_area_selected() {
+    on_two_tables(|editor, surface, prices, total| {
+        fill(editor, total, &[(1, 1, "a"), (1, 2, "b")]);
+        select_cells(editor, total, (1, 1), (1, 2));
+        editor.copy();
+        // A selection dragged backwards takes them from its first cell.
+        select_cells(editor, prices, (2, 3), (1, 0));
+        changes(editor, surface, || editor.paste());
+        for row in [1, 2] {
+            let line: String = (0..4).map(|col| source(editor, prices, row, col)).collect();
+            assert_eq!(line, "abab", "{surface}");
+        }
+        select_cells(editor, prices, (3, 0), (4, 2));
+        editor.paste();
+        for row in [3, 4] {
+            let line: String = (0..3).map(|col| source(editor, prices, row, col)).collect();
+            assert_eq!(line, "aba", "{surface}");
+        }
+        assert_ne!(source(editor, prices, 3, 3), "b", "{surface}");
+        // One column takes the first of theirs, and the table stays as it is.
+        let cols = editor.table_of(prices).unwrap().cols();
+        select_cells(editor, prices, (1, cols - 1), (3, cols - 1));
+        editor.paste();
+        let texts = [1, 2, 3].map(|row| source(editor, prices, row, cols - 1));
+        assert_eq!(texts, ["a"; 3], "{surface}");
+        assert_eq!(editor.table_of(prices).unwrap().cols(), cols, "{surface}");
+    });
+}
+
 /// T079 AC-11, T079 AC-13, T080: a pasted comment is a copy, and Cut takes the
 /// comment with the content and leaves the look.
 #[test]
@@ -284,8 +315,8 @@ fn t079_t108_formulas_follow_cells_to_another_table() {
     });
 }
 
-/// T079 AC-16, T080: Delete leaves all but the content, and Clear leaves
-/// nothing.
+/// T079 AC-16, T080: Delete leaves all but the content and the comment, and
+/// Clear leaves nothing.
 #[test]
 fn t080_delete_empties_a_cell_and_clear_makes_it_new() {
     on_two_tables(|editor, surface, prices, _| {
@@ -303,7 +334,7 @@ fn t080_delete_empties_a_cell_and_clear_makes_it_new() {
             assert!(now.content.is_empty(), "{what} on a {surface}");
             assert_eq!(now.style == before.style, !all, "{what} on a {surface}");
             assert_eq!(now.format == before.format, !all, "{what} on a {surface}");
-            assert_eq!(now.comment == before.comment, !all, "{what} on a {surface}");
+            assert_eq!(now.comment, None, "{what} on a {surface}");
         }
     });
 }

@@ -139,7 +139,7 @@ W124	pages	Done	W4	SF-20	Canvas	13	0	0	0	refactor	It works on a page, which serv
 W125	pages	Done	done	SF-20	Canvas	203	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Layers, group, lock
 W126	pages	Done	done	SF-20	Canvas	42	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Resize, rotate, flip
 W127	pages	Done	done	SF-46	Table	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Insert table
-W128	pages	Done	done	SF-47	Table	168	2	3	0	adjust	Differ or are absent: PS-2238 Delete Row (on); PS-2239 Delete Column (on).	B-133 B-161	Rows, columns, headers, footers, repeat header
+W128	pages	Done	done	SF-47	Table	170	0	3	0	review	Not run on screen: PS-2698 Header Rows (submenu, on); PS-2700 Header Columns (submenu, on); PS-2701 Footer Rows (submenu, on).	B-133	Rows, columns, headers, footers, repeat header
 W129	pages	Done	C4	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Convert text to table
 W130	pages	Done	done	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Create a table from cells
 W131	pages	Done	W1	SF-47	Table	18	0	0	0	review	The inventory asks for a second look: the survey of Pages 16.0 found Unmerge without a control (B-122).	B-172	Merge and split cells
@@ -258,7 +258,7 @@ T106	numbers	Done	C4	SF-54	Table	350	0	0	2	reusable	Every row of the survey that
 T107	numbers	Done	C4	SF-54	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Spilling arrays
 T108	numbers	Done	C4	SF-53	Table	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	References to another table and sheet, header names, absolute references
 T109	numbers	Done	C4	SF-53	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Error indication
-T110	numbers	Started	T2	SF-67	Tables and Slides	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-159 B-160 B-161	Warning for a formula that points to an empty cell
+T110	numbers	Started	T2	SF-67	Tables and Slides	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-159 B-160	Warning for a formula that points to an empty cell
 T111	numbers	Partial	T2	SF-67	Tables and Slides	0	0	0	1	review	No row of the survey cites it as seen to work.	-	Formula List
 T114	numbers	Done	C4	SF-53	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Use the editor as a calculator
 T115	numbers	Done	C4	SF-54	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Function help
@@ -408,11 +408,11 @@ S114	keynote	Done	C2	SF-28	Canvas	12	4	0	12	adjust	Differ or are absent: KS-0374
 S115	keynote	Done	C2	SF-28	Canvas	10	3	0	0	adjust	Differ or are absent: KS-0383 Audio: Start audio on click; KS-0384 Audio: Play audio across slides; KS-1413 The items of the line up to Lock, and Reapply Slide Layout to Object; .	B-291 B-302	Audio on the slide
 S118	keynote	Done	C2	SF-28	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Record audio as an object
 S121	keynote	Done	C2	SF-28	Canvas	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media formats
-S122	keynote	Done	C4	SF-46	Table	5	0	1	0	review	Not run on screen: KS-1396 A table pasted from Pages or Numbers becomes a table of Keynote, and c.	B-161	Insert table
-S123	keynote	Done	C4	SF-48	Table	77	1	1	0	adjust	Differ or are absent: KS-1263 Select the table name.	B-136 B-161	Rows, columns, headers, footer
+S122	keynote	Done	C4	SF-46	Table	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Insert table
+S123	keynote	Done	C4	SF-48	Table	78	1	0	0	adjust	Differ or are absent: KS-1263 Select the table name.	B-136	Rows, columns, headers, footer
 S124	keynote	Done	C4	SF-47	Table	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Merge and split cells
 S125	keynote	Done	C4	SF-51	Table	15	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Cell formats
-S126	keynote	Done	C4	SF-53	Table	18	0	1	0	review	Not run on screen: KS-0406 The formula editor of a cell and the Functions browser.	B-161	Formulas and functions 🌐 (in 15)
+S126	keynote	Done	C4	SF-53	Table	19	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Formulas and functions 🌐 (in 15)
 S127	keynote	Done	C4	SF-52	Table	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Conditional highlighting, sort, fill
 S128	keynote	Done	C4	SF-46	Table	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Table title, lock table, bidi direction
 S129	keynote	Done	C5	SF-55	Chart	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Types
