@@ -201,6 +201,10 @@ pub struct Gradient {
     pub start_color: Option<Color>,
     /// `draw:end-color`.
     pub end_color: Option<Color>,
+    /// `desk:start-opacity`, in percent.
+    pub start_opacity: Option<f64>,
+    /// `desk:end-opacity`, in percent.
+    pub end_opacity: Option<f64>,
     /// `draw:angle`, in degrees counterclockwise: at 0 the gradient goes
     /// from the top down.
     pub angle: f64,
@@ -333,6 +337,8 @@ pub(crate) fn gradient(e: &Element) -> Option<Gradient> {
         style: e.attr(DRAW, "style").unwrap_or("linear").to_owned(),
         start_color: e.attr(DRAW, "start-color").and_then(Color::parse),
         end_color: e.attr(DRAW, "end-color").and_then(Color::parse),
+        start_opacity: e.attr(DESK, "start-opacity").and_then(parse_percent),
+        end_opacity: e.attr(DESK, "end-opacity").and_then(parse_percent),
         angle: e.attr(DRAW, "angle").and_then(parse_angle).unwrap_or(0.0),
         border: e.attr(DRAW, "border").and_then(parse_percent),
         center: e
@@ -415,6 +421,15 @@ pub(crate) fn write_gradient(w: &mut Writer, g: &Gradient) {
     }
     if let Some(color) = g.end_color {
         w.attr("draw:end-color", &color.to_string());
+    }
+    let opacities = [
+        ("desk:start-opacity", g.start_opacity),
+        ("desk:end-opacity", g.end_opacity),
+    ];
+    for (name, opacity) in opacities {
+        if let Some(opacity) = opacity {
+            w.attr(name, &format!("{}%", decimal(opacity)));
+        }
     }
     // In tenths of a degree, as ODF 1.2 counts them.
     w.attr(

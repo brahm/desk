@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Send charts to Word as charts, and read those of Word (B-366) (#749)
 * Keep the names of the files of pictures in Word (B-288) (#748)
 * Send balloons to Word as callouts, with the point in place (B-284) (#747)
 * Write and read the line around letters in Word files (B-321) (#746)
