@@ -96,12 +96,20 @@ In other programs (B-352):
   each point has of its own. It has the pictures that fill a series, the plot or the legend,
   each once in its folder. Desk reads all of them there.
 
+Charts in the files of Word (B-366):
+
+- AC-27. A chart goes to Word as a chart of Word, with a sheet that has its data, so the
+  person can change both there. The fourteen types and those in 3D go, with the look of
+  the parts that Word has too. Back in Desk, the chart has the same data and the same
+  look. A chart that Word made opens with its data and its look, with the colors of the
+  theme when a series has none of its own.
+
 ## Decided on the record
 
 What no guide says is in D-244 for the lines, in D-245 for the fills and the shadows, in
 D-246 for the labels, in D-247 for the pie, the donut and the radar, in D-248 for the
-mixed and 3D charts and the legend, in D-249 for the charts that other programs open, and
-in D-277 for those that they made.
+mixed and 3D charts and the legend, in D-249 for the charts that other programs open, in
+D-277 for those that they made, and in D-279 for those in the files of Word.
 
 ## Not here
 

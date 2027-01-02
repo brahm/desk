@@ -10,7 +10,7 @@
 //! all that the import of ODF knows: styles, lists, sections with their
 //! headers and footers, notes, comments with their replies, tracked
 //! insertions and deletions, bookmarks, links, fields, tables,
-//! pictures, and shapes and text boxes with their text (W170).
+//! pictures, charts (B-366), and shapes and text boxes with their text (W170).
 //!
 //! Word and ODF are close: both have common styles over direct
 //! formatting, which become the common and the automatic styles of ODF.
@@ -37,17 +37,21 @@
 //! does not draw, as EMF, fields that Desk does not have, whose text is
 //! kept, and tables in tables, whose text is kept.
 
+use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
 
-use desk_model::{BorderStyle, Document, Frame, Length, LineColor, Rgba, TextOutline};
+use desk_model::{BorderStyle, Document, Frame, Length, LineColor, Picture, Rgba, TextOutline};
 use desk_odf as odf;
 use desk_ooxml as w;
 
 use crate::FilterError;
 use crate::log::{Content, ImportLog, Warning};
 use crate::numbers;
+use crate::odt::chart_picture;
 use crate::office::units::color;
-use crate::office::{pictures, shapes, units};
+use crate::office::{charts, pictures, shapes, units};
+use crate::picture::{OBJECT_MAX_SIDE, picture_within};
 
 /// The most columns a table of Word gets: a span of millions would
 /// otherwise make as many cells in each row.
@@ -707,6 +711,14 @@ struct Converter<'a> {
     /// The cells of the tables read so far, held under
     /// `desk_odf::MAX_DOCUMENT_CELLS` as the ODF reader holds them.
     cells: usize,
+    /// What is left for the charts to take: one in a header is read again for
+    /// each section.
+    charts_left: usize,
+    /// How many charts were read, for the names of their pictures.
+    charts_made: usize,
+    /// The pictures of the fills of the charts, by their place in the file: each
+    /// is read once, however many charts have it.
+    chart_pictures: HashMap<usize, Option<Picture>>,
 }
 
 impl<'a> Converter<'a> {
@@ -744,6 +756,9 @@ impl<'a> Converter<'a> {
             in_note: false,
             ruby: None,
             cells: 0,
+            charts_left: w::chart::MAX_VALUES,
+            charts_made: 0,
+            chart_pictures: HashMap::new(),
         }
     }
 
@@ -1825,6 +1840,13 @@ impl<'a> Converter<'a> {
                 rotation = shapes::rotation(shape);
                 object
             }
+            w::DrawingContent::Chart(index) => {
+                let Some(kind) = self.chart(*index) else {
+                    self.log.add(Warning::Content(Content::UnreadObjects), 1);
+                    return;
+                };
+                odf::DrawObject::new(kind)
+            }
         };
         object.name = (!drawing.name.is_empty()).then(|| drawing.name.clone());
         object.width = Some(size.0);
@@ -1904,6 +1926,48 @@ impl<'a> Converter<'a> {
                 pieces.current().frames.push(object);
             }
         }
+    }
+
+    /// A chart of Word as one that Desk wrote in ODF (B-366), with the pictures
+    /// of its fills in the package.
+    fn chart(&mut self, index: usize) -> Option<odf::DrawKind> {
+        let source = self.word.charts.get(index)?;
+        self.charts_left = self.charts_left.checked_sub(charts::cost(source))?;
+        let media = &self.word.media;
+        let known = RefCell::new(std::mem::take(&mut self.chart_pictures));
+        let picture = |at: usize| {
+            let read = || {
+                let media = media.get(at).filter(|media| pictures::is_drawn(media))?;
+                picture_within(Arc::clone(&media.data), OBJECT_MAX_SIDE)
+            };
+            known.borrow_mut().entry(at).or_insert_with(read).clone()
+        };
+        let locale = crate::odt::odf_locale(&self.out);
+        let chart = charts::read(source, &locale, &picture);
+        self.chart_pictures = known.take();
+        let chart = chart?;
+        // The data of a picture tell it from the others.
+        let data = |picture: &Picture| Arc::as_ptr(&picture.shared_data());
+        let places: HashMap<_, _> = (self.chart_pictures.iter())
+            .filter_map(|(at, picture)| Some((data(picture.as_ref()?), *at)))
+            .collect();
+        let (taken, package) = (&mut self.pictures, &mut self.out.pictures);
+        self.charts_made += 1;
+        let href = format!("./Chart {}", self.charts_made);
+        for (at, picture) in chart.pictures().enumerate() {
+            let place = places.get(&data(picture));
+            if let Some(path) = place.and_then(|place| taken.path(media, *place, package)) {
+                self.out.fill_images.push(odf::FillImage {
+                    name: chart_picture(&href, at),
+                    href: path,
+                });
+            }
+        }
+        Some(odf::DrawKind::Object {
+            href,
+            desk: serde_json::to_string(&chart).ok(),
+            latex: None,
+        })
     }
 
     /// A shape or a text box of Word as a shape of ODF, with its fill,

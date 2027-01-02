@@ -20,6 +20,7 @@ use desk_table::{Border, CellFill, Format, LineStyle, Locale, Num, Rgba};
 use super::data_styles::{self, DateForms};
 use super::formats::rgba;
 use super::objects::{image_mode, model_gradient};
+use crate::charts::{FileSeries, give_data};
 
 /// What a chart takes from the document around it.
 pub(super) struct Around<'a> {
@@ -48,7 +49,15 @@ pub(super) fn import_chart(
     }
     let source = odf_chart?;
     let mut chart = Chart::new(kind_of(source));
-    data(&mut chart, source);
+    let series: Vec<_> = (source.series.iter())
+        .map(|s| FileSeries {
+            name: &s.name,
+            values: &s.values,
+            x: s.x_values.as_deref(),
+            sizes: s.sizes.as_deref(),
+        })
+        .collect();
+    give_data(&mut chart, &source.categories, &series);
     if let Some(cells) = cells(&chart, source, around.cells) {
         if chart.series_in_rows {
             chart.data = turned(chart.data);
@@ -132,56 +141,6 @@ fn kind_of(source: &odf::ChartDocument) -> ChartKind {
         ("bubble", ..) => ChartKind::Bubble,
         _ => ChartKind::Column,
     }
-}
-
-/// Gives a chart its data, with a series in each column.
-fn data(chart: &mut Chart, source: &odf::ChartDocument) {
-    let categories = source
-        .series
-        .iter()
-        .map(|s| s.values.len())
-        .max()
-        .unwrap_or(0)
-        .max(source.categories.len());
-    let category = |i: usize| {
-        let own = source.categories.get(i).cloned();
-        own.unwrap_or_else(|| (i + 1).to_string())
-    };
-    let mut data = ChartData {
-        rows: (0..categories).map(category).collect(),
-        cols: Vec::new(),
-        values: vec![Vec::new(); categories],
-        formats: Vec::new(),
-    };
-    let mut push = |name: String, values: &[Option<f64>]| {
-        data.cols.push(name);
-        for (i, row) in data.values.iter_mut().enumerate() {
-            row.push(values.get(i).copied().flatten().map(Num));
-        }
-    };
-    // One column with the values along x is of all the series.
-    let x = source.series.first().and_then(|s| s.x_values.as_ref());
-    chart.share_x = chart.kind.has_x_values()
-        && x.is_some()
-        && source.series.len() > 1
-        && source.series.iter().all(|s| s.x_values.as_ref() == x);
-    for (i, s) in source.series.iter().enumerate() {
-        if chart.kind.has_x_values() && (i == 0 || !chart.share_x) {
-            let counted = || (1..=s.values.len()).map(|i| Some(i as f64)).collect();
-            push(
-                format!("{} X", s.name),
-                &s.x_values.clone().unwrap_or_else(counted),
-            );
-        }
-        push(s.name.clone(), &s.values);
-        if chart.kind == ChartKind::Bubble {
-            push(s.name.clone(), s.sizes.as_deref().unwrap_or(&s.values));
-        }
-    }
-    chart.data = data;
-    // Each slice is a series of Desk, and a category of ODF.
-    chart.series_in_rows = chart.kind.is_round();
-    chart.series.clear();
 }
 
 /// The most slices of a pie that show cells, each of which is a series.

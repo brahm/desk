@@ -80,6 +80,12 @@ impl Theme {
         }
     }
 
+    /// The colors of the series of a chart, in order.
+    pub(crate) fn accents(&self) -> Vec<Rgb> {
+        let color = |n| self.colors.get(&*format!("accent{n}")).copied();
+        (1..=6).filter_map(color).collect()
+    }
+
     /// The width of the line that a style names by its place from 1.
     pub(crate) fn line_width(&self, index: usize) -> i64 {
         let at = index.max(1) - 1;

@@ -11,6 +11,8 @@
 //! text, eighths of a point for borders and EMU (12 700 to a point) for
 //! drawings.
 
+use crate::chart::Chart;
+
 /// A color as six hexadecimal digits, red, green and blue.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Rgb(pub u8, pub u8, pub u8);
@@ -52,6 +54,8 @@ pub struct WordDocument {
     pub comments: Vec<Comment>,
     /// The pictures that drawings show, by their place.
     pub media: Vec<Media>,
+    /// The charts that drawings show, by their place.
+    pub charts: Vec<Chart>,
     /// The settings of the document.
     pub settings: Settings,
     /// The title, author and other properties of the package.
@@ -333,6 +337,8 @@ pub enum DrawingContent {
     },
     /// A shape of DrawingML or a text box, `wps:wsp` (W170, W172).
     Shape(Box<Shape>),
+    /// A chart, by its place in [`WordDocument::charts`].
+    Chart(usize),
 }
 
 /// A shape of Word, or a text box, which is a shape that holds text.

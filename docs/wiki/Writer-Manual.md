@@ -473,7 +473,7 @@ Choose *Main Menu › Print* (<kbd>Ctrl</kbd>+<kbd>P</kbd>). The print dialog of
 Open *Main Menu › Export To* and choose the format. The dialog has a tab for each one, so you can still change it there:
 
 - **PDF**, for a document that looks the same everywhere. Choose the image quality, whether to include the comments, and a password to open it. Links, bookmarks and the table of contents become links of the PDF, and the headings its outline. The PDF is marked for screen readers, which read its headings, lists, tables and the descriptions of its pictures. *Advanced Options › Accessibility* changes that.
-- **Word**, for people who use Microsoft Word, with a password if you want one. Shapes and text boxes stay editable where Word has them.
+- **Word**, for people who use Microsoft Word, with a password if you want one. Shapes and text boxes stay editable where Word has them, and so do charts.
 - **EPUB**, for a book that e-readers flow to their screens, or with a fixed layout that keeps the pages. Set the title, author, cover, category and language.
 
 [<img src="clips/en/writer/export.webp" width="640" alt="Export To › PDF from the main menu, with its options." />](clips/en/writer/export.mp4)  

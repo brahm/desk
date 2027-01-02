@@ -19,9 +19,7 @@ use desk_table::{Border, CellFill, Format, LineStyle, Locale, Negative};
 use super::data_styles;
 use super::formats::odf_color;
 use super::objects::{fill_with_image, odf_advanced_gradient, odf_gradient};
-
-/// The color of the lines of the axes.
-const AXIS: Rgba = Rgba::rgb(0x77, 0x76, 0x7b);
+use crate::charts::AXIS;
 
 type Attributes = Vec<(&'static str, String)>;
 

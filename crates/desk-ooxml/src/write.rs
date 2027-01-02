@@ -13,6 +13,7 @@ use std::io::{Cursor, Write};
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipWriter};
 
+use crate::chart;
 use crate::error::OoxmlError;
 use crate::wml::*;
 use crate::xml::Xml;
@@ -109,13 +110,15 @@ struct Part<'a> {
 
 impl Part<'_> {
     fn media(&mut self, index: usize) -> Option<String> {
-        let media = self.document.media.get(index)?;
-        Some(self.rels.add(
-            "image",
-            &format!("media/image{}.{}", index + 1, media.extension),
-            false,
-        ))
+        let path = media_path(self.document, index)?;
+        Some(self.rels.add("image", &path, false))
     }
+}
+
+/// The path of a picture from the folder of the document.
+fn media_path(document: &WordDocument, index: usize) -> Option<String> {
+    let media = document.media.get(index)?;
+    Some(format!("media/image{}.{}", index + 1, media.extension))
 }
 
 /// The root of a part of WordprocessingML, with the namespaces its
@@ -764,6 +767,11 @@ fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
             Some(embed) => Some(embed),
             None => return,
         },
+        DrawingContent::Chart(chart) if *chart < part.document.charts.len() => {
+            let target = format!("charts/chart{}.xml", chart + 1);
+            Some(part.rels.add("chart", &target, false))
+        }
+        DrawingContent::Chart(_) => return,
         DrawingContent::Shape(_) => None,
     };
     *part.drawings += 1;
@@ -801,6 +809,7 @@ fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
         } => {
             wrap = distance.max(&0).to_string();
             let order = order.to_string();
+            let chart = matches!(d.content, DrawingContent::Chart(_));
             x.open(
                 "wp:anchor",
                 &[
@@ -812,7 +821,9 @@ fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
                     ("relativeHeight", &order),
                     ("behindDoc", if *behind { "1" } else { "0" }),
                     ("locked", "0"),
-                    ("layoutInCell", "1"),
+                    // LibreOffice counts the place of a chart from the margins when
+                    // this is on. It says something only of those in a table.
+                    ("layoutInCell", if chart { "0" } else { "1" }),
                     ("allowOverlap", "1"),
                 ],
             );
@@ -861,6 +872,14 @@ fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
             x.open("a:graphic", &[]);
             x.open("a:graphicData", &[("uri", WPS)]);
             wps_shape(x, shape, &cx, &cy, part);
+            x.close("a:graphicData");
+            x.close("a:graphic");
+        }
+        (DrawingContent::Chart(_), Some(id)) => {
+            x.empty("wp:cNvGraphicFramePr", &[]);
+            x.open("a:graphic", &[]);
+            x.open("a:graphicData", &[("uri", chart::CHART)]);
+            x.empty("c:chart", &[("xmlns:c", chart::CHART), ("r:id", &id)]);
             x.close("a:graphicData");
             x.close("a:graphic");
         }
@@ -1660,6 +1679,26 @@ pub fn write_docx(d: &WordDocument) -> Result<Vec<u8>, OoxmlError> {
             format!("word/media/image{}.{}", index + 1, media.extension),
             Cow::Borrowed(&*media.data),
         ));
+    }
+    for (index, chart) in d.charts.iter().enumerate() {
+        let (number, mut rels) = (index + 1, Rels::default());
+        let book = format!("Microsoft_Excel_Worksheet{number}.xlsx");
+        let id = rels.add("package", &format!("../embeddings/{book}"), false);
+        let mut media = |at| {
+            let path = format!("../{}", media_path(d, at)?);
+            Some(rels.add("image", &path, false))
+        };
+        let written = chart::write::write(chart, &id, &mut media)?;
+        let name = format!("word/charts/chart{number}.xml");
+        let rels = (rels_of(&name), None, rels.xml().into_bytes());
+        let own = (name, Some(chart::CHART_TYPE), written.xml.into_bytes());
+        let book = (format!("word/embeddings/{book}"), None, written.book);
+        for (name, kind, data) in [rels, own, book] {
+            add(&mut parts, &mut overrides, name, kind, data);
+        }
+    }
+    if !d.charts.is_empty() {
+        extensions.push(("xlsx", chart::BOOK_TYPE));
     }
     add(
         &mut parts,

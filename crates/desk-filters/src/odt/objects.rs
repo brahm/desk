@@ -21,6 +21,7 @@ mod shapes;
 mod write;
 
 pub(super) use in_text::{import_story_inline_objects, inline_placeholder};
+pub(crate) use looks::chart_picture;
 pub(super) use looks::{
     FRAME, chart_look, fill_picture, fill_with_image, image_mode, model_gradient,
     odf_advanced_gradient, odf_gradient, percent_of_tile, tile, tile_size,

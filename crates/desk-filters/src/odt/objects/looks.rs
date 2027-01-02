@@ -690,7 +690,7 @@ pub(in crate::odt) fn chart_look(
 
 /// The name of a picture that fills a part of a chart, by the folder of the
 /// chart and the place of the picture in it (B-123).
-pub(super) fn chart_picture(href: &str, at: usize) -> String {
+pub(crate) fn chart_picture(href: &str, at: usize) -> String {
     format!(
         "Chart_{}_{at}",
         href.trim_start_matches("./").replace(' ', "_")

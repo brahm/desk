@@ -213,7 +213,7 @@ impl std::ops::Deref for Source<'_> {
 /// The language of the text of an ODF document, from its default style,
 /// which the numbers of its merged cells are written in; without one, the
 /// locale of the system, as [`desk_model::Document::locale`] takes.
-pub(super) fn odf_locale(source: &odf::TextDocument) -> Locale {
+pub(crate) fn odf_locale(source: &odf::TextDocument) -> Locale {
     // A document of Desk has it in the default paragraph style.
     let standard = source.style(odf::Family::Paragraph, DEFAULT_STYLE);
     let standard = standard.map(|style| &style.properties.text);

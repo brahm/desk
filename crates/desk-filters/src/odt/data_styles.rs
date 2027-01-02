@@ -780,6 +780,12 @@ fn key(pattern: &Pattern) -> String {
             match piece {
                 Piece::Text(text) => out += &text.replace('\u{a0}', " "),
                 Piece::Space(Space::Normal) => out.push(' '),
+                // How many digits it has shows only when a fill takes their place.
+                Piece::Integers {
+                    fill: Fill::Nothing,
+                    separator,
+                    ..
+                } => out += &format!("\t{separator}\t"),
                 piece => out += &format!("\t{piece:?}\t"),
             }
         }
@@ -846,7 +852,7 @@ fn number_format(pattern: &Pattern, locale: &Locale) -> Option<Format> {
 
 /// The forms of the date and time of Desk, by what their patterns have in
 /// common with those that write the same.
-pub(super) type DateForms = HashMap<String, Format>;
+pub(crate) type DateForms = HashMap<String, Format>;
 
 fn date_forms(locale: &Locale) -> DateForms {
     let dates = [DateStyle::Short, DateStyle::None]
@@ -907,20 +913,31 @@ pub(super) fn import<'a>(
         });
     }
     let pattern = read_pattern(style, named)?;
+    format_of(&pattern, style.title.as_deref(), forms, locale)
+}
+
+/// The format of Desk that a pattern of a file is: one of its own, or a custom
+/// one with a name, or with the pattern for its name.
+pub(crate) fn format_of(
+    pattern: &Pattern,
+    name: Option<&str>,
+    forms: &OnceCell<DateForms>,
+    locale: &Locale,
+) -> Option<Format> {
     let written = pattern.write();
     if written.is_empty() || written.len() > MAX_PATTERN {
         return None;
     }
     let own = match pattern.kind {
-        PatternKind::Number => number_format(&pattern, locale),
+        PatternKind::Number => number_format(pattern, locale),
         PatternKind::Date => {
             let forms = forms.get_or_init(|| date_forms(locale));
-            forms.get(&key(&pattern)).cloned()
+            forms.get(&key(pattern)).cloned()
         }
-        PatternKind::Text => (key(&pattern) == key(&Pattern::read("@"))).then_some(Format::Text),
+        PatternKind::Text => (key(pattern) == key(&Pattern::read("@"))).then_some(Format::Text),
     };
     own.or_else(|| {
-        let name = style.title.as_deref().unwrap_or(&written);
+        let name = name.unwrap_or(&written);
         Some(Format::Custom(CustomFormat {
             name: name.chars().take(MAX_NAME).collect(),
             pattern: written.as_str().into(),
