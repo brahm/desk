@@ -213,6 +213,18 @@ impl PagesDocument {
                         }
                     }
                 }
+                DrawableKind::Chart(chart) => {
+                    // The pictures that fill its series and its parts. Desk
+                    // draws no texture in 3D.
+                    let series = chart.looks.iter().map(|look| &look.style);
+                    for (name, value) in series.chain([&drawable.style]).flat_map(|s| &s.0) {
+                        if let crate::sf::Value::TexturedFill { path, .. } = value
+                            && !name.contains("3D")
+                        {
+                            paths.push(path.clone());
+                        }
+                    }
+                }
                 DrawableKind::Image { path, .. } => paths.push(path.clone()),
                 DrawableKind::Media { path, poster, .. } => {
                     paths.push(path.clone());

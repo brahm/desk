@@ -1,14 +1,20 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! What the charts of the files of other programs have in common, in ODF and in
-//! Office.
+//! What the charts of the files of other programs have in common, in ODF, in
+//! Office and in iWork.
 
 use desk_chart::{Chart, ChartData, ChartKind};
 use desk_table::{Num, Rgba};
 
 /// The color of the lines of the axes.
 pub(crate) const AXIS: Rgba = Rgba::rgb(0x77, 0x76, 0x7b);
+
+/// How much larger than the text of the chart its title is.
+pub(crate) const TITLE: f64 = 1.4;
+
+/// And the labels of its values.
+pub(crate) const LABELS: f64 = 0.9;
 
 type Values = [Option<f64>];
 

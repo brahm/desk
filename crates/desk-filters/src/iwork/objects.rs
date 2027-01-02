@@ -17,6 +17,7 @@ use desk_model::{
     VerticalAlignment, Wrap,
 };
 
+use super::charts::chart_of;
 use super::rgba;
 use super::tables::{comment_cells, table_of};
 use super::text::{Importer, columns};
@@ -780,6 +781,17 @@ impl Builder<'_, '_> {
             }
             DrawableKind::Table(table) => {
                 ObjectKind::Table(Arc::new(table_of(table, |path| self.picture(path))))
+            }
+            DrawableKind::Chart(chart) => {
+                match chart_of(chart, &drawable.style, |path| self.picture(path)) {
+                    Some(chart) => {
+                        // Every chart of Pages '09 says that it is flipped,
+                        // and Pages draws none so.
+                        flips = (false, false);
+                        ObjectKind::Chart(Arc::new(chart))
+                    }
+                    None => return Ok(None),
+                }
             }
             // A 3D object of the current Pages keeps its file (B-088).
             DrawableKind::Model { path, turn } => {

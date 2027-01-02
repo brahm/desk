@@ -8,8 +8,9 @@ use std::sync::Arc;
 
 use desk_iwork::drawables::{Drawable, DrawableKind};
 use desk_iwork::pages::PagesDocument;
-use desk_iwork::sf::Value;
+use desk_iwork::sf::{Stroke, StrokePattern, Value};
 use desk_iwork::tables;
+use desk_model::table::{Border, LineStyle, Negative};
 use desk_model::{Fill, FontWeight, Length, Object, ObjectKind, Op};
 
 use super::objects::model_fill;
@@ -93,15 +94,19 @@ pub(super) fn table_of(
     table
 }
 
-/// The format of a cell of Pages '09 as a format of tables (TAB-28).
-fn cell_format(format: &tables::CellFormat) -> desk_model::table::Format {
-    use desk_model::table::{CustomFormat, DurationStyle, Format, Negative};
-    let negative = |n: &tables::NumberFormat| match n.negative {
+/// How a number format of Pages '09 writes negatives.
+pub(super) fn negative(format: &tables::NumberFormat) -> Negative {
+    match format.negative {
         1 => Negative::Red,
         2 => Negative::Parentheses,
         3 => Negative::RedParentheses,
         _ => Negative::Minus,
-    };
+    }
+}
+
+/// The format of a cell of Pages '09 as a format of tables (TAB-28).
+pub(super) fn cell_format(format: &tables::CellFormat) -> desk_model::table::Format {
+    use desk_model::table::{CustomFormat, DurationStyle, Format};
     let custom = |name: &str, pattern: &str| {
         if pattern.is_empty() {
             Format::Automatic
@@ -216,7 +221,7 @@ fn table_look(
     table: &mut desk_model::Table,
     picture: impl Fn(&str) -> Option<desk_model::Picture>,
 ) {
-    use desk_model::table::{Border, HAlign, LineStyle, VAlign};
+    use desk_model::table::{HAlign, VAlign};
     let look = |i: Option<usize>| i.and_then(|i| source.looks.get(i));
     let fill_of = |look: &tables::CellLook| model_fill(look.cell.get("fill"), &picture);
     let color_of = |i: Option<usize>| match look(i).and_then(fill_of) {
@@ -335,23 +340,7 @@ fn table_look(
         }
     }
     // The lines.
-    let border = |stroke: &Option<desk_iwork::sf::Stroke>| {
-        stroke.as_ref().and_then(|s| {
-            let style = match &s.pattern {
-                desk_iwork::sf::StrokePattern::Empty => return None,
-                desk_iwork::sf::StrokePattern::Solid => LineStyle::Solid,
-                desk_iwork::sf::StrokePattern::Dashes(d) if d.first().is_some_and(|d| *d < 1.5) => {
-                    LineStyle::Dotted
-                }
-                desk_iwork::sf::StrokePattern::Dashes(_) => LineStyle::Dashed,
-            };
-            Some(Border {
-                width: (s.width * 1000.0).round().clamp(1.0, 100_000.0) as u32,
-                color: rgba(s.color),
-                style,
-            })
-        })
-    };
+    let border = |stroke: &Option<Stroke>| stroke.as_ref().and_then(border);
     if source.h_lines.len() == ((rows + 1) * cols) as usize {
         for i in 0..=rows {
             for c in 0..cols {
@@ -367,6 +356,21 @@ fn table_look(
         }
     }
     table.settle_lines();
+}
+
+/// A line of a table or of a chart; none for an empty one.
+pub(super) fn border(stroke: &Stroke) -> Option<Border> {
+    let style = match &stroke.pattern {
+        StrokePattern::Empty => return None,
+        StrokePattern::Solid => LineStyle::Solid,
+        StrokePattern::Dashes(d) if d.first().is_some_and(|d| *d < 1.5) => LineStyle::Dotted,
+        StrokePattern::Dashes(_) => LineStyle::Dashed,
+    };
+    Some(Border {
+        width: (stroke.width * 1000.0).round().clamp(1.0, 100_000.0) as u32,
+        color: rgba(stroke.color),
+        style,
+    })
 }
 
 /// Puts on the cells of a table the comments of Pages '09 on them, which

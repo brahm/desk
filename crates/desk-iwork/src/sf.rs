@@ -15,6 +15,7 @@ use base64::Engine;
 use base64::engine::general_purpose::{GeneralPurpose, PAD_INDIFFERENT};
 
 use crate::ns::{SF, SFA};
+use crate::tables::NumberFormat;
 use crate::xml::Element;
 
 /// The objects of an index by their `sfa:ID`.
@@ -29,6 +30,27 @@ pub(crate) struct Ids<'a> {
     /// The cells of the tables read so far, in the whole document: one
     /// model of a table that many objects name is read for each.
     cells: std::cell::Cell<usize>,
+    /// The elements of the styles of objects read so far: a style that many
+    /// objects share is read for each.
+    looks: std::cell::Cell<usize>,
+}
+
+/// The most elements that the styles of the objects of a document may have
+/// together, each counted wherever it is used. A long text counts as an
+/// element for each [`TEXT_OF_AN_ELEMENT`] of it.
+pub(crate) const MAX_DOCUMENT_LOOKS: usize = 1 << 22;
+
+/// The bytes in the attributes of an element that count as one more element
+/// of a style: its text is not read.
+const TEXT_OF_AN_ELEMENT: usize = 64;
+
+/// How much of [`MAX_DOCUMENT_LOOKS`] an element takes, with those inside it.
+fn weight(element: &Element) -> usize {
+    let one = |element: &Element| {
+        let text: usize = element.attrs.iter().map(|(_, value)| value.len()).sum();
+        1 + text / TEXT_OF_AN_ELEMENT
+    };
+    one(element) + element.descendants().map(one).sum::<usize>()
 }
 
 /// The most cells of all the tables of a document together.
@@ -56,6 +78,7 @@ impl<'a> Ids<'a> {
             text: std::rc::Rc::default(),
             objects: std::rc::Rc::default(),
             cells: std::cell::Cell::new(0),
+            looks: std::cell::Cell::new(0),
         }
     }
 
@@ -69,6 +92,15 @@ impl<'a> Ids<'a> {
         }
         self.cells.set(taken);
         true
+    }
+
+    /// Takes `n` elements of styles from what the document may read. False
+    /// when that would pass [`MAX_DOCUMENT_LOOKS`], and what is left of the
+    /// style is not read.
+    pub fn take_looks(&self, n: usize) -> bool {
+        let taken = self.looks.get().saturating_add(n);
+        self.looks.set(taken);
+        taken <= MAX_DOCUMENT_LOOKS
     }
 
     /// A guard for a reader of the text of this document. Every such
@@ -214,6 +246,8 @@ pub enum Value {
     Number(f64),
     /// A string.
     String(String),
+    /// How a number is written (`sf:number-format`).
+    NumberFormat(NumberFormat),
     /// A color.
     Color(Color),
     /// The spacing of lines.
@@ -379,6 +413,7 @@ impl Value {
                 .and_then(|(_, value)| base64(value))
                 .map_or_else(|| Self::Other("mdata".into()), Self::Data),
             "number" | "decimal-number" => number("number").map_or(Self::Null, Self::Number),
+            "number-format" => Self::NumberFormat(NumberFormat::read(element)),
             "string" => Self::String(element.attr(SFA, "string").unwrap_or_default().to_owned()),
             "color" => color(element).map_or_else(|| Self::Other("color".into()), Self::Color),
             "linespacing" => Self::LineSpacing {
@@ -421,6 +456,7 @@ impl Value {
                     })
                     .collect(),
             ),
+            "shadow" if element.attr(SF, "is-null") == Some("true") => Self::Null,
             "shadow" => {
                 let get = |name, default| {
                     element
@@ -447,7 +483,11 @@ impl Value {
                 })
             }
             "stroke" => {
-                let pattern = element.children_named(SF, "pattern").next();
+                // A pattern that lines share is in one of them.
+                let pattern = element
+                    .elements()
+                    .find(|e| e.name.is(SF, "pattern") || e.name.is(SF, "pattern-ref"));
+                let pattern = pattern.map(|pattern| ids.deref(pattern));
                 Self::Stroke(Stroke {
                     width: element
                         .attr(SF, "width")
@@ -712,9 +752,45 @@ const EMPTY_MEANS: &[(&str, f64)] = &[
 pub struct Properties(pub Vec<(String, Value)>);
 
 impl Properties {
+    /// The most properties that a style has. Those of a chart of Pages have
+    /// under 300.
+    pub(crate) const MAX: usize = 2_000;
+
+    /// The properties of the style of an object and of its parents, its own
+    /// first.
+    pub(crate) fn of_style<'a>(
+        ids: &Ids<'a>,
+        style: &'a Element,
+        parent: impl Fn(&Element) -> Option<&'a Element>,
+    ) -> Self {
+        let mut out = Self::default();
+        let mut current = Some(ids.deref(style));
+        for _ in 0..MAX_PARENTS {
+            let Some(style) = current else { break };
+            if !ids.take_looks(1) {
+                break;
+            }
+            if let Some(map) = style.child(SF, "property-map") {
+                let elements = map.elements().take(Self::MAX);
+                let values = elements.flat_map(Element::elements);
+                let size = values.map(|value| weight(ids.deref(value))).sum();
+                if !ids.take_looks(size) {
+                    break;
+                }
+                for (name, value) in Self::read(ids, map).0 {
+                    if out.0.len() < Self::MAX && out.get(&name).is_none() {
+                        out.0.push((name, value));
+                    }
+                }
+            }
+            current = parent(style);
+        }
+        out
+    }
+
     pub(crate) fn read(ids: &Ids<'_>, map: &Element) -> Self {
         let mut properties = Vec::new();
-        for property in map.elements() {
+        for property in map.elements().take(Self::MAX) {
             if let Some(value) = property.elements().next() {
                 properties.push((property.name.local.clone(), Value::read(ids, value)));
             } else if let Some((name, value)) = EMPTY_MEANS
@@ -973,7 +1049,7 @@ struct Index {
 const MAX_ANCESTRY: usize = 64;
 
 /// How many parent stylesheets are followed, so that a cycle ends.
-const MAX_PARENTS: usize = 16;
+pub(crate) const MAX_PARENTS: usize = 16;
 
 impl Stylesheet {
     pub(crate) fn read(ids: &Ids<'_>, element: &Element) -> Self {

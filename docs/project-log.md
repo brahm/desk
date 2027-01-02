@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Read the tail of a balloon and the names of files from iWork (B-284) (#752)
+
+##### What this changes
+
+A balloon of an iWork file opens with its tail where the file puts it, also when it is turned, flipped or scaled, and when it is the mask of an image.
+
+Images, sounds, movies and 3D objects keep the names that their files had.
+
+##### Inventory rows and decisions
+
+- B-284 closes for iWork and Word. The balloons of PowerPoint and Excel are of S5 and T5.
+- B-288 goes on: the field that has the name in files of the current iWork is inferred, and waits for a sample file.
+- B-124 AC-62 and AC-63.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The document of the project with shapes has its balloon where the PDF of Pages shows it.
+- A test turns, flips and scales a balloon, and its body and its point stay on the page.
+- The names of the files of two documents of the project are checked.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. Only balloons of iWork files open in a new shape.
+
+##### Left undone
+
+- A sample file of the current iWork for the names (B-288). It needs the Mac.
+
+##### Records updated
+
+- The specification, the backlog and docs/phases/C6.md.
+
 #### Send letters with a gradient to Word, and read them (B-370) (#751)
 
 ##### What this changes

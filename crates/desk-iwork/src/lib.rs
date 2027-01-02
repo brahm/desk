@@ -27,6 +27,7 @@
 #![deny(clippy::indexing_slicing, clippy::unwrap_used)]
 #![cfg_attr(test, allow(clippy::indexing_slicing, clippy::unwrap_used))]
 
+pub mod charts;
 pub mod drawables;
 mod error;
 pub mod iwa;

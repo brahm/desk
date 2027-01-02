@@ -16,8 +16,8 @@ use desk_table::{Border, CellFill, Format, LineEnd, LineStyle, Locale};
 use super::super::fills::{self, DEGREE, paint};
 use super::super::formats;
 use super::super::units::{emu, rgb};
-use super::{BUBBLES, LABELS, TITLE};
-use crate::charts::AXIS;
+use super::BUBBLES;
+use crate::charts::{AXIS, LABELS, TITLE};
 
 /// The numbers of the axes: those of the categories or of x, of the values, the
 /// second ones, and that of the series of a chart in 3D.
