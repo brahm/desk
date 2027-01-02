@@ -17,6 +17,7 @@ use crate::log::{Content, FileProblem, ImportLog, Warning};
 use body::MASTERS_LEFT_OUT;
 use captures::import_captures;
 pub use export::export;
+pub(crate) use formats::odf_outline;
 use import::import_text;
 
 mod automatic;

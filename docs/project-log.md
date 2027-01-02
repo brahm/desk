@@ -4350,6 +4350,39 @@ paragraph, and objects on a second page.
 
 ### 2027-01-01
 
+#### Start a page at a table of a LibreOffice text (#745)
+
+##### What this changes
+
+LibreOffice keeps a break before a table in the style of the table, and Desk read breaks from paragraphs alone. Now the line that has the table takes the break, the master page and the page number.
+
+A text whose first line is a table has the headers and the paper of the master page that the table names.
+
+##### Inventory rows and decisions
+
+- B-369 closes.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- Tests read a table with a page break, a column break, a master page and a page number.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. Only tables with a break in a file of another program open in a new place.
+
+##### Left undone
+
+Nothing.
+
+##### Records updated
+
+- docs/phases/C6.md and the backlog.
+
 #### Show the cells of a sheet in charts of LibreOffice files (#744)
 
 ##### What this changes

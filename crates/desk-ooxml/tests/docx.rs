@@ -655,3 +655,42 @@ fn w170_w172_shapes_and_text_boxes_are_written_and_read() {
     assert_eq!(shapes[0].geometry, "");
     assert_eq!(shapes[1].adjust, vec![("adj".to_owned(), 25_000)]);
 }
+
+/// T133, S067: Word names the color of the line around letters by the theme, and says
+/// apart what fills them (B-321).
+#[test]
+fn b_321_the_line_around_letters_of_word_is_read() {
+    let read = |effects: &str| {
+        let document = WordDocument {
+            body: vec![paragraph(vec![text(RunProps::default(), "Outlined")])],
+            ..WordDocument::default()
+        };
+        let bytes = with_part(
+            &write_docx(&document).unwrap(),
+            "word/document.xml",
+            |xml| {
+                let run = format!("<w:r><w:rPr>{effects}</w:rPr>");
+                xml.replacen("<w:r>", &run, 1)
+            },
+        );
+        let read = read_docx(&bytes).unwrap();
+        let Some(Block::Paragraph(p)) = read.body.first() else {
+            panic!("no paragraph");
+        };
+        let Some(Inline::Run(run)) = p.content.first() else {
+            panic!("no text");
+        };
+        (run.props.text_line, run.props.text_fill)
+    };
+    let line = |color, width, dash| Some(Some(TextLine { color, width, dash }));
+    let theme = r#"<w14:textOutline w14:w="11112" w14:cap="flat" w14:cmpd="sng" w14:algn="ctr"><w14:solidFill><w14:schemeClr w14:val="bg1"><w14:lumMod w14:val="50000"/></w14:schemeClr></w14:solidFill><w14:prstDash w14:val="solid"/><w14:round/></w14:textOutline>"#;
+    let gray = Rgb(0x80, 0x80, 0x80);
+    assert_eq!(read(theme), (line(gray, 11_112, TextDash::Solid), None));
+    let dots = r#"<w14:textOutline w14:w="999999999" w14:cap="rnd"><w14:solidFill><w14:srgbClr w14:val="C00000"/></w14:solidFill><w14:prstDash w14:val="sysDot"/></w14:textOutline><w14:textFill><w14:noFill/></w14:textFill>"#;
+    let red = Rgb(0xC0, 0, 0);
+    let wide = line(red, 20_116_800, TextDash::RoundDot);
+    assert_eq!(read(dots), (wide, Some(None)));
+    let none = r#"<w14:textOutline><w14:noFill/></w14:textOutline>"#;
+    assert_eq!(read(none), (Some(None), None));
+    assert_eq!(read("<w:outline/>"), (None, None));
+}

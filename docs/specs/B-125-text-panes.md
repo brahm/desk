@@ -333,6 +333,9 @@ The numbers and the sizes of East Asia (PXV-45, PXV-46):
   them. A number that a sequence cannot write shows in digits.
 - AC-85. With the region China mainland in the system, the list Size of Fonts starts
   with the sixteen sizes of the standard of China, by their names.
+- AC-86. A file of Word keeps the line around letters: its color, its width, its
+  dashes and whether the letters are filled. There a line in the color of the text
+  has that color as its own, and the line of a brush is solid (B-321).
 
 ## Out of this item
 
@@ -345,7 +348,6 @@ The numbers and the sizes of East Asia (PXV-45, PXV-46):
 - Rotate to Horizontal shows off until vertical text has it, B-100 (X1).
 - A dial for the angle of a gradient: the mockups draw a field with two
   buttons.
-- The filled outline in files of Word is B-321 (C6).
 
 ## How it is checked
 

@@ -137,6 +137,17 @@ fn root(x: &mut Xml, name: &str) {
     );
 }
 
+/// The root of a part that has properties of text and no content.
+fn text_root(x: &mut Xml, name: &str) {
+    let names = [
+        ("xmlns:w", W),
+        ("xmlns:mc", MC),
+        ("xmlns:w14", W14),
+        ("mc:Ignorable", "w14"),
+    ];
+    x.open(name, &names);
+}
+
 fn on(x: &mut Xml, name: &str, value: Option<bool>) {
     match value {
         Some(true) => x.empty(name, &[]),
@@ -183,6 +194,47 @@ fn revision_attrs(change: &Revision) -> Vec<(&'static str, String)> {
 
 fn borrowed<'a>(attrs: &'a [(&'a str, String)]) -> Vec<(&'a str, &'a str)> {
     attrs.iter().map(|(k, v)| (*k, v.as_str())).collect()
+}
+
+/// The line around the letters and the fill inside them, after the other
+/// properties, as Word writes them.
+fn text_effects(x: &mut Xml, p: &RunProps) {
+    let fill = |x: &mut Xml, color: Option<Rgb>| match color {
+        Some(color) => {
+            x.open("w14:solidFill", &[]);
+            x.empty("w14:srgbClr", &[("w14:val", &color.hex())]);
+            x.close("w14:solidFill");
+        }
+        None => x.empty("w14:noFill", &[]),
+    };
+    if let Some(line) = p.text_line {
+        let (cap, dash) = match line.map_or(TextDash::Solid, |line| line.dash) {
+            TextDash::Solid => ("flat", "solid"),
+            TextDash::Dash => ("flat", "sysDash"),
+            TextDash::LongDash => ("flat", "dash"),
+            TextDash::Dot => ("flat", "sysDot"),
+            TextDash::RoundDot => ("rnd", "sysDot"),
+        };
+        let width = line.map_or(0, |line| line.width).to_string();
+        x.open(
+            "w14:textOutline",
+            &[
+                ("w14:w", &width),
+                ("w14:cap", cap),
+                ("w14:cmpd", "sng"),
+                ("w14:algn", "ctr"),
+            ],
+        );
+        fill(x, line.map(|line| line.color));
+        x.empty("w14:prstDash", &[("w14:val", dash)]);
+        x.empty("w14:round", &[]);
+        x.close("w14:textOutline");
+    }
+    if let Some(color) = p.text_fill {
+        x.open("w14:textFill", &[]);
+        fill(x, color);
+        x.close("w14:textFill");
+    }
 }
 
 fn run_props(
@@ -280,6 +332,7 @@ fn run_props(
     if let Some(language) = &p.language {
         body.val("w:lang", language);
     }
+    text_effects(&mut body, p);
     if let Some((change, props)) = former {
         // What the text was before a tracked change of its formatting.
         body.open("w:rPrChange", &borrowed(&revision_attrs(change)));
@@ -1065,7 +1118,7 @@ fn table(x: &mut Xml, t: &Table, part: &mut Part) {
 
 fn styles_xml(d: &WordDocument) -> String {
     let mut x = Xml::new();
-    x.open("w:styles", &[("xmlns:w", W)]);
+    text_root(&mut x, "w:styles");
     x.open("w:docDefaults", &[]);
     x.open("w:rPrDefault", &[]);
     let mut run = Xml::fragment();
@@ -1154,7 +1207,7 @@ fn level(x: &mut Xml, index: usize, l: &Level) {
 
 fn numbering_xml(d: &WordDocument) -> String {
     let mut x = Xml::new();
-    x.open("w:numbering", &[("xmlns:w", W)]);
+    text_root(&mut x, "w:numbering");
     for (index, list) in d.abstract_nums.iter().enumerate() {
         x.open("w:abstractNum", &[("w:abstractNumId", &index.to_string())]);
         x.val("w:multiLevelType", "multilevel");

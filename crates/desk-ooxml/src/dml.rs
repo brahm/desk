@@ -96,6 +96,23 @@ impl Theme {
         e.elements().find_map(|c| self.color(c))
     }
 
+    /// The color that fills a shape, a line or letters, by the fill among the
+    /// children of `e`: none inside for no fill or a picture, the first color
+    /// of a gradient, and none at all when no child says it.
+    pub(crate) fn fill_in(&self, e: &Element) -> Option<Option<Rgb>> {
+        e.elements().find_map(|f| {
+            Some(match f.name.as_str() {
+                "a:solidFill" => self.color_in(f),
+                "a:gradFill" => f
+                    .child("a:gsLst")
+                    .and_then(|stops| stops.child("a:gs"))
+                    .and_then(|stop| self.color_in(stop)),
+                "a:noFill" | "a:blipFill" | "a:pattFill" | "a:grpFill" => None,
+                _ => return None,
+            })
+        })
+    }
+
     /// A color element, with the changes inside it.
     pub(crate) fn color(&self, e: &Element) -> Option<Rgb> {
         let base = match e.name.as_str() {

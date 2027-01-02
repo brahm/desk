@@ -127,6 +127,25 @@ impl Element {
         self.elements().filter(move |e| e.is(name))
     }
 
+    /// The element with the names of DrawingML in place of those that Word
+    /// gives to the same things for its text: `a:solidFill` for
+    /// `w14:solidFill`, and `val` for `w14:val`.
+    pub fn as_drawing(&self) -> Self {
+        let name = |name: &str, prefix: &str| match name.strip_prefix("w14:") {
+            Some(local) => format!("{prefix}{local}"),
+            None => name.to_owned(),
+        };
+        Self {
+            name: name(&self.name, "a:"),
+            attrs: (self.attrs.iter())
+                .map(|(attr, value)| (name(attr, ""), value.clone()))
+                .collect(),
+            children: (self.elements())
+                .map(|child| Node::Element(child.as_drawing()))
+                .collect(),
+        }
+    }
+
     /// `w:val` of a child, as Word writes most properties.
     pub fn val(&self, name: &str) -> Option<&str> {
         self.child(name).and_then(|c| c.attr("w:val"))

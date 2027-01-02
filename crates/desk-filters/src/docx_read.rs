@@ -39,7 +39,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use desk_model::Document;
+use desk_model::{BorderStyle, Document, Length, LineColor, Rgba, TextOutline};
 use desk_odf as odf;
 use desk_ooxml as w;
 
@@ -120,7 +120,25 @@ fn text_properties(r: &w::RunProps) -> odf::TextProperties {
         }),
         small_caps: r.small_caps,
         letter_spacing: r.spacing.map(|s| twips(i64::from(s))),
-        outline: r.outline,
+        outline: match r.text_line {
+            Some(Some(_)) => Some(r.text_fill == Some(None)),
+            line => r.outline.or(line.map(|_| false)),
+        },
+        outline_line: r.text_line.flatten().and_then(|line| {
+            let line = TextOutline {
+                style: match line.dash {
+                    w::TextDash::Solid => BorderStyle::Solid,
+                    w::TextDash::Dash => BorderStyle::Dashed,
+                    w::TextDash::LongDash => BorderStyle::LongDashed,
+                    w::TextDash::Dot => BorderStyle::Dotted,
+                    w::TextDash::RoundDot => BorderStyle::RoundDots,
+                },
+                color: LineColor::Custom(Rgba::rgb(line.color.0, line.color.1, line.color.2)),
+                width: Some(Length::from_pt(f64::from(line.width) / 12_700.0)),
+                filled: r.text_fill != Some(None),
+            };
+            crate::odt::odf_outline(line)
+        }),
         emphasis: r.emphasis.as_deref().map(|e| {
             match e {
                 "dot" => "dot above",

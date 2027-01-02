@@ -17,6 +17,7 @@ use std::io::{Cursor, Read};
 
 use zip::ZipArchive;
 
+use crate::dml::Theme;
 use crate::error::OoxmlError;
 use crate::tree::{Element, parse};
 use crate::wml::*;
@@ -69,7 +70,7 @@ pub fn read_docx(bytes: &[u8]) -> Result<WordDocument, OoxmlError> {
         para_ids: HashMap::new(),
         note: false,
         num_ids: HashMap::new(),
-        theme: crate::dml::Theme::default(),
+        theme: Theme::default(),
         in_shape: false,
     };
     reader.read_theme(&rels)?;
@@ -325,7 +326,7 @@ struct Reader<'a> {
     /// The places of the lists from 1, by their `w:numId`.
     num_ids: HashMap<u32, u32>,
     /// The colors of the theme, which shapes name.
-    theme: crate::dml::Theme,
+    theme: Theme,
     /// Whether the text of a shape is being read: a shape in it is not
     /// read as one, and its text goes after the paragraph.
     in_shape: bool,
@@ -395,7 +396,28 @@ fn revision(e: &Element) -> Revision {
     }
 }
 
-fn run_props(e: &Element) -> RunProps {
+/// The line around the letters. Those of `w14` have the names and the values
+/// of DrawingML.
+fn text_line(e: &Element, theme: &Theme) -> Option<Option<TextLine>> {
+    let line = e.child("w14:textOutline")?.as_drawing();
+    let color = theme.fill_in(&line)?;
+    let round = line.attr("cap") == Some("rnd");
+    let dash = line.child("a:prstDash").and_then(|d| d.attr("val"));
+    Some(color.map(|color| TextLine {
+        color,
+        // As wide as DrawingML lets a line be.
+        width: number(line.attr("w")).unwrap_or(9_525).min(20_116_800),
+        dash: match dash {
+            None | Some("solid") => TextDash::Solid,
+            Some("dot" | "sysDot") if round => TextDash::RoundDot,
+            Some("dot" | "sysDot") => TextDash::Dot,
+            Some("sysDash") => TextDash::Dash,
+            Some(_) => TextDash::LongDash,
+        },
+    }))
+}
+
+fn run_props(e: &Element, theme: &Theme) -> RunProps {
     let fonts = e.child("w:rFonts");
     let font = fonts
         .and_then(|f| f.attr("w:ascii").or(f.attr("w:hAnsi")).or(f.attr("w:cs")))
@@ -433,6 +455,8 @@ fn run_props(e: &Element) -> RunProps {
         small_caps: on(e, "w:smallCaps"),
         spacing: twips(e.val("w:spacing")),
         outline: on(e, "w:outline"),
+        text_line: text_line(e, theme),
+        text_fill: (e.child("w14:textFill")).and_then(|fill| theme.fill_in(&fill.as_drawing())),
         shadow: on(e, "w:shadow"),
         language: e.val("w:lang").map(str::to_owned),
         emphasis: e.val("w:em").map(str::to_owned),
@@ -543,7 +567,7 @@ fn para_props(e: &Element) -> ParaProps {
 }
 
 /// The level of a list.
-fn level(e: &Element) -> Level {
+fn level(e: &Element, theme: &Theme) -> Level {
     let ind = e.child("w:pPr").and_then(|p| p.child("w:ind"));
     Level {
         start: number(e.val("w:start")).unwrap_or(1),
@@ -560,17 +584,19 @@ fn level(e: &Element) -> Level {
         hanging: ind
             .and_then(|i| twips(i.attr("w:hanging")).or(twips(i.attr("w:firstLine")).map(|f| -f)))
             .unwrap_or(0),
-        run: e.child("w:rPr").map(run_props).unwrap_or_default(),
+        run: (e.child("w:rPr"))
+            .map(|props| run_props(props, theme))
+            .unwrap_or_default(),
     }
 }
 
 /// A list's levels by their `w:ilvl`, in order and at most nine.
-fn levels(e: &Element) -> Vec<(u8, Level)> {
+fn levels(e: &Element, theme: &Theme) -> Vec<(u8, Level)> {
     let mut out: Vec<(u8, Level)> = e
         .children_named("w:lvl")
         .filter_map(|l| {
             let index: u8 = number(l.attr("w:ilvl"))?;
-            (index < 9).then(|| (index, level(l)))
+            (index < 9).then(|| (index, level(l, theme)))
         })
         .collect();
     out.sort_by_key(|(i, _)| *i);
@@ -602,7 +628,7 @@ impl Reader<'_> {
             let run = defaults
                 .child("w:rPrDefault")
                 .and_then(|d| d.child("w:rPr"))
-                .map(run_props)
+                .map(|props| run_props(props, &self.theme))
                 .unwrap_or_default();
             let para = defaults
                 .child("w:pPrDefault")
@@ -637,7 +663,9 @@ impl Reader<'_> {
                     .child("w:pPr")
                     .map(|p| self.para_props(p))
                     .unwrap_or_default(),
-                run: style.child("w:rPr").map(run_props).unwrap_or_default(),
+                run: (style.child("w:rPr"))
+                    .map(|props| run_props(props, &self.theme))
+                    .unwrap_or_default(),
             });
         }
         Ok(())
@@ -656,7 +684,7 @@ impl Reader<'_> {
                 continue;
             };
             // The levels from the first, up to the first that is missing.
-            let out: Vec<Level> = levels(list)
+            let out: Vec<Level> = levels(list, &self.theme)
                 .into_iter()
                 .enumerate()
                 .take_while(|(n, (i, _))| usize::from(*i) == *n)
@@ -689,7 +717,7 @@ impl Reader<'_> {
                     restarts.push((index, start));
                 }
                 if let Some(l) = over.child("w:lvl") {
-                    changed.push((index, level(l)));
+                    changed.push((index, level(l, &self.theme)));
                 }
             }
             self.doc.nums.push(Num {
@@ -727,7 +755,7 @@ impl Reader<'_> {
             Some(name) => self.package.xml(&name).ok().flatten(),
             None => None,
         };
-        self.theme = crate::dml::Theme::of(root.as_ref());
+        self.theme = Theme::of(root.as_ref());
         Ok(())
     }
 
@@ -1036,7 +1064,7 @@ impl Reader<'_> {
         if let Some(props) = e.child("w:pPr") {
             p.props = self.para_props(props);
             if let Some(mark) = props.child("w:rPr") {
-                p.mark = run_props(mark);
+                p.mark = run_props(mark, &self.theme);
                 p.mark_change = mark
                     .child("w:ins")
                     .map(|c| (revision(c), true))
@@ -1145,14 +1173,18 @@ impl Reader<'_> {
     }
 
     fn run(&mut self, e: &Element, deleted: bool, out: &mut Vec<Piece>, extra: &mut Vec<Block>) {
-        let props = e.child("w:rPr").map(run_props).unwrap_or_default();
+        let props = (e.child("w:rPr"))
+            .map(|props| run_props(props, &self.theme))
+            .unwrap_or_default();
         let former = e
             .child("w:rPr")
             .and_then(|p| p.child("w:rPrChange"))
             .map(|c| {
                 (
                     revision(c),
-                    c.child("w:rPr").map(run_props).unwrap_or_default(),
+                    (c.child("w:rPr"))
+                        .map(|props| run_props(props, &self.theme))
+                        .unwrap_or_default(),
                 )
             });
         let mut content: Vec<RunContent> = Vec::new();
@@ -1452,34 +1484,13 @@ impl Reader<'_> {
         // with one, and none for a picture or a pattern, which Desk does
         // not read in shapes.
         let theme = &self.theme;
-        let fill_of = |e: &Element| -> Option<Option<Rgb>> {
-            let f = e.elements().find(|c| {
-                matches!(
-                    c.name.as_str(),
-                    "a:noFill"
-                        | "a:solidFill"
-                        | "a:gradFill"
-                        | "a:blipFill"
-                        | "a:pattFill"
-                        | "a:grpFill"
-                )
-            })?;
-            Some(match f.name.as_str() {
-                "a:solidFill" => theme.color_in(f),
-                "a:gradFill" => f
-                    .child("a:gsLst")
-                    .and_then(|l| l.child("a:gs"))
-                    .and_then(|g| theme.color_in(g)),
-                _ => None,
-            })
-        };
         let fill = props
-            .and_then(fill_of)
+            .and_then(|p| theme.fill_in(p))
             .unwrap_or_else(|| from_style("a:fillRef").and_then(|r| theme.color_in(r)));
         let ln = props.and_then(|p| p.child("a:ln"));
         let width = number::<i64>(ln.and_then(|l| l.attr("w")));
         let line = ln
-            .and_then(fill_of)
+            .and_then(|line| theme.fill_in(line))
             .unwrap_or_else(|| from_style("a:lnRef").and_then(|r| theme.color_in(r)))
             .map(|color| {
                 let index = from_style("a:lnRef").and_then(|r| number::<usize>(r.attr("idx")));
