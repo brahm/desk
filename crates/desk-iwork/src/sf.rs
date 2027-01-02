@@ -667,6 +667,11 @@ fn base64(text: &str) -> Option<Vec<u8>> {
 }
 
 /// A color element, in any of the color spaces that iWork saves.
+///
+/// iWork '09 gives a color with the curve of the screens of older Macs, a gamma
+/// of 1.8, and its colors of red, green and blue are near those of sRGB. What
+/// Pages prints of the documents of the project has the same colors in sRGB,
+/// and [`TO_SRGB`] gives each to a part in two thousand (B-371).
 pub(crate) fn color(element: &Element) -> Option<Color> {
     let get = |name| {
         element
@@ -684,7 +689,10 @@ pub(crate) fn color(element: &Element) -> Option<Color> {
     let kind = kind.rsplit(':').next().unwrap_or(kind);
     Some(match kind {
         "calibrated-white-color-type" | "device-white-color-type" => {
-            let w = get("w")?;
+            let w = match kind {
+                "device-white-color-type" => get("w")?,
+                _ => encoded(get("w")?.powf(OLD_GAMMA)),
+            };
             Color {
                 r: w,
                 g: w,
@@ -702,6 +710,14 @@ pub(crate) fn color(element: &Element) -> Option<Color> {
                 a,
             }
         }
+        "calibrated-rgb-color-type" => {
+            let light = [get("r")?, get("g")?, get("b")?].map(|c| c.powf(OLD_GAMMA));
+            let [r, g, b] = TO_SRGB.map(|row| {
+                let sum: f64 = row.iter().zip(light).map(|(part, c)| part * c).sum();
+                encoded(sum.clamp(0.0, 1.0))
+            });
+            Color { r, g, b, a }
+        }
         _ => Color {
             r: get("r")?,
             g: get("g")?,
@@ -709,6 +725,26 @@ pub(crate) fn color(element: &Element) -> Option<Color> {
             a,
         },
     })
+}
+
+/// The gamma of the colors of iWork '09.
+const OLD_GAMMA: f64 = 1.8;
+
+/// The light of the colors of iWork '09 in that of sRGB, a row for each of
+/// red, green and blue.
+const TO_SRGB: [[f64; 3]; 3] = [
+    [1.025_105, -0.026_350, 0.001_245],
+    [0.019_333, 0.948_055, 0.032_612],
+    [-0.001_696, -0.001_449, 1.003_145],
+];
+
+/// An amount of light as sRGB writes it.
+fn encoded(light: f64) -> f64 {
+    if light <= 0.003_130_8 {
+        12.92 * light
+    } else {
+        1.055 * light.powf(1.0 / 2.4) - 0.055
+    }
 }
 
 /// What a property saved empty stands for: the value Pages starts from
@@ -1206,6 +1242,41 @@ impl Stylesheet {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn b_371_a_color_has_the_tone_that_pages_prints() {
+        // What files of the project say, and what Pages '09 prints for each in
+        // the PDF beside the file, in sRGB.
+        let read = |kind: &str, parts: &str| {
+            let element = format!(
+                r#"<c xmlns:sfa="{SFA}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="sfa:{kind}-color-type" {parts}/>"#
+            );
+            let color = color(&crate::xml::parse(&element).unwrap()).unwrap();
+            [color.r, color.g, color.b]
+        };
+        for (said, printed) in [
+            ([0.0, 0.0, 0.6104], [0.0069, 0.1199, 0.6745]),
+            ([0.0, 0.6104, 0.0], [0.0, 0.6575, 0.0]),
+            ([1.0, 0.4578, 0.0], [1.0, 0.5387, 0.0]),
+            ([0.1765, 0.0, 0.2235], [0.2355, 0.0394, 0.2883]),
+            ([0.4078, 0.6353, 0.1843], [0.4759, 0.6832, 0.2396]),
+            ([0.8627, 0.8706, 0.8667], [0.8893, 0.8956, 0.8926]),
+            ([1.0, 1.0, 1.0], [1.0, 1.0, 1.0]),
+        ] {
+            let [r, g, b] = said;
+            let parts = format!(r#"sfa:r="{r}" sfa:g="{g}" sfa:b="{b}" sfa:a="1""#);
+            let color = read("calibrated-rgb", &parts);
+            for (is, expected) in color.into_iter().zip(printed) {
+                assert!((is - expected).abs() < 0.0005, "{said:?}: {color:?}");
+            }
+            // A color of the screen is as the file says.
+            assert_eq!(read("device-rgb", &parts), said);
+        }
+        let gray = read("calibrated-white", r#"sfa:w="0.6667" sfa:a="1""#);
+        assert!((gray[0] - 0.7234).abs() < 0.0005, "{gray:?}");
+        let gray = read("device-white", r#"sfa:w="0.6667" sfa:a="1""#);
+        assert_eq!(gray, [0.6667; 3]);
+    }
 
     #[test]
     fn of_two_objects_with_the_same_id_the_first_is_kept() {

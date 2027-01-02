@@ -138,7 +138,7 @@ fn doc_22_fmt_anonymous_styles_become_direct_formatting() {
     let sup = character(1);
     assert_eq!(sup.baseline, Baseline::Superscript);
     assert_eq!(sup.underline, LineStyle::Double);
-    assert_eq!(sup.color, Rgba::rgb(255, 0, 0));
+    assert_eq!(sup.color, Rgba::rgb(255, 38, 0));
     assert_eq!(&*sup.font_family, "Liberation Sans");
     assert!(sup.italic);
     assert!(character(3).weight.is_bold());
@@ -706,7 +706,7 @@ fn fmt_03_fmt_04_fmt_09_fmt_10_effects_of_characters_are_read() {
 #[test]
 fn fmt_20_fmt_21_backgrounds_and_borders_are_read() {
     let formats = fixture_formats("fmt-20-backgrounds.pages");
-    let yellow = Rgba::rgb(255, 255, 117);
+    let yellow = Rgba::rgb(255, 252, 135);
     assert_eq!(formats[0].2.background, Some(yellow));
     assert_eq!(formats[0].1.background, None);
     assert_eq!(formats[1].1.background, Some(yellow));
@@ -906,7 +906,7 @@ fn fmt_01_fmt_02_colors_of_lines_saved_by_pages_are_read() {
         })
         .collect();
     assert!(
-        colors.contains(&LineColor::Custom(Rgba::rgb(255, 0, 0))),
+        colors.contains(&LineColor::Custom(Rgba::rgb(255, 38, 0))),
         "{colors:?}"
     );
     // The color of the underline is no longer left out.
@@ -991,9 +991,9 @@ fn obj_08_obj_11_shapes_saved_by_pages_are_read() {
     assert!(matches!(
         first.style.fill,
         Some(desk_model::Fill::Color(Rgba {
-            r: 104,
-            g: 162,
-            b: 47,
+            r: 121,
+            g: 174,
+            b: 61,
             ..
         }))
     ));
@@ -1094,14 +1094,14 @@ fn obj_35_obj_40_obj_41_strokes_and_fills_saved_by_pages_are_read() {
     assert_eq!(
         objects[1].style.fill,
         Some(Fill::Gradient {
-            from: Rgba::rgb(255, 0, 0),
-            to: Rgba::rgb(0, 0, 255),
+            from: Rgba::rgb(255, 38, 0),
+            to: Rgba::rgb(4, 51, 255),
             angle: 4500
         })
     );
     let (_, objects) = fixture_objects("obj-35-stroke.pages");
     let strokes: Vec<desk_model::Stroke> = objects.iter().filter_map(|o| o.style.stroke).collect();
-    assert_eq!(strokes[0].color, Rgba::rgb(255, 0, 0));
+    assert_eq!(strokes[0].color, Rgba::rgb(255, 38, 0));
     assert_eq!(strokes[0].width, Length::from_points(4));
     // Dots as long as the line is wide, and dashes of six widths.
     assert_eq!(strokes[1].style, BorderStyle::Dotted);
@@ -1318,7 +1318,7 @@ fn obj_42_tinted_image_fills_saved_by_pages_are_read() {
                 desk_model::ImageFill::ScaleToFill,
                 Some(Rgba {
                     r: 255,
-                    g: 0,
+                    g: 38,
                     b: 0,
                     a: 191
                 }),
@@ -1327,8 +1327,8 @@ fn obj_42_tinted_image_fills_saved_by_pages_are_read() {
             (
                 desk_model::ImageFill::Tile(100),
                 Some(Rgba {
-                    r: 0,
-                    g: 0,
+                    r: 4,
+                    g: 51,
                     b: 255,
                     a: 102
                 }),
@@ -1366,10 +1366,10 @@ fn obj_41_advanced_and_radial_gradients_of_pages_are_read() {
     let three = vec![
         GradientStop {
             blend: 300,
-            ..GradientStop::new(0, Rgba::rgb(255, 0, 0))
+            ..GradientStop::new(0, Rgba::rgb(255, 38, 0))
         },
-        GradientStop::new(600, Rgba::rgb(0, 255, 0)),
-        GradientStop::new(1000, Rgba::rgb(0, 0, 255)),
+        GradientStop::new(600, Rgba::rgb(0, 249, 0)),
+        GradientStop::new(1000, Rgba::rgb(4, 51, 255)),
     ];
     assert_eq!(
         fill(&format!(
@@ -1859,7 +1859,7 @@ fn tab_04_14_21_28_the_tables_of_pages_09_keep_their_styles_formats_and_rules() 
     // The table style: the grey header row, text of 12 points, and the header
     // text bold and centred.
     let look = table_of("tab-04-22-25-appearance.pages");
-    assert_eq!(look.style.header_row_fill, Some(Rgba::rgb(176, 179, 178)));
+    assert_eq!(look.style.header_row_fill, Some(Rgba::rgb(190, 192, 191)));
     assert_eq!(look.style.body_fill, None);
     assert_eq!(look.style.font_size, 12_000);
     let header = &look.cell(0, 0).style;

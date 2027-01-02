@@ -127,7 +127,9 @@ fn doc_22_reads_line_breaks_and_colors() {
     let Some(Value::Color(red)) = inherited(&document, red, "fontColor") else {
         panic!();
     };
-    assert!((red.r - 0.8).abs() < 1e-6 && red.g == 0.0 && red.b == 0.0);
+    // The red that Pages prints in the reference of the case (B-371).
+    let near = |is: f64, printed: f64| (is - printed).abs() < 0.0005;
+    assert!(near(red.r, 0.8467) && near(red.g, 0.1176) && red.b == 0.0);
 }
 
 #[test]
@@ -251,11 +253,11 @@ fn tab_04_14_reads_the_fills_and_lines_of_cells_and_the_alternating_rows() {
     use desk_iwork::sf::Value;
     let table = fixture_table("tab-04-22-25-appearance.pages");
     let (rows, cols) = (table.rows(), table.cols());
-    // The header row of the table style: grey, and the gradient of the
-    // third header cell over it.
+    // The header row of the table style: grey, in the tone that Pages prints
+    // (B-371), and the gradient of the third header cell over it.
     let header = &table.looks[table.part_looks[0].unwrap()];
     match header.cell.get("fill") {
-        Some(Value::Color(c)) => assert!((c.r - 0.690).abs() < 0.001, "{c:?}"),
+        Some(Value::Color(c)) => assert!((c.r - 0.744).abs() < 0.001, "{c:?}"),
         other => panic!("{other:?}"),
     }
     assert!(matches!(
