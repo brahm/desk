@@ -126,11 +126,16 @@ pub enum ShapePath {
         /// `sf:point`.
         point: (f64, f64),
     },
-    /// `sf:callout2-path`: a speech balloon, with the radius of its
-    /// corners.
+    /// `sf:callout2-path`: a speech balloon, whose body is as large as the
+    /// object.
     Callout {
         /// `sf:cornerRadius`.
         radius: f64,
+        /// `sf:tailPositionX` and `sf:tailPositionY`: the point of its tail, from
+        /// the top left corner of the body.
+        tip: (f64, f64),
+        /// `sf:tailSize`: half the width of the tail where it leaves the body.
+        tail: f64,
     },
     /// A path the reader does not know, by its element.
     Other(String),
@@ -159,6 +164,11 @@ impl ShapePath {
             },
             "callout2-path" => Self::Callout {
                 radius: number(element, SF, "cornerRadius"),
+                tip: (
+                    number(element, SF, "tailPositionX"),
+                    number(element, SF, "tailPositionY"),
+                ),
+                tail: number(element, SF, "tailSize"),
             },
             other => Self::Other(other.to_owned()),
         }

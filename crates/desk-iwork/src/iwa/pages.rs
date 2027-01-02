@@ -107,6 +107,7 @@ pub fn read_with(
     document.headers = reader.headers;
     document.footers = reader.footers;
     document.skipped = reader.skipped;
+    document.file_names = objects::file_names(archive, &reader.files);
     Ok(document)
 }
 

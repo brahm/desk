@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Send letters with a gradient to Word, and read them (B-370) (#751)
 * Keep how clear the colors of a gradient are (#750)
 * Send charts to Word as charts, and read those of Word (B-366) (#749)
 * Keep the names of the files of pictures in Word (B-288) (#748)

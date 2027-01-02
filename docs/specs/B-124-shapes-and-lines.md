@@ -276,9 +276,11 @@ The scale of a picture that repeats (PS-1390, D-146, D-161):
 - AC-60. A balloon goes to a file of Word as a callout, and one of Word opens as a
   balloon. The body and the point of the tail stay where they are on the page, also
   when it is rotated or flipped (B-284, D-278).
+- AC-62. A balloon of a file of iWork opens with its body where the file has it, and
+  with its tail as wide and with the point where the file says, also when it is rotated
+  or flipped (B-284).
 
 ## Out of this item
 
-- The tail of a balloon in the files of iWork comes in C6 (B-284).
 - A line with corners does not go around the other objects in its way, as
   in Pages 16.0.

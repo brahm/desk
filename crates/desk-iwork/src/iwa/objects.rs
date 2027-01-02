@@ -116,8 +116,9 @@ fn geometry(placement: Option<Message<'_>>) -> Geometry {
 }
 
 /// The outline of a shape (field 3 of the shape): a point path (3), a
-/// scalar path (4), a Bézier path (5), a callout (6) or an editable path
-/// (8).
+/// scalar path (4), a Bézier path (5), a callout (6, with the point of its
+/// tail in 2, half the width of the tail in 3 and its corners in 4) or an
+/// editable path (8).
 fn path(path: Option<Message<'_>>) -> ShapePath {
     let Some(path) = path else {
         return ShapePath::Scalar {
@@ -149,12 +150,31 @@ fn path(path: Option<Message<'_>>) -> ShapePath {
     if let Some(callout) = path.message(6) {
         return ShapePath::Callout {
             radius: float(callout, 4).unwrap_or(0.0),
+            tip: pair(callout.message(2)).unwrap_or_default(),
+            tail: float(callout, 3).unwrap_or(0.0),
         };
     }
     if let Some(points) = path.message(8).and_then(|e| e.message(1)) {
         return editable_path(points).map_or(ShapePath::Other("bezier".into()), ShapePath::Bezier);
     }
     ShapePath::Other(String::new())
+}
+
+/// The names that the files of the package had, by their paths in it: field 3
+/// of each, beside the name that the package gives it.
+pub(super) fn file_names(
+    archive: &Archive,
+    files: &HashMap<u64, String>,
+) -> HashMap<String, String> {
+    let metadata = archive.get(2).map(|(_, metadata)| metadata);
+    let files = metadata
+        .into_iter()
+        .flat_map(|m| m.messages(4))
+        .filter_map(|file| {
+            let path = files.get(&file.uint(1)?)?;
+            Some((path.clone(), file.string(3)?.to_owned()))
+        });
+    files.collect()
 }
 
 /// The points of an element of a path (field 2), each a pair.
@@ -530,6 +550,30 @@ mod tests {
         assert!(!files.contains_key(&3));
         // The name that the package has.
         assert_eq!(files.get(&4).map(String::as_str), Some("Data/d.png"));
+        // The one that the file had, when the package gives it another.
+        let files = data_files(&archive, &|p| p == "Data/x.png");
+        assert_eq!(files.get(&4).map(String::as_str), Some("Data/x.png"));
+        let names = file_names(&archive, &files);
+        assert_eq!(names.get("Data/x.png").map(String::as_str), Some("d.png"));
+        assert_eq!(names.len(), 1);
+    }
+
+    /// B-284: the tail of a balloon, by the numbers that LibreOffice reads.
+    #[test]
+    fn b_284_the_tail_of_a_balloon_is_read() {
+        let callout = Writer::new()
+            .message(1, &point(100.0, 90.0))
+            .message(2, &point(-20.0, 100.0))
+            .float(3, 10.0)
+            .float(4, 46.0);
+        let bytes = Writer::new().message(6, &callout).finish();
+        let read = path(Some(Message::new(&bytes)));
+        let expected = ShapePath::Callout {
+            radius: 46.0,
+            tip: (-20.0, 100.0),
+            tail: 10.0,
+        };
+        assert_eq!(read, expected);
     }
 
     #[test]

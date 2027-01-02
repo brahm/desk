@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Send letters with a gradient to Word, and read them (B-370) (#751)
+
+##### What this changes
+
+Letters filled with a gradient go to Word with it, from a style or from the text, and come back. Word lets such a gradient have ten colors, so a longer one keeps ten of them, with both ends.
+
+The gradients of charts and of letters have one reader and one writer now.
+
+##### Inventory rows and decisions
+
+- B-370 closes.
+- B-125 AC-88.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A test sends four gradients, a picture and two outlines, from a style and from the text in it, and reads them back.
+- Another reads gradients as Word writes them, along a line, from a corner and from the middle.
+- The files follow the schema of Microsoft for this part of the format.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. Only letters with a gradient go to Word another way.
+
+##### Left undone
+
+- A picture that fills letters goes as one color, as Word has none there.
+- Word never lays the gradient over the whole page, as Desk can.
+
+##### Records updated
+
+- The backlog, the specification and docs/phases/C6.md.
+
 #### Keep how clear the colors of a gradient are (#750)
 
 ##### What this changes

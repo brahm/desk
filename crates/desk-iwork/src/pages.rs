@@ -10,6 +10,8 @@
 //! character style. Layout hints that Pages saves to open faster, such as
 //! `sf:container-hint`, are skipped.
 
+use std::collections::HashMap;
+
 use crate::drawables::{self, AlignmentGuide, Drawable, DrawableKind, Place};
 use crate::error::IworkError;
 use crate::ns::{KEY, LS, SF, SFA, SL};
@@ -170,6 +172,9 @@ pub struct PagesDocument {
     /// their bytes: the pictures of image bullets. Only reading a package
     /// fills them, not parsing an index.
     pub files: Vec<(String, std::sync::Arc<[u8]>)>,
+    /// The names that the files of the package had before they were in it, by
+    /// their paths in it, some with their folders.
+    pub file_names: HashMap<String, String>,
 }
 
 impl PagesDocument {
@@ -348,6 +353,11 @@ pub fn parse_pages(index: &str) -> Result<PagesDocument, IworkError> {
                 .trim_end()
                 .to_owned(),
         })
+        .collect();
+    document.file_names = (root.descendants())
+        .filter(|e| e.name.is(SF, "data"))
+        .filter_map(|e| Some((e.attr(SF, "path")?, e.attr(SF, "displayname")?)))
+        .map(|(path, name)| (path.to_owned(), name.to_owned()))
         .collect();
     // The floating objects, and those of them the reader cannot read yet.
     let skipped = drawables::read(&ids, &root, &mut document);

@@ -1373,6 +1373,26 @@ pub struct Frame {
 }
 
 impl Frame {
+    /// Where this frame, that of a part of an object of frame `whole`, goes for
+    /// the part to be turned about its own middle, and not about that of
+    /// `whole`, by an angle in radians counterclockwise.
+    #[must_use]
+    pub fn turned_in(self, whole: Self, angle: f64) -> Self {
+        let middle = |f: Self| {
+            let (x, y) = (f.x.to_pt(), f.y.to_pt());
+            (x + f.width.to_pt() / 2.0, y + f.height.to_pt() / 2.0)
+        };
+        let ((x, y), (cx, cy)) = (middle(self), middle(whole));
+        let (sin, cos) = angle.sin_cos();
+        let (dx, dy) = (x - cx, y - cy);
+        let (moved_x, moved_y) = (dx * cos + dy * sin, dy * cos - dx * sin);
+        Self {
+            x: self.x + Length::from_pt(moved_x - dx),
+            y: self.y + Length::from_pt(moved_y - dy),
+            ..self
+        }
+    }
+
     /// A frame from its position and size, in points.
     pub fn from_pt(x: f64, y: f64, width: f64, height: f64) -> Self {
         Self {
