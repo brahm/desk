@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Fix what the audits of phase C6 found (#758)
 * Record the clips of the Writer manual again (B-260) (#757)
 * Name the functions in the language of the interface (B-349) (#756)
 * Open files of iWork '09 with an object of less than no size (S-047) (#755)
