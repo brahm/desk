@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Send charts to Word as charts, and read those of Word (B-366) (#749)
+
+##### What this changes
+
+A chart goes to Word as a chart of Word, with its data in a sheet, so the person can change it there. The fourteen types and those in 3D go, with the look of the parts that Word has too. A chart of a Word file opens in Desk with its data and its look.
+
+The reader and the writer of these charts are in desk-ooxml, and Excel and PowerPoint use the same format.
+
+##### Inventory rows and decisions
+
+- B-366 closes.
+- B-123 AC-27.
+
+##### Decisions assumed
+
+- D-279: what a chart of Word does not have is lost there, such as reference lines, the sums of a stack and the lights of a chart in 3D. A chart that is turned, flipped or seen through still goes as a picture.
+
+##### How it was tested
+
+- Tests send every type of chart to Word and back, with a look on each part, and compare them.
+- Tests read a chart as Word writes it, one with nonsense in it, and a header with a chart in many sections.
+- The automatic review found that the limit for the charts of a file left out the amounts of error bars (S-066). It also found a turn of a text without a limit, which stopped a debug build. For each, a test failed before the fix and passes after it. For the fixes, the tests of the charts of Word and clippy of the two crates ran again here.
+- The charts and the sheets follow the official schema of the format.
+- LibreOffice opened the files.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Medium. Every chart of an exported Word file is written another way. The documents of Desk do not change.
+
+##### Left undone
+
+- What Pages 16.0 writes for a chart in Word was not compared (D-279). It needs the Mac.
+- Charts in Excel and PowerPoint files are of T5 and S5.
+
+##### Records updated
+
+- S-066, D-279, the specification, the manuals of the Writer, the matrix, the inventory and docs/phases/C6.md.
+
 #### Keep the names of the files of pictures in Word (B-288) (#748)
 
 ##### What this changes
