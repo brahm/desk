@@ -60,9 +60,6 @@ pub(crate) fn cost(source: &Chart) -> usize {
 /// is a quarter of the plot across in Office, and a third in Desk.
 const BUBBLES: f64 = 4.0 / 3.0;
 
-/// How many degrees a unit of an angle of DrawingML has in one degree.
-const DEGREE: i64 = 60_000;
-
 /// How much larger than the text of the chart its title is.
 const TITLE: f64 = 1.4;
 

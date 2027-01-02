@@ -5,19 +5,16 @@
 //! keeps, and the workbook with them is not opened.
 
 use super::{
-    Axis, AxisKind, Chart, Dash, Drawn, ErrorAmount, Errors, Fill, GradientWay, Group, Grouping,
-    Labels, Legend, Look, Marker, Marks, OPAQUE, Paint, PictureFit, Place, Point, Series, Shadow,
-    Side, Stroke, Symbol, TextLook, Title, Trend, TrendKind, Values, View,
+    Axis, AxisKind, Chart, Dash, Drawn, ErrorAmount, Errors, Fill, Group, Grouping, Labels, Legend,
+    Look, Marker, Marks, OPAQUE, PictureFit, Place, Point, Series, Shadow, Side, Stroke, Symbol,
+    TextLook, Title, Trend, TrendKind, Values, View,
 };
-use crate::dml::Theme;
+use crate::dml::{Theme, attribute, finite, share};
 use crate::tree::Element;
 
 /// The most values of the charts of one document, with those that no point has:
 /// a point says its place, and a small file can say one far away.
 pub const MAX_VALUES: usize = 1 << 22;
-
-/// The most stops of a gradient.
-const MAX_STOPS: usize = 100;
 
 /// The most characters of the name of a font.
 const MAX_FONT: usize = 255;
@@ -129,32 +126,12 @@ fn on(e: &Element, name: &str, without: bool) -> bool {
     }
 }
 
-fn finite(value: &str) -> Option<f64> {
-    let value = value.trim();
-    // Those of the Strict form are percentages, as `50%`.
-    let value = value.strip_suffix('%').unwrap_or(value);
-    value.parse::<f64>().ok().filter(|value| value.is_finite())
-}
-
 fn number(e: &Element, name: &str) -> Option<f64> {
     val(e, name).and_then(finite)
 }
 
 fn whole_number(e: &Element, name: &str) -> Option<i32> {
     number(e, name).map(|value| value.round() as i32)
-}
-
-/// A measure, within those the format allows, so that it can be counted
-/// with.
-fn attribute(e: &Element, name: &str) -> Option<i64> {
-    (e.attr(name).and_then(finite)).map(|value| value.clamp(-3e13, 3e13) as i64)
-}
-
-/// A share of an attribute, in thousandths of a percent.
-fn share(e: &Element, name: &str) -> Option<u32> {
-    let value = e.attr(name)?;
-    let of_strict = if value.ends_with('%') { 1000.0 } else { 1.0 };
-    finite(value).map(|value| (value * of_strict).round() as u32)
 }
 
 /// The left, the top and the width of a manual layout from the edges.
@@ -569,7 +546,9 @@ impl Reader<'_> {
         let shadow = shadow.and_then(|e| {
             let far = |name| attribute(e, name).unwrap_or(0).clamp(0, 1 << 30);
             Some(Shadow {
-                color: e.elements().find_map(|color| self.paint(color))?,
+                color: e
+                    .elements()
+                    .find_map(|color| self.around.theme.paint(color))?,
                 blur: far("blurRad"),
                 distance: far("dist"),
                 direction: far("dir"),
@@ -582,79 +561,24 @@ impl Reader<'_> {
         }
     }
 
-    /// A color element with how opaque it is.
-    fn paint(&self, e: &Element) -> Option<Paint> {
-        let color = self.around.theme.color(e)?;
-        let alpha = e.child("a:alpha").and_then(|alpha| share(alpha, "val"));
-        Some((color, alpha.unwrap_or(OPAQUE).min(OPAQUE)))
-    }
-
     /// The fill among the children of an element; none when it says nothing.
     fn fill(&mut self, e: &Element) -> Option<Fill> {
-        for fill in e.elements() {
-            match fill.name.as_str() {
-                "a:noFill" => return Some(Fill::None),
-                "a:solidFill" => {
-                    let color = fill.elements().find_map(|color| self.paint(color));
-                    return color.map(Fill::Solid);
-                }
-                // The color behind a pattern is lost.
-                "a:pattFill" => {
-                    let color = fill.child("a:fgClr");
-                    let color = color.and_then(|c| c.elements().find_map(|c| self.paint(c)));
-                    return color.map(Fill::Solid);
-                }
-                "a:gradFill" => {
-                    let stops = fill.child("a:gsLst");
-                    let stops = stops.iter().flat_map(|stops| stops.children_named("a:gs"));
-                    let mut stops: Vec<_> = stops
-                        .take(MAX_STOPS)
-                        .filter_map(|stop| {
-                            let color = stop.elements().find_map(|color| self.paint(color))?;
-                            Some((share(stop, "pos").unwrap_or(0).min(OPAQUE), color))
-                        })
-                        .collect();
-                    stops.sort_by_key(|(at, _)| *at);
-                    let side = |name| {
-                        let path = fill.child("a:path")?.child("a:fillToRect")?;
-                        Some(share(path, name).unwrap_or(0).min(OPAQUE))
-                    };
-                    let way = match fill.child("a:path") {
-                        Some(_) => GradientWay::Point(
-                            side("l").unwrap_or(OPAQUE / 2),
-                            side("t").unwrap_or(OPAQUE / 2),
-                        ),
-                        None => GradientWay::Line(
-                            (fill.child("a:lin"))
-                                .and_then(|line| attribute(line, "ang"))
-                                .map_or(0, |angle| angle.rem_euclid(21_600_000)),
-                        ),
-                    };
-                    return match &stops[..] {
-                        [] => None,
-                        [(_, color)] => Some(Fill::Solid(*color)),
-                        _ => Some(Fill::Gradient { stops, way }),
-                    };
-                }
-                "a:blipFill" => {
-                    let blip = fill.child("a:blip")?;
-                    let media = (self.around.media)(blip.attr("r:embed")?)?;
-                    let faint = blip.child("a:alphaModFix");
-                    return Some(Fill::Picture {
-                        media,
-                        fit: match fill.child("a:tile") {
-                            Some(tile) => PictureFit::Tile(share(tile, "sx").unwrap_or(OPAQUE)),
-                            None => PictureFit::Stretch,
-                        },
-                        opacity: faint
-                            .and_then(|faint| share(faint, "amt"))
-                            .map_or(OPAQUE, |share| share.min(OPAQUE)),
-                    });
-                }
-                _ => {}
-            }
-        }
-        None
+        let Some(fill) = e.child("a:blipFill") else {
+            return self.around.theme.paint_in(e);
+        };
+        let blip = fill.child("a:blip")?;
+        let media = (self.around.media)(blip.attr("r:embed")?)?;
+        let faint = blip.child("a:alphaModFix");
+        Some(Fill::Picture {
+            media,
+            fit: match fill.child("a:tile") {
+                Some(tile) => PictureFit::Tile(share(tile, "sx").unwrap_or(OPAQUE)),
+                None => PictureFit::Stretch,
+            },
+            opacity: faint
+                .and_then(|faint| share(faint, "amt"))
+                .map_or(OPAQUE, |share| share.min(OPAQUE)),
+        })
     }
 }
 

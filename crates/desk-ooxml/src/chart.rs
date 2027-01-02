@@ -55,7 +55,7 @@ pub type Paint = (Rgb, u32);
 /// The opacity of a color that hides what is behind it.
 pub const OPAQUE: u32 = 100_000;
 
-/// What fills a part of a chart.
+/// What fills a part of a chart, or the letters of a text of Word.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Fill {
     /// Nothing.

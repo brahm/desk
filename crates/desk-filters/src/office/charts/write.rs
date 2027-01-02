@@ -13,9 +13,10 @@ use desk_model::{ImageFill, Picture, Rgba, Shadow};
 use desk_ooxml::chart as c;
 use desk_table::{Border, CellFill, Format, LineEnd, LineStyle, Locale};
 
+use super::super::fills::{self, DEGREE, paint};
 use super::super::formats;
 use super::super::units::{emu, rgb};
-use super::{BUBBLES, DEGREE, LABELS, TITLE};
+use super::{BUBBLES, LABELS, TITLE};
 use crate::charts::AXIS;
 
 /// The numbers of the axes: those of the categories or of x, of the values, the
@@ -46,13 +47,6 @@ struct Writing<'a> {
     chart: &'a Chart,
     locale: &'a Locale,
     media: &'a mut dyn FnMut(&Picture) -> Option<usize>,
-}
-
-/// A color, of an opacity in percent.
-fn paint(color: Rgba, opacity: f64) -> c::Paint {
-    let opacity = f64::from(color.a) / 255.0 * opacity / 100.0;
-    let opacity = opacity.clamp(0.0, 1.0) * f64::from(c::OPAQUE);
-    (rgb(color), opacity.round() as u32)
 }
 
 fn stroke(line: Option<Border>) -> Option<c::Stroke> {
@@ -90,29 +84,9 @@ fn ruled(line: &ChartLine) -> c::Look {
 impl Writing<'_> {
     /// A fill, of an opacity in percent.
     fn fill(&mut self, fill: &CellFill, opacity: f64) -> c::Fill {
-        // Angles go clockwise in Office, and counterclockwise in Desk.
-        let line = |angle: i32| c::GradientWay::Line((36_000 - i64::from(angle)) * DEGREE / 100);
         match fill {
             fill if *fill == CellFill::NOTHING => c::Fill::None,
             CellFill::Color(color) => c::Fill::Solid(paint(*color, opacity)),
-            CellFill::Gradient { from, to, angle } => c::Fill::Gradient {
-                stops: vec![(0, paint(*from, opacity)), (c::OPAQUE, paint(*to, opacity))],
-                way: line(*angle),
-            },
-            CellFill::Advanced(gradient) => {
-                let stop = |stop: &desk_table::GradientStop| {
-                    (u32::from(stop.at) * 100, paint(stop.color, opacity))
-                };
-                c::Fill::Gradient {
-                    stops: gradient.stops.iter().map(stop).collect(),
-                    way: match gradient.center {
-                        Some((x, y)) => {
-                            c::GradientWay::Point(u32::from(x) * 100, u32::from(y) * 100)
-                        }
-                        None => line(gradient.angle),
-                    },
-                }
-            }
             CellFill::Image { picture, mode, .. } => match (self.media)(picture) {
                 Some(media) => c::Fill::Picture {
                     media,
@@ -124,6 +98,7 @@ impl Writing<'_> {
                 },
                 None => c::Fill::Solid(paint(AXIS, opacity)),
             },
+            fill => fills::gradient(fill, opacity).unwrap_or(c::Fill::None),
         }
     }
 

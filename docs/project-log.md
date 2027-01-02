@@ -4350,6 +4350,37 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Keep how clear the colors of a gradient are (#750)
+
+##### What this changes
+
+A gradient of two colors lost how clear its colors are when the document was saved. The file now has it, in two attributes of Desk on the gradient. Other programs draw the colors opaque, as before.
+
+##### Inventory rows and decisions
+
+- B-125 AC-87.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The test that keeps the looks of objects has a gradient with two colors that are partly clear.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. A file made before opens as it did.
+
+##### Left undone
+
+Nothing.
+
+##### Records updated
+
+- docs/odf-extensions.md and the specification.
+
 #### Send charts to Word as charts, and read those of Word (B-366) (#749)
 
 ##### What this changes

@@ -11,7 +11,7 @@
 //! text, eighths of a point for borders and EMU (12 700 to a point) for
 //! drawings.
 
-use crate::chart::Chart;
+use crate::chart::{Chart, Fill};
 
 /// A color as six hexadecimal digits, red, green and blue.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -492,8 +492,8 @@ pub struct RunProps {
     pub outline: Option<bool>,
     /// `w14:textOutline`: a line of its own around the letters, or none.
     pub text_line: Option<Option<TextLine>>,
-    /// `w14:textFill`: the color inside the letters, or none for empty ones.
-    pub text_fill: Option<Option<Rgb>>,
+    /// `w14:textFill`: what is inside the letters, which is not a picture.
+    pub text_fill: Option<Fill>,
     /// With a shadow.
     pub shadow: Option<bool>,
     /// The language, as `pt-BR`.

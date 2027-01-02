@@ -6,6 +6,7 @@
 
 use std::io::{Cursor, Read};
 
+use desk_ooxml::chart::{Fill, GradientWay, OPAQUE};
 use desk_ooxml::*;
 
 /// The parts of a package, by name.
@@ -686,7 +687,7 @@ fn b_321_the_line_around_letters_of_word_is_read() {
         let Some(Inline::Run(run)) = p.content.first() else {
             panic!("no text");
         };
-        (run.props.text_line, run.props.text_fill)
+        (run.props.text_line, run.props.text_fill.clone())
     };
     let line = |color, width, dash| Some(Some(TextLine { color, width, dash }));
     let theme = r#"<w14:textOutline w14:w="11112" w14:cap="flat" w14:cmpd="sng" w14:algn="ctr"><w14:solidFill><w14:schemeClr w14:val="bg1"><w14:lumMod w14:val="50000"/></w14:schemeClr></w14:solidFill><w14:prstDash w14:val="solid"/><w14:round/></w14:textOutline>"#;
@@ -695,8 +696,45 @@ fn b_321_the_line_around_letters_of_word_is_read() {
     let dots = r#"<w14:textOutline w14:w="999999999" w14:cap="rnd"><w14:solidFill><w14:srgbClr w14:val="C00000"/></w14:solidFill><w14:prstDash w14:val="sysDot"/></w14:textOutline><w14:textFill><w14:noFill/></w14:textFill>"#;
     let red = Rgb(0xC0, 0, 0);
     let wide = line(red, 20_116_800, TextDash::RoundDot);
-    assert_eq!(read(dots), (wide, Some(None)));
+    assert_eq!(read(dots), (wide, Some(Fill::None)));
     let none = r#"<w14:textOutline><w14:noFill/></w14:textOutline>"#;
     assert_eq!(read(none), (Some(None), None));
     assert_eq!(read("<w:outline/>"), (None, None));
+    // T133, PXV-04, B-125 AC-88: letters with a gradient, whose colors say how clear they are
+    // (B-370).
+    let inside = |fill: &str| read(&format!("<w14:textFill>{fill}</w14:textFill>")).1;
+    let gradient = |way: &str| {
+        inside(&format!(
+            r#"<w14:gradFill><w14:gsLst><w14:gs w14:pos="100000"><w14:srgbClr w14:val="C00000"><w14:alpha w14:val="60000"/></w14:srgbClr></w14:gs><w14:gs w14:pos="0"><w14:schemeClr w14:val="bg1"/></w14:gs></w14:gsLst>{way}</w14:gradFill>"#
+        ))
+    };
+    let white = (Rgb(0xFF, 0xFF, 0xFF), OPAQUE);
+    let stops = vec![(0, white), (OPAQUE, (red, 40_000))];
+    for (way, wanted) in [
+        ("", GradientWay::Line(0)),
+        (
+            r#"<w14:lin w14:ang="5400000" w14:scaled="0"/>"#,
+            GradientWay::Line(5_400_000),
+        ),
+        (
+            r#"<w14:path w14:path="circle"><w14:fillToRect w14:l="20000" w14:t="70000" w14:r="80000" w14:b="30000"/></w14:path>"#,
+            GradientWay::Point(20_000, 70_000),
+        ),
+        // From a corner, as Word writes it, and from the middle.
+        (
+            r#"<w14:path w14:path="circle"><w14:fillToRect w14:r="100000" w14:b="100000"/></w14:path>"#,
+            GradientWay::Point(0, 0),
+        ),
+        (
+            r#"<w14:path w14:path="circle"/>"#,
+            GradientWay::Point(50_000, 50_000),
+        ),
+    ] {
+        let stops = stops.clone();
+        let wanted = Fill::Gradient { stops, way: wanted };
+        assert_eq!(gradient(way), Some(wanted));
+    }
+    let clear = r#"<w14:solidFill><w14:srgbClr w14:val="C00000"><w14:alpha w14:val="-1"/></w14:srgbClr></w14:solidFill>"#;
+    assert_eq!(inside(clear), Some(Fill::Solid((red, OPAQUE))));
+    assert_eq!(inside("<w14:gradFill/>"), None);
 }

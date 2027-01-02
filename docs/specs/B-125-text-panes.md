@@ -338,6 +338,10 @@ The numbers and the sizes of East Asia (PXV-45, PXV-46):
   has that color as its own, and the line of a brush is solid (B-321).
 - AC-87. A file keeps how clear each color of a gradient of two colors is, in letters,
   shapes and pages.
+- AC-88. A file of Word keeps the gradient that fills letters: its colors, how clear
+  they are, its angle or its center. Word has at most ten colors in it, and lays it
+  over the text and never over the whole page. A picture that fills letters goes
+  there as the color of the text (B-370).
 
 ## Out of this item
 

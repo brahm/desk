@@ -8,8 +8,16 @@
 
 use std::collections::HashMap;
 
+use crate::chart::{Fill, GradientWay, OPAQUE, Paint};
 use crate::tree::Element;
 use crate::wml::Rgb;
+use crate::xml::Xml;
+
+/// The most stops of a gradient.
+const MAX_STOPS: usize = 100;
+
+/// The most stops that Word lets a gradient of letters have.
+const MAX_WORD_STOPS: usize = 10;
 
 /// The colors of a theme, by their names in `a:clrScheme`.
 #[derive(Clone, Debug, Default)]
@@ -116,6 +124,42 @@ impl Theme {
                 "a:noFill" | "a:blipFill" | "a:pattFill" | "a:grpFill" => None,
                 _ => return None,
             })
+        })
+    }
+
+    /// A color element with how opaque it is.
+    pub(crate) fn paint(&self, e: &Element) -> Option<Paint> {
+        let alpha = e.child("a:alpha").and_then(|alpha| share(alpha, "val"));
+        Some((self.color(e)?, alpha.unwrap_or(OPAQUE).min(OPAQUE)))
+    }
+
+    /// The fill among the children of an element, with all the colors of a
+    /// gradient: none when no child says it, and for a picture.
+    pub(crate) fn paint_in(&self, e: &Element) -> Option<Fill> {
+        let first = |e: &Element| e.elements().find_map(|color| self.paint(color));
+        e.elements().find_map(|fill| match fill.name.as_str() {
+            "a:noFill" => Some(Fill::None),
+            "a:solidFill" => first(fill).map(Fill::Solid),
+            // The color behind a pattern is lost.
+            "a:pattFill" => first(fill.child("a:fgClr")?).map(Fill::Solid),
+            "a:gradFill" => {
+                let stops = fill.child("a:gsLst")?.children_named("a:gs");
+                let place = |stop| share(stop, "pos").unwrap_or(0).min(OPAQUE);
+                let mut stops: Vec<_> = stops
+                    .take(MAX_STOPS)
+                    .filter_map(|stop| Some((place(stop), first(stop)?)))
+                    .collect();
+                stops.sort_by_key(|(at, _)| *at);
+                match &stops[..] {
+                    [] => None,
+                    [(_, color)] => Some(Fill::Solid(*color)),
+                    _ => Some(Fill::Gradient {
+                        stops,
+                        way: way(fill),
+                    }),
+                }
+            }
+            _ => None,
         })
     }
 
@@ -265,6 +309,126 @@ fn from_hsl(h: f64, s: f64, l: f64) -> [f64; 3] {
         }
     };
     [channel(h + 1.0 / 3.0), channel(h), channel(h - 1.0 / 3.0)]
+}
+
+/// The way that the colors of a gradient go.
+fn way(gradient: &Element) -> GradientWay {
+    let Some(path) = gradient.child("a:path") else {
+        let line = gradient.child("a:lin");
+        let angle = line.and_then(|line| attribute(line, "ang")).unwrap_or(0);
+        return GradientWay::Line(angle.rem_euclid(21_600_000));
+    };
+    let to = path.child("a:fillToRect");
+    // A side that is not said is at the edge.
+    let side = |name| to.map_or(OPAQUE / 2, |to| share(to, name).unwrap_or(0).min(OPAQUE));
+    GradientWay::Point(side("l"), side("t"))
+}
+
+/// Writes a color, with the names of DrawingML or, for letters, with those of
+/// Word.
+pub(crate) fn write_color(x: &mut Xml, (color, opacity): Paint, of_letters: bool) {
+    let (name, alpha, val) = match of_letters {
+        true => ("w14:srgbClr", "w14:alpha", "w14:val"),
+        false => ("a:srgbClr", "a:alpha", "val"),
+    };
+    let hex = color.hex();
+    if opacity >= OPAQUE {
+        return x.empty(name, &[(val, &hex)]);
+    }
+    // Word says how clear a color of letters is.
+    let share = if of_letters {
+        OPAQUE - opacity
+    } else {
+        opacity
+    };
+    x.open(name, &[(val, &hex)]);
+    x.empty(alpha, &[(val, &share.to_string())]);
+    x.close(name);
+}
+
+/// Writes a fill that is not a picture, with the names of DrawingML or, for
+/// letters, with those of Word.
+pub(crate) fn write_fill(x: &mut Xml, fill: &Fill, of_letters: bool) {
+    let tag = |name: &str| format!("{}{name}", if of_letters { "w14:" } else { "a:" });
+    let key = |name: &str| format!("{}{name}", if of_letters { "w14:" } else { "" });
+    let solid = |x: &mut Xml, paint| {
+        x.open(&tag("solidFill"), &[]);
+        write_color(x, paint, of_letters);
+        x.close(&tag("solidFill"));
+    };
+    let (stops, way) = match fill {
+        Fill::None | Fill::Picture { .. } => return x.empty(&tag("noFill"), &[]),
+        Fill::Solid(paint) => return solid(x, *paint),
+        Fill::Gradient { stops, way } => match &stops[..] {
+            [] => return x.empty(&tag("noFill"), &[]),
+            [(_, paint)] => return solid(x, *paint),
+            _ => (stops, way),
+        },
+    };
+    let turned = [("rotWithShape", "1")];
+    x.open(&tag("gradFill"), if of_letters { &[] } else { &turned });
+    x.open(&tag("gsLst"), &[]);
+    let last = stops.len() - 1;
+    let most = if of_letters {
+        MAX_WORD_STOPS
+    } else {
+        MAX_STOPS
+    };
+    let written = stops.len().min(most);
+    // Both ends stay, and those between them that are left stand evenly.
+    for n in 0..written {
+        let Some((at, paint)) = stops.get(n * last / (written - 1)) else {
+            continue;
+        };
+        let at = (*at).min(OPAQUE).to_string();
+        x.open(&tag("gs"), &[(&key("pos"), &at)]);
+        write_color(x, *paint, of_letters);
+        x.close(&tag("gs"));
+    }
+    x.close(&tag("gsLst"));
+    match way {
+        GradientWay::Line(angle) => {
+            let angle = angle.rem_euclid(21_600_000).to_string();
+            let attributes = [(&*key("ang"), &*angle), (&*key("scaled"), "0")];
+            x.empty(&tag("lin"), &attributes);
+        }
+        GradientWay::Point(left, top) => {
+            let (left, top) = ((*left).min(OPAQUE), (*top).min(OPAQUE));
+            let sides = [
+                ("l", left),
+                ("t", top),
+                ("r", OPAQUE - left),
+                ("b", OPAQUE - top),
+            ];
+            let sides = sides.map(|(name, side)| (key(name), side.to_string()));
+            let sides: Vec<_> = sides.iter().map(|(k, v)| (&**k, &**v)).collect();
+            x.open(&tag("path"), &[(&key("path"), "circle")]);
+            x.empty(&tag("fillToRect"), &sides);
+            x.close(&tag("path"));
+        }
+    }
+    x.close(&tag("gradFill"));
+}
+
+/// A number that is one, without the sign of a percentage of the Strict form.
+pub(crate) fn finite(value: &str) -> Option<f64> {
+    let value = value.trim();
+    // Those of the Strict form are percentages, as `50%`.
+    let value = value.strip_suffix('%').unwrap_or(value);
+    value.parse::<f64>().ok().filter(|value| value.is_finite())
+}
+
+/// A measure, within those the format allows, so that it can be counted
+/// with.
+pub(crate) fn attribute(e: &Element, name: &str) -> Option<i64> {
+    (e.attr(name).and_then(finite)).map(|value| value.clamp(-3e13, 3e13) as i64)
+}
+
+/// A share of an attribute, in thousandths of a percent.
+pub(crate) fn share(e: &Element, name: &str) -> Option<u32> {
+    let value = e.attr(name)?;
+    let of_strict = if value.ends_with('%') { 1000.0 } else { 1.0 };
+    finite(value).map(|value| (value * of_strict).round() as u32)
 }
 
 #[cfg(test)]
