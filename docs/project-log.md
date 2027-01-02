@@ -4350,6 +4350,39 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Keep the names of the files of pictures in Word (B-288) (#748)
+
+##### What this changes
+
+The name of the file that an image came from goes to Word and comes back. A name that Word made up, as "Picture 1", is not taken for one.
+
+##### Inventory rows and decisions
+
+- B-288 goes on: the images of iWork files are later changes.
+- B-124 AC-61.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The test that sends a picture to Word and back has the name of its file now.
+- A test tells the names of files from those that Word makes up.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low.
+
+##### Left undone
+
+Nothing.
+
+##### Records updated
+
+- The specification, the backlog and docs/phases/C6.md.
+
 #### Send balloons to Word as callouts, with the point in place (B-284) (#747)
 
 ##### What this changes
