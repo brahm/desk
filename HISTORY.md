@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Open the charts of Pages '09 files (B-365) (#753)
 * Read the tail of a balloon and the names of files from iWork (B-284) (#752)
 * Send letters with a gradient to Word, and read them (B-370) (#751)
 * Keep how clear the colors of a gradient are (#750)

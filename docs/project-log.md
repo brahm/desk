@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Open the charts of Pages '09 files (B-365) (#753)
+
+##### What this changes
+
+A chart of a Pages '09 file was left out. It opens now as a chart of Desk, with the type, the colors, the lines and the marks of the series, the labels, the error bars, the trendlines, the axes and the text of each part.
+
+A line that takes its dashes from another line of the file opened as a solid one, in shapes and tables too. This is fixed. So is a logarithmic axis that ended a power of ten too high.
+
+##### Inventory rows and decisions
+
+- B-365 goes on: charts in 3D, and those of the current iWork, need sample files.
+- B-371 and B-372 are new.
+- B-123 AC-28.
+- S-046 of the security register is fixed.
+
+##### Decisions assumed
+
+- D-280: the legend goes inside the frame of the chart, a cross opens as a circle, and the titles have the words that Pages writes at first.
+
+##### How it was tested
+
+- Seven tests read the twelve documents of the project with charts. Each chart was compared with the PDF that Pages printed.
+- Tests read charts of nonsense and shared styles.
+- A test checks that a chart in 3D is listed among what was left out. It failed before the fix: the automatic review of this pull request found that the chart went with no warning.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. Only files of iWork 2009 and logarithmic axes change.
+
+##### Left undone
+
+- Some codes of the file are taken from the order of the lists of Pages '09 (D-280). Documents made on the Lion virtual machine have to confirm them (B-365).
+- The ends of the axes of Numbers 16.0 are of W7 (B-372).
+
+##### Records updated
+
+- D-280, the specification, the backlog, the security register and docs/phases/C6.md.
+
 #### Read the tail of a balloon and the names of files from iWork (B-284) (#752)
 
 ##### What this changes
