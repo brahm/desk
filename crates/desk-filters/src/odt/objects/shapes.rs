@@ -16,7 +16,7 @@ use crate::paths::{PathToken, path_tokens};
 
 /// A shape of Desk that ODF has no element for, as a custom shape that
 /// other programs draw by its path, with its settings for Desk (OBJ-11).
-pub(super) fn parametric_shape(shape: &Shape, w: f64, h: f64) -> odf::DrawKind {
+pub(crate) fn parametric_shape(shape: &Shape, w: f64, h: f64) -> odf::DrawKind {
     use desk_model::PathSegment;
     // The path in the unit of the frame, so that its points come back on
     // the same place however many times the file is saved.

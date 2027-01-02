@@ -4348,6 +4348,44 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2027-01-02
+
+#### Write and read the line around letters in Word files (B-321) (#746)
+
+##### What this changes
+
+Letters with a line around them go to Word with the color, the width and the dashes of the line. Word can have the letters filled, and Desk sent only empty ones before. A line that takes its color or its size from the text follows them.
+
+Desk reads the line of a Word file too, with the colors of the theme.
+
+##### Inventory rows and decisions
+
+- B-321 closes.
+- B-125 AC-86.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A test sends six lines and an artistic one, from a style and from the text in it, and reads them back.
+- Another test reads lines as Word writes them, with a color of the theme and a width past the limit.
+- The files follow the schema of Microsoft for this part of the format.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. Only text with an outline goes to Word another way. Programs that do not know this part of the format draw the plain outline, as before.
+
+##### Left undone
+
+- An artistic line goes as a solid one, as Word has none.
+
+##### Records updated
+
+- The backlog, the specification and docs/phases/C6.md.
+
 ### 2027-01-01
 
 #### Start a page at a table of a LibreOffice text (#745)

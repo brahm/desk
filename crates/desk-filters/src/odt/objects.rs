@@ -27,6 +27,7 @@ pub(super) use looks::{
 };
 pub(super) use places::{import_pins, parse_moved_from, parse_pin};
 pub(super) use read::{import_master_objects, import_objects};
+pub(crate) use shapes::parametric_shape;
 pub(super) use write::{Exporter, export_master_objects, export_objects};
 
 pub(super) use crate::picture::OBJECT_MAX_SIDE as MAX_SIDE;
