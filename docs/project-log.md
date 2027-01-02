@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Give the structure and the review of a text the keys and names of Pages (#759)
+
+##### What this changes
+
+The structure and the review of a text get the keys and the names of Pages 16.0. It is the first part of phase W7.
+
+- Ctrl+Alt+B adds a bookmark, Ctrl+Alt+A and Ctrl+Alt+R accept and reject a change, and Ctrl+Shift+E edits the page templates.
+- The comments pane has Ctrl+Shift+Alt+C, because Ctrl+Shift+T shows the styles.
+- Next Comment and Previous Comment stop at tracked changes too, also while the bubble of a comment is open.
+- A new note takes the cursor.
+- Add Page puts an empty page after the one of the cursor.
+- The commands of the section layouts have the names of Pages 16.0.
+
+The survey of Pages is read again against the app, and docs/phases/W7.md has the plan of the phase.
+
+##### Inventory rows and decisions
+
+- No row of the inventory closes. The change is of B-127 and B-129, which stay open for the next parts of W7.
+- Decision D-284.
+
+##### Decisions assumed
+
+- D-284: the key of the comments pane, and what Add Page does with a paragraph that goes on to the next page.
+
+##### How it was tested
+
+- Two new tests go over the note and Add Page, with one undo each.
+- The UI test of the comments goes from a comment to a change by the key.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. Add Page changes the text of the document in a new way, and one undo takes it back.
+
+##### Left undone
+
+- The sections, the contents, the page layout document, the changes and the chooser come in the next parts of W7, after the maker approves their pictures.
+- W7 started before C4, C5 and C6 closed, as they wait for readings on the Mac and on the Lion virtual machine.
+
+##### Records updated
+
+- The survey of Pages, the phase table, the plan of W7 and D-284.
+
 #### Fix what the audits of phase C6 found (#758)
 
 ##### What this changes
