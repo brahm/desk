@@ -4350,6 +4350,39 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Record the clips of the Writer manual again (B-260) (#757)
+
+##### What this changes
+
+The fourteen clips of the Writer manual are recorded again, in English and in Portuguese, from the app as it is now. They showed the interface of before phase C1.
+
+The step that adds a table names the kinds of table that the button has now.
+
+##### Inventory rows and decisions
+
+- B-260 closes. No row of the inventory changes.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The script recorded each of the 28 clips at the first try, with a release build. It clicks the controls by their names, so a control that is missing stops it.
+- The last picture of each clip was looked at.
+
+##### Risk of merging
+
+- Low. Only the manual, its clips and the script that records them change.
+
+##### Left undone
+
+- The manuals of Desk Tables and Desk Slides, with their clips, are written when the first beta of each comes out, as their pages say.
+
+##### Records updated
+
+- The two manuals and the backlog.
+
 #### Name the functions in the language of the interface (B-349) (#756)
 
 ##### What this changes
