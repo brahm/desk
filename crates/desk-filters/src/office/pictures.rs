@@ -34,6 +34,17 @@ impl Taken {
     }
 }
 
+/// The name of the file that a picture came from, as Office keeps it, at times
+/// with its folders. A name with no extension is one that Office made up, such
+/// as `Picture 1` (B-288).
+pub(crate) fn file_name(name: &str) -> Option<String> {
+    let name = name.rsplit('\\').next()?;
+    let (stem, extension) = name.rsplit_once('.')?;
+    let known =
+        (2..=5).contains(&extension.len()) && extension.bytes().all(|b| b.is_ascii_alphanumeric());
+    (known && !stem.trim().is_empty()).then(|| name.to_owned())
+}
+
 /// Whether Desk draws a picture: those of Windows it does not.
 pub(crate) fn is_drawn(media: &w::Media) -> bool {
     !matches!(media.extension, "emf" | "wmf" | "bin")
@@ -87,4 +98,27 @@ pub(crate) fn of_object(
         return own;
     }
     drawn().map(|png| (png.into(), false)).or(own)
+}
+
+#[cfg(test)]
+mod tests {
+    /// W108, B-124 AC-61: the names of files are told from those that Word makes up
+    /// (B-288).
+    #[test]
+    fn b_288_the_file_that_a_picture_came_from() {
+        let name = |name: &str| super::file_name(name);
+        assert_eq!(name("photo.JPG").as_deref(), Some("photo.JPG"));
+        assert_eq!(name(r"C:\Users\Ana\a.b.png").as_deref(), Some("a.b.png"));
+        for made_up in [
+            "Picture 1",
+            "Imagem 2",
+            "Fig. 3",
+            "",
+            ".png",
+            "a.",
+            "v1.2 final",
+        ] {
+            assert_eq!(name(made_up), None, "{made_up}");
+        }
+    }
 }

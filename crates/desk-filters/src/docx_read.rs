@@ -1791,7 +1791,7 @@ impl<'a> Converter<'a> {
         let mut graphic = odf::GraphicProperties::default();
         let mut rotation = 0.0;
         let mut object = match &drawing.content {
-            w::DrawingContent::Picture(index) => {
+            w::DrawingContent::Picture { media: index, name } => {
                 let Some(media) = self.word.media.get(*index) else {
                     return;
                 };
@@ -1811,7 +1811,7 @@ impl<'a> Converter<'a> {
                     description: Some(drawing.description.trim())
                         .filter(|d| !d.is_empty())
                         .map(str::to_owned),
-                    file_name: None,
+                    file_name: name.as_deref().and_then(pictures::file_name),
                 })
             }
             w::DrawingContent::Shape(shape) => {

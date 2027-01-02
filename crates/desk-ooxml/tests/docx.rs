@@ -71,7 +71,10 @@ fn sample() -> WordDocument {
         ..RunProps::default()
     };
     let picture = Drawing {
-        content: DrawingContent::Picture(0),
+        content: DrawingContent::Picture {
+            media: 0,
+            name: Some("photo.png".into()),
+        },
         size: (12_700 * 72, 12_700 * 36),
         name: "Picture 1".into(),
         description: "A dot".into(),
@@ -462,7 +465,10 @@ fn doc_23_a_picture_aligned_by_word_is_where_word_puts_it() {
     let document = WordDocument {
         body: vec![paragraph(vec![Inline::Run(Run {
             content: vec![RunContent::Drawing(Drawing {
-                content: DrawingContent::Picture(0),
+                content: DrawingContent::Picture {
+                    media: 0,
+                    name: Some("photo.png".into()),
+                },
                 size,
                 name: "Picture 1".into(),
                 description: String::new(),

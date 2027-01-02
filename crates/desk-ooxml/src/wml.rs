@@ -323,8 +323,14 @@ pub struct Drawing {
 /// What a drawing shows.
 #[derive(Clone, Debug, PartialEq)]
 pub enum DrawingContent {
-    /// A picture, by its place in [`WordDocument::media`].
-    Picture(usize),
+    /// A picture.
+    Picture {
+        /// Its place in [`WordDocument::media`].
+        media: usize,
+        /// The name that Word gives to the picture, which is that of the file
+        /// it came from, or one like `Picture 1`.
+        name: Option<String>,
+    },
     /// A shape of DrawingML or a text box, `wps:wsp` (W170, W172).
     Shape(Box<Shape>),
 }

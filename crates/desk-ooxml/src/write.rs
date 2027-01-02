@@ -760,7 +760,7 @@ fn run(x: &mut Xml, r: &Run, deleted: bool, part: &mut Part) {
 
 fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
     let embed = match &d.content {
-        DrawingContent::Picture(media) => match part.media(*media) {
+        DrawingContent::Picture { media, .. } => match part.media(*media) {
             Some(embed) => Some(embed),
             None => return,
         },
@@ -852,7 +852,10 @@ fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
         &[("id", &id), ("name", &d.name), ("descr", &d.description)],
     );
     match (&d.content, embed) {
-        (DrawingContent::Picture(_), Some(embed)) => picture(x, &id, &d.name, &embed, &cx, &cy),
+        (DrawingContent::Picture { name, .. }, Some(embed)) => {
+            let name = name.as_ref().unwrap_or(&d.name);
+            picture(x, &id, name, &embed, &cx, &cy);
+        }
         (DrawingContent::Shape(shape), _) => {
             x.empty("wp:cNvGraphicFramePr", &[]);
             x.open("a:graphic", &[]);

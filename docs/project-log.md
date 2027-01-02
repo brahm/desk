@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Send balloons to Word as callouts, with the point in place (B-284) (#747)
+
+##### What this changes
+
+A balloon goes to Word as a callout, with the body and the point of the tail where they are on the page, also when it is turned or flipped. The callouts of Word files open with their tail, an oval one as the roundest balloon.
+
+A shape that is flipped in a Word file opened upright, and this is fixed.
+
+##### Inventory rows and decisions
+
+- B-284 goes on: the balloons of iWork files are a later change.
+- B-124 AC-60.
+
+##### Decisions assumed
+
+- D-278: a callout of Word has a tail of a width of its own, and that of the balloon is lost there.
+
+##### How it was tested
+
+- A test sends five balloons, turned, flipped and with the point on each side, and compares the places on the page.
+- Another reads the callouts that Word makes.
+- The files follow the schema of the format.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. Balloons were pictures in Word before.
+
+##### Left undone
+
+- The width of the tail in Word (D-278).
+
+##### Records updated
+
+- D-278, the specification and docs/phases/C6.md.
+
 #### Write and read the line around letters in Word files (B-321) (#746)
 
 ##### What this changes

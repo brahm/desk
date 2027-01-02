@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Send balloons to Word as callouts, with the point in place (B-284) (#747)
 * Write and read the line around letters in Word files (B-321) (#746)
 * Start a page at a table of a LibreOffice text (#745)
 * Show the cells of a sheet in charts of LibreOffice files (#744)

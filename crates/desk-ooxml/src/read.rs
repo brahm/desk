@@ -1336,8 +1336,8 @@ impl Reader<'_> {
             self.in_shape = false;
             DrawingContent::Shape(Box::new(shape))
         } else {
-            let blip = graphic
-                .and_then(|g| g.child("pic:pic"))
+            let picture = graphic.and_then(|g| g.child("pic:pic"));
+            let blip = picture
                 .and_then(|p| p.child("pic:blipFill"))
                 .and_then(|b| b.child("a:blip"))?;
             let target = blip
@@ -1346,7 +1346,14 @@ impl Reader<'_> {
                 .filter(|r| !r.external)?
                 .target
                 .clone();
-            DrawingContent::Picture(self.media(&target)?)
+            let name = picture
+                .and_then(|p| p.child("pic:nvPicPr"))
+                .and_then(|p| p.child("pic:cNvPr"))
+                .and_then(|p| p.attr("name"));
+            DrawingContent::Picture {
+                media: self.media(&target)?,
+                name: name.map(str::to_owned),
+            }
         };
         let extent = frame.child("wp:extent");
         let emu = |name: &str| {
