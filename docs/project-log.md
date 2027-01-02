@@ -4350,6 +4350,37 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Open files of iWork '09 with an object of less than no size (S-047) (#755)
+
+##### What this changes
+
+A file of iWork '09 can say that a side of an object is less than nothing. The limit of the corners of a shape took half of that side, and Desk closed. The reader takes such a side as nothing now, as it did for the files of the current apps.
+
+##### Inventory rows and decisions
+
+- S-047 of the security register is fixed.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A test opens a rectangle and a balloon of such a size. It failed before the change.
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Low. Pages never writes such a size.
+
+##### Left undone
+
+Nothing.
+
+##### Records updated
+
+- The security register.
+
 #### Open the colors of iWork '09 files with the tones of Pages (B-371) (#754)
 
 ##### What this changes
