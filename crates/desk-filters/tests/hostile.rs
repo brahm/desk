@@ -881,3 +881,47 @@ fn b_355_a_chart_of_many_series_opens_in_linear_time() {
         "{many:?} against {few:?}"
     );
 }
+
+/// W098: the background of each section is read and saved in one look at the
+/// section, not in a walk over the whole text.
+#[test]
+fn w098_many_sections_with_a_background_open_and_save_in_linear_time() {
+    let took = |count: usize| {
+        let styles = [0, 1].map(|n| {
+            format!(
+                r#"<style:style style:name="P{n}" style:family="paragraph" style:master-page-name="M{n}"/>"#
+            )
+        });
+        let masters = [0, 1].map(|n| format!(r#"<style:master-page style:name="M{n}"/>"#));
+        let body =
+            r#"<text:p text:style-name="P0">a</text:p><text:p text:style-name="P1">b</text:p>"#;
+        let source = package(
+            &styles.concat(),
+            "",
+            &masters.concat(),
+            &body.repeat(count / 2),
+            &[],
+        );
+        let mut document = desk_filters::read_odt(&source).unwrap();
+        let ids: Vec<_> = document.body().iter().skip(1).map(|p| p.id()).collect();
+        document
+            .transact("Color", |edit| {
+                for (n, &id) in ids.iter().enumerate() {
+                    let color = desk_model::Rgba::rgb(255, (n % 2) as u8, 0);
+                    edit.set_section_background(Some(id), Some(desk_model::Fill::Color(color)))?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let started = Instant::now();
+        let bytes = desk_filters::write_odt(&document).unwrap();
+        let (read, opened) = reading(&bytes);
+        assert_eq!(read.section_backgrounds().len(), count - 1);
+        started.elapsed().max(opened)
+    };
+    let (few, many) = (took(400), took(8000));
+    assert!(
+        many < few * 60 + Duration::from_secs(1),
+        "{many:?} against {few:?}"
+    );
+}

@@ -234,6 +234,48 @@ fn b_366_the_values_of_the_charts_have_a_limit() {
     assert!(values(&read(with_charts(1, &line)).unwrap()) <= limit);
 }
 
+/// S-048: what a chart keeps besides its values takes of the same room, however
+/// little of the file it is.
+#[test]
+fn s_048_the_looks_and_the_texts_of_the_charts_have_a_limit() {
+    let chart = |inside: &str| format!("<c:lineChart>{inside}</c:lineChart>");
+    let series = |document: &desk_ooxml::WordDocument| -> usize {
+        let groups = document.charts.iter().flat_map(|chart| &chart.groups);
+        groups.map(|group| group.series.len()).sum()
+    };
+    // The labels of a group give their code to each series.
+    let labels = |code: &str| {
+        let labels =
+            format!(r#"<c:dLbls><c:numFmt formatCode="{code}"/><c:showVal val="1"/></c:dLbls>"#);
+        read(with_charts(1, &chart(&(labels + &"<c:ser/>".repeat(1000))))).unwrap()
+    };
+    let codes = |document: &desk_ooxml::WordDocument| -> usize {
+        let groups = document.charts.iter().flat_map(|chart| &chart.groups);
+        let labels = groups
+            .flat_map(|group| &group.series)
+            .flat_map(|series| &series.labels);
+        labels.flat_map(|labels| &labels.code).count()
+    };
+    assert_eq!(codes(&labels("0.00")), 1000);
+    assert_eq!(codes(&labels(&"0".repeat(100_000))), 0);
+    // Series and points with nothing in them, and one chart with too many.
+    let many = read(with_charts(100, &chart(&"<c:ser/>".repeat(10_000)))).unwrap();
+    assert!(
+        (10_000..70_000).contains(&series(&many)),
+        "{}",
+        series(&many)
+    );
+    let points = r#"<c:dPt><c:idx val="1"/></c:dPt>"#.repeat(100_000);
+    let many = read(with_charts(9, &chart(&format!("<c:ser>{points}</c:ser>")))).unwrap();
+    assert!((1..3).contains(&many.charts.len()), "{}", many.charts.len());
+    let title = format!(
+        "<c:ser><c:tx><c:v>{}</c:v></c:tx></c:ser>",
+        "a".repeat(20 << 20)
+    );
+    let many = read(with_charts(9, &chart(&title))).unwrap();
+    assert_eq!(many.charts.len(), 3);
+}
+
 /// B-366: the parts of a chart that say nonsense are left out.
 #[test]
 fn b_366_a_chart_of_nonsense_is_read_without_harm() {

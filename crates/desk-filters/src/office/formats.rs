@@ -7,12 +7,10 @@
 
 use std::cell::OnceCell;
 
+use desk_ooxml::chart::MAX_CODE;
 use desk_table::{Format, Locale, Pattern, PatternKind, Piece, Section};
 
 use crate::odt::data_styles::{DateForms, format_of};
-
-/// The longest code that is read.
-const MAX_CODE: usize = 1024;
 
 /// The code of a format, for numbers as large as `like`, with a text before and
 /// one after them; none for one that Office has no code for.

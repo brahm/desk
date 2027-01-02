@@ -1596,10 +1596,11 @@ impl Reader<'_> {
         }
         let bytes = self.package.bytes(target).ok().flatten()?;
         self.package.media_bytes += bytes.len();
+        // The names and the titles are kept too, so the text of a chart takes room.
+        let mut left = self.chart_values.checked_sub(bytes.len() / 16)?;
         let root = parse(&decode(&bytes)?).ok()?;
         let rels = by_id(self.package.rels(target));
         let theme = std::mem::take(&mut self.theme);
-        let mut left = self.chart_values;
         let around = chart::Around {
             theme: &theme,
             media: &mut |id| {

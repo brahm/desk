@@ -4,7 +4,7 @@
 //! The master pages of a text document of ODF: the headers, the footers,
 //! the objects and the background of each section.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use desk_model::{
     Document, Fill, MarginField, MarginKind, MarginPages, MarginPlace, NodeId, Op, PageSetup,
@@ -127,6 +127,7 @@ pub(super) fn import_backgrounds(
         .collect();
     // A section without a master page of its own goes on in the one
     // before, with its background.
+    let own: HashSet<NodeId> = body.section_pages.iter().map(|(id, _)| *id).collect();
     let mut shown = fills.get(&None).cloned();
     let mut filled = vec![(None, shown.clone())];
     for paragraph in document.body().iter().skip(1) {
@@ -134,7 +135,7 @@ pub(super) fn import_backgrounds(
             && matches!(**start, Start::Section(..))
         {
             let id = paragraph.id();
-            if body.section_pages.iter().any(|(s, _)| *s == id) {
+            if own.contains(&id) {
                 shown = fills.get(&Some(id)).cloned();
             }
             filled.push((Some(id), shown.clone()));
@@ -160,7 +161,7 @@ pub(super) fn import_taken_backgrounds(
             .master_page(name)
             .and_then(|page| page.background.as_ref())
             .and_then(|f| page_fill(source, f))
-            && document.body().iter().any(|p| p.id() == *id)
+            && document.body().contains(*id)
         {
             document.apply(Op::SetSectionBackground {
                 section: Some(*id),

@@ -1153,8 +1153,9 @@ fn read_masters(styles: &Element, document: &mut TextDocument) {
         next.filter(|_| master.attr(STYLE, "name") != Some(name))
     };
     let of_pages = next(master).and_then(|place| masters.get(place));
-    let layout = page_layout(styles, of_pages.unwrap_or(master));
-    let read: Vec<MasterPage> = masters.iter().map(|m| read_master(styles, m)).collect();
+    let layouts = Layouts::of(styles);
+    let layout = page_layout(&layouts, of_pages.unwrap_or(master));
+    let read: Vec<MasterPage> = masters.iter().map(|m| read_master(&layouts, m)).collect();
     // What the pages that others follow copy of those has a limit (S-031).
     let mut left = MAX_MASTER_BYTES;
     let mut join = |master: &Element, page: &MasterPage| {
@@ -1179,33 +1180,59 @@ fn read_masters(styles: &Element, document: &mut TextDocument) {
     document.master_name = first_name.filter(|n| *n != STANDARD).map(str::to_owned);
 }
 
-/// The properties of the page layout of a master page.
-fn master_layout<'a>(styles: &'a Element, master: &Element) -> Option<&'a Element> {
-    let name = master.attr(STYLE, "page-layout-name")?;
-    styles
-        .child(OFFICE, "automatic-styles")?
-        .children_named(STYLE, "page-layout")
-        .find(|l| l.attr(STYLE, "name") == Some(name))?
-        .child(STYLE, "page-layout-properties")
+/// What the master pages of a file name, each found in one look (S-049).
+struct Layouts<'a> {
+    pages: HashMap<&'a str, &'a Element>,
+    drawing_pages: HashMap<&'a str, &'a Element>,
+}
+
+impl<'a> Layouts<'a> {
+    /// Those of a styles.xml: of two with one name, the first.
+    fn of(styles: &'a Element) -> Self {
+        let automatic = || styles.child(OFFICE, "automatic-styles").into_iter();
+        let mut pages = HashMap::new();
+        for layout in automatic().flat_map(|e| e.children_named(STYLE, "page-layout")) {
+            if let Some(name) = layout.attr(STYLE, "name") {
+                pages.entry(name).or_insert(layout);
+            }
+        }
+        let mut drawing_pages = HashMap::new();
+        for style in automatic()
+            .chain(styles.child(OFFICE, "styles"))
+            .flat_map(|e| e.children_named(STYLE, "style"))
+            .filter(|style| style.attr(STYLE, "family") == Some("drawing-page"))
+        {
+            if let Some(name) = style.attr(STYLE, "name") {
+                drawing_pages.entry(name).or_insert(style);
+            }
+        }
+        Self {
+            pages,
+            drawing_pages,
+        }
+    }
+
+    /// The page layout of a master page.
+    fn layout(&self, master: &Element) -> Option<&'a Element> {
+        let name = master.attr(STYLE, "page-layout-name")?;
+        self.pages.get(name).copied()
+    }
+
+    /// The properties of the page layout of a master page.
+    fn properties(&self, master: &Element) -> Option<&'a Element> {
+        self.layout(master)?.child(STYLE, "page-layout-properties")
+    }
 }
 
 /// What fills the pages of a master page (W098): the `draw:fill` of its
 /// drawing page style, as ODF 1.3 gives it, or of its page layout, as
 /// older programs did, or the `fo:background-color` of its page layout.
-fn master_background(styles: &Element, master: &Element) -> Option<PageFill> {
-    let automatic = styles.child(OFFICE, "automatic-styles");
-    let page = master.attr(DRAW, "style-name").and_then(|name| {
-        automatic
-            .into_iter()
-            .chain(styles.child(OFFICE, "styles"))
-            .flat_map(|s| s.children_named(STYLE, "style"))
-            .find(|s| {
-                s.attr(STYLE, "name") == Some(name)
-                    && s.attr(STYLE, "family") == Some("drawing-page")
-            })?
-            .child(STYLE, "drawing-page-properties")
-    });
-    let layout = master_layout(styles, master);
+fn master_background(layouts: &Layouts<'_>, master: &Element) -> Option<PageFill> {
+    let page = master
+        .attr(DRAW, "style-name")
+        .and_then(|name| layouts.drawing_pages.get(name))
+        .and_then(|style| style.child(STYLE, "drawing-page-properties"));
+    let layout = layouts.properties(master);
     let p = page.filter(|p| p.attr(DRAW, "fill").is_some()).or(layout)?;
     page_fill(p)
 }
@@ -1256,7 +1283,7 @@ fn header_children<'a>(e: &'a Element, out: &mut Vec<&'a Element>) {
 }
 
 /// The headers and footers of a master page, and its background.
-fn read_master(styles: &Element, master: &Element) -> MasterPage {
+fn read_master(layouts: &Layouts<'_>, master: &Element) -> MasterPage {
     let before = crate::budget::table_left();
     let part = |name: &str| {
         master.child(STYLE, name).map(|e| {
@@ -1297,9 +1324,9 @@ fn read_master(styles: &Element, master: &Element) -> MasterPage {
         footer: part("footer"),
         footer_first: part("footer-first"),
         footer_left: part("footer-left"),
-        background: master_background(styles, master),
+        background: master_background(layouts, master),
         match_previous: master.attr(DESK, "match-previous") == Some("true"),
-        num_format: master_layout(styles, master)
+        num_format: (layouts.properties(master))
             .and_then(|p| p.attr(STYLE, "num-format"))
             .map(str::to_owned),
         objects: master
@@ -1327,12 +1354,8 @@ fn header_footer_style(layout: &Element, name: &str, spacing: &str) -> Option<He
 }
 
 /// The page layout of a master page.
-fn page_layout(styles: &Element, master: &Element) -> Option<PageLayout> {
-    let name = master.attr(STYLE, "page-layout-name")?;
-    let layout = styles
-        .child(OFFICE, "automatic-styles")?
-        .children_named(STYLE, "page-layout")
-        .find(|l| l.attr(STYLE, "name") == Some(name))?;
+fn page_layout(layouts: &Layouts<'_>, master: &Element) -> Option<PageLayout> {
+    let layout = layouts.layout(master)?;
     let p = layout.child(STYLE, "page-layout-properties")?;
     Some(PageLayout {
         width: length(p, FO, "page-width"),
