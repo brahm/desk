@@ -181,12 +181,12 @@ W174	pages	Done	W5	SF-15	Documents	9	0	0	0	reusable	Every row of the survey that
 T001	numbers	Partial	T3	SF-10	Commands	20	4	0	12	adjust	Differ or are absent: NS-0278 Numbers Help; NS-0281 What's New in Numbers; NS-1238 What's new; and 1 more.	B-138	Menu bar
 T002	numbers	Done	B1	SF-03	Shell	14	1	0	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-136 B-165	Toolbar
 T003	numbers	Done	B1	SF-05	Shell	3	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
-T004	numbers	Done	C4	SF-67	Tables and Slides	2	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Formula bar
+T004	numbers	Done	C4	SF-67	Tables and Slides	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Formula bar
 T005	numbers	Done	B1	SF-05	Shell	12	2	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-136 B-152 B-165	Inspector
 T006	numbers	Done	B1	SF-05	Shell	2	1	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-136 B-152 B-165	Sheets pane (sidebar)
 T007	numbers	Done	C4	SF-46	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Styles pane (sidebar)
-T008	numbers	Done	C4	SF-53	Table	4	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Instant calculations
-T010	numbers	Done	C4	SF-54	Table	5	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Function Browser
+T008	numbers	Done	C4	SF-53	Table	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Instant calculations
+T010	numbers	Done	C4	SF-54	Table	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Function Browser
 T011	numbers	Done	C2	SF-28	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media Browser 🌐💲 (in 15)
 T012	numbers	Done	C3	SF-38	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Colors / Fonts window
 T013	numbers	Done	C1	SF-13	Documents	3	1	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-138 B-154	Document Warnings window
@@ -254,7 +254,7 @@ T096	numbers	Started	T3	SF-63	Tables	0	0	0	12	review	The engine is there and the
 T103	numbers	Done	C4	SF-53	Table	21	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Formula editor
 T104	numbers	Done	C4	SF-54	Table	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Function browser
 T105	numbers	Done	C4	SF-53	Table	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Quick formulas
-T106	numbers	Done	C4	SF-54	Table	348	0	0	4	reusable	Every row of the survey that cites it was seen to work.	-	Number of functions 🌐 (in 15)
+T106	numbers	Done	C4	SF-54	Table	350	0	0	2	reusable	Every row of the survey that cites it was seen to work.	-	Number of functions 🌐 (in 15)
 T107	numbers	Done	C4	SF-54	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Spilling arrays
 T108	numbers	Done	C4	SF-53	Table	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	References to another table and sheet, header names, absolute references
 T109	numbers	Done	C4	SF-53	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Error indication
@@ -417,7 +417,7 @@ S127	keynote	Done	C4	SF-52	Table	9	0	0	0	reusable	Every row of the survey that c
 S128	keynote	Done	C4	SF-46	Table	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Table title, lock table, bidi direction
 S129	keynote	Done	C5	SF-55	Chart	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Types
 S130	keynote	Done	C5	SF-55	Chart	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Interactive chart
-S131	keynote	Done	C5	SF-57	Chart	13	0	0	1	review	The inventory asks for a second look: the window changes (D-008).	-	Data
+S131	keynote	Done	C5	SF-57	Chart	13	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Data
 S132	keynote	Done	C5	SF-56	Chart	33	1	0	0	adjust	Differ or are absent: KS-0797 The items of order, alignment and editing; Reapply Slide Layout to Obj.	B-302	Axes, labels, legends, error bars, trendline
 S133	keynote	Done	C5	SF-56	Chart	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Chart styles
 S134	keynote	Done	C5	SF-56	Chart	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	3D scene (light, angle)

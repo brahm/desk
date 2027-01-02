@@ -73,6 +73,6 @@ pub use words::{WORDS, Words, of_tag, words_of};
 
 pub use desk_formula::{
     Axis, Blank, CellRef, ErrorKind, Expr, FUNCTIONS, Fault, Formula, FunctionInfo,
-    Piece as FormulaPiece, PieceKind, TableName, Value, after_comma, before_close, blanks, call,
-    filled, function, function_at, functions_of, masked, pieces, typed_name,
+    Piece as FormulaPiece, PieceKind, TableName, Value, Writing, after_comma, before_close, blanks,
+    call, filled, function, function_at, functions_of, masked, pieces, typed_name,
 };

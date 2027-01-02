@@ -845,6 +845,7 @@ def main():
             tables.terminate()
             tables.wait(timeout=10)
     opens_and_saves()
+    calculates_in_portuguese()
 
 
 # A spreadsheet of another program, as LibreOffice writes one: a sheet
@@ -913,6 +914,36 @@ def rulers_and_guides(app, budget):
     press("ctrl+r")
     wait_for("the rulers to hide", lambda: showing_named(app, "Ruler") is None)
     check("Clear All Guides takes it away, and Ctrl+R hides the rulers (T171)", True)
+
+
+def calculates_in_portuguese():
+    """Types a formula with the names of Brazilian Portuguese, which the
+    calculations at the foot show too."""
+    env = dict(os.environ, LANGUAGE="pt_BR", LC_ALL="pt_BR.UTF-8")
+    tables = subprocess.Popen([str(TABLES)], env=env)
+    try:
+        app = wait_for("Desk Tables in Portuguese", lambda: app_named("desk-tables"))
+        start_blank("Tables")
+        wait_for("the first cell", lambda: showing_named(app, "A1"))
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--onlyvisible", "--class", "desk-tables", "windowfocus", "--sync"],
+            check=True,
+        )
+        press("Down", "Right")
+        type_text("=soma(1,5;2)")
+        press("Return")
+        press("Up")
+        spoken = lambda: selected(app, "Planilha 1") or ""
+        wait_for("the sum", lambda: spoken().endswith("B2: 3,5"))
+        check("a formula takes the names and the separators of Portuguese (T106)", True)
+        press("shift+Down")
+        # T106 AC-8.
+        for name in ("SOMA", "MÉDIA", "MÍNIMO"):
+            wait_for(f"{name} at the foot", lambda: showing_named(app, name))
+        check("and the calculations at the foot have the names of the language (T106)", True)
+    finally:
+        tables.terminate()
+        tables.wait(timeout=10)
 
 
 def opens_and_saves():

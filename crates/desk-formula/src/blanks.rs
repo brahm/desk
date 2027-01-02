@@ -10,14 +10,15 @@
 use std::ops::Range;
 
 use crate::functions::{FunctionInfo, function};
-use crate::pieces::{PieceKind, pieces};
+use crate::pieces::PieceKind;
+use crate::writing::Writing;
 
 /// Before the name of an argument that the function needs.
-const NEEDED: char = '\u{2061}';
+pub(crate) const NEEDED: char = '\u{2061}';
 /// Before the name of one that may be left out.
-const OPTIONAL: char = '\u{2062}';
+pub(crate) const OPTIONAL: char = '\u{2062}';
 /// After the name.
-const END: char = '\u{2063}';
+pub(crate) const END: char = '\u{2063}';
 
 /// An argument that is still to fill.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -28,6 +29,13 @@ pub struct Blank {
     pub name: String,
     /// Whether it may be left out.
     pub optional: bool,
+}
+
+impl Blank {
+    /// Where its name is in the text, in bytes.
+    pub fn inside(&self) -> Range<usize> {
+        self.range.start + NEEDED.len_utf8()..self.range.end - END.len_utf8()
+    }
 }
 
 /// The arguments still to fill of a formula, in the order of the text.
@@ -55,7 +63,8 @@ pub fn blanks(text: &str) -> Vec<Blank> {
 }
 
 /// The formula with a number in the place of each argument still to fill, as
-/// long as its name, so that [`pieces`] reads the rest at the same places.
+/// long as its name, so that [`pieces`](crate::pieces) reads the rest at the
+/// same places.
 pub fn masked(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut at = 0;
@@ -108,9 +117,8 @@ fn after_the_one_before(text: &str, at: usize) -> usize {
     before.strip_suffix([',', ';']).map_or(at, str::len)
 }
 
-/// A function as it goes in a formula, with all its arguments to fill and a
-/// separator between them.
-pub fn call(info: &FunctionInfo, separator: char) -> String {
+/// A function as it goes in a formula, with all its arguments to fill.
+pub fn call(info: &FunctionInfo) -> String {
     let inside = info.syntax.get(info.name.len()..).unwrap_or_default();
     let mut out = info.name.to_owned();
     for (place, group) in inside.split('(').enumerate() {
@@ -126,7 +134,7 @@ pub fn call(info: &FunctionInfo, separator: char) -> String {
             let part = part.trim_matches([' ', ',', ')']);
             if !part.is_empty() && part != "..." {
                 if !first || (place > 1 && out.ends_with(END)) {
-                    out.push(separator);
+                    out.push(',');
                 }
                 first = false;
                 let name = part.trim_matches(['[', ']']);
@@ -160,14 +168,13 @@ impl Open {
 }
 
 /// The function whose name or arguments a place of a formula is in.
-pub fn function_at(text: &str, at: usize) -> Option<&'static FunctionInfo> {
-    let masked = masked(text);
+pub fn function_at(writing: &Writing, text: &str, at: usize) -> Option<&'static FunctionInfo> {
     let mut open = Open::default();
-    for piece in pieces(&masked) {
+    for piece in writing.pieces(text) {
         if piece.range.start >= at {
             break;
         }
-        open.read(piece.kind, masked.get(piece.range));
+        open.read(piece.kind, text.get(piece.range));
     }
     open.0.into_iter().rev().flatten().next()
 }
@@ -175,13 +182,12 @@ pub fn function_at(text: &str, at: usize) -> Option<&'static FunctionInfo> {
 /// The function that each argument still to fill of a formula is of, in the
 /// order of [`blanks`]. The names inside a `LAMBDA` are explained by the
 /// function that takes it.
-pub fn functions_of(text: &str) -> Vec<(Blank, Option<&'static FunctionInfo>)> {
+pub fn functions_of(writing: &Writing, text: &str) -> Vec<(Blank, Option<&'static FunctionInfo>)> {
     let mut open = Open::default();
-    let masked = masked(text);
-    let mut pieces = pieces(&masked).into_iter().peekable();
+    let mut pieces = writing.pieces(text).into_iter().peekable();
     let of = |blank: Blank| {
         while let Some(piece) = pieces.next_if(|p| p.range.start < blank.range.start) {
-            open.read(piece.kind, masked.get(piece.range));
+            open.read(piece.kind, text.get(piece.range));
         }
         let mut around = open.0.iter().rev().flatten();
         let inner = around.next().copied();
@@ -220,7 +226,7 @@ pub fn after_comma(text: &str, at: usize) -> Option<Range<usize>> {
 /// The part of the text that goes away when a parenthesis typed at a place
 /// goes past the one that is there already, with the arguments still to fill
 /// before it. None when the parenthesis is a new one.
-pub fn before_close(text: &str, at: usize) -> Option<Range<usize>> {
+pub fn before_close(writing: &Writing, text: &str, at: usize) -> Option<Range<usize>> {
     let mut end = at;
     while let Some(blank) = after_comma(text, end) {
         end = blank.end;
@@ -229,13 +235,12 @@ pub fn before_close(text: &str, at: usize) -> Option<Range<usize>> {
     if !text.get(end..)?.starts_with(')') {
         return None;
     }
-    let masked = masked(text);
     let (mut opened, mut closed) = (0, 0);
-    for piece in pieces(&masked) {
+    for piece in writing.pieces(text) {
         match piece.kind {
             PieceKind::Function(_) => opened += 1,
             PieceKind::Close => closed += 1,
-            PieceKind::Other if masked.get(piece.range.clone()) == Some("(") => opened += 1,
+            PieceKind::Other if text.get(piece.range.clone()) == Some("(") => opened += 1,
             _ => {}
         }
     }
@@ -249,22 +254,22 @@ fn skip_spaces(text: &str, at: usize) -> usize {
 
 /// The name that is being typed right before a place, when it can be that of a
 /// function: two letters or more, with nothing of a name after it.
-pub fn typed_name(text: &str, at: usize) -> Option<Range<usize>> {
-    let part = |c: char| c.is_ascii_alphanumeric() || c == '.';
+pub fn typed_name(writing: &Writing, text: &str, at: usize) -> Option<Range<usize>> {
+    let part = |c: char| c.is_alphanumeric() || c == '.';
     let before = text.get(..at)?;
     let start = before.trim_end_matches(part).len();
     let name = before.get(start..)?;
     let next = text.get(at..)?.chars().next();
     let after = before.get(..start)?.chars().next_back();
-    if name.len() < 2
-        || !name.starts_with(|c: char| c.is_ascii_alphabetic())
-        || after.is_some_and(|c| c.is_alphanumeric() || matches!(c, ':' | '_' | '$'))
+    if name.chars().count() < 2
+        || !name.starts_with(char::is_alphabetic)
+        || after.is_some_and(|c| matches!(c, ':' | '_' | '$'))
         || next.is_some_and(|c| c.is_alphanumeric() || matches!(c, '.' | '_' | '(' | ':'))
     {
         return None;
     }
     // Inside quotes, or after a word of the same name, it is something else.
-    let last = pieces(&masked(before)).pop()?;
+    let last = writing.pieces(before).pop()?;
     (last.range == (start..at)).then_some(last.range)
 }
 
@@ -296,7 +301,7 @@ mod tests {
     }
 
     fn called(name: &str) -> String {
-        shown(&call(function(name).unwrap(), ','))
+        shown(&call(function(name).unwrap()))
     }
 
     #[test]
@@ -318,7 +323,7 @@ mod tests {
             "SWITCH(«expression»,«switch-value»,«if-match»,[default])"
         );
         for info in FUNCTIONS.iter() {
-            let call = call(info, ';');
+            let call = call(info);
             let names: Vec<String> = blanks(&call).into_iter().map(|b| b.name).collect();
             let all: Vec<&str> = info.names().iter().map(|(name, _)| *name).collect();
             assert!(
@@ -329,7 +334,7 @@ mod tests {
                 Formula::parse(&format!("={}", masked(&call))).is_ok(),
                 "{call}"
             );
-            for (blank, of) in functions_of(&call) {
+            for (blank, of) in functions_of(&Writing::default(), &call) {
                 let about = of.unwrap().about(&blank.name);
                 assert!(!about.is_empty(), "{call} {}", blank.name);
             }
@@ -374,7 +379,7 @@ mod tests {
         let close = |shown: &str| {
             let (before, after) = shown.split_once('|').unwrap();
             let all = text(&[before, after].concat());
-            let gone = before_close(&all, text(before).len())?;
+            let gone = before_close(&Writing::default(), &all, text(before).len())?;
             let mut all = all;
             all.replace_range(gone, "");
             Some(super::tests::shown(&all))
@@ -396,7 +401,7 @@ mod tests {
         let typed = |shown: &str| {
             let (before, after) = shown.split_once('|').unwrap();
             let all = [before, after].concat();
-            typed_name(&all, before.len()).map(|range| all[range].to_owned())
+            typed_name(&Writing::default(), &all, before.len()).map(|range| all[range].to_owned())
         };
         assert_eq!(typed("su|").as_deref(), Some("su"));
         assert_eq!(typed("1+su|").as_deref(), Some("su"));
@@ -417,7 +422,7 @@ mod tests {
         // T104 AC-11.
         let of = |shown: &str, name: &str| {
             let all = text(shown);
-            let mut of = functions_of(&all).into_iter();
+            let mut of = functions_of(&Writing::default(), &all).into_iter();
             let found = of.find(|(blank, _)| blank.name == name);
             found.unwrap().1.unwrap().name
         };
@@ -430,7 +435,7 @@ mod tests {
         // T104 AC-5.
         let at = |shown: &str| {
             let (before, after) = shown.split_once('|').unwrap();
-            let info = function_at(&[before, after].concat(), before.len());
+            let info = function_at(&Writing::default(), &[before, after].concat(), before.len());
             info.map(|info| info.name)
         };
         assert_eq!(at("1+SUM(2|,3)"), Some("SUM"));

@@ -1210,7 +1210,7 @@ fn table_name(chars: &[(usize, char)], start: usize) -> (Option<TableName>, usiz
     (Some(table), end + 2)
 }
 
-fn is_name_char(c: char) -> bool {
+pub(crate) fn is_name_char(c: char) -> bool {
     c.is_alphanumeric() || c == '_' || c == '$' || c == '.'
 }
 

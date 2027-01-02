@@ -34,6 +34,7 @@ mod parse;
 mod pieces;
 mod value;
 mod why;
+mod writing;
 
 pub use blanks::{
     Blank, after_comma, before_close, blanks, call, filled, function_at, functions_of, masked,
@@ -48,3 +49,4 @@ pub use parse::{
 pub use pieces::{Piece, PieceKind, pieces};
 pub use value::{ErrorKind, Value, date_from_days, days_from_date};
 pub use why::{Fault, explain};
+pub use writing::Writing;

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Open files of iWork '09 with an object of less than no size (S-047) (#755)
 * Open the colors of iWork '09 files with the tones of Pages (B-371) (#754)
 * Open the charts of Pages '09 files (B-365) (#753)
 * Read the tail of a balloon and the names of files from iWork (B-284) (#752)

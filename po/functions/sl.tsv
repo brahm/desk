@@ -1,0 +1,317 @@
+ABS		Absolutna vrednost števila.	Število	Število, za katero bo vrnjena absolutna vrednost.
+ACCRINT		Vrne nabrane (nezapadle) obresti za vrednostni papir, ki daje periodične obresti	Izdaja	Datum izdaje vrednostnega papirja	Prve obresti	Datum prvih obresti vrednostnega papirja	Poravnava	Poravnava	Mera	Stopnja	Imenska vrednost	Vrednost imenske vrednosti	Frekvenca	Frekvenca	Osnova	Osnova
+ACCRINTM		Vrne nabrane (nezapadle) obresti za vrednostni papir, ki prinese obresti ob zapadlosti	Izdaja	Datum izdaje	Poravnava	Poravnava	Mera	Stopnja	Imenska vrednost	Vrednost imenske vrednosti	Osnova	Osnova
+ACOS		Vrne arkus kosinus števila.	Število	Vrednost med -1 in 1, za katero bo izračunan arkus kosinus.
+ACOSH		Vrne inverzni hiperbolični kosinus števila.	Število	Vrednost, večja ali enaka 1, za katero bo izračunan inverzni hiperbolični kosinus.
+ACOT		Vrne inverzni kotangens števila.	Število	Vrednost, za katero bo izračunan inverzni kotangens.
+ACOTH		Vrne inverzni hiperbolični kotangens števila.	Število	Vrednost, manjša od -1 ali večja od 1, za katero bo izračunan inverzni hiperbolični kotangens.
+ADDRESS		Vrne sklic na celico kot besedilo.	Vrstica	Številka vrstice celice.	Stolpec	Številka stolpca celice.		Določi, če naj se uporabi absolutno ali relativno sklicevanje.		Slog sklicevanja: 0 ali FALSE pomeni slog R1C1, vse druge vrednosti ali izpuščeno pomeni slog A1.	Delovni list	Ime sklica celice na preglednici.
+AND		Vrne TRUE, če so vsi argumenti TRUE.	Logična vrednost	Logična vrednost 1, logična vrednost 2, ... so pogoji od, ki jih je potrebno preizkusiti, in vrnejo TRUE ali FALSE.
+AREAS		Vrne število posameznih obsegov, ki pripadajo (večkratnemu) obsegu.	Sklic	Sklic na (večkratni) obseg.
+ASIN		Vrne arkus sinus števila.	Število	Vrednost med -1 in 1, za katero bo izračunan arkus sinus.
+ASINH		Vrne inverzni hiperbolični sinus števila.	Število	Vrednost, za katero bo izračunan inverzni hiperbolični sinus.
+ATAN		Vrne arkus tangens števila.	Število	Vrednost, za katero bo izračunan arkus tangens.
+ATAN2		Vrne arkus tangens določenih koordinat.	Število X	Vrednost koordinate X.	Število Y	Vrednost koordinate Y.
+ATANH		Vrne inverzni hiperbolični tangens števila.	Število	Vrednost med -1 in 1, za katero bo izračunan inverzni hiperbolični tangens.
+AVEDEV		Vrne povprečje absolutnih odklonov vzorca od srednje vrednosti.	Število	Število 1, število 2, ... so številski argumenti, ki predstavljajo vzorec.
+AVERAGE		Vrne povprečno vrednost vzorca.	Število	Vrednost 1; vrednost 2; ... so številski argumenti, ki predstavljajo vzorec populacije.
+AVERAGEA		Vrne povprečno vrednost vzorca. Besedilo se obravnava kot nič.	Vrednost	Vrednost 1; vrednost 2; ... so argumenti, ki predstavljajo vzorec celotne populacije.
+AVERAGEIF		Povpreči argumente, ki ustrezajo pogojem.	Obseg	Obseg, ki bo ocenjen s podanimi pogoji.	Pogoji	Pogoji, ki bodo uporabljeni za obseg.	Obseg povprečenja	Obseg, v katerem bodo povprečene vrednosti.
+AVERAGEIFS		Povpreči vrednost celic, ki ustrezajo več pogojem v več obsegih.	Obseg povprečenja	Obseg, v katerem bodo povprečene vrednosti.	Obseg	Obseg 1, obseg 2, ... so obsegi, ki bodo ocenjeni s podanimi pogoji.	Pogoji	Pogoji 1, pogoji 2 ... so pogoji, ki bodo uporabljeni za podane obsege.
+BASETONUM		Pretvori besedilo izbranega številskega sistema v pozitivno celo število na določeni osnovi.	Besedilo	Besedilo za pretvorbo.	Koren	Osnova za pretvorbo mora biti med 2 in 36.
+BESSELJ		Vrne Besselovo funkcijo Jn(x)		Vrednost, v kateri se funkcija preračunava		Ureditev Besselove funkcije
+BESSELY		Vrne Besselovo funkcijo Yn(x)		Vrednost, v kateri se funkcija preračunava		Ureditev Besselove funkcije
+BETADIST		Vrednosti beta porazdelitve.	Število	Vrednost, za katero bo izračunana beta porazdelitev.	Alfa	Alfa parameter beta porazdelitve.		Beta parameter beta porazdelitve.	Začetek	Začetna vrednost v intervalu vrednosti porazdelitve.	Konec	Končna vrednost v intervalu vrednosti porazdelitve.
+BETAINV		Vrednosti inverzne beta porazdelitve.	Število	Verjetnost, za katero bo izračunana inverzna beta porazdelitev.	Alfa	Alfa parameter beta porazdelitve.		Beta parameter beta porazdelitve.	Začetek	Začetna vrednost v intervalu vrednosti porazdelitve.	Konec	Končna vrednost v intervalu vrednosti porazdelitve.
+BIN2DEC		Pretvori dvojiško število v desetiško	Število	Dvojiško število, ki se pretvori (kot besedilo)
+BIN2HEX		Pretvori dvojiško število v šestnajstiško	Število	Dvojiško število, ki se pretvori (kot besedilo)	Mesta	Število uporabljenih mest.
+BIN2OCT		Pretvori dvojiško število v osmiško	Število	Dvojiško število, ki se pretvori (kot besedilo)	Mesta	Število uporabljenih mest
+BINOMDIST		Vrednosti binomske porazdelitve.		Število uspešnih poizkusov v seriji poizkusov.	Poizkusi	Skupno število poizkusov.		Verjetnost uspeha poizkusa.		Kumulativno. C=0 izračuna posamezno verjetnost, C=1 pa kumulativno.
+BITAND			Število1	Pozitivno celo število, manjše od 2^48.	Število2	Pozitivno celo število, manjše od 2^48.
+BITLSHIFT		Bitni zamik vrednosti celega števila v levo.	Število	Vrednost, ki bo zamaknjena. Pozitivno celo število, manjše od 2^48.	Zamik	Celo število bitov tiste vrednosti, ki bo zamaknjena.
+BITOR			Število1	Pozitivno celo število, manjše od 2^48.	Število2	Pozitivno celo število, manjše od 2^48.
+BITRSHIFT		Bitni zamik vrednosti celega števila v desno.	Število	Vrednost, ki bo zamaknjena. Pozitivno celo število, manjše od 2^48.	Zamik	Celo število bitov tiste vrednosti, ki bo zamaknjena.
+BITXOR			Število1	Pozitivno celo število, manjše od 2^48.	Število2	Pozitivno celo število, manjše od 2^48.
+BONDDURATION		Vrne Macaulayevo povprečno sedanjo vrednost za vrednostni papir s periodičnimi izplačili obresti	Poravnava	Poravnava	Zapadlost	Zapadlost	Kupon	Obrestna mera kupona	Donos	Donos	Frekvenca	Frekvenca	Osnova	Osnova
+BONDMDURATION		Vrne prilagojeno Macaulayevo povprečno sedanjo vrednost za vrednostni papir, katere privzeta imenska vrednost je 100 valutnih enot	Poravnava	Poravnava	Zapadlost	Zapadlost	Kupon	Obrestna mera kupona	Donos	Donos	Frekvenca	Frekvenca	Osnova	Osnova
+CEILING		Zaokroži število navzgor na najbližji večkratnik značilnega števila.	Število	Število, ki bo zaokroženo navzgor.	Značilno število	Če je podano, je to število, na večkratnik katerega bo vrednost zaokrožena navzdol, sicer -1 ali 1, odvisno od predznaka Števila.
+CHAR		Pretvori kodno število v znak ali črko.	Število	Kodna vrednost znaka.
+CHIDIST		Vrne desno-repo verjetnost porazdelitve hi-kvadrat.	Število	Vrednost, za katero bo izračunana porazdelitev hi-kvadrat.	Stopnja značilnosti	Stopnja značilnosti za porazdelitev hi-kvadrat.
+CHIINV		Vrednosti inverzne CHIDIST(x; StopnjaZnačilnosti).	Število	Verjetnost, za katero bo izračunana inverzna porazdelitev hi-kvadrat.	Stopnja značilnosti	Stopnja značilnosti za porazdelitev hi-kvadrat.
+CHITEST		Vrne hi-kvadratni preizkus neodvisnosti.	Podatki B	Opazovana matrika s podatki.	Podatki E	Pričakovana matrika s podatki.
+CHOOSE		Izbere vrednost iz seznama, kjer je do 30 argumentov.	Indeks	Indeks izbrane vrednosti (1..30).	Vrednost	Vrednost 1, vrednost 2, ... seznam argumentov, iz katerih je izbrana vrednost.
+CHOOSECOLS		Vrne navedene stolpce iz matrike.	Matrika	Matrika, ki vsebuje stolpce, ki bodo vrnjeni v novi matriki.	Stolpec	Stolpec 1, stolpec 2, ... Seznam številk stolpcev, ki bodo vrnjene.
+CHOOSEROWS		Vrne navedene vrstice iz matrike.	Matrika	Matrika, ki vsebuje vrstice, ki bodo vrnjene v novi matriki.	Vrstica	Vrstica 1, vrstica 2, ... Seznam številk vrstic, ki bodo vrnjene.
+CLEAN		Odstrani vse nenatisljive znake iz besedila.	Besedilo	Besedilo, iz katerega bodo odstranjeni nenatisljivi znaki.
+CODE		Vrne številčno kodo prvega znaka v nizu besedila.	Besedilo	To je besedilo, v katerem je potrebno poiskati kodo prvega znaka.
+COLUMN		Vrne notranjo številko stolpca s sklicem.	Sklic	Sklic na celico ali obseg.
+COLUMNS		Vrne število stolpcev v matriki ali sklicu.	Matrika	Matrika (sklic), za katerega bo določeno število stolpcev.
+COMBIN		Izračuna kombinacije elementov brez ponovitev.	Število 1	Skupno število elementov.	Število 2	Število izbranih elementov.
+COMBINA		Izračuna kombinacije elementov s ponovitvami.	Število 1	Skupno število elementov.	Število 2	Število izbranih elementov.
+CONCAT		Združi več elementov z besedilom v enega, sprejme obsege celic za argumente.	Besedilo	Besedilo in/ali obsegi celic za spojitev.
+CONCATENATE		Združi več elementov z besedilom v enega.	Besedilo	Besedilo za spojitev.
+CONFIDENCE		Vrne interval zaupanja a (1-alfa) za normalno porazdelitev.	Alfa	Stopnja tveganja za interval zaupanja.		Standardni odklon populacije.	Velikost	Velikost populacije.
+CONVERT		Pretvori število iz enega merskega sistema v drugega	Število	Število	Iz merske enote	Merska enota števila	V mersko enoto	Merska enota rezultata
+CORREL		Vrne korelacijski koeficient.	Podatki 1	Matrika prvega zapisa.	Podatki 2	Matrika drugega zapisa.
+COS		Vrne kosinus števila.	Število	Kot v radianih, za katerega bo izračunan kosinus.
+COSH		Vrne hiperbolični kosinus števila.	Število	Vrednost, za katero bo izračunan hiperbolični kosinus.
+COT		Vrne kotangens števila.	Število	Kot v radianih, za katerega bo vrnjen kotangens.
+COTH		Vrne hiperbolični kotangens števila.	Število	Vrednost, različna od 0, za katero bo izračunan hiperbolični kotangens.
+COUNT		Prešteje, koliko števil je na seznamu argumentov.	Vrednost	Vrednost 1, vrednost 2, ... so argumenti, ki vsebujejo podatke različnih vrst, vendar se štejejo le števila.
+COUNTA		Prešteje, koliko vrednosti je na seznamu argumentov.	Vrednost	Vrednost 1, vrednost 2, ... so argumenti, ki predstavljajo vrednosti, ki bodo preštete.
+COUNTBLANK		Prešteje prazne celice v določenem obsegu.	Obseg	Obseg, kjer je potrebno prešteti prazne celice.
+COUNTIF		Prešteje argumente, ki ustrezajo pogojem.	Obseg	Obseg celic, ki bo ocenjen s podanimi pogoji.	Pogoji	Pogoji, ki bodo uporabljeni za obseg.
+COUNTIFS		Prešteje celice, ki ustrezajo več pogojem v več obsegih.	Obseg	Obseg 1, obseg 2, ... so obsegi, ki bodo ocenjeni s podanimi pogoji.	Pogoji	Pogoji 1, pogoji 2 ... so pogoji, ki bodo uporabljeni za podane obsege.
+COUPDAYBS		Vrne število dni od začetka kuponskega obdobja do datuma poravnave	Poravnava	Poravnava	Zapadlost	Zapadlost	Frekvenca	Frekvenca	Osnova	Osnova
+COUPDAYS		Vrne število dni v kuponskem obdobju, ki vsebuje datum poravnave	Poravnava	Poravnava	Zapadlost	Zapadlost	Frekvenca	Frekvenca	Osnova	Osnova
+COUPDAYSNC		Vrne število dni od datuma poravnave do naslednjega kuponskega datuma	Poravnava	Poravnava	Zapadlost	Zapadlost	Frekvenca	Frekvenca	Osnova	Osnova
+COUPNUM		Vrne število kuponov, ki so izplačljivi med datumom poravnave in datumom zapadlosti	Poravnava	Poravnava	Zapadlost	Zapadlost	Frekvenca	Frekvenca	Osnova	Osnova
+COVAR		Izračuna kovarianco populacije.	Podatki 1	Matrika prvega zapisa.	Podatki 2	Matrika drugega zapisa.
+CRITBINOM		Vrne najmanjšo vrednost, za katero je kumulativna dvojiška porazdelitev večja kot ali enaka pogojni vrednosti.	Poizkusi	Skupno število poizkusov.		Verjetnost uspeha poizkusa.	Alfa	Mejna verjetnost, ki bo dosežena ali presežena.
+CSC		Vrne kosekans kota. CSC(x)=1/SIN(x)	Kot	Kot v radianih, za katerega bo izračunan kosekans.
+CSCH		Vrne hiperbolični kosekans hiperboličnega kota. CSCH(x)=1/SINH(x)	Kot	Hiperbolični kot v radianih, za katerega bo izračunan hiperbolični kosekans.
+CUMIPMT		Kumulativne sestavljene obresti. Izračuna skupni znesek obresti v obdobju za naložbo s konstantno obrestno mero.	Mera	Obrestna mera na obdobje.		Obdobje plačevanja. Skupno število obdobij, v katerih se plačuje renta (pokojnina).		Sedanja vrednost. Sedanja vrednost ali trenutna skupna vrednost rente.		Začetno obdobje. Prvo upoštevano obdobje. S = 1 pomeni prvo obdobje.		Končno obdobje. Zadnje upoštevano obdobje.	Vrsta	Vrsta = 1 pomeni zapadlost na začetku obdobja, = 0 pa na koncu.
+CUMPRINC		Kumulativni kapital. Izračuna skupno vrednost odplačil v obdobju za naložbo s konstantno obrestno mero.	Mera	Obrestna mera na obdobje.		Obdobje plačevanja. Skupno število obdobij, v katerih se plačuje renta (pokojnina).		Sedanja vrednost. Sedanja vrednost ali trenutna skupna vrednost rente.		Začetno obdobje. Prvo upoštevano obdobje. S = 1 pomeni prvo obdobje.		Končno obdobje. Zadnje upoštevano obdobje.	Vrsta	Vrsta = 1 pomeni zapadlost na začetku obdobja, = 0 pa na koncu.
+DATE		Poda notranjo številko navedenega datuma.	Leto	Celo število med 1583 in 9956 ali 0 in 99 (19xx ali 20xx glede na izbrano možnost).	Mesec	Celo število med 1 in 12, ki predstavlja mesec.	Dan	Celo število med 1 in 31, ki predstavlja dan v mesecu.
+DATEDIF		Vrne število celih dni, mesecev ali let med »začetnim datumom« in »končnim datumom«.	Začetni datum	Datum pričetka.	Končni datum	Datum zaključka.
+DATEVALUE		Vrne notranjo številko besedila, ki vsebuje možno datumsko obliko.	Besedilo	Besedilo v narekovajih, ki vrne datum v obliki programa %PRODUCTNAME.
+DAY		Vrne zaporedni dan v mesecu kot celo število (1-31) glede na datumsko vrednost.	Število	Notranja številka datuma.
+DAYS		Izračuna število dni med dvema datumoma.	Datum 2	Končni datum za izračun razlike v dnevih.	Datum 1	Začetni datum za izračun razlike v dnevih.
+DAYS360		Izračuna število dni med dvema datumoma v letu, ki ima 360 dni.	Datum 1	Začetni datum za izračun razlike v dnevih.	Datum 2	Končni datum za izračun razlike v dnevih.	Vrsta	Uporabljena metoda za izdelavo razlik: Vrsta = 0 pomeni metodo iz ZDA (NASD), Vrsta = 1 pomeni evropsko metodo.
+DB		Vrne realno amortizacijo sredstva v določenem obdobju z metodo enakomernega padanja.	Stroški	Stroški nakupa. Začetna cena sredstva.	Reševanje	Rešena vrednost: vrednost sredstva na koncu življenjske dobe.	Življenjska doba	Življenjska doba. Število obdobij v življenjski dobi sredstva.	Obdobje	Obdobja. Obdobje, za katerega se izračuna amortizacija. Uporabljena časovna enota za obdobje mora biti enaka kot za življenjsko dobo.	Mesec	Meseci: število mesecev v prvem letu amortizacije.
+DDB		Izračuna amortizacijo sredstva za določeno obdobje z uporabo metode dvojnega padanja ali faktorja padanja.	Stroški	Stroški nakupa. Začetna cena sredstva.	Reševanje	Rešena vrednost: vrednost sredstva na koncu življenjske dobe.	Življenjska doba	Življenjska doba. Število obdobij v življenjski dobi sredstva.	Obdobje	Obdobje. Amortizacijsko obdobje v isti časovni enoti kot vnesena povprečna življenjska doba.	Faktor	Faktor. Faktor padanja. F = 2 pomeni faktor dvojnega padanja.
+DEC2BIN		Pretvori desetiško število v dvojiško	Število	Desetiško število, ki se pretvori	Mesta	Število uporabljenih mest
+DEC2HEX		Pretvori desetiško število v šestnajstiško	Število	Desetiško število, ki se pretvori	Mesta	Število uporabljenih mest
+DEC2OCT		Pretvori desetiško število v osmiško	Število	Desetiško število	Mesta	Število uporabljenih mest
+DEGREES		Pretvori radiane v stopinje	Število	Kot v radianih
+DELTA		Preizkusi, ali sta dve vrednosti enaki	Število 1	Prvo število	Število 2	Drugo število
+DEVSQ		Vrne vsoto kvadratov odklonov vzorca od srednje vrednosti.	Število	Število 1, število 2, ... so številski argumenti, ki predstavljajo vzorec.
+DISC		Vrne diskontno stopnjo za vrednostni papir	Poravnava	Poravnava	Zapadlost	Zapadlost	Cena	Cena	Odkup	Odkupna vrednost	Osnova	Osnova
+DOLLAR		Pretvori število v besedilo v obliki valute.	Vrednost	Vrednost je število, sklic na celico, ki vsebuje število, ali formula, katere rezultat je število.	Decimalke	Decimalna mesta. Poda število mest desno od decimalne pike.
+DROP		Izloči navedeno število zveznih vrstic ali stolpcev od začetka ali konca matrike.	Matrika	Matrika, iz katere želite izpustiti vrstice ali stolpce.	Vrstice	Število vrstic, ki jih želite izpustiti. Negativna vrednost izpušča s konca matrike.	Stolpci	Število stolpcev, ki jih želite izpustiti. Negativna vrednost izpušča s konca matrike.
+EDATE		Vrne zaporedno število za datum, ki je navedeno število mesecev pred ali za začetnim datumom	Začetni datum	Začetni datum	Meseci	Število mesecev pred ali za začetnim datumom
+EFFECT		Izračuna neto letno obrestno mero za nominalno obrestno mero.		Nominalne obresti		Obdobja. Število plačil obresti na leto.
+EOMONTH		Vrne zaporedno število za zadnji dan v mesecu, pred ali za navedenim številom mesecev	Začetni datum	Začetni datum	Meseci	Število mesecev pred ali za začetnim datumom
+ERF		Vrne funkcijo napake	Spodnja meja	Spodnja meja za integracijo	Zgornja meja	Zgornja meja za integracijo
+ERFC		Vrne komplementarno funkcijo napake	Spodnja meja	Spodnja meja za integracijo
+EVEN		Zaokroži pozitivno število navzgor in negativno navzdol na najbližje sodo celo število.	Število	Število, ki bo zaokroženo navzgor.
+EXACT		Pove, če sta dve besedili enaki.	Besedilo 1	Prvo besedilo za primerjavo besedil.
+EXP		Izračuna eksponent na osnovo e.	Število	Eksponent na osnovo e.
+EXPAND		Razširi ali blazini matriko na navedene mere vrstic in stolpcev.	Matrika	Matrika, ki bo razširjena.	Vrstice	Število vrstic v razširjeni matriki. Če manjka, vrstice ne bodo razširjene.	Stolpci	Število stolpcev v razširjeni matriki. Če manjka, stolpci ne bodo razširjeni.	Blazini z	Vrednost, s katero želite blaziniti. Privzeto je #N/A.
+EXPONDIST		Vrednosti eksponentne porazdelitve.	Število	Vrednost, za katero bo izračunana eksponentna porazdelitev.		Parametri eksponentne porazdelitve.		Kumulativno. C=0 izračuna gostoto verjetnosti, C=1 pa porazdelitev.
+FACT		Izračuna fakulteto števila.	Število	Število, za katero bo izračunana fakulteta.
+FACTDOUBLE		Vrne dvojno fakulteto števila	Število	Število
+FALSE		Določi logično vrednost kot FALSE.
+FDIST		Vrednosti za F-porazdelitev verjetnosti.	Število	Vrednost, za katero bo izračunana F-porazdelitev.	Stopnja značilnosti 1	Stopnja značilnosti v števcu F-porazdelitve.	Stopnja značilnosti 2	Stopnja značilnosti v imenovalcu F-porazdelitve.
+FILTER		Filtrira matriko glede na matriko z logičnimi vrednostmi (je res/ni res).	Obseg	Matrika ali obseg za filtriranje.	Vključi	Matrika logičnih vrednosti, katere višina ali širina je enaka tisti od matrike.	Rezultat, če je prazno	Vrnjena vrednost, če so vse vrednosti v vključeni matriki prazne (filter ne vrne ničesar).
+FIND		Poišče niz enega besedila znotraj drugega (razlikuje velike in male črke)	Najdi besedilo	Besedilo, ki ga je potrebno poiskati.	Besedilo	Besedilo, v katerem se bo izvedlo iskanje.	Položaj	Mesto v besedilu, od koder se začne iskanje.
+FINV		Vrednosti inverzne F-porazdelitve.	Število	Verjetnost, za katero bo izračunana inverzna F-porazdelitev.	Stopnja značilnosti 1	Stopnja značilnosti v števcu F-porazdelitve.	Stopnja značilnosti 2	Stopnja značilnosti v imenovalcu F-porazdelitve.
+FISHER		Vrne Fisherjevo transformacijo.	Število	Vrednost, ki bo transformirana (-1 < VREDNOST < 1).
+FISHERINV		Vrne inverzno Fisherjevo transformacijo.	Število	Vrednosti, ki jih je potrebno transformirati nazaj.
+FIXED		Oblikuje število s fiksnim številom mest za decimalno piko in ločilom tisočic.	Število	Število, ki bo oblikovano.	Decimalke	Decimalna mesta. Število stalnih decimalnih mest, ki bodo prikazane. Privzeta vrednost je 2.	Brez ločila tisočic	Ločilo tisočic. Če je 0 ali izpuščeno, se uporabi ločilo skupin jezikovnih nastavitev, sicer se ločilo nadomesti.
+FLOOR		Zaokroži število navzdol na najbližji večkratnik značilnega števila.	Število	Število, ki bo zaokroženo navzdol.	Značilno število	Število, na katerega večkratnik bo vrednost zaokrožena navzdol.
+FORECAST		Vrne vrednost na regresijski premici	Vrednost	Vrednost X, za katero bo izračunana vrednost Y na regresijski premici.	Podatki Y	Matrika s podatki Y.	Podatki X	Matrika s podatki X.
+FORMULATEXT		Vrne formulo iz celice s formulo.	Sklic	Celica s formulo.
+FREQUENCY		Vrne frekvenco porazdelitve kot navpično matriko.	Podatki	Matrika s podatki.	razredi	Matrika za oblikovanje razredov.
+FV		Bodoča vrednost. Vrne bodočo vrednost naložbe, ki temelji na rednih plačilih in konstantni obrestni meri.	Mera	Obrestna mera na obdobje.		Obdobje plačevanja. Skupno število obdobij, v katerih se plačuje renta (pokojnina).		Redna plačila. Konstantna renta, ki se plača v vsakem obdobju.		Sedanja vrednost. Trenutna vrednost niza plačil.	Vrsta	Vrsta = 1 pomeni zapadlost na začetku obdobja, = 0 pa na koncu.
+GAMMA		Vrne vrednost gama funkcije.	Število	Vrednost, za katero bo izračunana gama funkcija.
+GAMMADIST		Vrne vrednost gostote verjetnosti ali kumulativne porazdelitve za gama porazdelitev.	Število	Verjetnost, za katero bo izračunana gama porazdelitev.	Alfa	Alfa parameter gama porazdelitve.		Beta parameter gama porazdelitve.	Kumulativno	0 ali FALSE izračuna gostoto verjetnosti. Poljubna druga vrednost, TRUE ali izpuščena vrednost izračuna kumulativno porazdelitev.
+GAMMAINV		Vrednosti inverzne gama porazdelitve.	Število	Verjetnost, za katero bo izračunana inverzna gama porazdelitev.	Alfa	Alfa parameter (oblika) gama porazdelitve.		Beta parameter (merilo) gama porazdelitve.
+GAMMALN		Vrne naravni logaritem gama funkcije.	Število	Vrednost, za katero bo izračunan naravni logaritem gama funkcije.
+GCD		Največji skupni delitelj	Celo število	Celo število 1, celo število 2, ... so števila, za katera bo izračunan največji skupni delitelj.
+GEOMEAN		Vrne geometrično srednjo vrednost vzorca.	Število	Število 1, število 2, ... so številski argumenti, ki predstavljajo vzorec.
+GESTEP		Preizkusi, ali je število večje od vrednosti praga	Število	Vrednost, ki se primerja s pragom	Prag	Mejna vrednost
+HARMEAN		Vrne harmonično srednjo vrednost vzorca.	Število	Število 1, število 2, ... so številski argumenti, ki predstavljajo vzorec.
+HEX2BIN		Pretvori šestnajstiško število v dvojiško	Število	Šestnajstiško število, ki se pretvori (kot besedilo)	Mesta	Število uporabljenih mest
+HEX2DEC		Pretvori šestnajstiško število v desetiško	Število	Šestnajstiško število, ki se pretvori (kot besedilo)
+HEX2OCT		Pretvori šestnajstiško število v osmiško	Število	Šestnajstiško število, ki se pretvori (kot besedilo)	Mesta	Število uporabljenih mest
+HLOOKUP		Vodoravno iskanje in sklic na celice se nahajajo spodaj.	Iskalni pogoj	Vrednost, ki jo je potrebno najti v prvi vrstici.	Matrika	Matrika ali obseg za sklic.	Indeks	Indeks vrstice v matriki.	Iskanje po razvrščenih obsegih	Če je vrednost TRUE ali pa ni podana, iskana vrstica v matriki predstavlja niz obsegov in bo razvrščena naraščajoče.
+HOUR		Določi zaporedno številko ure v dnevu (0-23) za časovno vrednost.	Število	Notranja časovna vrednost
+HSTACK		Vodoravno spaja matrike, da ustvari večjo matriko.	Matrika	Prva matrika za pripenjanje.
+HYPERLINK		Tvori hiperpovezavo.		URL, katerega je mogoče klikniti.	Besedilo celice	Besedilo celice, ki bo prikazano.
+IF		Določi logični test, ki ga je potrebno izvesti.	Preizkus	Vsaka vrednost ali izraz, ki je lahko TRUE ali FALSE.	Nato vrednost	Rezultat funkcije, če logični test vrne TRUE.	Sicer vrednost	Rezultat funkcije, če logični test vrne FALSE.
+IFERROR		Vrne vrednost, v primeru napake ob izračunu pa nadomestno vrednost.	Vrednost	Vrednost, ki bo izračunana.	Nadomestna vrednost	Nadomestna vrednost, ki bo vrnjena, če ob izračunu pride do napake.
+IFS		Preveri enega ali več pogojev in vrne rezultat, ki prvi izpolnjuje vsaj enega od podanih pogojev.	Preizkus	Vsaka vrednost ali izraz, ki je lahko TRUE ali FALSE.	Rezultat	Rezultat funkcije, če logični preizkus vrne TRUE.
+INDEX		Vrne sklic na celico iz določenega obsega.	Sklic	Sklic na (večkratni) obseg.	Vrstica	Vrstica v obsegu.	Stolpec	Stolpec v obsegu.	Obseg	Kazalo podobsega se sklicuje na večkratni obseg.
+INDIRECT		Vrne vsebino celice, na katero se sklicuje v obliki besedila.	Sklic			Slog sklicevanja: 0 ali FALSE pomeni slog R1C1, vse druge vrednosti ali izpuščeno pomeni slog A1.
+INT		Zaokroži število navzdol na najbližje celo število.	Število	Število, ki bo zaokroženo navzdol.
+INTERCEPT		Vrne presečišče regresijske premice in osi Y.	Podatki Y	Matrika s podatki Y.	Podatki X	Matrika s podatki X.
+INTRATE		Vrne obrestno mero za polno naložen vrednostni papir	Poravnava	Poravnava	Zapadlost	Zapadlost	Naložba	Naložba	Odkup	Odkupna vrednost	Osnova	Osnova
+IPMT		Sestavljene obresti. Izračuna plačilo obresti na glavnico za naložbo z rednimi plačili in konstantno obrestno mero za dano obdobje.	Mera	Obrestna mera na obdobje.	Obdobje	Obdobja. Obdobja, za katera bo izračunana sestavljena obrestna mera. P = 1 označuje prvo obdobje, P = NPER pa zadnje.		Obdobje plačevanja. Skupno število obdobij, v katerih se plačuje renta (pokojnina).		Sedanja vrednost. Trenutna vrednost niza plačil.		Bodoča vrednost. Vrednost (končna vrednost) naložbe po zadnjem plačilu.	Vrsta	Vrsta = 1 pomeni zapadlost na začetku obdobja, = 0 pa na koncu.
+IRR		Vrne fiksno obrestno mero za naložbo, brez stroškov ali dobička.	Vrednosti	Matrika ali sklic na celice, katerih vsebina ustreza plačilom.	Ocena	Ocena. Ocenjena vrednost stopnje donosa, ki bo uporabljena za izračun ponovitev.
+ISBLANK		Vrne TRUE, če se vrednost sklicuje na prazno celico.	Vrednost	Vrednost, ki bo testirana.
+ISERROR		Vrne TRUE, če je vrednost napačna.	Vrednost	Vrednost, ki bo testirana.
+ISEVEN		Vrne TRUE, če je okrajšano celo število sodo.	Vrednost	Vrednost, ki bo testirana.
+ISNUMBER		Vrne TRUE, če je vrednost število.	Vrednost	Vrednost, ki bo testirana.
+ISODD		Vrne TRUE, če je okrajšano celo število liho.	Vrednost	Vrednost, ki bo testirana.
+ISOWEEKNUM		Izračuna koledarski teden (ISO 8601) za dani datum.	Število	Notranja številka datuma.
+ISPMT		Vrne višino obresti za konstantno stopnjo amortizacije.	Mera	Obrestna mera za enkratno stopnjo amortizacije.	Obdobje	Število amortizacijskih obdobij za izračun obresti.	Obdobja skupaj	Skupno število amortizacijskih obdobij.	Naložba	Vrednost investicije.
+ISTEXT		Vrne TRUE, če je vrednost besedilo.	Vrednost	Vrednost, ki bo testirana.
+LARGE		Vrne k-to največjo vrednost v vzorcu.	Podatki	Matrika s podatki v vzorcu.	Rang c	Rangiranje vrednosti.
+LCM		Najmanjši skupni večkratnik	Celo število	Celo število 1, celo število 2, ... so števila, za katera bo izračunan najmanjši skupni večkratnik.
+LEFT		Vrne prvi znak ali znake besedila.	Besedilo	Besedilo, v katerem bodo določeni začetni deli besed.	Število	Število znakov za začetno besedilo.
+LEN		Izračuna dolžino niza besedila.	Besedilo	Besedilo, v katerem je potrebno določiti dolžino.
+LET		Funkcija LET dodeljuje imena rezultatom izračuna. S tem omogoča shranjevanje vmesnih izračunov, vrednosti ali določanje imen v sami formuli. Ta imena veljajo le v okviru funkcije LET.	Ime 1	Prvo ime, ki ga želite dodeliti. Začeti se mora s črko. Ne more biti izhod formule ali spora s skladnjo obsega.	Vrednost imena	Vrednost imena 1, vrednost imena 2, ... Vrednost ali izračun, dodeljen posameznemu imenu.	Izračun ali ime	Izračun, ki uporablja vsa imena iz funkcije LET. To mora biti zadnji argument funkcije LET. Ali drugo ime, ki naj bo dodeljeno vrednosti drugega imena. Če je določeno drugo ime, sta vrednost imena 2 in izračun ali ime 3 obvezna.
+LINEST		Izračuna parametre regresijske premice kot matriko.	Podatki Y	Matrika s podatki Y.	Podatki X	Matrika s podatki X.	Vrsta premice	Če je vrsta = 0, bodo premice izračunane skozi točko nič, drugače bodo zamaknjene.	Stat	Če je parameter = 0, potem bo izračunan le koeficient regresije, drugače pa tudi ostale vrednosti.
+LN		Izračuna naravni logaritem števila.	Število	Vrednost, večja od 0, za katero bo izračunan naravni logaritem.
+LOG		Izračuna logaritem katerekoli osnove.	Število	Vrednost, večja od 0, za katero bo izračunan logaritem.	Osnova	Osnova logaritma. Če ni podana, za osnovo velja 10.
+LOG10		Izračuna desetiški logaritem števila.	Število	Vrednost, večja od 0, za katero bo izračunan logaritem.
+LOGINV		Vrednosti inverzne logaritmične normalne porazdelitve.	Število	Verjetnost, za katero bo izračunana inverzna logaritmična normalna porazdelitev.	Srednja vrednost	Srednja vrednost. Srednja vrednost logaritmične normalne porazdelitve.		Standardni odklon. Standardni odklon logaritmične normalne porazdelitve.
+LOGNORMDIST		Vrednosti logaritmične normalne porazdelitve.	Število	Vrednost, za katero bo izračunana logaritmična normalna porazdelitev.	Srednja vrednost	Srednja vrednost logaritmične normalne porazdelitve. Če je izpuščena, je nastavljena na 0.		Standardni odklon logaritmične normalne porazdelitve. Če je izpuščen, je nastavljen na 0.
+LOOKUP		Določi vrednost na vektorju s primerjavo vrednosti drugega vektorja.	Iskalni pogoj	Vrednost, ki bo uporabljena za primerjavo.	Iskalni vektor	Vektor (vrstica ali stolpec), v katerem naj se izvede iskanje.	Rezultatski vektor	Vektor (vrstica ali obseg), od koder bo določena vrednost.
+LOWER		Pretvori besedilo v male črke.	Besedilo	Besedilo, v katerem bodo velike črke pretvorjene v male.
+MATCH		Določi položaj v matriki po primerjavi vrednosti.	Iskalni pogoj	Vrednost, ki bo uporabljena za primerjavo.	Iskalna matrika	Matrika (obseg), v kateri naj se izvede iskanje.	Vrsta	Vrsta ima lahko vrednost 1 (prvi stolpec matrike, naraščajoče), 0 (natanko ujemanje ali ujemanje z nadomestnimi znaki ali regularnim izrazom) ali -1 (prvi stolpec matrike, padajoče) in določa pogoje, ki bodo uporabljeni za primerjavo.
+MAX		Vrne največjo vrednost na seznamu argumentov.	Število	Število 1, število 2, ... so številski argumenti, med katerimi bo določeno največje število.
+MAXA		Vrne največjo vrednost na seznamu argumentov. Besedilo se obravnava kot nič.	Vrednost	Vrednost 1, vrednost 2, ... so argumenti, med katerimi bo določena največja vrednost.
+MAXIFS		Vrne največjo vrednost v obsegu, ki ustrezajo več pogojem v več obsegih.	Obseg najv.	Obseg, v katerem bo izbrana največja vrednost.	Obseg	Obseg 1, obseg 2, ... so obsegi, ki bodo ocenjeni s podanimi pogoji.	Pogoji	Pogoji 1, pogoji 2 ... so pogoji, ki bodo uporabljeni za podane obsege.
+MDETERM		Vrne determinanto matrike.	Matrika	Matrika, za katero bo določena determinanta.
+MEDIAN		Vrne srednjo vrednost danega vzorca.	Število	Število 1, število 2, ... so številski argumenti, ki predstavljajo vzorec.
+MID		Vrne delni niz besedila.	Besedilo	Besedilo, v katerem bodo določene delne besede.	Začetek	Položaj, kjer bo določena delna beseda.	Število	Število znakov za besedilo.
+MIN		Vrne najmanjšo vrednost na seznamu argumentov.	Število	Število 1, število 2, ... so številski argumenti, med katerimi bo določeno najmanjše število.
+MINA		Vrne najmanjšo vrednost na seznamu argumentov. Besedilo se obravnava kot nič.	Vrednost	Vrednost 1, vrednost 2, ... so argumenti, med katerimi bo določeno najmanjše število.
+MINIFS		Vrne najmanjšo vrednost v obsegu, ki ustrezajo več pogojem v več obsegih.	Obseg najm.	Obseg, v katerem bo izbrana najmanjša vrednost.	Obseg	Obseg 1, obseg 2, ... so obsegi, ki bodo ocenjeni s podanimi pogoji.	Pogoji	Pogoji 1, pogoji 2 ... so pogoji, ki bodo uporabljeni za podane obsege.
+MINUTE		Določi zaporedno številko minute v uri (0-59) za časovno vrednost.	Število	Notranja časovna vrednost.
+MINVERSE		Vrne inverzno matriko.	Matrika	Matrika, ki bo obrnjena.
+MIRR		Vrne prilagojeno notranjo stopnjo donosa za vrsto naložb.	Vrednosti	Matrika ali sklic na celice, katerih vsebina ustreza plačilom.	Naložba	Obrestna mera za naložbe (negativne vrednosti v matriki).	Reinvest. mera	Obrestna mera za reinvesticije (pozitivne vrednosti v matriki).
+MMULT		Množenje matrik. Vrne produkt dveh matrik.	Matrika 1	Prva matrika za produkt matrik.	Matrika 2	Druga matrika z enakim številom vrstic, kot ima prva matrika stolpcev.
+MOD		Izračuna ostanek pri deljenju.	Deljenec	Število, ki bo deljeno.	Delitelj	Število, s katerim bo deljen deljenec.
+MODE		Vrne najbolj pogosto vrednost v vzorcu.	Število	Število 1, število 2, ... so številski argumenti, ki predstavljajo vzorec.
+MONTH		Določi zaporedno številko meseca v letu (1-12) za datumsko vrednost.	Število	Notranja številka datuma.
+MROUND		Vrne število, zaokroženo na najbližji navedeni večkratnik	Število	Število, ki naj se zaokroži	Večkratnik	Večkratnik, na katerega naj se zaokroži število
+MULTINOMIAL		Vrne multinom množice števil	Število	Število ali seznam števil, za katera želite multinom
+MUNIT		Vrne unitarno kvadratno matriko določene velikosti.	Mere	Velikost unitarne matrike.
+NEGBINOMDIST		Vrednosti negativne binomske porazdelitve.		Število neuspešnih poizkusov v nizu poizkusov.		Število uspešnih poizkusov v nizu poizkusov.		Verjetnost uspeha poizkusa.
+NETWORKDAYS		Vrne število celih delovnih dni med dvema datumoma z uporabo argumentov, ki določajo konce tednov in praznike.	Začetni datum	Začetni datum za izračun.	Končni datum	Končni datum za izračun.	Seznam datumov	Neobvezna množica enega ali več datumov, ki predstavljajo praznike.
+NOMINAL		Izračuna letno nominalno obrestno mero kot efektivno obrestno mero.	Efektivna mera	Efektivna obrestna mera		Obdobja. Število plačil obresti na leto.
+NORMDIST		Vrednosti normalne porazdelitve.	Število	Vrednost, za katero bo izračunana normalna porazdelitev.	Srednja vrednost	Srednja vrednost. Srednja vrednost normalne porazdelitve.		Standardni odklon. Standardni odklon normalne porazdelitve.		0 ali FALSE izračuna gostoto verjetnosti. Poljubna druga vrednost, TRUE ali izpuščena vrednost izračuna kumulativno porazdelitev.
+NORMINV		Vrednosti inverzne normalne porazdelitve.	Število	Verjetnost, za katero bo izračunana inverzna normalna porazdelitev.	Srednja vrednost	Srednja vrednost. Srednja vrednost normalne porazdelitve.		Standardni odklon. Standardni odklon normalne porazdelitve.
+NORMSDIST		Vrednosti standardne normalne kumulativne porazdelitve.	Število	Vrednost, za katero bo izračunana standardna normalna porazdelitev.
+NORMSINV		Vrednosti inverzne standardne normalne porazdelitve.	Število	Verjetnost, za katero bo izračunana inverzna standardna normalna porazdelitev.
+NOT		Obrne vrednost argumenta.	Logična vrednost	Izraz, ki je lahko TRUE ali FALSE.
+NOW		Določi trenutni čas računalnika.
+NPER		Obdobje plačevanja. Izračuna število plačilnih obdobij za naložbo, ki temelji na rednih plačilih in konstantni obrestni meri.	Mera	Obrestna mera na obdobje.		Redna plačila. Konstantna renta, ki se plača v vsakem obdobju.		Sedanja vrednost. Trenutna vrednost niza plačil.		Bodoča vrednost. Vrednost (končna vrednost) naložbe po zadnjem plačilu.	Vrsta	Vrsta = 1 pomeni zapadlost na začetku obdobja, = 0 pa na koncu.
+NPV		Neto sedanja vrednost. Izračuna neto sedanjo vrednost naložbe na osnovi niza periodičnih plačil in diskontne stopnje.	Mera	Diskontna stopnja za eno obdobje.	Vrednost	Vrednost 1, vrednost 2, ... so argumenti, ki predstavljajo izplačila in prihodek.
+NUMTOBASE		Pretvori pozitivno celo število v besedilo številskega sistema na določeni osnovi.	Število	Število, ki bo pretvorjeno.	Koren	Osnova za pretvorbo mora biti med 2 in 36.	Najmanjša dolžina	Če je besedilo krajše od določene dolžine, bodo levo od niza dodane ničle.
+OCT2BIN		Pretvori osmiško število v dvojiško	Število	Osmiško število, ki se pretvori (kot besedilo)	Mesta	Število uporabljenih mest
+OCT2DEC		Pretvori osmiško število v desetiško	Število	Osmiško število, ki se pretvori (kot besedilo)
+OCT2HEX		Pretvori osmiško število v šestnajstiško	Število	Osmiško število, ki se pretvori (kot besedilo)	Mesta	Število uporabljenih mest
+ODD		Zaokroži pozitivno število navzgor in negativno navzdol na najbližje liho celo število.	Število	Število, ki bo zaokroženo navzgor.
+OFFSET		Vrne sklic, ki je bil premaknjen glede na začetno točko.	Sklic	Sklic (celica), ki bo osnova za premikanje.	Vrstice	Število vrstic, ki bodo premaknjene navzgor ali navzdol.	Stolpci	Število stolpcev, ki bodo premaknjeni levo ali desno.	Višina	Število vrstic v premaknjenem sklicu.	Širina	Število stolpcev v premaknjenem sklicu.
+OR		Vrne TRUE, če je argument TRUE.	Logična vrednost	Logična vrednost 1, logična vrednost 2, ... so pogoji, ki jih je potrebno preizkusiti, in vrnejo TRUE ali FALSE.
+PEARSON		Vrne korelacijski koeficient po Pearsonu.	Podatki 1	Matrika prvega zapisa.	Podatki 2	Matrika drugega zapisa.
+PERCENTILE		Vrne alfa percentil vzorca.	Podatki	Matrika s podatki v vzorcu.	Alfa	Vrednost percentila med 0 in 1, vključujoče.
+PERCENTRANK		Vrne odstotni rang vrednosti v vzorcu.	Podatki	Matrika s podatki v vzorcu.	Vrednost	Vrednost, za katero se določa odstotni rang.	Značilno število	Število značilnih števk za vrnjeni odstotek. Če je opuščeno, je privzeta vrednost 3.
+PERMUT		Vrne število permutacij podanega števila elementov brez ponovitev.	Števec 1	Skupno število elementov.	Števec 2	Število izbranih elementov.
+PERMUTATIONA		Vrne število permutacij danega števila predmetov (ponovitve so dovoljene).	Števec 1	Skupno število elementov.	Števec 2	Število izbranih elementov.
+PHI		Vrednosti porazdelitvene funkcije za standardno normalno porazdelitev.	Število	Vrednost, za katero bo izračunana standardna normalna porazdelitev.
+PI		Vrne vrednost števila pi.
+PMT		Redna plačila. Vrne periodično plačilo rente, ki temelji na rednih plačilih in fiksni periodični obrestni meri.	Mera	Obrestna mera na obdobje.		Obdobje plačevanja. Skupno število obdobij, v katerih se plačuje renta (pokojnina).		Sedanja vrednost. Trenutna vrednost niza plačil.		Bodoča vrednost. Vrednost (končna vrednost) naložbe po zadnjem plačilu.	Vrsta	Vrsta = 1 pomeni zapadlost na začetku obdobja, = 0 pa na koncu.
+POISSON		Vrne Poissonovo porazdelitev.	Število	Vrednost, za katero bo izračunana Poissonova porazdelitev.	Srednja vrednost	Srednja vrednost. Srednja vrednost Poissonove porazdelitve.	Kumulativno	0 ali FALSE izračuna gostoto verjetnosti. Poljubna druga vrednost, TRUE ali izpuščena vrednost izračuna kumulativno porazdelitev.
+POWER		Vrne a^b, osnovo a na potenco eksponenta b.	Osnova	Osnova a potence a^b.	Eksponent	Eksponent b potence a^b.
+PPMT		Odplačilo. Izračuna vrednost odplačila za obdobje za naložbo, kjer so plačila v enakih obdobjih in obrestna mera konstantna.	Mera	Obrestna mera na obdobje.	Obdobje	Obdobje. Obdobje, za katero bo izračunano odplačilo. Per = 1 pomeni prvo obdobje, P = NPER pa zadnje.		Obdobje plačevanja. Skupno število obdobij, v katerih se plačuje renta (pokojnina).		Sedanja vrednost. Sedanja vrednost ali trenutna skupna vrednost rente.		Bodoča vrednost. Vrednost (končna vrednost) naložbe po zadnjem plačilu.	Vrsta	Vrsta = 1 pomeni zapadlost na začetku obdobja, = 0 pa na koncu.
+PRICE		Vrne ceno na 100 valutnih enot imenske vrednosti za vrednostni papir, ki daje periodične obresti	Poravnava	Poravnava	Zapadlost	Zapadlost	Mera	Stopnja	Donos	Donos	Odkup	Odkupna vrednost	Frekvenca	Frekvenca	Osnova	Osnova
+PRICEDISC		Vrne ceno za 100 valutnih enot imenske vrednosti za diskontirani vrednostni papir	Poravnava	Poravnava	Zapadlost	Zapadlost	Popust	Popust	Odkup	Odkupna vrednost	Osnova	Osnova
+PRICEMAT		Vrne ceno za 100 valutnih enot imenske vrednosti za vrednostni papir, ki prinese obresti ob zapadlosti	Poravnava	Poravnava	Zapadlost	Zapadlost	Izdaja	Datum izdaje	Mera	Stopnja	Donos	Donos	Osnova	Osnova
+PROB		Vrne diskretno verjetnostno porazdelitev intervala.	Podatki	Matrika s podatki vzorca.	Verjetnost	Matrika s pričakovanimi verjetnostmi.	Začetek	Začetek intervala vrednosti, katerega verjetnost bo izračunana.	Konec	Konec intervala vrednosti, kjer bodo izračunane verjetnosti.
+PRODUCT		Zmnoži argumente.	Število	Število 1, število 2, ... so argumenti, katerih produkt bo vrnjen rezultat.
+PROPER		Vse besede zapiše z veliko začetnico.	Besedilo	Besedilo, v katerem bodo prve črke besed zamenjane z veliko začetnico.
+PV		Sedanja vrednost. Izračuna trenutno vrednost naložbe.	Mera	Obrestna mera za dano obdobje.		Obdobje plačevanja. Skupno število obdobij, v katerih se plačuje renta.		Redna plačila. Konstantna vrednost periodičnega plačila za rento.		Bodoča vrednost. Vrednost (končna vrednost) naložbe po zadnjem plačilu.	Vrsta	Vrsta = 1 pomeni zapadlost na začetku obdobja, = 0 pa na koncu.
+QUARTILE		Vrne kvartil vzorca.	Podatki	Matrika s podatki v vzorcu.	Vrsta	Vrsta kvartila (0 = MIN, 1 = 25 %, 2 = 50 %, 3 = 75 %, 4 = MAKS).
+QUOTIENT		Vrne celi del deljenja	Števec	Deljenec	Imenovalec	Delitelj
+RADIANS		Pretvori stopinje v radiane	Število	Kot v stopinjah.
+RAND		Vrne naključno številko med 0 in 1.
+RANDARRAY		Tvori matriko naključnih števil med mejnima vrednostma.	Vrstice	Število vrnjenih vrstic.	Stolpci	Število vrnjenih stolpcev.	Najmanj	Spodnja meja za tvorjena števila.	Največ	Zgornja meja za tvorjena števila.	Cela števila	Vrne cela števila (TRUE oz. res je) ali decimalna števila (FALSE oz. ni res).
+RANDBETWEEN		Vrne naključno celo število med podanima vrednostma Spodaj in Zgoraj (vključno z obema).	Spodaj	Najmanjše celo število, ki je lahko vrnjeno.	Zgoraj	Največje celo število, ki je lahko vrnjeno.
+RANK		Vrne rang vrednosti v vzorcu.	Vrednost	Vrednost, za katero se določa rang.	Podatki	Matrika s podatki v vzorcu.	Vrsta	Vrstni red zaporedja: 0 ali izpuščeno pomeni padajoče, vsaka druga vrednost kot 0 pomeni naraščajoče.
+RATE		Izračuna konstantno obrestno mero naložbe z rednimi plačili.		Obdobje plačevanja. Skupno število obdobij, v katerih se plačuje renta (pokojnina).		Redna plačila. Konstantna renta, ki se plača v vsakem obdobju.		Sedanja vrednost. Trenutna vrednost niza plačil.		Bodoča vrednost. Vrednost (končna vrednost) naložbe po zadnjem plačilu.	Vrsta	Vrsta = 1 pomeni zapadlost na začetku obdobja, = 0 pa na koncu.	Ocena	Ocena. Ocena obrestne mere za metodo izračuna s ponavljanjem.
+RECEIVED		Vrne znesek, ki vam ga ob zapadlosti izplačajo za polno naložen vrednostni papir	Poravnava	Poravnava	Zapadlost	Zapadlost	Naložba	Naložba	Popust	Popust	Osnova	Osnova
+REPLACE		Zamenja znake v nizu besedila z drugim nizom besedila.	Besedilo	Besedilo, v katerem bodo zamenjani nekateri znaki.	Položaj	Položaj znaka, kjer bo zamenjano besedilo.	Dolžina	Število znakov, ki bodo zamenjani.	Novo besedilo	Besedilo, ki bo vstavljeno.
+REPT		Ponovi besedilo kolikokrat, kot je določeno.	Besedilo	Besedilo, ki bo ponovljeno.	Število	Število ponovitev besedila.
+RIGHT		Vrne zadnji znak ali znake besedila.	Besedilo	Besedilo, v katerem bodo določeni končni deli besed.	Število	Število znakov za končno besedilo.
+ROMAN		Pretvori število v rimsko številko.	Število	Število, ki bo pretvorjeno v rimsko številko mora biti med 0 in 3999.	Način	Z višanjem te vrednosti postaja rimska številka bolj enostavna. Vrednost mora biti med 0 in 4.
+ROUND		Zaokroži število na prej določeno natančnost.	Število	Število, ki bo zaokroženo.	Števec	Število mest, na katero bo zaokroženo število.
+ROUNDDOWN		Zaokroži število navzdol na prej določeno natančnost.	Število	Število, ki bo zaokroženo navzdol.	Števec	Število mest, na katero bo zaokroženo število.
+ROUNDUP		Zaokroži število navzgor na prej določeno natančnost.	Število	Število, ki bo zaokroženo navzgor.	Števec	Število mest, na katero bo zaokroženo število.
+ROW		Določi notranjo številko vrstice s sklicem.	Sklic	Sklic na celico ali obseg.
+ROWS		Vrne število vrstic v sklicu ali matriki.	Matrika	Matrika (sklic), za katerega bo določeno število vrstic.
+RSQ		Vrne kvadrat korelacijskega koeficienta po Pearsonu.	Podatki Y	Matrika s podatki Y.	Podatki X	Matrika s podatki X.
+SEARCH		Poišče eno besedilno vrednost znotraj druge (ne razlikuje velike in male črke).	Najdi besedilo	Besedilo, ki ga je potrebno poiskati.	Besedilo	Besedilo, v katerem se bo izvedlo iskanje.	Položaj	Mesto v besedilu, kjer se začne iskanje.
+SEC		Vrne sekans kota. SEC(x)=1/COS(x)	Kot	Kot v radianih, za katerega bo izračunan sekans.
+SECH		Vrne hiperbolični sekans hiperboličnega kota. SECH(x)=1/COSH(x)	Kot	Hiperbolični kot v radianih, za katerega bo izračunan hiperbolični sekans.
+SECOND		Določi zaporedno številko sekunde v minuti (0-59) za časovno vrednost.	Število	Notranja časovna vrednost.
+SEQUENCE		Ustvari seznam zaporednih številk v matriki, npr. 1, 2, 3, 4.	Vrstice	Število vrnjenih vrstic.	Stolpci	Število vrnjenih stolpcev.	Začetek	Prva številka v zaporedju.	Korak	Količina prirastka za vsako naslednjo vrednost v matriki.
+SERIESSUM		Vrne vsoto potenčnega zaporedja, ki temelji na formuli		Neodvisna spremenljivka potenčnega zaporedja		Začetna potenca, s katero je potenciran X		Prirastek za povečanje n-ja vsakega člena vrste	Koeficienti	Nabor koeficientov, s katerim je pomnožena vsaka zaporedna potenca spremenljivke X
+SIGN		Vrne matemaični predznak števila.	Število	Število, za katerega bo določen matematični predznak.
+SIN		Vrne sinus števila.	Število	Kot v radianih, za katerega bo izračunan sinus.
+SINH		Vrne hiperbolični sinus števila.	Število	Vrednost, za katero bo izračunan hiperbolični sinus.
+SLN		Izračuna linearno amortizacijo sredstva na obdobje.	Stroški	Stroški nakupa. Začetna cena sredstva.	Reševanje	Rešena vrednost: vrednost sredstva na koncu življenjske dobe.	Življenjska doba	Življenjska doba. Število obdobij v življenjski dobi sredstva.
+SLOPE		Vrne naklon regresijske premice.	Podatki Y	Matrika s podatki Y.	Podatki X	Matrika s podatki X.
+SMALL		Vrne k-to najmanjšo vrednost v vzorcu.	Podatki	Matrika s podatki v vzorcu.	Rang c	Rangiranje vrednosti.
+SORT		Razvrsti vsebino obsega ali matrike.	Obseg	Matrika ali obseg za razvrščanje.	Indeks za razvrščanje	Število, ki določa vrstico ali stolpec, po katerem želite razvrščati.	Vrstni red razvrščanja	Število, ki določa želeno zaporedje razvrščanja: 1 za naraščajoče (privzeto), -1 za padajoče zaporedje.	Po stolpcu	Logična vrednost, ki določa želeno zaporedje razvrščanja: FALSE za razvrščanje po vrstici (privzeto), TRUE za razvrščanje po stolpcu.
+SORTBY		Razvrsti vsebino obsega ali matrike glede na vrednosti v ustreznem obsegu ali matriki.	Obseg razvrščanja	Matrika ali obseg za razvrščanje.	Razvrsti po obsegu	Obseg 1, obseg 2, ... so matrike ali obsegi za razvrščanje.	Vrstni red razvrščanja	Zaporedje 1, zaporedje 2, ... so zaporedja, ki naj se uporabijo za razvrščanje. 1 za naraščajoče, -1 za padajoče. Privzeta vrednost je naraščajoče.
+SQRT		Vrne kvadratni koren števila.	Število	Pozitivna vrednost, za katero bo izračunan kvadratni koren.
+SQRTPI		Vrne kvadratni koren števila, pomnoženega s pi	Število	Število, s katerim je pomnožen pi
+STANDARDIZE		Pretvori slučajno spremenljivko v normalizirano vrednost.	Število	Vrednost, ki bo standardizirana.	Srednja vrednost	Srednja vrednost, uporabljena za premikanje.		Standardni odklon, uporabljen za spreminjanje merila.
+STDEV		Izračuna standardni odklon na osnovi vzorca.	Število	Število 1, število 2, ... so številski argumenti, ki predstavljajo vzorec populacije.
+STDEVA		Vrne standardni odklon na osnovi vzorca. Besedilo se obravnava kot nič.	Vrednost	Vrednost 1; vrednost 2; ... so argumenti, ki predstavljajo vzorec celotne populacije.
+STDEVP		Izračuna standardni odklon na osnovi celotne populacije.	Število	Število 1, število 2, ... so številski argumenti, ki predstavljajo populacijo.
+STDEVPA		Vrne standardni odklon na osnovi vzorca. Besedilo se obravnava kot nič.	Vrednost	Vrednost 1; vrednost 2; ... so argumenti, ki predstavljajo populacijo.
+SUBSTITUTE		V nizu zamenja novo besedilo s starim.	Besedilo	Besedilo, v katerem bodo zamenjani deli besed.	Iskalni pogoj	Delni niz, ki bo (večkrat) zamenjan.	Novo besedilo	Besedilo, ki bo zamenjalo besedni niz.	Pojavitev	Katera pojavitev starega besedila bo zamenjana.
+SUBTOTAL		Izračuna delne vsote v preglednici.	Funkcija	Kazalo funkcij. Kazalo vseh možnih funkcij Skupaj, Maks ...	Obseg	Celice v obsegu, ki bodo upoštevane.
+SUM		Vrne vsoto vseh argumentov.	Število	Število 1, število 2, ... so argumenti, katerih vsota bo izračunana.
+SUMIF		Sešteje argumente, ki ustrezajo pogoju.	Obseg	Obseg, ki bo ocenjen s podanimi pogoji.	Pogoji	Pogoji, ki bodo uporabljeni za obseg.	Obseg vsote	Obseg, v katerem se bodo seštele vrednosti.
+SUMIFS		Sešteje vrednosti celic v obsegu, ki ustrezajo več pogojem v več obsegih.	Obseg vsote	Obseg, v katerem se bodo seštele vrednosti.	Obseg	Obseg 1, obseg 2, ... so obsegi, ki bodo ocenjeni s podanimi pogoji.	Pogoji	Pogoji 1, pogoji 2 ... so pogoji, ki bodo uporabljeni za podane obsege.
+SUMPRODUCT		(Notranji produkti) Vrne vsoto produktov argumentov matrik.	Matrika	Matrika 1, matrika 2, ... do 30 matrik, katerih argumenti bodo zmnoženi.
+SUMSQ		Vrne vsoto kvadratov argumentov.	Število	Število 1, število 2, ... so argumenti, za katere bo izračunana vsota kvadratov.
+SUMX2MY2		Vrne vsoto razlik kvadratov vrednosti v dveh matrikah.	Matrika X	Prva matrika, kjer bo vsota kvadratov argumentov.	Matrika Y	Druga matrika, kjer bodo odšteti kvadrati argumentov.
+SUMX2PY2		Vrne skupno vsoto kvadratov vrednosti v dveh matrikah.	Matrika X	Prva matrika, kjer bo vsota kvadratov argumentov.	Matrika Y	Druga matrika, kjer bo vsota kvadratov argumentov.
+SUMXMY2		Vrne vsoto kvadratov razlik vrednosti v dveh matrikah.	Matrika X	Prva matrika za oblikovanje razlik med argumenti.	Matrika Y	Druga matrika za oblikovanje razlik med argumenti.
+SWITCH		Primerja izraz s seznamom parov vrednost/rezultat in vrne kot rezultat prvo vrednost, ki ustreza izrazu. Če se izraz ne ujema z nobeno vrednostjo, vrne privzeti rezultat, če je postavljen kot končni element na seznamu parametrov brez vrednosti.	Izraz	Vrednost, ki bo primerjana z vrednost1...vrednostN (N ≤ 127).	Vrednost	Vrednost, ki bo primerjana z izrazom. Če rezultat ni podan, bo vrednost vrnjena kot privzeti rezultat.	Rezultat	Vrnjena vrednost, ko se argument ustrezne vrednosti ujema z izrazom.
+SYD		Izračuna aritmetično padajočo vrednost osnovnega sredstva (amortizacijo) za določeno obdobje.	Stroški	Stroški nakupa. Začetna cena sredstva.	Reševanje	Rešena vrednost: vrednost sredstva na koncu življenjske dobe.	Življenjska doba	Življenjska doba. Število obdobij v življenjski dobi sredstva.	Obdobje	Obdobje. Amortizacijsko obdobje, ki mora imeti isto časovno enoto kot povprečna življenjska doba.
+T		Vrne vrednost, če je besedilo, sicer prazen niz.	Vrednost	Vrednost, ki jo je potrebno preveriti in vrniti, v kolikor gre za besedilo.
+TAKE		Vrne navedeno število zaporednih vrstic ali stolpcev od začetka ali konca matrike.	Matrika	Matrika, iz katere želite vzeti vrstice ali stolpce.	Vrstice	Število vrstic, ki jih želite vzeti. Negativno število jemlje s konca matrike.	Stolpci	Število stolpcev, ki jih želite vzeti. Negativno število jemlje s konca matrike.
+TAN		Vrne tangens števila.	Število	Kot v radianih, za katerega bo izračunan tangens.
+TANH		Vrne hiperbolični tangens števila.	Število	Vrednost, za katero bo izračunan hiperbolični tangens.
+TDIST		Vrne t-porazdelitev.	Število	Vrednost, za katero bo izračunana t-porazdelitev.	Stopnja značilnosti	Stopnja značilnosti za t-porazdelitev.	Način	Način = 1 izračuna enorepi preizkus, 2 = dvorepo porazdelitev.
+TEXTAFTER		Vrne besedilo, ki se pojavi po danem podnizu ali ločilu.	Besedilo	Izvorno besedilo.	Ločilo	Ločilo. Podate lahko več ločil.	Številka pojavitve	Pojavitev ločila, po kateri želite izvleči besedilo. Privzeta vrednost je 1. Negativna vrednost pomeni iskanje s konca.
+TEXTBEFORE		Vrne besedilo, ki se pojavi pred danim podnizom ali ločilom.	Besedilo	Izvorno besedilo.	Ločilo	Ločilo. Podate lahko več ločil.	Številka pojavitve	Pojavitev ločila, pred katero želite izvleči besedilo. Privzeta vrednost je 1. Negativna vrednost pomeni iskanje s konca.
+TEXTJOIN		Združi več elementov z besedilom v enega, sprejme obsege celic za argumente. Uporablja ločila med elementi.	Ločilo	Niz besedila, ki bo uporabljen kot ločilo.	Preskoči prazne celice	Če je TRUE, bodo prazne celice prezrte.	Besedilo	Besedilo in/ali obsegi celic za spojitev.
+TEXTSPLIT		Razdeli besedilo glede na podano ločilo na matriko več celic.	Besedilo	Besedilo za delitev.	Ločilo stolpcev	Besedilo kot ločilo stolpcev. Podate lahko več ločil.	Ločilo vrstic	Besedilo kot ločilo vrstic. Podate lahko več ločil.	Prezri prazne	Nastavite na TRUE, da prezre zaporedna ločila, sicer ustvari prazno celico. Privzeta vrednost je FALSE.	Način ujemanja	Nastavite na 1, da dobite zadetke ne glede na ujemanje velikih in malih črk. Privzeta vrednost je 0.	Blazini z	Vrednost, s katero želite blaziniti. Privzeto je #N/A.
+TIME		Določi časovno vrednost iz podrobnosti za ure, minute in sekunde.	Ura	Celo število za ure.	Minuta	Celo število za minute.	Sekunda	Celo število za sekunde.
+TIMEVALUE		Vrne zaporedno številko besedila v možni obliki zapisa časa.	Besedilo	Besedilo v narekovajih, ki vrne čas v obliki zapisa časa programa %PRODUCTNAME.
+TINV		Vrednosti inverzne t-porazdelitve.	Število	Verjetnost, za katero bo izračunana inverzna t-porazdelitev.	Stopnja značilnosti	Stopnja značilnosti za t-porazdelitev.
+TOCOL		Preoblikuje matriko v en sam stolpec.	Matrika	Obseg ali matrika, ki jo želite vrniti kot en sam stolpec.	Prezri	Ali naj bodo določene vrste vrednosti prezrte. 0 ali izpuščeno: ohrani vse vrednosti (privzeto). 1: prezri prazne celice. 2: prezri celice z napako. 3: prezri prazne celice in celice z napako.	Preglej po stolpcih	Preglejte matriko po stolpcih. FALSE ali izpuščeno (privzeto): matrika bo pregledana po vrsticah. TRUE: matrika bo pregledana po stolpcih.
+TODAY		Določi trenutni datum na računalniku.
+TOROW		Preoblikuje matriko v eno samo vrstico.	Matrika	Obseg ali matrika, ki jo želite vrniti kot eno samo vrstico.	Prezri	Ali naj bodo določene vrste vrednosti prezrte. 0 ali izpuščeno: ohrani vse vrednosti (privzeto). 1: prezri prazne celice. 2: prezri celice z napako. 3: prezri prazne celice in celice z napako.	Preglej po stolpcih	Preglejte matriko po stolpcih. FALSE ali izpuščeno (privzeto): matrika bo pregledana po vrsticah. TRUE: matrika bo pregledana po stolpcih.
+TRANSPOSE		Transponiranje matrike. Zamenja vrstice in stolpce matrike.	Matrika	Matrika, v kateri so bile transponirane vrstice in stolpci.
+TRIM		Odstrani dodatne presledke iz besedila.	Besedilo	Besedilo, v katerem bodo izbrisani dodatni presledki med besedami.
+TRUE		Vrne logično vrednost TRUE.
+TRUNC		Številu odstrani decimalke.	Število	Število, ki mu odstranimo decimalke.	Števec	Število mest za decimalno piko, ki ne bodo odstranjena.
+TTEST		Izračuna t-preizkus.	Podatki 1	Matrika prvega zapisa.	Podatki 2	Matrika drugega zapisa.	Način	Način določi število vrnjenih repov porazdelitve (1 = enorepo, 2 = dvorepo porazdelitev).	Vrsta	Vrsta t-preizkusa.
+UNIQUE		Vrne seznam enkratnih vrednosti iz obsega ali matrike.	Matrika	Obseg ali matrika, iz katere želite vrnjene enkratne vrednosti.	Po stolpcu	Logične vrednost, ki nakazuje, kako naj se podatki primerjajo: TRUE (oz. res je) – primerja podatke med stolpci, FALSE (oz. ni res) ali izpuščeno (privzeto) – primerja podatke med vrsticami.	Enoličnost	Logična vrednost, ki določa, katere vrednosti veljajo za enolične oz. edinstvene: TRUE – vrne vrednosti, ki se pojavijo samo enkrat. FALSE ali izpuščeno (privzeto) – vrne vse posebne (različne) vrednosti v območju ali matriki.
+UPPER		Pretvori besedilo v velike črke.	Besedilo	Besedilo, v katerem bodo male črke pretvorjene v velike.
+VALUE		Pretvori besedilo v število.	Besedilo	Besedilo, ki bo pretvorjeno v število.
+VAR		Izračuna varianco na osnovi vzorca.	Število	Število 1, število 2, ... so številski argumenti, ki predstavljajo vzorec populacije.
+VARA		Vrne varianco na osnovi vzorca. Besedilo se obravnava kot nič.	Vrednost	Vrednost 1; vrednost 2; ... so argumenti, ki predstavljajo vzorec celotne populacije.
+VARP		Izračuna varianco na osnovi celotne populacije.	Število	Število 1, število 2, ... so številski argumenti, ki predstavljajo populacijo.
+VARPA		Vrne varianco na osnovi celotne populacije. Besedilo se obravnava kot nič.	Vrednost	Vrednost 1; vrednost 2, ... so argumenti, ki predstavljajo populacijo.
+VDB		Padajoča metoda. Vrne padajočo amortizacijo za določeno obdobje.	Stroški	Stroški. Začetna cena sredstva.	Reševanje	Rešena vrednost: Rešena vrednost sredstva na koncu življenjske dobe.	Življenjska doba	Življenjska doba. Število obdobij v življenjski dobi sredstva.	Začetek	Začetek. Prvo obdobje amortizacije v isti časovni enoti kot življenjska doba.	Konec	Konec. Zadnje obdobje amortizacije v isti časovni enoti kot življenjska doba.	Faktor	Faktor. Faktor za zmanjšanje amortizacije. F = 2 pomeni podvojeno stopnjo amortizacije.	NePreklopi	NePreklopi = 0 pomeni preklop na linearno amortizacijo, NePreklopi = 1 pa ne preklopi.
+VLOOKUP		Navpično iskanje in sklic na označene celice.	Iskalni pogoj	Vrednost, ki jo je potrebno najti v prvem stolpcu.	Matrika	Matrika ali obseg za sklicevanje.	Kazalo	Indeksna številka stolpca v matriki.	Iskanje po razvrščenih obsegih	Če je vrednost TRUE ali pa ni podana, iskani stolpec v matriki predstavlja niz obsegov in bo razvrščen naraščajoče.
+VSTACK		Pripne matrike navpično, da ustvarite večjo matriko.	Matrika	Prva matrika za pripenjanje.
+WEEKDAY		Vrne dan v tednu za datumsko vrednost kot celo število.	Število	Notranja številka datuma.	Vrsta	Prilagodi začetek tedna in vrsto uporabljenega izračuna.
+WEEKNUM		Izračuna koledarski teden glede na dani datum.	Število	Notranja številka datuma.	Način	Označuje prvi dan v tednu in kdaj se začne prvi teden.
+WEIBULL		Vrne vrednosti Weibullove porazdelitve.	Število	Vrednost, za katero bo izračunana Weibullova porazdelitev.	Alfa	Alfa parameter Weibullove porazdelitve.		Beta parameter Weibullove porazdelitve.		Kumulativno. C=0 izračuna gostoto verjetnosti, C=1 pa porazdelitev.
+WORKDAY		Vrne zaporedno število datuma, ki je navedeno število delovnih dni pred ali za začetnim datumom	Začetni datum	Začetni datum	Dni	Število delovnih dni pred ali za začetnim datumom	Prazniki	Seznam datumskih vrednosti prostih dni (dopusti, prazniki, ipd.)
+WRAPCOLS		Ovije oz. prelomi podano vrstico ali stolpec vrednosti po stolpcih po navedenem številu elementov, da ustvari novo matriko.	Obseg	Obseg za ovijanje.	Števec ovijanja	Največje število vrednosti za vsak stolpec.	Blazini z	Vrednost, s katero želite blaziniti. Privzeto je #N/A.
+WRAPROWS		Ovije oz. prelomi podano vrstico ali stolpec vrednosti po vrsticah po navedenem številu elementov, da ustvari novo matriko.	Obseg	Obseg za ovijanje.	Števec ovijanja	Največje število vrednosti za vsako vrstico.	Blazini z	Vrednost, s katero želite blaziniti. Privzeto je #N/A.
+XIRR		Vrne notranjo stopnjo donosa za časovni razpored denarnih tokov, ki ni nujno periodičen	Vrednosti	Vrednosti	Datumi	Datumi	Ocena	Ocena
+XLOOKUP		Razširjeno navpično iskanje in sklic na označene celice.	Iskalni pogoj	Vrednost, ki jo je potrebno najti v prvem stolpcu.	Iskalna matrika	Matrika ali obseg za iskanje.	Rezultatna matrika	Matrika ali obseg za vračanje.	Rezultat, če ni zadetkov	Če je podano, vrne dano besedilo, sicer vrne #N/A.	Način ujemanja		Iskalni način
+XMATCH		Določi relativni položaj v matriki ali obsegu celic po primerjavi vrednosti.	Iskalni pogoj	Vrednost, ki bo uporabljena za primerjavo.	Iskalna matrika	Matrika ali obseg za iskanje.	Način ujemanja		Iskalni način
+XNPV		Vrne čisto (neto) sedanjo vrednost za časovni razpored denarnih tokov, ki ni nujno periodičen	Mera	Stopnja	Vrednosti	Vrednosti	Datumi	Datumi
+XOR		Vrne TRUE, če liho število argumentov vrne TRUE.	Logična vrednost	Logična vrednost 1, logična vrednost 2, ... so pogoji, ki jih je treba preizkusiti in vrnejo TRUE ali FALSE.
+YEAR		Vrne leto za datumsko vrednost kot celo število.	Število	Notranja številka datuma.
+YEARFRAC		Vrne število let (vključno z neceloštevilskim delom) med dvema datumoma	Začetni datum	Začetni datum	Končni datum	Končni datum	Osnova	Osnova predstavlja konvencijo štetja dni, ki jo bo upošteval izračun
+YIELD		Vrne donos za vrednostni papir, ki daje periodične obresti	Poravnava	Poravnava	Zapadlost	Zapadlost	Mera	Stopnja	Cena	Cena	Odkup	Odkupna vrednost	Frekvenca	Frekvenca	Osnova	Osnova
+YIELDDISC		Vrne letni donos za diskontirani vrednostni papir	Poravnava	Poravnava	Zapadlost	Zapadlost	Cena	Cena	Odkup	Odkupna vrednost	Osnova	Osnova
+YIELDMAT		Vrne letni donos za vrednostni papir, ki prinese obresti ob zapadlosti	Poravnava	Poravnava	Zapadlost	Zapadlost	Izdaja	Datum izdaje	Mera	Stopnja	Cena	Cena	Osnova	Osnova
+ZTEST		Izračuna verjetnost opazovanja z-statistike, večje od tiste, katere izračun temelji na vzorcu.	Podatki	Dani vzorec, izveden iz normalno porazdeljene populacije.	mi	Znana srednja vrednost populacije.		Znan standardni odklon celotne populacije. Če tega argumenta ni, bo uporabljen standardni odklon danega vzorca.

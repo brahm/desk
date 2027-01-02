@@ -1,0 +1,317 @@
+ABS		Nilai mutlak suatu bilangan.	Bilangan	Bilangan yang dicari nilai mutlaknya.
+ACCRINT		Menghitung akumulasi bunga untuk surat berharga/efek yang membayar bunga periodik	Terbit	Tanggal penerbitan surat berharga	Suku bunga pertama	Tanggal suku bunga pertama saham	Pembayaran	Pembayaran	Tingkat	Suku bunga		Nilai nominal	Frekuensi	Frekuensi		Basis
+ACCRINTM		Menghitung akumulasi bunga untuk surat berharga/efek yang membayar bunga saat jatuh tempo	Terbit	Tanggal terbit	Pembayaran	Pembayaran	Tingkat	Suku bunga		Nilai nominal		Basis
+ACOS		Menghitung nilai arc cosinus.	Bilangan	Nilai antara -1 dan 1 yang akan dihitung nilai arc cosinusnya.
+ACOSH		Menghitung nilai invers hiperbolik cosinus.	Bilangan	Suatu nilai lebih dari atau sama dengan 1 yang akan dihasilkan nilai cosinus hiperbolik inverse atasnya.
+ACOT		Menghasilkan invers dari kotangen bilangan.	Bilangan	Bilangan yang akan dihitung invers cotangennya.
+ACOTH		Menghasilkan nilai invers hiperbolik cotangen dari sebuah bilangan.	Bilangan	Nilai kurang dari -1 atau lebih dari 1 yang akan dihitung nilai invers hiperbolik cotangennya.
+ADDRESS		Menghasilkan rujukan ke sel sebagai teks.	Baris	Nilai baris dari sel.	Kolom	Nilai kolom dari sel.		Menentukan apakah rujukan absolut atau relatif.		Gaya rujukan: 0 atau FALSE berarti gaya R1C1, nilai lain atau diabaikan berarti gaya A1.	Lembar	Nama lembar sebar dari rujukan sel.
+AND		Menghasilkan TRUE apabila semua argumen adalah TRUE.	Nilai logikal	Nilai logikal 1, nilai logikal 2;... adalah syarat 1 hingga 30 yang akan diuji dan masing-masing menghasilkan BENAR atau SALAH.
+AREAS		Menghasilkan banyaknya rentang satuan yang dimiliki suatu rentang (jamak).	Rujukan	Rujukan ke rentang (jamak).
+ASIN		Menghitung nilai arc sinus.	Bilangan	Nilai antara -1 dan 1 yang akan dihitung nilai arc sinusnya.
+ASINH		Menghasilkan nilai invers hiperbolik sinus.	Bilangan	Bilangan yang akan dicari nilai invers hiperbolik sinusnya.
+ATAN		Menghasilkan nilai arc tangen dari sebuah bilangan.	Bilangan	Bilangan yang akan dihitung arc tangennya.
+ATAN2		Menghasilkan nilai arc tangen suatu koordinat.	Bilangan X	Nilai koordinat x.	Bilangan Y	Nilai koordinat Y.
+ATANH		Menghasilkan nilai invers hiperbolik tangen dari sebuah bilangan.	Bilangan	Nilai antara -1 dan 1 yang akan dihitung invers hiperbolik tangennya.
+AVEDEV		Menghasilkan rerata simpangan mutlak sebuah sampel dari nilai rerata.	Bilangan	Bilangan 1, bilangan 2;...adalah argumen numerik yang mewakili sampel.
+AVERAGE		Menghasilkan rerata suatu sampel.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang mewakili sampel populasi.
+AVERAGEA		Menghasilkan rerata untuk sampel. Teks dihitung sama dengan nol.	Nilai	Nilai 1; nilai 2; ... adalah argumen yang mewakili sampel yang diambil dari populasi.
+AVERAGEIF		Merata-ratakan peubah yang memenuhi syarat.	Rentang	Rentang yang akan dievaluasi.	Kriteria	Kriteria yang akan diterapkan ke rentang.	Rata-rata rentang	Rentang yang nilai-nilainya akan direratakan.
+AVERAGEIFS		Merata-ratakan nilai dari sel-sel yang memenuhi kriteria jamak dalam rentang jamak.	Rata-rata rentang	Rentang yang nilai-nilainya akan direratakan.	Rentang	Rentang 1, rentang 2, ... adalah rentang yang akan dievaluasi oleh kriteria yang diberikan.	Kriteria	Kriteria 1, kriteria 2, ... adalah kriteria yang akan diterapkan ke rentang yang diberikan.
+BASETONUM		Ubah teks angka berbasis menjadi bilangan bulat positif sesuai basis yang diinginkan.	Teks	Teks yang ingin diubah.	Akar	Basis bilangan untuk konversi, antara 2 - 36.
+BESSELJ		Menghitung fungsi Bessel Jn(x)		Nilai yang akan dievaluasi oleh fungsi		Pangkat fungsi Bessel
+BESSELY		Menghitung fungsi Bessel Yn(x)		Nilai yang akan dievaluasi oleh fungsi		Pangkat fungsi Bessel
+BETADIST		Nilai distribusi beta.	Angka	Nilai akan dihitung distribusi gammanya.	Alfa	Parameter alfa dari distribusi gamma.		Parameter beta dari distribusi gamma.	Awal	Nilai awal interval distribusi.	Akhir	Nilai akhir interval distribusi.
+BETAINV		Nilai invers distribusi beta.	Angka	Nilai probabilitas yang akan dihitung invers distribusi betanya.	Alfa	Parameter alfa dari distribusi gamma.		Parameter beta dari distribusi gamma.	Awal	Nilai awal interval distribusi.	Akhir	Nilai akhir interval distribusi.
+BIN2DEC		Mengonversi bilangan biner ke bilangan desimal	Bilangan	Bilangan biner yang akan dikonversi (sebagai teks)
+BIN2HEX		Mengonversi bilangan biner ke bilangan heksadesimal	Bilangan	Bilangan biner yang akan dikonversi (sebagai teks)	Tempat	Banyaknya digit
+BIN2OCT		Mengonversi bilangan biner ke bilangan oktal (basis delapan)	Bilangan	Bilangan biner yang akan dikonversi (sebagai teks)	Tempat	Jumlah digit
+BINOMDIST		Nilai distribusi binomial.		Banyaknya sukses pada sederet pengujian.	Uji coba	Jumlah total pengujian.		Probabilitas sukses sebuah pengujian.		Kumulasi. C=0 menghitung probabilitas individual, C=1 probabilitas kumulasi.
+BITAND			Bilangan1	Bilangan bulat positif kurang dari 2^48.	Bilangan2	Bilangan bulat positif kurang dari 2^48.
+BITLSHIFT		Bitiwse shift kiri dari suatu bilangan bulat.	Bilangan	Nilai yang akan digeser. Bilangan bulat positif kurang dari 2^48.	Geser	Cacah bulat bit penggeseran nilai.
+BITOR			Bilangan1	Bilangan bulat positif kurang dari 2^48.	Bilangan2	Bilangan bulat positif kurang dari 2^48.
+BITRSHIFT		Bitwise shift kanan dari suatu nilai bilangan bulat.	Bilangan	Nilai yang akan digeser. Bilangan bulat positif kurang dari 2^48.	Geser	Cacah bulat bit penggeseran nilai.
+BITXOR			Bilangan1	Bilangan bulat positif kurang dari 2^48.	Bilangan2	Bilangan bulat positif kurang dari 2^48.
+BONDDURATION		Menghitung durasi Macaulay tahunan dari efek dengan pembayaran bunga periodik	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Kupon	Nilai kupon	Keuntungan	Hasil atau keuntungan	Frekuensi	Frekuensi		Basis
+BONDMDURATION		Menghitung durasi Macaulay modifikasi untuk efek dengan asumsi nilai tiap 100 unit mata uang.	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Kupon	Nilai kupon	Keuntungan	Hasil atau keuntungan	Frekuensi	Frekuensi		Basis
+CEILING		Membulatkan bilangan ke atas menuju kelipatan signifikan terdekat.	Bilangan	Bilangan yang akan dibulatkan.	Signifikan	Bila diberikan ke bilangan yang nilai kelipatannya dibulatkan, jika tidak -1 atau 1 bergantung kepada tanda bilangan.
+CHAR		Konversi bilangan ke karakter atau huruf.	Angka	Nilai kode karakter.
+CHIDIST		Menghasilkan probabilitas sisi kanan dari distribusi chi-square.	Bilangan	Bilangan yang akan dihitung nilai distribusi chi-nya.	Derajat kebebasan	Derajat kebebasan distribusi chi kuadrat.
+CHIINV		Nilai dari inverse CHIDIST(x; DerajatKebebasan).	Angka	Nilai probabilitas yang akan dihitung invers distribusi chi-nya.	Derajat kebebasan	Derajat kebebasan distribusi chi kuadrat.
+CHITEST		Menghasilkan uji kebebasan chi kuadrat.		Larik data yang diamati.		Larik data yang diharapkan.
+CHOOSE		Memilih suatu nilai dari sutu senarai berisi maks 30 argumen.	Indeks	Indeks dari nilai (1..30) yang dipilih.	Nilai	Nilai 1, Nilai 2, ... . Senarai argumen yang akan dipilih salah satunya.
+CHOOSECOLS		Mengembalikan kolom yang ditentukan dari suatu larik.	Larik	Larik yang berisi kolom yang akan dikembalikan dalam larik baru.	Kolom	Kolom 1, Kolom 2,... Daftar nomor kolom yang akan dikembalikan.
+CHOOSEROWS		Mengembalikan baris yang ditentukan dari suatu larik.	Larik	Larik yang berisi baris yang akan dikembalikan dalam larik baru.	Baris	Baris 1, Baris 2,... Daftar nomor baris yang akan dikembalikan.
+CLEAN		Buang semua karakter noncetak dari teks.	Teks	Karakter noncetak akan dibuang dari teks ini.
+CODE		Menghasilkan kode numerik untuk huruf pertama sebuah string.	Teks	Teks yang akan ditentukan kode numerik huruf pertamanya.
+COLUMN		Menghasilkan nomor kolom internal suatu rujukan.	Rujukan	Rujukan ke sel atau ke rentang.
+COLUMNS		Menghasilkan jumlah kolom dalam larik atau rujukan.	Larik	Larik (rujukan) yang akan dihitung jumlah kolomnya.
+COMBIN		Mengembalikan jumlah kombinasi elemen yang tidak mengandung perulangan.	Angka 1	Jumlah total elemen.	Angka 2	Banyaknya elemen yang dipilih.
+COMBINA		Menghitung jumlah kombinasi elemen termasuk perulangannya.	Angka 1	Jumlah total elemen.	Angka 2	Banyaknya elemen yang dipilih.
+CONCAT		Mengkombinasikan beberapa butir teks menjadi satu, menerima rentang sel sebagai argumen.	Teks	Rentang teks dan/atau sel yang akan disambung.
+CONCATENATE		Gabung beberapa teks menjadi satu.	Teks	Teks yang akan digabung.
+CONFIDENCE		Menghasilkan interval kepercayaan (1-alfa) untuk distribusi normal.	Alfa	Tingkat interval kepercayaan.		Standar deviasi dari populasi.	Ukuran	Ukuran populasi.
+CONVERT		Mengonversi bilangan dari satu sistem pengukuran ke pengukuran yang lain	Bilangan	Bilangan	Dari unit	Unit pengukuran bilangan	Ke unit	Unit pengukuran sebagai hasil
+CORREL		Menghasilkan koefisien korelasi.		Larik rekaman pertama.		Larik rekaman kedua.
+COS		Menghasilkan nilai cosinus.	Bilangan	Nilai sudut dalam radian yang akan dihitung kosinusnya.
+COSH		Menghasilkan nilai hiperbolik cosinus dari sebuah bilangan.	Bilangan	Nilai yang akan dihitung hiperbolik cosinusnya.
+COT		Menghitung nilai cotangen.	Bilangan	Sudut dalam radian yang nilai kotangennya akan dihasilkan.
+COTH		Menghasilkan nilai hiperbolik cotangen dari sebuah bilangan.	Bilangan	Bilangan bukan 0 yang akan dihitung nilai hiperbolik cotangennya.
+COUNT		Mencacah banyaknya bilangan dalam senarai argumen.	Nilai	Nilai 1, nilai 2,... adalah argumen yang mengandung jenis data yang berbeda namun hanya bilangan saja yang dihitung.
+COUNTA		Mencacah banyaknya nilai dalam senarai argumen.	Nilai	Nilai 1, nilai 2, ... adalah argumen yang mewakili nilai yang akan dihitung.
+COUNTBLANK		Mencacah sel kosong pada suatu rentang.	Rentang	Rentang yang jumlah sel kosongnya akan dihitung.
+COUNTIF		Mencacah banyaknya peubah yang memenuhi syarat.	Rentang	Rentang sel yang akan dievaluasi oleh kriteria yang diberikan.	Kriteria	Kriteria yang akan diterapkan ke rentang.
+COUNTIFS		Hitung sel yang memenuhi kriteria jamak dalam rentang jamak.	Rentang	Rentang 1, rentang 2, ... adalah rentang yang akan dievaluasi oleh kriteria yang diberikan.	Kriteria	Kriteria 1, kriteria 2, ... adalah kriteria yang akan diterapkan ke rentang yang diberikan.
+COUPDAYBS		Menghitung jumlah hari dari awal periode kupon hingga tanggal pembayaran	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Frekuensi	Frekuensi		Basis
+COUPDAYS		Menghitung jumlah hari dalam periode kupon yang mengandung tanggal pembayaran	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Frekuensi	Frekuensi		Basis
+COUPDAYSNC		Menghitung jumlah hari dari tanggal pembayaran ke tanggal kupon berikutnya	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Frekuensi	Frekuensi		Basis
+COUPNUM		Menghitung jumlah kupon yang harus dibayar antara suatu tanggal pembayaran dan jatuh tempo	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Frekuensi	Frekuensi		Basis
+COVAR		Menghitung kovariansi populasi.		Larik rekaman pertama.		Larik rekaman kedua.
+CRITBINOM		Menghasilkan nilai terkecil di mana distribusi binomial kumulatif lebih dari atau sama dengan suatu nilai kriteria.	Uji coba	Jumlah total pengujian.		Probabilitas sukses sebuah pengujian.	Alfa	Probabilitas batas yang dicapai atau dilampaui.
+CSC		Hasilkan kosekan dari suatu sudut. CSC(x)=1/SIN(x)	Sudut	Nilai sudut dalam radian yang akan dihitung kosekannya.
+CSCH		Hasilkan kosekan hiperbolik dari suatu sudut hiperbolik. CSCH(x)=1/SINH(x)	Sudut	Sudut hiperbolik dalam radion yang akan dihitung kosekan hiperboliknya.
+CUMIPMT		Modal Kumulatif. Menghitung nilai total dari pengembalian dalam suatu periode untuk investasi dengan suku bunga tetap.	Suku bunga	Suku bunga suatu periode.		Periode pembayaran. Total jumlah periode selama anuitas (pensiun) dibayarkan.		Nilai sekarang. Nilai saat ini atau besarnya anuitas disetarakan nilai saat ini.		Perioda awal. Perioda pertama yang akan diperhitungkan. S = 1 menyatakan periode paling pertama.		End period. Periode terakhir yang diperhitungkan.	Jenis	Jenis = 1 berarti jatuh tempo di awal periode, = 0 di akhir periode.
+CUMPRINC		Modal kumulatif. Menghitung nilai total dari pengembalian dalam suatu periode untuk investasi dengan suku bunga tetap.	Suku bunga	Suku bunga suatu periode.		Periode pembayaran. Total jumlah periode selama anuitas (pensiun) dibayarkan.		Nilai sekarang. Nilai saat ini atau besarnya anuitas disetarakan nilai saat ini.		Perioda awal. Perioda pertama yang akan diperhitungkan. S = 1 menyatakan periode paling pertama.		End period. Periode terakhir yang diperhitungkan.	Jenis	Jenis = 1 berarti jatuh tempo di awal periode, = 0 di akhir periode.
+DATE		Menentukan bilangan internal dari tanggal yang dipilih.	Tahun	Bilangan bulat antara 1583 dan 9956 atau antara 0 dan 99 (19xx atau 20xx tergantung pilihan yang dipilih).	Bulan	Bilangan bulat antara 1 dan 12 yang mewakili bulan.	Hari	Bilangan bulat antara 1 dan 31 yang mewakili tanggal.
+DATEDIF		Menghasilkan banyaknya hari, bulan, atau tahun penuh antara 'start date' (tanggal awal) dan 'end date' (tanggal akhir).	Tanggal awal	Tanggal awal.	Tanggal akhir	Tanggal akhir.	Selang
+DATEVALUE		Menghitung bilangan internal dari sebuah teks yang diduga berformat tanggal.	Teks	Teks dalam tanda petik yang menghasilkan tanggal dalam format tanggal %PRODUCTNAME.
+DAY		Mengemablikan tanggal urut dalam bulan sebagai integer (1-31) dalam relasinya pada nilai tanggal.	Bilangan	Bilangan internal untuk tanggal itu.
+DAYS		Menghitung selisih hari dari dua tanggal.	Tanggal 2	Tanggal akhir untuk menghitung selisih haris.	Tanggal 1	Tanggal mulai untuk menghitung selisih hari.
+DAYS360		Hitung jumlah hari antara dua tanggal berdasar 1 tahun 360 hari.	Tanggal 1	Tanggal mulai untuk menghitung selisih hari.	Tanggal 2	Tanggal akhir untuk menghitung selisih haris.	Jenis	Metode untuk menyatakan selisih: Jenis = 0 menunjukkan metode AS (NASD), Jenis = 1 menunjukkan metode Eropa.
+DB		Menghasilkan depresiasi riel suatu aset untuk periode tertentu menggunakan metode fixed-declining balance.	Biaya	Biaya akuisisi. Biaya awal aset.	Penyelamatan	Salvage: Nilai tersisa dari aset di akhir masa hidupnya.	Masa hidup	Masa hidup. Jumlah periode selama aset dapat digunakan.	Periode	Periode. Periode depresiasi yang akan dihitung. Satuan waktunya harus sama dengan satuan waktu untuk masa hidup.	Bulan	Bulan: Jumlah bulan pada tahun pertama depresiasi.
+DDB		Menghitung depresiasi suatu aset untuk periode tertentu menggunakan metode double-declining balance atau declining balance factor.	Biaya	Biaya akuisisi. Biaya awal aset.	Penyelamatan	Salvage: Nilai tersisa dari aset di akhir masa hidupnya.	Masa hidup	Masa hidup. Jumlah periode selama aset dapat digunakan.	Periode	Periode. Periode depresiasi dengan satuan waktu yang sama dengan masa hidup rata-rata.	Faktor	Faktor. Faktor penurunan balans. F = 2 berarti double declining balance factor
+DEC2BIN		Mengonversi bilangan desimal ke bilangan biner	Bilangan	Integer desimal yang akan dikonversi	Tempat	Jumlah digit
+DEC2HEX		Mengonversi bilangan desimal ke bilangan heksadesimal	Bilangan	Integer desimal yang akan dikonversi	Tempat	Jumlah digit
+DEC2OCT		Mengonversi bilangan desimal ke bilangan oktal	Bilangan	Bilangan desimal	Tempat	Jumlah digit
+DEGREES		Mengubah nilai radian ke derajat	Bilangan	Sudut dalam radian
+DELTA		Memeriksa apakah dua nilai tersebut sama	Angka 1	Angka pertama	Angka 2	Angka kedua
+DEVSQ		Menghasilkan jumlah kuadrat deviasi dari nilai rerata sampel	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang menggambarkan sampel.
+DISC		Menghitung suku bunga diskon sebuah efek	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Harga	Harga	Penebusan	Nilai tebusan		Basis
+DOLLAR		Konversi bilangan ke teks dalam format uang.	Nilai	Nilai adalah suatu bilangan, rujukan ke sel yang mengandung bilangan, atau rumus yang menghasilkan bilangan.	Desimal	Tempat desimal, yaitu jumlah angka di belakang koma desimal.
+DROP		Mengecualikan sejumlah baris atau kolom bersebelahan tertentu dari awal atau akhir suatu larik.	Larik	Larik sumber pengisian baris atau kolom.	Baris	Cacah baris yang akan diisikan. Suatu nilai negatif mengisikan dari akhir larik.	Kolom	Cacah kolom yang akan diisikan. Suatu nilai negatif mengisi dari akhir larik.
+EDATE		Menghasilkan nomor seri dari tanggal yaitu angka bulan sebelum atau sesudah tanggal mulai	Tanggal mulai	Tanggal mulai	Bulan	Jumlah bulan sebelum atau sesudah tanggal mulai
+EFFECT		Menghitung suku bunga netto tahunan untuk suku bunga nominal tertentu.		Suku Bunga Nominal		Periode. Banyaknya pembayaran bunga per tahun.
+EOMONTH		Menghasilkan nomor seri dari hari terakhir pada bulan yang hadir sejumlah bulan sebelum atau sesudah tanggal mulai	Tanggal mulai	Tanggal mulai	Bulan	Jumlah bulan sebelum atau sesudah tanggal mulai
+ERF		Menghitung fungsi galat	Batas bawah	Batas bawah untuk integrasi	Batas atas	Batas atas untuk integrasi
+ERFC		Menghitung fungsi galat komplementer	Batas bawah	Batas bawah untuk integrasi
+EVEN		Membulatkan bilangan positif ke atas dan bilangan negatif ke bawah.	Bilangan	Bilangan yang akan dibulatkan.
+EXACT		Menentukan apakah dua teks itu identik (sama).	Teks 1	Teks pertama yang akan dibandingkan.
+EXP		Menghitung pangkat bilangan e.	Bilangan	Nilai pangkat.
+EXPAND		Memperluas atau mengganjal larik ke dimensi baris dan kolom yang ditentukan.	Larik	Larik yang akan diperluas.	Baris	Cacah baris dalam larik yang diperluas. Jika tidak ada, baris tidak akan diperluas.	Kolom	Cacah kolom dalam larik yang diperluas. Jika tidak ada, kolom tidak akan diperluas.	Ganjal dengan	Nilai yang akan diganjal. Nilai bakunya adalah #N/A.
+EXPONDIST		Nilai distribusi eksponensial.	Bilangan	Bilangan yang akan dihitung distribusi eksponensialnya.		Parameter distribusi eksponensial.		Kumulasi. C=0 menghitung fungsi densitas, C=1 distribusi.
+FACT		Menghitung nilai faktorial suatu bilangan.	Bilangan	Bilangan yang akan dihitung faktorialnya.
+FACTDOUBLE		Menghitung nilai faktorial ganda dari Bilangan	Bilangan	Bilangan
+FALSE		Menentukan nilai logikal sebagai FALSE.
+FDIST		Nilai distribusi probabilitas F.	Bilangan	Bilangan yang akan dihitung distribusi F-nya.	Derajat kebebasan 1	Derajat kebebasan pembilang distribusi F.	Derajat kebebasan 2	Derajat kebebasan penyebut distribusi F.
+FILTER		Menapis larik berdasarkan larik Boolean (Benar/Salah).	Rentang	Larik atau rentang yang akan ditapis.	Sertakan	Larik Boolean yang tingginya atau lebarnya sama dengan larik.	Hasil jika kosong	Nilai yang akan dihasilkan jika semua nilai di dalam larik yang disertakan kosong (penapis tidak menghasilkan apa pun).
+FIND		Mencari subteks di dalam teks (besar kecil huruf diperhatikan).	Cari teks	Subteks yang ingin ditemukan.	Teks	Teks yang ditelusuri.	Posisi	Posisi teks di mana penelusuran berawal.
+FINV		Nilai invers distribusi F.	Angka	Nilai probabilitas yang akan dihitung invers distribusi F-nya.	Derajat kebebasan 1	Derajat kebebasan pembilang distribusi F.	Derajat kebebasan 2	Derajat kebebasan penyebut distribusi F.
+FISHER		Menghasilkan transformasi Fisher.	Bilangan	Bilangan yang akan ditransformasi (antara -1 dan 1)
+FISHERINV		Menghasilkan invers transformasi Fisher.	Bilangan	Bilangan yang akan ditransformasi invers.
+FIXED		Ganti format bilangan agar mempunyai tempat desimal yang tetap dan titik pemisah ribuan.	Angka	Bilangan yang akan diganti formatnya.	Desimal	Tempat desimal. Jumlah tempat desimal tetap yang akan ditayangkan. Nilai baku 2.	Tanpa pemisah ribuan	Pemisah ribuan. Bila 0 atau diabaikan maka pemisah kelompok lokal dipakai, bila tidak maka pemisah diredam.
+FLOOR		Membulatkan bilangan ke bawah menuju kelipatan signifikan terdekat.	Bilangan	Bilangan yang akan dibulatkan.	Signifikan	Bilangan yang nilai kelipatannya akan dibulatkan ke bawah.
+FORECAST		Menghasilkan satu nilai pada garis regresi.	Nilai	Nilai X yang akan dicari nilai Y yang bersesuaian pada garis regresi.		Larik data Y.		Larik data X.
+FORMULATEXT		Menghasilkan rumus jika sel berisi rumus.	Rujukan	Sel berisi rumus.
+FREQUENCY		Menghasilkan distribusi frekuensi sebagai larik vertikal.		Larik yang berisi data.	Kelas	Larik untuk membentuk kelas.
+FV		Future value. Menghasilkan nilai FV suatu investasi berdasarkan pembayaran rutin dan suku bunga tetap.	Suku bunga	Suku bunga suatu periode.		Periode pembayaran. Total jumlah periode selama anuitas (pensiun) dibayarkan.		Pembayaran rutin. Nilai konstan anuitas yang dibayarkan tiap periode.		Nilai sekarang. Nilai berjalan dari serangkaian pembayaran	Jenis	Jenis = 1 berarti jatuh tempo di awal periode, = 0 di akhir periode.
+GAMMA		Menghasilkan logaritma natural dari fungsi Gama.	Bilangan	Bilangan yang akan dihitung distribusi gamanya.
+GAMMADIST		Menghasilkan nilai dari probabilitas fungsi densitas atau fungsi distribusi kumulatif untuk distribusi Gamma.	Bilangan	Bilangan yang akan dihitung distribusi gammanya.	Alfa	Parameter Alfa dari distribusi Gama.		Parameter Beta dari distribusi Gama.	Kumulatif	0 atau FALSE mengkalkulasi probabilitas dari fungsi densitas. Nilai lain atau TRUE atau diabaikan akan menghitung fungsi distribusi kumulatif.
+GAMMAINV		Nilai invers distribusi gamma.	Bilangan	Nilai probabilitas yang akan dihitung invers distribusi gammanya.	Alfa	Parameter Alfa dari distribusi Gama.		Parameter Beta dari distribusi Gama.
+GAMMALN		Menghasilkan logaritma natural dari fungsi gamma.	Bilangan	Perhitungan logaritma natural dari fungsi gamma dilakukan terhadap nilai ini.
+GCD		Faktor persekutuan terbesar		Integer 1, integer 2, ... adalah bilangan bulat yang akan dihitung faktor persekutuan terbesarnya.
+GEOMEAN		Menghasilkan rerata geometrik suatu sampel.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang menggambarkan sampel.
+GESTEP		Uji apakah suatu bilangan lebih besar dari ambang batas	Bilangan	Nilai yang akan diuji terhadap langkah	Langkah	Nilai ambang
+HARMEAN		Menghasilkan rerata harmonik suatu sampel.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang menggambarkan sampel.
+HEX2BIN		Mengonversi bilangan heksadesimal ke bilangan biner	Bilangan	Bilangan heksadesimal yang akan dikonversi (sebagai teks)	Tempat	Jumlah digit
+HEX2DEC		Mengonversi bilangan heksadesimal ke bilangan desimal	Bilangan	Bilangan heksadesimal yang akan dikonversi (sebagai teks)
+HEX2OCT		Mengonversi bilangan heksadesimal ke bilangan oktal	Bilangan	Bilangan heksadesimal yang akan dikonversi (sebagai teks)	Tempat	Jumlah digit
+HLOOKUP		Pencarian horizontal dan rujukan ke sel yang terletak di bawahnya.	Kriteria pencarian	Nilai yang akan dicari pada baris pertama.	Larik	Larik atau rentang untuk rujukan.	Indeks	Indeks baris pada larik.	Pencarian rentang terurut	Jika nilainya TRUE atau tidak diberikan, baris pencarian dari larik mewakili suatu rangkaian rentang, dan mesti diurutkan secara naik.
+HOUR		Menentukan bilangan sekuensial untuk angka jam dalam sehari (0-23).	Bilangan	Nilai waktu internal
+HSTACK		Memperluas larik secara horizontal untuk membuat larik yang lebih besar.	Larik	Larik pertama yang akan ditambahkan.
+HYPERLINK		Membangun Suatu Hipertaut.		URL yang dapat diklik.	Teks sel	Teks sel yang akan ditzyangkan.
+IF		Menentukan jenis pengujian logikal.	Pengujian	Bilangan atau ekspresi yang bisa bernilai TRUE atau FALSE.	Nilai setelah	Hasil fungsi jika pengujian logikan menghasilkan nilai TRUE.	Nilai lain	Hasil fungsi jika pengujian logikan menghasilkan nilai FALSE.
+IFERROR		Nilai kembalian bila bukan nilai galat, selain itu alternatif.	Nilai	Nilai yang akan dikonversi.	Nilai alternatif	Alternatif untuk dihasilkan, bila nilainya merupakan nilai galat.
+IFS		Memeriksa 1 syarat atau lebih dan menghasilkan suatu nilai yang berhubungan dengan syarat pertama yang benar.	Pengujian	Sebarang nilai atau ekspresi yang bisa bernilai TRUE atau FALSE.	Hasil	Hasil fungsi jika pengujian mengembalikan nilai TRUE.
+INDEX		Menghasilkan rujukan ke sel dari rentang yang sudah ditentukan.	Rujukan	Rujukan ke rentang (jamak).	Baris	Bari dalam rentang.	Kolom	Kolom dalam rentang.	Rentang	Indeks sub-rentang jika dirujuk ke rentang jamak.
+INDIRECT		Menghasilkan isi suatu sel yang dirujuk dalam bentuk teks.	Rujukan			Gaya rujukan: 0 atau FALSE berarti gaya R1C1, nilai lain atau diabaikan berarti gaya A1.
+INT		Membulatkan bilangan ke bawah.	Bilangan	Bilangan yang akan dibulatkan.
+INTERCEPT		Menghasilkan titik potong garis regresi linier dengan sumbu Y.		Larik data Y.		Larik data X.
+INTRATE		saham yang diinvestasikan	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Investasi	Investasi	Penebusan	Nilai tebusan		Basis
+IPMT		Suku bunga gabungan (compounded). Menghitung pembayaran bunga atas dasar investasi dengan pembayaran regulaer dan suku bunga konstan untuk periode tertentu.	Suku bunga	Suku bunga suatu periode.	Periode	Periode. Yaitu periode di mana suku bunga komposit harus dihitung. P=1 berarti periode pertama, P=NPER berarti periode terakhir.		Periode pembayaran. Total jumlah periode selama anuitas (pensiun) dibayarkan.		Nilai sekarang. Nilai berjalan dari serangkaian pembayaran		Nilai mendatang. Nilai (akhir) yang akan dicapai setelah pembayaran terakhir.	Jenis	Jenis = 1 berarti jatuh tempo di awal periode, = 0 di akhir periode.
+IRR		Menghasilkan suku bunga aktuarial dari suatu investasi tidak termasuk biaya atau laba.	Nilai	Larik atau rujukan ke sel yang isinya terkait dengan pembayaran.	Tebak	Estimasi. Nilai perkiraan tingkat pengembalian yang akan dipakai pada perhitungan iteratif.
+ISBLANK		Menghasilkan BENAR jike nilai menunjuk ke sel kosong.	Nilai	Nilai yang akan diuji.
+ISERROR		Menghasilkan BENAR jika nilainya merupakan galat.	Nilai	Nilai yang akan diuji.
+ISEVEN		Menghasilkan TRUE jika nilai yang dipotong menjadi bilangan bulat adalah genap.	Nilai	Nilai yang akan diuji.
+ISNUMBER		Menghasilkan BENAR jika nilai berupa bilangan.	Nilai	Nilai yang akan diuji.
+ISODD		Mengembalikan TRUE jika nilai yang dipotong menjadi bilangan bulat adalah ganjil.	Nilai	Nilai yang akan diuji.
+ISOWEEKNUM		Menghitung pekan kalender ISO 8601 untuk tanggal yang diberikan.	Bilangan	Bilangan internal tanggal.
+ISPMT		Menghasilkan banyaknya bunga untuk tingkat amortisasi konstan.	Suku bunga	Suku bunga untuk tingkat amortisasi tunggal.	Periode	Jumlah periode amortisasi untuk perhitungan bunga.	Periode total	Jumlah total periode amortisasi.	Investasi	Jumlah investasi.
+ISTEXT		Menghasilkan BENAR jika isinya berupa teks.	Nilai	Nilai yang akan diuji.
+LARGE		Menghasilkan nilai terbesar ke-k dari suatu sampel.		Larik data dalam sampel.	Pangkat c	Nilai ranking.
+LCM		Kelipatan persekutuan terkecil		Integer 1, integer 2, ... adalah bilangan bulat yang akan dihitung kelipatan persekutuan terkecilnya.
+LEFT		Menghasilkan satu atau beberapa huruf pertama teks.	Teks	Teks yang dicari huruf pertamanya.	Angka	Jumlah huruf pertama yang ingin diketahui.
+LEN		Menghitung panjang teks (yaitu jumlah hurufnya).	Teks	Teks yang akan dihitung hurufnya.
+LET		Fungsi LET memberikan nama pada hasil perhitungan. Hal ini memungkinkan penyimpanan penghitungan perantara, nilai, atau nama definisi di dalam rumus. Nama-nama ini hanya berlaku dalam lingkup fungsi LET.	Nama 1	Nama pertama yang akan ditugaskan. Nama tersebut harus dimulai dengan huruf. Tidak boleh berupa keluaran rumus atau bertentangan dengan sintaks rentang.	Nilai nama	Nilai nama 1, Nilai nama 2,... Nilai atau penghitungan yang akan ditetapkan ke Nama.	Perhitungan atau Nama	Suatu perhitungan yang menggunakan semua nama dalam fungsi LET. Perhitungan ini harus menjadi argumen terakhir dalam fungsi LET. Atau suatu Nama kedua untuk ditugaskan ke nilai Nama kedua. Jika Nama kedua ditentukan, Nilai Nama 2 dan Perhitungan atau Nama 3 diperlukan.
+LINEST		Menghitung parameter regresi linier suatu larik.		Larik data Y.		Larik data X.	Jenis linier	Jika jenis = 0 linier akan dihitung melalui titik nol, maka selain itu adalah linier yang bergerak.	Status	Jika parameter = 0 makan hanya koefisien regresi yang dihitung, atau selain itu semua nilai dihitung.
+LN		Menghitung logaritma natural dari suatu bilangan.	Bilangan	Nilai lebih dari 0 yang akan diambil nilai logaritma naturalnya.
+LOG		Menghitung logaritma dengan basis tertentu.	Bilangan	Nilai lebih dari 0 yang akan diambil nilai logaritmanya.	Basis	Basis logaritma. Jika diabaikan, basis dianggap 10.
+LOG10		Menghitung logaritma berbasis 10 dari suatu bilangan.	Bilangan	Nilai lebih dari 0 yang akan diambil nilai logaritmanya.
+LOGINV		Nilai invers distribusi log-normal.	Angka	Nilai probabilitas yang akan dihitung distribusi lognormal-nya.	Rerata	Nilai mean. Nilai mean dari distribusi normal log.		Standar deviasi. Standar deviasi dari distribusi normal log.
+LOGNORMDIST		Nilai distribusi normal log.	Bilangan	Bilangan yang akan dihitung distribusi normal log-nya.	Rerata	Nilai mean dari distribusi normal log. Akan diset 0 apabila diabaikan.		Standar deviasi distribusi log normal. Akan diset 1 bila diabaikan.
+LOOKUP		Menentukan nilai di dalam vektor dengan membandingkan nilai di vektor lain.	Kriteria pencarian	Nilai yang digunakan untuk pembandingan.	Vektor pencarian	Vektor (baris atau kolom) tempat pencarian.	Vektor hasil	Vektor (baris atau kolom) asal nilai yang dicari.
+LOWER		Jadikan teks huruf kecil semua.	Teks	Teks yang akan diubah menjadi huruf kecil semua.
+MATCH		Menentukan posisi dalam larik setelah membandingkan nilai.	Kriteria pencarian	Nilai yang digunakan untuk pembandingan.	Cari larik	Larik (rentang) tempat pencarian dibuat.	Jenis	Jenis bisa menerima nilai 1 (kolom pertama larik naik), 0 (cocok persis atau wildcard atau cocok ekspresi reguler), atau -1 (kolom pertama larik turun) dan menentukan kriteria yang akan dipakai untuk keperluan perbandingan.
+MAX		Menghasilkan nilai maksimum suatu senarai argumen.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang mana bilangan terbesarnya akan ditentukan.
+MAXA		Menghasilkan nilai maksimum dalam senarai argumen. Teks diterjemahkan sama dengan nol.	Nilai	Nilai 1; nilai 2;... adalah argumen yang mana bilangan terbesarnya akan ditentukan.
+MAXIFS		Menghasilkan nilai maksimum dalam suatu rentang yang memenuhi kriteria jamak dalam rentang jamak.	Rentang maks	Rentang tempat asal maksimum akan ditentukan.	Rentang	Rentang 1, rentang 2, ... adalah rentang yang akan dievaluasi oleh kriteria yang diberikan.	Kriteria	Kriteria 1, kriteria 2, ... adalah kriteria yang akan diterapkan ke rentang yang diberikan.
+MDETERM		Menghasilkan nilai determinan larik.	Larik	Larik yang akan dihitung determinannya.
+MEDIAN		Menghasilkan median suatu sampel.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang menggambarkan sampel.
+MID		Menghasilkan subteks dalam teks.	Teks	Teks yang ditelusuri.	Awal	Posisi awal subteks yang ingin ditemukan.	Angka	Jumlah huruf subteks.
+MIN		Menghasilkan nilai minimum dalam senarai argumen.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang mana bilangan terkecilnya akan ditentukan.
+MINA		Menghasilkan nilai terkecil dalam senarai variabel. Teks dianggap nol.	Nilai	Nilai 1; nilai 2;... adalah argumen yang mana bilangan terkecilnya akan ditentukan.
+MINIFS		Menghasilkan nilai minimum dalam suatu rentang yang memenuhi kriteria jamak dalam rentang jamak.	Rentang min	Rentang tempat asal minimum akan ditentukan.	Rentang	Rentang 1, rentang 2, ... adalah rentang yang akan dievaluasi oleh kriteria yang diberikan.	Kriteria	Kriteria 1, kriteria 2, ... adalah kriteria yang akan diterapkan ke rentang yang diberikan.
+MINUTE		Menentukan bilangan sekuensial untuk angka menit dalam satu jam (0-59).	Bilangan	Nilai waktu internal.
+MINVERSE		Menghitung invers larik.	Larik	Larik yang akan diinvers.
+MIRR		Menghasilkan tingkat pengembalian internal yang dimodifikasi, untuk sejumlah investasi.	Nilai	Larik atau rujukan ke sel yang isinya terkait dengan pembayaran.	Investasi	Suku bunga investasi (nilai negatif dalam larik).	Suku reinvestasi	Suku bunga reinvestasi (nilai positif dalam larik).
+MMULT		Perkalian larik. Menghasilkan hasil kali dua larik.	Larik 1	Larik pertama yang akan dikalikan.	Larik 2	Larik kedua. Jumlah baris larik kedua harus sama dengan jumlah kolom larik pertama.
+MOD		Menghitung sisa pembagian.	Dividen	Bilangan yang dibagi.	Pembagi	Bilangan yang membagi.
+MODE		Menghasilkan nilai persekutuan terbesar dalam suatu sampel.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang menggambarkan sampel.
+MONTH		Menentukan bilangan sekuensial untuk angka bulan dalam setahun (1-12).	Bilangan	Bilangan internal tanggal.
+MROUND		Menghitung bilangan yang dibulatkan ke kelipatan tertentu	Bilangan	Bilangan yang akan dibulatkan	Kelipatan	Bilangan kelipatan sebagai target pembulatan
+MULTINOMIAL		Menghitung koefisien multinomial sebuah himpunan bilangan	Bilangan	Bilangan atau senarai bilangan yang akan dicari koefisien multinomialnya
+MUNIT		Menghasilkan matriks satuan dengan dimensi tertentu.	Dimensi	Ukuran larik satuan.
+NEGBINOMDIST		NIlai distribusi binomial negatif.		Jumlah kegagalan dalam rentang uji.		Jumlah sukses dalam deretan pengujian.		Probabilitas sukses sebuah pengujian.
+NETWORKDAYS		Menghasilkan cacah hari kerja antara dua tanggal memakai argumen untuk mengindikasikan hari akhir pekan dan hari libur.	Tanggal awal	Tanggal awal untuk perhitungan.	Tanggal akhir	Tanggal akhir untuk perhitungan.	Senarai tanggal	Set opsional dari satu tanggal atau lebih yang dianggap sebagai hari libur.
+NOMINAL		Menghitung suku bunga nominal tahunan sebagai suku bunga efektif.	Rate efektif	Suku bunga efektif		Periode. Banyaknya pembayaran bunga per tahun.
+NORMDIST		Nilai distribusi normal.	Bilangan	Bilangan yang akan dihitung distribusi normalnya.		Rerata. Rerata nilai distribusi normal.		Simpangan baku distribusi normal.		0 atau FALSE mengkalkulasi probabilitas dari fungsi densitas. Nilai lain atau TRUE atau diabaikan akan menghitung fungsi distribusi kumulatif.
+NORMINV		Nilai invers distribusi normal.	Angka	Nilai probabilitas yang akan dihitung invers distribusi normalnya.	Rerata	Rerata. Rerata nilai distribusi normal.		Simpangan baku distribusi normal.
+NORMSDIST		Nilai distribusi kumulatif normal standar.	Bilangan	Distribusi normal standar dihitung menggunakan nilai ini.
+NORMSINV		NIlai invers distribusi normal standar.	Angka	Nilai probabilitas yang akan dihitung nilai distribusi normal standarnya.
+NOT		Membalik nilai peubah bebas.	Nilai logikal	Ekspresi yang bisa bernilai TRUE atau FALSE.
+NOW		Mendapatkan nilai waktu komputer.
+NPER		Periode pembayaran. Menghitung jumlah periode pembayaran untuk investasi yang didasarkan pada pembayaran rutin dan suku bunga tetap.	Suku bunga	Suku bunga suatu periode.		Pembayaran rutin. Nilai konstan anuitas yang dibayarkan tiap periode.		Nilai sekarang. Nilai berjalan dari serangkaian pembayaran		Nilai mendatang. Nilai (akhir) yang akan dicapai setelah pembayaran terakhir.	Jenis	Jenis = 1 berarti jatuh tempo di awal periode, = 0 di akhir periode.
+NPV		Nilai netto sekarang. Menghitung nilai bersih saat ini dari suatu investasi yang berdasarkan sejumlah pembayaran periodik dan suku bunga diskon.	Suku bunga	Suku bunga diskon untuk satu periode.	Nilai	Nilai 1, nilai 2, ... adalah argumen yang mewakili pembayaran dan pendapatan.
+NUMTOBASE		Ubah bilangan bulat positif menjadi teks angka menggunakan sistem bilangan berbasis.	Angka	Bilangan yang diubah.	Akar	Basis bilangan untuk konversi, antara 2 - 36.	Panjang minimal	Jika teks angka lebih pendek dari ini, angka nol akan ditambahkan pada sebelah kiri teks.
+OCT2BIN		Konversi bilangan oktal ke bilangan biner	Bilangan	Bilangan oktal yang akan dikonversi (sebagai teks)	Tempat	Jumlah digit
+OCT2DEC		Mengonversi bilangan oktal ke bilangan desimal	Bilangan	Bilangan oktal yang akan dikonversi (sebagai teks)
+OCT2HEX		Mengonversi bilangan oktal ke bilangan heksadesimal	Bilangan	Bilangan oktal yang akan dikonversi (sebagai teks)	Tempat	Jumlah digit
+ODD		Membulatkan bilangan positif ke atas dan bilangan negatif ke bawah menuju bilangan ganjil terdekat.	Bilangan	Bilangan yang akan dibulatkan.
+OFFSET		Menghasilkan rujukan yang telah dipindah terkait dengan titik awal.	Rujukan	Rujukan (sel) yang menjadi basis perpindahan.	Baris	Jumlah baris yang dipindah, ke atas atau ke bawah.	Kolom	Jumlah kolom yang dipindah, ke kiri atau ke kanan.	Tinggi	Jumlah baris rujukan yang dipindah.	Lebar	Jumlah kolom rujukan yang dipindah.
+OR		Menghasilkan TRUE jika peubah bebas bernilai TRUE.	Nilai logikal	Nilai logikal 1, nilai logikal 2,... adalah syarat yang akan diuji dan menghasilkan BENAR atau SALAH.
+PEARSON		Menghasilkan koefisien korelasi momen produk Pearson.		Larik rekaman pertama.		Larik rekaman kedua.
+PERCENTILE		Menghasilkan persentil alfa dari suatu sampel.		Larik data dalam sampel.	Alfa	Nilai persentil antara 0 dan 1, inklusif.
+PERCENTRANK		Menghasilkan derajat persentase suatu nilai dalam sampel.		Larik data dalam sampel.	Nilai	Derajat persentase akan ditentukan terhadap nilai ini.	Signifikan	Banyaknya dijit signifikan bagi persentase yang dihasilkan: bila tak diisi, nilai 3 dipakai.
+PERMUT		Menghasilkan nilai jumlah permutasi untuk sejumlah elemen tanpa pengulangan.	Hitung 1	Jumlah total elemen.	Hitung 2	Bilangan yang dipilih di antara elemen.
+PERMUTATIONA		Menghasilkan jumlah permutasi untuk sejumlah objek (boleh ada pengulangan)	Hitung 1	Jumlah total elemen.	Hitung 2	Bilangan yang dipilih di antara elemen.
+PHI		Nilai distribusi fungsi untuk distribusi normal standar.	Angka	Distribusi normal standar dihitung menggunakan nilai ini.
+PI		Menghasilkan nilai bilangan Pi.
+PMT		Pembayaran reguler. Menghasilkan nilai pembayaran periodik anuitas, berdasarkan pembayaran reguler dan suku bunga periodik tetap.	Suku bunga	Suku bunga suatu periode.		Periode pembayaran. Total jumlah periode selama anuitas (pensiun) dibayarkan.		Nilai sekarang. Nilai berjalan dari serangkaian pembayaran		Nilai mendatang. Nilai (akhir) yang akan dicapai setelah pembayaran terakhir.	Jenis	Jenis = 1 berarti jatuh tempo di awal periode, = 0 di akhir periode.
+POISSON		Menghasilkan distribusi Poisson.	Bilangan	Bilangan yang akan dihitung distribusi Poissonnya.	Rerata	Rerata. Rerata nilai distribusi Poisson.	Kumulatif	0 atau FALSE mengkalkulasi probabilitas dari fungsi densitas. Nilai lain atau TRUE atau diabaikan akan menghitung fungsi distribusi kumulatif.
+POWER		Menghasilkan a^b, basis a dipangkatkan oleh b.	Basis	Basis dari perpangkatan a^b.	Eksponen	Eksponen b dari perpangkatan a^b.
+PPMT		Repayment. Menghitung jumlah pengembalian di suatu periode untuk investasi yang pembayarannya dilakukan secara reguler dengan suku bunga tetap.	Suku bunga	Suku bunga tiap periode.	Periode	Periode. Yaitu periode pengembalian yang akan dihitung. P = 1 berarti periode pertama, P = NPER berarti periode terakhir.		Periode pembayaran. Jumlah total periode selama anuitas (pensiun) dibayarkan.		Nilai sekarang. Nilai saat ini atau besarnya anuitas disetarakan nilai saat ini.		Nilai mendatang. Nilai (akhir) yang dicapai setelah pembayaran terakhir dilakukan.	Jenis	Jenis = 1 berarti jatuh tempo di awal periode, = 0 di akhir periode.
+PRICE		Menghitung harga tiap nominal 100 satuan mata uang dari efek yang membayar bunga periodik	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Tingkat	Suku bunga	Keuntungan	Hasil atau keuntungan	Penebusan	Nilai tebusan	Frekuensi	Frekuensi		Basis
+PRICEDISC		Menghitung harga tiap nominal 100 unit mata uang dari efek diskonto	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Diskon	Diskon	Penebusan	Nilai tebusan		Basis
+PRICEMAT		Menghitung harga tiap nominal 100 unit mata uang dari efek yang membayar bunga saat jatuh tempo	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Terbit	Tanggal terbit	Tingkat	Suku bunga	Keuntungan	Hasil atau keuntungan		Basis
+PROB		Menghasilkan probabilitas diskret suatu interval.		Larik data sampel.	Probabilitas	Larik probabilitas yang terkait.	Awal	Nilai awal interval yang akan dijumlahkan probabilitasnya.	Akhir	Nilai akhir interval yang akan dijumlahkan probabilitasnya.
+PRODUCT		Menghitung hasil kali.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen yang akan dikalikan dan dihasilkan hasilnya.
+PROPER		Jadikan kapital huruf pertama semua kata.	Teks	Pada teks ini, huruf pertama semua kata akan dijadikan huruf besar.
+PV		Present value. Menghitung nilai PV suatu investasi.	Suku bunga	Suku bunga periode tertentu.		Cara pembayaran. Jumlah total periode selama anuitas dibayar.		Pembayaran rutin. Nilai konstan anuitas yang dibayarkan tiap periode.		Future value. Nilai (final) yang dicapai setelah pembayaran terakhir.	Jenis	Jenis = 1 berarti jatuh tempo di awal periode, = 0 di akhir periode.
+QUARTILE		Menghasilkan kuartil suatu sampel.		Larik data dalam sampel.	Jenis	Jenis kuartil (0 = MIN, 1 = 25%, 2 = 50%, 3 = 75%, 4 = MAKS).
+QUOTIENT		Menghasilkan bagian bilangan bulat hasil bagi	Pembilang	Bilangan yang dibagi	Penyebut	Pembagi
+RADIANS		Mengubah nilai derajat ke radian	Bilangan	Sudut dalam derajat.
+RAND		Menghasilkan bilangan acak antara 0 dan 1.
+RANDARRAY		Menghasilkan larik angka acak antara dua nilai batas.	Baris-baris	Jumlah baris yang akan dihasilkan.	Kolom-kolom	Jumlah kolom yang akan dihasilkan		Batas bawah angka yang dihasilkan.	Maks	Batas atas angka yang dihasilkan.	Integer	Menghasilkan nilai integer (TRUE) atau desimal (FALSE).
+RANDBETWEEN		Mengembalikan suatu bilangan bulat acak antara nilai Bottom dan Top yang diberikan (keduanya termasuk dalam rentang)	Terbawah	Bilangan bulat terkecil yang dapat dikembalikan	Teratas	Bilangan bulat terbesar yang dapat dikembalikan
+RANK		Menghasilkan ranking suatu nilai dalam sampel.	Nilai	Ranking akan ditentukan terhadap nilai ini.		Larik data dalam sampel.	Jenis	Urutan barisan: 0 atau kosong berarti urut turun, selain 0 berarti urut naik.
+RATE		Menghitung suku bunga konstan dari suatu investasi dengan pembayaran reguler.		Periode pembayaran. Total jumlah periode selama anuitas (pensiun) dibayarkan.		Pembayaran rutin. Nilai konstan anuitas yang dibayarkan tiap periode.		Nilai sekarang. Nilai berjalan dari serangkaian pembayaran		Nilai mendatang. Nilai (akhir) yang akan dicapai setelah pembayaran terakhir.	Jenis	Jenis = 1 berarti jatuh tempo di awal periode, = 0 di akhir periode.	Tebak	Tebakan. Estimasi suku bunga untuk perhitungan iteratif (berulang).
+RECEIVED		Menghitung nilai yang dibayarkan saat jatuh tempo untuk efek investasi penuh	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Investasi	Investasi	Diskon	Diskon		Basis
+REPLACE		Ganti sederet huruf di dalam suatu teks dengan subteks lain.	Teks	Teks yang akan dicari hurufnya untuk diganti.	Posisi	Posisi huruf di mana subteks akan disisipkan.	Panjang	Banyaknya huruf yang akan diganti.	Teks baru	Teks yang akan disisipkan.
+REPT		Buat duplikat teks beberapa kali.	Teks	Teks yang diduplikasi.	Angka	Berapa kali teks diduplikasi.
+RIGHT		Menghasilkan satu atau beberapa huruf terakhir teks.	Teks	Teks yang dicari huruf terakhirnya.	Angka	Jumlah huruf terkhir yang ingin diketahui.
+ROMAN		Konversi bilangan ke angka Romawi.	Bilangan	Bilangan yang akan dikonversi ke angka Romawi. Antara 0 - 3999	Modus	Semakin tinggi modus, semakin sederhana bentuk angka Romawi. Nilai antara 0 - 4.
+ROUND		Membulatkan bilangan hingga derajat ketelitian tertentu.	Angka	Bilangan yang akan dibulatkan.	Hitung	Banyaknya tempat desimal yang dipertahankan.
+ROUNDDOWN		Membulatkan bilangan ke bawah hingga derajat ketelitian tertentu.	Angka	Bilangan yang akan dibulatkan.	Hitung	Banyaknya tempat desimal yang akan dipertahankan.
+ROUNDUP		Membulatkan bilangan hingga derajat ketelitian tertentu.	Angka	Bilangan yang akan dibulatkan.	Hitung	Banyaknya tempat desimal yang dipertahankan.
+ROW		Menentukan nomor baris internal sebuah rujukan.	Rujukan	Rujukan ke sel atau ke rentang.
+ROWS		Menghasilkan jumlah baris dalam larik atau rujukan.	Larik	Larik (rujukan) yang akan dihitung jumlah barisnya.
+RSQ		Menghasilkan nilai terkecil di mana distribusi binomial kumulatif lebih dari atau sama dengan suatu nilai kriteria.		Larik data Y.		Larik data X.
+SEARCH		Mencari subteks di dalam teks (besar kecil huruf tidak penting).	Cari teks	Subteks yang ingin ditemukan.	Teks	Teks yang ditelusuri.	Posisi	Posisi teks di mana penelusuran berawal.
+SEC		Hasilkan sekan dari suatu sudut. SEC(x)=1/COS(x)	Sudut	Nilai sudut dalam radian yang akan dihitung sekannya.
+SECH		Hasilkan sekan hiperbolik dari suatu sudut hiperbolik. SECH(x)=1/COSH(x)	Sudut	Sudut hiperbolik dalam radian yang akan dihitung sekan hiperboliknya.
+SECOND		Menentukan bilangan sekuensial untuk angka waktu dalam satu menit (0-59).	Bilangan	Nilai waktu internal.
+SEQUENCE		Menghasilkan senarai nomor urut di dalam larik, seperti 1, 2, 3, 4.	Baris-baris	Jumlah baris yang akan dihasilkan.	Kolom-kolom	Jumlah kolom yang akan dihasilkan	Mulai	Nomor pertama dalam urutan.	Langkah	Jumlah kenaikan setiap nilai berikutnya di dalam larik.
+SERIESSUM		Menghitung jumlah deret pangkat		Variabel bebas dari deret pangkat		Nilai awal pangkat		Kenaikan/pertambahan pangkat untuk setiap suku deret	Koefisien	Himpunan koefisien pengali untuk setiap suku deret
+SIGN		Menghasilkan tanda bilangan dari sebuah bilangan.	Bilangan	Bilangan yang akan ditentukan tandanya.
+SIN		Menghasilkan nilai sinus.	Angka	Nilai sudut dalam radian yang akan dihitung sinusnya.
+SINH		Menghasilkan nilai hiperbolik sinus dari sebuah bilangan.	Angka	Nilai yang akan dihitung hiperbolik sinusnya.
+SLN		Menghitung depresiasi linier tiap periode.	Biaya	Biaya akuisisi. Biaya awal aset.	Penyelamatan	Salvage: Nilai tersisa dari aset di akhir masa hidupnya.	Masa hidup	Masa hidup. Jumlah periode selama aset dapat digunakan.
+SLOPE		Menghasilkan kemiringan garis regresi linier.		Larik data Y.		Larik data X.
+SMALL		Menghasilkan nilai terkecil ke-k dari suatu sampel.		Larik data dalam sampel.	Pangkat c	Nilai ranking.
+SORT		Mengurutkan konten rentang atau larik.	Rentang	Rentang, atau larik yang akan diurutkan.	Urutkan indeks	Angka yang menunjukkan baris atau kolom yang akan diurutkan.	Susunan pengurutan	Nomor yang menunjukkan urutan pengurutan yang diinginkan; 1 untuk urutan menaik (baku), -1 untuk urutan menurun.	Berdasarkan kolom	Nilai logika yang menunjukkan arah pengurutan yang diinginkan; FALSE untuk mengurutkan berdasarkan baris (baku), TRUE untuk mengurutkan berdasarkan kolom.
+SORTBY		Mengurutkan konten rentang atau larik berdasarkan nilai dalam rentang atau larik terkait.	Rentang urut	Larik atau rentang yang akan diurutkan.	Urutkan berdasarkan rentang	Rentang 1, rentang 2,... adalah larik-larik atau rentang-rentang yang akan diurutkan.	Susuan urutan	Susunan 1, susunan 2,... adalah susunan-susunan yang digunakan untuk pengurutan. 1 untuk naik, -1 untuk turun. Yang baku adalah menaik.
+SQRT		Menghasilkan akar suatu bilangan.	Angka	Nilai positif yang akan dihitung akar kuadratnya.
+SQRTPI		Menghitung akar kuadrat suatu bilangan setelah dikalikan bilangan pi	Bilangan	Bilangan yang akan dikali dengan pi
+STANDARDIZE		Konversi variabel acak ke nilai normal.	Bilangan	Nilai yang akan dibakukan.	Rerata	Rerata nilai yang akan digunakan untuk memindah.		Simpangan baku untuk penskalaan.
+STDEV		Menghitung deviasi standar berdasar suatu sampel.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang menggambarkan sampel dari suatu populasi.
+STDEVA		Menghasilkan deviasi standar berdasarkan suatu sampel. Teks dianggap nol.	Nilai	Nilai 1; nilai 2; ... adalah argumen yang mewakili sampel yang diambil dari populasi.
+STDEVP		Menghitung deviasi standar berdasarkan seluruh populasi.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang menggambarkan suatu populasi.
+STDEVPA		Menghasilkan deviasi standar berdasarkan keseluruhan populasi. Teks dianggap nol.	Nilai	Nilai 1; nilai 2;... adalah argumen yang terkait dengan populasi.
+SUBSTITUTE		Ganti subteks pada suatu teks dengan subteks lain.	Teks	Teks yang ditelusuri.	Cari teks	Subteks yang akan diganti (berulang2).	Teks baru	Subteks yang akan menggantikan.	Kemunculan	Berapa kali subteks lama dicari dan diganti.
+SUBTOTAL		Menghitung subtotal sebuah lembar sebar.	Fungsi	Indeks fungsi, yaitu indeks dari fungsi yang mungkin: Total, Max, ...	Rentang	Sel dalam suatu rentang yang disertakan dalam perhitungan.
+SUM		Menghasilkan jumlah semua peubah.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen yang akan dihitung jumlahnya.
+SUMIF		Menjumlah peubah yang memenuhi syarat.	Rentang	Rentang yang akan dievaluasi.	Kriteria	Kriteria yang akan diterapkan ke rentang.	Jumlahkan rentang	Rentang yang nilai-nilainya akan dijumlahkan.
+SUMIFS		Nilai total sel-sel dalam rentang yang memenuhi kriteria jamak dalam rentang jamak.	Jumlahkan rentang	Rentang yang nilai-nilainya akan dijumlahkan.	Rentang	Rentang 1, rentang 2, ... adalah rentang yang akan dievaluasi oleh kriteria yang diberikan.	Kriteria	Kriteria 1, kriteria 2, ... adalah kriteria yang akan diterapkan ke rentang yang diberikan.
+SUMPRODUCT		(Inner product) Menghasilkan jumlah produk dari argumen larik.	Larik	Larik 1, larik 2, ... adalah larik-larik yang argumennya akan dikalikan.
+SUMSQ		Menghasilkan jumlah kuadrat peubah bebas.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen yang akan dihitung nilai kuadratnya.
+SUMX2MY2		Menghasilkan jumlah selisih kuadrat dua larik.	Larik X	Larik pertama yang kuadrat isinya akan dijumlahkan.	Larik Y	Larik kedua yang kuadrat isinya akan dikurangkan.
+SUMX2PY2		Menghasilkan total jumlah kuadrat dua larik.	Larik X	Larik pertama yang kuadrat isinya akan dijumlahkan.	Larik Y	Larik kedua yang kuadrat isinya akan dijumlahkan.
+SUMXMY2		Menghasilkan jumlah kuadrat selisih dua larik.	Larik X	Larik pertama untuk menentukan selisih isi.	Larik Y	Larik kedua untuk menentukan selisih isi.
+SWITCH		Membandingkan ekspresi dengan senarai pasangan nilai/hasil, dan menghasilkan hasil untuk nilai pertama yang cocok dengan ekspresi. Jika ekspresi tidak cocok dengan nilai apa pun, hasil baku dihasilkan, jika ditempatkan sebagai item terakhir dalam senarai parameter tanpa sebuah nilai.	Ekspresi	Nilai yang akan dibandingkan dengan nilai1…nilaiN (N ≤ 127)	Nilai	Nilai untuk dibandingkan dengan ekspresi. Jika tidak ada hasil yang diberikan, maka nilai dihasilkan sebagai hasil baku.	Hasil	Nilai yang dihasilkan ketika argumen nilai yang berhubungan cocok dengan ekspresi.
+SYD		Menghitung nilai yang terus turun secara aritmatis dari suatu aset (depresiasi) untuk periode tertentu.	Biaya	Biaya akuisisi. Biaya awal aset.	Penyelamatan	Salvage: Nilai tersisa dari aset di akhir masa hidupnya.	Masa hidup	Masa hidup. Jumlah periode selama aset dapat digunakan.	Periode	Periode. Periode depresiasi yang harus mempunyai satuan waktu yang sama dengan masa hidup.
+T		Menghasilkan nilai jika ia adalah teks, selain itu kosong.	Nilai	Nilai yang harus diuji dan dihasilkan jika berupa teks.
+TAKE		Mengembalikan sejumlah baris atau kolom berturutan yang ditentukan dari awal atau akhir suatu larik.	Larik	Larik tempat mengambil baris atau kolom.	Baris	Cacah baris yang akan diambil. Nilai negatif diambil dari akhir larik.	Kolom	Cacah kolom yang akan diambil. Nilai negatif diambil dari akhir larik.
+TAN		Nilai sudut dalam radian yang akan dihitung tangennya.	Angka	Nilai sudut dalam radian yang akan dihitung tangennya.
+TANH		Menghasilkan nilai hiperbolik tangen dari sebuah bilangan.	Angka	Nilai yang akan dihitung hiperbolik tangennya.
+TDIST		Menghasilkan nilai distribusi T.	Bilangan	Bilangan yang akan dihitung distribusi T-nya.	Derajat Kebebasan	Derajat kebebasan distribusi T.	Modus	Modus=1 menghitung uji satu-tail, 2 = distribusi dua tail.
+TEXTAFTER		Mengembalikan teks yang muncul setelah sub-string atau pembatas yang diberikan.	Teks	Teks asli.	Pembatas	Pembatas. Beberapa pembatas dapat disediakan.	Nomor Instansi	Instansi pembatas yang digunakan untuk mengekstrak teks. Nilai bakunya adalah 1. Angka negatif memulai pencarian dari akhir.
+TEXTBEFORE		Mengembalikan teks yang muncul sebelum sub-string atau pembatas tertentu.	Teks	Teks asli.	Pembatas	Pembatas. Beberapa pembatas dapat disediakan.	Nomor Instansi	Instansi pembatas tempat asal teks diekstrak. Nilai baku adalah 1. Angka negatif memulai pencarian dari akhir.
+TEXTJOIN		Mengkombinasikan beberapa butir teks menjadi satu, menerima rentang sel sebagai argumen. Memakai pembatas antar butir.	Pembatas	String teks yang akan dipakai sebagai pembatas.	Lewati sel kosong	Bila berisi TRUE, sel kosong akan diabaikan.	Teks	Rentang teks dan/atau sel yang akan disambung.
+TEXTSPLIT		Membelah teks dengan pembatas yang diberikan ke dalam larik beberapa sel.	Teks	Teks yang akan dipecah.	Pembatas Kolom	Teks untuk membatasi kolom. Beberapa pembatas dapat diberikan.	Pembatas Baris	Teks untuk membatasi baris. Beberapa pembatas dapat diberikan.	Abaikan Kosong	Atur ke TRUE untuk mengabaikan pembatas yang berurutan, jika tidak, sel akan kosong. Nilai bakunya adalah FALSE.	Mode pencocokan	Atur ke 1 untuk melakukan pencocokan tanpa memperhatikan huruf besar/kecil. Nilai bakunya adalah 0.	Ganjal dengan	Nilai yang dipakai sebagai pengganjal. Nilai bakunya adalah #N/A.
+TIME		Menentukan nilai waktu dari detail jam, menit dan detik.	Jam	Nilai bulat jam.	Menit	Nilai bulat menit.	Detik	Nilai bulat detik.
+TIMEVALUE		Menghasilkan bilangan sekuensial dari teks yang tampil dalam format entr waktu yang mungkin.	Teks	Teks dalam tanda petik yang menghasilkan waktu dalam format %PRODUCTNAME.
+TINV		Nilai invers distribusi T.	Angka	Nilai probabilitas yang akan dihitung invers distribusi T-nya	Derajat kebebasan	Derajat kebebasan distribusi T.
+TOCOL		Mentransformasikan larik menjadi satu kolom.	Larik	Rentang atau larik yang akan dikembalikan sebagai kolom tunggal.	Abaikan	Apakah akan mengabaikan tipe nilai tertentu. 0 atau dihilangkan - pertahankan semua nilai (baku). 1 - abaikan sel kosong. 2 - abaikan sel dengan galat. 3 - abaikan sel kosong dan sel dengan galat.	Pindai menurut kolom	Memindai larik per kolom. FALSE atau dihilangkan (baku) - larik dipindai per baris. TRUE - larik dipindai per kolom.
+TODAY		Menentukan tanggal komputer saat ini.
+TOROW		mentransformasikan larik menjadi satu baris.	Larik	Rentang atau larik yang akan dikembalikan sebagai baris tunggal.	Abaikan	Apakah akan mengabaikan tipe nilai tertentu. 0 atau dihilangkan - pertahankan semua nilai (baku). 1 - abaikan sel kosong. 2 - abaikan sel dengan galat. 3 - abaikan sel kosong dan sel dengan galat.	Pindai menurut kolom	Memindai larik per kolom. FALSE atau dihilangkan (baku) - larik dipindai per baris. TRUE - larik dipindai per kolom.
+TRANSPOSE		Transposisi larik. Menukar baris dan kolom larik.	Larik	Larik yang mana ditranspos baris dan kolomnya telah ditranspos.
+TRIM		Buang spasi ekstra (lebih dari satu spasi di antara dua kata) dari teks.	Teks	Spasi ekstra dibuang dari teks ini.
+TRUE		Menghasilkan nilai logikal TRUE.
+TRUNC		Memotong jumlah desimal suatu bilangan.	Angka	Bilangan yang akan dipotong desimalnya.	Hitung	Banyaknya tempat desimal yang akan disimpan/dipertahankan angkanya.
+TTEST		Menghitung uji-t.		Larik rekaman pertama.		Larik rekaman kedua.	Modus	Modus menentukan banyaknya ekor distribusi yang akan dihasilkan. 1 = distribusi ekor tunggal, 2 = distribusi ekor ganda	Jenis	Jenis uji-t.
+UNIQUE		Menghasilkan senarai nilai unik dari rentang atau larik.	Larik	Rentang atau larik untuk menghasilkan nilai unik.	Berdasarkan kolom	Nilai logika yang menunjukkan cara membandingkan data: TRUE - membandingkan data antar kolom. FALSE atau dihilangkan (baku) - membandingkan data antar baris.	Keunikan	Nilai logis yang menentukan nilai apa yang dianggap unik: TRUE - menghasilkan nilai yang muncul hanya sekali. FALSE atau dihilangkan (baku) - menghasilkan semua nilai yang berbeda (berbeda) dalam rentang atau larik.
+UPPER		Jadikan teks huruf besar semua.	Teks	Teks yang akan diubah menjadi huruf besar semua.
+VALUE		Ubah teks menjadi bilangan.	Teks	Teks yang akan diubah menjadi bilangan.
+VAR		Menghitung varians berdasarkan suatu sampel.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang menggambarkan suatu sampel populasi.
+VARA		Menghasilkan varians berdasar suatu sampel. Teks dianggap nol.	Nilai	Nilai 1; nilai 2; ... adalah argumen yang mewakili sampel yang diambil dari populasi.
+VARP		Menghitung varians berdasarkan seluruh populasi.	Bilangan	Bilangan 1, bilangan 2, ... adalah argumen numerik yang mewakili suatu populasi.
+VARPA		Menghasilkan varians berdasarkan seluruh populasi. Teks dianggap nol.	Nilai	Nilai 1; nilai 2;... adalah argumen yang mewakili suatu populasi.
+VDB		Saldo variabel penurunan. Menghasilkan depresiasi saldo yang menurun untuk periode tertentu.	Biaya	Biaya. Biaya awal aset.	Penyelamatan	Salvage: Nilai tersisa dari aset di akhir masa hidupnya.	Masa hidup	Masa hidup. Jumlah periode selama aset dapat digunakan.	Awal	Start. Periode pertama depresiasi dengan satuan waktu yang sama dengan masa hidup.	Akhir	Akhir. Periode terakhir depresiasi dengan satuan waktu yang sama dengan masa hidup.	Faktor	Faktor. Faktor penurunan dari depresiasi. Faktor = 2 menunjukkan suku depresiasi ganda.	TidakBeralih	NoSwitch = 0 menunjukkan peralihan ke depresiasi linier, NoSwitch = 1 tidak beralih.
+VLOOKUP		Pencarian vertikal dan rujukan ke sel yang ditemukan.	Kriteria pencarian	Nilai yang dicari pada kolom pertama.	Larik	Larik atau rentang untuk rujukan.	Indeks	Nomor indeks kolom pada larik.	Pencarian rentang terurut	Jika nilainya TRUE atau tidak diberikan, kolom pencarian dari larik mewakili suatu rangkaian rentang, dan mesti diurutkan secara naik.
+VSTACK		Memperluas larik secara vertikal untuk membuat larik yang lebih besar.	Larik	Larik pertama yang akan ditambahkan.
+WEEKDAY		Menghasilkan hari dalam sepekan untuk nilai tanggal sebagai bilangan bulat.	Bilangan	Bilangan internal untuk tanggal itu.	Jenis	Membetulkan nilai awal pekan dan jenis perhitungan yang dipakai.
+WEEKNUM		Menghitung jumlah pekan kalender terkait tanggal tertentu.	Bilangan	Bilangan internal tanggal.	Modus	Mengindikasikan hari pertama dalam pekan dan kapan pekan 1 dimulai.
+WEIBULL		Menghasilkan nilai distribusi Weibull.	Bilangan	Bilangan yang akan dihitung distribusi Weibull-nya.	Alfa	Parameter alfa distribusi Weibull.		Parameter beta distribusi Weibull.		Kumulasi. C=0 menghitung fungsi densitas, C=1 distribusi.
+WORKDAY		Menghasilkan nomor seri dari tanggal sebelum atau sesudah angka hari kerja yang ditentukan	Tanggal mulai	Tanggal mulai	Hari	Jumlah hari kerja sebelum atau sesudah tanggal mulai	Hari libur	Senarai nilai hari selain hari kerja (cuti, libur, dll.)
+WRAPCOLS		Melipat baris atau kolom nilai yang disediakan berdasarkan kolom setelah sejumlah elemen tertentu untuk membentuk larik baru.	Rentang	rentang yang akan dilipat.	Cacah lipat	Banyaknya nilai maksimum untuk setiap kolom.	Ganjal dengan	Nilai yang akan diganjal. Nilai bakunya adalah #N/A.
+WRAPROWS		Melipat baris atau kolom nilai yang disediakan berdasarkan kolom setelah sejumlah elemen tertentu untuk membentuk larik baru.	Rentang	rentang yang akan dilipat.	Cacah lipat	Banyaknya nilai maksimum untuk setiap kolom.	Ganjal dengan	Nilai yang akan diganjal. Nilai bakunya adalah #N/A.
+XIRR		Menghitung IRR untuk jadwal pembayaran tidak periodik	Nilai	Nilai	Tanggal	Tanggal	Tamu	Tamu
+XLOOKUP		Pencarian vertikal yang diperluas dan rujukan ke sel yang ditunjukkan.	Kriteria pencarian	Nilai yang dicari pada kolom pertama.	Cari Larik	Larik atau rentang untuk dicari.	Larik Hasil	Larik atau rentang yang akan dihasilkan.	Hasil jika tidak ditemukan	Jika diberikan, hasilkan teks yang diberikan, jika tidak, hasilkan #N/A.	Modus Cocok		Modus Cari
+XMATCH		Menentukan posisi relatif di dalam larik atau rentang sel setelah membandingkan nilai.	Kriteria pencarian	Nilai yang digunakan untuk pembandingan.	Cari Larik	Larik atau rentang untuk dicari.	Modus Cocok		Modus Cari
+XNPV		Menghitung NPV untuk jadwal pembayaran tidak periodik	Tingkat	Suku bunga	Nilai	Nilai	Tanggal	Tanggal
+XOR		Menghasilkan TRUE bila sejumlah ganjil argumen terevaluasi ke TRUE.	Nilai logikal	Nilai logikal 1, nilai logikal 2, ... adalah syarat yang akan diuji dan menghasilkan BENAR atau SALAH.
+YEAR		Menghasilkan nilai bulat angka tahun dari tanggal tertentu.	Bilangan	Bilangan internal tanggal.
+YEARFRAC		Menghasilkan banyaknya tahun (termasuk bagian pecahan) antara dua tanggal	Tanggal mulai	Tanggal mulai	Tanggal akhir	Tanggal akhir		Basis mengindikasikan konvensi cacah hari yang dipakai dalam penghitungan
+YIELD		Menghitung yield pada efek yang membayar bunga secara periodik	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Tingkat	Suku bunga	Harga	Harga	Penebusan	Nilai tebusan	Frekuensi	Frekuensi		Basis
+YIELDDISC		Menghitung yield tahunan untuk efek diskonto	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Harga	Harga	Penebusan	Nilai tebusan		Basis
+YIELDMAT		dari	Pembayaran	Pembayaran	Jatuh tempo	Tanggal jatuh tempo	Terbit	Tanggal terbit	Tingkat	Suku bunga	Harga	Harga		Basis
+ZTEST		Menghitung probabilitas observasi statistik-z lebih besar dari yang dihitung berdasar sampel.		Sampel yang diberikan, diambil dari distribusi normal populasi.		Mean yang diketahui dari populasi.		Standar deviasi yang diketahui dari populasi. Apabila diabaikan, standar deviasi dari sampel yang diberikan akan dipakai.

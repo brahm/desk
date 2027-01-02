@@ -1,0 +1,294 @@
+ABS		Zenbakiaren balio absolutua.	Zenbakia	Balio absolutua eman behar zaion zenbakia.
+ACCRINT		Interes periodikoak ordaintzen dituen titulu baten interes metatuak ematen ditu	Jaulkipena	Tituluaren jaulkipen-data	Lehen interesa	Tituluaren lehen interesaren data	Likidazioa	Likidazioa	Tasa	Interes-tasa	Balio nominala	Balio nominala	Maiztasuna	Maiztasuna	Oinarria	Oinarria
+ACCRINTM		Interesak mugaegunean ordaintzen dituen titulu baten interes metatuak ematen ditu	Jaulkipena	Jaulkipen-data	Likidazioa	Likidazioa	Tasa	Interes-tasa	Balio nominala	Balio nominala	Oinarria	Oinarria
+ACOS		Zenbaki baten arku kosinua ematen du.	Zenbakia	Arku kosinua kalkulatu behar zaion -1 eta 1 arteko balioa.
+ACOSH		Zenbaki baten alderantzizko kosinu hiperbolikoa ematen du.	Zenbakia	1 edo handiagoa den balioa, alderantzizko kosinu hiperbolikoa kalkulatzeko erabiliko dena.
+ACOT		Zenbaki baten alderantzizko kotangentea ematen du.	Zenbakia	Alderantzizko kotangentea kalkulatu behar zaion balioa.
+ACOTH		Zenbaki baten alderantzizko kotangente hiperbolikoa ematen du.	Zenbakia	-1 baino txikiagoa edo 1 baino handiagoa den balioa, alderantzizko kotangente hiperbolikoa kalkulatzeko erabiliko dena.
+ADDRESS		Gelaxkaren erreferentzia ematen du testu moduan.	Errenkada	Gelaxkaren errenkada-zenbakia.	Zutabea	Gelaxkaren zutabe-zenbakia.		Erreferentzia absolutua ala erlatiboa erabili behar den adierazten du.		Erreferentzia-estiloa: 0 edo FALSE (faltsua) R1C1 estiloa adierazten du; beste edozein balio edo hutsik uzteak A1 estiloa adierazten du.	Orria	Gelaxka-erreferentziaren kalkulu-orriaren izena.
+AND		Argumentu guztiak TRUE (egiazkoak) badira, TRUE ematen du.	Balio logikoa	1 balio logikoa, 2 balio logikoa… probatu beharreko baldintzak dira, eta TRUE (egiazkoa) edo FALSE (faltsua) izan daitezkeenak.
+AREAS		Barruti (anizkoitz) batean zenbat barruti dauden ematen du.	Erreferentzia	Barruti (anizkoitz) baten erreferentzia.
+ASIN		Zenbaki baten arku sinua ematen du.	Zenbakia	Arku sinua kalkulatu behar zaion -1 eta 1 arteko balioa.
+ASINH		Zenbaki baten alderantzizko sinu hiperbolikoa ematen du.	Zenbakia	Alderantzizko sinu hiperbolikoa kalkulatu behar zaion balioa.
+ATAN		Zenbaki baten arku tangentea ematen du.	Zenbakia	Arku tangentea kalkulatu behar zaion balioa.
+ATAN2		Zehaztutako koordenatuen arku tangentea ematen du.	X zenbakia	X koordenatuaren balioa.	Y zenbakia	Y koordenatuaren balioa.
+ATANH		Zenbaki baten alderantzizko tangente hiperbolikoa ematen du.	Zenbakia	Alderantzizko tangente hiperbolikoa kalkulatu behar zaion -1 eta 1 arteko balioa.
+AVEDEV		Lagin bateko batez bestekoarekiko desbideratze absolutuen batez bestekoa ematen du.	Zenbakia	Zenbakia 1, zenbakia 2… lagin bat ordezkatzen duten zenbakizko argumentuak dira.
+AVERAGE		Lagin baten batez bestekoa ematen du.	Zenbakia	Zenbakia 1, zenbakia 2… populazio-lagin bat adierazten duten zenbakizko argumentuak dira.
+AVERAGEA		Lagin baten batez besteko balioa ematen du. Testua zero gisa ebaluatzen da.	Balioa
+AVERAGEIF		Baldintzak betetzen dituzten argumentuak batzen ditu.	Barrutia	Emandako irizpideen arabera ebaluatu beharreko barrutia.	Irizpideak	Barrutiari aplikatuko zaion irizpidea.	Batez besteko barrutia	Batezbestekoa kalkulatzeko erabiliko diren balioen barrutia.
+AVERAGEIFS		Irizpide anitz barruti anitzetan betetzen dituzten gelaxken balioen batez bestekoa ematen du.	Batez besteko barrutia	Batezbestekoa kalkulatzeko erabiliko diren balioen barrutia.	Barrutia	1 barrutia, 2 barrutia... emandako irizpidearekin ebaluatu behar diren barrutiak dira.	Irizpideak	1 irizpidea, 2 irizpidea... emandako barrutiei aplikatuko zaizkien irizpideak dira.
+BASETONUM		Zenbaki-sistema bateko testua osoko zenbaki positibo bihurtzen du, testuaren oinarriaren arabera.	Testua	Bihurtu beharreko testua.	Erroa	Zein oinarritan dagoen testua; 2 – 36 barrutikoa izan behar du.
+BESSELJ		Bessel Jn(x) funtzioa kalkulatzen du		Funtzioa kalkulatzeko erabiliko den balioa		Bessel funtzioaren ordena
+BESSELY		Bessel Yn(x) funtzioa kalkulatzen du		Funtzioa kalkulatzeko erabiliko den balioa		Bessel funtzioaren ordena
+BETADIST		Beta banaketaren balioak.	Zenbakia	Beta banaketa kalkulatu behar zaion balioa.	Alfa	Beta banaketaren alfa parametroa.		Beta banaketaren beta parametroa.	Hasi	Banaketaren balio-bitartearen hasierako balioa.	Amaiera	Banaketaren balio-bitartearen amaierako balioa.
+BETAINV		Alderantzizko beta banaketaren balioak.	Zenbakia	Alderantzizko beta banaketa kalkulatu behar zaion probabilitate-balioa.	Alfa	Beta banaketaren alfa parametroa.		Beta banaketaren beta parametroa.	Hasi	Banaketaren balio-bitartearen hasierako balioa.	Amaiera	Banaketaren balio-bitartearen amaierako balioa.
+BIN2DEC		Zenbaki bitarra zenbaki hamartar bihurtzen du	Kopurua	Zenbaki bitarra (testu gisa)
+BIN2HEX		Zenbaki bitarra zenbaki hamaseitar bihurtzen du	Kopurua	Zenbaki bitarra (testu gisa)	Tokiak	Zenbat zifra erabiliko diren
+BIN2OCT		Zenbaki bitarra zenbaki zortzitar bihurtzen du	Kopurua	Zenbaki bitarra (testu gisa)	Tokiak	Zenbat zifra erabiliko diren
+BINOMDIST		Banaketa binomialaren balioak.		Saio-sail batean lortutako arrakasta kopurua.	Saioak	Saio-kopuru osoa.		Saio baten arrakasta-probabilitatea.		Metatua. C=0 balioak banakako probabilitatea kalkulatzen du, C=1 balioak probabilitate metatua.
+BITAND			1zenbakia	2^48 baino txikiagoa den zenbaki positibo osoa.	2zenbakia	2^48 baino txikiagoa den zenbaki positibo osoa.
+BITLSHIFT		Balio oso baten ezkerreko desplazamendu bitarra.	Zenbakia	Desplazatuko den balioa. 2^48 baino txikiagoa den zenbaki positibo osoa.	Desplazatu	Balioa desplazatuko den bit-kopuru osoa.
+BITOR			1zenbakia	2^48 baino txikiagoa den zenbaki positibo osoa.	2zenbakia	2^48 baino txikiagoa den zenbaki positibo osoa.
+BITRSHIFT		Balio oso baten eskuineko desplazamendu bitarra.	Zenbakia	Desplazatuko den balioa. 2^48 baino txikiagoa den zenbaki positibo osoa.	Desplazatu	Balioa desplazatuko den bit-kopuru osoa.
+BITXOR			1zenbakia	2^48 baino txikiagoa den zenbaki positibo osoa.	2zenbakia	2^48 baino txikiagoa den zenbaki positibo osoa.
+BONDDURATION		Interes-ordainketa periodikoa egiten duen titulu baten urteko Macaulay iraupena ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Interes nominala	Urteko interes-tasa nominala	Etekina	Urteko etekina	Maiztasuna	Maiztasuna	Oinarria	Oinarria
+BONDMDURATION		100 moneta-unitateko balio nominaleko tituluaren Macaulay iraupen aldatua ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Interes nominala	Urteko interes-tasa nominala	Etekina	Urteko etekina	Maiztasuna	Maiztasuna	Oinarria	Oinarria
+CEILING		Zenbakia gora biribiltzen du, esanguraren anizkoitz hurbilenera.	Zenbakia	Gora biribildu beharreko zenbakia.	Esangura	Adierazten bada balioa honen anizkoitz hurbilenera borobilduko da, bestela -1 ala 1, zenbakiaren zeinuaren arabera
+CHAR		Kode-zenbaki bat karaktere edota letra bihurtzen du.	Zenbakia	Karakterearen kode-balioa.
+CHIDIST		Khi-karratuaren banaketaren probabilitatearen eskuin ilara ematen du.	Zenbakia	Khi-karratuaren banaketa kalkulatu behar zaion balioa.	Askatasun-graduak	Khi-karratuaren banaketaren askatasun-graduak.
+CHIINV		CHIDIST(x; AskatasunGraduak) funtzioaren alderantzizkoaren balioak.	Zenbakia	Alderantzizko khi-karratuaren banaketa kalkulatu behar zaion probabilitate-balioa.	Askatasun-graduak	Khi-karratuaren banaketaren askatasun-graduak.
+CHITEST		Khi-karratuaren independentzia-proba ematen du.	B datuak	Behatutako datuen matrizea.	E datuak	Espero diren datuen matrizea.
+CHOOSE		Balio bat aukeratzen du gehienez 30 balio-argumentu dituen zerrenda batetik.	Indizea	Aukeratutako balioaren (1..30) indizea.	Balioa	1. balioa, 2. balioa,. Balio bat hautatzeko argumentu-zerrenda.
+CLEAN		Inprimatzekoak ez diren karaktere guztiak kentzen ditu testutik.	Testua	Inprimatzekoak ez diren karaktere guztiak kendu behar zaizkion testua.
+CODE		Testu-kate bateko lehen karakterearen zenbakizko kodea ematen du.	Testua	Hau testua da, bere aurreneko karakterearen kodea aurkitzeko.
+COLUMN		Erreferentzia baten barruko zutabe-zenbakia ematen du.	Erreferentzia	Gelaxka edo barruti baten erreferentzia.
+COLUMNS		Matrize edo erreferentzia batek zenbat zutabe dituen ematen du.	Matrizea	Zein matrizeren (erreferentziaren) zutabe kopurua adierazi behar den.
+COMBIN		Errepikatu gabeko konbinazioak kalkulatzen ditu.	1 zenbakia	Elementu guztien kopurua.	2 zenbakia	Hautatutako elementu kopurua.
+COMBINA		Errepikatuzko konbinazioak kalkulatzen ditu.	1 zenbakia	Elementu guztien kopurua.	2 zenbakia	Hautatutako elementu kopurua.
+CONCAT		Hainbat testu bakar batean konbinatzen ditu, gelaxka-barrutiak onartzen ditu argumentu gisa.	Testua	Kateatzerako testua eta/edo gelaxka-barrutiak.
+CONCATENATE		Hainbat testu bakar batean konbinatzen ditu.	Testua	Kateatzeko testua.
+CONFIDENCE		Banaketa normalaren (1-alfa) konfiantza-tartea ematen du.	Alfa	Konfiantza-tartearen maila.		Populazioaren desbideratze estandarra.	Tamaina	Populazioaren tamaina.
+CONVERT		Zenbaki bat neurri-sistema batetik beste batera aldatzen du	Kopurua	Zenbakia	Unitate honetatik:	Zenbakiaren neurri-unitatea	Unitate honetara:	Emaitzako neurri-unitatea
+CORREL		Korrelazio-koefizientea ematen du.	1 datuak	Lehen erregistroaren matrizea.	2 datuak	Bigarren erregistroaren matrizea.
+COS		Zenbaki baten kosinua ematen du.	Zenbakia	Kosinua kalkulatu behar zaion angelua radianetan.
+COSH		Zenbaki baten kosinu hiperbolikoa ematen du.	Zenbakia	Kosinu hiperbolikoa kalkulatu behar zaion balioa.
+COT		Zenbaki baten kotangentea ematen du.	Zenbakia	Kotangentea kalkulatzeko angelua radianetan.
+COTH		Zenbaki baten kotangente hiperbolikoa ematen du.	Zenbakia	0 ez den balio bat, kotangente hiperbolikoa kalkulatzeko erabiliko dena.
+COUNT		Argumentu-zerrenda batean zenbat zenbaki dauden adierazten du.	Balioa	Balioa 1, balioa 2... argumentuak dira, datu mota desberdinak izan ditzaketenak baina zenbakiak direnean soilik zenbatzen direnak.
+COUNTA		Argumentu-zerrendan zenbat balio dauden adierazten du.	Balioa	Balioa 1, balioa 2... zenbatuko diren balioak ordezkatzen dituzten argumentuak dira.
+COUNTBLANK		Zehaztutako barrutian zenbat gelaxka huts dauden adierazten du.	Barrutia	Gelaxka hutsak zenbatzeko barrutia.
+COUNTIF		Ezarritako baldintzak betetzen dituzten argumentuak zenbatzen ditu.	Barrutia	Emandako irizpideen arabera ebaluatuko den gelaxka-barrutia.	Irizpideak	Barrutiari aplikatuko zaion irizpidea.
+COUNTIFS		Irizpide anitz barruti anitzetan betetzen dituzten gelaxken kopurua zenbatzen du.	Barrutia	1 barrutia, 2 barrutia... emandako irizpidearekin ebaluatu behar diren barrutiak dira.	Irizpideak	1 irizpidea, 2 irizpidea... emandako barrutiei aplikatuko zaizkien irizpideak dira.
+COUPDAYBS		Interes-epealdien hasieratik likidazio-eguna arte dagoen egun kopurua ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Maiztasuna	Maiztasuna	Oinarria	Oinarria
+COUPDAYS		Likidazio-data barne hartzen duen interes-epealdien egun kopurua ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Maiztasuna	Maiztasuna	Oinarria	Oinarria
+COUPDAYSNC		Likidazio-egunaren eta hurrengo interes-epearen arteko egun kopurua ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Maiztasuna	Maiztasuna	Oinarria	Oinarria
+COUPNUM		Likidazioaren eta mugaegunen artean interesak zenbat aldiz ordainduko diren ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Maiztasuna	Maiztasuna	Oinarria	Oinarria
+COVAR		Populazioaren kobariantza kalkulatzen du.	1 datuak	Lehen erregistroaren matrizea.	2 datuak	Bigarren erregistroaren matrizea.
+CRITBINOM		Banaketa binomial metatua irizpide-balioa baino handiagoa edo berdina duten balioetatik txikiena ematen du.	Saioak	Saio-kopuru osoa.		Saio baten arrakasta-probabilitatea.	Alfa	Lortu edo gainditu beharreko ertzeko probabilitatea.
+CSC		Angelu baten kosekantea ematen du. CSC(x)=1/SIN(x)	Angelua	Kosekantea kalkulatu behar zaion angelua radianetan.
+CSCH		Angelu hiperboliko baten kosekante hiperbolikoa ematen du. CSCH(x)=1/SINH(x)	Angelua	Kosekante hiperbolikoa kalkulatu behar zaion angelu hiperbolikoa radianetan.
+CUMIPMT		Interes konposatu metatua. Interes-partaidetzaren kantitate osoa kalkulatzen du interes-tasa konstanteko inbertsio baterako epealdi baterako.	Emaria	Epealdi bakoitzeko interes-tasa.		Epealdi kopurua. Urtesaria (pentsioa) ordaintzen den epealdien kopuru osoa.		Uneko balioa. Uneko balioa edo urtekoak unean balio duen kantitatea.		Hasierako epealdia. Kontuan hartu beharreko lehen epealdia. S = 1 balioa lehen epealdian.		Amaierako epealdia. Kontuan hartu beharreko azken epealdia.	Mota	Modua = 1 mugaeguna epealdi-hasieran, = 0 epealdi-amaieran.
+CUMPRINC		Kapital metatua. Amortizazio-partaidetzaren kantitate osoa kalkulatzen du interes-tasa konstanteko inbertsio baterako epealdi baterako.	Tasa	Epealdi bakoitzeko interes-tasa.		Ordainketa-epealdia. Urtekoa (pentsioa) ordaintzeko erabilitako epealdi kopurua.		Uneko balioa. Uneko balioa edo urtekoak unean balio duen kantitatea.		Hasierako epealdia. Kontuan hartu beharreko lehen epealdia. S = 1 balioa lehen epealdian.		Amaierako epealdia. Kontuan hartu beharreko azken epealdia.	Mota	Modua = 1 mugaeguna epealdi-hasieran, = 0 epealdi-amaieran.
+DATE		Adierazitako dataren barne-zenbakia ematen du.	Urtea	Osoko zenbaki bat, 1583 eta 9956 artekoa edo 0 eta 99 artekoa (19xx edo 20xx aukeraren arabera).	Hilabetea	1 eta 12 arteko osoko zenbaki bat, hilabetea adierazteko.	Eguna	1 eta 31 arteko osoko zenbaki bat, hilabeteko eguna adierazteko.
+DATEDIF		'Hasiera-data' eta 'amaiera-data' arteko egunak, hilabeteak edo urteak kalkulatzen ditu.	Hasiera-data	Hasierako data	Amaiera-data	Amaierako data	Bitartea
+DATEVALUE		Data-formatu posiblea duen testu baten barne-zenbakia ematen du.	Testua	Komatxoen artean idatzitako testu bat, %PRODUCTNAME data-formatura itzuliko dena.
+DAY		Data-balio bati dagokion hileko egunaren zenbaki sekuentziala ematen du osoko gisa (1-31).	Zenbakia	Dataren barne-zenbakia.
+DAYS		Bi dataren artean zenbat egun dauden kalkulatzen du.	2. data	Egun-diferentzia kalkulatzeko amaierako data.	1. data	Egun-diferentzia kalkulatzeko hasierako data.
+DAYS360		Bi dataren artean zenbat egun dauden kalkulatzen du, 360 eguneko urtean oinarrituta.	1. data	Egun-diferentzia kalkulatzeko hasierako data.	2. data	Egun-diferentzia kalkulatzeko amaierako data.	Mota	Diferentzia kalkulatzeko metodoa: modua = 0 amerikar metodoarentzat (NASD), Modua = 1 europar metodoarentzat.
+DB		Epealdi jakin bateko amortizazio geometrikoki beherakorra ematen du.	Kostua	Eskuratze-kostuak: aktiboaren hasierako kostua.	Hondar-balioa	Hondar-balioa: Aktiboari balio-bizitzaren amaieran geratuko zaion balioa.	Bizitza	Bizitza erabilgarria. Epealdi kopurua aktiboaren bizitza erabilgarrian.	Epealdia	Epealdiak: Balio-galtzea kalkulatzeko erabilitako denbora-tartea. Epealdietarako erabilitako denbora-unitateak bizitza erabilgarriaren unitate bera izan behar du.	Hilabetea	Hilabeteak: lehen amortizazio-urteak zenbat hilabete dituen.
+DDB		Aktibo baten balio-galtzea kalkulatzen du epealdi jakin baterako, balantze-metodo beherakor bikoitza edo balantze-faktore beherakorra erabiliz.	Kostua	Erosketa-kostuak. Aktiboaren hasierako kostua	Hondar-balioa	Hondar-balioa: Aktiboari balio-bizitzaren amaieran geratuko zaion balioa.	Bizitza	Bizitza erabilgarria. Epealdi kopurua aktiboaren bizitza erabilgarrian.	Epealdia	Epealdia. Balio-galtzeko epealdia, batezbesteko bizitza erabilgarriaren denbora-unitate berean.	Faktorea	Faktorea. Balantze-beheraldiaren faktorea. F = 2 balioak balantze-beheraldiko faktore bikoitza adierazten du.
+DEC2BIN		Zenbaki hamartarra zenbaki bitar bihurtzen du	Kopurua	Bihurtu beharreko zenbaki hamartarra	Tokiak	Zenbat zifra erabiliko diren
+DEC2HEX		Zenbaki hamartarra zenbaki hamaseitar bihurtzen du	Kopurua	Bihurtu beharreko zenbaki hamartarra	Tokiak	Zenbat zifra erabiliko diren
+DEC2OCT		Zenbaki hamartarra zenbaki zortzitar bihurtzen du	Kopurua	Zenbaki dezimala	Tokiak	Zenbat zifra erabiliko diren
+DEGREES		Radianetatik graduetara bihurtzen du	Zenbakia	Angelua radianetan
+DELTA		Bi zenbaki berdinak diren begiratzen du	1 zenbakia	Lehen zenbakia	2 zenbakia	Bigarren zenbakia
+DEVSQ		Laginaren batez besteko baliotik ateratako desbideratzeen karratuen batura ematen du	Zenbakia	Zenbakia 1, zenbakia 2… lagin bati dagozkion zenbakizko argumentuak dira.
+DISC		Titulu baten deskontu-tasa ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Prezioa	Prezioa	Diru-itzulketa	Itzuliko den balioa	Oinarria	Oinarria
+DOLLAR		Zenbaki bat moneta-formatuko testu bihurtzen du.	Balioa	Balioa zenbaki bat da, zenbaki bat duen gelaxka baten erreferentzia edo zenbaki bat ematen duen formula.	Dezimalak	Dezimalak. Koma dezimalaren eskuinean dagoen digitu-kopurua.
+EDATE		Hasiera-datatik hilabete kopuru jakin bat aurrera edo atzera dagoen dataren serie-zenbakia ematen du.	Hasiera-data	Hasierako data	Hilabeteak	Zenbat hilabete hasiera-dataren aurretik edo ondoren
+EFFECT		Interes-tasa nominal baten urteko benetako interes-tasa (efektiboa) kalkulatzen du.		Interes-tasa nominala		Epealdiak. Interes-ordainketen kopurua urteko.
+EOMONTH		Hasiera-datatik hilabete kopuru jakin bat lehenago edo beranduago dagoen hilabeteko azken egunari dagokion dataren serie-zenbakia ematen du.	Hasiera-data	Hasierako data	Hilabeteak	Zenbat hilabete hasiera-dataren aurretik edo ondoren
+ERF		Gauss-en errore-funtzioa ematen du	Behe-muga	Integrazioko beheko muga	Goi-muga	Integrazioko goiko muga
+ERFC		Gauss-en errore-funtzio osagarria ematen du	Behe-muga	Integrazioko beheko muga
+EVEN		Zenbaki positiboa gora biribiltzen du eta negatiboa behera, osoko zenbaki bikoiti hurbilenera.	Zenbakia	Gora biribildu beharreko zenbakia.
+EXACT		Bi testu berdinak diren ala ez esaten du.	Testua 1	Konparatu beharreko lehen testua.
+EXP		e oinarriaren berretzailea kalkulatzen du.	Zenbakia	e oinarriari aplikatu beharreko berretzailea.
+EXPONDIST		Banaketa esponentzialaren balioak.	Zenbakia	Banaketa esponentziala kalkulatu behar zaion balioa.		Banaketa esponentzialaren parametroak.		Metatua. C=0 balioak dentsitate-funtzioa kalkulatzen du, C=1 balioak banaketa.
+FACT		Zenbaki baten faktoriala kalkulatzen du.	Zenbakia	Faktoriala kalkulatu behar zaion zenbakia.
+FACTDOUBLE		Zenbaki baten faktorial bikoitza ematen du	Kopurua	Zenbakia
+FALSE		FALSE (faltsua) balio logikoa ematen du.
+FDIST		F probabilitate-banaketaren balioak.	Zenbakia	F banaketa kalkulatu behar zaion balioa.	Askatasun-graduak 1	F banaketaren zenbakitzaileko askatasun-graduak.	Askatasun-graduak 2	F banaketaren izendatzaileko askatasun-graduak.
+FIND		Testu-kate bat bilatzen du beste baten barruan (maiuskulak eta minuskulak bereizten ditu).	Bilatu testua	Bilatu beharreko testua.	Testua	Testu honetan egin behar da bilaketa.	Kokagunea	Testuko zein kokagunetan hasiko den bilatzen.
+FINV		Alderantzizko F banaketaren balioak.	Zenbakia	Alderantzizko F banaketa kalkulatu behar zaion probabilitate-balioa.	Askatasun-graduak 1	F banaketaren zenbakitzaileko askatasun-graduak.	Askatasun-graduak 2	F banaketaren izendatzaileko askatasun-graduak.
+FISHER		Fisherren transformatua ematen du.	Zenbakia	Eraldatu beharreko balioa (-1 < BALIOA < 1).
+FISHERINV		Fisherren transformatuaren alderantzizkoa ematen du.	Zenbakia	Atzera transformatu beharreko balioa.
+FIXED		Zenbaki bati formatua ematen dio, zehaztutako dezimal kopurua eta milakoen bereizlea ezarriz.	Zenbakia	Formateatu beharreko zenbakia.	Dezimalak	Dezimal kopurua. Bistaratuko den dezimal kopurua. Balio lehenetsia 2 da.	Milakoen bereizlerik ez	Milakoen bereizlea. 0 bada edo ezer adierazten ez bada, eskualde-ezarpenaren multzo-bereizlea erabiliko da, bestela bereizlea kendu egingo da.
+FLOOR		Zenbakia behera biribiltzen du, esanguraren anizkoitz hurbilenera.	Zenbakia	Behera biribildu beharreko zenbakia.	Esangura	Zein zenbakiren anizkoitzera biribildu behar den.
+FORECAST		Balio bat kalkulatzen du erregresio lineal batean oinarrituta.	Balioa	Erregresio linealean Y balioa kalkulatu behar zaion X balioa.	Y datuak	Y datu-matrizea.	X datuak	X datu-matrizea.
+FORMULATEXT		Formula-gelaxka batean dagoen formula ematen du.	Erreferentzia	Formula-gelaxka.
+FREQUENCY		Maiztasun-banaketa bat ematen du matrize bertikal moduan.	Datuak	Datuen matrizea.	Klaseak	Klaseak eratzeko matrizea.
+FV		Etorkizuneko balioa. Inbertsio baten etorkizuneko balioa itzultzen du, ordainketa erregularretan eta interes-tasa konstantean oinarrituz.	Tasa	Epealdi bakoitzeko interes-tasa.		Ordainketa-epealdia. Urtekoa (pentsioa) ordaintzeko erabilitako epealdi-kopurua		Ordainketa erregularrak. Epealdi bakoitzean ordaindu beharreko urteko konstantea.		Uneo balioa. Ordainketa-serie baten uneko balioa	Mota	Modua = 1 mugaeguna epealdi-hasieran, = 0 epealdi-amaieran.
+GAMMA		Gamma funtzioaren balioa itzultzen du.	Zenbakia	Balioa Gamma funtzioa balio horrentzako kalkulatzeko.
+GAMMADIST		Probabilitate metatuaren dentsitate-funtzioa edo Gamma banaketaren banaketa metatuaren funtzioa itzultzen du.	Zenbakia	Gamma banaketa kalkulatu behar zaion balioa.	Alfa	Gamma banaketaren Alfa parametroa.		Gamma banaketaren Beta parametroa.	Metatua	0 edo FALSE (faltsua) balioak probabilitatearen dentsitate-funtzioa kalkulatzen du. Beste edozein baliok, TRUE (egiazkoa) balioak edo baliorik ez ezartzeak banaketa metatuaren funtzioa kalkulatzen du.
+GAMMAINV		Alderantzizko gamma banaketaren balioak.	Zenbakia	Alderantzizko gamma banaketa kalkulatu behar zaion probabilitate-balioa.	Alfa	Gamma banaketaren Alfa (forma) parametroa.		Gamma banaketaren Beta (eskala) parametroa.
+GAMMALN		Gamma funtzioaren logaritmo naturala ematen du.	Zenbakia	Gamma funtzioaren logaritmo naturala kalkulatu behar zaion balioa.
+GCD		Zatitzaile komunetako handiena	Osoko zenbakia	1 osoko zenbakia; 2 osoko zenbakia,… zatitzaile komunetako handiena kalkulatu behar zaien osoko zenbakiak dira.
+GEOMEAN		Lagin baten batez besteko geometrikoa ematen du.	Zenbakia	Zenbakia 1, zenbakia 2... lagin bati dagozkion zenbakizko argumentuak dira.
+GESTEP		Zenbaki bat atalaseko balioa baino handiagoa ote den probatzen du	Kopurua	Atalaseko balioarekin konparatu beharreko balioa	Atalasea	Atalase-balioa
+HARMEAN		Lagin baten batez besteko harmonikoa ematen du.	Zenbakia	Zenbakia 1, zenbakia 2... lagin bati dagozkion zenbakizko argumentuak dira.
+HEX2BIN		Zenbaki hamaseitarra zenbaki bitar bihurtzen du	Kopurua	Bihurtu beharreko zenbaki hamaseitarra (testu gisa)	Tokiak	Zenbat zifra erabiliko diren
+HEX2DEC		Zenbaki hamaseitarra zenbaki hamartar bihurtzen du	Kopurua	Bihurtu beharreko zenbaki hamaseitarra (testu gisa)
+HEX2OCT		Zenbaki hamaseitarra zenbaki zortzitar bihurtzen du	Kopurua	Bihurtu beharreko zenbaki hamaseitarra (testu gisa)	Tokiak	Zenbat zifra erabiliko diren
+HLOOKUP		Zehaztutako balioa matrize baten lehen errenkadan bilatzen du, eta adierazitako gelaxkako balioa itzultzen du.	Bilaketa-irizpidea	Lehen errenkadan aurkitu beharreko balioa.	Matrizea	Erreferentziako matrizea edo barrutia.	Indizea	Matrizeko errenkadaren indizea.	Barruti ordenatuko bilaketa	Balioa TRUE (egiazkoa) bada edo eman ez bada, matrizearen bilaketa-errenkadak barrutien serie bat ordezkatzen du, eta gorantz ordenatu behar da.
+HOUR		Ordu-balio bati dagokion eguneko orduaren zenbaki sekuentziala (0-23) ematen du.	Zenbakia	Orduaren barne-balioa
+HYPERLINK		Eraiki hiperesteka bat.	URLa	URL klikagarria.	Testu-gelaxka	Bistaratuko den testu-gelaxka.
+IF		Egin beharreko proba logikoa zehazten du.	Proba	TRUE (egiazkoa) edo FALSE (faltsua) izan daitekeen edozein balio edo adierazpen.	Orduan balioa	Funtzioak eman behar duen balioa, proba logikoa TRUE (egiazkoa) bada.	Bestela balioa	Funtzioak eman behar duen balioa, proba logikoa FALSE (faltsua) bada.
+IFERROR		Balioa ematen du errore-baliorik ez badago, bestela ordezko balioa.	Balioa	Testu bihurtu beharreko balioa.	Ordezko balioa	Emango den ordezko balioa, balioa errore-balio bat bada.
+IFS		Baldintza bat edo gehiago egiaztatzen ditu eta egiazko lehen baldintzari dagokion balioa itzultzen du.	Proba	TRUE (egiazkoa) edo FALSE (faltsua) izan daitekeen edozein balio edo adierazpen.	Emaitza	Funtzioaren emaitza proba TRUE (egiazkoa) bada.
+INDEX		Barruti jakin bateko gelaxka baten edukia ematen du.	Erreferentzia	Barruti (anizkoitz) baten erreferentzia.	Errenkada	Barrutiko zenbatgarren errenkada.	Zutabea	Barrutiko zenbatgarren zutabea.	Barrutia	Erreferentzian barruti anizkoitza adierazi bada, azpibarrutiarearen indizea adierazten da hemen.
+INDIRECT		Testu-forman adierazitako gelaxkaren edukia ematen du.	Erreferentzia			Erreferentzia-estiloa: 0 edo FALSE (faltsua) R1C1 estiloa adierazten du; beste edozein balio edo hutsik uzteak A1 estiloa adierazten du.
+INT		Zenbakia beherantz biribiltzen du, osoko zenbaki hurbilenera.	Zenbakia	Behera biribildu beharreko zenbakia.
+INTERCEPT		Erregresio linealaren lerroaren eta Y ardatzaren arteko ebakidura ematen du.	Y datuak	Y datu-matrizea.	X datuak	X datu-matrizea.
+INTRATE		Erabat inbertitutako titulu baten interes-tasa ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Inbertsioa	Inbertsioa	Diru-itzulketa	Itzuliko den balioa	Oinarria	Oinarria
+IPMT		Interes konposatua. Kapitalaren gaineko interes-ordainketa kalkulatzen du ordainketa erregularrak eta interes-tasa konstantea epealdi jakin batean dituen inbertsio baterako.	Tasa	Epealdi bakoitzeko interes-tasa.	Epealdia	Epealdiak. Interes konposatua kalkulatu behar zaien epealdiak. P =1 balioa lehen epealdian, P = NPER azken epealdian.		Ordainketa-epealdia. Urtekoa (pentsioa) ordaintzeko erabilitako epealdi-kopurua		Uneo balioa. Ordainketa-serie baten uneko balioa		Etorkizuneko balioa. Azken ordainketaren ondoren lortu beharreko balioa (azken balioa).	Mota	Modua = 1 mugaeguna epealdi-hasieran, = 0 epealdi-amaieran.
+IRR		Inbertsio baten barne-errendimenduaren tasa ematen du, kostuak edo mozkinak alde batera utzita.	Balioak	Ordainketei dagozkien kopuruak dituen matrizea edo gelaxka-erreferentzia.	Zenbatetsia	Zenbatetsia. Errendimendu-tasaren balio kalkulatua, iterazioen kalkulurako erabiliko dena.
+ISBLANK		Balioa gelaxka huts bati badagokio, TRUE (egiazkoa) ematen du.	Balioa	Aztertu beharreko balioa.
+ISERROR		Balioa errore-balioa baldin bada, TRUE (egiazkoa) ematen du.	Balioa	Aztertu beharreko balioa.
+ISEVEN		TRUE (egia) itzultzen du osoko zenbakira moztutako balioa bikoitia bada.	Balioa	Aztertu beharreko balioa.
+ISNUMBER		Balioa zenbaki bat bada, TRUE (egiazkoa) ematen du.	Balioa	Aztertu beharreko balioa.
+ISODD		TRUE (egia) itzultzen du osoko zenbakira moztutako balioa bakoitia bada.	Balioa	Aztertu beharreko balioa.
+ISOWEEKNUM		Emandako datari dagokion egutegiko ISO 8601 astea kalkulatzen du.	Zenbakia	Dataren barne-zenbakia.
+ISPMT		Amortizazio konstanteko mailegu baten interesa kalkulatzen du.	Tasa	Maileguaren interes-tasa.	Epealdia	Interesa kalkulatzeko amortizazio-epealdien kopurua.	Epealdiak guztira	Amortizazio-epealdi guztien kopurua.	Inbertsioa	Inbertsioaren zenbatekoa.
+ISTEXT		Balioa testua bada, TRUE (egiazkoa) ematen du.	Balioa	Aztertu beharreko balioa.
+LARGE		Lagin baten k-garren baliorik handiena ematen du.	Datuak	Lagineko datuen matrizea.	Heina	Balioaren heina.
+LCM		Anizkoitz komunetako txikiena	Osoko zenbakia	1 osoko zenbakia; 2 osoko zenbakia,… anizkoitz komunetako txikiena kalkulatu behar zaien osoko zenbakiak dira.
+LEFT		Testuko lehen karakterea edo karaktereak ematen ditu.	Testua	Hasierako karakterea(k) hartzeko testua.	Zenbakia	Hasierako zenbat karaktere hartu behar diren.
+LEN		Testu-kate baten luzera kalkulatzen du.	Testua	Neurtu beharreko testua.
+LINEST		Erregresio linealaren parametroak kalkulatzen ditu matrize gisa.	Y datuak	Y datu-matrizea.	X datuak	X datu-matrizea.	Mota lineala	Mota = 0 bada, zero puntutik kalkulatuko dira linealak; bestela, lerratutako linealak.	Estatistikak	Parametroa = 0 bada, erregresio-koefizientea besterik ez da kalkulatuko; bestela, beste balioak ere kalkulatuko dira.
+LN		Zenbaki baten logaritmo naturala kalkulatzen du.	Zenbakia	0 baino handiagoa den eta logaritmo naturala kalkulatu behar zaion balioa.
+LOG		Logaritmoa kalkulatzen du zehaztutako edozein oinarritan.	Zenbakia	0 baino handiagoa den eta logaritmoa kalkulatu behar zaion balioa.	Oinarria	Logaritmoaren oinarria. Adierazten ez bada, oinarritzat 10 hartzen da.
+LOG10		Zenbaki baten logaritmo hamartarra kalkulatzen du.	Zenbakia	0 baino handiagoa den eta logaritmoa kalkulatu behar zaion balioa.
+LOGINV		Banaketa normal logaritmikoaren alderantzizkoaren balioak.	Zenbakia	Alderantzizko banaketa normal logaritmikoa kalkulatu behar zaion probabilitate-balioa.	Batez bestekoa	Batezbestekoa. Banaketa normal logaritmikoaren batezbestekoa.		Desbideratze estandarra. Banaketa normal logaritmikoaren desbideratze estandarra.
+LOGNORMDIST		Banaketa normal logaritmikoaren balioak.	Zenbakia	Banaketa normal logaritmikoa kalkulatu behar zaion balioa.	Batez bestekoa	Banaketa normal logaritmikoaren batezbestekoa. 0 ezartzen da ezer adierazten ez bada.		Banaketa normal logaritmikoaren desbideratze estandarra. 1 ezartzen da ezer adierazten ez bada.
+LOOKUP		Bektore bateko balio bat ematen du, beste bektore bateko balioekin konparatuta.	Bilaketa-irizpidea	Konparaziorako erabiliko den balioa.	Bilaketa bektorea	Zein bektoretan (errenkada edo zutabea) egingo den bilaketa.	Emaitzako bektorea	Zein bektoretatik (errenkada edo barrutia) hartuko den emaitza.
+LOWER		Testua minuskulaz jartzen du.	Testua	Dena minuskulaz jarri behar den testua.
+MATCH		Balioak konparatu ondoren, matrizean zein posizio duen definitzen du.	Bilaketa-irizpidea	Konparaziorako erabiliko den balioa.	Bilatze-matrizea	Zein matrizetan (barrutitan) egin behar den bilaketa.	Mota	Motak honako balioak har ditzake: 1 (lehen zutabe-matrizea gorantz), 0 (bat etortze zehatza edo komodin edo adierazpen erregular bidezko bat etortzea) edo -1 (lehen zutabe-matrizea beherantz) eta konparazioetan erabiliko den irizpidea zehazten du.
+MAX		Argumentu-zerrenda bateko balio handiena ematen du.	Zenbakia	Zenbakia 1, zenbakia 2… zenbakizko argumentuak dira, haien arteko handiena zehazteko erabiliko direnak.
+MAXA		Argumentu-zerrenda bateko balio handiena ematen du. Testua zero gisa ebaluatzen da.	Balioa	Balioa 1, balioa 2… haien arteko baliorik handiena zehazteko erabiliko diren argumentuak dira.
+MAXIFS		Irizpide anitz barruti anitzetan betetzen dituen barruti bateko gelaxken balioak batzen ditu.	Gehieneko barrutia	Gehienekoa zehazteko erabiliko den barrutia.	Barrutia	Barrutia 1, barrutia 2... emandako irizpidearekin ebaluatu behar diren barrutiak dira.	Irizpidea	Irizpidea 1, irizpidea 2... emandako barrutiei aplikatuko zaizkien irizpideak dira.
+MDETERM		Determinantea ematen du.	Matrizea	Determinantea zehazteko matrizea.
+MEDIAN		Laginaren mediana ematen du.	Zenbakia	Zenbakia 1, zenbakia 2... lagin bati dagozkion zenbakizko argumentuak dira.
+MID		Testu baten zati bat ematen du.	Testua	Karaktere-kate bat hartzeko testua.	Hasiera	Zein kokagunetan hasi behar duen hitz-zatia hartzen.	Zenbakia	Zenbat karaktere hartu behar dituen.
+MIN		Argumentu-zerrenda bateko balio txikiena ematen du.	Zenbakia	Zenbakia 1, zenbakia 2… zenbakizko argumentuak dira, haien arteko txikiena zehazteko erabiliko direnak.
+MINA		Argumentu-zerrenda bateko balio txikiena ematen du. Testua zero gisa ebaluatzen da.	Balioa	Balioa 1, balioa 2... haien arteko baliorik txikiena zehazteko erabiliko diren argumentuak dira.
+MINIFS		Irizpide anitz barruti anitzetan betetzen dituen barruti bateko gelaxken gutxieneko balioa itzultzen du.	Gutxieneko barrutia	Gutxienekoa zehazteko erabiliko den barrutia.	Barrutia	Barrutia 1, barrutia 2... emandako irizpidearekin ebaluatu behar diren barrutiak dira.	Irizpidea	Irizpidea 1, irizpidea 2... emandako barrutiei aplikatuko zaizkien irizpideak dira.
+MINUTE		Ordu-balioari dagokion orduko minutuaren zenbaki sekuentziala (0-59) ematen du.	Zenbakia	Orduaren barne-balioa.
+MINVERSE		Matrize baten alderantzizkoa ematen du.	Matrizea	Alderantzikatu beharreko matrizea.
+MIRR		Inbertsio-sail baten barne-errendimenduaren tasa aldatua ematen du.	Balioak	Ordainketei dagozkien kopuruak dauden matrizea edo gelaxka-erreferentzia.	Inbertsioa	Inbertsioen interes-tasa (matrizeko balio negatiboak).	Berrinbertsio-tasa	Berrinbertsioen interes-tasa (matrizeko balio positiboak).
+MMULT		Matrize-biderketa. Bi matrizeren biderkadura itzultzen du	1. matrizea	Matrize-biderketarako lehen matrizea.	2. matrizea	Bigarren matrizea (lehen matrizearen zutabe kopuruak eta bigarrenaren errenkada kopuruak berdinak izan behar dute).
+MOD		Zatiketa baten hondarra kalkulatzen du.	Zatikizuna	Zatitu beharreko zenbakia.	Zatitzailea	Zatikizuna zatitzeko zenbakia.
+MODE		Lagin bateko maiztasun handieneko balioa ematen du.	Zenbakia	Zenbakia 1, zenbakia 2... lagin bati dagozkion zenbakizko argumentuak dira.
+MONTH		Data-balio bati dagokion urteko hilabetearen zenbaki sekuentziala ematen du (1-12).	Zenbakia	Dataren barne-zenbakia.
+MROUND		Zehaztutako anizkoitzera biribildutako zenbakia ematen du	Kopurua	Biribildu beharreko zenbakia	Anizkoitza	Zein anizkoitzera biribildu nahi duzun zenbakia
+MULTINOMIAL		Zenbaki multzo baten koefiziente multinominala ematen du	Kopurua	Koefiziente multinominala kalkulatu nahi diozun zenbakia edo zenbaki-zerrenda
+MUNIT		Tamaina jakin bateko matrize unitario karratua ematen du.	Neurriak	Matrize unitarioaren tamaina.
+NEGBINOMDIST		Banaketa binomial negatiboaren balioak.		Saio-sail bateko hutsegite kopurua.		Saio-sekuentziako arrakasta kopurua.		Saio baten arrakasta-probabilitatea.
+NETWORKDAYS		Bi dataren arteko lanegun-kopurua ematen du asteburuko egunak eta jaiegunak adierazteko argumentuak erabiliz.	Hasiera-data	Kalkulurako hasiera-data.	Amaiera-data	Kalkulurako amaiera-data.	Daten zerrenda	Jaieguntzat hartuko diren egunen multzoa (aukerakoa).
+NOMINAL		Urteko interes-tasa nominala kalkulatzen du, interes-tasa efektibotik abiatuta.	Tasa efektiboa	Interes-tasa efektiboa		Epealdiak. Interes-ordainketaren kopurua urteko.
+NORMDIST		Banaketa normalaren balioak.	Zenbakia	Banaketa normala kalkulatu behar zaion balioa.	Batezbestekoa	Batezbestekoa. Banaketa normalaren batezbesteko balioa.		Desbideratze estandarra. Banaketa normalaren desbideratze estandarra.		0 edo FALSE (faltsua) balioak probabilitatearen dentsitate-funtzioa kalkulatzen du. Beste edozein baliok, TRUE (egiazkoa) balioak edo baliorik ez ezartzeak banaketa metatuaren funtzioa kalkulatzen du.
+NORMINV		Alderantzizko banaketa normalaren balioak.	Zenbakia	Alderantzizko banaketa normala kalkulatu behar zaion probabilitate-balioa.	Batez bestekoa	Batezbestekoa. Banaketa normalaren batezbesteko balioa.		Desbideratze estandarra. Banaketa normalaren desbideratze estandarra.
+NORMSDIST		Banaketa normal estandar metatuaren balioak.	Zenbakia	Banaketa normal estandarra kalkulatu behar zaion balioa.
+NORMSINV		Alderantzizko banaketa normal estandarraren balioak.	Zenbakia	Alderantzizko banaketa normal estandarra kalkulatu behar zaion probabilitate-balioa.
+NOT		Argumentuaren balioa alderantzikatzen du.	Balio logikoa	TRUE (egiazkoa) edo FALSE (faltsua) izan daitekeen adierazpena.
+NOW		Ordenagailuaren uneko ordua ematen du.
+NPER		Ordainketa-epealdia. Inbertsio baten ordainketa-kopurua itzultzen du, ordainketa erregularretan eta interes-tasa konstantean oinarrituz.	Tasa	Epealdi bakoitzeko interes-tasa.		Ordainketa erregularrak. Epealdi bakoitzean ordaindu beharreko urteko konstantea.		Uneo balioa. Ordainketa-serie baten uneko balioa		Etorkizuneko balioa. Azken ordainketaren ondoren lortu beharreko balioa (azken balioa).	Mota	Modua = 1 mugaeguna epealdi-hasieran, = 0 epealdi-amaieran.
+NPV		Uneko balio garbia. Inbertsio baten uneko balio garbia kalkulatzen du, ordainketa periodikoen serie batean eta deskontu-tasa batean oinarrituta.	Tasa	Epealdi baterako deskontu-tasa.	Balioa	Balioa 1, balioa 2... ordainketak eta sarrerak adierazten dituzten argumentuak dira.
+NUMTOBASE		Osoko zenbaki positibo bat beste zenbaki-sistema bateko testu bihurtzen du, adierazitako oinarriaren arabera.	Zenbakia	Bihurtu beharreko zenbakia.	Erroa	Zein oinarritan dagoen testua; 2 – 36 barrutikoa izan behar du.	Gutxieneko luzera	Testua ez bada adierazitako luzerara iristen, zeroak gehituko dira katearen ezkerraldean.
+OCT2BIN		Zenbaki zortzitarra zenbaki bitar bihurtzen du	Kopurua	Zenbaki zortzitarra (testu gisa)	Tokiak	Zenbat zifra erabiliko diren
+OCT2DEC		Zenbaki zortzitarra zenbaki hamartar bihurtzen du	Kopurua	Zenbaki zortzitarra (testu gisa)
+OCT2HEX		Zenbaki zortzitarra zenbaki hamaseitar bihurtzen du	Kopurua	Zenbaki zortzitarra (testu gisa)	Tokiak	Zenbat zifra erabiliko diren
+ODD		Zenbaki positiboa gora biribiltzen du eta negatiboa behera, osoko zenbaki bakoiti hurbilenera.	Zenbakia	Gora biribildu beharreko zenbakia.
+OFFSET		Abiapuntutik lerratutako gelaxkaren erreferentzia ematen du.	Erreferentzia	Abiapuntu gisa hartzen den erreferentzia (gelaxka).	Errenkadak	Abiapuntutik zenbat errenkada gorago edo beherago.	Zutabeak	Abiapuntutik zenbat zutabe ezkerrera edo eskuinera.	Altuera	Mugitutako erreferentziaren errenkada kopurua.	Zabalera	Mugitutako erreferentziaren zutabe kopurua.
+OR		Argumenturen bat TRUE (egiazkoa) bada, TRUE ematen du.	Balio logikoa	1 balio logikoa, 2 balio logikoa… probatu beharreko baldintzak dira, eta TRUE (egiazkoa) edo FALSE (faltsua) izan daitezkeenak.
+PEARSON		Pearson-en produktu-memento korrelazio-koefizientea ematen du.	1 datuak	Lehen erregistroaren matrizea.	2 datuak	Bigarren erregistroaren matrizea.
+PERCENTILE		Lagin baten alfa ehunekoa itzultzen du.	Datuak	Lagineko datuen matrizea.	Alfa	0 eta 1 arteko ehuneko-balioa, biak barne.
+PERCENTRANK		Lagin bateko balio baten ehuneko heina ematen du.	Datuak	Lagineko datuen matrizea.	Balioa	Zein balioren ehuneko heina zehaztu behar den.	Esangura	Digitu esanguratsuen kopurua emandako ehunekorako: ezer ez bada adierazten, 3 balioa erabiliko da.
+PERMUT		Errepikatu gabeko permutazioak kalkulatzen ditu.	Kopurua 1	Elementu guztien kopurua.	Kopurua 2	Hautatutako elementu kopurua.
+PERMUTATIONA		Emandako objektu kopuru baten permutazioak kalkulatzen ditu. (errepikapenak onartuta)	Kopurua 1	Elementu guztien kopurua.	Kopurua 2	Hautatutako elementu kopurua.
+PHI		Banaketa normal estandar baten banaketa-funtzioaren balioak.	Zenbakia	Banaketa normal estandarra kalkulatu behar zaion balioa.
+PI		Pi zenbakiaren balioa ematen du.
+PMT		Ordainketa erregularrak. Urteko baten ordainketa periodikoa itzultzen du, ordainketa erregularretan eta interes-tasa periodiko finko batean oinarrituz.	Tasa	Epealdi bakoitzeko interes-tasa.		Ordainketa-epealdia. Urtekoa (pentsioa) ordaintzeko erabilitako epealdi kopurua		Uneo balioa. Ordainketa-serie baten uneko balioa		Etorkizuneko balioa. Azken ordainketaren ondoren lortu beharreko balioa (azken balioa).	Mota	Modua = 1 mugaeguna epealdi-hasieran, = 0 epealdi-amaieran.
+POISSON		Poisson-en banaketa ematen du.	Zenbakia	Poisson-en banaketa kalkulatu behar zaion balioa.	Batez bestekoa	Batezbestekoa. Poisson banaketaren batezbesteko balioa.	Metatua	0 edo FALSE (faltsua) balioak probabilitatearen dentsitate-funtzioa kalkulatzen du. Beste edozein baliok, TRUE (egiazkoa) balioak edo baliorik ez ezartzeak banaketa metatuaren funtzioa kalkulatzen du.
+POWER		a^b itzultzen du, a oinarria ber b berretzailea.	Oinarria	a^b berreturaren a oinarria.	Berretzailea	a^b berreturaren b berretzailea.
+PPMT		Amortizazioa. Inbertsio baten amortizazio-kopurua kalkulatzen du epealdiko, ordainketa erregularrak eta interes-tasa konstantea aplikatuta.	Tasa	Epealdiko interes-tasa.	Epealdia	Epealdia. Amortizazioak kalkulatu behar zaizion epealdia. Per = 1 lehen epealdian, P = NPER azken epealdian		Ordainketa-epealdia. Urtekoa (pentsioa) ordaintzeko erabilitako epealdi-kopurua		Uneko balioa. Uneko balioa edo urtekoak unean balio duen kantitatea.		Etorkizuneko balioa. Azken ordainketaren ondoren lortutako balioa (azken balioa).	Mota	Modua = 1 mugaeguna epealdi-hasieran, = 0 epealdi-amaieran.
+PRICE		Interes periodikoak ordaintzen dituen titulu baten prezioa ematen du, 100 moneta-unitateko balio nominalean oinarrituta.	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Tasa	Interes-tasa	Etekina	Urteko etekina	Diru-itzulketa	Itzuliko den balioa	Maiztasuna	Maiztasuna	Oinarria	Oinarria
+PRICEDISC		100 moneta-unitateko balio nominaleko eta interesik gabeko titulu baten prezioa ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Deskontua	Deskontua	Diru-itzulketa	Itzuliko den balioa	Oinarria	Oinarria
+PRICEMAT		Interesak mugaegunean ordaintzen dituen titulu baten prezioa ematen du, 100 moneta-unitateko balio nominala oinarri hartuta	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Jaulkipena	Jaulkipen-data	Tasa	Interes-tasa	Etekina	Urteko etekina	Oinarria	Oinarria
+PROB		Bitarte baten probabilitate diskretua ematen du.	Datuak	Laginaren datu-matrizea.	Probabilitatea	Probabilitate asoziatuen matrizea.	Hasi	Batu beharreko probabilitateak dituen balio-bitartearen hasiera.	Amaiera	Batu beharreko probabilitateak dituen balio-bitartearen bukaera.
+PRODUCT		Argumentuak biderkatzen ditu	Zenbakia	1 zenbakia, 2 zenbakia… biderkatu eta emaitza adierazi beharreko argumentuak dira.
+PROPER		Maiuskula bihurtzen du hitz guztietako lehen letra.	Testua	Testu honetako hitzen hasierei letra maiuskula jarri behar zaie.
+PV		Uneo balioa. Inbertsio baten uneko balioa kalkulatzen du.	Tasa	Epealdi bakoitzeko interes-tasa.		Ordainketa-epealdia. Urtekoa ordaintzeko erabilitako epealdi-kopurua		Ordainketa erregularrak. Epealdi bakoitzean ordaindutako urteko-kopuru konstantea.		Etorkizuneko balioa. Azken ordainketaren ondoren lortu beharreko balioa (azken balioa).	Mota	Modua = 1 mugaeguna epealdi-hasieran, = 0 epealdi-amaieran.
+QUARTILE		Lagin baten kuartila ematen du.	Datuak	Lagineko datuen matrizea.	Mota	Kuartila mota (0 = MIN, 1 = 25%, 2 = 50%, 3 = 75%, 4 = MAX).
+QUOTIENT		Zatiketa baten zati osoa ematen du	Zenbakitzailea	Zatikizuna	Izendatzailea	Zatitzailea
+RADIANS		Graduetatik radianetara bihurtzen du	Zenbakia	Angelua gradutan.
+RAND		0 eta 1 arteko ausazko zenbaki bat ematen du.
+RANDBETWEEN		Zehaztutako beheko eta goiko balioen artean (biak barne) dagoen ausazko osoko zenbaki bat itzultzen du.	Behean	Itzuli daitekeen osoko zenbaki txikiena	Goian	Itzuli daitekeen osoko zenbaki handiena
+RANK		Lagin bateko balio baten heina ematen du.	Balioa	Zein balioren heina adierazi behar den.	Datuak	Lagineko datuen matrizea.	Mota	Sekuentzia-ordena: 0 edo ezer ez = beherantz; 0 ez den beste edozein balio = gorantz.
+RATE		Inbertsio baten interes-tasa konstantea kalkulatzen du, ordainketa erregularretan oinarrituta.		Ordainketa-epealdia. Urtekoa (pentsioa) ordaintzeko erabilitako epealdi kopurua.		Ordainketa erregularrak. Epealdi bakoitzean ordaindu beharreko urteko konstantea.		Uneo balioa. Ordainketa-serie baten uneko balioa		Etorkizuneko balioa. Azken ordainketaren ondoren lortu beharreko balioa (azken balioa).	Mota	Modua = 1 mugaeguna epealdi-hasieran, = 0 epealdi-amaieran.	Zenbatetsia	Zenbatetsia. Interes-tasa estimatua kalkulu-metodo iteratiborako.
+RECEIVED		Erabat inbertitutako titulu baten mugaegunean, jaso den kopurua ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Inbertsioa	Inbertsioa	Deskontua	Deskontua	Oinarria	Oinarria
+REPLACE		Testu-kate bateko karaktereak beste testu-kate batekin ordezten ditu.	Testua	Zenbait karaktere ordeztu behar zaizkion testua.	Kokagunea	Zein kokagunetik aurrera ordeztu behar den testua.	Luzera	Ordeztu beharreko karaktere kopurua.	Testu berria	Txertatu beharreko testua.
+REPT		Testua errepikatzen du adierazi adina aldiz.	Testua	Errepikatu beharreko testua.	Zenbakia	Zenbat aldiz errepikatu behar den testua.
+RIGHT		Testu-kateko azken karakterea edo karaktereak ematen ditu.	Testua	Bukaerako karakterea(k) hartzeko testua.	Zenbakia	Bukaerako zenbat karaktere hartu behar diren.
+ROMAN		Zenbaki bat zenbaki erromatar bihurtzen du.	Zenbakia	Erromatar bihurtu beharreko zenbakia; 0 – 3999 barrutian egon behar du.	Modua	Balio hau gero eta altuagoa izan, zenbaki erromatarra gehiago sinplifikatuko da. Balioak 0 - 4 barrutian egon behar du.
+ROUND		Zenbaki bat biribiltzen du, zehaztutako doitasunaren arabera.	Zenbakia	Biribildu beharreko zenbakia.	Kopurua	Biribiltzeko posizio kopurua: zenbaki positiboa dezimalak zehazteko, negatiboa koma aurreko posizioak adierazteko.
+ROUNDDOWN		Zenbaki bat behera biribiltzen du, zehaztutako doitasunaren arabera.	Zenbakia	Behera biribildu beharreko zenbakia.	Kopurua	Biribiltzeko posizio kopurua: zenbaki positiboa dezimalak zehazteko, negatiboa koma aurreko posizioak adierazteko.
+ROUNDUP		Zenbakia gora biribiltzen du, zehaztutako doitasunaren arabera.	Zenbakia	Gora biribildu beharreko zenbakia.	Kopurua	Biribiltzeko posizio kopurua: zenbaki positiboa dezimalak zehazteko, negatiboa koma aurreko posizioak adierazteko.
+ROW		Erreferentzia baten barruko errenkada-zenbakia definitzen du.	Erreferentzia	Gelaxka edo barruti baten erreferentzia.
+ROWS		Matrize edo erreferentzia batek zenbat errenkada dituen ematen du.	Matrizea	Zein matrizeren (erreferentziaren) errenkada kopurua adierazi behar den.
+RSQ		Pearson-en produktu-memento korrelazio-koefizientearen karratua ematen du.	Y datuak	Y datu-matrizea.	X datuak	X datu-matrizea.
+SEARCH		Testu-balio bat beste baten barruan bilatzen du (maiuskulak eta minuskulak berezi gabe).	Bilatu testua	Bilatu beharreko testua.	Testua	Testu honetan egin behar da bilaketa.	Kokagunea	Testuko zein kokagunetan hasiko den bilatzen.
+SEC		Angelu baten sekantea ematen du. SEC(x)=1/COS(x)	Angelua	Sekantea kalkulatu behar zaion angelua radianetan.
+SECH		Angelu hiperboliko baten sekante hiperbolikoa ematen du. SECH(x)=1/COSH(x)	Angelua	Sinua kalkulatu behar zaion angelua radianetan.
+SECOND		Ordu-balio bati dagokion minutuko segundoaren zenbaki sekuentziala (0-59) ematen du.	Zenbakia	Orduaren barne-balioa.
+SERIESSUM		Berretura-serie baten batura ematen du		Berretura-seriearen aldagai independentea		X berretzeko hasierako potentzia		N zenbatean gehitu behar den serieko termino bakoitzeko	Koefizienteak	X aldagaiaren elkarren ondoko berretura bakoitza biderkatzeko erabiliko den koefiziente multzoa
+SIGN		Zenbaki baten ikur aljebraikoa ematen du.	Zenbakia	Ikur aljebraikoa zehaztu behar zaion zenbakia.
+SIN		Zenbaki baten sinua ematen du.	Zenbakia	Sinua kalkulatu behar zaion angelua radianetan.
+SINH		Zenbaki baten sinu hiperbolikoa ematen du.	Zenbakia	Sinu hiperbolikoa kalkulatu behar zaion balioa.
+SLN		Epealdi bakoitzeko balio-galtze lineala kalkulatzen du.	Kostua	Erosketa-kostua. Aktiboaren hasierako kostua.	Hondar-balioa	Hondar-balioa: Aktiboari balio-bizitzaren amaieran geratuko zaion balioa.	Bizitza	Bizitza erabilgarria. Epealdi kopurua aktiboaren bizitza erabilgarrian.
+SLOPE		Erregresio linealaren lerroaren malda ematen du.	Y datuak	Y datu-matrizea.	X datuak	X datu-matrizea.
+SMALL		Lagin bateko k-garren balio txikiena ematen du.	Datuak	Lagineko datuen matrizea.	Heina	Balioaren heina.
+SQRT		Zenbaki baten erro karratua ematen du.	Zenbakia	Erro karratua kalkulatu behar zaion balio positiboa.
+SQRTPI		Pi-rekin biderkatutako zenbakiaren erro karratua ematen du	Kopurua	Pi-rekin biderkatuko den zenbakia
+STANDARDIZE		Ausazko aldagai bat balio normalizatu bihurtzen du.	Zenbakia	Estandarizatu beharreko balioa.	Batez bestekoa	Banaketaren batez besteko balioa.		Eskalarako erabilitako desbideratze estandarra.
+STDEV		Lagin baten desbideratze estandarra kalkulatzen du.	Zenbakia	Zenbakia 1, zenbakia 2 … populazio-lagin bati dagozkion zenbakizko argumentuak dira.
+STDEVA		Lagin baten desbideratze estandarra ematen du. Testua zero gisa ebaluatzen da.	Balioa
+STDEVP		Desbideratze estandarra ematen du populazio osoan oinarrituta.	Zenbakia	Zenbakia 1, zenbakia 2 … populazio bati dagozkion zenbakizko argumentuak dira.
+STDEVPA		Sesbideratze estandarra ematen du populazio osoan oinarrituta. Testua zero gisa ebaluatzen da.	Balioa	Balioa 1, balioa 2... populazio bati dagozkion argumentuak dira.
+SUBSTITUTE		Kate bateko testu zaharra testu berriarekin ordezten du.	Testua	Ordeztu beharreko testu-katea duen testua.	Bilaketa-testua	(Behin eta berriro) ordeztu beharreko kate partziala.	Testu berria	Testu-kate zaharraren ordez jarri beharreko testua.	Agerraldia	Testu zaharraren zer gertaera ordeztuko den.
+SUBTOTAL		Kalkulu-orriko subtotalak kalkulatzen ditu.	Funtzioa	Funtzio-indizea. Funtzio posibleen indizea da: totala, max,...	Barrutia	Kontuan hartu beharreko gelaxka-barrutia.
+SUM		Argumentu guztien batura ematen du.	Zenbakia	1 zenbakia, 2 zenbakia… argumentuak dira, eta guztien batura da kalkulatu beharrekoa.
+SUMIF		Baldintza betetzen duten argumentuak batzen ditu.	Barrutia	Emandako irizpideen arabera ebaluatu beharreko barrutia.	Irizpideak	Barrutiari aplikatuko zaion irizpidea.	Batuketa-barrutia	Zein barrutitako balioak batu behar diren.
+SUMIFS		Irizpide anitz barruti anitzetan betetzen dituen barruti bateko gelaxken balioak batzen ditu.	Batuketa-barrutia	Zein barrutitako balioak batu behar diren.	Barrutia	1 barrutia, 2 barrutia... emandako irizpidearekin ebaluatu behar diren barrutiak dira.	Irizpideak	1 irizpidea, 2 irizpidea... emandako barrutiei aplikatuko zaizkien irizpideak dira.
+SUMPRODUCT		(Barne-biderketa) Matrizeko argumentuen biderketaren batura ematen du.	Matrizea	Matrizea 1, matrizea 2... biderkatuko diren argumentuak dituzten matrizeak dira.
+SUMSQ		Argumentuen karratuen batura ematen du.	Zenbakia	1 zenbakia, 2 zenbakia… argumentuak dira, eta horien karratuen batura da kalkulatu beharrekoa.
+SUMX2MY2		Bi matrizeren karratuen arteko kenduren batuketa egiten du.	X matrizea	Argumentuen karratuak batzeko lehen matrizea.	Y matrizea	Argumentuen karratuaren kenketa egiteko bigarren matrizea.
+SUMX2PY2		Bi matrizeren karratuen batura kalkulatzen du.	X matrizea	Argumentuen karratuak batzeko lehen matrizea.	Y matrizea	Argumentuen karratuaren batura egiteko bigarren matrizea.
+SUMXMY2		Bi matrizeren kenduren karratuen batuketa egiten du.	X matrizea	Argumentuen kenketa egiteko lehen matrizea.	Y matrizea	Argumentuen kenketa egiteko bigarren matrizea.
+SWITCH		Adierazpenak konparatzen ditu balio/emaitza bikoteen zerrenda batekin, eta adierazpenarekin bat datorren lehen balioaren emaitzak itzultzen ditu. Adierazpena ez badator bat balioren batekin, emaitza lehenetsi bat itzultzen da, emaitza hori parametro-zerrendan baliorik gabe ipintzen bada.	Adierazpena	Balio1...balioN aurka konparatuko den balioa (N ≤ 127)	Balioa	Adierazpenekin konparatuko den balioa. Emaitzarik ematen ez bada, balioa emaitza lehenetsi gisa itzuliko da.	Emaitza	Dagokion balio argudioak adierazpenarekin bat datorrenean itzuliko den balioa.
+SYD		Aktibo baten epealdi jakin bateko balio aritmetikoki beherakorra (balio-galtzea) kalkulatzen du	Kostua	Erosketa-kostuak. Aktiboaren hasierako kostua	Hondar-balioa	Hondar-balioa: Aktiboari balio-bizitzaren amaieran geratuko zaion balioa.	Bizitza	Bizitza erabilgarria. Epealdi kopurua aktiboaren bizitza erabilgarrian.	Epealdia	Epealdia. Balio-galtzeko epealdia, batezbesteko bizitza erabilgarriaren denbora-unitate bera izan behar duena.
+T		Balio bat itzultzen du testua bada, bestela kate hutsa.	Balioa	Balioa egiaztatzeko, eta itzultzeko testua den kasuan.
+TAN		Zenbaki baten tangentea ematen du.	Zenbakia	Tangentea kalkulatu behar zaion angelua radianetan.
+TANH		Zenbaki baten tangente hiperbolikoa ematen du.	Zenbakia	Tangente hiperbolikoa kalkulatu behar zaion balioa.
+TDIST		T banaketa ematen du.	Zenbakia	T banaketa kalkulatu behar zaion balioa.	Askatasun-graduak	T banaketaren askatasun-graduak.	Modua	Modua = 1, ilara bakarreko proba kalkulatzen du; Modua = 2, bi ilarako banaketa.
+TEXTJOIN		Hainbat testu bakar batean konbinatzen ditu, gelaxka-barrutiak onartzen ditu argumentu gisa. Mugatzailea erabiltzen du elementuen artean.	Mugatzailea	Mugatzaile gisa erabiliko den testu-katea.	Saltatu gelaxka hutsak	TRUE (egiazkoa) bada, gelaxka hutsak ez ikusi egingo dira.	Testua	Kateatzerako testua eta/edo gelaxka-barrutiak.
+TIME		Ordu-balioa ematen du, ordu, minutu eta segundoen datuetatik abiatuta.	Ordua	Orduaren osoko zenbakia.	Minutua	Minutuaren osoko zenbakia.	Segundoa	Segundoaren osoko zenbakia.
+TIMEVALUE		Ordu-formatu posiblea duen testu baten serie-zenbakia ematen du.	Testua	Komatxoen artean idatzitako testu bat, %PRODUCTNAME ordu-formatura itzuliko dena.
+TINV		Alderantzizko T banaketaren balioak.	Zenbakia	Alderantzizko T banaketa kalkulatu behar zaion probabilitate-balioa.	Askatasun-graduak	T banaketaren askatasun-graduak.
+TODAY		Ordenagailuaren uneko data ematen du.
+TRANSPOSE		Matrize-trukatzea. Matrize baten errenkadak eta zutabeak trukatzen ditu.	Matrizea	Errenkadak eta zutabeak trukatzeko matrizea.
+TRIM		Sobera dauden zuriuneak kentzen ditu testutik.	Testua	Hitzen arteko soberako zuriuneak kenduko zaizkion testua.
+TRUE		TRUE (egiazkoa) balio logikoa ematen du.
+TRUNC		Zenbaki baten dezimalak trunkatzen ditu.	Zenbakia	Trunkatu beharreko zenbakia.	Kopurua	Zenbat dezimal utzi behar diren komaren ondoren.
+TTEST			1 datuak	Lehen erregistroaren matrizea.	2 datuak	Bigarren erregistroaren matrizea.	Modua	Moduak zenbat banaketa-ilara emango diren adierazten du. 1 = ilara bakarra, 2 = bi ilara	Mota
+UPPER		Testua maiuskulaz jartzen du.	Testua	Dena maiuskulaz jarri behar den testua.
+VALUE		Testua zenbaki bihurtzen du.	Testua	Zenbaki bihurtu beharreko testua.
+VAR		Lagin bateko bariantza kalkulatzen du.	Zenbakia	Zenbakia 1, zenbakia 2… populazio-lagin bati dagozkion zenbakizko argumentuak dira.
+VARA		Lagin batean oinarritutako bariantza ematen du. Testua zero gisa ebaluatzen da.	Balioa
+VARP		Populazio osoan oinarritutako bariantza kalkulatzen du.	Zenbakia	Zenbakia 1, zenbakia 2… populazio bat adierazten duten zenbakizko argumentuak dira.
+VARPA		Populazio osoan oinarritutako bariantza ematen du. Testua zero gisa ebaluatzen da.	Balioa	Balioa 1, balioa 2… populazio bat adierazten duten argumentuak dira.
+VDB		Balantze beherakor aldakorra. Balantze beherakorraren balio-galtzea ematen du epealdi jakin baterako.	Kostua	Kostua. Aktiboaren hasierako kostua	Hondar-balioa	Hondar-balioa. Aktiboari bizitza erabilgarriaren amaieran geratzen zaion hondar-balioa.	Bizitza	Bizitza erabilgarria. Epealdi kopurua aktiboaren bizitza erabilgarrian.	Hasiera	Hasiera. Balio-galtzeko lehen epealdia, bizitza erabilgarriaren denbora-unitate berean.	Amaiera	Amaiera. Balio-galtzeko azken epealdia, bizitza erabilgarriaren denbora-unitate berean.	Faktorea	Faktorea. Balio-galtzea murrizteko faktorea. Faktorea = 2 balioak tasa bikoitzeko balio-galtzea adierazten du.	AldaketarikEz	AldaketarikEz = 0 bidez, balio-galtze linealera aldatzen da, AldaketarikEz = 1 jarrita ez dago aldaketarik.
+VLOOKUP		Zehaztutako balioa matrize baten lehen zutabean bilatzen du, eta adierazitako gelaxkako balioa itzultzen du.	Bilaketa-irizpidea	Lehen zutabean aurkitu beharreko balioa.	Matrizea	Erreferentziako matrizea edo barrutia.	Indizea	Matrizeko zutabearen indize-zenbakia.	Barruti ordenatuko bilaketa	Balioa TRUE (egiazkoa) bada edo eman ez bada, matrizearen bilaketa-zutabeak barrutien serie bat ordezkatzen du, eta gorantz ordenatu behar da.
+WEEKDAY		Data-balioari dagokion asteko eguna ematen du osoko zenbaki gisa.	Zenbakia	Dataren barne-zenbakia.	Mota	Asteko lehen eguna eta erabiliko den kalkulu mota ezartzen ditu.
+WEEKNUM		Emandako datari dagokion egutegiko astea kalkulatzen du.	Zenbakia	Dataren barne-zenbakia.	Modua	Asteko lehen eguna eta 1. astea noiz hasten den adierazten du.
+WEIBULL		Weibull-en banaketaren balioak ematen ditu.	Zenbakia	Weibull-en banaketa kalkulatu behar zaion balioa.	Alfa	Weibull-en banaketaren alfa parametroa.		Weibull-en banaketaren beta parametroa.		Metatua. C=0 balioak dentsitate-funtzioa kalkulatzen du, C=1 balioak banaketa.
+WORKDAY		Zehaztutako lanegun kopuruaren aurreko edo ondorengo dataren serie-zenbakia ematen du	Hasiera-data	Hasierako data	Egunak	Zenbat lanegun hasiera-dataren aurretik edo ondoren.	Jaiegunak	Jaiegun berezien zerrenda (oporrak, festak, etab.)
+XIRR		Periodikoak ez diren ordainketa batzuen barneko errendimendu-tasa ematen du	Balioak	Balioak	Datak	Datak	Zenbatetsia	Balio zenbatetsia
+XNPV		Periodikoak ez diren ordainketa batzuen uneko balio garbia ematen du	Tasa	Interes-tasa	Balioak	Balioak	Datak	Datak
+XOR		TRUE (egiazkoa) ematen du argumentuen kopuru bakoiti batek TRUE balioa duela ebaluatzen bada.	Balio logikoa	1 balio logikoa, 2 balio logikoa… probatu beharreko baldintzak dira, eta TRUE (egiazkoa) edo FALSE (faltsua) izan daitezkeenak.
+YEAR		Data-balio bati dagokion urtea ematen du osoko zenbaki gisa.	Zenbakia	Dataren barne-zenbakia.
+YEARFRAC		Bi dataren arteko urte-kopurua ematen du (zati frakzionarioa barne)	Hasiera-data	Hasierako data	Amaiera-data	Amaierako data	Oinarria	Oinarriak kalkuluan erabiliko den urte komertzialerako konbentzioa adierazten du
+YIELD		Interes periodikoak ordaintzen dituen titulu baten etekina ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Tasa	Interes-tasa	Prezioa	Prezioa	Diru-itzulketa	Itzuliko den balioa	Maiztasuna	Maiztasuna	Oinarria	Oinarria
+YIELDDISC		Titulu deskontatu baten urteko etekina ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Prezioa	Prezioa	Diru-itzulketa	Itzuliko den balioa	Oinarria	Oinarria
+YIELDMAT		Interesak mugaegunean ordaintzen dituen titulu baten urteko etekina ematen du	Likidazioa	Likidazioa	Mugaeguna	Mugaeguna	Jaulkipena	Jaulkipen-data	Tasa	Interes-tasa	Prezioa	Prezioa	Oinarria	Oinarria
+ZTEST		lagin batean oinarrituz kalkulatutakoaren baino handiagoa den z-estatistika bat behatzearen probabilitatea kalkulatzen du.	Datuak	Emandako lagina, normalki banatutako populaziotik marraztuta.		Populazioaren batez besteko ezaguna.		Populazioaren desbideratze estandar ezaguna. Adierazten ez bada, emandako laginaren desbideratze estandarra erabiltzen da.

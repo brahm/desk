@@ -1,0 +1,294 @@
+ABS		Skaičiaus modulis.	Skaičius	Skaičius, kurio modulis apskaičiuojamas.
+ACCRINT		Rezultatas yra vertybinių popierių su periodiniais procentų išmokėjimais sukauptos pajamos	Išleidimas	Galutinė vertybinių popierių vertė	pirmosios palūkanos	Pirmoji vertybinių popierių palūkanų išmokėjimo data	mokėjimas	Mokėjimas	norma	norma	vertė	Nominali vertė	dažnis	dažnis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+ACCRINTM		Rezultatas yra vertybinių popierių palūkanos, kurių procentai išmokami mokėjimo laikotarpiu	Išleidimas	Išleidimo data	mokėjimas	Mokėjimas	norma	norma	vertė	Nominali vertė	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+ACOS		Rezultatas yra skaičiaus arkkosinusas	Skaičius	Reikšmė tarp -1 ir 1, kurios arkkosinusas apskaičiuojamas.
+ACOSH		Rezultatas yra skaičiaus hiperbolinis areakosinusas	Skaičius	Reikšmė didesnė arba lygi 1, kurios apskaičiuojamas atvirkštinis hiperbolinis kosinusas.
+ACOT		Rezultatas yra skaičiaus arkkotangentas	Skaičius	Reikšmė, kurios apskaičiuojamas arkkotangentas.
+ACOTH		Rezultatas yra skaičiaus hiperbolinis areakotangentas	Skaičius	Reikšmė tarp -1 ir 1, kurios apskaičiuojamas hiperbolinis areakotangentas.
+ADDRESS		Rezultatas yra nuoroda į langelį tekstu	Eilutė	Langelio eilutės numeris.	Stulpelis	Langelio stulpelio numeris.	nuorodos tipas	Nurodo, ar absoliuti, ar reliatyvi nuoroda naudojama.		Nuorodos stilius: 0 arba FALSE reiškia stilių R1C1, bet kuri kita reikšmė arba tuščias laukas reiškia stilių A1.	Lakštas	Langelio nuorodos skaičiuoklės vardas.
+AND		Rezultatas yra loginė reikšmė TRUE, jei visų argumentų reikšmės yra TRUE.	Loginė reikšmė	Loginė reikšmė 1, loginė reikšmė 2,… – tikrintinos sąlygos, kurių rezultatas yra loginė reikšmė TRUE arba FALSE.
+AREAS		Rezultatas yra atskirų blokų, kurie priklauso daugialypiam blokui, skaičius.		Nuoroda į daugialypį bloką.
+ASIN		Rezultatas yra skaičiaus arksinusas	Skaičius	Reikšmė tarp -1 ir 1, kurios apskaičiuojamas arksinusas.
+ASINH		Rezultatas yra skaičiaus hiperbolinis areasinusas	Skaičius	Reikšmė, kurios apskaičiuojamas hiperbolinis sinusas.
+ATAN		Rezultatas yra skaičiaus arktangentas	Skaičius	Reikšmė, kurios apskaičiuojamas arktangentas.
+ATAN2		Rezultatas yra nurodytų koordinačių arktangentas	Skaičius X	X koordinatė.	Skaičius Y	Y koordinatė.
+ATANH		Rezultatas yra skaičiaus hiperbolinis areatangentas	Skaičius	Reikšmė tarp -1 ir 1, kurios apskaičiuojamas hiperbolinis areatangentas.
+AVEDEV		Rezultatas yra imties vidurkių absoliučių nuokrypių vidurkis	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, nusakantys imtį.
+AVERAGE		Rezultatas yra imties vidurkis	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, nusakantys populiacijos imtį.
+AVERAGEA		Rezultatas yra imties vidurkio reikšmė. Tekstas prilyginamas nuliui.	Reikšmė
+AVERAGEIF		Apskaičiuojamas argumentų, tenkinančių sąlygas, vidurkis.	Blokas	Langelių blokas, kuriam taikomas nurodytas kriterijus.	Kriterijai	Blokui taikomas kriterijus.	vidurkio_blokas	Blokas, kurio reikšmių vidurkis skaičiuojamas.
+AVERAGEIFS		Apskaičiuojamas langelių, tenkinančių keletą kriterijų keliuose rėžiuose, reikšmių vidurkis.	vidurkio_blokas	Blokas, kurio reikšmių vidurkis skaičiuojamas.	Blokas	Rėžis 1, rėžis 2, … – rėžiai, kuriems taikomas nurodytas kriterijus.		Kriterijus 1, kriterijus 2, … – kriterijai, taikomi nurodytiems rėžiams.
+BASETONUM		Konvertuoja nurodytos skaičiavimo sistemos tekstą į teigiamą sveikąjį skaičių		Konvertuojamas tekstas.		Skaičiavimo sistemos pagrindas turi būti iš intervalo 2–36.
+BESSELJ		Rezultatas yra Bessel funkcija Jn(x)		Dydis, su kuriuo skaičiuojama funkcija		Bessel funkcijos eilė
+BESSELY		Rezultatas yra Bessel funkcija Yn(x)		Dydis, su kuriuo skaičiuojama funkcija		Bessel funkcijos eilė
+BETADIST		Beta skirstinio tikimybė.	Skaičius	Reikšmė, kuriai skaičiuojamas beta skirstinys.	alfa	Beta skirstinio alfa parametras.		Beta skirstinio beta parametras.	Pradžia	Pradinė skirstinio intervalo reikšmė.	Pabaiga	Galutinė skirstinio intervalo reikšmė.
+BETAINV		Atvirkštinio beta skirstinio tikimybė.	Skaičius	Tikimybė, su kuria skaičiuojamas atvirkštinis beta skirstinys.	alfa	Beta skirstinio alfa parametras.		Beta skirstinio beta parametras.	Pradžia	Pradinė skirstinio intervalo reikšmė.	Pabaiga	Galutinė skirstinio intervalo reikšmė.
+BIN2DEC		Dvejetainį skaičių paverčia dešimtainiu	Skaičius	Konvertuojamas dvejetainis skaičius (teksto pavidalu)
+BIN2HEX		Dvejetainį skaičių paverčia šešioliktainiu	Skaičius	Konvertuojamas dvejetainis skaičius (teksto pavidalu)	Vietos	Panaudotų vietų skaičius.
+BIN2OCT		Dvejetainį skaičių paverčia aštuonetainiu	Skaičius	Konvertuojamas dvejetainis skaičius (teksto pavidalu)	Vietos	Panaudotų vietų skaičius.
+BINOMDIST		Binominio skirstinio tikimybė		Palankių įvykių skaičius.	bandymai	Bandymų skaičius.		Palankių įvykių tikimybė.		Loginė funkcija, nusakanti funkcijos tipą: integralinė skirstinio funkcija (1) arba atskira skirstinio funkcija (0).
+BITAND			Skaičius1	Teigiamas sveikasis skaičius, mažesnis už 2^48.	Skaičius2	Teigiamas sveikasis skaičius, mažesnis už 2^48.
+BITLSHIFT		Bitinis sveikojo skaičiaus pastūmimas kairėn.	Skaičius	Stumtinas skaičius. Teigiamas sveikasis skaičius, mažesnis už 2^48.	Postūmis	Sveikas skaičius, žymintis, kiek bitų turi būti stumiama reikšmė.
+BITOR			Skaičius1	Teigiamas sveikasis skaičius, mažesnis už 2^48.	Skaičius2	Teigiamas sveikasis skaičius, mažesnis už 2^48.
+BITRSHIFT		Bitinis sveikojo skaičiaus pastūmimas dešinėn.	Skaičius	Stumtinas skaičius. Teigiamas sveikasis skaičius, mažesnis už 2^48.	Postūmis	Sveikas skaičius, žymintis, kiek bitų turi būti stumiama reikšmė.
+BITXOR			Skaičius1	Teigiamas sveikasis skaičius, mažesnis už 2^48.	Skaičius2	Teigiamas sveikasis skaičius, mažesnis už 2^48.
+BONDDURATION		Rezultatas yra kasmetinė vertybinių popierių galiojimo trukmė su periodiniu palūkanų išmokėjimu	mokėjimas	Mokėjimas	Terminas	Terminas	Kuponas	Kupono kursas	pajamos	Pajamos	dažnis	dažnis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+BONDMDURATION		Rezultatas yra pakeista Macaulay galiojimo trukmė vertybiniams popieriams su tariama nominalia verte 100 piniginių vienetų	mokėjimas	Mokėjimas	Terminas	Terminas	Kuponas	Kupono kursas	pajamos	Pajamos	dažnis	dažnis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+CEILING		Apvalina skaičių į didesniąją pusę iki artimiausio nurodyto argumento kartotinio.	Skaičius	Į didesniąją pusę apvalinamas skaičius.	Argumentas	Jei nurodytas – skaičius, iki kurio kartotinio apvalinama, jei ne – -1 arba 1, priklausomai nuo Skaičiaus ženklo.
+CHAR		Konvertuoja skaitinį kodą į rašmenį ar tekstą	Skaičius	Rašmens kodo reikšmė.
+CHIDIST		Rezultatas yra kvadratinio chi skirstinio dešiniosios pusės tikimybė.	Skaičius	Reikšmė, kuriai skaičiuojamas chi kvadratinis skirstinys.		Chi kvadratinio skirstinio laisvės laipsnis.
+CHIINV		Atvirkštinio CHIDIST(x; DegreesOfFreedom) reikšmės.	Skaičius	Tikimybė, su kuria skaičiuojamas atvirkščias chi kvadratinis skirstinys.		Chi kvadratinio skirstinio laisvės laipsnis.
+CHITEST		Rezultatas yra skirstinio nuokrypio tikimybė		Duomenų masyvas apimantis stebėjimus, kurie bus lyginami su tikėtinomis reikšmėmis.		Tikėtinų duomenų masyvas.
+CHOOSE		Pasirenka reikšmes iš sąrašo iki 30 argumentų	indeksas	Pasirinktų reikšmių indeksai (1..30).		Reikšmė 1, reikšmė 2,... - argumentų sąrašas, iš kurio pasirenkamos reikšmės.
+CLEAN		Pašalina visus nespausdinamus teksto rašmenis		Tekstas, iš kurio pašalinami nespausdinami rašmenys.
+CODE		Rezultatas yra pirmojo tekstinės eilutės rašmens skaitinis kodas		Tekstas, kurio pirmojo rašmens skaitinis kodas nurodomas.
+COLUMN		Rezultatas yra nuorodos stulpelio numeris		Nuoroda į langelį arba langelių bloką.
+COLUMNS		Rezultatas yra masyvo ar nuorodos stulpelių skaičius	Masyvo	Masyvas (nuoroda), kuriam skaičiuojamas stulpelių skaičius.
+COMBIN		Apskaičiuoja kombinacijų skaičių duotam elementų skaičiui (be pasikartojimo)	Skaičius 1	Visų elementų skaičius.	Skaičius 2	Pasirinktų elementų skaičius.
+COMBINA		Apskaičiuoja kombinacijų skaičių duotam elementų skaičiui (su pasikartojimu).	Skaičius 1	Visų elementų skaičius.	Skaičius 2	Pasirinktų elementų skaičius.
+CONCAT		Sujungia kelis tekstus į vieną, langelių blokai laikomi argumentais.		Tekstas ir (arba) langelių blokai sujungimui.
+CONCATENATE		Sujungia kelis tekstus į vieną		Tekstas sujungimui.
+CONFIDENCE		Rezultatas yra (1-alpha) tikėtinas intervalas normaliajam skirstiniui.	alfa	Reikšmingumo lygis naudojamas tikėtinumo laipsniui apskaičiuoti.		Populiacijos standartinis nuokrypis.	Dydis	Populiacijos dydis.
+CONVERT		Konvertuoja vienos matavimo sistemos skaičių į kitą	Skaičius	Skaičius	iš vieneto	Skaičiaus matavimo vienetas	į vienetą	Rezultato matavimo vienetas
+CORREL		Rezultatas yra koreliacijos koeficientas		Pirmasis įrašų masyvas.		Antrasis įrašų masyvas.
+COS		Rezultatas yra skaičiaus kosinusas	Skaičius	Kampas radianais, kurio apskaičiuojamas kosinusas.
+COSH		Rezultatas yra skaičiaus hiperbolinis kosinusas	Skaičius	Dydis, kurio apskaičiuojamas hiperbolinis kosinusas.
+COT		Rezultatas yra skaičiaus kotangentas	Skaičius	Kampas radianais, kurio apskaičiuojamas kotangentas.
+COTH		Rezultatas yra skaičiaus hiperbolinis kotangentas	Skaičius	Dydis nelygus 0, kurio apskaičiuojamas hiperbolinis kotangentas.
+COUNT		Suskaičiuoja, kiek skaičių yra elementų sąraše	Reikšmė	Reikšmė 1, reikšmė 2,… – elementai, apimantys skirtingus duomenų tipus, iš kurių norima suskaičiuoti tik skaičius.
+COUNTA		Suskaičiuoja, kiek reikšmių yra elementų sąraše	Reikšmė	Reikšmė 1, reikšmė 2,… – elementai, nusakantys reikšmes, kurias norima suskaičiuoti.
+COUNTBLANK		Suskaičiuoja nurodyto bloko tuščius langelius.	Blokas	Blokas, kur skaičiuojami tušti langeliai.
+COUNTIF		Suskaičiuojami argumentai, tenkinantys nustatytus kriterijus.	Blokas	Langelių blokas, kuriam taikomas nurodytas kriterijus.	Kriterijai	Blokui taikomas kriterijus.
+COUNTIFS		Suskaičiuojami langeliai, tenkinantys keletą kriterijų keliuose rėžiuose.	Blokas	Rėžis 1, rėžis 2, … – rėžiai, kuriems taikomas nurodytas kriterijus.		Kriterijus 1, kriterijus 2, … – kriterijai, taikomi nurodytiems rėžiams.
+COUPDAYBS		Rezultatas yra dienų skaičius nuo kupono periodo pradžios iki atsiskaitymo datos	mokėjimas	Mokėjimas	Terminas	Terminas	dažnis	dažnis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+COUPDAYS		Rezultatas yra kupono periodo dienų skaičius, įskaitant ir atsiskaitymo datą	mokėjimas	Mokėjimas	Terminas	Terminas	dažnis	dažnis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+COUPDAYSNC		Rezultatas yra dienų skaičius nuo atsiskaitymo datos iki kito kupono datos	mokėjimas	Mokėjimas	Terminas	Terminas	dažnis	dažnis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+COUPNUM		Rezultatas yra apmokėtinų kuponų skaičius tarp atsiskaitymo datos ir išmokėjimo laikotarpio	mokėjimas	Mokėjimas	Terminas	Terminas	dažnis	dažnis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+COVAR		Apskaičiuoja populiacijos kovariaciją.		Pirmasis įrašų masyvas.		Antrasis įrašų masyvas.
+CRITBINOM		Rezultatas yra mažiausia reikšmė, su kuria binominio skirstinio funkcija yra ne mažesnė nei kriterijaus reikšmė.		Bandymų skaičius.		Palankių įvykių tikimybė.	alfa	Didžiausia pasiekta arba viršyta tikimybė.
+CSC		Rezultatas yra kampo kosekantas. CSC(x)=1/SIN(x)	Kampas	Kampas, kurio kosekantas skaičiuojamas, išreikštas radianais.
+CSCH		Rezultatas yra hiperbolinio kampo hiperbolinis kosekantas. CSCH(x)=1/SINH(x)	Kampas	Hiperbolinis kampas, kurio hiperbolinis kosekantas skaičiuojamas, išreikštas radianais.
+CUMIPMT		Apskaičiuoja pagrindines paskolos išmokas tarp dviejų duotų datų.	Norma	Laikotarpio palūkanų norma.	MOKL	Išmokėjimo laikotarpis. Bendras metinės rentos išmokėjimų laikotarpių skaičius.	DS	Dabartinė suma arba suma visų būsimų išmokų nuo dabartinio laikotarpio.	PR	Pirmasis laikotarpis, kuris įskaitomas skaičiuojant palūkanas. PR = 1 reiškia patį pirmąjį laikotarpį.	PB	Paskutinis laikotarpis, už kurį išmokamos palūkanos.	Tipas	Loginė reikšmė (0 arba 1), kuri reiškia, ar turi būti išmokama laikotarpio pabaigoje (0), ar pradžioje (1).
+CUMPRINC		Apskaičiuoja didėjančias palūkanas, mokamas už investavimo laikotarpį su pastovia palūkanų norma.	Norma	Laikotarpio palūkanų norma.	MOKL	Išmokėjimo laikotarpis. Bendras metinės rentos išmokėjimų laikotarpių skaičius.	DS	Dabartinė suma arba suma visų būsimų išmokų nuo dabartinio laikotarpio.		Pirmasis laikotarpis, kuris įskaitomas skaičiuojant palūkanas. PR = 1 reiškia patį pirmąjį laikotarpį.	PB	Paskutinis laikotarpis, už kurį išmokamos palūkanos.	Tipas	Loginė reikšmė (0 arba 1), kuri reiškia, ar turi būti išmokama laikotarpio pabaigoje (0), ar pradžioje (1).
+DATE		Rezultatas yra duotos datos skaitinė reikšmė	Metai	Sveikasis skaičius tarp 1583 ir 9956 (0 ir 99 arba 19xx ir 20xx, priklausomai nuo pasirinkto formato), nusakantis metus		Sveikasis skaičius tarp 1 ir 12, nusakantis mėnesį		Sveikasis skaičius tarp 1 ir 31 nusakantis mėnesio dieną
+DATEDIF		Apskaičiuoja pilnų dienų, mėnesių ar metų tarp pradinės datos ir galutinės datos skaičių.	Pradžios data	Pradžios data.	Pabaigos data	Pabaigos data.	Intervalas
+DATEVALUE		Rezultatas yra datos, pateiktos tekstiniu pavidalu, skaitinė reikšmė		Tekstas, užrašytas tarp kabučių, išreiškiantis datą „%PRODUCTNAME“ formatu.
+DAY		Rezultatas yra datos dienos numeris (1-31)	Skaičius	Datos skaitinė reikšmė
+DAYS		Apskaičiuoja dienų skaičių tarp dviejų datų	Data 2	Galutinė data, iki kurios skaičiuojamos dienos	Data 1	Pradinė data dienų skaičiui apskaičiuoti.
+DAYS360		Apskaičiuoja dienų skaičių tarp dviejų duotų datų (360-dienų metuose)	Data 1	Pradinė data dienų skaičiui apskaičiuoti.	Data 2	Galutinė data, iki kurios skaičiuojamos dienos	Tipas	Metodas, kuriuo vaizduojama data. Jei loginė reikšmė lygi 0, tai vartojamas JAV metodas (NASD), jei reikšmė lygi 1, tai vartojamas Europos metodas.
+DB		Apskaičiuoja turto nusidėvėjimą per duotą laikotarpį naudojant pastovaus nusidėvėjimo metodą	vertė	Pradinė turto vertė.	likusi vertė	Turto vertė nusidėvėjimo laikotarpio pabaigoje	naudojimo laikotarpis	Turto naudojimo laikotarpis	Laikotarpis	Turto nusidėvėjimo laikotarpis toks pat, kap ir naudojimo laikotarpis		Pirmųjų nusidėvėjimo metų mėnesių skaičius
+DDB		Apskaičiuoja metinį turto nusidėvėjimą per duotą laikotarpį.	vertė	Pradinė turto vertė.	likutinė vertė	Turto vertė nusidėvėjimo laikotarpio pabaigoje.	naudojimo laikotarpis	Turto naudojimo laikotarpis.	Laikotarpis	Turto nusidėvėjimo laikotarpis toks pat, kap ir naudojimo laikotarpis.	koeficientas	Balansinės vertės mažėjimo norma. Norma, lygi dviem, reiškia turto vertės sumažėjimą du kartus.
+DEC2BIN		Dešimtainį skaičių paverčia dvejetainiu	Skaičius	Konvertuojamas dešimtainis sveikasis skaičius	Vietos	Panaudotų vietų skaičius.
+DEC2HEX		Dešimtainį skaičių paverčia šešioliktainiu	Skaičius	Konvertuojamas dešimtainis sveikasis skaičius	Vietos	Panaudotų vietų skaičius.
+DEC2OCT		Dešimtainį skaičių paverčia aštuonetainiu	Skaičius	Dešimtainis skaičius	Vietos	Panaudotų vietų skaičius.
+DEGREES		Radianus paverčia laipsniais	Skaičius	Kampas radianais
+DELTA		Patikrina, ar du dydžiai yra lygūs	skaičius 1	Pirmasis skaičius	skaičius 2	Antrasis skaičius
+DEVSQ		Rezultatas yra imties vidurkio reikšmės nuokrypių kvadratų suma	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, nusakantys imtį.
+DISC		Rezultatas yra vertybinių popierių nuolaidos norma	mokėjimas	Mokėjimas	Terminas	Terminas	kaina	Kaina	išpirkimas	Išpirkos dydis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+DOLLAR		Konvertuoja skaičių į tekstą valiutos formatu	Reikšmė	Reikšmė yra skaičius, nuoroda į langelį apimantį skaičių arba formulę, kurios rezultatas - skaitinis.	Dešimtainės skiltys	Trupmeninės dalies padėtys. Nurodo skaitmenų į dešinę nuo trupmenos kablelio skaičių.
+EDATE		Rezultatas yra datos, esančios prieš arba po nurodyto mėnesių skaičiaus nuo pradinės datos, eilės numeris.	Pradinė data	Pradinė data	Mėnesiai	Mėnesių skaičius prieš arba po pradinės datos
+EFFECT		Apskaičiuoja faktinių metų procentus nominaliai palūkanų normai.		Nominalių palūkanų norma		Palūkanų išmokėjimų skaičius per metus.
+EOMONTH		Rezultatas yra data, atitinkanti paskutinę dieną mėnesio, gauto prie duotos (pradinės) datos pridėjus (arba atėmus) nurodytą mėnesių skaičių	Pradinė data	Pradinė data	Mėnesiai	Mėnesių skaičius prieš arba po pradinės datos
+ERF		Rezultatas yra klaidos funkcija	Apatinis rėžis	Apatinis integralo rėžis	Viršutinis rėžis	Viršutinis integralo rėžis
+ERFC		Rezultatas yra papildoma klaidos funkcija	Apatinis rėžis	Apatinis integralo rėžis
+EVEN		Apvalina teigiamą skaičių iki artimiausio didesnio ir neigiamą skaičių iki artimiausio mažesnio lyginio sveikojo skaičiaus.	Skaičius	Į didesniąją pusę apvalinamas skaičius.
+EXACT		Nurodo, ar du tekstai yra vienodi		Pirmasis lyginamas tekstas.
+EXP		Apskaičiuoja rodiklinę funkciją pagrindu e	Skaičius	Rodiklinė funkcija pagrindu e.
+EXPONDIST		Eksponentinio skirstinio reikšmės.	Skaičius	Reikšmė, kuriai apskaičiuojamas eksponentinis skirstinys.		Eksponentinio skirstinio parametrai.		Loginė funkcija, nusakanti funkcijos tipą: skirstinio funkcija (1) arba tankio funkcija (0).
+FACT		Apskaičiuoja skaičiaus faktorialą	Skaičius	Skaičius, kurio faktorialą norima apskaičiuoti.
+FACTDOUBLE		Rezultatas yra dvigubas skaičiaus faktorialas	Skaičius	Skaičius
+FALSE		Nustato loginę reikšmę FALSE.
+FDIST		F tikimybių skirstinio reikšmės.	Skaičius	Reikšmė, kuriai apskaičiuojamas F skirstinys.		F skirstinio skaitiklio laisvės laipsnis.		F skirstinio vardiklio laisvės laipsnis.
+FIND		Ieško teksto eilučių tekste (atsižvelgiant į raidžių registrą)		Ieškomas tekstas.		Tekstas, kuriame vykdoma paieška.	Padėtis	Vieta tekste, nuo kurios pradedama paieška.
+FINV		Atvirkštinio F skirstinio reikšmės	Skaičius	Tikimybė, kuriai skaičiuojamas atvirkštinis F skirstinys.		F skirstinio skaitiklio laisvės laipsnis.		F skirstinio vardiklio laisvės laipsnis.
+FISHER		Rezultatas yra Fišerio pertvarkymas	Skaičius	Transformuota reikšmė (-1 < reikšmė < 1).
+FISHERINV		Rezultatas yra atvirkštinis Fišerio pertvarkymas	Skaičius	Reikšmė, kuriai skaičiuojamas atvirkštinis pertvarkymas.
+FIXED		Formatuoja skaičius su fiksuotu skaitmenų po trupmenos skirtuko skaičiumi ir tūkstančių skirtuku	Skaičius	Formatuojamas skaičius.	Dešimtainės skiltys		Be tūkstančių skirtukų	Tūkstančių skirtukas. Jei 0 arba nenurodytas, naudojamas skirtukas iš lokalės nuostatų, kitu atveju skirtukas nenaudojamas.
+FLOOR		Apvalina skaičių į mažesniąją pusę iki artimiausio nurodyto argumento kartotinio.	Skaičius	Į mažesniąją pusę apvalinamas skaičius.	Argumentas	Skaičius, iki kurio kartotinio apvalinama.
+FORECAST		Rezultatas yra tiesinės regresijos reikšmė	Reikšmė	X reikšmė, su kuria apskaičiuojama tiesinės regresijos Y reikšmė.	Y_duomenys	Y duomenų masyvas.	X_duomenys	X duomenų masyvas.
+FORMULATEXT		Rezultatas yra langelio formulė.	nuoroda	Formulės langelis.
+FREQUENCY		Rezultatas yra pasikartojantis skirstinys vertikaliu masyvu	Duomenys	Duomenų masyvas	klasės	Masyvas, kurio klasę norima formuoti.
+FV		Rezultatas yra būsima investicijų suma su reguliariomis išmokomis ir pastoviais procentais	Norma	Laikotarpio palūkanų norma	MOKL	Išmokėjimo laikotarpis. Bendras metinės rentos išmokėjimų laikotarpių skaičius.	MKS	Kiekvieną laikotarpį išmokama suma, kuri nesikeičia visą rentos mokėjimo laikotarpį.	DS	Dabartinė suma. Atliktų išmokų suma.	Tipas	Loginė reikšmė (0 arba 1), kuri reiškia, ar turi būti išmokama laikotarpio pabaigoje (0), ar pradžioje (1).
+GAMMA		Rezultatas yra gama funkcijos reikšmė.	Skaičius	Reikšmė, kuriai apskaičiuojama gama funkcija.
+GAMMADIST		Rezultatas yra tikimybės tankio funkcijos reikšmė arba gama skirstinio funkcija.	Skaičius	Reikšmė, kuriai apskaičiuojamas gama skirstinys.	alfa	Gama skirstinio alfa parametras.		Gama skirstinio beta parametras.	Sudėtinė	Su 0 arba FALSE skaičiuojama tikimybės tankio funkcija. Jei reikšmė bet kokia kita, TRUE arba praleista, skaičiuojama skirstinio funkcija.
+GAMMAINV		Atvirkščiojo gama skirstinio reikšmės	Skaičius	Tikimybė, su kuria skaičiuojamas gama skirstinys.	alfa	Gama skirstinio alfa parametras.		Gama skirstinio beta parametras.
+GAMMALN		Rezultatas yra gama funkcijos natūralusis algoritmas	Skaičius	Reikšmė, su kuria apskaičiuojamas gama funkcijos natūralusis algoritmas.
+GCD		Didžiausias bendras daliklis	sveikasis_skaičius	Sveikasis_skaičius 1; sveikasis_skaičius 2; … – skaičiai, kurių didžiausias bendras daliklis skaičiuojamas.
+GEOMEAN		Rezultatas yra geometrinis imties vidurkis	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, nusakantys imtį.
+GESTEP		Patikrina, ar skaičius didesnis už ribinę reikšmę	Skaičius	Tikrinamas dydis lyginamas su ribine reikšme	žingsnis	Ribinė reikšmė
+HARMEAN		Rezultatas yra harmoninis imties vidurkis	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, nusakantys imtį.
+HEX2BIN		Šešioliktainį skaičių paverčia dvejetainiu	Skaičius	Konvertuojamas šešioliktainis skaičius (teksto pavidalu)	Vietos	Panaudotų vietų skaičius.
+HEX2DEC		Šešioliktainį skaičių paverčia dešimtainiu	Skaičius	Konvertuojamas šešioliktainis skaičius (teksto pavidalu)
+HEX2OCT		Šešioliktainį skaičių paverčia aštuonetainiu	Skaičius	Konvertuojamas šešioliktainis skaičius (teksto pavidalu)	Vietos	Panaudotų vietų skaičius.
+HLOOKUP		Eilučių paieška ir nuoroda į langelius, esančius žemiau	paieškos kriterijus	Reikšmė rasta pirmoje eilutėje.	Masyvo	Nuorodos masyvas arba blokas.	indeksas	Eilutės indeksas masyve.
+HOUR		Rezultatas yra laiko valanda (sveikasis skaičius tarp 0 ir 23)	Skaičius	Laiko skaitinė reikšmė
+HYPERLINK		Sukuriamas hipersaitas.	URL adresas	Saito rodomo objekto URL adresas.	Langelio tekstas	Langelyje rodytinas tekstas.
+IF		Rezultatas yra loginė reikšmė TRUE, jei sąlyga tenkinama, arba FALSE, jei sąlyga netenkinama.	sąlyga	Bet kokia reikšmė arba reiškinys, kuris gali įgyti loginę reikšmę TRUE arba FALSE.		Funkcijos reikšmė, jei loginio tikrinimo rezultatas yra reikšmė TRUE.		Funkcijos reikšmė, jei loginio tikrinimo rezultatas yra reikšmė FALSE.
+IFERROR		Rezultatas yra reikšmė, jei tai ne klaida, priešingu atveju – alternatyvi reikšmė.	Reikšmė	Apskaičiuojama reikšmė.		Alternatyvi reikšmė, kuri naudojama kaip rezultatas, jei „reikšmė“ reiškia klaidą.
+IFS		Tikrinama 1 arba daugiau sąlygų, ir rezultatas yra reikšmė, atitinkanti pirmąją loginę TRUE reikšmę.	sąlyga	Bet kokia reikšmė arba reiškinys, kuris gali įgyti loginę reikšmę TRUE arba FALSE.	Rezultatas	Funkcijos rezultatas, jei kriterijus yra TRUE.
+INDEX		Rezultatas yra nuoroda į langelį iš nurodyto bloko.		Nuoroda į daugialypį bloką.	Eilutė	Eilutė bloke.	Stulpelis	Stulpelis bloke.	Blokas	Vieno bloko numeris, jei kalbama apie daugialypį bloką.
+INDIRECT		Rezultatas yra visų langelių su tekstiniu formatu turinys				Nuorodos stilius: 0 arba FALSE reiškia stilių R1C1, bet kuri kita reikšmė arba tuščias laukas reiškia stilių A1.
+INT		Suapvalina iki mažesniojo sveikojo skaičiaus	Skaičius	Į mažąją pusę apvalinamas skaičius.
+INTERCEPT		Rezultatas yra tiesinės regresijos atkarpa Y ašyje		Y duomenų masyvas.		X duomenų masyvas.
+INTRATE		Rezultatas yra pilnai investuotų vertybinių popierių palūkanų norma	mokėjimas	Mokėjimas	Terminas	Terminas	investicija	Investicija	išpirkimas	Išpirkos dydis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+IPMT		Rezultatas yra indėlio su reguliariomis išmokomis ir pastoviais procentais pelno išmokos dydis už duotą laikotarpį.	Norma	Laikotarpio palūkanų norma.	Laikotarpis	Laikotarpiai, kuriems norima apskaičiuoti pelną, turi būti tarp 1 ir išmokėjimo laikotarpio.	MOKL	Išmokėjimo laikotarpis. Bendras metinės rentos išmokėjimų laikotarpių skaičius.	DS	Dabartinė suma. Atliktų išmokų suma.	BR	Būsima reikšmė. Suma (galutinė), kuri priskaičiuojama po paskutinio išmokėjimo.	Tipas	Loginė reikšmė (0 arba 1), kuri reiškia, ar turi būti išmokama laikotarpio pabaigoje (0), ar pradžioje (1).
+IRR		Apskaičiuoja indėlio apyvartos statistinę normą	reikšmės	Masyvas arba nuoroda į langelius, kurių turinys atitinka išmokas.	Prognozė	Prognozuojama reikšmė. Rezultatas yra apytikrė suma, naudojama pakartotinam skaičiavimui
+ISBLANK		Rezultatas yra loginė reikšmė TRUE, jei reikšmė rodo į tuščią langelį.	Reikšmė	Tikrinama reikšmė.
+ISERROR		Rezultatas yra loginė reikšmė TRUE, jei reikšmė rodo į klaidą.	Reikšmė	Tikrinama reikšmė.
+ISEVEN			Reikšmė	Tikrinama reikšmė.
+ISNUMBER		Rezultatas yra loginė reikšmė TRUE, jei reikšmė yra skaitinio formato.	Reikšmė	Tikrinama reikšmė.
+ISODD			Reikšmė	Tikrinama reikšmė.
+ISOWEEKNUM		Duotai datai apskaičiuojama kalendorinė savaitė pagal ISO 8601 standartą.	Skaičius	Datos skaitinė reikšmė.
+ISPMT		Rezultatas yra palūkanų norma pastoviai grąžinimo normai	Norma	Palūkanų norma vienai grąžinimo normai.	Laikotarpis	Grąžinimo laikotarpių skaičius procentiniam palūkanų normos apskaičiavimui		Visų grąžinimo laikotarpių suma	investicija	Investicijos suma
+ISTEXT		Rezultatas yra loginė reikšmė TRUE, jei reikšmė yra tekstinio formato.	Reikšmė	Tikrinama reikšmė.
+LARGE		Rezultatas yra k-toji didžiausia imties reikšmė.	Duomenys	Imties duomenų masyvas.		Reikšmės rangas.
+LCM		Mažiausias bendras kartotinis	sveikasis_skaičius	Sveikasis_skaičius 1; sveikasis_skaičius 2; … – skaičiai, kurių mažiausias bendras kartotinis skaičiuojamas.
+LEFT		Nustato teksto eilutės pirmąjį rašmenį arba rašmenis.		Tekstas, kuriame reikia nustatyti nepilną žodį.	Skaičius	Pradinio teksto rašmenų skaičius.
+LEN		Apskaičiuoja tekstinės eilutės ilgį		Tekstas, kurio ilgis skaičiuojamas.
+LINEST		Apskaičiuoja tiesinės regresijos parametrus kaip masyvą	Y_duomenys	Y duomenų masyvas.	X_duomenys	X duomenų masyvas.	tiesės_tipas	Jei „type“ reikšmė lygi 0, tai tiesės eina per koordinačių pradžią, kitais atvejais tiesės perkeliamos.	statistika	Jei parametras lygus 0, tai apskaičiuojamas tik regresijos koeficientas, kitais atvejais – ir kitos reikšmės.
+LN		Apskaičiuoja skaičiaus natūralųjį logaritmą	Skaičius	Dydis didesnis už 0, kurio apskaičiuojamas natūralusis logaritmas.
+LOG		Apskaičiuoja logaritmą nurodytu pagrindu	Skaičius	Dydis, didesnis už 0, kurio apskaičiuojamas logaritmas.	Pagrindas	Logaritmo pagrindas. Jei praleistas, pagrindu laikoma 10.
+LOG10		Apskaičiuoja logaritmą pagrindu 10	Skaičius	Dydis, didesnis už 0, kurio apskaičiuojamas logaritmas.
+LOGINV		Atvirkštinio lognormaliojo skirstinio reikšmės.	Skaičius	Tikimybė, kuriai apskaičiuojamas atvirkščias lognormalusis skirstinys.	Vidurkis	Lognormaliojo skirstinio vidurkis.		Lognormaliojo skirstinio standartinis nuokrypis.
+LOGNORMDIST		Lognormaliojo skirstinio reikšmės.	Skaičius	Reikšmė, kuriai apskaičiuojamas lognormalusis skirstinys.	Vidurkis	Lognormaliojo skirstinio vidurkis. Prilyginamas 0, jei ši reikšmė praleidžiama.		Lognormaliojo skirstinio standartinis nuokrypis. Prilyginamas 1, jei ši reikšmė praleidžiama.
+LOOKUP		Nustato vektoriaus reikšmes lyginant su kito vektoriaus reikšmėmis	paieškos kriterijus	Reikšmė, naudojama palyginimui.	paieškos kryptis	Kryptis (eilutė arba stulpelis), kuria vykdoma paieška.		Vektorius (eilutė arba blokas), iš kurio nustatoma reikšmė.
+LOWER		Konvertuoja tekstą į tekstą mažosiomis raidėmis		Tekstas, kuris konvertuojamas į tekstą mažosiomis raidėmis .
+MATCH		Nustato vietą masyve po reikšmių palyginimo.	paieškos kriterijus	Reikšmė, naudojama palyginimui.		Masyvas (blokas), kur vykdoma paieška.	Tipas
+MAX		Rezultatas yra didžiausia elementų sąrašo reikšmė	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, iš kurių išrenkamas didžiausias.
+MAXA		Rezultatas yra didžiausia elementų sąrašo reikšmė. Tekstas prilyginamas nuliui.	Reikšmė	Reikšmė 1, reikšmė 2,… – elementai, iš kurių išrenkama didžiausia reikšmė.
+MAXIFS		Rezultatas yra didžiausia bloko reikšmė, tenkinanti keletą kriterijų keliuose blokuose.	maks_blokas	Blokas, kuriame bus ieškoma didžiausios reikšmės.	Blokas	Blokas 1, blokas 2, … – blokai, kuriems taikomas nurodytas kriterijus.		Kriterijus 1, kriterijus 2, … – kriterijai, taikomi nurodytiems blokams.
+MDETERM		Rezultatas yra masyvo determinantas	Masyvo	Kvadratinė matrica, kurios determinantą norima apskaičiuoti
+MEDIAN		Rezultatas yra duotos imties mediana	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, nusakantys imtį.
+MID		Rezultatas yra nurodytas skaičius teksto eilutės simbolių		Teksto eilutė, iš kurios nustatomi simboliai.	Pradžia	Vieta, nuo kurios nustatomi simboliai.	Skaičius	Teksto rašmenų skaičius.
+MIN		Rezultatas yra mažiausia elementų sąrašo reikšmė	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, iš kurių išrenkamas mažiausias.
+MINA		Rezultatas yra mažiausia elementų sąrašo reikšmė. Tekstas prilyginamas nuliui.	Reikšmė	Reikšmė 1, reikšmė 2,… – elementai, iš kurių išrenkama mažiausia reikšmė.
+MINIFS		Rezultatas yra mažiausia bloko reikšmė, tenkinanti keletą kriterijų keliuose blokuose.	min_blokas	Blokas, kuriame bus ieškoma mažiausios reikšmės.	Blokas	Blokas 1, blokas 2, … – blokai, kuriems taikomas nurodytas kriterijus.		Kriterijus 1, kriterijus 2, … – kriterijai, taikomi nurodytiems blokams.
+MINUTE		Rezultatas yra laiko, nusakyto skaitine reikšme, minutės (0-59)	Skaičius	Laiko skaitinė reikšmė.
+MINVERSE		Rezultatas yra atvirkštinis masyvas	Masyvo	Masyvas, kurį norima apversti.
+MIRR		Rezultatas yra modifikuota daugelio indėlių vidinė norma	reikšmės	Masyvas arba nuoroda į langelius, kurių turinys atitinka išmokas.	investicija	Investicijų palūkanų norma (neigiamos reikšmės masyve)
+MMULT		Masyvų daugyba. Rezultatas yra dviejų masyvų sandauga		Pirmasis sandaugos masyvas.		Antrasis sandaugos masyvas su tokiu pačiu eilučių ir stulpelių skaičiumi, kaip ir pirmasis.
+MOD		Apskaičiuoja dalybos liekaną	dalinys		daliklis	Skaičius, iš kurio dalijamas dalinys.
+MODE		Rezultatas yra artimiausia imties reikšmė	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, nusakantys imtį.
+MONTH		Rezultatas yra datos mėnesio numeris (1-12)	Skaičius	Datos skaitinė reikšmė
+MROUND		Rezultatas yra sveikasis skaičiaus kartotinis, artimiausias nurodytam skaičiui	Skaičius	Suapvalintas skaičius	kartotinis	Artimiausias kartotinis nurodytam skaičiui
+MULTINOMIAL		Rezultatas yra skaičių aibės daugianaris koeficientas	Skaičius	Norimo daugianario koeficiento skaičius arba skaičių eilė
+MUNIT		Rezultatas yra tam tikro dydžio vienetinis kvadratinis masyvas	matavimai	Vienetinio masyvo dydis.
+NEGBINOMDIST		Neigiamo binominio skirstymo reikšmės		Nepalankių įvykių skaičius.		Palankių įvykių skaičius.		Palankių įvykių tikimybė.
+NETWORKDAYS		Rezultatas yra darbo dienų skaičius tarp dviejų datų. Argumentais nurodomos savaitgalių ir švenčių dienos.	Pradžios data	Pradžios data skaičiavimams.	Pabaigos data	Pabaigos data skaičiavimams.		Nebūtinas sąrašas datų, kurios laikomos ne darbo dienomis.
+NOMINAL		Apskaičiuoja kasmetinę nominalių palūkanų normą faktinei procentinei normai.	faktinė norma	Faktinė palūkanų norma	MOKL	Palūkanų išmokėjimų skaičius per metus
+NORMDIST		Normaliojo skirstinio reikšmės	Skaičius	Reikšmė, kuriai skaičiuojamas normalusis skirstinys.	Vidurkis	Normaliojo skirstinio vidurkis.		Normaliojo skirstinio standartinis nuokrypis.		Su 0 arba FALSE skaičiuojama tikimybės tankio funkcija. Jei reikšmė bet kokia kita, TRUE arba praleista, skaičiuojama skirstinio funkcija.
+NORMINV		Atvirkštinio normaliojo skirstinio reikšmės	Skaičius	Tikimybė, kuriai skaičiuojamas atvirkštinis normalusis skirstinys.	Vidurkis	Normaliojo skirstinio vidurkis.		Normaliojo skirstinio standartinis nuokrypis.
+NORMSDIST		Standartinio normaliojo skirstinio reikšmės.	Skaičius	Skaičius, kuriam apskaičiuojamas standartinis normalusis skirstinys.
+NORMSINV		Atvirkštinio standartinio normaliojo skirstinio reikšmės.	Skaičius	Tikimybė, kuriai apskaičiuojamas atvirkštinis standartinis normalusis skirstinys.
+NOT		Apverčia argumento reikšmę.	Loginė reikšmė	Reiškinys, kuris gali įgyti loginę reikšmę TRUE arba FALSE.
+NOW		Rezultatas yra dabartinis kompiuterio laikrodžio laikas
+NPER		Išmokos laikotarpis. Apskaičiuoja bendrą laikotarpių skaičių duotam indėliui su reguliariomis išmokomis ir pastovia palūkanų norma.	Norma	Laikotarpio palūkanų norma	MKS	Kiekvieną laikotarpį išmokama suma, kuri nesikeičia visą rentos mokėjimo laikotarpį.	DS	Dabartinė suma. Atliktų išmokų suma.	BR	Būsima reikšmė. Suma (galutinė), kuri priskaičiuojama po paskutinio išmokėjimo	Tipas	Loginė reikšmė (0 arba 1), kuri reiškia, ar turi būti išmokama laikotarpio pabaigoje (0), ar pradžioje (1).
+NPV		Apskaičiuoja indėlio su periodinėmis įmokomis ir apskaitos norma grynąją einamąją sumą	Norma	Vieno laikotarpio apskaitos norma.		Reikšmė 1, reikšmė 2,… – dydžiai nusakantys išmokas ir įmokas.
+NUMTOBASE		Konvertuoja teigiamą sveikąjį skaičių į tekstą nurodytoje bazėje	Skaičius	Konvertuojamas skaičius.		Skaičiavimo sistemos pagrindas turi būti iš intervalo 2–36.	minimalus ilgis	Jei tekstas yra trumpesnis nei nurodytas ilgis, tai kairėje pusėje prirašomas nulis.
+OCT2BIN		Aštuonetainį skaičių paverčia dvejetainiu	Skaičius	Konvertuojamas aštuonetainis skaičius (teksto pavidalu)	Vietos	Panaudotų vietų skaičius.
+OCT2DEC		Aštuonetainį skaičių paverčia dešimtainiu	Skaičius	Konvertuojamas aštuonetainis skaičius (teksto pavidalu)
+OCT2HEX		Aštuonetainį skaičių paverčia šešioliktainiu	Skaičius	Konvertuojamas aštuonetainis skaičius (teksto pavidalu)	Vietos	Panaudotų vietų skaičius.
+ODD		Apvalina teigiamą skaičių iki artimiausio didesnio ir neigiamą skaičių iki artimiausio mažesnio nelyginio sveikojo skaičiaus.	Skaičius	Į didesniąją pusę apvalinamas skaičius.
+OFFSET		Rezultatas yra nuoroda, kuri buvo perkelta pradinio taško atžvilgiu		Nuoroda (langelis), iš kur atliktas perkėlimas.	Eilutės	Eilučių, perkeltų aukštyn arba žemyn, skaičius.	Stulpeliai	Stulpelių skaičius, kurie buvo perkelti kairėn arba dešinėn.	Aukštis	Perkeltų nuorodų eilučių skaičius.	Plotis	Perkeltų nuorodų stulpelių skaičius.
+OR		Rezultatas yra loginė reikšmė TRUE, jei bent vienas argumentas turi reikšmę TRUE.	Loginė reikšmė	Loginė reikšmė 1, loginė reikšmė 2,… – tikrintinos sąlygos, kurių rezultatas yra loginė reikšmė TRUE arba FALSE.
+PEARSON		Rezultatas yra Pirsono koreliacijos koeficientas		Pirmasis įrašų masyvas.		Antrasis įrašų masyvas.
+PERCENTILE			Duomenys	Imties duomenų masyvas.	alfa
+PERCENTRANK		Rezultatas yra procentinis reikšmės rangas imtyje.	Duomenys	Imties duomenų masyvas.	Reikšmė	Reikšmė, kurios procentinis rangas apskaičiuojamas.	Argumentas	Apskaičiuojamos procentų reikšmės reikšminių skaitmenų skaičius. Jei nenurodyta, naudojami 3.
+PERMUT		Rezultatas yra duotų elementų perstatymų skaičius (be pasikartojimo)	skaičius_1	Visų elementų skaičius.	skaičius_2	Kiekvieno perstatymo elementų skaičius.
+PERMUTATIONA		Rezultatas yra duotų elementų perstatymų skaičius (su pasikartojimais)	skaičius_1	Visų elementų skaičius.	skaičius_2	Kiekvieno perstatymo elementų skaičius.
+PHI		Pasiskirstymo funkcijos reikšmė standartiniam normaliam pasiskirstymui	Skaičius	Skaičius, kuriam apskaičiuojamas standartinis normalusis skirstinys.
+PI		Rezultatas yra skaičiaus Pi reikšmė.
+PMT		Apskaičiuoja reguliarią rentos išmoką su reguliariomis išmokomis ir pastovia palūkanų norma.	Norma	Laikotarpio palūkanų norma	MOKL	Išmokėjimo laikotarpis. Bendras metinės rentos išmokėjimų laikotarpių skaičius.	DS	Dabartinė suma. Atliktų išmokų suma.	BR	Būsima reikšmė. Suma (galutinė), kuri priskaičiuojama po paskutinio išmokėjimo.	Tipas	Loginė reikšmė (0 arba 1), kuri reiškia, ar turi būti išmokama laikotarpio pabaigoje (0), ar pradžioje (1).
+POISSON		Rezultatas yra Puasono skirstinys	Skaičius	Reikšmė, pagal kurią apskaičiuojamas Puasono skirstinys.	Vidurkis	Vidutinė Puasono skirstinio reikšmė.	Sudėtinė	Su 0 arba FALSE skaičiuojama tikimybės tankio funkcija. Jei reikšmė bet kokia kita, TRUE arba praleista, skaičiuojama skirstinio funkcija.
+POWER		Apskaičiuoja a^b: pagrindas a pakeliamas laipsniu b.	Pagrindas	Reiškinio a^b pagrindas a.	Laipsnio rodiklis	Reiškinio a^b laipsnio rodiklis b.
+PPMT		Apskaičiuoja indėlio duotam laikotarpiui su reguliariomis išmokomis ir pastoviais procentais išmokos dydį.	Norma	Laikotarpio palūkanų norma.	Laikotarpis	Laikotarpis, kuriam norima apskaičiuoti pelną, turi būti tarp 1 ir išmokėjimo laikotarpio.	MOKL	Išmokėjimo laikotarpis. Bendras metinės rentos išmokėjimų laikotarpių skaičius.	DS	Dabartinė suma arba suma visų būsimų išmokų nuo dabartinio laikotarpio.	BR	Būsima reikšmė. Suma (galutinė), kuri priskaičiuojama po paskutinio išmokėjimo.	Tipas	Loginė reikšmė (0 arba 1), kuri reiškia, ar turi būti išmokama laikotarpio pabaigoje (0), ar pradžioje (1).
+PRICE		Rezultatas yra vertybinių popierių, už kuriuos mokamos periodinės palūkanos, vertė už 100 piniginių vienetų nominalios kainos	mokėjimas	Mokėjimas	Terminas	Terminas	norma	norma	pajamos	Pajamos	išpirkimas	Išpirkos dydis	dažnis	dažnis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+PRICEDISC		Rezultatas yra vertybinių popierių be palūkanų vertė už 100 piniginių vienetų nominalios vertės	mokėjimas	Mokėjimas	Terminas	Terminas	nuolaida	Nuolaida	išpirkimas	Išpirkos dydis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+PRICEMAT		Rezultatas yra vertybinių popierių, kurių pajamos išmokamos mokėjimo laikotarpiu, vertė už 100 piniginių vienetų nominalios kainos	mokėjimas	Mokėjimas	Terminas	Terminas	Išleidimas	Išleidimo data	norma	norma	pajamos	Pajamos	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+PROB		Rezultatas yra tikimybė, kad duomenų sritis yra nurodytame intervale	Duomenys	Imties duomenų masyvas.	Tikimybė	Tikimybių aibė, atitinkanti duomenų sritį.	Pradžia	Pradinė reikšmė, kuriai skaičiuojama tikimybė.	Pabaiga	Galutinė reikšmė, kuriai skaičiuojama tikimybė.
+PRODUCT		Sudauginami argumentai.	Skaičius	Skaičius 1, skaičius 2,… – argumentai, kurių sandauga skaičiuojama.
+PROPER		Visų žodžių pirmosios raidės užrašomos didžiosiomis		tekstas, kuriame pirmosios žodžių raidės užrašomos didžiosiomis.
+PV		Dabartinė reikšmė. Nustato pradinę investicijų sumą	Norma	Duoto laikotarpio palūkanų norma.	MOKL	Išmokėjimo laikotarpis. Bendras metinės rentos išmokėjimų laikotarpių skaičius.	MKS	Kiekvieną laikotarpį išmokama suma, kuri nesikeičia visą rentos mokėjimo laikotarpį.	BR	Būsima reikšmė. Suma (galutinė), kuri priskaičiuojama po paskutinio išmokėjimo.	Tipas	Loginė reikšmė (0 arba 1), kuri reiškia, ar turi būti išmokama laikotarpio pabaigoje (0), ar pradžioje (1).
+QUARTILE		Rezultatas yra imties kvartilis	Duomenys	Imties duomenų masyvas.	Tipas	Kvartilio tipas (0 = MIN, 1 = 25%, 2 = 50%, 3 = 75%, 4 = MAKS).
+QUOTIENT		Rezultatas yra sveikoji dalybos dalis	Skaitiklis	Dalinys	Vardiklis	Daliklis
+RADIANS		Laipsnius paverčia radianais	Skaičius	Kampas laipsniais.
+RAND		Rezultatas yra atsitiktinė reikšmė tarp 0 ir 1.
+RANDBETWEEN			apatinė riba		viršutinė riba
+RANK		Rezultatas yra reikšmės iš imties rangas.	Reikšmė	Reikšmė, kurios rangas apskaičiuojamas.	Duomenys	Imties duomenų masyvas.	Tipas	Sekos tvarka: 0 arba jokio skaičiaus reiškia mažėjančią, bet kuri kita reikšmė reiškia didėjančią.
+RATE		Apskaičiuoja indėlio su reguliariomis išmokomis pastovių palūkanų normą.	MOKL	Išmokėjimo laikotarpis. Bendras metinės rentos išmokėjimų laikotarpių skaičius.	MKS	Kiekvieną laikotarpį išmokama suma, kuri nesikeičia visą rentos mokėjimo laikotarpį.	DS	Dabartinė suma. Atliktų išmokų suma.	BR	Būsima reikšmė. Suma (galutinė), kuri priskaičiuojama po paskutinio išmokėjimo.	Tipas	Loginė reikšmė (0 arba 1), kuri reiškia, ar turi būti išmokama laikotarpio pabaigoje (0), ar pradžioje (1).	Prognozė	Prognozuojama palūkanų norma.
+RECEIVED		Rezultatas yra pilnai investuotų vertybinių popierių išmokama suma mokėjimo laikotarpiu	mokėjimas	Mokėjimas	Terminas	Terminas	investicija	Investicija	nuolaida	Nuolaida	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+REPLACE		Pakeičia rašmenis tekstinėje eilutėje į kitą tekstinę eilutę	Tekstas	Tekstas, kurio rašmenys keičiami.	Padėtis	Rašmens padėtis, nuo kurios vykdomas pakeitimas.	Ilgis	Pakeistų rašmenų skaičius.		Įterptinas tekstas.
+REPT		Pakartoti tekstą duotą skaičių kartų		Kartojamas tekstas.	Skaičius	Teksto kartojimo kartų skaičius.
+RIGHT		Nustato teksto eilutės paskutinįjį rašmenį arba rašmenis.		Tekstas, kurio nustatoma pabaiga.	Skaičius	Teksto pabaigos rašmenų skaičius .
+ROMAN		Konvertuoja skaičių į romėnišką	Skaičius	Skaičius konvertuojamas į romėnišką turi būti intervale 0–3999.	Veiksena	Kuo reikšmė didesnė, tuo paprastesnis romėniškas skaičius. Reikšmė turi būti intervale 0–4.
+ROUND		Apvalina skaičių nurodytu tikslumu.	Skaičius	Apvalinamas skaičius.	Kiekis	Pozicijų skaičius, iki kurio skaičius apvalinamas.
+ROUNDDOWN		Apvalina skaičių nurodytu tikslumu	Skaičius	Į mažesniąją pusę apvalinamas skaičius.	Kiekis	Pozicijų skaičius, iki kurio skaičius apvalinamas.
+ROUNDUP		Apvalina skaičių į didesniąją pusę nurodytu tikslumu.	Skaičius	Į didesniąją pusę apvalinamas skaičius.	Kiekis	Pozicijų skaičius, iki kurio skaičius apvalinamas.
+ROW		Rezultatas yra nuorodos eilutės numeris		Nuoroda į langelį arba langelių bloką.
+ROWS		Rezultatas yra masyvo arba nuorodos eilučių skaičius	Masyvo	Masyvas (nuoroda), kuriam skaičiuojamas eilučių skaičius.
+RSQ		Rezultatas yra Pirsono koreliacijos koeficiento kvadratas, apskaičiuotas pagal duotus taškus		Y duomenų masyvas.		X duomenų masyvas.
+SEARCH		Ieško teksto eilutės kitame tekste (neatsižvelgiant į raidžių registrą)		Ieškomas tekstas.		Tekstas, kuriame vykdoma paieška.	Padėtis	Vieta tekste, nuo kurios pradedama paieška.
+SEC		Rezultatas yra kampo sekantas. SEC(x)=1/COS(x)	Kampas	Kampas, kurio sekantas skaičiuojamas, išreikštas radianais.
+SECH		Rezultatas yra hiperbolinio kampo hiperbolinis sekantas. SECH(x)=1/COSH(x)	Kampas	Hiperbolinis kampas, kurio hiperbolinis sekantas skaičiuojamas, išreikštas radianais.
+SECOND		Rezultatas yra laiko, nusakyto skaitine reikšme, sekundės (0-59)	Skaičius	Laiko skaitinė reikšmė.
+SERIESSUM		Rezultatas yra laipsnių sekos suma		Laipsnių sekos nepriklausomas kintamasis		Pradinis laipsnis prie kurio didėja x		Didėjimas pagal kurį kiekvienam sekos nariui didėja n	Koeficientai	Koeficientų aibė, iš kurių dauginamas kiekvienas paskesnis kintamojo x laipsnis
+SIGN		Nustato skaičiaus ženklą	Skaičius	Skaičius, kurio ženklas nustatomas.
+SIN		Rezultatas yra skaičiaus sinusas	Skaičius	Kampas radianais, kurio apskaičiuojamas sinusas.
+SINH		Rezultatas yra skaičiaus hiperbolinis sinusas	Skaičius	Dydis, kurio apskaičiuojamas hiperbolinis sinusas.
+SLN		Apskaičiuoja turto nusidėvėjimą per vieną laikotarpį.	vertė	Pradinė turto vertė.	likutinė vertė	Turto vertė nusidėvėjimo laikotarpio pabaigoje.	naudojimo laikotarpis	Turto naudojimo laikotarpis.
+SLOPE		Rezultatas yra tiesinės regresijos krypties koeficientas		Y duomenų masyvas.		X duomenų masyvas.
+SMALL		Rezultatas yra k-toji mažiausia imties reikšmė.	Duomenys	Imties duomenų masyvas.		Reikšmės rangas.
+SQRT		Rezultatas yra skaičiaus kvadratinė šaknis.	Skaičius	Teigiamas skaičius, kurio kvadratinė šaknis skaičiuojama.
+SQRTPI		Rezultatas yra skaičiaus, padauginto iš pi, kvadratinė šaknis	Skaičius	Skaičius, iš kurio padaugintas pi
+STANDARDIZE		Atsitiktinį kintamąjį pakeičia į normalizuotą reikšmę	Skaičius	Normalizuojamas skaičius.	Vidurkis	Vidurkis naudojamas skirstiniui.		Standartinis skirstinio nuokrypis.
+STDEV		Apskaičiuoja standartinį imties nuokrypį	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, nusakantys populiacijos imtį.
+STDEVA		Rezultatas yra standartinis imties nuokrypį. Tekstas prilyginamas nuliui.	Reikšmė
+STDEVP		Apskaičiuoja standartinį nuokrypį visos populiacijos pagrindu	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, nusakantys populiaciją.
+STDEVPA		Rezultatas yra standartinis nuokrypis visos populiacijos pagrindu. Tekstas prilyginamas nuliui.	Reikšmė	Reikšmė 1, reikšmė 2,… – elementai, nusakantys populiaciją.
+SUBSTITUTE		Daug kartų pakeičia teksto žodžių dalis		Tekstas, kuriame keičiamos žodžių dalys.		Keičiama žodžio dalis.		Tekstas, kuriuo pakeičiami simboliai tekstinėje eilutėje.		Nustato, kurią teksto įeitį reikia pakeisti.
+SUBTOTAL		Apskaičiuoja tarpines sumas skaičiuoklės dokumente.	Funkcija	Funkcijų rodyklė. Galimų funkcijų rodyklė: Total, Max, …	Blokas	Bloko langeliai, kuriems taikoma funkcija.
+SUM		Rezultatas yra visų argumentų suma.	Skaičius	Skaičius 1, skaičius 2,… – argumentai, kurių suma skaičiuojama.
+SUMIF		Argumentų, tenkinančių sąlygą, skaičius.	Blokas	Langelių blokas, kuriam taikomas nurodytas kriterijus.	Kriterijai	Sričiai taikomas kriterijus.	sumos_blokas	Blokas, kurio reikšmės sudedamos.
+SUMIFS		Apskaičiuojama langelių, tenkinančių keletą kriterijų keliuose blokuose, reikšmių suma.	sumos_blokas	Blokas, kurio reikšmės sudedamos.	Blokas	Rėžis 1, rėžis 2, … – rėžiai, kuriems taikomas nurodytas kriterijus.		Kriterijus 1, kriterijus 2, … – kriterijai, taikomi nurodytiems rėžiams.
+SUMPRODUCT		Rezultatas yra atitinkamų masyvų elementų sandaugų suma (vidines sandaugas)	masyvas	Masyvas 1, masyvas 2,… – masyvai, kurių elementus norima sudauginti.
+SUMSQ		Rezultatas yra argumentų kvadratų suma.	Skaičius	Skaičius 1, skaičius 2,… – argumentai, kurių kvadratų suma skaičiuojama.
+SUMX2MY2		Rezultatas yra dviejų masyvų atitinkamų elementų kvadratų skirtumų suma	Masyvas X	Pirmasis masyvas, kurio elementų kvadratus norima sudėti.	Masyvas Y	Antrasis masyvas, kurio elementų kvadratus norima atimti.
+SUMX2PY2		Rezultatas yra dviejų masyvų atitinkamų elementų kvadratų sumų suma	Masyvas X	Pirmasis masyvas, kurio elementų kvadratus norima sudėti.	Masyvas Y	Antrasis masyvas, kurio elementų kvadratus norima susumuoti.
+SUMXMY2		Rezultatas yra dviejų masyvų atitinkamų elementų skirtumų kvadratų suma	Masyvas X	Pirmasis masyvas, kurio elementus norima atimti.	Masyvas Y	Antrasis masyvas, kurio argumentus norima atimti.
+SWITCH					Reikšmė		Rezultatas	Rezultato reikšmė, kai reikšmės argumentas atitinka reiškinį.
+SYD		Apskaičiuoja bendrą turto nusidėvėjimą (amortizaciją) per nurodytą laikotarpį	vertė	Pradinė turto vertė.	likutinė vertė	Turto vertė nusidėvėjimo laikotarpio pabaigoje.	Naudojimo laikotarpis	Turto naudojimo laikotarpis.	Laikotarpis	Turto nusidėvėjimo laikotarpis. Turi būti matuojamas tais pačiais laiko vienetais, kaip ir naudojimo laikotarpis.
+T		Jei reikšmė yra tekstinė, funkcijos rezultatas yra ji pati. Priešingu atveju rezultatas yra tuščia eilutė.	Reikšmė	Tikrintina reikšmė, kuri, jei tai tekstas, yra ir funkcijos rezultatas.
+TAN		Rezultatas yra skaičiaus tangentas	Skaičius	Kampas radianais, kurio tangentas skaičiuojamas.
+TANH		Rezultatas yra skaičiaus hiperbolinis tangentas	Skaičius	Dydis, kurio apskaičiuojamas hiperbolinis tangentas.
+TDIST		Rezultatas yra T skirstinys	Skaičius	Reikšmė, su kuria skaičiuojamas T skirstinys.		T skirstinio laisvės laipsnis.		Jei būsena=1, skaičiuojamas vienpusis kriterijus, jei 2, skaičiuojamas dvipusis kriterijus.
+TEXTJOIN		Sujungia kelis tekstus į vieną, langelių blokai laikomi argumentais. Tarp elementų naudojami skirtukai.		Tekstas, naudotinas kaip skirtukas.	Praleisti tuščius langelius	Jei reikšmė yra TRUE, tušti langeliai bus praleidžiami.		Tekstas ir (arba) langelių blokai sujungimui.
+TIME		Formuoja laiko užrašą pagal nurodytas valandų, minučių ir sekundžių reikšmes		Valandų skaitinė reikšmė		Minučių skaitinė reikšmė		Sekundžių skaitinė reikšmė
+TIMEVALUE		Rezultatas yra laiko, pateikto tekstiniu pavidalu, skaitinė reikšmė		Tekstas, užrašytas tarp kabučių, išreiškiantis laiką „%PRODUCTNAME“ formatu.
+TINV		Atvirkštinio T skirtinio reikšmės.	Skaičius	Tikimybė, kuriai skaičiuojamas atvirkštinis T skirstinys.		T skirstinio laisvės laipsnis.
+TODAY		Rezultatas yra dabartinė kompiuterio laikrodžio data
+TRANSPOSE		Masyvo transponavimas. Sukeičiami masyvo eilutės ir stulpeliai.	Masyvo	Masyvas, kurio eilutes ir stulpelius norima sukeisti.
+TRIM		Pašalinti papildomus tarpus tekste		tekstas, kuriame pašalinami papildomi tarpai tarp žodžių.
+TRUE		Rezultatas yra loginė reikšmė TRUE.
+TRUNC		Atmeta dešimtainę trupmeninę skaičiaus dalį	Skaičius	Skaičius, kurio trupmeninę dali norima atmesti.	Kiekis	Dešimtainės trupmenos pozicijų skaičius po kablelio, nuo kurių atmetama trupmeninė dalis.
+TTEST				Pirmasis įrašų masyvas.		Antrasis įrašų masyvas.			Tipas
+UPPER		Konvertuoja tekstą į tekstą didžiosiomis raidėmis		Tekstas, kuris konvertuojamas į tekstą tik didžiosiomis raidėmis.
+VALUE		Konvertuoja tekstą į skaitinį formatą		Tekstas konvertuojamas į skaitinį formatą.
+VAR		Apskaičiuoja imties dispersiją	Skaičius	Skaičius 1, skaičius 2, … – skaitiniai elementai, nusakantys populiacijos imtį.
+VARA		Rezultatas yra imties dispersija. Tekstas prilyginamas nuliui.	Reikšmė
+VARP		Apskaičiuoja dispersiją visos populiacijos pagrindu	Skaičius	Skaičius 1, skaičius 2,… – skaitiniai elementai, nusakantys populiaciją.
+VARPA		Rezultatas yra dispersija visos populiacijos pagrindu. Tekstas prilyginamas nuliui.	Reikšmė	Reikšmė 1, reikšmė 2,… – elementai nusakantys populiaciją.
+VDB		Rezultatas yra turto nusidėvėjimas per duotą arba nurodytą laikotarpį	vertė	Pradinė turto vertė.	likusi vertė	Turto vertė nusidėvėjimo laikotarpio pabaigoje	naudojimo laikotarpis	Turto naudojimo laikotarpis	Pradžia	Pirmasis nusidėvėjimo laikotarpis tokiais pačiais vienetais, kaip ir naudojimo laikotarpis	Pabaiga	Paskutinis nusidėvėjimo laikotarpis tais pačiais vienetais, kaip ir naudojimo laikotarpis.	koeficientas	Balansinės vertės mažėjimo norma. Norma, lygi dviem, reiškia, kad turto vertė sumažėjo du kartus.
+VLOOKUP		Stulpelių paieška ir nuoroda į nurodytus langelius	paieškos kriterijus	Reikšmė rasta pirmame stulpelyje.	Masyvo	Nuorodos masyvas arba blokas.	indeksas	Stulpelio indeksas masyve.
+WEEKDAY		Rezultatas yra duotos datos savaitės dienos numeris (1-7)	Skaičius	Datos skaitinė reikšmė	Tipas	Nusakoma pirmoji savaitės diena (reikšmė 2 reiškia pirmadienį, 1 -- sekmadienį)
+WEEKNUM		Apskaičiuoja kalendorinę savaitę, atitinkančią duotą datą	Skaičius	Datos skaitinė reikšmė		Nurodo pirmą savaitės dieną ir pirmosios savaitės pradžią.
+WEIBULL		Veibulio skirstinio reikšmės	Skaičius	Reikšmė, su kuria skaičiuojamas Veibulio skirstinys.	alfa	Veibulio skirstinio alfa parametras.		Veibulio skirstinio beta parametras.		Loginė funkcija, nusakanti funkcijos tipą: skirstinio funkcija (1) arba tankio funkcija (0).
+WORKDAY		Rezultatas yra datos prieš arba po nurodyto darbo dienų skaičiaus eilės numeris.	Pradinė data	Pradinė data	Dienos	Darbo dienų skaičius prieš arba po pradinės datos	Šventės	Nedarbo datų sąrašas (atostogos, šventės ir pan.)
+XIRR		Rezultatas yra vidinė piniginių įmokų norma	reikšmės	Grynųjų įmokos	datos	Įmokų datos	prognozė	Duotos funkcijos numanomas rezultatas
+XNPV		Rezultatas yra grynoji investicijų vertė, apskaičiuojama pagal įmokas ir nuvertėjimo normą	norma	norma	reikšmės	Grynųjų įmokos	datos	Įmokų datos
+XOR		Rezultatas yra loginė reikšmė TRUE, jei nelyginis argumentų skaičius atitinka reikšmę TRUE.	Loginė reikšmė	Loginė reikšmė 1, loginė reikšmė 2,… – tikrintinos sąlygos, kurių rezultatas yra loginė reikšmė TRUE arba FALSE.
+YEAR		Rezultatas yra datos, nusakytos skaitine reikšme, metai	Skaičius	Datos skaitinė reikšmė
+YEARFRAC		Rezultatas yra metų (įskaitant nepilnus) skaičius tarp dviejų datų	Pradinė data	Pradinė data	Pabaigos data	Galutinė data	Naudojamas dienos nustatymo metodas
+YIELD		Rezultatas yra vertybinių popierių, kurių palūkanos mokamos periodiškai, pajamos	mokėjimas	Mokėjimas	Terminas	Terminas	norma	norma	kaina	Kaina	išpirkimas	Išpirkos dydis	dažnis	dažnis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+YIELDDISC		Rezultatas yra kasmetinės vertybinių popierių su nuolaida pajamos	mokėjimas	Mokėjimas	Terminas	Terminas	kaina	Kaina	išpirkimas	Išpirkos dydis	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+YIELDMAT		Rezultatas yra kasmetinės vertybinių popierių, kurių palūkanos išmokamos mokėjimo laikotarpiu, pajamos	mokėjimas	Mokėjimas	Terminas	Terminas	Išleidimas	Išleidimo data	norma	norma	kaina	Kaina	Naudojamas dienos nustatymo metodas	Naudojamas dienos nustatymo metodas
+ZTEST		Apskaičiuoja z statistinio kriterijaus, didesnio už apskaičiuotąjį pagal imtį, tikimybę.	Duomenys	Duotoji imtis iš normaliojo populiacijos skirstinio.	mi	Žinomas populiacijos vidurkis.		Žinomas standartinis populiacijos nuokrypis. Jei nenurodytas, bus naudojamas standartinis duotosios imties nuokrypis.

@@ -71,5 +71,5 @@ D-234 has what no guide says.
 
 - The warning of a formula that reads an empty cell, which only iWork '09 has
   (T110), comes in T2.
-- The names of functions in the language of the interface (NS-0623, NS-0735) are
-  a piece of their own of part 8.
+- The names of functions in the language of the interface are in
+  [T106-functions-in-the-language](T106-functions-in-the-language.md).

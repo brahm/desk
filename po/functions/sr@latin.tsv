@@ -1,0 +1,254 @@
+ABS		Apsolutna vrednost broja.	Broj	Broj čija će apsolutna vrednost biti vraćena.
+ACOS		Vraća arkuskosinus broja.	Broj	Vrednost između -1 i 1 za koju se vraća arkuskosinus.
+ACOSH		Vraća inverzni hiperbolički kosinus broja.	Broj	Vrednost veća ili jednaka 1 za koju se vraća inverzni hiperbolički kosinus.
+ACOT		Vraća inverzni kotangens broja.	Broj	Vradnost za koju se vraća inverzni kotangens.
+ACOTH		Vraća inverzni hiperbolički kotangens broja.	Broj	Vrednost manja od -1 ili veća od 1 za koju se vraća invezni hiperbolički kotangens.
+ADDRESS		Vraća referencu za ćeliju kao tekst.	Red	Broj reda ćelije.	Kolona	Broj kolone ćelije.		Određuje da li se koristi apsolutno ili relativno referenciranje.		Stil reference: 0 ili FALSE za stil R1C1, ostale vrednosti ili izostavljena vrednost stil A1.	List	Naziv tablice za referencu na ćeliju.
+AND		Vraća TRUE (tačno) ako se svi argumenti TRUE.	Logička vrednost	Logička vrednost 1, logička vrednost 2,… su uslovi za testiranje i svaki vraća TRUE (tačno) ili FALSE (netačno).
+AREAS		Vraća broj zasebnih opsega koji pripadaju (višestrukom) opsegu.	Referenca	Referenca na (višestruki) opseg.
+ASIN		Vraća arkussinus broja.	Broj	Vrednost između -1 i 1 za koju se vraća arkussinus.
+ASINH		Vraća inverzni hiperbolički sinus broja.	Broj	Vrednost za koju se vraća inverzni hiperbolički sinus.
+ATAN		Vraća arkustangens broja.	Broj	Vrednost za koju se vraća arkustangens.
+ATAN2		Vraća arkustangens za zadate koordinate.	Broj X	Vrednost X koordinate.	Broj Y	Vrednost Y koordinate.
+ATANH		Vraća inverzni hiperbolički tangens broja.	Broj	Vrednost između -1 i 1 za koju se vraća inverzni hiperbolički tangens.
+AVEDEV		Vraća prosek apsolutnih devijacija uzorka od srednje vrednosti.	Broj	Broj 1, broj 2,… su brojčani argumenti koji predstavljaju uzorak.
+AVERAGE		Vraća prosečnu vrednost uzorka.	Broj	Broj 1, broj 2,… su brojčani argumenti koji predstavljaju uzorak iz populacije.
+AVERAGEA		Vraća prosečnu vrednost uzorka. Tekst se vrednuje kao nula.	Vrednost	Vrednost 1; vrednost 2;… su argumenti koji predstavljaju uzorak uzet iz populacije.
+AVERAGEIF		Računa prosečnu vrednost argumenata koji zadovoljavaju uslov.	Opseg	Opseg za ocenjivanje datog kriterijuma.	Kriterijum	Kriterijum koji će biti primenjen na opseg.	Opseg proseka	Opseg vrednosti iz kojih će biti izračunata srednja vrednost.
+AVERAGEIFS		Pravi srednju vrednost ćelija koje zadovoljavaju višestruke kriterijume u drugim opsezima.	Opseg proseka	Opseg vrednosti iz kojih će biti izračunata srednja vrednost.	Opseg	Opseg 1, opseg 2,… su opsezi za ocenu navedenih kriterijuma.	Kriterijum	Kriterijum 1, kriterijum 2,… su kriterijumi koji se primenjuju na dati opseg.
+BASETONUM		Pretvara tekst naznačenog brojčanog sistema u pozitivan celi broj u datoj bazi.	Tekst	Tekst za pretvaranje.	Radiks	Osnovni broj za pretvaranje mora biti u opsegu od 2 do 36.
+BETADIST		Vrednosti beta raspodele.	Broj	Vrednost za koju se računa beta raspodela.	Alfa	Alfa parametar beta raspodele.	Beta	Beta parametar beta raspodele.	Početak	Početna vrednost za vrednost intervala raspodele.	Kraj	Krajnja vrednost za vrednost intervala raspodele.
+BETAINV		Vrednosti inverzne beta raspodele.	Broj	Vrednost verovatnoće za koju se računa inverzna beta raspodela.	Alfa	Alfa parametar beta raspodele.	Beta	Beta parametar beta raspodele.	Početak	Početna vrednost za vrednost intervala raspodele.	Kraj	Krajnja vrednost za vrednost intervala raspodele.
+BINOMDIST		Vrednosti binomne raspodele.		Broj uspeha u seriji testova.	Testovi	Ukupan broj testova.		Verovatnoća uspeha testa.		Kumulativno. C = 0 računa individualnu verovatnoću, C = 1 kumulativnu.
+BITAND			Broj1	Pozitivni ceo broj manji od 2^48.	Broj2	Pozitivni ceo broj manji od 2^48.
+BITLSHIFT		Bitovsko pomeranje ulevo celog broja.	Broj	Vrednost čiji se bitovi pomeraju udesno. Pozitivni ceo broj manji od 2^48.	Pomeranje	Broj bitova koji se pomeraju.
+BITOR			Broj1	Pozitivni ceo broj manji od 2^48.	Broj2	Pozitivni ceo broj manji od 2^48.
+BITRSHIFT		Bitovsko pomeranje udesno celog broja.	Broj	Vrednost čiji se bitovi pomeraju udesno. Pozitivni ceo broj manji od 2^48.	Pomeranje	Broj bitova koji se pomeraju.
+BITXOR			Broj1	Pozitivni ceo broj manji od 2^48.	Broj2	Pozitivni ceo broj manji od 2^48.
+CEILING		Zaokružuje broj na najbliži umnožak značajnosti.	Broj	Broj koji se zaokružuje.	Značajnost	Ukoliko je dat broj zaokružuje se na njegov umnožak, u suprotnom -1 ili 1 u zavisnosti oz znaka Broja.
+CHAR		Pretvara broj koda u znak ili pismo.	Broj	Vrednost koda za karakter.
+CHIDIST		Vraća desnu jednostranu verovatnoću hi-kvadratne raspodele.	Broj	Vrednost za koju se računa hi-kvadratna raspodela.	Stepeni slobode	Stepeni slobode hi-kvadratne raspodele.
+CHIINV		Vrednosti inverzne CHIDIST(x; stepeni_slobode).	Broj	Vrednost verovatnoće za koju inverzna hi-kvadratna raspodela treba da bude računata.	Stepeni slobode	Stepeni slobode hi-kvadratne raspodele.
+CHITEST		Vraća test nezavisnosti hi-kvadrata.	Podatak B	Niz podataka posmatranih vrednosti.	Podatak E	Niz podataka očekivanih vrednosti.
+CHOOSE		Bira vrednost iz liste od maksimalno 30 argumenata vrednosti.	Indeks	Izabran indeks vrednosti (1..30).	Vrednost	Vrednost 1, vrednost 2,... Lista argumenata iz kojih se bira vrednost.
+CLEAN		Uklanja sve kontrolne (neštampajuće) oznake iz teksta.	Tekst	Tekst iz kojeg se uklanjaju kontrolne (neštampajuće) oznake.
+CODE		Vraća brojčani kod za prvi karakter u slovnoj nisci.	Tekst	Tekst za koji se traži k̑od prvog karaktera.
+COLUMN		Vraća interni broj kolone reference.	Referenca	Referenca na ćeliju ili opseg.
+COLUMNS		Vraća broj kolona u nizu ili referenci.	Niz	Niz (referenca) za koji se određuje broj kolona.
+COMBIN		Izračunava broj kombinacija za elemente bez ponavljanja.	Broj 1	Ukupan broj elemenata.	Broj 2	Broj izabranih elemenata.
+COMBINA		Izračunava broj kombinacija sa ponavljanjem za elemente.	Broj 1	Ukupan broj elemenata.	Broj 2	Broj izabranih elemenata.
+CONCAT		Kombinuje nekoliko tekstova u jedan, prihvatajući opseg ćelija kao argument.	Tekst	Tekst i/ili opseg ćelija za spajanje.
+CONCATENATE		Kombinuje nekoliko tekstualnih stavki u jednu.	Tekst	Tekst za spajanje.
+CONFIDENCE		Vraća (1 alfa) interval poverenja za normalnu raspodelu.	Alfa	Nivo intervala poverenja.		Standardna devijacija populacije.	Veličina	Veličina populacije.
+CORREL		Vraća koeficijent korelacije.	Podatak 1	Niz prvog zapisa.	Podatak 2	Niz drugog zapisa.
+COS		Vraća kosinus broja.	Broj	Ugao u radijanima za koji se vraća kosinus.
+COSH		Vraća hiperbolički kosinus broja.	Broj	Vrednost za koju se vraća hiperbolički kosinus.
+COT		Vraća kotangens broja.	Broj	Ugao u radijanima za koji se vraća kotangens.
+COTH		Vraća hiperbolički kotangens broja.	Broj	Vrednost različita od 0 za koju se vraća hiperbolički kotangens.
+COUNT		Broji koliko brojeva ima u listi argumenata.	Vrednost	Vrednost 1, vrednost 2,… su argumenti koji sadrže različite vrste podataka ali se broje samo brojevi.
+COUNTA		Broji koliko vrednosti ima u listi argumenata.	Vrednost	Vrednost 1, vrednost 2,… su argumenata koji predstavljaju vrednosti za prebrojavanje.
+COUNTBLANK		Broji prazne ćelije u zadatom opsegu.	Opseg	Opseg u kome se prazne ćelije broje.
+COUNTIF		Broji argumente koji ispunjavaju postavljene uslove.	Opseg	Opseg za ocenjivanje datog kriterijuma.	Kriterijum	Kriterijum koji će biti primenjen na opseg.
+COUNTIFS		Prebrojava ćelije čije vrednosti zadovoljavaju višestruke kriterijume u drugim opsezima.	Opseg	Opseg 1, opseg 2,… su opsezi za ocenu navedenih kriterijuma.	Kriterijum	Kriterijum 1, kriterijum 2,… su kriterijumi koji se primenjuju na dati opseg.
+COVAR		Izračunava kovarijansu populacije.	Podatak 1	Niz prvog zapisa.	Podatak 2	Niz drugog zapisa.
+CRITBINOM		Vraća najmanju vrednost za koju je kumulativna binomna raspodela veća ili jednaka vrednosti kriterijuma.	Testovi	Ukupan broj testova.		Verovatnoća uspeha testa.	Alfa	Granična verovatnoća koja se dostiže ili prekoračuje.
+CSC		Vraća kosekans ugla. CSC(x)=1/SIN(x).	Ugao	Ugao u radijanima za koji se izračunava kosekans.
+CSCH		Vraća hiperbolički kosekans hiperbolički ugla. CSCH(x)=1/SINH(x)	Ugao	Hiperbolički ugao u radijanima za koji se izračunava hiperbolički kosekans.
+CUMIPMT		Kumulativna, složena kamata. Izračunava ukupni iznos udela u kamati za period investicije sa nepromenljivom kamatnom stopom.	Stopa	Kamatna stopa po periodu.		Period otplate. Ukupan broj perioda u kojima se plaća anuitet (penzija).		Sadašnja vrednost. Sadašnja vrednost ili iznos koliko anuitet sada vredi.		Početni period. Prvi period koji se uzima u obzir. S = 1 označava ovaj prvi period.		Period isteka. Poslednji period koji se uzima u obzir.	Vrsta	Vrsta = 1 označava dug na početku perioda, = 0 na kraju.
+CUMPRINC		Kumulativni kapital. Izračunava ukupan iznos udela u povraćaju za period investicije sa nepromenljivom kamatnom stopom.	Stopa	Kamatna stopa po periodu.		Period otplate. Ukupan broj perioda u kojima se plaća anuitet (penzija).		Sadašnja vrednost. Sadašnja vrednost ili iznos koliko anuitet sada vredi.		Početni period. Prvi period koji se uzima u obzir. A =1 označava ovaj period.		Period isteka. Poslednji period koji se uzima u obzir.	Vrsta	Vrsta = 1 označava dug na početku perioda, = 0 na kraju.
+DATE		Daje unutrašnji broj za uneti datum.	Godina	Ceo broj između 1583 i 9956 ili 0 i 99 (19hh ili 20hh, u zavisnosti od određene opcije).	Mesec	Ceo broj između 1 i 12 koji predstavlja mesec.	Dan	Ceo broj između 1 i 31 koji predstavlja dan u mesecu.
+DATEDIF		Vraća razliku „početnog“ i „krajnjeg“ datuma kao broj dana, meseci ili godina.	Početni datum	Početni datum.	Krajnji datum	Krajnji datum.	Interval
+DATEVALUE		Vraća unutrašnji broj za tekst koji ima mogući format datuma.	Tekst	Tekst između navodnika koji vraća datum u formatu datuma za %PRODUCTNAME.
+DAY		Vraća sekvencijalni dan u mesecu u odnosu na vrednost datuma kao ceo broj (1-31).	Broj	Unutrašnji broj za datum.
+DAYS		Izračunava broj dana između dva datuma.	Datum 2	Krajnji datum za računanje razlike u danima.	Datum 1	Početni datum za računanje razlike u danima.
+DAYS360		Izračunava broj dana između dva datuma zasnovanih na godini od 360 dana.	Datum 1	Početni datum za računanje razlike u danima.	Datum 2	Krajnji datum za računanje razlike u danima.	Vrsta	Metoda za formiranje razlika: vrsta = 0 označava američki metod (NASD), vrsta = 1 označava evropski metod.
+DB		Vraća stvarnu amortizaciju imovine za određeni period metodom ujednačnog opadanja.	Trošak	Cena akvizicije: nabavna cena imovine.	Likvidacija	Likvidaciona vrednost: preostala vrednost imovine na kraju njenog života.	Vek	Korisni vek. Broj perioda u korisnom veku imovine.	Period	Periodi: period za koji se izračunava amortizacija. Vremenska jedinica koja se koristi mora biti ista kao i za korisni vek.	Meseci	Meseci: broj meseci u prvoj godini amortizacije.
+DDB		Izračunava amortizaciju imovine za određeni period metodom dvostruke stope na opadajuću osnovu ili faktora opadajuće osnove.	Trošak	Cena akvizicije. Nabavna cena imovine.	Likvidacija	Likvidaciona vrednost: preostala vrednost imovine na kraju njenog života.	Vek	Korisni vek. Broj perioda u korisnom veku imovine.	Period	Period. Period amortizacije koji mora imati istu jedinicu vremena kao i prosečni korisni vek.	Faktor	Faktor. Faktor za opadajuću osnovu. F = 2 znači da je u pitanju dvostruka stopa na opadajuću osnovu
+DEGREES		Pretvara radijane u stepene	Broj	Ugao u radijanima
+DEVSQ		Vraća zbir kvadrata devijacija od srednje vrednosti uzorka	Broj	Broj 1, broj 2,… su brojčani argumenti koji predstavljaju uzorak.
+DOLLAR		Pretvara broj u tekst u formatu valute.	Vrednost	Vrednost je broj, referenca za ćeliju koja sadrži broj ili formulu koja kao rezultat daje broj.	Decimale	Decimalna mesta. Označava broj cifara desno od decimalne zapete.
+EFFECT		Izračunava neto godišnju kamatnu stopu za nominalnu kamatnu stopu.		Nominalna kamata		Periodi. Broj otplata kamate po godini.
+EVEN		Zaokružuje pozitivan broj naviše i negativni broj naniže na najbliži paran ceo broj.	Broj	Broj koji se zaokružuje.
+EXACT		Određuje da li su dva teksta identična.	Tekst 1	Prvi tekst za poređenje tekstova.
+EXP		Računa eksponent za osnovu e.	Broj	Eksponent primenjen na osnovu e.
+EXPONDIST		Vrednosti eksponencijalne raspodele.	Broj	Vrednost za koju se računa eksponencijalna raspodela.	Lambda	Parametri eksponencijalne raspodele.		Kumulativno. C = 0 računa funkciju gustine, C = 1 raspodelu.
+FACT		Izračunava faktorijel broja.	Broj	Broj za koji se računa faktorijel.
+FALSE		Definiše logičku vrednost kao FALSE (netačno).
+FDIST		Vrednosti F raspodele verovatnoće.	Broj	Vrednost za koju se računa F raspodela.	Stepeni slobode 1	Stepeni slobode u brojiocu F raspodele.	Stepeni slobode 2	Stepeni slobode u imeniocu F raspodele.
+FIND		Traži tekstualni niz u drugom nizu (razlikuje mala i velika slova)	Nađi tekst	Tekst koji treba pronaći.	Tekst	Tekst u kome će se izvršiti pretraga.	Položaj	Položaj u tekstu odakle počinje pretraga.
+FINV		Vrednosti inverzne F raspodele.	Broj	Vrednost verovatnoće za koju se računa inverzna F raspodela.	Stepeni slobode 1	Stepeni slobode u brojiocu F raspodele.	Stepeni slobode 2	Stepeni slobode u imeniocu F raspodele.
+FISHER		Vraća Fišerovu transformaciju.	Broj	Vrednost koju treba transformisati (-1 < VREDNOST < 1).
+FISHERINV		Vraća inverznu Fišerovu transformaciju.	Broj	Vrednost koja se vraća na stanje pre transformacije.
+FIXED		Formatira broj sa fiksnim brojem mesta posle decimalne zapete i razdvojnika za hiljade.	Broj	Broj koji treba formatirati.	Decimale	Decimalna mesta. Broj zadatih decimalnih mesta koja će biti prikazana. Podrazumevano 2.	Nema razdvojnika za hiljade	Razdvojnik za hiljade. Ukoliko je 0 ili izostavljeno koristi se razdvojnik na osnovu jezika, u suprotnom nema razdvojnika.
+FLOOR		Zaokružuje broj na najbliži umnožak značajnosti.	Broj	Broj za zaokruživanje.	Značajnost	Broj na čiji se umnožak zaokružuje nadole.
+FORECAST		Vraća vrednost duž linearne regresije	Vrednost	Vrednost X za koju se računa vrednost Y na regresionoj pravi.	Podatak Y	Niz podataka za Y.	Podatak X	Niz podataka za X.
+FORMULATEXT		Vraća formulu ćelije koja sadrži formulu.	Referenca	Ćelija sa formulom.
+FREQUENCY		Vraća distribuciju vrednosti kao vertikalni niz.	Podatak	Niz sa podacima.	Klase	Niz za formiranje klasa.
+FV		Buduća vrednost. Vraća buduću vrednost investicije na osnovu redovnih otplata i nepromenljive kamatne stope.	Stopa	Kamatna stopa po periodu.		Period otplate. Ukupan broj perioda u kojima se plaća anuitet (penzija).		Redovne otplate. Nepromenljiv anuitet u svakom periodu.		Sadašnja vrednost. Sadašnja vrednost serije isplata	Vrsta	Vrsta = 1 označava dug na početku perioda, = 0 na kraju.
+GAMMA		Vraća vrednost gama funkcije.	Broj	Vrednost za koju se računa gama raspodela.
+GAMMADIST		Vraća vrednost funkcije gustine verovatnoće ili kumulativne raspodele za Gama raspodelu.	Broj	Vrednost za koju se računa gama raspodela.	Alfa	Alfa parametar gama raspodele.	Beta	Beta parametar gama raspodele.	Kumulativna	0 ili FALSE (netačno) izračunava funkciju gustine verovatnoće. Bilo koja druga vrednost, TRUE (tačno) ili ako je izostavljeno računa funkciju kumulativne raspodele.
+GAMMAINV		Vrednosti inverzne gama raspodele.	Broj	Vrednost verovatnoće za koju se računa inverzna gama raspodela.	Alfa	Alfa (oblik) parametar gama raspodele.	Beta	Beta (razmera) parametar gama raspodele.
+GAMMALN		Vraća prirodni logaritam gama funkcije.	Broj	Vrednost za koju se računa prirodni logaritam gama funkcije.
+GCD		Najveći zajednički delilac	Ceo broj	Ceo broj 1; ceo broj 2,… su celi brojevi za koje se izračunava najveći zajednički delilac.
+GEOMEAN		Vraća geometrijsku sredinu uzorka.	Broj	Broj 1, broj 2,… su brojčani argumenti koji predstavljaju uzorak.
+HARMEAN		Vraća harmonijsku sredinu uzorka.	Broj	Broj 1, broj 2,… su brojčani argumenti koji predstavljaju uzorak.
+HLOOKUP		Vodoravna pretraga i referenca na ćelije koje se nalaze ispod.	Kriterijum pretrage	Vrednost koja treba da se nađe u prvom redu.	Niz	Niz ili opseg za referencu.	Indeks	Indeks reda u nizu.	Pretraga poređanog opsega	Ukoliko je vrednost „TRUE“ (tačno) ili nije data, red za pretragu niza predstavlja nizove opsega i mora biti sačuvana u rastućem smeru.
+HOUR		Određuje sekvencijalni broj sati u danu (0-23) za vrednost vremena.	Broj	Unutrašnja vrednost vremena
+HYPERLINK		Pravljenje hiperveze.	URL	URL adresa na koju se može kliknuti.	Tekst ćelije	Tekst ćelije koji će biti prikazan.
+IF		Određuje koji će se logički test izvršiti.	Test	Bilo koja vrednost ili izraz koji može biti ili TRUE (tačno) ili FALSE (netačno).	Vrednost onda	Rezultat funkcije ako logički test vraća TRUE (tačno).	Vrednost u suprotnom	Rezultat funkcije ako logički test vraća FALSE (netačno).
+IFERROR		Vraća izračunatu vrednost ako se ne dogodi greška, inače vraća drugu vrednost.	Vrednost	Vrednost za računanje.	Druga vrednost	Druga vrednost, ako se dogodi greška u računanju vrednosti.
+IFS		Proverava jedan ili više uslova i vraća vrednost koja odgovara prvom ispunjenom uslovu.	Test	Bilo koja vrednost ili izraz koji može biti ili TRUE ili FALSE.	Rezultat	Rezultat funkcije ukoliko je test TRUE.
+INDEX		Vraća referencu na ćeliju iz definisanog opsega.	Referenca	Referenca na (višestruki) opseg.	Red	Red u opsegu.	Kolona	Kolona u opsegu.	Opseg	Indeks podopsega ukoliko je opseg višestruki.
+INDIRECT		Vraća sadržaj ćelije koja je referencirana u tekstualnoj formi.	Referenca			Stil reference: 0 ili FALSE za stil R1C1, ostale vrednosti ili izostavljena vrednost za stil A1.
+INT		Zaokružuje broj na najbliži ceo broj.	Broj	Broj za zaokruživanje.
+INTERCEPT		Vraća mesto preseka linije linearne regresije i Y ose.	Podatak Y	Niz podataka za Y.	Podatak X	Niz podataka za X.
+IPMT		Složena kamata. Izračunava kamatu na glavnicu za investiciju sa redovnim otplatama i nepromenljivom kamatnom stopom za dati period.	Stopa	Kamatna stopa po periodu.	Period	Periodi. Periodi za koje će se izračunati složene kamate. P = 1 označava prvi, P = NPER poslednji.		Period otplate. Ukupan broj perioda u kojima se plaća anuitet (penzija).		Sadašnja vrednost. Sadašnja vrednost serije isplata		Buduća vrednost. Vrednost (krajnja) nakon poslednje otplate.	Vrsta	Vrsta = 1 označava dug na početku perioda, = 0 na kraju.
+IRR		Vraća aktuarsku kamatnu stopu investicije bez troškova ili profita.	Vrednosti	Niz ili referenca na ćelije čiji sadržaj odgovara otplatama.	Procena	Procena. Predviđena vrednost stope povraćaja koja se koristi za iteraciona izračunavanja.
+ISBLANK		Vraća TRUE (tačno) ako vrednost pokazuje na praznu ćeliju.	Vrednost	Vrednost za testiranje.
+ISERROR		Vraća TRUE (tačno) ako je vrednost pogrešna.	Vrednost	Vrednost za testiranje.
+ISEVEN		Braća „TRUE“ (tačno) ukoliko je vrednost skraćena na celi broj parna.	Vrednost	Vrednost za testiranje.
+ISNUMBER		Vraća TRUE (tačno) ako je vrednost broj.	Vrednost	Vrednost za testiranje.
+ISODD		Vraća „TRUE“ (tačno) ukoliko je vrednost skraćena na celi broj neparna.	Vrednost	Vrednost za testiranje.
+ISOWEEKNUM		Računa kalendarsku nedelju po ISO 8601 standardu za dati datum.	Broj	Unutrašnji broj za datum.
+ISPMT		Vraća iznos kamate na nepromenljive stope amortizacije.	Stopa	Kamatna stopa za jedinstvenu stopu amortizacije.	Period	Broj perioda amortizacije za izračunavanje kamate.	Ukupno perioda	Ukupan zbir perioda amortizacije.	Investicija	Iznos investicije.
+ISTEXT		Vraća TRUE (tačno) ako je vrednost tekst.	Vrednost	Vrednost za testiranje.
+LARGE		Vraća k-tu najveću vrednost iz uzorka.	Podaci	Niz podataka unutar uzorka.	Rang c	Rang vrednosti.
+LCM		Najmanji zajednički sadržalac	Ceo broj	Ceo broj 1; ceo broj 2,… su celi brojevi za koje se izračunava najmanji zajednički sadržalac.
+LEFT		Vraća prvi znak ili znakove teksta.	Tekst	Tekst u kome treba odrediti početne delove reči.	Broj	Broj znakova za početni tekst.
+LEN		Računa dužinu tekstualnog niza znakova.	Tekst	Tekst u kome treba odrediti dužinu.
+LET		LET funkcija dodeljuje imena izračunatim rezultatima. Ovo omogućava čuvanje usputnih računa, vrednosti ili određivanje naziva unutar formula. Ova imena se primenjuju samo unutar LET funkcije.	Ime 1	Prvo ime za dodeljivanje. Mora da počne slovom. Ne može biti rezultat formule ili konflikt sa opsegom sintakse.	Vrednost imena	Vrednost imena 1, Vrednost imena 2,… Vrednost ili izračunavanje koje se dodeljuje imenu.	Izračunavanje ili ime
+LINEST		Izračunava parametre linearne regresije kao niz.	Podatak Y	Niz podataka za Y.	Podatak X	Niz podataka za X.	Linearna vrsta	Za vrstu = 0, lineari će biti računati kroz nultu tačku ili kao pokretni lineari.	Statistika	Za parametar = 0, računa se samo koeficijent regresije, u suprotnom i ostale vrednosti.
+LN		Vraća prirodni logaritam broja.	Broj	Vrednost veća od 0 za koju se vraća prirodni logaritam.
+LOG		Računa logaritam za bilo koju osnovu.	Broj	Vrednost veća od 0 za koju se izračunava logaritam.	Baza	Osnova logaritma. Podrazumevano je 10 ako nije drugačije navedeno.
+LOG10		Izračunava logaritam broja za osnovu 10.	Broj	Vrednost veća od 0 za koju se izračunava logaritam.
+LOGINV		Inverzna vrednosti logaritamske normalne raspodele.	Broj	Vrednost verovatnoće za koju se računa inverzna logaritamska normalna raspodela.	Srednja vrednost	Srednja vrednost. Srednja vrednost logaritamske normalne raspodele.		Standardna devijacija. Standardna devijacija logaritamske normalne raspodele.
+LOGNORMDIST		Vrednosti logaritamske normalne raspodele.	Broj	Vrednost za koju se računa logaritamska normalna raspodela.	Srednja vrednost	Srednja vrednost logaritamske normalne raspodele. Ako je izostavljeno podrazumeva se 0.		Standardna devijacija logaritamske normalne raspodele. Ako je izostavljeno podrauzmeva se 1.
+LOOKUP		Određuje vrednost u vektoru upoređujući vrednost iz drugog vektora.	Kriterijum pretrage	Vrednost za poređenje.	Vektor pretrage	Vektor (red ili kolona) za pretragu.	Vektor za rezultat	Vektor (red ili kolona) iz koje se određuje vrednost.
+LOWER		Pretvara tekst u mala slova.	Tekst	Tekst u kome se velika slova prebacuju u mala slova.
+MATCH		Određuje meso u nizu nakon poređenja vrednosti.	Kriterijum pretrage	Vrednost za poređenje.	Niz za traganje	Niz (opseg) unutar koga će biti izvršena pretraga.	Vrsta	Vrsta može uzeti vrednost 1 (prva kolona rastućeg niza), 0 (tačno poklapanje znakova ili regularnog izraza) ili -1 (prva kolona opadajućeg niza) i određuje kriterijum koji se koristi za poređenje.
+MAX		Vraća maksimalnu vrednost iz liste argumenata.	Broj	Broj 1, broj 2,… su brojčani argumenati za koje treba odrediti najveći broj.
+MAXA		Vraća maksimalnu vrednost iz liste argumenata. Tekst se vrednuje kao nula.	Vrednost	Vrednost 1, vrednost 2,… su argumenati čiju najveću vrednost treba odrediti.
+MAXIFS		Vraća najveću vrednosti iz opsega ćelija koje zadovoljavaju više kriterijume u nekoliko opsega.	Maks. opseg	Opseg u kome će biti pronađena najveća vrednost.	Opseg	Opseg 1, opseg 2,... su opsezi koji će biti vrednovani na osnovu datih kriterijuma.	Kriterijum	Kriterijum 1, kriterijum 2,… su kriterijumi koji će biti primenjeni na date opsege.
+MDETERM		Vraća determinantu niza.	Niz	Niz za koji se određuje detrminanta.
+MEDIAN		Vraća medijanu datog uzorka.	Broj	Broj 1, broj 2,… su brojčani argumenti koji predstavljaju uzorak.
+MID		Vraća deo teksta.	Tekst	Tekst u kome treba odrediti delove reči.	Početak	Pozicija dela reči za određivanje.	Broj	Broj znakova za tekst.
+MIN		Vreća najmanju vrednost iz liste argumenata.	Broj	Broj 1, broj 2,… su brojčani argumenati čiji najmanji broj treba odrediti.
+MINA		Vraća najmanju vrednost iz liste argumenata. Tekst se vrednuje kao nula.	Vrednost	Vrednost 1, vrednost 2,… su argumenati čiji najmanji broj treba odrediti.
+MINIFS		Vraća najmanju vrednosti iz opsega ćelija koje zadovoljavaju više kriterijume u nekoliko opsega.	Min. opseg	Opseg u kome će biti pronađena najmanja vrednost.	Opseg	Opseg 1, opseg 2,... su opsezi za ocenu navedenih kriterijuma.	Kriterijum	Kriterijum 1, kriterijum 2,… su kriterijumi koji će biti primenjeni na date opsege.
+MINUTE		Određuje sekvencijalni broj za minut u satu (0-59) za vrednost vremena.	Broj	Unutrašnja vrednost vremena.
+MINVERSE		Vraća obrnuti niz.	Niz	Niz koji će biti obrnut.
+MIRR		Vraća izmenjenu internu stopu povraćaja za niz investicija.	Vrednosti	Niz ili referenca na ćelije čiji sadržaj odgovara otplatama.	Investicija	Kamatna stopa na investicije (negativne vrednosti u nizu).	Stopa ponovne investicije	Kamatna stopa na reinvestiranje (pozitivne vrednosti u nizu).
+MMULT		Množenje nizova. Vraća proizvod dva poteza.	Niz 1	Prvi niz za proizvod nizova.	Niz 2	Drugi niz koji ima isti broj redova koliko ima kolona u prvom nizu.
+MOD		Izračunava ostatak pri deljenju.	Deljenik	Broj koji se deli.	Delilac	Broj kojim se deljenik deli.
+MODE		Vraća najčešću vrednost u uzorku.	Broj	Broj 1, broj 2,… su brojčani argumenti koji predstavljaju uzorak.
+MONTH		Određuje sekvencijalni broj za mesec u godini (1-12) za vrednost datuma.	Broj	Unutrašnji broj za datum.
+MUNIT		Vraća jedinični kvadratni niz zadate dimenzije.	Dimenzije	Dimenzija jediničnog niza.
+NEGBINOMDIST		Vrednosti negativne binomne raspodele.		Broj neuspeha u opsegu testova.		Broj uspeha u nizu testova.		Verovatnoća uspeha testa.
+NETWORKDAYS		Vraća broj radnih dana između dva datuma koristeći argumente koji označavaju vikende i praznike.	Početni datum	Početni datum za računanje.	Krajnji datum	Krajnji datum za računanje.	Spisak datuma	Neobavezni skup jednog ili više datuma koji se smatraju praznicima.
+NOMINAL		Izračunava godišnju nominalnu kamatnu stopu kao efektivnu kamatnu stopu.	Efektivna stopa	Efektivna kamatna stopa		Periodi. Broj otplata kamate po godini.
+NORMDIST		Vrednosti normalne raspodele.	Broj	Vrednost za koju se računa normalna raspodela.	Srednja vrednost	Srednja vrednost. Srednja vrednost normalne raspodele.		Standardna devijacija. Standardna devijacija normalne raspodele.		0 ili FALSE (netačno) izračunava funkciju gustine verovatnoće. Bilo koja druga vrednost, TRUE (tačno) ili ako je izostavljeno računa funkciju kumulativne raspodele.
+NORMINV		Vrednosti inverzne normalne raspodele.	Broj	Vrednost verovatnoće za koju se računa inverzna normalna raspodela.	Srednja vrednost	Srednja vrednost. Srednja vrednost normalne raspodele.		Standardna devijacija. Standardna devijacija normalne raspodele.
+NORMSDIST		Vrednosti standardne normalne kumulativne raspodele.	Broj	Vrednost za koju treba izračunati standardnu normalnu raspodelu.
+NORMSINV		Vrednosti inverzne standardne normalne raspodele.	Broj	Vrednost verovatnoće za koju se računa inverzna standardna normalna raspodela.
+NOT		Vraća staru vrednost argumenta.	Logička vrednost	Izraz koji može biti ili TRUE (tačno) ili FALSE (netačno).
+NOW		Određuje trenutno vreme računara.
+NPER		Period otplate. Izračunava broj rata za investiciju sa redovnim otplatama i nepromenljivom kamatnom stopom.	Stopa	Kamatna stopa po periodu.		Redovne otplate. Nepromenljiv anuitet u svakom periodu.		Sadašnja vrednost. Sadašnja vrednost serije isplata		Buduća vrednost. Vrednost (krajnja) nakon poslednje otplate.	Vrsta	Vrsta = 1 označava dug na početku perioda, = 0 na kraju.
+NPV		Neto sadašnja vrednost. Izračunava neto sadašnju vrednost investicije baziranoj na seriji periodičnih otplata i diskontnoj stopi.	Stopa	Diskontna stopa za jedan period.	Vrednost	Vrednost 1, vrednost 2,… su argumenti od 1 do 30 koji predstavljaju otplaćate i prihod.
+NUMTOBASE		Pretvara pozitivan ceo broj u tekst u sistem sa definisanom osnovom.	Broj	Broj za pretvaranje.	Radiks	Osnovni broj za pretvaranje mora biti u opsegu od 2 do 36.	Najmanja dužina	Ako je tekst kraći od naznačene dužine, dodaju se nule sa leve strane niza.
+ODD		Zaokružuje pozitivan broj naviše i negativan broj naniže na najbliži neparan ceo broj.	Broj	Broj koji se zaokružuje.
+OFFSET		Vraća referencu koja je bila pomerena u odnosu na tačku početka.	Referenca	Referenca (polje) kao osnova za pomeranje.	Red	Broj redova za pomeranje nagore ili nadole.	Kolone	Broj kolona za pomeranje ulevo ili udesno.	Visina	Broj redova pomeranje reference.	Širina	Broj kolona u pomerenoj referenci.
+OR		Vraća TRUE (tačno) ako je argument TRUE.	Logička vrednost	Logička vrednost 1, logička vrednost 2,… su uslovi za testiranje koji vraćaju TRUE (tačno) ili FALSE (netačno).
+PEARSON		Vraća Pirsonov proizvod momenta koeficijenta korelacije.	Podatak 1	Niz prvog zapisa.	Podatak 2	Niz drugog zapisa.
+PERCENTILE		Vrača alfa percentil uzorka.	Podaci	Niz podataka unutar uzorka.	Alfa	Vrednost percentila između 0 i 1, inkluzivno.
+PERCENTRANK		Vraća procentualno rangiranje vrednosti iz uzorka.	Podaci	Niz podataka unutar uzorka.	Vrednost	Vrednost za koju se određuje procentualno rangiranje.	Značajnost	Broj značajnih cifara za vraćeni procenat: ukoliko izostavite, koristi se vrednost 3.
+PERMUT		Vraća broj permutacija za zadati broj elemenata bez ponavljanja.	Prebroji 1	Ukupan broj elemenata.	Prebroji 2	Broj izbora uzet iz elemenata.
+PERMUTATIONA		Vraća broj permutacija za zadati broj objekata (dozvoljeno ponavljanje).	Prebroji 1	Ukupan broj elemenata.	Prebroji 2	Broj izbora uzet iz elemenata.
+PHI		Vrednosti funkcije raspodele za standardnu normalnu raspodelu.	Broj	Vrednost za koju treba izračunati standardnu normalnu raspodelu.
+PI		Vraća vrednost broja Pi.
+PMT		Redovne otplate. Vraća iznos rate po osnovu redovnih otplata i fiksnoj kamatnoj stopi.	Stopa	Kamatna stopa po periodu.		Period otplate. Ukupan broj perioda u kojima se plaća anuitet (penzija).		Sadašnja vrednost. Sadašnja vrednost serije isplata		Buduća vrednost. Vrednost (krajnja) nakon poslednje otplate.	Vrsta	Vrsta = 1 označava dug na početku perioda, = 0 na kraju.
+POISSON		Vraća Puasonovu raspodelu.	Broj	Vrednost za koju se računa Puasonova raspodela.	Srednja vrednost	Srednja vrednost. Srednja vrednost Puasonove raspodele.	Kumulativna	0 ili FALSE (netačno) izračunava funkciju gustine verovatnoće. Bilo koja druga vrednost, TRUE (tačno) ili ako je izostavljeno računa funkciju kumulativne raspodele.
+POWER		Računa a^b, osnovu podignutu na zadati stepen b.	Baza	Osnova stepena a^b.	Eksponent	Eksponent b stepena a^b.
+PPMT		Povraćaj. Izračunava veličinu povraćaja za period investicije gde su otplate u redovnim razmacima po nepromenljivoj kamatnoj stopi.	Stopa	Kamatna stopa po periodu.	Period	Period. Period za koji se izračunavaju povraćaji. Per = 1 označava prvi period, P = NPER poslednji		Period otplate. Ukupan broj perioda za koje se plaća anuitet (penzija).		Sadašnja vrednost. Sadašnja vrednost ili iznos koliko anuitet sada vredi.		Buduća vrednost. Vrednost (krajnja) nakon poslednje isplate.	Vrsta	Vrsta = 1 označava dug na početku perioda, = 0 na kraju.
+PROB		Vraća diskretnu verovatnoću intervala.	Podaci	Niz podataka unutar uzorka.	Verovatnoća	Niz pridruženih verovatnoća.	Početak	Početak intervala vrednosti za sabiranje verovatnoća.	Kraj	Kraj intervala vrednosti za sabiranje verovatnoća.
+PRODUCT		Množi argumente.	Broj	Broj 1, broj 2,… su argumenti koji će biti pomnoženi i rezultat vraćen.
+PROPER		Pretvara prva slova svih reči u velika.	Tekst	Tekst u kome će prva slova u rečima biti prebačena u velika slova.
+PV		Sadašnja vrednost. Izračunava sadašnju vrednost investicije.	Stopa	Kamatna stopa za dati period.		Period otplate. Ukupan broj perioda za koji se plaća anuitet.		Redovne otplate. Nepromenljiv iznos anuiteta koji se plaća za svaki period.		Buduća vrednost. Vrednost (konačna) nakon poslednje otplate.	Vrsta	Vrsta = 1 označava dug na početku perioda, = 0 na kraju.
+QUARTILE		Vraća kvartil uzorka.	Podaci	Niz podataka unutar uzorka.	Vrsta	Vrsta kvartila (0 = MIN, 1 = 25%, 2 = 50 %, 3 = 75 %, 4 = MAX).
+RADIANS		Pretvara stepene u radijane	Broj	Ugao u stepenima.
+RAND		Vraća nasumičan broj između 0 i 1.
+RANDARRAY		Pravi niz nasumičnih brojeva između dve graniče vrednosti.	Redovi	Broj redova koji će biti vraćen.	Kolone	Broj kolona koji će biti vraćen.	Minimum	Donja granica generisanih brojeva.	Maksimum	Gornja granica napravljenih brojeva.	Celi brojevi	Vraća vrednost kao ceo (TRUE) ili decimalni broj (FALSE)
+RANK		Vraća rang vrednosti iz uzorka.	Vrednost	Vrednost za koju se određuje rangiranje.	Podaci	Niz podataka unutar uzorka.	Vrsta	Redosled sekvenci: 0 ili nedefinisano znači rastući, bilo koja vrednost osim 0 znači opadajući.
+RATE		Izračunava nepromenljivu kamatnu stopu investicije sa redovnim otplatama.		Period otplate. Ukupan broj perioda u kojima se plaća anuitet (penzija).		Redovne otplate. Nepromenljiv anuitet u svakom periodu.		Sadašnja vrednost. Sadašnja vrednost serije isplata		Buduća vrednost. Vrednost (krajnja) nakon poslednje otplate.	Vrsta	Vrsta = 1 označava dug na početku perioda, = 0 na kraju.	Procena	Procena. Predviđanje kamatne stope za metodu računanja iteracijama.
+REPLACE		Zamenjuje znakove u tekstu drugom niskom.	Tekst	Tekst u kome treba zameniti neke znakove.	Položaj	Položaj znaka od kojeg se zamenjuje tekst.	Dužina	Broj karaktera za zamenu.	Novi tekst	Tekst za umetanje.
+REPT		Ponavlja tekst zadati broj puta.	Tekst	Tekst za ponavljanje.	Broj	Broj ponavljanja teksta.
+RIGHT		Vraća poslednji znak ili znakove teksta.	Tekst	Tekst u kome treba odrediti krajnje delove reči.	Broj	Broj znakova za kraj teksta.
+ROMAN		Pretvara broj u rimski broj.	Broj	Broj za pretvaranje u rimski broj mora biti u opsegu od 0 do 3999.	Režim	Što je ova vrednost veća, rimski broj je jednostavniji. Vrednost mora biti u opsegu od 0 do 4.
+ROUND		Zaokružuje broj na unapred definisanu tačnost.	Broj	Broj koji se zaokružuje.	Prebroji	Broj mesta na koji se broj zaokružuje.
+ROUNDDOWN		Zaokružuje broj na unapred definisanu tačnost.	Broj	Broj za zaokruživanje.	Prebroji	Broj mesta na koji će se broj zaokružiti.
+ROUNDUP		Zaokružuje broj na unapred definisanu tačnost.	Broj	Broj koji se zaokružuje.	Prebroji	Broj mesta na koji se broj zaokružuje.
+ROW		Određuje interni broj reda reference.	Referenca	Referenca na ćeliju ili opseg.
+ROWS		Vraća broj redova u referenci ili nizu.	Niz	Niz (referenca) za koji se određuje broj redova.
+RSQ		Vraća kvadrat Pirsonovog proizvoda momenta koeficijenta korelacije.	Podatak Y	Niz podataka za Y.	Podatak X	Niz podataka za X.
+SEARCH		Traži jednu tekstualnu vrednost unutar druge (ne razlikuje velika i mala slova).	Nađi tekst	Tekst koji treba pronaći.	Tekst	Tekst u kome će se izvršiti pretraga.	Položaj	Položaj u tekstu gde je počela pretraga.
+SEC		Vraća sekans ugla. SEC(x)=1/COS(x)	Ugao	Ugao u radijanima za koji se izračunava sekans.
+SECH		Vraća hiperbolički sekans hiperboličkog ugla. SECH(x)=1/COSH(x)	Ugao	Hiperbolički ugao u radijanima za koji se izračunava hiperbolički sekans.
+SECOND		Određuje sekvencijalni broj sekundi u minutu (0-59) za vrednost vremena.	Broj	Unutrašnja vrednost vremena.
+SEQUENCE		Pravi spisak rednih brojeva poređanih po veličini, kao što su 1, 2, 3, 4.	Redovi	Broj redova koji će biti vraćen.	Kolone	Broj kolona koji će biti vraćen.	Početak	Prvi broj u nizu.	Korak	Količina povećanja za svaku narednu vrednost u opsegu.
+SIGN		Vraća algebarski znak broja.	Broj	Broj za koji se određuje algebarski znak.
+SIN		Vraća sinus broja.	Broj	Ugao u radijanima za koji se vraća sinus.
+SINH		Vraća hiperbolički sinus broja.	Broj	Vrednost za koju se vraća hiperbolički sinus.
+SLN		Izračunava linearnu amortizaciju po periodu.	Trošak	Cena akvizicije. Nabavna cena imovine.	Likvidacija	Likvidaciona vrednost: preostala vrednost imovine na kraju njenog života.	Vek	Korisni vek. Broj perioda u korisnom veku imovine.
+SLOPE		Vraća nagib linije linearne regresije.	Podatak Y	Niz podataka za Y.	Podatak X	Niz podataka za X.
+SMALL		Vraća k-tu najmanju vrednost iz uzorka.	Podaci	Niz podataka unutar uzorka.	Rang c	Rang vrednosti.
+SORTBY						Opseg 1, opseg 2,… su nizovi ili opsezi na osnovu kojih se sortira.	Redosled
+SQRT		Vraća kvadratni koren broja.	Broj	Pozitivna vrednost za koju se izračunava kvadratni koren.
+STANDARDIZE		Pretvara slučajnu promenljivu u normalizovanu vrednost.	Broj	Vrednost za standardizaciju.	Srednja vrednost	Srednja vrednost za pomeranje.		Standardna devijacija za skaliranje.
+STDEV		Računa standardnu devijaciju na osnovu uzorka.	Broj	Broj 1, broj 2,… su brojčani argumenati koji predstavljaju uzorak iz populacije.
+STDEVA		Vraća standardnu devijaciju na osnovu uzorka. Tekst se vrednuje kao nula.	Vrednost	Vrednost 1; vrednost 2;… su argumenti koji predstavljaju uzorak uzet iz populacije.
+STDEVP		Računa standardnu devijaciju na osnovu cele populacije.	Broj	Broj 1, broj 2,… su brojčani argumenti koji predstavljaju populaciju.
+STDEVPA		Vraća standardnu devijaciju na osnovu cele populacije. Tekst se vrednuje kao nula.	Vrednost	Vrednost 1, vrednost 2,… su argumenti koji odgovaraju populaciji.
+SUBSTITUTE		Menja stari tekst u nizu novim.	Tekst	Tekst u kome treba zameniti delove reči.	Nađi tekst	Deo niza za (uzastopno) zamenjivanje.	Novi tekst	Tekst koji treba da zameni nisku.	Pojavljivanje	Pojavljivanje starog teksta koje treba da se zameni.
+SUBTOTAL		Izračunava međuzbirove u tablici.	Funkcija	Indeks funkcija. Predstavlja indeks mogućih funkcija Total, Max,…	Opseg	Opseg ćelija koje će se uzimati u obzir.
+SUM		Vraća zbir svih argumenata.	Broj	Broj 1, broj 2,… su argumenti čiji se zbir izračunava.
+SUMIF		Daje zbir argumenata koji ispunjavaju uslove.	Opseg	Opseg za ocenjivanje datog kriterijuma.	Kriterijum	Kriterijum koji će biti primenjen na opseg.	Opseg zbira	Opseg iz koga će vrednosti biti sabrane.
+SUMIFS		Zbir vrednosti ćelija u opsegu koje zadovoljavaju višestruke kriterijume u drugim opsezima.	Opseg zbira	Opseg za sabiranje vrednosti.	Opseg	Opseg 1, opseg 2,… su opsezi za ocenu navedenih kriterijuma.	Kriterijum	Kriterijum 1, kriterijum 2,… su kriterijumi koji se primenjuju na dati opseg.
+SUMPRODUCT		(Skalarni proizvod) vraća zbir proizvoda elemenata niza (vektora ili matrice).	Niz	Niz 1, niz 2,… do 30 poteza čiji elementi treba da se pomnože.
+SUMSQ		Vraća zbir kvadrata argumenata.	Broj	Broj 1, broj 2,… su argumenti za koje se zbir kvadrata izračunava.
+SUMX2MY2		Vraća zbir razlika kvadrata dva niza.	Niz X	Prvi niz kod koga se sabiraju kvadrati elemenata.	Niz Y	Drugi niz kod koga se oduzimaju kvadrati elemenata.
+SUMX2PY2		Vraća rezultat zbira kvadrata dva niza.	Niz X	Prvi niz kod koga se sabiraju kvadrati elemenata.	Niz Y	Drugi niz kod koga se sabiraju kvadrati elemenata.
+SUMXMY2		Vraća zbir razlika kvadrata dva niza.	Niz X	Prvi niz (vektor, matrica) za izračunavanje razlike elemenata.	Niz Y	Drugi niz za izračunavanje razlike elemenata.
+SWITCH		Poredi izraz sa spiskom parova vrednost/rezultat i vraća rezultat prve vrednosti koja se poklapa sa izrazom. Ukoliko se izraz ne poklapa ni sa jednom vrednošću, vraća podrazumevani rezultat, ukoliko je dat kao poslednja stavku bez vrednosti u spisku parametara.	Izraz	Vrednost koja se poredi za vrednost1…vrednostN (N ≤ 127).	Vrednost	Vrednost koja se poredi sa izrazom. Ukoliko nije dat rezultat, vrednost će biti vraćena kao rezultat.	Rezultat	Vrednost koja se vraća kada se odgovarajuća vrednost argumenta poklopi sa izrazom.
+SYD		Izračunava aritmetički opadajuću vrednost imovine (amortizaciju) za određeni period.	Trošak	Cena akvizicije. Nabavna cena imovine.	Likvidacija	Likvidaciona vrednost: preostala vrednost imovine na kraju njenog života.	Vek	Korisni vek. Broj perioda u korisnom veku imovine.	Period	Period. Period amortizacije koji mora imati istu jedinicu vremena kao i prosečni korisni vek.
+T		Vraća vrednost ako je tekst, inače praznu nisku.	Vrednost	Vrednost koja se traži i vraća ako je u tekstu.
+TAN		Vraća tangens za zadati broj.	Broj	Ugao u radijanima za koji se vraća tangens.
+TANH		Vraća hiperbolički tangens broja.	Broj	Vrednost za koju se vraća hiperbolički tangens.
+TDIST		Vraća t-raspodelu.	Broj	Vrednost za koju treba izračunati T raspodelu.	Stepeni slobode	Stepeni slobode T raspodele.	Režim	Režim = 1 izračunava jednostrani test, 2 = dvostranu raspodelu.
+TEXTJOIN		Kombinuje nekoliko tekstualnih stavki u jednu, prihvata opseg ćelija kao argument. Koristite razdvajač između stavku.	Razdvajač	Niz karaktera koji se koristi za razdvajanje.	Preskoči prazne ćelije	Ukoliko je TRUE, prazne ćelije će biti zanemarene.	Tekst	Tekst i/ili opseg ćelija za spajanje.
+TIME		Određuje vreme iz detalja za sat, minut i sekundu.	Sat	Ceo broj za sat.	Minut	Ceo broj za minut.	Sekunda	Ceo broj za sekundu.
+TIMEVALUE		Vraća sekvencijalni broj za tekst prikazan u mogućem formatu vremena.	Tekst	Tekst između navodnika koji vraća vreme u formatu datuma za %PRODUCTNAME.
+TINV		Vrednosti inverzne t-raspodele.	Broj	Vrednost verovatnoće za koju se računa inverzna T raspodela.	Stepeni slobode	Stepeni slobode T raspodele.
+TODAY		Određuje trenutno vreme računara.
+TRANSPOSE		Transponovanje niza. Zamenjuje redove i kolone.	Niz	Niz u kome se transponuju redovi i kolone.
+TRIM		Uklanja višak razmaka iz teksta.	Tekst	Tekst u kome se briše višak razmaka između reči.
+TRUE		Vraća logičku vrednost TRUE (tačno).
+TRUNC		Odseca decimalna mesta broja.	Broj	Broj kome se odsecaju decimalna mesta.	Prebroji	Broj mesta iza decimalne zapete koji se neće odsecati.
+TTEST		Računa t-test.	Podatak 1	Niz prvog zapisa.	Podatak 2	Niz drugog zapisa.	Režim	Režim označava broj raspodele strana koje će biti vraćene. 1 = jednostrana, 2 = dvostrana raspodela.	Vrsta	Vrsta t-testa.
+UNIQUE		Vraća spisak jedinstvenih vrednosti iz opsega ili niza.	Niz	Opseg ili niz iz koga će vratiti jedinstvene vrednosti.	Po koloni	Logička vrednosti koja ukazuje na to kako se podaci porede: TRUE – poredi podatke pop koloni, FALSE ili nepopunjena vrednost (podrazumevano – poredi podatke po redovima.	Jedinstvenost	Logička vrednost koja određuje koje vrednosti se smatraju jedinstvenim: TRUE – vraća vrednosti koje se javljaju samo jednom, FALSE ili nepopunjeno (podrazumevano) vraća vrednosti unutar opsega ili niza.
+UPPER		Pretvara tekst u velika slova.	Tekst	Tekst za prebacivanje malih u velika slova.
+VALUE		Pretvara tekst u broj.	Tekst	Tekst za pretvaranje u broj.
+VAR		Računa varijansu na osnovu uzorka.	Broj	Broj 1, broj 2,… su brojčani argumenati koji predstavljaju uzorak iz populacije.
+VARA		Vraća varijansu na osnovu uzorka. Tekst se vrednuje kao nula.	Vrednost	Vrednost 1; vrednost 2;… su argumenti koji predstavljaju uzorak uzet iz populacije.
+VARP		Računa varijansu na osnovu cele populacije.	Broj	Broj 1, broj 2,… su brojčani arugumenti koji predstavljaju populaciju.
+VARPA		Vraća varijansu na osnovu cele populacije. Tekst se vrednuje kao nula.	Vrednost	Vrednost 1, vrednost 2,… su argumenati koji predstavljaju populaciju.
+VDB		Promenljiv opadajući balans. Vraća opadajući balans amortizacije za određeni period.	Trošak	Cena. Nabavna cena imovine.	Likvidacija	Likvidaciona vrednost. Preostala vrednost imovine na kraju njenog života.	Vek	Korisni vek. Broj perioda u korisnom veku imovine.	Početak	Početak. Prvi period za amortizaciju u istoj vremenskoj jedinici kao korisni vek.	Kraj	Kraj. Poslednji period amortizacije iste vremenske jedinice kao za korisni vek.	Faktor	Faktor. Faktor za redukciju amortizacije. F = 2 označava dvostruku stopu amortizacije.	BezPrekidača	BezPrekidača = 0 postavlja prekidač na linearnu deprecijaciju, BezPrekidača = 1 bez prekidača.
+VLOOKUP		Vertikalna pretraga i referenca na naznačene ćelije.	Kriterijum pretrage	Vrednost koja treba da bude nađena u prvoj koloni.	Niz	Niz ili opseg za referenciranje.	Indeks	Broj indeksa kolone u nizu.	Pretraga poređanog opsega	Ukoliko je vrednost „TRUE“ (tačno) ili nije dat, kolona za pretragu niza predstavlja niz opsega i mora biti poređana u rastućem redosledu.
+WEEKDAY		Vraća dan u sedmici kao ceo broj za vrednost datuma.	Broj	Unutrašnji broj za datum.	Vrsta	Popravlja početak sedmice i vrstu proračuna koji će se koristiti.
+WEEKNUM		Izračunava kalendarsku sedmicu koja odgovara datom datumu.	Broj	Unutrašnji broj za datum.	Režim	Određuje prvi dan u nedelji i kada počinje 1. nedelja.
+WEIBULL		Vraća vrednosti Vejbulove raspodele.	Broj	Vrednost za koju se računa Vejbulova raspodela.	Alfa	Alfa parametar Vejbulove raspodele.	Beta	Beta parametar Vejbulove raspodele.		Kumulativno. C = 0 računa funkciju gustine, C = 1 raspodelu.
+WORKDAY		Vraća redni broj dana pre ili posle određenog broja radnih dana	Početni datum	Početni datum	Dani	Broj radnih dana pre ili posle početnog datuma	Praznici	Lista vrednosti datuma neradnih dana (odmor, praznik, itd.)
+XLOOKUP		Proširi uspravnu pretragu i reference na ukazanu ćeliju.	Kriterijumi za pretragu	Vrednost koja će biti pronađena u prvoj koloni.	Opseg za pretragu	Nis opsega za pretragu.	Poništi niz	Niz opsega za vraćanje.	Rezultat nije pronađen	Ukoliko je zadato, vraća dati tekst, u suprotnom vraća #N/A.	Režim poklapanja		Režim pretrage
+XMATCH		Određuje relativan položaj unutar niza ili opsega ćelija nakon poređenja vrednosti.	Kriterijum za pretragu	Vrednost koja će se koristiti za poređenje.	Niz pretrage	Niz ili opseg za pretragu.	Način poklapanja
+XOR		Vraća TRUE (tačno) ukoliko je paran broj argumenata procenjen kao TRUE.	Logička vrednost	Logička vrednost 1, logička vrednost 2,… su uslovi za testiranje koji vraćaju TRUE (tačno) ili FALSE (netačno).
+YEAR		Vraća godinu vrednosti datuma kao ceo broj.	Broj	Unutrašnji broj za datum.
+YEARFRAC		Vraća broj godina (uključujući i delimične) između dva datuma	Početni datum	Početni datum	Krajnji datum	Krajnji datum	Osnova	Osnova određuje način brojanja dana koji se koriste za računanje
+ZTEST		Izračunava verovatnoću da z-statistika bude veća od izračunate na uzorku.	Podaci	Dati uzorak izvučen iz populacije sa normalnom raspodelom.	mi	Poznata srednja vrednost populacije.	sigma	Poznata standardna devijacija populacije. Ako je izostavljeno koristi se standardna devijacija datog uzorka.

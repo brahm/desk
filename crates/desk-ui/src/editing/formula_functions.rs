@@ -11,14 +11,15 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::table::{
-    FUNCTIONS, FunctionInfo, after_comma, before_close, blanks, call, function, function_at,
-    typed_name,
+    FUNCTIONS, FunctionInfo, Writing, after_comma, before_close, blanks, call, function,
+    function_at, typed_name,
 };
 use gtk::{gdk, gio, glib};
 
 use super::TextEditor;
 use super::formula::FormulaEditor;
-use crate::formula_field::{Stands, Token};
+use crate::formula_field::Token;
+use crate::function_words::{order, summary};
 use crate::i18n::tr;
 
 /// The most functions suggested.
@@ -100,11 +101,13 @@ impl Suggestions {
 
 /// The functions whose name starts with what is typed; the one that it names
 /// whole is the first of them, as the names go in order.
-fn starting_with(typed: &str) -> Vec<&'static FunctionInfo> {
-    let typed = typed.to_ascii_uppercase();
-    let starts = FUNCTIONS.iter().copied();
-    let starts = starts.filter(|info| info.name.starts_with(&typed));
-    starts.take(MOST_SUGGESTED).collect()
+fn starting_with(writing: &Writing, typed: &str) -> Vec<&'static FunctionInfo> {
+    let typed = typed.to_uppercase();
+    let starts = |info: &&FunctionInfo| writing.name(info.name).starts_with(&typed);
+    let mut starts: Vec<_> = FUNCTIONS.iter().copied().filter(starts).collect();
+    starts.sort_by_cached_key(|info| order(writing.name(info.name)));
+    starts.truncate(MOST_SUGGESTED);
+    starts
 }
 
 impl TextEditor {
@@ -114,13 +117,18 @@ impl TextEditor {
         let Some(editor) = self.formula_editor() else {
             return;
         };
+        let writing = self.writing();
         let suggestions = &editor.suggestions;
         let field = &editor.field;
         let (text, selected) = (field.text(), field.selected());
         let refused = suggestions.refused.borrow().as_ref() == Some(&text);
         let typing = selected.is_empty() && !refused && field.widget().is_focus();
-        let range = typing.then(|| typed_name(&text, selected.start)).flatten();
-        let functions = range.clone().map(|range| starting_with(&text[range]));
+        let range = typing
+            .then(|| typed_name(writing, &text, selected.start))
+            .flatten();
+        let functions = range
+            .clone()
+            .map(|range| starting_with(writing, &text[range]));
         let Some((range, functions)) = range.zip(functions.filter(|found| !found.is_empty()))
         else {
             *suggestions.shown.borrow_mut() = None;
@@ -138,9 +146,9 @@ impl TextEditor {
             }
             for info in &functions {
                 let button = gtk::Button::builder()
-                    .label(info.name)
+                    .label(writing.name(info.name))
                     .css_classes(["flat"])
-                    .tooltip_text(tr(info.summary))
+                    .tooltip_text(summary(info))
                     .focus_on_click(false)
                     .can_focus(false)
                     .build();
@@ -154,7 +162,7 @@ impl TextEditor {
             }
         }
         // The rest of the name shows with nothing after it alone.
-        let rest = functions[marked].name.get(range.len()..);
+        let rest = writing.name(functions[marked].name).get(range.len()..);
         let rest = rest.filter(|_| range.end == text.len());
         field.show_rest(rest.unwrap_or_default());
         *suggestions.shown.borrow_mut() = Some(Suggested {
@@ -174,7 +182,8 @@ impl TextEditor {
         let suggested = suggested
             .as_ref()
             .map(|shown| shown.functions[shown.marked]);
-        suggested.or_else(|| function_at(&editor.field.text(), editor.field.selected().end))
+        let field = &editor.field;
+        suggested.or_else(|| function_at(self.writing(), &field.text(), field.selected().end))
     }
 
     /// Puts a suggested function in the place of the name being typed.
@@ -222,16 +231,12 @@ impl TextEditor {
         inside: bool,
     ) {
         let field = &editor.field;
-        let separator = if self.locale().decimal == ',' {
-            ';'
-        } else {
-            ','
-        };
         // A formula shown as text has no arguments to fill.
         let written = match field.is_plain() {
             true => format!("{}()", info.name),
-            false => call(info, separator),
+            false => call(info),
         };
+        let written = self.writing().show(&written);
         let first = blanks(&written).first().map(|blank| blank.range.clone());
         let put = field.splice(part, &format!("{sign}{written}"));
         let start = put.start + sign.len();
@@ -247,7 +252,7 @@ impl TextEditor {
     /// signs that go on from an argument to the next (AC-12, AC-15). Whether it
     /// took it.
     pub(super) fn function_key(&self, editor: &Rc<FormulaEditor>, key: gdk::Key) -> bool {
-        let field = &editor.field;
+        let (field, writing) = (&editor.field, self.writing());
         let shown = editor.suggestions.shown.borrow().clone();
         if let Some(shown) = shown {
             let step = match key {
@@ -266,7 +271,7 @@ impl TextEditor {
             };
             if step > 0 {
                 let marked = (shown.marked + step) % shown.functions.len();
-                super::speech::say(field.widget(), shown.functions[marked].name);
+                super::speech::say(field.widget(), writing.name(shown.functions[marked].name));
                 *editor.suggestions.shown.borrow_mut() = Some(Suggested { marked, ..shown });
                 self.suggest_functions();
                 return true;
@@ -277,23 +282,28 @@ impl TextEditor {
             return false;
         }
         let (text, selected) = (field.text(), field.selected());
+        // Whether a number ends at the cursor, and not the name of a cell.
+        let before = &text[..selected.start];
+        let digits = before.trim_end_matches(|c: char| c.is_ascii_digit());
+        let number =
+            digits != before && !digits.ends_with(|c: char| c.is_alphanumeric() || c == '$');
         let blank = blanks(&text).iter().any(|blank| blank.range == selected);
         if !selected.is_empty() && !blank {
             return false;
         }
         match sign {
+            // After a number it is that of the decimals.
+            Some(',') if writing.separator() == ';' && number => return false,
             Some('(') => {
-                let name = typed_name(&text, selected.start).filter(|_| !blank);
-                let info = name
-                    .clone()
-                    .and_then(|name| function(&text[name].to_ascii_uppercase()));
+                let name = typed_name(writing, &text, selected.start).filter(|_| !blank);
+                let info = name.clone().and_then(|name| writing.function(&text[name]));
                 let Some((name, info)) = name.zip(info) else {
                     return false;
                 };
                 self.put_function(editor, name, "", info, true);
             }
             Some(')') => {
-                let Some(gone) = before_close(&text, selected.end) else {
+                let Some(gone) = before_close(writing, &text, selected.end) else {
                     return false;
                 };
                 let put = field.splice(selected.start..gone.end, "");
@@ -317,14 +327,14 @@ impl TextEditor {
     pub(super) fn choices_menu(
         &self,
         token: &Token,
-        info: &'static FunctionInfo,
+        choices: &[(&str, &str)],
     ) -> Option<gtk::Popover> {
-        let choices = info.choices(&token.label);
-        if choices.is_empty() || !matches!(token.stands, Stands::Blank { .. }) {
+        if choices.is_empty() {
             return None;
         }
         let menu = gio::Menu::new();
         for (value, about) in choices {
+            let value = self.writing().show(value);
             let item = gio::MenuItem::new(Some(&format!("{value}: {}", tr(about))), None);
             item.set_action_and_target_value(Some("token.value"), Some(&value.to_variant()));
             menu.append_item(&item);

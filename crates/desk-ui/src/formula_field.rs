@@ -13,7 +13,7 @@ use adw::prelude::*;
 use desk_model::table::{Expr, PieceKind, function, pieces};
 use gtk::{gdk, glib};
 
-use crate::i18n::tr;
+use crate::function_words::about;
 
 /// The colors that tell the references of a formula apart, in the field and
 /// on their cells: the blue, the green, the orange, the purple, the red and
@@ -45,6 +45,8 @@ pub(crate) enum Stands {
     Blank {
         /// The function that it is of, or nothing.
         function: &'static str,
+        /// Its name in the function.
+        name: String,
         /// Whether it may be left out.
         optional: bool,
     },
@@ -113,7 +115,9 @@ pub(crate) struct FormulaField {
 pub(crate) fn with_signs(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut from = 0;
-    for piece in pieces(text) {
+    // The sign between the columns of an array where a comma is that of the
+    // decimals.
+    for piece in pieces(&text.replace('\\', ",")) {
         let sign = match piece.kind {
             PieceKind::Operator("*") => "×",
             PieceKind::Operator("/") => "÷",
@@ -587,6 +591,7 @@ impl FormulaField {
         let mut opens = true;
         if let Stands::Blank {
             function: of,
+            name,
             optional,
         } = &token.stands
         {
@@ -595,11 +600,11 @@ impl FormulaField {
                 widget.add_css_class("optional");
             }
             let of = function(of);
-            let about = of.map_or("", |of| of.about(&token.label));
-            if !about.is_empty() {
-                widget.set_tooltip_text(Some(&tr(about)));
-            }
-            opens = of.is_some_and(|of| !of.choices(&token.label).is_empty());
+            let about = of
+                .map(|of| about(of, name))
+                .filter(|about| !about.is_empty());
+            widget.set_tooltip_text(about.as_deref());
+            opens = of.is_some_and(|of| !of.choices(name).is_empty());
         }
         let label = gtk::Label::new(Some(&token.label));
         // The text around it gives a token the least width that it takes.

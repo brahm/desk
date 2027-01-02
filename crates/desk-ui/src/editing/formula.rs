@@ -11,8 +11,8 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_layout::PlacedObject;
 use desk_model::table::{
-    Area, Axis, Blank, CellRef, CellText, Content, Expr, Formula, FunctionInfo, PieceKind, filled,
-    function, functions_of, masked, pieces,
+    Area, Axis, Blank, CellRef, CellText, Content, Expr, Formula, FunctionInfo, PieceKind, Writing,
+    filled, function, functions_of,
 };
 use desk_model::{FormulaNames, NodeId, Table};
 use gtk::{gdk, gio, glib};
@@ -24,6 +24,7 @@ use super::keyboard::{NONBREAKING_SPACE, is_nonbreaking_space};
 use super::objects::find;
 use super::tables::{CellSelection, cells_rect, shows_cells, typed_link};
 use crate::formula_field::{Answers, COLORS, FormulaField, Stands, Token, with_signs};
+use crate::function_words::{argument, argument_called};
 use crate::i18n::tr;
 use crate::reference_tabs::Part;
 use crate::surface_comments::Layer;
@@ -154,12 +155,11 @@ fn next_way((row, column): (bool, bool), back: bool) -> (bool, bool) {
 /// What a reference needs before it at a place of a formula: nothing after an
 /// operator, a comma or a parenthesis, and else a comma inside the parentheses
 /// of a function and a `+` elsewhere (AC-12).
-fn sign_before(text: &str, at: usize) -> &'static str {
-    let text = masked(&text[..at]);
-    let pieces = pieces(&text);
+fn sign_before(writing: &Writing, text: &str, at: usize) -> &'static str {
+    let text = &text[..at];
     let mut functions = Vec::new();
     let mut ends = false;
-    for piece in &pieces {
+    for piece in &writing.pieces(text) {
         let part = &text[piece.range.clone()];
         ends = true;
         match &piece.kind {
@@ -175,7 +175,7 @@ fn sign_before(text: &str, at: usize) -> &'static str {
                 functions.push(false);
                 ends = false;
             }
-            PieceKind::Other => ends = !matches!(part, "," | ";" | ":" | "{"),
+            PieceKind::Other => ends = !matches!(part, "," | ";" | "\\" | ":" | "{"),
             PieceKind::Reference(_) => {}
         }
     }
@@ -293,11 +293,17 @@ impl TextEditor {
         self.selection_changed();
     }
 
+    /// How the person writes a formula.
+    pub fn writing(&self) -> &'static Writing {
+        crate::function_words::writing(&self.locale())
+    }
+
     /// The formula of a cell of a table as the editor writes it.
     fn formula_shown(&self, id: NodeId, text: &str) -> String {
         let document = self.document();
         let names = document.formula_names(id);
-        names.map_or_else(|| text.to_owned(), |mut names| shown(&mut names, text))
+        let text = names.map_or_else(|| text.to_owned(), |mut names| shown(&mut names, text));
+        self.writing().show(&text)
     }
 
     /// Makes the editor, the first time.
@@ -481,6 +487,7 @@ impl TextEditor {
         let Some(mut names) = document.formula_names(id) else {
             return Vec::new();
         };
+        let writing = self.writing();
         let mut colors: Vec<(NodeId, Area)> = Vec::new();
         let token = |piece: desk_model::table::FormulaPiece| {
             let range = piece.range;
@@ -490,7 +497,7 @@ impl TextEditor {
                     let written = text.get(range.clone())?.trim_end_matches('(').trim_end();
                     Token {
                         range: range.start..range.start + written.len(),
-                        label: name.clone(),
+                        label: writing.name(&name).to_owned(),
                         stands: Stands::Function(name),
                     }
                 }
@@ -510,19 +517,28 @@ impl TextEditor {
                 _ => return None,
             })
         };
-        let mut tokens: Vec<Token> = (pieces(&masked(text)).into_iter())
+        let mut tokens: Vec<Token> = (writing.pieces(text).into_iter())
             .filter_map(token)
             .take(MOST_TOKENS)
             .collect();
         let blank = |(blank, of): (Blank, Option<&'static FunctionInfo>)| Token {
             range: blank.range,
-            label: blank.name,
+            label: of.map_or_else(
+                || blank.name.clone(),
+                |of| argument(of, &blank.name).to_owned(),
+            ),
             stands: Stands::Blank {
                 function: of.map_or("", |of| of.name),
+                name: blank.name,
                 optional: blank.optional,
             },
         };
-        tokens.extend(functions_of(text).into_iter().map(blank).take(MOST_TOKENS));
+        tokens.extend(
+            functions_of(writing, text)
+                .into_iter()
+                .map(blank)
+                .take(MOST_TOKENS),
+        );
         tokens.sort_by_key(|token| token.range.start);
         tokens
     }
@@ -596,7 +612,10 @@ impl TextEditor {
             }
         });
         match formula {
-            Some((id, text)) => self.mark_read_cells(id, self.tokens_of(id, &text), false),
+            Some((id, text)) => {
+                let tokens = self.tokens_of(id, &self.writing().show(&text));
+                self.mark_read_cells(id, tokens, false);
+            }
             None => (self.view).set_reference_marks(self.marked_mark().into_iter().collect()),
         }
     }
@@ -720,7 +739,10 @@ impl TextEditor {
             let locale = self.locale();
             let text = match text.trim() {
                 "" => String::new(),
-                _ => self.document().typed_formula(id, &format!("={text}")),
+                _ => {
+                    let text = self.writing().read(&text);
+                    self.document().typed_formula(id, &format!("={text}"))
+                }
             };
             self.change_table("Typing", |table, _| {
                 table.type_text(row, col, &text, &locale);
@@ -798,7 +820,8 @@ impl TextEditor {
     /// fills the cell in focus with its values (T109-formula-errors AC-12).
     pub fn cell_in_bar(&self) -> Option<(String, Option<String>)> {
         if let Some(editor) = self.formula_editor() {
-            return Some((format!("={}", editor.field.text()), None));
+            let text = self.with_arguments(&editor.field.text(), argument);
+            return Some((format!("={text}"), None));
         }
         let cells = self.shown_cells()?;
         let table = self.table_of(cells.id)?;
@@ -813,6 +836,21 @@ impl TextEditor {
         Some((text, source))
     }
 
+    /// A formula being typed with other names for its arguments still to fill,
+    /// which `name` gives.
+    fn with_arguments(
+        &self,
+        text: &str,
+        name: impl for<'a> Fn(&FunctionInfo, &'a str) -> &'a str,
+    ) -> String {
+        let mut out = text.to_owned();
+        for (blank, of) in functions_of(self.writing(), text).into_iter().rev() {
+            let of = of.map_or(blank.name.as_str(), |of| name(of, &blank.name));
+            out.replace_range(blank.inside(), of);
+        }
+        out
+    }
+
     /// Takes what is typed in the formula bar: a formula goes on in the editor
     /// over the cell, and anything else waits for [`Self::enter_in_cell`].
     pub fn type_in_bar(&self, text: &str) {
@@ -823,7 +861,8 @@ impl TextEditor {
         match self.formula_editor() {
             Some(editor) => {
                 let all = 0..editor.field.text().len();
-                editor.field.splice(all, formula);
+                let formula = self.with_arguments(formula, argument_called);
+                editor.field.splice(all, &formula);
             }
             None => self.edit_cell(Some(text)),
         }
@@ -945,10 +984,11 @@ impl TextEditor {
 
     /// What a reference or a function needs before it at a place of a formula.
     pub(super) fn sign_at(&self, text: &str, at: usize) -> &'static str {
-        match sign_before(text, at) {
+        let writing = self.writing();
+        match sign_before(writing, text, at) {
             // A decimal comma leaves the semicolon for the arguments
             // (PS-2597).
-            "," if self.locale().decimal == ',' => ";",
+            "," if writing.separator() == ';' => ";",
             sign => sign,
         }
     }
@@ -1322,9 +1362,9 @@ impl TextEditor {
                     &self.locale(),
                 ));
             }
-            Stands::Blank { function: of, .. } => {
-                return self.choices_menu(token, function(of)?);
-            }
+            Stands::Blank {
+                function: of, name, ..
+            } => return self.choices_menu(token, function(of)?.choices(name)),
         };
         let mut part = part.clone();
         let (rows, columns) = preserves(&part);

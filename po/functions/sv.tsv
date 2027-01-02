@@ -1,0 +1,317 @@
+ABS		Absolutvärdet av ett tal.	Tal	Tal vars absoluta värde skall beräknas.
+ACCRINT	UPPLRÄNTA	Returnerar de upplupna räntorna för ett värdepapper med periodisk räntebetalning.	Emission	Datum för värdepappersemission.	Första kupongdatum	Första räntedatum för värdepapperet.	Betalning	Betalning	Ränta	Nominell ränta	Nominellt värde	Nominellt värde	Frekvens	Frekvens	Bas	Bas
+ACCRINTM	UPPLOBLRÄNTA	Returnerar ett värdepappers upplupna räntor som betalas ut på förfallodagen.	Emission	Emission	Betalning	Betalning	Ränta	Nominell ränta	Nominellt värde	Nominellt värde	Bas	Bas
+ACOS	ARCCOS	Beräknar arcus cosinus för ett tal.	Tal	Ett värde mellan 1 och 1 vars arcus cosinus skall beräknas.
+ACOSH	ARCCOSH	Beräknar invers hyperbolisk cosinus för ett tal.	Tal	Ett värde större än eller lika med 1 för vilket det inverterade hyperboliska cosinusvärdet ska beräknas.
+ACOT	ARCCOT	Beräknar invers cotangent för ett tal.	Tal	Värdet för vilket invers cotangens skall beräknas.
+ACOTH	ARCCOTH	Beräknar invers hyperbolisk cotangens för ett tal.	Tal	Ett värde mindre än 1 eller större än 1, vars inversa hyperboliska cotangent skall beräknas.
+ADDRESS	ADRESS	Bestämmer referensen till en cell som text.	Rad	Radnumret för cellen.	Kolumn	Cellens kolumnnummer.		Anger om absolut eller relativ referens används.		Referensformatmallen: 0 eller FALSKT innebär R1C1-formatmall. Alla andra värden, eller inget värde alls, innebär A1-formatmall.	Blad	Tabellnamnet för cellreferensen.
+AND	OCH	Returnerar SANT om alla argument är lika med SANT..	Logiskt värde	Logiskt värde 1, logiskt värde 2;...är villkor som skall testas och som returnerar antingen SANT eller FALSKT.
+AREAS	OMRÅDEN	Bestämmer antalet enskilda områden som tillhör ett (multi-)område.	Referens	Referensen till ett (multi-)område.
+ASIN	ARCSIN	Beräknar arcus sinus för ett tal.	Tal	Ett värde mellan 1 och 1 vars inversa sinus skall beräknas.
+ASINH	ARCSINH	Beräknar invers hyperbolisk sinus för ett tal.	Tal	Värdet vars inversa hyperboliska sinus skall beräknas.
+ATAN	ARCTAN	Beräknar arcus tangens för ett tal.	Tal	Värdet vars arcus tangens skall beräknas.
+ATAN2	ARCTAN2	Beräknar arcus tangens för de angivna koordinaterna.	Tal X	Värdet för x-koordinaten.	Tal Y	Värde för y-koordinaten.
+ATANH	ARCTANH	Beräknar invers hyperbolisk tangens för ett tal.	Tal	Ett värde mellan 1 och 1 för vilket invers hyperbolisk tangens skall beräknas.
+AVEDEV	MEDELAVV	Beräknar den genomsnittliga absoluta avvikelsen hos ett stickprov från medelvärdet.	Tal	Tal 1, tal 2;... är numeriska argument som representerar ett stickprov.
+AVERAGE	MEDEL	Beräknar medelvärdet för ett stickprov.	Tal	Tal 1, tal 2;... är numeriska argument som representerar ett stickprov från en population.
+AVERAGEA	MEDELA	Beräknar ett stickprovs medelvärde. Text värderas till noll.	Värde	Värde 1; värde 2; ... är argument som representerar ett urval från populationen.
+AVERAGEIF	MEDEL.OM	Hittar medelvärdet för de argument som uppfyller villkoren.	Område	Området som kriterierna skall tillämpas på.	Kriterier	Det villkor som ska användas på området.	Genomsnittligt intervall	Område på vilket medelvärdet beräknas.
+AVERAGEIFS	MEDEL.OMF	Beräknar genomsnittet på de celler som möter flera villkor i flera områden.	Genomsnittligt intervall	Det cellområde på vilket medelvärdet beräknas.	Område	Område 1, område 2,... är de områden som skall utvärderas mot givna villkor.	Kriterier	Villkor 1, villkor 2,... är de villkor som skall användas på angivna områden.
+BASETONUM		Omvandlar en text från ett talsystem för den angivna basen till ett positivt heltal.		Texten som skall omvandlas.	Roten ur	Talbasen till vilken konvertering sker, måste ligga i området 2 - 36.
+BESSELJ		Beräknar Bessel-funktionen Jn(x).		Värdet som funktionen ska beräknas för.		Ordningstalet för Bessel-funktionen
+BESSELY		Beräknar Bessel-funktionen Yn(x).		Värdet som funktionen ska beräknas för.		Ordningstalet för Bessel-funktionen
+BETADIST	BETAFÖRD	Betafördelningens värden.	Nummer	Värdet för vilket betafördelningen skall beräknas.	Alfa	Parametern alfa för betafördelningen.		Parametern beta för betafördelningen.	start	Startvärdet för fördelningens värdeintervall.	slut	Slutvärdet för fördelningens värdeintervall.
+BETAINV		Värden för den inversa betafördelningen.	Nummer	Sannolikhetsvärdet för vilket betafördelningen skall beräknas.	Alfa	Parametern alfa för betafördelningen.		Parametern beta för betafördelningen.	start	Startvärdet för fördelningens värdeintervall.	slut	Slutvärdet för fördelningens värdeintervall.
+BIN2DEC	BIN.TILL.DEC	Omvandlar ett binärt tal till ett decimalt.	Tal	Binärt tal (som text)
+BIN2HEX	BIN.TILL.HEX	Omvandlar ett binärt tal till ett hexadecimalt.	Tal	Binärt tal (som text)	Antal siffror	Antal använda siffror.
+BIN2OCT	BIN.TILL.OKT	Omvandlar ett binärt tal till ett oktalt.	Tal	Binärt tal (som text)	Antal siffror	Antal använda siffror.
+BINOMDIST	BINOMFÖRD	Binomialfördelningens värden.		Antalet framgångar i en rad försök.	Försök	Det totala antalet försök.	sannolikhet	Sannolikheten att ett försök lyckas.	K	Kumulerat. K = 0 beräknar den enskilda, K = 1 den kumulerade sannolikheten.
+BITAND	BITOCH		Tal1	Positivt heltal mindre än 2^48.	Tal2	Positivt heltal mindre än 2^48.
+BITLSHIFT	BITVFÖRSKJUTNING	Bitvis heltalsförskjutning åt vänster.	Tal	Värdet som ska förskjutas. Positivt heltal mindre än 2^48.	Förskjutning	Det antal bitar (i heltal) som värdet ska förskjutas.
+BITOR	BITELLER		Tal1	Positivt heltal mindre än 2^48.	Tal2	Positivt heltal mindre än 2^48.
+BITRSHIFT	BITHFÖRSKJUTNING	Bitvis heltalsförskjutning åt höger.	Tal	Värdet som ska förskjutas. Positivt heltal mindre än 2^48.	Förskjutning	Det antal bitar (i heltal) som värdet ska förskjutas.
+BITXOR			Tal1	Positivt heltal mindre än 2^48.	Tal2	Positivt heltal mindre än 2^48.
+BONDDURATION		Returnerar den årliga Macauley-löptiden för ett värdepapper med periodisk räntebetalning.	Betalning	Betalning	Förfallodag	Förfallodag	Nominell ränta	Nominell ränta	Avkastning	Avkastning	Frekvens	Frekvens	Bas	Bas
+BONDMDURATION	MLÖPTID	Returnerar den modifierade Macauley-löptiden för ett värdepapper med ett nominellt värde på 100 valutaenheter.	Betalning	Betalning	Förfallodag	Förfallodag	Nominell ränta	Nominell ränta	Avkastning	Avkastning	Frekvens	Frekvens	Bas	Bas
+CEILING	RUNDA.UPP	Avrundar ett tal uppåt till närmaste heltal eller närmaste signifikanta multipel.	Tal	Talet som skall avrundas uppåt.	signifikans	Om angivet så är det, det tal till vars multipel värdet ska avrundas, annars -1 eller 1 beroende på om talet är positivt eller negativt.
+CHAR	TECKENKOD	Omvandlar ett kodtal till ett tecken eller bokstav.	Nummer	Kodvärdet för tecknet.
+CHIDIST	CHIFÖRD	Returnerar den högersvansade sannolikheten för chi2-fördelningen.	Tal	Värdet för vilket chi-två-fördelningen skall beräknas.	Frihetsgrader	Chi-två-fördelningens frihetsgrader.
+CHIINV		Värden för inversen av CHIFÖRD(x; frihetsgrader).	Nummer	Sannolikhetsvärdet för vilket den inversa chi-två-fördelningen skall beräknas.	Frihetsgrader	Chi-två-fördelningens frihetsgrader.
+CHITEST	CHI2TEST	Beräknar chi-två-oberoendetestet.		Matrisen för observerade data.		Matrisen för förväntade data.
+CHOOSE	VÄLJ	Väljer ett värde från upp till 30 argument.	index	Index för värdet (1..30) som väljs ut.	Värde	värde 1; värde 2;... Argumentlistan från vilken ett värde väljs ut.
+CHOOSECOLS	VÄLJ.KOLUMN	Returnerar de angivna kolumnerna från en matris.	Matris	Matrisen som innehåller kolumnerna som ska returneras i den nya matrisen.	Kolumn	Kolumn 1, Kolumn 2,... Listan över kolumnnummer som ska returneras.
+CHOOSEROWS	VÄLJ.RAD	Returnerar de angivna raderna från en matris.	Matris	Matrisen som innehåller raderna som ska returneras i den nya matrisen.	Rad	Rad 1, Rad 2,... Listan över radnummer som ska returneras.
+CLEAN	STÄDA	Raderar tecken som inte kan skrivas ut från en text.		Texten från vilken tecknen, som inte kan skrivas ut, tas bort.
+CODE	KOD	Returnerar koden för det första tecknet i en text.		Är texten för vilken det första tecknets kod skall hittas.
+COLUMN	KOLUMN	Bestämmer det interna kolumnnumret för en referens.	Referens	Referensen till en cell eller ett område.
+COLUMNS	KOLUMNER	Bestämmer antalet kolumner för en referens eller en matris.	Matris	Matrisen (referensen) vars kolumnantal bestäms.
+COMBIN	KOMBIN	Beräknar antalet kombinationer av element utan upprepning.	Tal 1	Det totala antalet element.	Tal 2	Urvalsantal från elementen.
+COMBINA	KOMBIN2	Beräknar antalet kombinationer av element med upprepning.	Tal 1	Det totala antalet element.	Tal 2	Urvalsantal från elementen.
+CONCAT	SAMMANFOGA_EXCEL	Kombinerar flera textposter till en, accepterar cellintervall som argument.		Text och/eller cellområden som ska sammanfogas.
+CONCATENATE	SAMMANFOGA	Sammanfogar texter till en enda.		Text som ska sammanfogas.
+CONFIDENCE	KONFIDENS	Beräknar ett (1-alfa)-konfidensintervall för normalfördelningen.	Alfa	Nivån för konfidensintervallet.	STDAV	Standardavvikelsen för populationen.	Storlek	Populationens storlek.
+CONVERT	KONVERTERA	Omvandlar ett tal från ett måttsystem till ett annat.	Tal	Tal	Ursprungsenhet	Måttenhet för tal.	Ny enhet	Resultatets måttenhet.
+CORREL	KORREL	Beräknar korrelationskoefficienten.		Den första datapostens matris.		Den andra datapostens matris.
+COS		Beräknar cosinus för ett tal.	Tal	Vinkeln i radianer som cosinus skall beräknas för.
+COSH		Beräknar hyperbolisk cosinus för ett tal.	Tal	Värdet vars hyperboliska cosinus skall beräknas.
+COT		Beräknar cotangens för ett tal.	Tal	Vinkeln i radianer vars cotangens skall beräknas.
+COTH		Beräknar hyperbolisk cotangens för ett tal.	Tal	Ett värde ej lika med 0 vars hyperboliska cotangent skall beräknas.
+COUNT	ANTAL	Räknar hur många tal en lista med argument innehåller.	Värde	Värde 1, värde 2, ... är argument som innehåller olika datatyper men där bara tal räknas.
+COUNTA	ANTALV	Räknar hur många värden en argumentlista innehåller.	Värde	värde 1, värde 2, ... är argument som motsvarar de värden som skall räknas.
+COUNTBLANK	ANTAL.TOMMA	Räknar de tomma cellerna i ett område.	Område	Område där tomma celler beräknas.
+COUNTIF	ANTAL.OM	Räknar de argument som uppfyller villkoren.	Område	Cellområdet som ska utvärderas mot angivna villkor.	Kriterier	De villkor som ska användas på cellområdet.
+COUNTIFS	ANTAL.OMF	Räknar antalet celler som möter flera villkor i flera områden.	Område	Område 1, område 2,... är de områden som ska utvärderas mot givna villkor.	Kriterier	Villkor 1, villkor 2,... är de villkor som skall användas på angivna områden.
+COUPDAYBS	KUPDAGBB	Returnerar antalet dagar från början av kupongperioden till likviddatum.	Betalning	Betalning	Förfallodag	Förfallodag	Frekvens	Frekvens	Bas	Bas
+COUPDAYS	KUPDAGB	Returnerar antalet dagar i ränteperioden som innehåller likviddagen.	Betalning	Betalning	Förfallodag	Förfallodag	Frekvens	Frekvens	Bas	Bas
+COUPDAYSNC	KUPDAGNK	Returnerar antalet dagar från likviddatum till nästa kupongdatum.	Betalning	Betalning	Förfallodag	Förfallodag	Frekvens	Frekvens	Bas	Bas
+COUPNUM	KUPANT	Returnerar antalet kuponger mellan likvid- och förfallodatum.	Betalning	Betalning	Förfallodag	Förfallodag	Frekvens	Frekvens	Bas	Bas
+COVAR	KOVAR	Beräknar populationens kovarians.		Den första datapostens matris.		Den andra datapostens matris.
+CRITBINOM	KRITBINOM	Returnerar det minsta värdet för vilket den kumulativa binomialfördelningen är större än eller lika med ett kriterievärde.	Försök	Det totala antalet försök.	sannolikhet	Sannolikheten att ett försök lyckas.	Alfa	Gränssannolikheten som uppnås eller överskrids.
+CSC		Beräknar cosekanten för en vinkel. CSC(x)=1/SIN(x)	Vinkel	Vinkeln i radianer vars cosekant skall beräknas.
+CSCH		Beräknar den hyperboliska cosekanten av en hyperbolisk vinkel. CSCH(x)=1/SINH(x)	Vinkel	Den hyperboliska vinkeln i radianer för vilken den hyperboliska cosekanten ska beräknas.
+CUMIPMT	KUMRÄNTA	Kumulerade räntor på räntor. Beräknar det totala beloppet för ränteandelarna i en tidsperiod för en investering vid konstant räntesats.	ränta	Räntesatsen per period.	Perioder	Betalningsperiod. Det totala antalet perioder då annuiteten (pension) betalas.	Nuvärde	Nuvärde. Det nuvarande värdet för betalningsserien.		Startperiod. Den första perioden för beräkningen. S = 1 betyder den allra första perioden.		Slutperiod. Den sista perioden för beräkningen.	typ	Förfallotidpunkt. F = 1 betyder förfallotidpunkt i början av en period, F = 0 i slutet.
+CUMPRINC	KUMPRIS	Kumulerade räntor på räntor. Beräknar det totala beloppet för ränteandelarna i en tidsperiod för en investering vid konstant räntesats.	ränta	Räntesatsen per period.	Perioder	Betalningsperiod. Det totala antalet perioder då annuiteten (pension) betalas.	Nuvärde	Nuvärde. Det nuvarande värdet för betalningsserien.		Startperiod. Den första perioden för beräkningen. S = 1 betyder den allra första perioden.		Slutperiod. Den sista perioden för beräkningen.	typ	Förfallotidpunkt. F = 1 betyder förfallotidpunkt i början av en period, F = 0 i slutet.
+DATE	DATUM	Returnerar det interna talet för det angivna datumet.	År	Ett heltal mellan 1583 och 9956, eller 0 och 99 (19xx eller 20xx enligt inställt alternativ).	Månad	Ett heltal mellan 1 och 12 för månaden.	Dag	Ett heltal mellan 1 och 31 för dagen.
+DATEDIF		Returnerar antalet hela dagar, månader eller år mellan 'startdatum' och 'slutdatum'.	Startdatum	Startdatumet.	Slutdatum	Slutdatumet.	Intervall
+DATEVALUE	DATUMVÄRDE	Bestämmer ett internt tal från en text i ett möjligt datuminmatningsformat.		En inom citationstecken skriven text, som returnerar ett datum i något av %PRODUCTNAME Calcs datumformat.
+DAY	DAG	Bestämmer dagen i månaden som tal (1-31) för datumvärdet.	Tal	Internt tal för datum.
+DAYS	DAGAR	Bestämmer antalet dagar mellan två datum.	Datum 2	Senare datum för dagsdifferensen.	Datum 1	Tidigare datum för dagsdifferensen.
+DAYS360	DAGAR360	Bestämmer antalet dagar mellan två datum baserat på 360 dagar per år.	Datum 1	Tidigare datum för dagsdifferensen.	Datum 2	Senare datum för dagsdifferensen.	typ	Typ av differensbildning. Typ = 0 betyder den amerikanska metoden (NASD), typ = 1 betyder den europeiska metoden.
+DB		Beräknar den geometrisk-degressiva avskrivningen för en bestämd period.	AV	Anskaffningsvärde. Anskaffningskostnader för tillgången.	RV	Restvärde. Det resterande värdet i slutet av livslängden.	LL	Livslängd. Antalet perioder över vilket tillgången avskrivs.	P	Period. Perioden för avskrivning i samma tidsenhet som livslängden.	Månad	Månader. Antalet månader på det första avskrivningsåret.
+DDB	DEGAVSKR	Beräknar den aritmetisk-degressiva avskrivningen för en bestämd period.	AV	Anskaffningsvärde. Anskaffningskostnaderna för tillgången.	RV	Restvärde. Det resterande värdet i slutet av livslängden.	LL	Livslängd. Antalet perioder över vilket tillgången avskrivs.	P	Period. Perioden för avskrivning i samma tidsenhet som livslängden.	FA	Faktor. Faktor för minskning av avskrivning. F = 2 betyder dubbel avskrivning.
+DEC2BIN	DEC.TILL.BIN	Omvandlar ett decimalt tal till ett binärt.	Tal	Decimaltal	Antal siffror	Antal använda siffror.
+DEC2HEX	DEC.TILL.HEX	Omvandlar ett decimalt tal till ett hexadecimalt.	Tal	Decimaltal	Antal siffror	Antal använda siffror.
+DEC2OCT	DEC.TILL.OKT	Omvandlar ett decimalt tal till ett oktalt.	Tal	Decimaltal	Antal siffror	Antal använda siffror.
+DEGREES	GRADER	Omvandlar radianer till grader.	Tal	Vinkeln i radianer.
+DELTA		Kontrollerar om två värden är lika.	Tal 1	Första talet	Tal 2	Andra talet
+DEVSQ	KVADAVV	Beräknar summan av den kvadratiska avvikelsen från medelvärdet hos ett stickprov.	Tal	Tal 1, tal 2, ... är numeriska argument som visar ett stickprov.
+DISC	DISK	Returnerar diskonteringsräntan för ett värdepapper	Betalning	Betalning	Förfallodag	Förfallodag	Pris	Pris	Inlösningsvärde	Inlösningsvärde	Bas	Bas
+DOLLAR	VALUTA	Omvandlar ett tal till en text i valutaformat.	Värde	Värde är ett tal, en referens till en cell som innehåller ett tal eller en formel som resulterar i ett tal.	Decimaler	Decimaler. Är antalet siffror till höger om decimalkommat.
+DROP	EXKLUDERA	Exkluderar ett specificerat antal sammanhängande rader eller kolumner från början eller slutet av en matris.	Matris	Matrisen från vilken rader eller kolumner ska exkluderas.	Rader	Antalet rader som ska exkluderas. Ett negativt värde tar bort från slutet av matrisen.	Kolumner	Antalet kolumner som ska exkluderas. Ett negativt värde tar bort från slutet av matrisen.
+EDATE	EDATUM	Returnerar serienumret för det datum som ligger ett visst antal månader före resp. efter startdatumet.	Startdatum	Startdatum	Månader	Antal månader före eller efter startdatum.
+EFFECT	EFFRÄNTA	Beräknar den årliga effektiva räntan utgående från nominella räntan.		Nominell ränta		Perioder. Antalet räntebetalningar per år.
+EOMONTH	SLUTMÅNAD	Returnerar ett serienummer för det datum som representerar den sista dagen i månaden som ligger ett visst antal månader före eller efter startdatumet.	Startdatum	Startdatum	Månader	Antal månader före eller efter startdatum.
+ERF	FELF	Returnerar felfunktionen.	Undre gräns	Undre gräns för integration.	Övre gräns	Övre gräns för integration.
+ERFC	FELFK	Returnerar den komplementära felfunktionen.	Undre gräns	Undre gräns för integration.
+EVEN	JÄMN	Avrundar ett postivt tal uppåt och ett negativt tal nedåt till närmaste jämna heltal.	Tal	Talet som skall avrundas uppåt.
+EXACT	EXAKT	Anger om två texter är lika.		Den första texten för textjämförelsen.
+EXP		Beräknar exponentialfunktionen för basen e.	Tal	Exponenten för bas e.
+EXPAND	EXPANDERA	Expanderar eller fyller ut en matris till specificerade rad- och kolumndimensioner.	Matris	Matrisen att expandera.	Rader	Antalet rader i den expanderade matrisen. Om det saknas kommer raderna inte att utökas.	Kolumner	Antalet kolumner i den expanderade matrisen. Om det saknas kommer kolumner inte att utökas.	Fyll ut med	Värdet som ska fyllas ut med. Standard är #N/A.
+EXPONDIST	EXPONFÖRD	Värden för exponentialfördelningen.	Tal	Värdet som exponentialfördelningen skall beräknas för.		Exponentialfördelningens parameter.	K	Kumulerat. K = 0 beräknar täthetsfunktionen, K = 1 fördelningen.
+FACT	FAKULTET	Beräknar fakulteten av ett tal.	Tal	Talet vars fakultet beräknas.
+FACTDOUBLE	DUBBELFAKULTET	Returnerar dubbelfakulteten för ett tal.	Tal	Tal
+FALSE		Returnerar det logiska värdet FALSKT.
+FDIST	FFÖRD	Värden för F-fördelningen.	Tal	Värdet för vilket F-fördelningen skall beräknas.	Frihetsgrader 1	Frihetsgraderna i F-fördelningens täljare.	Frihetsgrader 2	Frihetsgraderna i F-fördelningens nämnare.
+FILTER		Filtrerar en matris baserat på en boolesk (Sann/Falsk) matris.	Område	Matrisen eller intervallet som ska filtreras.	Inkludera	En boolesk matris vars höjd eller bredd är densamma som matrisen.	Resultat om tomt	Värdet som ska returneras om alla värden i den inkluderade matrisen är tomma (filtret returnerar ingenting).
+FIND	HITTA	Söker efter en textsträng i en text (versalkänslig).	Sök text	Texten som söks.		Texten som det söks i.		Positionen i texten varifrån sökningen sker.
+FINV		Värden för den inversa F-fördelningen.	Nummer	Sannolikhetsvärdet för vilket den inversa F-fördelningen skall beräknas.	Frihetsgrader 1	Frihetsgraderna i F-fördelningens täljare.	Frihetsgrader 2	Frihetsgraderna i F-fördelningens nämnare.
+FISHER		Beräknar Fishertransformationen.	Tal	Värdet som transformeras. (-1 < VÄRDE < 1)
+FISHERINV		Beräkning av den inversa Fischertransformationen.	Tal	Värdet som återtransformeras.
+FIXED	FASTTAL	Formaterar ett tal med ett fast antal decimaler och tusentalsavgränsare.	Nummer	Talet som formateras.	Decimaler	Decimaler. Antalet fasta decimaler som ska visas. Standard 2.	Inga tusentalsavgränsare	Tusentalsavgränsare. Om värdet är utelämnat eller lika med 0 så används det skiljetecken som är angivet för tusental i de regionala inställningarna, annars utelämnas skiljetecknet.
+FLOOR	RUNDA.NER	Avrundar ett tal nedåt till närmaste multipel av signifikans.	Tal	Talet som ska avrundas neråt.	signifikans	Det tal till vars multipel värdet avrundas neråt.
+FORECAST	PREDIKTION	Beräknar ett värde längs en regressionslinje.	Värde	X-värdet för vilket y-värdet på regressionslinjen beräknas.		Matrisen med y-data.		Matrisen med x-data.
+FORMULATEXT	FORMEL	Returnerar formeln för en formelcell.	Referens	Formelcellen.
+FREQUENCY	FREKVENS	Returnerar en frekvensfördelning som en kolumnmatris.		Matris med data som frekvensen skall beräknas för.	Klasser	Matrisen för klassificering
+FV	SLUTVÄRDE	Framtida värde. Beräknar slutvärdet för en investering vid regelbundna betalningar och konstant räntesats.	ränta	Räntesatsen per period.	Perioder	Betalningsperiod. Det totala antalet perioder då annuiteten (pension) betalas.	Betalning	Regelbunden betalning. Den konstanta annuiteten som betalas i varje period.	Nuvärde	Nuvärde. Det nuvarande värdet för raden av betalningar.	typ	Förfallotidpunkt. F = 1 betyder förfallotidpunkt i början av en period, F = 0 i slutet.
+GAMMA		Returnerar värdet för Gamma-funktionen.	Tal	Värdet som Gamma-funktionen ska beräknas för.
+GAMMADIST	GAMMAFÖRD	Returnerar värdet för sannolikhets- och täthetsfunktionen eller den kumulativa fördelningsfunktionen för Gamma-fördelningen.	Tal	Värdet som gammafördelningen skall beräknas för.	Alfa	Parametern alfa till fördelningen.		Parametern beta för gammafördelningen.	Kumulativ	0 eller FALSK beräknar sannolikhets- och täthetsfunktionen. Andra värden än SANT eller utelämnat värde beräknar den kumulativa fördelningsfunktionen.
+GAMMAINV		Värden för den inversa gammafördelningen.	Tal	Sannolikhetsvärdet för vilket den inversa gammafördelningen skall beräknas.	Alfa	Parametern alfa (form) för Gamma-fördelningen.		Parametern beta (skala) för Gamma-fördelningen.
+GAMMALN		Logaritmiska värden för gammafunktionen.	Tal	Värdet som den naturliga logaritmen för gammafunktionen skall beräknas för.
+GCD	SGD	Största gemensamma divisor.	Heltal	heltal 1; heltal 2,... är heltal vars största gemensamma nämnare beräknas.
+GEOMEAN		Beräknar det geometriska medelvärdet av ett stickprov.	Tal	Tal 1, tal 2, ... är numeriska argument som visar ett stickprov.
+GESTEP	SLSTEG	Kontrollerar om ett tal är större än ett tröskelvärde.	Tal	Värde som ska kontrolleras mot tröskelvärde.	Tröskelvärde	Tröskelvärde
+HARMEAN	HARMMEDEL	Beräknar det harmoniska medelvärdet av ett stickprov.	Tal	Tal 1, tal 2,... är numeriska argument som visar ett stickprov.
+HEX2BIN	HEX.TILL.BIN	Omvandlar ett hexadecimalt tal till ett binärt.	Tal	Hexadecimalt tal (som text)	Antal siffror	Antal använda siffror.
+HEX2DEC	HEX.TILL.DEC	Omvandlar ett hexadecimalt tal till ett decimalt.	Tal	Hexadecimalt tal (som text)
+HEX2OCT	HEX.TILL.OKT	Omvandlar ett hexadecimalt tal till ett oktalt.	Tal	Hexadecimalt tal (som text)	Antal siffror	Antal använda siffror.
+HLOOKUP	LETAKOLUMN	Vågrät sökning och hänvisning till underliggande celler.	sökkriterium	Värdet som söks i första raden.	Matris	Matrisen eller området för hänvisningen.	index	Radnumret i matrisen.	Sorterad områdessökning	Om värdet är SANT eller inte anges representerar sökraden i matrisen en serie områden och måste sorteras i stigande ordning.
+HOUR	TIMME	Bestämmer timmen på dygnet som tal (0-23) för tidsvärdet.	Tal	Internt tidsvärde.
+HSTACK	STAPLA.HORISONTELLT	Lägger till matriser horisontellt för att skapa en större matris.	Matris	Den första matrisen som ska läggas till.
+HYPERLINK	LÄNK	Konstruera en hyperlänk.		Den klickbara URL:en	Celltext	Celltexten som skall visas.
+IF	OM	Anger ett logiskt test som skall genomföras.	test	Ett valfritt värde eller uttryck som kan beräknas till SANT eller FALSKT.	Värdet därefter	Resultatet av funktionen om det logiska testet är SANT.	Värde annars	Resultatet av funktionen om det logiska testet är FALSKT.
+IFERROR	OMFEL	Returnerar värde om det inte är ett felvärde, då returneras det alternativ som du anger.	Värde	Värdet som skall beräknas.	Alternativt värde	Det alternativa värde, som returneras om värdet är ett felvärde
+IFS		Kontrollerar 1 eller flera villkor och returnerar ett värde som motsvarar det första sanna villkoret.	test	Ett valfritt värde eller uttryck som kan beräknas till SANT eller FALSKT.	Resultat	Resultatet av funktionen om testet är SANT.
+INDEX		Bestämmer en referens till en cell från ett angivet område.	Referens	Referensen till ett (multi-)område.	Rad	Raden i området.	Kolumn	Kolumnen i området.	Område	Index för delområdet om det rör sig om ett multiområde.
+INDIRECT	INDIREKT	Bestämmer innehållet i en cell som är angiven som referens i textform.	Referens			Referensformatmallen: 0 eller FALSKT innebär R1C1-formatmall. Alla andra värden, eller inget värde alls, innebär A1-formatmall.
+INT	HELTAL	Avrundar ett tal nedåt till närmaste mindre heltal.	Tal	Talet som ska avrundas neråt.
+INTERCEPT	SKÄRNINGSPUNKT	Beräknar skärningspunkten för den linjära regressionslinjen med y-axeln.		Matrisen med y-data.		Matrisen med x-data.
+INTRATE	ÅRSRÄNTA	Returnerar räntesatsen för ett fullinvesterat värdepapper.	Betalning	Betalning	Förfallodag	Förfallodag	Investering	Investering	Inlösningsvärde	Inlösningsvärde	Bas	Bas
+IPMT	RBETALNING	Ränta på ränta. Beräknar räntebeloppet i en period för en investering vid regelbundna betalningar och konstant räntesats.	ränta	Räntesatsen per period.	P	Period. Perioden som räntorna på räntor skall betalas för. P = 1 betyder för den första perioden och P = Perioder för den sista.	Perioder	Betalningsperiod. Det totala antalet perioder då annuiteten (pension) betalas.	Nuvärde	Nuvärde. Det nuvarande värdet för raden av betalningar.	Slutvärde	Framtida värde. Värdet (slutvärde) som skall uppnås efter den sista betalningen.	typ	Förfallotidpunkt. F = 1 betyder förfallotidpunkt i början av en period, F = 0 i slutet.
+IRR	IR	Beräknar internräntan för en investering utan kostnader eller vinster.	värden	Matris eller cellreferens till celler vars innehåll motsvarar betalningarna.	gissning	Gissning. Räntesatsens startvärde för iterationsmetoden.
+ISBLANK	ÄRTOM	Returnerar SANT om värdet refererar till en tom cell.	Värde	Värdet som skall testas.
+ISERROR	ÄRFEL	Returnerar SANT om värdet är ett felvärde.	Värde	Värdet som skall testas.
+ISEVEN	ÄRJÄMN	Returnerar TRUE om värdet trunkerat till heltal är jämnt.	Värde	Värdet som skall testas.
+ISNUMBER	ÄRTAL	Returnerar SANT om värdet är ett tal.	Värde	Värdet som skall testas.
+ISODD	ÄRUDDA	Returnerar TRUE om värdet trunkerat till heltal är udda.	Värde	Värdet som skall testas.
+ISOWEEKNUM	ISOVECKONR	Bestämmer kalenderveckan i året för datumvärdet enligt ISO8601.	Tal	Internt tal för datum.
+ISPMT	RALÅN	Beräknar hur höga räntorna blir vid konstanta amorteringar.	ränta	Räntesats för en amortering.	P	Antal amorteringar för beräkningen av räntor.	Perioder totalt	Totalt antal amorteringsperioder.	Investering	Investeringsbelopp.
+ISTEXT	ÄRTEXT	Returnerar SANT om värdet är en text.	Värde	Värdet som skall testas.
+LARGE	STÖRSTA	Beräknar det k:te största värdet i ett stickprov.		Matrisen av data i stickprovet.	Rang c	Värdets rang.
+LCM	MGM	Minsta gemensamma multipel.	Heltal	heltal 1;heltal 2,... är heltal vars minsta gemensamma multipel beräknas.
+LEFT	VÄNSTER	Returnerar det första tecknet eller tecknen i en text.		Texten vars begynnelsedelord bestäms.	Nummer	Antalet tecken för begynnelsedelordet.
+LEN	LÄNGD	Beräknar längden på en text.		Texten vars längd bestäms.
+LET		LET-funktionen tilldelar beräkningsresultat namn. Detta gör det möjligt att lagra mellanliggande beräkningar, värden eller definiera namn i en formel. Dessa namn gäller endast inom ramen för LET-funktionen.	Namn 1	Det första namnet att tilldela. Måste börja med en bokstav. Kan inte vara resultatet av en formel eller konflikt med intervallsyntaxen.	Namnvärde	Namnvärde 1, Namnvärde 2,... Värdet eller beräkningen att tilldela Namn.	Beräkning eller namn	En beräkning som använder alla namn inom LET-funktionen. Detta måste vara det sista argumentet i LET-funktionen. Eller ett andra namn att tilldela ett andra namnvärde. Om ett andra namn anges krävs namnvärde 2 och beräkning eller namn 3.
+LINEST	REGR	Beräknar parametrarna för den linjära regressionen som matris.		Matrisen med y-data.		Matrisen med x-data.	Linjär typ	Om typ=0 beräknas linjer genom nollpunkten, annars även förflyttade linjer.	Status	om statistik=0 så beräknas endast regressionskoefficienterna, annars beräknas ytterligare värden.
+LN		Beräknar den naturliga logaritmen för ett tal.	Tal	Ett värde större än 0 vars naturliga logaritm beräknas.
+LOG		Beräknar logaritmen med en valfri bas.	Tal	Ett värde större än 0 vars logaritm beräknas.	bas	Basen för logaritmberäkningen. Om den utelämnas anses basen vara 10.
+LOG10		Beräknar logaritmen med basen 10.	Tal	Ett värde större än 0 vars logaritm beräknas.
+LOGINV		Värden för den inversa lognormalfördelningen.	Nummer	Sannolikhetsvärdet som den inversa lognormalfördelningen skall beräknas för.	Medelvärde	Medelvärde Medelvärdet för lognormalfördelningen.	STDAV	Standardavvikelse. Standardavvikelsen för lognormalfördelningen.
+LOGNORMDIST	LOGNORMFÖRD	Värden för lognormalfördelningen.	Tal	Värdet för vilket lognormalfördelningen skall beräknas.	Medelvärde	Medelvärdet för lognormalfördelningen. Det antas vara 0 om inget annat anges.	STDAV	Standardavvikelsen för lognormalfördelningen. Det antas vara 1 om det inte anges.
+LOOKUP	LETAUPP	Bestämmer ett värde i en vektor genom värdejämförelse i en annan vektor.	sökkriterium	Värdet som det jämförs med.	sökvektor	Vektorn (raden eller kolumnen) som det söks i.	Resultatvektor	Vektorn (raden eller kolumnen) från vilket värdet bestäms.
+LOWER	GEMENER	Omvandlar alla bokstäver i en text till små bokstäver.		Texten där stora bokstäver ersätts med små.
+MATCH	PASSA	Bestämmer en position i en matris enligt en värdejämförelse.	sökkriterium	Värdet som det jämförs med.	Sökmatris	Matrisen (området) som det skall sökas i.	Typ	Typ kan ta värdet 1 (första kolumnmatrisen stigande), 0 (exakt matchning eller jokertecken eller reguljärt uttrycksmatchning) eller -1 (första kolumnmatrisen fallande) och bestämmer kriterierna som ska användas för jämförelseändamål.
+MAX		Returnerar det största talet i en lista med argument.	Tal	Tal 1, tal 2, ... är numeriska argument bland vilka det största talet skall bestämmas.
+MAXA		Returnerar det största värdet ur en lista med argument. Text värderas till noll.	Värde	Värde 1, värde 2, är argument vars största värde skall bestämmas.
+MAXIFS		Returnerar maxvärdet i ett intervall som uppfyller fler kriterier i flera områden.	Maxområde	Det område från vilket maximum kommer att bestämmas.	Område	Område 1, område 2,... är de områden som ska utvärderas mot givna kriterier.	Kriterier	Villkor 1, villkor 2,... är de villkor som skall användas på angivna områden.
+MDETERM		Bestämmer matrisdeterminanten.	Matris	Matris vars determinant bestäms.
+MEDIAN		Beräknar medianen för ett stickprov.	Tal	Tal 1, tal 2, ... är numeriska argument som visar ett stickprov.
+MID	EXTEXT	Bestämmer ett delord i en text		Texten vars delord bestäms.	Börja	Positionen från vilket delordet bestäms.	Nummer	Antalet tecken för delordet.
+MIN		Returnerar det minsta talet i en lista med argument.	Tal	Tal 1, tal 2,... är numeriska argument vars minsta tal skall bestämmas.
+MINA		Returnerar det minsta värdet ur en lista med argument. Text värderas till noll.	Värde	Värde 1; värde 2;... är argument vars minsta tal ska bestämmas.
+MINIFS		Returnerar det lägsta värdet i ett område som uppfyller flera kriterier i flera områden.	Min område	Det område från vilket minimum kommer att bestämmas.	Område	Område 1, område 2,... är de områden som skall utvärderas mot givna kriterier.	Kriterier	Kriterium 1, kriterium 2,... är de kriterier som skall användas på angivna områden.
+MINUTE	MINUT	Bestämmer minuten per timme som tal (0-59) för tidsvärdet.	Tal	Internt tidsvärde.
+MINVERSE	MINVERT	Bestämmer inversen för en matris.	Matris	Matrisen som inverteras.
+MIRR	MODIR	Beräknar den modifierade internräntan för en investeringsserie.	värden	Matris eller cellreferens till celler vars innehåll motsvarar betalningarna.	Investering	Räntesats för investeringar (de negativa värdena i matrisen).	Återinvesteringstakt	Räntesats för återinvesteringar (de positiva värdena i matrisen).
+MMULT		Matrismultiplikation. Bildar produkten av två matriser.	Matris 1	Den första matrisen för matrisprodukten.	Matris 2	Den andra matrisen med samma antal rader som den första matrisen har kolumner.
+MOD	REST	Beräknar resten av en division.	dividend	Talet som divideras.	divisor	Talet som det divideras med.
+MODE	TYPVÄRDE	Beräknar det vanligaste värdet i ett stickprov.	Tal	Tal 1, tal 2, ... är numeriska argument som visar ett stickprov.
+MONTH	MÅNAD	Bestämmer månaden på året som tal (1-12) för datumvärdet.	Tal	Internt tal för datum.
+MROUND	MAVRUNDA	Returnerar ett tal avrundat till en multipel.	Tal	Talet som ska avrundas	Multipel	Värdet vars multipel talet ska avrundas till.
+MULTINOMIAL		Beräknar multinomialkoefficienten för en grupp av tal.	Tal	Tal eller lista med tal vars multinomialkoefficienter ska bestämmas.
+MUNIT	ENHETSMATRIS	Bestämmer den kvadratiska enhetsmatrisen för en bestämd storlek.	dimension	Storleken på enhetsmatrisen.
+NEGBINOMDIST	NEGBINOMFÖRD	Värden för den negativa binomialfördelningen.		Antalet misslyckanden i en rad försök.		Antalet framgångar i en rad försök.	sannolikhet	Sannolikheten att ett försök lyckas.
+NETWORKDAYS	NETTOARBETSDAGAR	Returnerar antalet arbetsdagar mellan två datum med hjälp av parametrar för att indikera veckodagar och helgdagar.	Startdatum	Startdatum för beräkningen.	Slutdatum	Slutdatum för beräkningen.	Lista med datum	Valfri matris av ett eller flera datum som ska uppfattas som helg.
+NOMINAL	NOMRÄNTA	Beräknar de årliga nominella räntorna till en effektivränta.	Effektiv ränta	Effektiv räntesats.	Perioder	Perioder. Antalet räntebetalningar per år.
+NORMDIST	NORMFÖRD	Värden för normalfördelningen.	Tal	Värdet för vilket normalfördelningen skall beräknas.	Medelvärde	Medelvärde. Medelvärdet för normalfördelningen.	STDAV	Standardavvikelse. Standardavvikelsen för normalfördelningen.	K	0 eller FALSK beräknar sannolikhets- och täthetsfunktionen. Andra värden än SANT eller utelämnat värde beräknar den kumulativa fördelningsfunktionen.
+NORMINV		Värden för den inversa normalfördelningen.	Nummer	Sannolikhetsvärdet för vilket den inversa normalfördelningen skall beräknas.	Medelvärde	Medelvärde. Medelvärdet för normalfördelningen.	STDAV	Standardavvikelse. Standardavvikelsen för normalfördelningen.
+NORMSDIST	NORMSFÖRD	Värden för standardnormalfördelningen.	Tal	Värdet för vilket standardnormalfördelningen beräknas.
+NORMSINV		Värden för den inversa standardnormalfördelningen.	Nummer	Sannolikhetsvärdet för vilket den inversa standardnormalfördelningen skall beräknas.
+NOT	ICKE	Kastar om argumentets värde.	logiskt värde	Ett uttryck som kan vara SANT eller FALSKT.
+NOW	NU	Bestämmer den aktuella tiden för datorn.
+NPER	PERIODER	Betalningsperiod. Beräknar antalet betalningsperioder för en investering vid regelbundna betalningar och konstant räntesats.	ränta	Räntesatsen per period.	Betalning	Regelbunden betalning. Den konstanta annuiteten som betalas i varje period.	Nuvärde	Nuvärde. Det nuvarande värdet för raden av betalningar.	Slutvärde	Framtida värde. Värdet (slutvärde) som skall uppnås efter den sista betalningen.	typ	Förfallotidpunkt. F = 1 betyder förfallotidpunkt i början av en period, F = 0 i slutet.
+NPV	NETNUVÄRDE	Nettonuvärde. Beräknar kapitalvärdet av en investering baserat på en diskonteringsfaktor vid periodiska betalningar.	ränta	Diskonteringssatsen för en period.	Värde	Värde1, värde 2,... är argument som motsvarar in-eller utbetalningar.
+NUMTOBASE	BAS	Omvandlar ett positivt heltal till en text från ett talsystem till den angivna basen.	Nummer	Talet som skall omvandlas.	Roten ur	Talbasen till vilken konvertering sker, måste ligga i området 2 - 36.	minimilängd	Om texten är kortare fylls den ut till vänster med nollor.
+OCT2BIN	OKT.TILL.BIN	Omvandlar ett oktalt tal till ett binärt.	Tal	Oktalt tal (som text)	Antal siffror	Antal använda siffror.
+OCT2DEC	OKT.TILL.DEC	Omvandlar ett oktalt tal till ett decimalt.	Tal	Oktalt tal (som text)
+OCT2HEX	OKT.TILL.HEX	Omvandlar ett oktalt tal till ett hexadecimalt.	Tal	Oktalt tal (som text)	Antal siffror	Antal använda siffror.
+ODD	UDDA	Avrundar ett postivt tal uppåt och ett negativt tal nedåt till närmaste udda heltal.	Tal	Talet som skall avrundas uppåt.
+OFFSET	FÖRSKJUTA	Bestämmer en referens som är förflyttad i förhållande till utgångspunkten.	Referens	Referensen (cellen) från vilken förflyttningen bestäms.	Rader	Antalet rader som förflyttas uppåt eller neråt.	Kolumner	Antalet kolumner som förflyttas till vänster eller till höger.	Höjd	Antalet rader i den förflyttade referensen.	Bredd	Antalet kolumner i den flyttade referensen.
+OR	ELLER	Returnerar SANT om ett argument är SANT.	Logiskt värde	Logiskt värde 1, logiskt värde 2,... är villkor som skall testas och som returnerar antingen SANT eller FALSKT.
+PEARSON		Beräknar den Pearsonska korrelationskoefficienten.		Den första datapostens matris.		Den andra datapostens matris.
+PERCENTILE	PERCENTIL	Beräknar en alfa-percentil för ett stickprov.		Matrisen av data i stickprovet.	alfa	Percentilvärdet mellan 0 och 1, inklusive.
+PERCENTRANK	PROCENTRANG	Beräknar den procentuella rangen för ett värde i ett stickprov.		Matrisen av data i stickprovet.	Värde	Värdet vars procentuella rang bestäms.	Signifikans	Antal signifikanta siffror för returnerat procenttal, om uppgiften utelämnas så används 3 signifikanta siffror.
+PERMUT		Beräknar antalet variationer av element utan upprepning.	Antal 1	Det totala antalet element.	Antal 2	Urvalsantal från elementen.
+PERMUTATIONA	PERMUT2	Beräknar antalet variationer av element med upprepning.	Antal 1	Det totala antalet element.	Antal 2	Urvalsantal från elementen.
+PHI	FI	Värdet av fördelningsfunktionen för standardnormalfördelningen.	Nummer	Värdet för vilket standardnormalfördelningen beräknas.
+PI		Returnerar värdet av talet pi.
+PMT	BETALNING	Regelbundna betalningar. Beräknar de regelbundna betalningarna (annuitet) för en investering vid konstant räntesats.	ränta	Räntesatsen per period.	Perioder	Betalningsperiod. Det totala antalet perioder då annuiteten (pension) betalas.	Nuvärde	Nuvärde. Det nuvarande värdet för raden av betalningar.	Slutvärde	Framtida värde. Värdet (slutvärde) som skall uppnås efter den sista betalningen.	typ	Förfallotidpunkt. F = 1 betyder förfallotidpunkt i början av en period, F = 0 i slutet.
+POISSON		Värden för Poissonfördelningen.	Tal	Värdet för vilket Poissonfördelningen skall beräknas.	Medelvärde	Medelvärde. Medelvärdet för Poissonfördelningen.	Kumulativ	0 eller FALSK beräknar sannolikhets- och täthetsfunktionen. Andra värden än SANT eller utelämnat värde beräknar den kumulativa fördelningsfunktionen.
+POWER	UPPHÖJT.TILL	Returnerar a^b, det vill säga a upphöjt till b.	Bas	Basen "a" i uttrycket a^b.		Exponenten "b" i uttrycket a^b.
+PPMT	AMORT	Amortering. Beräknar en periods amorteringsbelopp för en investering vid regelbundna betalningar och konstant räntesats.	ränta	Räntesatsen per period.	P	Period. Perioden som amorteringen beräknas för. P = 1 betyder för den första perioden, P = Perioder för den sista.	Perioder	Betalningsperiod. Det totala antalet perioder då annuiteten (pension) betalas.	Nuvärde	Nuvärde. Det nuvarande värdet för betalningsserien.	Slutvärde	Framtida värde. Värdet (slutvärde) som skall uppnås efter den sista betalningen.	typ	Förfallotidpunkt. F = 1 betyder förfallotidpunkt i början av en period, F = 0 i slutet.
+PRICE	PRIS	Returnerar priset per 100 valutaenheter nominellt värde för ett värdepapper som ger periodiska räntor.	Betalning	Betalning	Förfallodag	Förfallodag	Ränta	Nominell ränta	Avkastning	Avkastning	Inlösningsvärde	Inlösningsvärde	Frekvens	Frekvens	Bas	Bas
+PRICEDISC	PRISDISK	Returnerar priset per 100 valutaenheter nominellt värde för ett diskonterat värdepapper.	Betalning	Betalning	Förfallodag	Förfallodag	Diskonteringsränta	Diskonteringsränta	Inlösningsvärde	Inlösningsvärde	Bas	Bas
+PRICEMAT	PRISFÖRF	Returnerar priset per 100 valutaenheter nominellt värde för ett värdepapper som ger räntor på förfallodagen.	Betalning	Betalning	Förfallodag	Förfallodag	Emission	Emission	Ränta	Nominell ränta	Avkastning	Avkastning	Bas	Bas
+PROB	SANNOLIKHET	Beräknar diskreta sannolikheter för ett intervall.		Matrisen av data i ett stickprov.	Sannolikhet	Matrisen för de tillhörande sannolikheterna.	start	Starten på värdeintervallet vars sannolikheter summeras.	slut	Slutet på värdeintervallet vars sannolikheter summeras.
+PRODUCT	PRODUKT	Multiplicerar argumenten.	Tal	Tal 1, tal 2, ... är argument som skall multipliceras och ett resultat returneras.
+PROPER	INITIAL	Omvandlar begynnelsebokstäverna i alla ord till stora bokstäver.		Texten där begynnelsebokstäver ersätts av stora bokstäver.
+PV	NUVÄRDE	Nuvarande värde. Beräknar nuvarande värdet av en investering.	ränta	Räntesatsen per period.	Perioder	Betalningsperiod. Det totala antalet perioder då annuitet (pension) betalas.	Betalning	Regelbunden betalning. Den konstanta annuiteten som betalas i varje period.	Slutvärde	Framtida värde. Värdet (slutvärde) som skall uppnås efter den sista betalningen.	typ	Förfallotidpunkt. F = 1 betyder förfallotidpunkt i början av en period, F = 0 i slutet.
+QUARTILE	KVARTIL	Beräknar en kvartil för ett stickprov.		Matrisen av data i stickprovet.	typ	Typ av kvartil (0=MIN, 1=25%, 2=50%, 3=75%, 4=MAX).
+QUOTIENT	KVOT	Returnerar heltalsdelen av en division.	Täljare	Täljare (dividend)	Nämnare	Nämnare (divisor)
+RADIANS	RADIANER	Omvandlar grader till radianer.	Tal	Vinkeln i grader.
+RAND	SLUMP	Returnerar ett slumptal mellan 0 och 1.
+RANDARRAY	SLUMPMATRIS	Genererar en matris med slumpmässiga tal mellan två gränsvärden.	Rader	Antalet rader som ska returneras.	Kolumner	Antalet kolumner som ska returneras.		Den nedre gränsen för de genererade siffrorna.		Den övre gränsen för de genererade siffrorna.	Heltal	Returnera heltalsvärden (TRUE) eller decimalvärden (FALSE).
+RANDBETWEEN	SLUMP.MELLAN	Returnerar ett slumpmässigt heltal mellan de angivna botten- och toppvärdena (båda inklusive)	Minsta tal	Det minsta heltal som kan returneras	Största tal	Det största heltal som kan returneras
+RANK	RANG	Beräknar rangen för ett värde i ett stickprov.	Värde	Värdet vars rang bestäms.		Matrisen av data i stickprovet.	typ	Sekvensordning: 0 eller utelämnad innebär fallande. Annat värde än 0 innebär stigande.
+RATE	RÄNTA	Beräknar den konstanta räntesatsen för en investering vid regelbundna betalningar.	Perioder	Betalningsperiod. Det totala antalet perioder då annuiteten (pension) betalas.	Betalning	Regelbunden betalning. Den konstanta annuiteten som betalas i varje period.	Nuvärde	Nuvärde. Det nuvarande värdet för raden av betalningar.	Slutvärde	Framtida värde. Värdet (slutvärde) som skall uppnås efter den sista betalningen.	typ	Förfallotidpunkt. F = 1 betyder förfallotidpunkt i början av en period, F = 0 i slutet.	gissning	Gissning. Räntans uppskattade värde för den iterativa beräkningsmetoden.
+RECEIVED	BELOPP	Returnerar beloppet som utbetalas på förfallodagen för ett fullinvesterat värdepapper.	Betalning	Betalning	Förfallodag	Förfallodag	Investering	Investering	Diskonteringsränta	Diskonteringsränta	Bas	Bas
+REPLACE	ERSÄTT	Ersätter en del av en text med en annan text.		Texten där en del ersätts.		Teckenpositionen där ersättningen skall börja.	Längd	Antalet tecken som ersätts.	Ny text	Texten som ska infogas.
+REPT	REP	Upprepar en text ett bestämt antal gånger.		Texten som upprepas.	Nummer	Antalet gånger texten upprepas.
+RIGHT	HÖGER	Returnerar det sista tecknet eller tecknen i en text.		Texten vars slutdelord skall bestämmas.	Nummer	Antalet tecken för slutdelordet.
+ROMAN	ROMERSK	Omvandlar ett tal till romerska siffror.	Tal	Talet som ska omvandlas till romerska siffror måste ligga i området 0 - 3999.	Läge	Ju högre värdet är desto mer förenklas de romerska siffrorna. Värdet måste ligga i området 0 -4.
+ROUND	AVRUNDA	Avrundar ett tal uppåt till en fördefinierad exakthet.	Tal	Talet som skall avrundas.	Antal	Antalet decimaler som talet skall avrundas till.
+ROUNDDOWN	AVRUNDA.NEDÅT	Avrundar ett tal nedåt till en fördefinierad exakthet.	Tal	Talet som ska avrundas neråt.	Antal	Antalet decimaler som talet skall avrundas till.
+ROUNDUP	AVRUNDA.UPPÅT	Avrundar ett tal uppåt till en fördefinierad exakthet.	Tal	Talet som skall avrundas uppåt.	Antal	Antalet decimaler som talet skall avrundas till.
+ROW	RAD	Bestämmer det interna radnumret för en referens.	Referens	Referensen till en cell eller ett område.
+ROWS	RADER	Bestämmer antalet rader i en referens eller matris.	Matris	Matrisen (referensen) vars radantal bestäms.
+RSQ	RKV	Beräknar den Pearsonska korrelationskoefficenten i kvadrerad form.		Matrisen med y-data.		Matrisen med x-data.
+SEARCH	SÖK	Söker en textsträng i en text (inte versalkänsligt).	Sök text	Texten som söks.		Texten som det söks i.		Positionen i texten där sökningen skall börja.
+SEC	SEK	Beräknar sekanten av en vinkel. SEK(x)=1/COS(x)	Vinkel	Vinkeln i radianer vars sekant skall beräknas.
+SECH	SEKH	Beräknar den hyperboliska sekanten av en hyperbolisk vinkel. SEKH(x)=1/COSH(x)	Vinkel	Den hyperboliska vinkeln i radianer för vilken den hyperboliska sekanten ska beräknas.
+SECOND	SEKUND	Bestämmer sekunden i en minut som tal (0-59) för tidsvärdet.	Tal	Internt tidsvärde.
+SEQUENCE	SEKVENS	Genererar en lista med sekventiella nummer i en matris, till exempel 1, 2, 3, 4.	Rader	Antalet rader som ska returneras.	Kolumner	Antalet kolumner som ska returneras.		Den första numret i sekvensen.	Steg	Mängden som ska öka varje efterföljande värde i matrisen.
+SERIESSUM	SERIESUMMA	Beräknar summan av en potensserie.		Oberoende variabel i potensserien.		Initialpotens som x ska upphöjas till.		Steg med vilket n ska ökas i varje term i serien.	Koefficienter	Grupp av koefficienter som varje efterföljande potens av variabeln x ska multipliceras med.
+SIGN	TECKEN	Returnerar tecknet för ett tal.	Tal	Talet vars tecken bestäms.
+SIN		Beräknar sinus för ett tal.	Tal	Vinkeln i radianer vars sinus skall beräknas.
+SINH		Beräknar hyperboliska sinus för ett tal.	Tal	Värde vars hyperboliska sinus skall beräknas.
+SLN	LINAVSKR	Beräknar den linjära avskrivningen per period.	AV	Anskaffningsvärde. Anskaffningskostnaderna för tillgången.	RV	Restvärde. Det resterande värdet i slutet av livslängden.	LL	Livslängd. Antalet perioder över vilket tillgången avskrivs.
+SLOPE	LUTNING	Beräknar lutningen av en linjär regressionslinje.		Matrisen med y-data.		Matrisen med x-data.
+SMALL	MINSTA	Beräknar det k:te minsta värdet i ett stickprov.		Matrisen av data i stickprovet.	Rang c	Värdets rang.
+SORT	SORTERA	Sorterar innehållet i ett intervall eller matris.	Område	Området eller matrisen som ska sorteras.	Sorteringsindex	En siffra som anger raden eller kolumnen att sortera efter.	Sorteringsordning	En siffra som anger önskad sorteringsordning; 1 för stigande ordning (standard), -1 för fallande ordning.	Efter kolumn	Ett logiskt värde som indikerar den önskade sorteringsriktningen; FALSK för att sortera efter rad (standard), SANN för att sortera efter kolumn.
+SORTBY	SORTERA.EFTER	Sorterar innehållet i ett intervall eller matris baserat på värdena i ett motsvarande intervall eller matris.	Sorteringsintervall	Matrisen eller intervallet som ska sorteras.	Sortera efter intervall	Område 1, område 2,... är de matriser eller områden att sortera på.	Sorteringsordning	Följd 1, följd 2,... är den ordning som ska användas för sortering. 1 för stigande, -1 för fallande. Standard är stigande.
+SQRT	ROT	Beräknar ett tals kvadratrot.	Tal	Ett positivt värde vars kvadratrot skall beräknas.
+SQRTPI	ROTPI	Beräknar kvadratroten ur ett tal multiplicerat med pi.	Tal	Talet som pi multipliceras med
+STANDARDIZE	STANDARDISERA	Omräkning av en slumpvariabel till standardiserade värden.	Tal	Värdet som skall standardiseras.	Medelvärde	Medelvärdet för förflyttningen.	STDAV	Standardavvikelsen för skalning.
+STDEV		Beräknar standardavvikelsen baserat på ett stickprov.	Tal	Tal 1, tal 2, ... är numeriska argument som visar ett stickprov av en population.
+STDEVA	STDAVA	Beräknar standardavvikelsen baserat på ett stickprov. Text värderas till noll.	Värde	Värde 1; värde 2; ... är argument som representerar ett urval från populationen.
+STDEVP	STDAVP	Beräknar standardavvikelsen baserat på populationen.	Tal	Tal 1, tal 2, ... är numeriska argument som visar en population.
+STDEVPA	STDAVPA	Beräknar standardavvikelsen baserat på populationen. Text värderas till noll.	Värde	Värde 1; värde 2;... är argument som motsvarar en population.
+SUBSTITUTE	BYT.UT	Ersätter textsträngar flera gånger i en text.		Texten där textsträngar byts ut.	Söktext	Textsträngen som skall bytas ut (flera gånger).	Ny text	Texten som skall ersätta textsträngen.	Förekomst	Vilken förekomst av den gamla texten som ska ersättas.
+SUBTOTAL	DELSUMMA	Funktion för beräkning av delresultat i tabeller.	Funktion	Funktionsindex. Är ett index för den möjliga funktionen summa, max.	Område	Området vars celler skall tas med.
+SUM	SUMMA	Summerar argumenten.	Tal	Tal 1, tal 2, ... är argument vars summa skall beräknas.
+SUMIF	SUMMA.OM	Summerar argumenten som uppfyller villkoret.	Område	Området som kriterierna skall tillämpas på.	Kriterier	Det kriterium som ska användas på området.	Summera område	Område ur vilket värdena summeras.
+SUMIFS	SUMMA.OMF	Summerar värden från celler som uppfyller flera villkor från flera områden.	Summera område	Område ur vilket värdena summeras.	Område	Område 1, område 2,... är de områden som ska utvärderas mot givna villkor.	Kriterier	Villkor 1, villkor 2,... är de villkor som skall användas på angivna områden.
+SUMPRODUCT	PRODUKTSUMMA	(Skalärprodukt) Summerar produkterna av argument från matriser.	Matris	Matris 1, matris 2, ... är matriser vars argument skall multipliceras.
+SUMSQ	KVADRATSUMMA	Summerar argumentens kvadrater.	Tal	Tal 1, tal 2,... är argument vars kvadratsumma skall beräknas.
+SUMX2MY2	SUMMAX2MY2	Summerar kvadraternas differenser för två matriser.	Matris X	Första matrisen vars argument skall summeras kvadrerade.	Matris Y	Andra matrisen vars argument dras ifrån kvadrerade.
+SUMX2PY2	SUMMAX2PY2	Summerar kvadratsummorna av två matriser.	Matris X	Första matrisen vars argument skall summeras kvadrerade.	Matris Y	Andra matrisen vars argument summeras kvadrerade
+SUMXMY2	SUMMAXMY2	Summerar kvadraterna av två matrisers differenser.	Matris X	Första matrisen för bildning av argumentdifferenserna.	Matris Y	Andra matrisen för bildning av argumentdifferenserna.
+SWITCH	VÄXLA	Jämför uttryck med en lista över värde/resultatpar och returnerar resultatet för det första värdet som matchar uttrycket. Om uttrycket inte matchar något värde returneras ett standardresultat om det placeras som slutobjekt i parameterlistan utan ett värde.	Uttryck	Värde som ska jämföras med värde1...värdeN (N ≤ 127)	Värde	Värde att jämföra mot uttryck. Om inget resultat ges returneras värdet som standardresultat.	Resultat	Värde att returnera då motsvarande värdeargument matchar uttryck.
+SYD	ÅRSAVSKR	Beräknar den aritmetisk-degressiva avskrivningen för en bestämd period	AV	Anskaffningsvärde. Anskaffningskostnaderna för tillgången.	RV	Restvärde. Det resterande värdet i slutet av livslängden.	LL	Livslängd. Antalet perioder över vilket tillgången avskrivs.	P	Tidsperiod. Period för avskrivning i samma tidsenhet som livslängden.
+T		Returnerar ett värde om det är text, och annars en tom sträng.	Värde	Det värde som ska kontrolleras och returneras om det är text.
+TAKE	TA	Returnerar ett angivet antal sammanhängande rader eller kolumner från början eller slutet av en matris.	Matris	Matrisen från vilken rader eller kolumner ska tas från.	Rader	Antal rader som ska tas. Ett negativt värde tar från slutet av matrisen.	Kolumner	Antalet kolumner som ska tas. Ett negativt värde tar från slutet av matrisen.
+TAN		Beräknar ett tals tangens.	Tal	Vinkeln i radianer som tangens skall beräknas för.
+TANH		Beräknar hyperbolisk tangens för ett tal.	Tal	Värdet vars hyperboliska tangens skall beräknas.
+TDIST	TFÖRD	Värden för (Students) t-fördelning.	Tal	Värdet som t-fördelningen skall beräknas för.	Frihetsgrader	T-fördelningens frihetsgrader.	Läge	Läge = 1 beräknar det ensidiga testet, läge =2 beräknar det tvåsidiga.
+TEXTAFTER	TEXTEFTER	Returnerar texten som förekommer efter en given delsträng eller avgränsare.		Originaltexten.	Avgränsare	Avgränsare. Flera avgränsare kan anges.	Instansnummer	Instansen av avgränsaren efter vilken text ska extraheras. Standardvärdet är 1. Ett negativt tal börjar söka från slutet.
+TEXTBEFORE	TEXTFÖRE	Returnerar texten som förekommer före en given delsträng eller avgränsare.		Originaltexten.	Avgränsare	Avgränsare. Flera avgränsare kan anges.	Instansnummer	Instansen av avgränsaren före vilken text ska extraheras. Standardvärdet är 1. Ett negativt tal börjar söka från slutet.
+TEXTJOIN	SAMMAN	Kombinerar flera textposter till en, accepterar cellintervall som argument. Använder avgränsning mellan poster.	Avgränsare	Textsträng som ska användas som skiljetecken	Hoppa över tomma celler	Om SANT, så kommer tomma celler att ignoreras		Text och/eller cellområden som ska sammanfogas.
+TEXTSPLIT	DELA.TEXT	Delar text med ett givet avgränsningstecken till en matris med flera celler.		Texten som ska delas.	Kolumnavgränsare	Texten som avgränsar kolumnerna. Flera avgränsare kan anges.	Radavgränsare	Texten som avgränsar raderna. Flera avgränsare kan anges.	Ignorera tomma	Sätt till SANT för att ignorera efterföljande avgränsare, annars skapas en tom cell. Standardvärdet är FALSKT.	Matchningsläge	Ställ in på 1 för att utföra en skiftlägeskänslig matchning. Standardinställningen är 0.	Fyll ut med	Värdet som ska fyllas ut med. Standard är #N/A.
+TIME	KLOCKSLAG	Bestämmer ett tidsvärde från talangivelser för timme, minut och sekund.	Timme	Heltal för timmen.	Minut	Heltal för minuten.	Sekund	Heltal för sekunden.
+TIMEVALUE	TIDVÄRDE	Bestämmer ett löpande tal från en text i ett möjligt tidsinmatningsformat.		En inom citationstecken skriven text, som returnerar en tid i något av %PRODUCTNAME Calcs tidsformat.
+TINV		Värden för den inversa (Students) t-fördelningen.	Nummer	Sannolikhetsvärdet för vilket den inversa t-fördelningen skall beräknas.	Frihetsgrader	T-fördelningens frihetsgrader.
+TOCOL	TILL.KOLUMN	Omvandlar en matris till en enda kolumn.	Matris	Området eller matrisen som ska returneras som en enda kolumn.	Ignorera	Om man ska ignorera vissa typer av värden. 0 eller utelämnad - behåll alla värden (standard). 1 - ignorera tomma celler. 2 - ignorera celler med fel. 3 - ignorera tomma celler och celler med fel.	Skanna efter kolumn	Skanna matrisen efter kolumn. FALSE eller utelämnad (standard) - matrisen skannas efter rad. TRUE - matrisen skannas efter kolumn.
+TODAY	IDAG	Bestämmer det aktuella datumet för datorn.
+TOROW	TILL.RAD	Omvandlar en matris till en enda rad.	Matris	Området eller matrisen som ska returneras som en enda rad.	Ignorera	Om man ska ignorera vissa typer av värden. 0 eller utelämnad - behåll alla värden (standard). 1 - ignorera tomma celler. 2 - ignorera celler med fel. 3 - ignorera tomma celler och celler med fel.	Skanna efter kolumn	Skanna matrisen efter kolumn. FALSE eller utelämnad (standard) - matrisen skannas efter rad. TRUE - matrisen skannas efter kolumn.
+TRANSPOSE	MTRANS	Matristransponering. Byter plats på rader och kolumner i en matris.	Matris	Matrisen vars rader och kolumner byter plats.
+TRIM	RENSA	Raderar alla överflödiga mellanslag mellan ord.		Texten där överflödiga mellanslag mellan ord tas bort.
+TRUE		Returnerar det logiska värdet SANT.
+TRUNC	AVKORTA	Kortar av ett tals decimaler.	Tal	Det tal vars decimaler skall avkortas.	Antal	Antalet decimaler som inte skall avkortas.
+TTEST		Beräknar t-testet.		Den första datapostens matris.		Den andra datapostens matris.	Läge	Läget anger antalet distributionssvansar som skall returneras. 1 = ensvansig, 2 = tvåsvansig distribution	Typ	Typen av t-test.
+UNIQUE	UNIK	Returnerar en lista med unika värden från ett intervall eller en matris.	Matris	Området eller matrisen från vilken unika värden ska returneras.	Efter kolumn	Logiskt värde som indikerar hur data jämförs: SANN - jämför data mellan kolumner. FALSK eller utelämnad (standard) - jämför data mellan rader.	Unikhet	Logiskt värde som definierar vilka värden som anses vara unika: SANN - returnerar värden som bara förekommer en gång. FALSK eller utelämnad (standard) - returnerar alla distinkta (olika) värden i intervallet eller matrisen.
+UPPER	VERSALER	Omvandlar alla bokstäver i en text till stora bokstäver.		Texten där små bokstäver skall omvandlas till stora bokstäver.
+VALUE	TEXTNUM	Omvandlar en text till ett tal.		Texten som skall omvandlas till ett tal.
+VAR	VARIANS	Beräknar variansen baserat på ett stickprov.	Tal	Tal 1, tal 2, ... är numeriska argument som visar ett stickprov av en population.
+VARA	VARIANSA	Beräknar variansen baserat på ett stickprov. Text värderas till noll.	Värde	Värde 1; värde 2; ... är argument som representerar ett urval från populationen.
+VARP		Beräknar variansen baserat på populationen.	Tal	Tal 1, tal 2, ... är numeriska argument som representerar en population.
+VARPA	VARIANSPA	Beräknar variansen baserat på populationen. Text värderas till noll.	Värde	Värde 1; värde 2;... är argument som representerar en population.
+VDB	VDEGRAVSKR	Beräknar den aritmetisk-degressiva avskrivningen för en bestämd period.	AV	Anskaffningsvärde. Anskaffningskostnaderna för tillgången.	RV	Restvärde. Det resterande värdet i slutet av livslängden.	LL	Livslängd. Antalet perioder över vilket tillgången avskrivs.		Start. Den första perioden för avskrivningen i samma tidsenhet som livslängden.	Slut	Slut. Den sista perioden för avskrivningen i samma tidsenhet som livslängden.	FA	Faktor. Faktor för minskningen av avskrivningen. Faktor = 2 betyder dubbel avskrivning.		NoSwitch = 0 anger växling till linjär avskrivning, NoSwitch = 1 växla inte.
+VLOOKUP	LETARAD	Lodrätt sökning och hänvisning till intilliggande celler.	Sökkriterium	Värdet som skall sökas i den första kolumnen.	Matris	Matrisen eller området för hänvisningen.		Kolumnindex i matrisen.	Sorterad områdessökning	Om värdet är SANT eller inte anges representerar sökkolumnen i matrisen en serie områden och måste sorteras i stigande ordning.
+VSTACK	STAPLA.VERTIKALT	Lägger till matriser vertikalt för att skapa en större matris.	Matris	Den första matrisen som ska läggas till.
+WEEKDAY	VECKODAG	Bestämmer veckodagen som tal (1-7) för datumvärdet.	Tal	Internt tal för datum.	typ	Definierar vilken dag veckan börjar med och typ av beräkning.
+WEEKNUM	VECKONR	Bestämmer kalenderveckan i året för datumvärdet.	Tal	Internt tal för datum.	Läge	Definierar den första dagen i veckan (1 = söndag, andra värden = måndag).
+WEIBULL		Värden för Weibullfördelningen	Tal	Värdet för vilket Weibullfördelningen skall beräknas.	alfa	Parametern alfa för Weibull-fördelningen.		Parametern beta för Weibull-fördelningen.	K	Kumulerat. K = 0 beräknar täthetsfunktionen, K = 1 fördelningen.
+WORKDAY	ARBETSDAGAR	Returnerar serienumret för datumet som ligger före eller efter ett visst antal arbetsdagar.	Startdatum	Startdatum	Dagar	Antalet arbetsdagar före eller efter startdatumet.	Lediga dagar	Lista med datumvärden för lediga dagar (semester, helgdagar o.s.v.).
+WRAPCOLS	BRYT.KOLUMN	Bryter den angivna raden eller kolumnen med värden efter kolumner efter ett angivet antal element för att bilda en ny matris.	Område	området som ska brytas.	Antal brytningar	Det maximala antalet värden för varje kolumn.	Fyll ut med	Värdet som ska fyllas ut med. Standard är #N/A.
+WRAPROWS	BRYT.RAD	Bryter den angivna raden eller kolumnen med värden efter rader efter ett angivet antal element för att bilda en ny matris.	Område	området som ska brytas.	Antal brytningar	Det maximala antalet värden för varje rad.	Fyll ut med	Värdet som ska fyllas ut med. Standard är #N/A.
+XIRR		Returnerar internräntan för en serie betalningar som inte är periodiska.	Värden	Värden	Tidpunkter	Tidpunkter	Gissning	Gissning
+XLOOKUP	LETAMATRIS	Utökad vertikal sökning och referens till angivna celler.	Sökkriterium	Värdet som finns i den första kolumnen.	Sök i matris	Matrisen eller intervallet att söka.	Resultatmatris	Matrisen eller intervallet som ska returneras.	Resultat om det inte hittas	Om angivet, returnera given text, annars returnera #N/A.	Matchningsläge		Sökläge
+XMATCH	XMATCHNING	Definierar en relativ position i en matris eller ett cellområde efter jämförelse av värden.	Sökkriterium	Värdet som ska användas för jämförelse.	Sök i matris	Matrisen eller intervallet som ska sökas.	Matchningsläge		Sökläge
+XNPV	XNUVÄRDE	Returnerar nettonuvärdet (kapitalvärde) för en rad betalningar som inte är periodiska.	Ränta	Nominell ränta	Värden	Värden	Tidpunkter	Tidpunkter
+XOR	XELLER	Returnerar SANT om ett udda antal argument beräknas till SANT.	Logiskt värde	Logiskt värde 1, logiskt värde 2, ... är villkor som skall testas och som returnerar antingen SANT eller FALSKT.
+YEAR	ÅR	Bestämmer året som tal för datumvärdet.	Tal	Internt tal för datum.
+YEARFRAC	ÅRDEL	Returnerar antal år (samt delar av ett år) mellan två datum	Startdatum	Startdatum	Slutdatum	Slutdatum	Bas	Bas anger vilken konvention som ska användas för att räkna dagar
+YIELD	NOMAVK	Returnerar avkastningen på ett värdepapper som betalar ut räntor periodiskt.	Betalning	Betalning	Förfallodag	Förfallodag	Ränta	Nominell ränta	Pris	Pris	Inlösningsvärde	Inlösningsvärde	Frekvens	Frekvens	Bas	Bas
+YIELDDISC	NOMAVKDISK	Returnerar den årliga avkastningen för ett diskonterat värdepapper.	Betalning	Betalning	Förfallodag	Förfallodag	Pris	Pris	Inlösningsvärde	Inlösningsvärde	Bas	Bas
+YIELDMAT	NOMAVKFÖRF	Returnerar den årliga avkastningen för ett värdepapper som ger ränta på förfallodagen.	Betalning	Betalning	Förfallodag	Förfallodag	Emission	Emission	Ränta	Nominell ränta	Pris	Pris	Bas	Bas
+ZTEST		Beräknar sannolikheten för att en z-fördelning som överstiger det värde som beräknas utifrån ett stickprov ska observeras.		Stickprovet som hämtas från normalfördelad population.		Det kända medelvärdet för populationen.	STD	Den kända standardavvikelsen för populationen. Om den inte anges så används standardavvikelsen för stickprovet i fråga.

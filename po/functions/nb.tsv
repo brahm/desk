@@ -1,0 +1,317 @@
+ABS		Absoluttverdien av et tall.	Tall	Tallet du vil finne absoluttverdien til
+ACCRINT	PÅLØPT.PERIODISK.RENTE	Gir de påløpte rentene for et verdipapir som betaler periodisk rente	Utstedt	Utstedelsesdatoen til verdipapiret	Første rentedag	Første rentedag for verdipapiret	Oppgjør	Oppgjøret	Rente	Renta	Nominell verdi	Den nominelle verdien	Frekvens	Frekvensen	Grunnlag	Grunnlaget
+ACCRINTM	PÅLØPT.FORFALLSRENTE	Gir de påløpte rentene for et verdipapir som betaler renter ved forfall	Utstedt	Utstedelsesdatoen	Oppgjør	Oppgjøret	Rente	Renten	Nominell verdi	Den nominelle verdien	Grunnlag	Grunnlaget
+ACOS		Gir den inverse cosinusen til et tall.	Tall	En verdi mellom -1 og 1 som den inverse cosinusen skal beregnes for.
+ACOSH		Gir den inverse hyperbolske cosinusen til et tall.	Tall	En verdi større eller lik 1 som den inverse hyperbolske cosinusen skal beregnes for.
+ACOT		Gir den inverse cotangensen til et tall.	Tall	En verdi som den inverse cotangensen skal beregnes for.
+ACOTH		Gir den inverse hyperbolske cotangensen til et tall.	Tall	En verdi mindre enn -1 eller større enn 1 som den inverse hyperbolske cotangensen skal beregnes for.
+ADDRESS	ADRESSE	Gir cellereferansen som tekst	Rad	Cellens radnummer.	Kolonne	Cellens kolonnenummer.		Angi om referansen er absolutt eller relativ		Referansestilen: 0 eller FALSE betyr R1C1-stil, enhver annen verdi eller utelatt verdi betyr A1-stil.	Ark	Navnet på regnearket til cellereferansen
+AND	OG	Gir SANN hvis alle argumentene er SANN.	Logisk verdi	Logisk verdi 1, logisk verdi 2, … er forhold som skal testes, og som gir enten SANN eller USANN.
+AREAS	OMRÅDER	Gir antall enkeltområder som hører til et (fler-) område.	Referanse	Referansen til et (fler-) område.
+ASIN	ARCSIN	Gir den inverse sinusen til et tall.	Tall	En verdi mellom -1 og 1 som den inverse sinusen skal beregnes for.
+ASINH		Gir den inverse hyperbolske sinusen til et tall.	Tall	En verdi som den inverse hyperbolske sinusen skal beregnes for.
+ATAN		Gir den inverse tangensen av et tall.	Tall	En verdi som invers tangens skal beregnes for.
+ATAN2	ARCTAN2	Gir den inverse tangensen til de angitte koordinatene.	Tall X	Verdien for X-koordinaten.	Tall Y	Verdien for Y-koordinaten.
+ATANH		Gir den inverse hyperbolske tangensen til et tall.	Tall	En verdi mellom -1 og 1 som den inverse hyperbolske tangensen skal beregnes for.
+AVEDEV	GJENNOMSNITTSAVVIK	Gir middelverdien av et utvalgs absolutte avvik fra gjennomsnittet.	Tall	Tall 1, tall 2, … er tallargumenter som representerer en stikkprøve.
+AVERAGE	GJENNOMSNITT	Gir gjennomsnittet av et utvalg.	Tall	Tall 1, tall 2, … er tallargumenter som representerer en stikkprøve av en populasjon.
+AVERAGEA	GJENNOMSNITTA	Gir gjennomsnittsverdien av et utvalg. Tekst regnes som 0.	Verdi	Verdi 1; verdi 2; ... er argumenter som representerer et utvalg fra populasjonen.
+AVERAGEIF	GJENNOMSNITTHVIS	Gir gjennomsnittet av argumentene som samsvarer med vilkårene.	Område	Området som skal evalueres ved hjelp av gitte kriterier.	Kriterie	Kriteriene som skal brukes på området.	Gjennomsnittsområde	Området som inneholder verdiene som skal gi gjennomsnittet.
+AVERAGEIFS	GJENNOMSNITT.HVIS.SETT	Gjennomsnittsverdien av cellene som oppfyller kriteriene i flere områder.	Gjennomsnittsområde	Området som inneholder verdiene som skal gi gjennomsnittet.	Område	Område 1, område 2, … er områdene som skal vurderes av de angitte kriteriene.	Kriterium	Kriterium 1, Kriterium 2, … er kriteriene som skal brukes i de oppgitte områdene.
+BASETONUM	DESIMAL	Konverter en tekst fra et tallsystem til et positivt heltall i det valgte tallsystemet.	Tekst	Teksten som skal konverteres.	Grunntall	Grunntallet for konverteringen må være mellom 2 og 36.
+BESSELJ		Gir Bessel-funksjonen Jn(x)		Verdien som funksjonen skal evalueres ved		Ordenen til Bessel-funksjonen
+BESSELY		Gir Bessel-funksjonen Yn(x)		Verdien som funksjonen skal evalueres ved		Ordenen til Bessel-funksjonen
+BETADIST	BETAFORDELING	Verdier i betafordelingen.	Tall	Verdien som betafordelingen skal beregnes ut fra.	Alfa	Alfaparameteren til betafordelingen.		Betaparameteren til betafordelingen.	start	Startverdien for verdiintervallet til betafordelingen.	Slutt	Sluttverdien for verdiintervallet til fordelingen.
+BETAINV		Verdiene til den inverse betafordelingen.	Nummer	Sannsynlighetsverdien som den inverse betafordelingen skal beregnes ut fra.	Alfa	Alfaparameteren til betafordelingen.		Betaparameteren til betafordelingen.		Startverdien for verdiintervallet til fordelingen.	Slutt	Sluttverdien for verdiintervallet til fordelingen.
+BIN2DEC	BINTILDES	Gjør et binærtall til et desimaltall	Tall	Binærtallet som skal konverteres (som tekst)
+BIN2HEX	BINTILHEKS	Gjør et binærtall til et heksadesimalt tall	Tall	Binærtallet som skal gjøres om (som tekst)	Plasser	Antall plasser som er brukt.
+BIN2OCT	BINTILOKT	Konverter et binærtall til et oktaltall	Tall	Binærtallet som skal konverteres (som tekst)	Plasser	Antall plasser som er brukt
+BINOMDIST	BINOM.FORDELING	Verdier i binomialfordelingen.		Antall suksesser i en forsøksrekke.	Forsøk	Antall forsøk i alt.	P	Sannsynligheten for suksess i et forsøk.		Kumulert. K=0 beregner punktsannsynligheten, K=1 den kumulerte sannsynligheten.
+BITAND	BITOG		Tall1	Positivt heltall mindre enn 2^48.	Tall2	Positivt heltall mindre enn 2^48.
+BITLSHIFT	BITVFORSKYV	Bitwise, forskyving av en heltallsverdi til venstre.	Tall	Verdien som skal forskyves. Positivt heltall mindre enn 2^48.	Forskyv	Antall bit (i heltall) verdien skal forskyves.
+BITOR	BITELLER		Tall1	Positivt heltall mindre enn 2^48.	Tall2	Positivt heltall mindre enn 2^48.
+BITRSHIFT	BITHFORSKYV	Bitwise, forskyving av en heltallsverdi til høyre.	Tall	Verdien som skal forskyves. Positivt heltall mindre enn 2^48.	Forskyv	Antall bit (i heltall) verdien skal forskyves.
+BITXOR	BITEKSKLUSIVELLER		Tall1	Positivt heltall mindre enn 2^48.	Tall2	Positivt heltall mindre enn 2^48.
+BONDDURATION		Gir den årlige Macaulay-lengden for et verdipapir med periodiske rentebetalinger	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Kupong	Kupongrenten	Avkastning	Avkastningen	Frekvens	Frekvensen	Grunnlag	Grunnlaget
+BONDMDURATION	MPERIODER	Gir den endrede Macaulay-varigheten for et verdipapir med en antatt nominell verdi på 100 valutaenheter	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Kupong	Kupongrenten	Avkastning	Avkastningen	Frekvens	Frekvensen	Grunnlag	Grunnlaget
+CEILING	AVRUND.GJELDENDE.MULTIPLUM	Runder av et tall opp til nærmeste signifikante multiplum.	Tall	Tallet som skal rundes av oppover.	Signifikans	Dersom oppgitt, blir verdien avrundet til multippel av dette tallet, ellers -1 eller 1 avhengig av fortegn til tallet.
+CHAR	TEGNKODE	Konverter en tegnkode til et tegn eller en bokstav.	Tall	Kodeverdien for tegnet.
+CHIDIST	KJI.FORDELING	Gir høyrehalen til sannsynligheten av kjikvadratfordelingen.	Tall	Verdiene som kjikvadratfordelingen skal beregnes ut fra.	Frihetsgrader	Frihetsgrader i kjikvadratfordelingen.
+CHIINV	INVERS.KJI.FORDELING	Verdiene i det motsatte av CHIDIST(x; DegreesOfFreedom).	Tall	Sannsynlighetsverdien som den inverse kjikvadratfordelingen skal beregnes ut fra.	Frihetsgrader	Frihetsgrader i kjikvadratfordelingen.
+CHITEST	KJI.TEST	Gir resultatet av kjikvadrat-uavhengighetstesten.		Tabellen med observasjonsdata.		Tabellen med forventede data.
+CHOOSE	VELG	Velger en verdi fra en liste på opptil 30 verdiargumenter.	Indeks	Indeksen til verdien (1 … 30) som er valgt.	Verdi	Verdi 1, verdi 2, … En liste over argumenter som en verdi blir valgt fra.
+CHOOSECOLS		Returnerer de angitte kolonnene fra en matrise.	Matrise	Matrisen som inneholder kolonnene som skal returneres i den nye matrisen.	Kolonne	Kolonne 1, kolonne 2,... Listen over kolonnenumre som skal returneres.
+CHOOSEROWS		Returnerer de angitte radene fra en matrise.	Matrise	Matrisen som inneholder radene som skal returneres i den nye matrisen.	Rad	Rad 1, Rad 2,... Listen over radnummer som skal returneres.
+CLEAN	RENSK	Fjerner alle tegn som ikke kan skrives ut.	Tekst	Teksten der alle tegn som ikke kan skrives ut skal fjernes.
+CODE	KODE	Gir en tallkode for det første tegnet i en tekststreng.	Tekst	Teksten der koden til det første tegnet skal finnes.
+COLUMN	KOLONNE	Gir det interne kolonnenummeret til en referanse.	Referanse	Referansen til en celle eller et område.
+COLUMNS	KOLONNER	Gir antall kolonner i en tabell eller en referanse.	Vektor	Tabellen (referansen) der antall kolonner skal finnes.
+COMBIN	KOMBINASJON	Finn antall kombinasjoner av elementene uten gjentagelse.	Tall 1	Antall elementer i alt.	Tall 2	Antall elementer som er valgt.
+COMBINA	KOMBINASJONA	Finn antall kombinasjoner av elementer, med gjentagelse.	Tall 1	Antall elementer i alt.	Tall 2	Antall elementer som er valgt.
+CONCAT		Slå sammen flere tekstelementer til et, godta celleområder som argumenter.	Tekst	Tekst og/eller celleområde for samenslåingen.
+CONCATENATE	KJEDE.SAMMEN	Slår sammen flere tekstelementer.	Tekst	Tekst som skal slås sammen.
+CONFIDENCE	KONFIDENS	Gir konfidensintervallet (1 alfa) for normalfordelingen.	Alfa	Nivået på konfidensintervallet.	STDAV	Standardavviket i populasjonen.	Størrelse	Størrelsen på populasjonen.
+CONVERT	KONVERTER	Konverter et tall fra ett målesystem til et annet.	Tall	Tallet	Fra enhet	Måleenhet for tallet	Til enhet	Måleenhet for resultatet
+CORREL	KORRELASJON	Gir korrelasjonskoeffisienten.		Den første datatabellen.		Den andre datatabellen.
+COS		Gir cosinusen av et tall.	Tall	En vinkel gitt i radianer som cosinusen skal beregnes for.
+COSH		Gir den hyperbolske cosinusen til et tall.	Tall	En verdi som den hyperbolske cosinusen skal beregnes for.
+COT		Gir cotangensen av et tall.	Tall	En vinkel gitt i radianer som cotangensen skal beregnes for.
+COTH		Gir den hyperbolske cotangensen til et tall.	Tall	En verdi ikke lik 0 som den hyperbolske cotangensen skal beregnes for.
+COUNT	ANTALL	Teller hvor mange tall det er i listen med argumenter.	Verdi	verdi 1, verdi 2, … er argumenter som inneholder ulike typer data, men der bare tallene telles.
+COUNTA	ANTALLA	Teller hvor mange verdier det er i listen med argumenter.	Verdi	verdi 1, verdi 2, … er argumenter som representerer verdiene som skal telles.
+COUNTBLANK	TELLBLANKE	Teller hvor mange tomme celler som finnes i et område.	Område	Området der det skal telles tomme celler.
+COUNTIF	ANTALL.HVIS	Teller alle argumentene som passer med vilkårene.	Område	Området som skal evalueres ved hjelp av de gitte kriteriene.	Kriterium	Kriteriene som blir brukt på området.
+COUNTIFS	ANTALL.HVIS.SETT	Teller cellene som samsvarer med kriteriene i flere områder.	Område	Område 1, område 2, … er områdene som skal vurderes av de angitte kriteriene.	Kriterium	Kriterium 1, Kriterium 2, … er kriteriene som skal brukes i de oppgitte områdene.
+COUPDAYBS	KUPONG.DAGEROPPGJØRTILPERIODESLUTT	Gir antall dager fra begynnelsen av kupongperioden til oppgjørsdatoen	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Frekvens	Frekvensen	Grunnlag	Grunnlaget
+COUPDAYS	KUPONG.DAGER	Gir antall dager i kupongperioden som inneholder oppgjørsdatoen	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Frekvens	Frekvensen	Grunnlag	Grunnlaget
+COUPDAYSNC	KUPONG.DAGEROPPGJØRTILNESTERENTEUTB	Gir antall dager fra oppgjørsdatoen til den neste kupongdatoen	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Frekvens	Frekvensen	Grunnlag	Grunnlaget
+COUPNUM	KUPONG.ANTKUPONGPERIODER	Gir antall kuponger som betales mellom oppgjørsdatoen og utløpsdatoen	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Frekvens	Frekvensen	Grunnlag	Grunnlaget
+COVAR	KOVARIANS	Regner ut kovariansen for en populasjon.		Den første datatabellen.		Den andre datatabellen.
+CRITBINOM	GRENSE.BINOM	Returnerer den minste verdien der den kumulative binomialfordelingen er større enn eller lik en kriterieverdi.	Forsøk	Antall forsøk i alt.	P	Sannsynligheten for suksess i et forsøk.	Alfa	Grensesannsynligheten som er oppnådd eller overskridet.
+CSC		Gir cosecansen av en vinkel. CSC(x)=1/SIN(x)	Vinkel	En vinkel gitt i radianer som cosekanten skal beregnes for.
+CSCH		Gir den hyperbolske cosekanten av en hyperbolsk vinkel. CSCH(x)=1/SINH(x)	Vinkel	Den hyperbolske vinkelen i radianer som skal brukes i utregningen av den hyperbolske cosecansen.
+CUMIPMT	SAMLET.RENTE	Kumulativ rentesrente. Beregn den totale fortjenesten av renteandelen i en periode med fast rente.	Rente	Rentesats per periode.	PERIODETALL	Betalingsperiode. Det totale antall perioder som det blir betalt livrente (pensjon) i.	NÅVERDI	Nåverdi. Nåværende verdi av en serie betalinger.		Startperioden. Den første perioden som skal medregnes. S = 1 gir den aller første perioden.		Sluttperiode. Den siste perioden som skal regnes med.		Type=1 viser fortjenesten ved starten av perioden, Type=0 ved slutten.
+CUMPRINC	SAMLET.HOVEDSTOL	Kumulativ kapital. Beregn det totale avdraget på en investering i en periode med fast rente.	Rente	Rentesats per periode.	PERIODETALL	Betalingsperiode. Det totale antall perioder som det blir betalt livrente (pensjon) i.	NÅVERDI	Nåverdi. Nåværende verdi av en serie betalinger.		Startperioden. Den første perioden som skal medregnes. S = 1 betyr den aller første perioden.		Sluttperiode. Den siste perioden som skal regnes med.		Type=1 viser fortjenesten ved starten av perioden, Type=0 ved slutten.
+DATE	DATO	Gir et internt nummer til den angitte datoen.	År	Et heltall mellom 1583 og 9956 eller 0 og 99 (19xx eller 20xx avhengig av innstillingene).	Måned	Et heltall mellom 1 og 12 som viser til en måned.	Dag	Et heltall mellom 1 og 31 som viser til en dag i måneden.
+DATEDIF	DATODIFF	Gir antallet hele dager, måneder, eller år mellom «startdatoen» og «sluttdatoen».	Startdato	Startdatoen	Sluttdato	Sluttdatoen	Intervall
+DATEVALUE	DATOVERDI	Gir et internt tall for en tekst med et antatt gyldig datoformat.	Tekst	En tekst i hermetegn, som gir en dato i et %PRODUCTNAME-datoformat.
+DAY	DAG	Gir den sekvensielle datoen i en måned som et heltall (1-31) i relasjon til en datoverdi.	Tall	Det interne datonummeret.
+DAYS	DAGER	Beregn antall dager mellom to datoer.	Dato 2	Sluttdato for å beregne forskjellen i dager.	Dato 1	Startdato for å beregne forskjellen i dager.
+DAYS360	DAGER360	Beregn antall dager mellom to datoer ut fra et år på 360 dager.	Dato 1	Startdato for å beregne differansen i dager.	Dato 2	Sluttdato for å beregne differansen i dager.		Metoden som brukes for å beregne differansene: Type=0 bruker den amerikanske metoden (NASD), Type=1 bruker den europeiske metoden.
+DB	DAVSKR	Gir den virkelige avskrivingen på en verdigjenstand over en bestemt periode ved hjelp av fast degressiv avskrivning.	Kostnad	Innkjøpskostnad. Startkostnaden til verdigjenstanden.	Restverdi	Restverdi. Gjenværende verdi for verdigjenstanden ved slutten av den økonomiske levetiden.	Levetid	Økonomisk levetid. Antall perioder i verdigjenstandens økonomiske levetid.	Periode	Periode. Perioden avskrivningen er beregnet for, i samme tidsformat som den samlede økonomiske levetiden.	Måned	Måneder. Antall måneder i det første året med avskrivning.
+DDB	DEGRAVS	Beregn avskrivningen av en verdigjenstand for en bestemt periode ved hjelp av dobbel degressiv avskrivning eller degressiv avskrivning.	Kostnad	Innkjøpskostnad. Startkostnaden til verdigjenstanden.	Restverdi	Restverdi. Gjenværende verdi for verdigjenstanden ved slutten av den økonomiske levetiden.	Levetid	Økonomisk levetid. Antall perioder i verdigjenstandens økonomiske levetid.	Periode	Periode. Avskrivningsperiode, i samme tidsformat som den samlede økonomiske levetiden.	Faktor	Faktor. Faktoren for degressiv avskrivning. F=2 betyr at avskrivningen synker med en faktor på to.
+DEC2BIN	DESTILBIN	Konverter et desimaltall til et binærtall	Tall	Desimaltallet (heltall) som skal konverteres	Plasser	Antall plasser som er brukt
+DEC2HEX	DESTILHEKS	Konverter et desimaltall til et heksadesimalt tall	Tall	Desimaltallet (heltall) som skal konverteres	Plasser	Antall plasser som er brukt
+DEC2OCT	DESTILOKT	Konverter et desimaltall til et oktaltall	Tall	Desimaltallet	Plasser	Antall plasser som er brukt
+DEGREES	GRADER	Konverter radianer til grader	Tall	Vinkelen i radianer
+DELTA		Tester om to verdier er like	Tall 1	Det første tallet	Tall 2	Det andre tallet
+DEVSQ	AVVIK.KVADRERT	Gir summen av kvadratene av avvikene fra utvalgets gjennomsnittsverdi.	Tall	Tall 1, tall 2, … er numeriske argumenter som representerer en stikkprøve.
+DISC	DISKONTERT	Gir diskontoraten for et verdipapir	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Pris	Prisen	Innløsning	Innløsningsverdien	Grunnlag	Grunnlaget
+DOLLAR	VALUTA	Konverter et tall til tekst i valutaformat.	Verdi	Verdien er et tall, en referanse til en celle som inneholder et tall eller en formel som gir et tall.	Desimaler	Antall desimaler. Velger antall siffer etter kommaet.
+DROP	DROPP	Ekskluderer et spesifisert antall sammenhengende rader eller kolonner fra starten eller slutten av en matrise.	Matrise	Matrisen som rader eller kolonner skal droppes fra.	Rader	Antall rader som skal droppes. En negativ verdi droppes fra slutten av matrisen.	Kolonner	Antall kolonner som skal droppes. En negativ verdi droppes slutten av matrisen.
+EDATE	DAG.ETTER	Gir serienummeret for datoen som er et gitt antall måneder før eller etter startdatoen	Startdato	Startdatoen	Måneder	Antall måneder før eller etter startdatoen
+EFFECT	EFFEKTIV.RENTE	Beregn årlig effektiv rente ut fra den nominelle renten		Nominell rente		Perioder. Antall renteperioder (betalinger) i året.
+EOMONTH	MÅNEDSSLUTT	Gir serienummeret til den siste dagen i måneden som kommer et visst antall måneder før eller etter startdatoen	Startdato	Startdatoen	Måneder	Antall måneder før eller etter startdatoen
+ERF	FEILF	Gir feilfunksjonen	Nedre grense	Nedre grense for integrasjon	Øvre grense	Øvre grense for integrasjon
+ERFC	FEILFK	Gir den komplementære feilfunksjonen	Nedre grense	Nedre grense for integrasjon
+EVEN	AVRUND.TIL.PARTALL	Runder av et positiv tall opp til nærmeste hele partall. Negative tall blir rundet ned til nærmeste hele partall.	Tall	Tallet som skal rundes av oppover.
+EXACT	EKSAKT	Sjekker om to tekster er like.	Tekst 1	Den første teksten som skal sammenlignes.
+EXP	EKSP	Beregn eksponenten av grunntallet e.	Tall	Eksponenten av grunntallet e.
+EXPAND	UTVID	Utvider eller utfyller en matrise med spesifiserte rad- og kolonnedimensjoner.	Matrise	Matrisen som skal utvides.	Rader	Antall rader i den utvidede matrisen. Hvis den mangler, vil ikke rader bli lagt til.	Kolonner	Antall rader i den utvidede matrisen. Hvis den mangler, vil ikke rader bli lagt til.	Polstre med	Verdien som skal fylles med. Standard er #N/A.
+EXPONDIST	EKSP.FORDELING	Verdiene i eksponentialfordelingen.	Tall	Verdiene som eksponentialfordelingen skal beregnes fra.		Parametrene til eksponentialfordelingen.	K	Kumulert. K=0 beregner tetthetsfunksjonen, K=1 beregner fordelingen.
+FACT	FAKULTET	Beregn fakultetet til et tall.	Tall	Tallet fakultetet skal beregnes for.
+FACTDOUBLE	DOBBELFAKULTET	Gir det doble fakultetet av et tall	Tall	Tallet
+FALSE	USANN	Sett den logiske verdien til USANN.
+FDIST	FFORDELING	Verdiene til F-sannsynlighetsfordelingen.	Tall	Verdien som F-fordelingen skal beregnes ut fra.	Frihetsgrader 1	Frihetsgrader i telleren i F-fordelingen.	Frihetsgrader 2	Frihetsgrader i nevneren i F-fordelingen.
+FILTER		Filtrerer en matrise basert på en boolsk (Sann/Usann) matrise.	Område	Matrisen eller området som skal filtreres.	Inkludere	En boolsk matrise hvis høyde eller bredde er den samme som matrisen.	Resultat hvis det er tomt	Verdien som skal returneres hvis alle verdiene i den inkluderte matrisen er tomme (filteret returnerer ingenting).
+FIND	FINN	Leter etter en tekststreng innenfor en annen (skiller mellom store og små bokstaver).	Finn tekst	Teksten som skal finnes.	Tekst	Teksten du vil søke i.	Posisjon	Posisjonen i teksten der søket starter.
+FINV	FFORDELING.INVERS	Verdiene i den inverse F-fordelingen.	Tall	Sannsynlighetsverdien som den inverse F-fordelingen skal beregnes ut fra.	Frihetsgrader 1	Frihetsgrader i telleren i F-fordelingen.	Frihetsgrader 2	Frihetsgrader i nevneren i F-fordelingen.
+FISHER		Gir Fisher-transformasjonen.	Tall	Verdien som skal transformeres (-1 < VERDI < 1).
+FISHERINV		Gir inversen av Fisher-transformasjonen.	Tall	Verdien som skal transformeres tilbake.
+FIXED	FAST	Skriver et tall med et bestemt antall desimaler og med tusenskille.	Tall	Tallet som skal formateres.	Desimaler	Desimaler. Antall faste desimaler som skal vises. Standard 2.	Uten tusenskille	Tusenskilletegn. Hvis denne er satt til 0 eller er utelatt, blir det lokale skilletegnet brukt, elles blir skilletegnet undertrykt.
+FLOOR	AVRUND.GJELDENDE.MULTIPLUM.NED	Runder av et tall ned til nærmeste signifikante multiplum.	Tall	Tallet som skal rundes av nedover.	Signifikans	Verdien skal rundes av ned til et multiplum av dette tallet.
+FORECAST	PROGNOSE	Gir en verdi langs en lineær regresjon	Verdi	X-verdien som Y-verdien på regresjonslinjen skal beregnes ut fra.		Datatabellen for Y.		Datatabellen for X.
+FORMULATEXT	FORMEL	Gir formelen til en formelcelle.	Referanse	Formelcellen.
+FREQUENCY	FREKVENS	Gir en frekvensfordeling som vertikal matrise.		Datatabellen.	Klasser	Klassetabellen.
+FV	SLUTTVERDI	Sluttverdi. Gir sluttverdien av en investering som er basert på faste utbetalinger og en konstant rente.	Rente	Rentesats per periode.	PERIODETALL	Betalingsperiode. Det totale antall perioder som det blir betalt livrente (pensjon) i.	AVDRAG	Faste utbetalinger. Den konstante livrenten som skal betales i hver periode.	NÅVERDI	Nåverdi. Nåværende verdi av en serie betalinger.		Type=1 viser fortjenesten ved starten av perioden, Type=0 ved slutten.
+GAMMA		Gir verdien av gammafunksjonen.	Tall	Verdien som gammafunksjonen skal beregnes ut fra.
+GAMMADIST	GAMMAFORDELING	Beregner sannsynligheten til tetthetsfunksjonen eller den kumulative fordelingsfunksjonen til gammafordelingen.	Tall	Verdien som gammafordelingen skal beregnes ut fra.	Alfa	Alfaparameteren til gammafordelingen.		Betaparameteren til gammafordelingen.	Kumulativ	0 eller USANN beregner sannsynligheten til tetthetsfunksjonen. En hvilken som helst annen verdi eller SANN eller ingen verdi beregner den kumulative fordelingsfunksjonen.
+GAMMAINV		Verdier i den inverse gammafordelingen.	Tall	Sannsynlighetsverdien som den inverse gammafordelingen skal beregnes ut fra.	Alfa	Alfaparameteren (form) til gammafordelingen.		Betaparameteren (form) til gammafordelingen.
+GAMMALN		Gir den naturlige logaritmen av gammafordelingen.	Tall	Verdien som den naturlige logaritmen av gammafunksjonen skal beregnes ut fra.
+GCD	SFF	Største felles faktor	Heltall	Heltall 1; heltall 2, … er heltall som største fellesnevner skal beregnes for.
+GEOMEAN	GJENNOMSNITT.GEOMETRISK	Gir det geometriske gjennomsnittet av et utvalg.	Tall	Tall 1, tall 2, … er numeriske argumenter som representerer en stikkprøve.
+GESTEP	GRENSEVERDI	Tester om et tall er større enn en grenseverdi	Tall	Tallverdien som skal testes mot stegverdien	Steg	Grenseverdien
+HARMEAN	GJENNOMSNITT.HARMONISK	Returnerer veid gjennomsnitt av et utvalg.	Tall	Tall 1, tall 2, … er numeriske argumenter som representerer en stikkprøve.
+HEX2BIN	HEKSTILBIN	Konverter et heksadesimalt tall til et binærtall	Tall	Det heksadesimale tallet som skal konverteres (som tekst)	Plasser	Antall plasser som er brukt
+HEX2DEC	HEKSTILDES	Konverter et heksadesimalt tall til et desimaltall	Tall	Det heksadesimale tallet som skal konverteres (som tekst)
+HEX2OCT	HEKSTILOKT	Konverter et heksadesimalt tall til et oktaltall	Tall	Det heksadesimale tallet som skal konverteres (som tekst)	Plasser	Antall plasser som er brukt
+HLOOKUP	FINN.KOLONNE	Horisontalt søk og referanser til cellene nedenfor.	Søkekriterium	Verdien som skal finnes i første rad.	Matrise	Tabellen eller området til referansen.	indeks	Radindeksen i tabellen.	Sortert rekkeoppslag	Hvis verdien er SANN eller ikke gitt, representerer søkeraden i matrisen en serie av områder, og må sorteres i stigende rekkefølge.
+HOUR		Finn timeverdien (0-23) til et klokkeslett.	Tall	Intern tidsverdi
+HSTACK		Legger til matriser horisontalt for å lage en større matrise.	Matrise	Den første matrisen som legges til.
+HYPERLINK	HYPERLENKE	Konstruer en Hyperlenke		Den klikkbare URLen	Celletekst	Celleteksten som vises.
+IF	HVIS	Angi en logisk test som skal utføres.		En hvilken som helst verdi eller uttrykk som kan være enten SANN eller USANN.	Verdien	Resultat av funksjonen hvis den logiske testen gir SANN.	Annen verdi	Resultatet av funksjonen hvis den logiske testen gir USANN.
+IFERROR	HVISFEIL	Gir verdi hvis ikke en feilverdi, ellers alternativ.	Verdi	Verdien som skal beregnes.	Alternativ verdi	Alternativet som skal gis, hvis verdien er en feilverdi.
+IFS		Kontroller ett eller flere vilkår og returner en verdi som motsvarer det første sanne vilkåret.		En hvilken som helst verdi eller uttrykk som kan være enten SANN eller USANN.	Resultat	Resultatet av funksjonen dersom testen er SANN.
+INDEX	INDEKS	Gir en cellereferanse fra et angitt område.	Referanse	Referansen til et (fler-) område.	Rad	Raden i området.	Kolonne	Kolonnen i området.	Område	Indeksen til delområdet hvis det henvises til et flerområde.
+INDIRECT	INDIREKTE	Gir celleinnholdet som det refereres til i tekstform.	Referanse			Referansestilen: 0 eller USANN gir R1K1-stil, mens andre verdier eller manglende verdi gir A1-stil.
+INT	HELTALL	Runder av et tall ned til nærmeste heltall.	Tall	Tallet som skal rundes av nedover.
+INTERCEPT	SKJÆRINGSPUNKT	Gir krysningspunktet mellom den lineære regresjonslinjen og Y-aksen.		Datatabellen for Y.		Datatabellen for X.
+INTRATE	RENTESATS	Gir rentesatsen for et fullstendig investert verdipapir	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Investering	Investeringen	Innløsning	Innløsningsverdien	Grunnlag	Grunnlaget
+IPMT	RAVDRAG	Rentesrente. Beregn renteutbetalingene av en investering med jevnlige betalinger og fast rente over en gitt periode.	Rente	Rentesats per periode.	Periode	Perioder. Periodene som det beregnes rentesrente for. P=1 gir den første perioden, P=PERIODER gir den siste.	PERIODETALL	Betalingsperiode. Det totale antall perioder som det blir betalt livrente (pensjon) i.	NÅVERDI	Nåverdi. Nåværende verdi av en serie betalinger.	SLUTTVERDI	Sluttverdi. Verdien som skal oppnås etter siste innbetaling.		Type=1 viser fortjenesten ved starten av perioden, Type=0 ved slutten.
+IRR	IR	Gir den forsikringstekniske rentesatsen av en investering uten å regne med kostnader og utbytte.	Verdier	En tabell eller en cellereferanse som inneholder betalingene.	Gjett	Gjett. Estimering av renten for den gjentagende beregningsmetoden.
+ISBLANK	ERTOM	Gir SANN hvis verdien refererer til en tom celle.	Verdi	Verdien som skal testes.
+ISERROR	ERFEIL	Gir SANN hvis verdien er en feilverdi.	Verdi	Verdien som skal testes.
+ISEVEN	ERPARTALL	Returnerer TRUE hvis verdien avrundet til heltall er partall.	Verdi	Verdien som skal testes.
+ISNUMBER	ERTALL	Gir SANN hvis verdien er et tall.	Verdi	Verdien som skal testes.
+ISODD	ERODDETALL	Returnerer SANN hvis verdien avrundet til heltall er oddetall.	Verdi	Verdien som skal testes.
+ISOWEEKNUM	ISOVEKENR	Regner ut ukenummeret i ISO 8601-kalenderen for en gitt dato.	Tall	Det interne datonummeret.
+ISPMT	ER.AVDRAG	Gir rentesatsen for faste nedbetalinger.		Rentesatsen for en enkel nedbetaling.	Periode	Antall nedbetalingsperioder som er grunnlag for beregningen av renten.	Totalt antall perioder	Totalsum i nedbetalingsperioden.	Investering	Investeringssummen.
+ISTEXT	ERTEKST	Gir SANN hvis verdien er en tekst.	Verdi	Verdien som skal testes.
+LARGE	N.STØRST	Returnerer den k-te største verdien i utvalget.		Datatabellen i utvalget.	Rang c	Rangeringen av verdien.
+LCM	MFM	Minste felles multiplum	Heltall	heltall 1; heltall 2, … er heltall som minste felles multiplum skal beregnes for.
+LEFT	VENSTRE	Finn det første tegnet, eller de første tegnene, i en tekst.	Tekst	Teksten der du vil finne begynnelsen av ordene.	Tall	Antall bokstaver i startteksten.
+LEN	LENGDE	Finn lengden av en tekststreng.	Tekst	Teksten der lengden skal finnes.
+LET		LET-funksjonen tildeler navn til beregningsresultater. Dette gjør det mulig å lagre mellomliggende beregninger, verdier eller definere navn i en formel. Disse navnene gjelder kun innenfor rammen av LET-funksjonen.	Navn 1	Det første navnet som skal tildeles. Må starte med en bokstav. Kan ikke være utdata fra en formel eller konflikt med områdesyntaks.	Navneverdi	Navneverdi 1, Navneverdi 2,... Verdien eller beregningen som skal tildeles til Navn.	Beregning eller navn	En beregning som bruker alle navn i LET-funksjonen. Dette må være det siste argumentet i LET-funksjonen. Eller et annet navn for å tilordne en andre navnverdi. Hvis et annet navn er spesifisert, kreves Navnverdi 2 og Beregning eller Navn 3.
+LINEST	RETTLINJE	Beregn parametrene for lineær regresjon som en tabell.		Datatabellen for Y.		Datatabellen for X.	Lineær type	Hvis type=0, blir lineæren beregnet gjennom nullpunktet. Hvis ikke, blir den flyttet lineært.	Statistikk	Hvis parameter=0, blir bare regresjonskoeffisienten beregnet. Hvis ikke, blir også andre verdier beregnet.
+LN		Beregn den naturlige logaritmen til et tall.	Tall	En verdi større enn 0 som den naturlige logaritmen skal beregnes for.
+LOG		Beregn logaritmen av et vilkårlig angitt grunntall.	Tall	En verdi større enn 0 som logaritmen skal beregnes for.	Grunntall	Grunntallet til logaritmen. Hvis den ikke er oppgitt velges 10 som grunntall.
+LOG10		Beregn tier-logaritmen til et tall.	Tall	En verdi større enn 0 som logaritmen skal beregnes for.
+LOGINV		Verdiene i den inverse lognormalfordelingen.	Tall	Sannsynlighetsverdien som den inverse lognormalfordelingen skal beregnes ut fra.	Gjennomsnitt	Gjennomsnittsverdi. Gjennomsnittsverdien av lognormalfordelingen.	STDAV	Standardavvik. Standardavviket av lognormalfordelingen.
+LOGNORMDIST	LOGNORMFORD	Verdier i lognormalfordelingen.	Tall	Verdiene som lognormalfordelingen skal beregnes fra.	Gjennomsnitt	Gjennomsnittsverdien til lognormalfordelingen. Hvis du ikke angir en verdi settes den til 0.	STDAV	Standardavviket av lognormalfordelingen. Hvis du ikke angir noe settes den til 1.
+LOOKUP	SLÅ.OPP	Finn en verdi i en vektor ved å sammenligne den med verdier i en annen vektor.	Søkekriterium	Verdien som skal brukes til sammenligningen.	Søkevektor	Vektoren (rad eller kolonne) det skal søkes i.	Resultatsvektor	Vektoren (rad eller kolonne) verdien skal bestemmes ut fra.
+LOWER	SMÅ	Skriver teksten med små bokstaver.	Tekst	Teksten der store bokstaver skal gjøres små.
+MATCH	SAMMENLIGNE	Angir en posisjon i en tabell etter sammenligning av verdier.	Søkekriterium	Verdien som skal brukes til sammenligningen.	Søketabell	Tabellen (området) det skal søkes i.		Typen kan ta verdien 1 (første kolonneområde stigende), 0 (eksakt samsvar eller jokertegn eller regelmessig ekspresjonsmatch) eller -1 (første kolonneområde synkende) og bestemmer kriteriene som skal brukes til sammenligningsformål.
+MAX	STØRST	Gir den største verdien i en liste med argumenter.	Tall	Tall 1, tall 2, … er tallargumenter, der det største tallet skal finnes.
+MAXA	MAKSA	Gir den største verdien i en liste med argumenter. Tekst regnes som 0.	Verdi	verdi 1, verdi 2, … er argumenter der den største verdien skal finnes.
+MAXIFS		Legger sammen verdiene til cellene i et område som samsvarer med kriteriene i flere områder.	Maksimalt område	Området som maksimum blir bestemt i.	Område	Område 1, område 2, … er områdene som skal vurderes av de angitte kriteriene.	Vilkår	Kriterium 1, Kriterium 2, … er kriteriene som skal brukes i de oppgitte områdene.
+MDETERM		Gir determinanten til matrisen.	Matrise	Matrisen determinanten skal finnes for.
+MEDIAN		Returnerer medianen av et gitt utvalg.	Tall	Tall 1, tall 2, … er numeriske argumenter som representerer en stikkprøve.
+MID	DELTEKST	Gir en del av en tekst.	Tekst	Teksten der du vil finne en deltekst.		Stedet der du vil finne tekstdelen.	Tall	Antall tegn i teksten.
+MIN		Gir den minste verdien i en liste med argumenter.	Tall	tall 1, tall 2, … er argumenter der det minste tallet skal finnes.
+MINA		Gir den minste verdien i en liste med argumenter. Tekst regnes som 0.	Verdi	Verdi 1, verdi 2, … er argumenter der den minste verdien skal finnes.
+MINIFS		Legger sammen verdiene til cellene i et område som samsvarer med kriteriene i flere områder.	Minimum område	Området som minimum blir bestemt i.	Område	Område 1, område 2, … er områdene som skal vurderes av de angitte kriteriene.	Villkår	Kriterium 1, Kriterium 2, … er kriteriene som skal brukes i de oppgitte områdene.
+MINUTE	MINUTT	Finn minuttverdien (0-59) til et klokkeslett.	Tall	Intern tidsverdi.
+MINVERSE	MINVERS	Gir inversen til en matrise.	Matrise	Matrisen som skal inverteres.
+MIRR	MODIR	Gir den endrede interne avkastningsraten for en rekke investeringer.	Verdier	En tabell eller en cellereferanse som inneholder betalingene.	Investering	Rentesats på investeringene (de negative verdiene i tabellen).	Reinvesteringsrente	Rente for reinvesteringer (de positive verdiene i tabellen).
+MMULT		Matrisemultiplikasjon. Multipliserer to matriser.	Matrise 1	Den første matrisen til matriseproduktet.	Matrise 2	Den andre matrisen, med like mange rader som den første har kolonner.
+MOD	REST	Beregn resten av en divisjon.	Dividende	Tallet som skal deles.	Deler	Tallet dividenden skal deles med.
+MODE	MODUS	Returnerer den vanligste verdien i et utvalg.	Tall	Tall 1, tall 2, … er numeriske argumenter som representerer en stikkprøve.
+MONTH	MÅNED	Finn månedsnummeret (1-12) til en dato.	Tall	Det interne datonummeret.
+MROUND	MRUND	Gir et tall som er rundet av til et gitt multiplum	Tall	Tallet som skal rundes av	Multiplum	Multiplumet du vil runde av tallet til
+MULTINOMIAL	MULTINOMINELL	Gir den multinomiale koeffisienten for et sett med tall	Tall	Tall eller liste med tall som du vil ha den multinomiale koeffisienten for
+MUNIT	MENHET	Gir en enhetsmatrise av en viss størrelse.	Dimensjoner	Størrelsen på enhetsmatrisen.
+NEGBINOMDIST	NEGBINOM.FORDELING	Verdier i den negative binomialfordelingen.		Antall feil i forsøksområdet.		Antall suksesser i forsøksrekken.	P	Sannsynligheten for suksess i et forsøk.
+NETWORKDAYS	NETTOARBEIDSDAGER	Returnerer antallet arbeidsdager mellom to datoer ved hjelp av argumentene som viser ukeslutt og helgedager.	Startdato	Startdato for utregningene.	Sluttdato	Sluttdato for utregningene.	Datoliste	Valgfritt sett med en eller flere datoer som skal oppfattes som helgedag(er).
+NOMINAL	NOMINELL	Beregn den årlige nominelle renten som effektiv rente.	Effektiv rente	Den effektive renten	PERIODETALL	Perioder. Antall renteperioder (betalinger) i året.
+NORMDIST	NORMALFORDELING	Verdier i normalfordelingen.	Tall	Verdiene som normalfordelingen skal beregnes ut fra.	Gjennomsnitt	Gjennomsnittsverdien av normalfordelingen.	STDAV	Standardavviket av normalfordelingen.		0 eller USANN beregner sannsynligheten til tetthetsfunksjonen. En hvilken som helst annen verdi eller SANN eller ingen verdi beregner den kumulative fordelingsfunksjonen.
+NORMINV		Verdien av den inverse normalfordelingen.	Tall	Sannsynlighetsverdien som den inverse normalfordelingen skal beregnes ut fra.	Gjennomsnitt	Gjennomsnittsverdien av normalfordelingen.	STDAV	Standardavviket av normalfordelingen.
+NORMSDIST	NORM.FORDELING	Verdiene i den kumulative standardnormalfordelingen.	Tall	Verdiene som standardnormalfordelingen beregnes ut fra.
+NORMSINV		Verdier i den inverse standardnormalfordelingen.	Nummer	Sannsynlighetsverdien som den inverse standardnormalfordelingen skal beregnes ut fra.
+NOT	IKKE	Snu om verdien på argumentet.	Logisk verdi	Et uttrykk som kan være enten SANN eller USANN.
+NOW	NÅ	Gir gjeldende tid for datamaskinen.
+NPER	PERIODER	Betalingsperiode. Beregn antall betalingsperioder for en investering basert på faste utbetalinger og konstant rente.	Rente	Rentesats per periode.	AVDRAG	Faste utbetalinger. Den konstante livrenten som skal betales i hver periode.	NÅVERDI	Nåverdi. Nåværende verdi av en serie betalinger.	SLUTTVERDI	Sluttverdi. Verdien som skal oppnås etter siste innbetaling.		Type=1 viser fortjenesten ved starten av perioden, Type=0 ved slutten.
+NPV	NNV	Nåverdi. Beregn nåverdien av en investering ut fra en serie periodiske betalinger og diskontosats.		Diskontosats for en periode.	Verdi	Verdi 1, verdi 2, … er argumenter som representerer betaling og inntekt.
+NUMTOBASE		Konverter et positivt heltall til tekst, fra et tallsystem til et annet.	Tall	Tallet som skal regnes om.	Grunntall	Grunntallet for konverteringen må være mellom 2 og 36.	Minste lengde	Hvis tallet er kortere enn den valgte lengden, blir nuller lagt til den venstre siden av tekststrengen.
+OCT2BIN	OKTTILBIN	Gjør et oktaltall til et binærtall	Tall	Oktaltallet som skal konverteres (som tekst)	Plasser	Antall plasser som er brukt
+OCT2DEC	OKTTILDES	Konverter et oktaltall til et desimaltall	Tall	Oktaltallet som skal konverteres (som tekst)
+OCT2HEX	OKTTILHEKS	Konverter et oktaltall til et heksadesimalt tall	Tall	Oktaltallet som skal konverteres (som tekst)	Plasser	Antall plasser som er brukt
+ODD	AVRUND.TIL.ODDETALL	Runder av et positiv tall opp til nærmeste hele oddetall. Negative tall blir rundet ned til nærmeste hele oddetall.	Tall	Tallet som skal rundes av oppover.
+OFFSET	FORSKYVNING	Gir en referanse som er blitt flyttet i forhold til utgangspunktet.	Referanse	Referansen (cellen) som er utgangspunkt for flyttingen.	Rader	Antall rader som skal flyttes opp eller ned.	Kolonner	Antall kolonner som skal flyttes til venstre eller til høyre.	Høyde	Antall rader i referansen som er blitt flyttet.	Bredde	Antall kolonner i referansen som er blitt flyttet.
+OR	ELLER	Gir SANN hvis et argument er SANN.	Logisk verdi	Logisk verdi 1, logisk verdi 2, … er fra 1 til 30 tester som skal gjennomføres, og som gir enten SANN eller USANN.
+PEARSON		Gir korrelasjonskoeffisienten for Pearsons produktmoment.		Den første datatabellen.		Den andre datatabellen.
+PERCENTILE	PERSENTIL	Returnerer alfa-percentilen til en prøve.		Datatabellen i utvalget.	Alfa	Prosentilen mellom 0 og 1, inkluderende.
+PERCENTRANK	PROSENTDEL	Gir den prosentmessige fordelingen av en verdi i utvalget.		Datatabellen i utvalget.	Verdi	Verdien den prosentmessige rangeringen skal beregnes for.	Signifikans	Antallet signifikante siffer for det returnerte prosenttallet. Hvis ingenting blir angitt, blir verdien 3 brukt.
+PERMUT	PERMUTER	Gir antall permutasjoner for et gitt antall elementer uten gjentagelse.	Telling 1	Antall elementer i alt.	Telling 2	Utvalgsnummeret som er hentet fra elementene.
+PERMUTATIONA	PERMUTERA	Gir antall permutasjoner for et gitt antall objekter (gjentagelse er tillatt).	Telling 1	Antall elementer i alt.	Telling 2	Utvalgsnummeret som er hentet fra elementene.
+PHI		Verdier av fordelingsfunksjonen for en standardnormalfordeling.	Tall	Verdiene som standardnormalfordelingen beregnes ut fra.
+PI		Gir verdien av tallet pi.
+PMT	AVDRAG	Regelmessig betaling. Gir den periodiske betalingen av en livrente, basert på jevnlige betalinger og fast rente.	Rente	Rentesats per periode.	PERIODETALL	Betalingsperiode. Det totale antall perioder som det blir betalt livrente (pensjon) i.	NÅVERDI	Nåverdi. Nåværende verdi av en serie betalinger.	SLUTTVERDI	Sluttverdi. Verdien som skal oppnås etter siste innbetaling.		Type=1 viser fortjenesten ved starten av perioden, Type=0 ved slutten.
+POISSON		Gir Poisson-fordelingen.	Tall	Verdiene som Poisson-fordelingen skal beregnes ut i fra.	Gjennomsnitt	Gjennomsnittsverdien av Poisson-fordelingen.	kumulativ	0 eller USANN beregner sannsynligheten til tetthetsfunksjonen. En hvilken som helst annen verdi eller SANN eller ingen verdi beregner den kumulative fordelingsfunksjonen.
+POWER	OPPHØYD.I	Gir a^b, a opphøyd i b.	Grunntall	Grunntallet a til eksponenten i uttrykket a^b.	Eksponent	Eksponenten b i uttrykket a^b.
+PPMT	AMORT	Tilbakebetaling. Beregn størrelsen på avdraget av en investering for en periode med jevnlige tilbakebetalinger og fast rente.	Rente	Rentesats per periode	Periode	Periode. Perioden avdragene beregnes for. Per=1 gir første periode, P=PERIODER gir siste periode.	PERIODETALL	Betalingsperiode. Det totale antall perioder som det blir betalt livrente (pensjon) i.	NÅVERDI	Nåverdi. Nåværende verdi av en serie betalinger.	SLUTTVERDI	Sluttverdi. Verdien som skal oppnås etter siste innbetaling.		Type=1 viser fortjenesten ved starten av perioden, Type=0 ved slutten.
+PRICE	PRIS	Gir prisen per 100 valutaenheter i nominell verdi for et verdipapir som betaler periodisk rente	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Rente	Renten	Avkastning	Avkastningen	Innløsning	Innløsningsverdien	Frekvens	Frekvensen	Grunnlag	Grunnlaget
+PRICEDISC	PRIS.DISKONTERT	Gir prisen per 100 valutaenheter i nominell verdi for et diskontert verdipapir	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Diskonto	Diskontoen	Innløsning	Innløsningsverdien	Grunnlag	Grunnlaget
+PRICEMAT	PRIS.FORFALL	Gir prisen per 100 valutaenheter i nominell verdi for et verdipapir som betaler renter ved forfall	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Utstedt	Utstedelsesdatoen	Rente	Renten	Avkastning	Avkastningen	Grunnlag	Grunnlaget
+PROB	SANNSYNLIG	Gir diskret sannsynlighet for et intervall.		Tabell for datautvalg.	Sannsynlighet	Tabellen over assosierte sannsynligheter.		Starten på verdiintervallet der sannsynlighetene skal legges sammen.	Slutt	Slutten på verdiintervallet der sannsynlighetene skal legges sammen.
+PRODUCT	PRODUKT	Ganger argumentene med hverandre.	Tall	Tall 1, tall 2, … er argumenter som skal ganges med hverandre.
+PROPER	STOR.FORBOKSTAV	Skriver alle ord med stor forbokstav.	Tekst	Teksten der alle ord skal få stor forbokstav.
+PV	NÅVERDI	Kapitalverdi. Beregn kapitalverdien av en investering.	Rente	Rentesatsen for en gitt periode.	PERIODETALL	Betalingsperiode. Totalt antall perioder hvor det betales livrente.	AVDRAG	Faste utbetalinger. Den konstante mengden livrente som blir utbetalt i hver periode.	SLUTTVERDI	Sluttverdi. Verdien som skal oppnås etter siste innbetaling.		Type=1 viser fortjenesten ved starten av perioden, Type=0 ved slutten.
+QUARTILE	KVARTIL	Returnerer kvartilen av et utvalg.		Datatabellen i utvalget.		Kvartiltype (0 = MIN, 1 = 25 %, 2 = 50 %, 3 = 75 %, 4 = MAX).
+QUOTIENT	KVOTIENT	Gir heltallsdelen av en divisjon	Teller	Dividenden	Nevner	Divisoren
+RADIANS	RADIANER	Konverter grader til radianer	Tall	Vinkelen målt i grader.
+RAND	TILFELDIG	Gir et tilfeldig tall mellom 0 og 1.
+RANDARRAY		Genererer en rekke tilfeldige tall mellom to grenseverdier.	Rader	Antall rader som skal returneres.	Kolonner	Antall kolonner som skal returneres.		Den nedre grensen for de genererte tallene.	Maks	Den øvre grensen for de genererte tallene.	Heltall	Returner heltall (SANN) eller desimal (USANN) verdier.
+RANDBETWEEN	TILFELDIGMELLOM	Returnerer et tilfeldig heltall mellom de angitte bunn- og toppverdiene (begge inkludert)	Nedre	Det minste heltallet som kan returneres	Øvre	Det største heltallet som kan returneres
+RANK	RANG	Returnerer rangeringen av en verdi i et utvalg.	Verdi	Verdien rangeringen skal beregnes for.		Datatabellen i utvalget.		Rekkefølge: 0 eller ingen verdi betyr synkende. Alle andre verdier betyr stigende.
+RATE	RENTE	Beregn den konstante renten til en investering med jevnlige betalinger.	PERIODETALL	Betalingsperiode. Det totale antall perioder som det blir betalt livrente (pensjon) i.	AVDRAG	Faste utbetalinger. Den konstante livrenten som skal betales i hver periode.	NÅVERDI	Nåverdi. Nåværende verdi av en serie betalinger.	SLUTTVERDI	Sluttverdi. Verdien som skal oppnås etter siste innbetaling.		Type=1 viser fortjenesten ved starten av perioden, Type=0 ved slutten.	Gjett	Gjett. Estimering av rentesatsen for den gjentagende beregningsmetoden.
+RECEIVED	MOTTATT.AVKAST	Gir summen som betales ved forfall for et fullt investert verdipapir	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Investering	Investeringen	Diskonto	Diskontoen	Grunnlag	Grunnlaget
+REPLACE	ERSTATT	Erstatter tegn i en tekst med en annen tekststreng.	Tekst	Teksten der noen tegn skal erstattes.	Posisjon	Tegnposisjonen der tekst skal erstattes.	Lengde	Antall tegn som skal erstattes.	Ny tekst	Teksten som skal settes inn.
+REPT	GJENTA	Gjenta en tekst et visst antall ganger.	Tekst	Teksten som skal gjentas.	Tall	Hvor mange ganger teksten skal gjentas.
+RIGHT	HØYRE	Finn det siste tegnet, eller de siste tegnene, i en tekst.	Tekst	Teksten der du vil finne slutten av ordene.	Tall	Antall tegn i slutteksten.
+ROMAN	ROMERTALL	Konverter et tall til romertall.	Tall	Tallet som skal konverteres til romertall må være mellom 0 og 3999.	modus	Jo høyere denne verdien er, jo enklere blir romertallet vist. Verdien må være mellom 0 og 4.
+ROUND	AVRUND	Runder av et tall til en viss nøyaktighet.	Tall	Tallet som skal rundes av.	Teller	Antall desimaler et tall skal rundes av til.
+ROUNDDOWN	AVRUND.NED	Runder av et tall nedover med et gitt antall desimaler.	Nummer	Tallet som skal rundes av nedover.	Teller	Antall desimaler et tall skal rundes ned til.
+ROUNDUP	AVRUND.OPP	Runder av et tall oppover med et gitt antall desimaler.	Nummer	Tallet som skal rundes av oppover.	Teller	Antall desimaler et tall skal rundes av til.
+ROW	RAD	Angir det interne radnummeret til en referanse.	Referanse	Referansen til en celle eller et område.
+ROWS	RADER	Gir antall rader i en referanse eller en tabell.	Vektor	Tabellen (referansen) der antall rader skal fastsettes.
+RSQ	RKVADRAT	Gir kvadratet av korrelasjonskoeffisienten til Pearsons produktmoment.		Datatabellen for Y.		Datatabellen for X.
+SEARCH	SØK	Leter etter en tekstverdi i en annen (skiller ikke mellom store og små bokstaver).	Finn tekst	Teksten som skal finnes.	Tekst	Teksten du vil søke i.	Posisjon	Tekstposisjonen der søket skal starte.
+SEC		Gir sekanten av en vinkel. SEC(x)=1/COS(x)	Vinkel	En vinkel gitt i radianer som sekanten skal beregnes for.
+SECH		Gir den hyperbolske sekanten av en hyperbolsk vinkel. SECH(x)=1/COSH(x)	Vinkel	Den hyperbolske vinkelen i radianer som skal brukes i utregningen av den hyperbolske sekanten.
+SECOND	SEKUND	Finn sekundverdien (0-59) til et klokkeslett.	Tall	Den interne tidsverdien.
+SEQUENCE	SEKVENS	Genererer en liste over sekvensielle tall i en matrise, for eksempel 1, 2, 3, 4.	Rader	Lar deg generere en liste over sekvensielle tall i en matrise, for eksempel 1, 2, 3, 4.	Kolonner	Antall kolonner som skal returneres.		Det første tallet i sekvensen.	Steg	Beløpet som skal økes for hver påfølgende verdi i matrisen.
+SERIESSUM	SUMMER.REKKE	Gir summen av en serie med potenser		Den uavhengige variabelen til potensserien		Eksponenten som x skal opphøyes i.		Stegverdien som n skal økes med for hvert ledd i serien	Koeffisienter	Sett med koeffisienter som hver påfølgende potens av variabelen x skal multipliseres med
+SIGN	FORTEGN	Gir det algebraiske fortegnet til et tall.	Tall	Tallet du vil finne det algebraiske fortegnet til.
+SIN		Gir sinusen til et tall.	Tall	En vinkel gitt i radianer som sinusen skal beregnes for.
+SINH		Gir den hyperbolske sinusen til et tall.	Nummer	En verdi som den hyperbolske sinusen skal beregnes for.
+SLN	LINAVS	Beregn den lineære avskrivningen pr. periode.	Kostnad	Innkjøpskostnad. Startkostnaden til verdigjenstanden.	Restverdi	Restverdi. Gjenværende verdi for verdigjenstanden ved slutten av den økonomiske levetiden.	Levetid	Økonomisk levetid. Antall perioder i verdigjenstandens økonomiske levetid.
+SLOPE	STIGINGSTALL	Gir stigningstallet til den lineære regresjonslinjen.		Datatabellen for Y.		Datatabellen for X.
+SMALL	N.MINST	Returnerer den k-te minste verdien i utvalget.		Datatabellen i utvalget.	Rang c	Rangeringen av verdien.
+SORT		Sorterer innholdet i et område eller en matrise.	Område	Området eller matrisen som skal sorteres.	Sorter indeks	Et tall som indikerer raden eller kolonnen som det skal sorteres etter.	Sorteringsrekkefølge	Et tall som indikerer ønsket sorteringsrekkefølge; 1 for stigende rekkefølge (standard), -1 for synkende rekkefølge.	Etter kolonne	En logisk verdi som indikerer ønsket sorteringsretning; USANN for å sortere etter rad (standard), SANN for å sortere etter kolonne.
+SORTBY		Sorterer innholdet i et område eller en matrise basert på verdiene i et tilsvarende område eller en matrise.	Sorteringsområde	Matrisen eller området som skal sorteres.	Sorter etter område	Område 1, område 2,... er matrisene eller områdene å sortere på.	Sorteringsrekkefølge	Rekkefølge 1, rekkefølge 2,... er rekkefølgene som skal brukes til sortering. 1 for stigende, -1 for synkende. Standard er stigende.
+SQRT	ROT	Gir kvadratroten av et tall.	Tall	En positiv verdi som kvadratroten skal beregnes for.
+SQRTPI	ROTPI	Gir kvadratroten av et tall som er blitt multiplisert med pi	Tall	Tallet som pi er multiplisert med
+STANDARDIZE	NORMALISER	Konverter en stokastisk variabel til en normalisert verdi.	Tall	Verdien som skal standardiseres.	Gjennomsnitt	Gjennomsnittsverdien som brukes til flytting.	STDAV	Standardavviket som brukes til skalering.
+STDEV	STDAV	Beregn standardavviket i et utvalg.	Tall	Tall 1, tall 2, … er numeriske argumenter som representerer en stikkprøve av en populasjon.
+STDEVA	STDAVVIKA	Gir standardavviket av et utvalg. Tekst regnes som 0.	Verdi	Verdi 1; verdi 2; ... er argumenter som representerer et utvalg fra populasjonen.
+STDEVP	STDAVP	Beregn standardavviket i hele populasjonen.	Tall	Tall 1, Tall 2, … er numeriske argumenter som representerer en populasjon.
+STDEVPA	STDAVVIKPA	Gir standardavviket av hele populasjonen. Tekst regnes som 0.	Verdi	verdi 1; verdi 2; … er argumenter som svarer til en populasjon.
+SUBSTITUTE	BYTT.UT	Erstatter en tekst med en ny tekst i en streng.	Tekst	Teksten der du vil erstatte deler av en tekst.	Søketekst	Delteksten som (gjentatte ganger) skal erstattes.	Ny tekst	Den nye teksten som skal komme i stedet for den som er der.	Forekomst	Hvilken forekomst av den gamle teksten som skal erstattes.
+SUBTOTAL	DELSUM	Beregn delsummer i et regneark.	Funksjon	Funksjonsindeks. Er en indeks over de mulige funksjonene Total, Maks, ...	Område	Cellene i området som skal regnes med.
+SUM	SUMMER	Legger sammen alle argumentene.	Tall	Tall 1, tall 2, … er argumenter der summen av de skal kalkulereres.
+SUMIF	SUMMER.HVIS	Legger sammen argumentene som passer med vilkårene.	Område	Området som skal evalueres ved hjelp av gitte kriterier.	Kriterie	Kriteriene som skal brukes på området.	Sumområde	Området som inneholder verdiene som skal legges sammen.
+SUMIFS	SUMMER.HVIS.SETT	Legger sammen verdiene til cellene i et område som samsvarer med kriteriene i flere områder.	Sumområde	Området som inneholder verdiene som skal legges sammen.	Område	Område 1, område 2, … er områdene som skal vurderes av de angitte kriteriene.	Kriterium	Kriterium 1, Kriterium 2, … er kriteriene som skal brukes i de oppgitte områdene.
+SUMPRODUCT	SUMMERPRODUKT	(Skalarprodukt) Gir summen av produktene av elementene i en vektor.	Vektor	Vektor 1, vektor 2, … der argumentene skal multipliseres.
+SUMSQ	SUMMERKVADRAT	Gir summen av kvadratene i argumentene.	Tall	Tall 1, tall 2, … er argumenter, der kvadratene skal legges sammen.
+SUMX2MY2	SUMMERX2MY2	Gir summen av forskjellen mellom kvadratet av to matriser.	Vektor X	Den første matrisen der kvadratet av argumentene skal legges sammen.	Vektor Y	Matrise nummer to der kvadratet av argumentene skal trekkes fra.
+SUMX2PY2	SUMMERX2PY2	Gir summen av kvadratene i to matriser.	Vektor X	Den første matrisen der kvadratet av argumentene skal legges sammen.	Vektor Y	Matrise nummer to der kvadratet av argumentene skal legges sammen.
+SUMXMY2	SUMMERXMY2	Gir summen av kvadratene av differansen mellom to matriser.	Vektor X	Den første matrisen som skal brukes til å måle argumentdifferanser.	Vektor Y	Den andre matrisen som skal brukes til å måle argumentdifferanser.
+SWITCH		Sammenligner uttrykk mot liste over verdi/resultatpar, og returresultatet for første verdi som samsvarer med uttrykket. Hvis uttrykket ikke samsvarer med noen verdi, returneres et standardresultat, hvis det er plassert som siste element i parameterliste uten verdi.	Uttrykk	Verdien skal sammenlignes med verdi1 ... Verdi (N ≤ 127)	Verdi	Verdi for å sammenligne mot uttrykk. Hvis det ikke er gitt noe resultat, blir verdien returnert som standardresultat.	Resultat	Verdien som returneres når verdiargumentene tilsvarer uttrykket.
+SYD	ÅRSAVS	Beregn den aritmetiske avskrivingen av en verdigjenstand over en bestemt periode.	Kostnad	Innkjøpskostnad. Startkostnaden til verdigjenstanden.	Restverdi	Restverdi. Gjenværende verdi for verdigjenstanden ved slutten av den økonomiske levetiden.	Levetid	Økonomisk levetid. Antall perioder i verdigjenstandens økonomiske levetid.	Periode	Periode. Avskrivningsperioden, i samme tidsformat som den økonomiske levetiden.
+T		Gir en verdi hvis det er tekst, ellers en tom streng.	Verdi	Verdien som skal kontrolleres og bli gitt tilbake hvis det er tekst.
+TAKE	TA	Returnerer et spesifisert antall sammenhengende rader eller kolonner fra starten eller slutten av en matrise.	Matrise	Matrisen som rader eller kolonner skal hentes fra.	Rader	Antall rader som skal hentes. En negativ verdi hentes fra slutten av matrisen.	Kolonner	Antall kolonner som skal hentes. En negativ verdi hentes fra slutten av matrisen.
+TAN		Gir tangensen av et tall.	Tall	En vinkel gitt i radianer som tangensen skal beregnes for.
+TANH		Gir den hyperbolske tangensen til et tall.	Tall	En verdi som den hyperbolske tangensen skal beregnes for.
+TDIST	TFORDELING	Returnerer t-fordelingen.	Tall	Verdiene som t-fordelingen skal beregnes ut fra.	Frihetsgrader	Frihetsgrader i t-fordelingen.	Modus	modus=1 beregner den ensidige testen, modus=2 gir tosidig test.
+TEXTAFTER	TEKSTETTER	Returnerer teksten som kommer etter en gitt delstreng eller et skilletegn.	Tekst	Den originale teksten	Skilletegn	Skilletegn. Flere skilletegn kan angis.	Instansnummer	Forekomsten av skilletegnet som teksten skal trekkes ut etter. Standardverdien er 1. Søket starter fra slutten av et negativt tall.
+TEXTBEFORE	TEKSTFORAN	Returnerer teksten som står før en gitt delstreng eller et skilletegn.	Tekst	Den originale teksten.	Skilletegn	Skilletegn. Flere skilletegn kan angis.	Instansnummer	Forekomsten av skilletegnet som tekst skal trekkes ut før. Standardverdien er 1. Et negativt tall starter søket fra slutten.
+TEXTJOIN	TEKSTJOIN	Slå sammen flere tekstelementer til et, godta celleområde som argument. Bruk skilletegn mellom elementene.	Skilletegn	Tekststreng som skal brukes som skilletegn.	Hopp over tomme celler	hvis SANN, blir tomme celler ignorert.	Tekst	Tekst og/eller celleområde for sammenslåingen.
+TEXTSPLIT	TEKSTSPLITT	Splitter tekst med et gitt skilletegn til en matrise med flere celler.	Tekst	Teksten som skal splittes.	Kolonneskilletegn	Teksten som skal avgrense kolonnene. Flere skilletegn kan angis.	Radskilletegn	Teksten som skal avgrense radene. Flere skilletegn kan angis.	Ignorer tom	Sett til SANN for å ignorere etterfølgende skilletegn, ellers opprettes en tom celle. Standardverdien er USANN.	Matchmodus	Sett til 1 for å utføre et treff som ikke skiller mellom store og små bokstaver. Standardinnstillingen er 0.	Pad med	Verdien som skal fylles ut med. Standardverdien er #N/A.
+TIME	TID	Finn en tidsverdi ut fra verdier for timer, minutter og sekunder.	Time	Heltallet som tilsvarer timene.	Minutt	Heltallet som tilsvarer minuttene.	Sekund	Heltallet som tilsvarer sekundene.
+TIMEVALUE	TIDSVERDI	Gir en sekvensiell tidsverdi for en tekst vist i et antatt gyldig tidsformat.	Tekst	En tekst i hermetegn som gir et klokkeslett i et %PRODUCTNAME-tidsformat.
+TINV		Verdiene til den inverse t-fordelingen.	Tall	Sannsynlighetsverdien som den inverse t-fordelingen skal beregnes ut fra.	Frihetsgrader	Frihetsgrader i t-fordelingen.
+TOCOL	TIL.KOL	Transformerer en matrise til en enkelt kolonne.	Matrise	Området eller matrisen som skal returneres som en enkelt kolonne.	Ignorer	Om man skal ignorere visse typer verdier. 0 eller utelatt - behold alle verdier (standard). 1 - ignorer tomme celler. 2 - ignorer celler med feil. 3 - ignorer tomme celler og celler med feil.	Skann etter kolonne	Skann matrisen etter kolonne. USANN eller utelatt (standard) - matrisen skannes etter rad. SANN - matrisen skannes etter kolonne.
+TODAY	IDAG	Gir gjeldende dato for datamaskinen.
+TOROW	TIL.RAD	transformerer en matrise til én enkelt rad.	Matrise	Området eller matrisen som skal returneres som en enkelt rad.	Ignorer	Om man skal ignorere visse typer verdier. 0 eller de som er utelatt - behold alle verdier (standard). 1 - ignorer tomme celler. 2 - ignorer celler med feil. 3 - ignorer tomme celler og celler med feil.	Skann etter kolonne	Skann matrisen etter kolonne. USANN eller utelatt (standard) - matrisen skannes etter rad. SANN - matrisen skannes etter kolonne.
+TRANSPOSE	TRANSPONER	Matrisetransponering. Bytter om på rader og kolonner i en matrise.	Matrise	Matrisen der radene og kolonnene er transponerte.
+TRIM	TRIMME	Fjerner ekstra mellomrom fra teksten.	Tekst	Teksten der ekstra mellomrom skal fjernes.
+TRUE	SANN	Gir den logiske verdien SANN.
+TRUNC	FORKORT	Forkorter desimalene til et tall.	Tall	Tallet som skal forkortes.	Teller	Antall desimaler etter komma som ikke skal kuttes bort.
+TTEST		Beregner t-testen.		Den første datatabellen.		Den andre datatabellen.	Modus	Modusen angir antall fordelingssider. 1 gir ensidig, 2 gir tosidig fordeling.		Type t-test.
+UNIQUE	UNIK	Returnerer en liste over unike verdier fra et område eller en matrise.	Matrise	Området eller matrisen som unike verdier skal returneres fra.	Etter kolonne	Logisk verdi som indikerer hvordan data skal sammenlignes: SANN – sammenligner data på tvers av kolonner. USANN eller utelatt (standard) - sammenligner data på tvers av rader.	Unikhet	Logisk verdi som definerer hvilke verdier som anses som unike: SANN – returnerer verdier som bare forekommer én gang. USANN eller utelatt (standard) - returnerer alle distinkte (forskjellige) verdier i området eller matrisen.
+UPPER	STORE	Skriver teksten med store bokstaver.	Tekst	Teksten der små bokstaver skal gjøres store.
+VALUE	VERDI	Konverter tekst til tall.	Tekst	Teksten som skal konverteres til tall.
+VAR	VARIANS	Beregn variansen ut fra et utvalg.	Tall	Tall 1, tall 2, … er numeriske argumenter som representerer en stikkprøve av en populasjon.
+VARA	VARIANSA	Gir variansen ut fra et utvalg. Tekst regnes som 0.	Verdi	Verdi 1; verdi 2; ... er argumenter som representerer et utvalg fra populasjonen.
+VARP	VARIANSP	Beregn variansen av hele populasjonen.	Tall	Tall 1, tall 2, … er tallargumenter som representerer en populasjon.
+VARPA	VARIANSPA	Gir variansen av hele populasjonen. Tekst regnes som 0.	Verdi	verdi 1; verdi 2; … er argumenter som representerer en populasjon.
+VDB	VERDIAVS	Variabel degressiv avskrivning. Gir den degressive avskrivingen for en bestemt periode.	Kostnad	Kostnad. Startkostnaden til verdigjenstanden.	Restverdi	Restverdi. Verdigjenstandens restverdi ved slutten av den økonomiske levetiden.	Levetid	Økonomisk levetid. Antall perioder i verdigjenstandens økonomiske levetid.		Start. Den første perioden med avskrivning, i samme tidsformat som den økonomiske levetiden.	Slutt	Slutt. Den siste perioden med avskrivning, i samme tidsformat som den økonomiske levetiden.	Faktor	Faktor. Avskrivningsfaktoren. F=2 betyr i dobbel fart.	Ingen svitsj	Ingen svitsj = 0 Betegner bytte til lineær avskrivning, Ingen svitsj = 1 Skift ikke.
+VLOOKUP	FINN.RAD	Horisontalt søk og referanser til gitte celler.	Søkekriterium	Verdien som skal finnes i første kolonne.	Vektor	Tabell- eller områdereferansen.	Indeks	Indekstallet for kolonnen i tabellen.	Sortert rekkeoppslag	Hvis verdien er SANN eller ikke gitt, representerer søkekolonnen i matrisen en serie områder, og må sorteres i stigende rekkefølge.
+VSTACK		Legger til matriser vertikalt for å lage en større matrise.	Matrise	Den første matrisen som legges til.
+WEEKDAY	UKEDAG	Gir ukedagen for datoverdien som et heltall (1-7).	Tall	Det interne datonummeret.		Bestemmer når uken starter og beregningsmetoden som skal brukes.
+WEEKNUM	UKENR	Regner ut kalenderuken som tilsvarer den angitte datoen.	Tall	Det interne datonummeret.	Modus	Bestemmer hva som er første dag i uka og når uke 1 begynner.
+WEIBULL	WEIBULL.FORDELING	Gir verdiene til Weibull-fordelingen.	Tall	Verdien som Weibull-fordelingen skal beregnes ut fra.	Alfa	Alfaparameteren til Weibull-fordelingen.		Betaparameteren til Weibull-fordelingen.	X	Kumulert. K=0 beregner tetthetsfunksjonen, K=1 beregner fordelingen.
+WORKDAY	ARBEIDSDAG	Returnerer serienummeret for datoen før eller etter et gitt antall arbeidsdager	Startdato	Startdatoen	Dager	Antall arbeidsdager før eller etter startdatoen	Fridager:	Liste over datoer for fridager (ferie, helligdager osv.)
+WRAPCOLS	BRYT.KOLONNER	Bryter den angitte raden eller kolonnen med verdier etter kolonner etter et spesifisert antall elementer for å danne en ny matrise.	Område	området som skal brytes	Brytningsantall	Maksimalt antall verdier for hver kolonne.	Polstre med	Verdien som skal det skal polstres med. Standard er #N/A.
+WRAPROWS	BRYT.RADER	Bryter den angitte raden eller kolonnen med verdier etter rader etter et spesifisert antall elementer for å danne en ny matrise.	Område	området som skal brytes	Brytningsantall	Maksimalt antall verdier for hver rad.	Polstre med	Verdien som skal det skal polstres med. Standard er #N/A.
+XIRR	XIR	Gir den interne avkastningsraten for en ikke-periodisk betalingsplan	Verdier	Verdiene	Datoer	Datoene	Gjetning	Gjetningen
+XLOOKUP		Utvidet vertikalt søk og referanse til angitte celler.	Søkekriteria	Verdien som finnes i den første kolonnen.	Søkeområde	Matrisen eller området som skal søkes.	Resultatmatrise	Matrisen eller området som skal returneres.	Resultat hvis ikke funnet	Hvis gitt, returner gitt tekst, ellers returner #N/A.	Samsvarsmodus		Søkemodus
+XMATCH		Definerer en relativ posisjon i en matrise eller et celleområde etter sammenligning av verdier.	Søkekriterium	Verdien som skal brukes til sammenligning.	Søkematrise	Matrisen eller området som skal søkes i.	Match-modus		Søkemodus
+XNPV	XNNV	Gir den nåværende nettoverdien for en ikke-periodisk betalingsplan	Rente	Renten	Verdier	Verdiene	Datoer	Datoene
+XOR	EKSKLUSIVELLER	Gir SANN hvis et ulikt antall argumenter beregnes til SANN.	Logisk verdi	Logisk verdi 1, logisk verdi 2, … er forhold som skal testes, og som gir enten SANN eller USANN.
+YEAR	ÅR	Gir årstallet til en datoverdi som et heltall.	Tall	Basert på et internt datonummer.
+YEARFRAC	ÅRDEL	Gir tilbake tallet på år (inkludert deler av år) mellom to datoer	Startdato	Startdatoen	Sluttdato	Sluttdatoen	Grunnlag	Basis viser dagtellingskonvensjonen som ble brukt ved utregninger.
+YIELD	AVKAST	Gir avkastningen for et verdipapir med periodisk renteutbetaling	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Rente	Renten	Pris	Prisen	Innløsning	Innløsningsverdien	Frekvens	Frekvensen	Grunnlag	Grunnlaget
+YIELDDISC	AVKAST.DISKONTERT	Gir den årlige avkastningen for et diskontert verdipapir	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Pris	Prisen	Innløsning	Innløsningsverdien	Grunnlag	Grunnlaget
+YIELDMAT	AVKAST.FORFALL	Gir den årlige avkastningen til et verdipapir med renteutbetaling ved forfall	Oppgjør	Oppgjøret	Avregningsdato	Avregningsdatoen	Utstedt	Utstedelsesdatoen	Rente	Renten	Pris	Prisen	Grunnlag	Grunnlaget
+ZTEST		Beregner sannsynligheten for å observere en z-statistikk større enn den datamaskinen laget, baserte på en prøve.		Det valgte eksempelet, hentet fra en normalfordelt populasjon.	måleenhet	Det kjente gjennomsnittet av populasjonen.		Det kjente standardavviket av populasjonen. Hvis du ikke angir en verdi brukes standardavviket til det valgte eksempelet.

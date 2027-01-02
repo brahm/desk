@@ -55,9 +55,10 @@ fn types(editor: &TextEditor, text: &str) {
             '(' => "parenleft",
             ')' => "parenright",
             ',' => "comma",
+            ';' => "semicolon",
             _ => "a",
         });
-        let sign = "(),".contains(c);
+        let sign = "(),;".contains(c);
         if !(sign && editor.formula_key(key.unwrap(), NONE)) {
             // A letter over a selection takes it out first, as GTK does.
             let field = Rc::clone(&editor.formula_editor().unwrap().field);
@@ -104,6 +105,7 @@ fn t104_a_function_goes_in_with_its_arguments_on_every_surface() {
             tokens[3].stands,
             Stands::Blank {
                 function: "IF",
+                name: "if-false".into(),
                 optional: true
             }
         );
@@ -231,7 +233,7 @@ fn t104_an_argument_lists_its_values() {
         let tokens = field.tokens();
         let menu = |at: usize| {
             let of = desk_model::table::function("WEEKDAY").unwrap();
-            editor.choices_menu(&tokens[at], of)
+            editor.choices_menu(&tokens[at], of.choices(&tokens[at].label))
         };
         assert!(menu(1).is_none(), "{surface}");
         let popover = menu(2).unwrap();
@@ -243,5 +245,91 @@ fn t104_an_argument_lists_its_values() {
         assert_eq!(shown(editor), "WEEKDAY(<date>,2|)", "{surface}");
         popover.unparent();
         editor.cancel_formula();
+    });
+}
+
+// T106 AC-1, T106 AC-3, T106 AC-5, T106 AC-6.
+#[test]
+fn t106_formulas_have_the_names_of_the_language() {
+    on_two_tables(|editor, surface, prices, total| {
+        editor.set_document_language(desk_model::Language::new("pt-BR"));
+        crate::function_words::speaking("pt_BR", || {
+            select_cells(editor, total, (1, 1), (1, 1));
+            editor.edit_cell(Some("="));
+            types(editor, "som");
+            assert_eq!(suggested(editor)[0], "*SUM", "{surface}");
+            assert!(editor.formula_key(gdk::Key::Tab, NONE));
+            assert_eq!(shown(editor), "SOMA(|<value>|)", "{surface}");
+            let field = editor.formula_editor().unwrap().field.clone();
+            let labels = || field.tokens().into_iter().map(|token| token.label);
+            assert_eq!(
+                labels().collect::<Vec<_>>(),
+                ["SOMA", "Número"],
+                "{surface}"
+            );
+            // The formula bar has the names too, and what is typed there stays.
+            let bar = editor.cell_source().unwrap();
+            assert!(bar.contains("Número"), "{surface} {bar}");
+            editor.type_in_bar(&bar);
+            assert_eq!(shown(editor), "SOMA(<value>)|", "{surface}");
+            let blank = field.tokens()[1].range.clone();
+            field.select(blank);
+            press(editor, prices, (1, 1), false);
+            // The comma is that of the decimals after a digit.
+            types(editor, ";1,5");
+            assert_eq!(shown(editor), "SOMA(Tea Net price;1,5|)", "{surface}");
+            assert_eq!(editor.formula_result(), Some(Ok("11,5".into())));
+            editor.accept_formula();
+            let kept = formula(editor, total);
+            assert!(
+                kept.starts_with("=SUM(") && kept.ends_with("::B2,1.5)"),
+                "{kept}"
+            );
+            assert_eq!(editor.cell_source().unwrap(), "=SOMA(Tea Net price;1,5)");
+            // Opened and left with no change, it is the same.
+            editor.edit_cell(None);
+            assert_eq!(shown(editor), "SOMA(Tea Net price;1,5)|", "{surface}");
+            editor.accept_formula();
+            assert_eq!(formula(editor, total), kept, "{surface}");
+            // A function between the arguments gets a semicolon, and its own.
+            editor.edit_cell(None);
+            editor.type_in_bar("=SOMA(2");
+            editor.insert_function("ROUND");
+            assert_eq!(
+                shown(editor),
+                "SOMA(2;ARRED(|<number>|;<decimals>)",
+                "{surface}"
+            );
+            editor.cancel_formula();
+            // An English name is read, and what is wrong says the one shown.
+            editor.edit_cell(Some("=average(\"a\")"));
+            let error = editor.formula_result().unwrap().unwrap_err();
+            assert!(error.contains("MÉDIA"), "{surface} {error}");
+            editor.cancel_formula();
+        });
+    });
+}
+
+// T106 AC-3.
+#[test]
+fn t106_a_formula_pasted_or_made_of_a_text_is_read() {
+    on_two_tables(|editor, surface, _, total| {
+        editor.set_document_language(desk_model::Language::new("pt-BR"));
+        crate::function_words::speaking("pt_BR", || {
+            select_cells(editor, total, (1, 1), (1, 1));
+            assert!(editor.paste_in_cells("=média(1,5;2,5)\n=soma(1;2)\tx;y"));
+            assert_eq!(formula(editor, total), "=AVERAGE(1.5,2.5)", "{surface}");
+            select_cells(editor, total, (2, 1), (2, 1));
+            assert_eq!(editor.cell_source().unwrap(), "=SOMA(1;2)", "{surface}");
+            select_cells(editor, total, (2, 2), (2, 2));
+            assert_eq!(editor.cell_source().unwrap(), "x;y", "{surface}");
+            // A sign put before a text makes it a formula.
+            editor.edit_cell(Some("soma(1;2)"));
+            editor.move_to(crate::text_nav::Spot::new(0, 0), false, false);
+            editor.type_text("=");
+            editor.leave_story(None);
+            select_cells(editor, total, (2, 2), (2, 2));
+            assert_eq!(editor.cell_source().unwrap(), "=SOMA(1;2)", "{surface}");
+        });
     });
 }

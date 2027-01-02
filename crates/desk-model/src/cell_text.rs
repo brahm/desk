@@ -578,7 +578,8 @@ impl Edit {
     /// (B-317-text-of-cells AC-11). A text that links whole to one place
     /// makes the cell link there, and `address` says where one with no link
     /// links to, when all that it holds is an address, and whether it then
-    /// takes the character style Link.
+    /// takes the character style Link. `formula` gives a formula that the
+    /// person wrote as a cell has it.
     pub fn type_cell(
         &mut self,
         id: NodeId,
@@ -586,6 +587,7 @@ impl Edit {
         was: &Cell<RichText>,
         copy: &Document,
         address: impl FnOnce(&str) -> Option<(Arc<str>, bool)>,
+        formula: impl FnOnce(&str) -> String,
     ) -> Result<RichText, ModelError> {
         let linked: Vec<Paragraph> = copy.body().iter().cloned().collect();
         if crate::captions::holds_marks(&linked) {
@@ -611,7 +613,10 @@ impl Edit {
             Some(_) => typed(table, &with_letters(&linked, |attrs| attrs.link = None)),
             None => typed(table, &linked),
         };
-        let plain = self.document().typed_formula(id, &text.plain());
+        let mut plain = text.plain();
+        if plain.trim_start().starts_with('=') {
+            plain = self.document().typed_formula(id, &formula(&plain));
+        }
         // What the cell held, typed in a table of its own.
         let mut one = Table::new(1, 1);
         *one.cell_mut(0, 0) = was.clone();
@@ -1294,7 +1299,7 @@ mod tests {
         .unwrap();
         let address = |text: &str| (text == "b.org").then(|| ("https://b.org".into(), false));
         let typed = editor.edit("Typing", |edit| {
-            edit.type_cell(id, (0, 0), &cell, copy.document(), address)
+            edit.type_cell(id, (0, 0), &cell, copy.document(), address, str::to_owned)
         });
         (typed.unwrap(), editor.document().clone(), id)
     }

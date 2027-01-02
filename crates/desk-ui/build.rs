@@ -3,9 +3,9 @@
 
 //! Builds the app icons in data/icons into a GResource bundle, so that the
 //! apps show their own icons even when they run from the build tree, and
-//! builds the translations in po and the drawings of the shape library in
-//! data/shapes into the apps, so that they need no files installed beside
-//! them.
+//! builds the translations in po, the names and the help of the functions in
+//! po/functions and the drawings of the shape library in data/shapes into
+//! the apps, so that they need no files installed beside them.
 
 use std::fmt::Write;
 use std::path::Path;
@@ -122,6 +122,7 @@ fn translations() {
     println!("cargo::rerun-if-changed={}", po.display());
     let languages = std::fs::read_to_string(po.join("LINGUAS")).unwrap_or_default();
     let mut out = String::from("&[\n");
+    let mut functions = String::from("&[\n");
     for language in languages
         .lines()
         .map(str::trim)
@@ -130,6 +131,10 @@ fn translations() {
         let path = po.join(format!("{language}.po"));
         let text =
             std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+        let words = po.join(format!("functions/{language}.tsv"));
+        if let Ok(words) = std::fs::canonicalize(words) {
+            let _ = writeln!(functions, "    ({language:?}, include_str!({words:?})),");
+        }
         let (mut messages, plural) = read_po(&text);
         let (rule, forms) = plural;
         // Sorted by key, for a binary search.
@@ -153,6 +158,9 @@ fn translations() {
         out.push_str("    ] },\n");
     }
     out.push(']');
+    functions.push(']');
     let dir = std::env::var("OUT_DIR").expect("Cargo sets OUT_DIR");
-    std::fs::write(Path::new(&dir).join("catalogs.rs"), out).expect("OUT_DIR is writable");
+    let dir = Path::new(&dir);
+    std::fs::write(dir.join("catalogs.rs"), out).expect("OUT_DIR is writable");
+    std::fs::write(dir.join("functions.rs"), functions).expect("OUT_DIR is writable");
 }

@@ -1,0 +1,316 @@
+ABS		A szám abszolút értéke.	Szám	A szám, amelynek abszolút értéke lesz a függvény eredménye.
+ACCRINT		Kiszámítja egy periodikusan kamatozó értékpapír felhalmozott kamatát.	kibocsátás	Az értékpapír kibocsátási dátuma	első kamat	Értékpapír első kamatfizetésének dátuma	kifizetés	A kifizetés	kamatláb	A kamatláb	névérték	A névérték	gyakoriság	A gyakoriság	alap	Az év számításának alapja
+ACCRINTM		Kiszámítja egy lejáratkor kamatot fizető értékpapír felhalmozott kamatát.	kibocsátás	A kibocsátás dátuma	kifizetés	A kifizetés	kamatláb	A kamatláb	névérték	A névérték	alap	Az év számításának alapja
+ACOS	ARCCOS	Egy szám árkuszkoszinuszát számítja ki.	Szám	-1 és 1 közötti szám, amelynek az árkuszkoszinusza a visszatérési érték.
+ACOSH		Egy szám area hiperbolikus koszinuszát számítja ki.	Szám	1-nél nagyobb vagy egyenlő szám, amelynek az inverz hiperbolikus koszinusza a visszatérési érték.
+ACOT	ARCCOT	Egy szám árkuszkotangensét számítja ki.	Szám	Az a szám, amelynek az árkuszkotangense a visszatérési érték.
+ACOTH	ARCCOTH	Egy szám inverz hiperbolikus kotangensét számítja ki.	Szám	-1-nél kisebb vagy 1-nél nagyobb szám, amelynek az inverz hiperbolikus kotangense a visszatérési érték.
+ADDRESS	CÍM	Szöveges formában ad meg egy cellahivatkozást.	Sor	A cella sorszáma.	Oszlop	A cella oszlopszáma.	ABSZ	Megadja, hogy abszolút vagy relatív hivatkozást adjon-e vissza a függvény.		A hivatkozás stílusa: 0 vagy a HAMIS érték R1C1 stílust jelent, minden más vagy kihagyott érték A1 stílust jelent.	Munkalap	A munkalap neve, amely bekerül a cellahivatkozásba.
+AND	ÉS	IGAZ értéket ad vissza, ha minden argumentum IGAZ.	Logikai_érték	Logikai_érték_1, Logikai_érték_2;... kiértékelendő feltételek, amelyek értéke egyenként IGAZ vagy HAMIS lehet.
+AREAS	TERÜLET	Azon tartományok számát adja vissza, amelyek egy többszörös tartományba tartoznak.	Hivatkozás	Hivatkozás egyszeres vagy többszörös tartományra.
+ASIN	ARCSIN	Egy szám árkuszszinuszát számítja ki.	Szám	-1 és 1 közötti szám, amelynek az árkuszszinusza a visszatérési érték.
+ASINH		Egy szám area hiperbolikus szinuszát számítja ki.	Szám	Az a szám, amelynek az inverz hiperbolikus szinusza a visszatérési érték.
+ATAN	ARCTAN	Egy szám árkusztangensét számítja ki.	Szám	Az érték, amelynek az árkusztangense a visszatérési érték.
+ATAN2	ARCTAN2	A megadott koordináták árkusztangensét számítja ki.	Szám X	Az X koordináta értéke.	Szám Y	Az Y koordináta értéke.
+ATANH		Egy szám inverz hiperbolikus tangensét számítja ki.	Szám	-1 és 1 közötti szám, amelynek az inverz hiperbolikus tangense a visszatérési érték.
+AVEDEV	ÁTL.ELTÉRÉS	A minta elemeinek középértéküktől való átlagos abszolút eltérését számítja ki.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek egy mintát alkotnak.
+AVERAGE	ÁTLAG	Kiszámítja az argumentumok számtani közepét.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek a statisztikai sokaságot képviselik.
+AVERAGEA	ÁTLAGA	Kiszámítja a minta átlagértékét. A szövegadatokat nullának tekinti.	Érték	Érték 1; érték 2; ... olyan argumentumok, amelyek a sokaságból vett mintát képviselik.
+AVERAGEIF	ÁTLAGHA	Átlagolja a megadott feltételnek megfelelő argumentumokat.	Tartomány	A tartomány, amely a megadott feltétel szerint kiértékelésre kerül.	Feltételek	A tartományra alkalmazandó feltételek.	Átlagolandó_tartomány	A tartomány, amely értékeit átlagolni kell.
+AVERAGEIFS	ÁTLAGHATÖBB	Átlagolja azon cellák értékeit, amelyek megfelelnek több tartományban megadott több feltételnek.	Átlagolandó_tartomány	A tartomány, amely értékeit átlagolni kell.	Tartomány	Tartomány_1, Tartomány_2, ... a megadott feltétel szerint kiértékelésre kerülő tartományok.	Feltétel	Feltétel_1, Feltétel_2, ... a megadott tartományokra alkalmazandó feltételek.
+BASETONUM	TIZEDES	Egy meghatározott számrendszerbeli számot decimális pozitív egésszé alakít át.	Szöveg	Átváltandó érték.	Számrendszer	Az átváltás alapszáma (a számrendszer) 2 és 36 között lehet.
+BESSELJ		A Jn(x) Bessel-függvényt számítja ki.		Az érték, ahol a függvény kiértékelendő		A Bessel-függvény rendje
+BESSELY		A Yn(x) Bessel-függvényt számítja ki.		Az érték, ahol a függvény kiértékelendő		A Bessel-függvény rendje
+BETADIST	BÉTA.ELOSZLÁS	A béta-eloszlás értékei.	Szám	Az érték, amelyhez a függvény kiszámítja a béta-eloszlást.	Alfa	A béta-eloszlás alfa paramétere.	Béta	A béta-eloszlás béta paramétere.	Kezdőérték	Az eloszlás értéktartományának kezdeti értéke.	Végérték	Az eloszlás értéktartományának felső értéke.
+BETAINV	INVERZ.BÉTA	Az inverz béta-eloszlás értékei.	Szám	A valószínűségi érték, amelyhez az inverz béta-eloszlást számítja a függvény.	Alfa	A béta-eloszlás alfa paramétere.	Béta	A béta-eloszlás béta paramétere.	Kezdőérték	Az eloszlás értéktartományának kezdeti értéke.	Végérték	Az eloszlás értéktartományának felső értéke.
+BIN2DEC		Átvált egy bináris számot decimálissá.	szám	Az átváltandó bináris szám.
+BIN2HEX		Átvált egy bináris számot hexadecimálissá.	szám	Az átváltandó bináris szám.	helyi értékek	A felhasznált helyi értékek száma.
+BIN2OCT		Átvált egy bináris számot oktálissá.	szám	Az átváltandó bináris szám.	helyi értékek	A felhasznált helyi értékek száma.
+BINOMDIST	BINOM.ELOSZLÁS	A binomiális eloszlás értékei.		A kísérletsorozatban a sikeres kimenetelek száma.	Kísérletek	A kísérletek száma.	sp	A kísérlet sikeres kimenetelének valószínűsége.		Kumulált. c=0 kiszámítja az esetenkénti valószínűséget, c=1 a kumulált valószínűséget.
+BITAND	BIT.ÉS		Szám1	2^48-nál kisebb pozitív egész.	Szám2	2^48-nál kisebb pozitív egész.
+BITLSHIFT	BIT.BAL.ELTOL	Egy egész érték bitenkénti balra tolása.	Szám	Az eltolandó érték. 2^48-nál kisebb pozitív egész.	Eltolás	A bitek száma, amennyivel el kell tolni az értéket.
+BITOR	BIT.VAGY		Szám1	2^48-nál kisebb pozitív egész.	Szám2	2^48-nál kisebb pozitív egész.
+BITRSHIFT	BIT.JOBB.ELTOL	Egy egész érték bitenkénti jobbra tolása.	Szám	Az eltolandó érték. 2^48-nál kisebb pozitív egész.	Eltolás	A bitek száma, amennyivel el kell tolni az értéket.
+BITXOR	BIT.XVAGY		Szám1	2^48-nál kisebb pozitív egész.	Szám2	2^48-nál kisebb pozitív egész.
+BONDDURATION		Periodikus kamatfizetésű értékpapír éves árfolyam-kamatláb-érzékenységét adja meg.	kifizetés	A kifizetés	esedékesség	Az esedékesség	kamatláb	A névleges kamatláb	hozam	A hozam	gyakoriság	A gyakoriság	alap	Az év számításának alapja
+BONDMDURATION		Egy 100 pénzegység névértékű értékpapír Macaulay-féle módosított árfolyam-kamatláb-érzékenységét adja eredményül.	kifizetés	A kifizetés	esedékesség	Az esedékesség	kamatláb	A névleges kamatláb	hozam	A hozam	gyakoriság	A gyakoriság	alap	Az év számításának alapja
+CEILING	PLAFON	A számot a növekmény legközelebbi többszöröséhez felfelé kerekíti.	Szám	A felkerekítendő szám.	Növekmény	Ha meg van adva, akkor az a szám, amelynek többszörösére az értéket kerekíti, egyébként -1 vagy 1 a szám előjelétől függően.
+CHAR	KARAKTER	Numerikus kód betűvé konvertálása.	Szám	A karakter kódja.
+CHIDIST	KHI.ELOSZLÁS	A χ²-eloszlás jobb farkának valószínűségét adja vissza.	Szám	Az érték, amelyhez a χ²-eloszlást kiszámítja a függvény.	Szabadsági_fok	A χ²-eloszlás szabadságfokai.
+CHIINV	INVERZ.KHI	Az inverz KHI.ELOSZLÁS(x; szabadsági fokok) eloszlás értékei.	Szám	A valószínűségi érték, amelyhez az inverz χ²-eloszlást számítja a függvény.	Szabadsági_fok	A χ²-eloszlás szabadságfokai.
+CHITEST	KHI.PRÓBA	A χ²-es függetlenségpróbát adja eredményül.	B adat	A megfigyelt adatok tömbje.	E adat	A várt értékeket tartalmazó adattömb.
+CHOOSE	VÁLASZT	Maximálisan 30 elemet tartalmazó listából választ ki egy értéket.		A kiválasztott érték (1..30) indexe.	Érték	Érték_1, Érték_2, ... argumentumlista, amelyből választani lehet.
+CHOOSECOLS	OSZLOPVÁLASZTÁS
+CHOOSEROWS	SORVÁLASZTÁS
+CLEAN	TISZTÍT	Eltávolít minden nem nyomtatható karaktert a szövegből.	Szöveg	A szöveg, amelyből a nem nyomtatható karaktereket el kell távolítani.
+CODE	KÓD	A karakterlánc első karakterének numerikus kódját adja vissza.	Szöveg	A szöveg, amelyben az első karakter kódja a visszaadott érték.
+COLUMN	OSZLOP	Egy hivatkozás oszlopszámát adja vissza.	Hivatkozás	Hivatkozás egy cellára vagy tartományra.
+COLUMNS	OSZLOPOK	Egy tömb vagy hivatkozás oszlopainak számát adja meg.	Mátrix	A tömb vagy hivatkozás, amelynek az oszlopszáma meghatározandó.
+COMBIN	KOMBINÁCIÓK	Az ismétlés nélküli kombinációk száma.	Szám 1	Az összes elem száma.	Szám 2	A kiválasztott elemek száma.
+COMBINA	KOMBINÁCIÓK.ISM	Az ismétléses kombinációk száma.	Szám 1	Az összes elem száma.	Szám 2	A kiválasztott elemek száma.
+CONCAT	FŰZ	Több szövegelem összevonása eggyé, cellatartományt is elfogad argumentumként.	Szöveg	Összefűzendő szöveg és/vagy cellatartományok.
+CONCATENATE	ÖSSZEFŰZ	Több szövegelem összevonása eggyé.	Szöveg	Összefűzendő szöveg.
+CONFIDENCE	MEGBÍZHATÓSÁG	A normális eloszlás konfidenciaintervallumát adja eredményül.	Alfa	A konfidenciaintervallum szintje.		A sokaság szórása.	Méret	A sokaság mérete.
+CONVERT		Átvált egy számot egy mértékegységrendszerből egy másikba.	szám	A szám	ebből	A szám mértékegysége.	ebbe	Az eredmény mértékegysége.
+CORREL	KORREL	A korrelációs együtthatót adja eredményül.	1. adat	Az első adathalmaz.	2. adat	A második adathalmaz.
+COS		Egy szám koszinuszát számítja ki.	Szám	Radiánban megadott szög, amelynek a koszinusza a függvény eredménye.
+COSH		Egy szám hiperbolikus koszinuszát számítja ki.	Szám	Az érték, amelynek a hiperbolikus koszinusza a függvény eredménye.
+COT		Egy szám kotangensét számítja ki.	Szám	Radiánban megadott szög, amelynek a kotangense a függvény eredménye.
+COTH		Egy szám hiperbolikus kotangensét számítja ki.	Szám	Egy nullától eltérő érték, amelynek a hiperbolikus kotangense a függvény eredménye.
+COUNT	DARAB	Összeszámolja az argumentumlistában szereplő számokat.	Érték	Érték_1, Érték_2, ... argumentumok tetszőleges adattípusúak lehetnek, de csak a számok számítanak.
+COUNTA	DARAB2	Összeszámolja az argumentumlistában szereplő értékeket.	Érték	Érték_1, Érték_2, ... argumentumok, amelyeket a függvény összeszámlál.
+COUNTBLANK	DARABÜRES	A megadott tartományban összeszámolja, hogy hány üres cella van.	Tartomány	A tartomány, amelyben az üres cellákat meg kell számolni.
+COUNTIF	DARABTELI	Megszámolja a tartomány megadott feltételeknek megfelelő elemeit.	Tartomány	A cellatartomány, amely a megadott feltétel szerint kiértékelésre kerül.	Feltételek	A tartományra alkalmazandó feltételek.
+COUNTIFS	DARABHATÖBB	Összeszámolja azon cellákat, amelyek megfelelnek több tartományban megadott több feltételnek.	Tartomány	Tartomány_1, Tartomány_2, ... a megadott feltétel szerint kiértékelésre kerülő tartományok.	Feltétel	Feltétel_1, Feltétel_2, ... a megadott tartományokra alkalmazandó feltételek.
+COUPDAYBS		Egy kamat- vagy osztalékszelvény-periódus kezdetétől a kifizetés időpontjáig összeszámolja a napokat.	kifizetés	A kifizetés	esedékesség	Az esedékesség	gyakoriság	A gyakoriság	alap	Az év számításának alapja
+COUPDAYS		Annak a szelvényperiódusnak a hosszát adja meg napokban, amely tartalmazza a kifizetés időpontját.	kifizetés	A kifizetés	esedékesség	Az esedékesség	gyakoriság	A gyakoriság	alap	Az év számításának alapja
+COUPDAYSNC		A kifizetés időpontjától kezdve összeszámolja a napokat a legközelebbi szelvénydátumig.	kifizetés	A kifizetés	esedékesség	Az esedékesség	gyakoriság	A gyakoriság	alap	Az év számításának alapja
+COUPNUM		A kifizetés és a lejárat időpontja között kifizetendő szelvények számát adja eredményül.	kifizetés	A kifizetés	esedékesség	Az esedékesség	gyakoriság	A gyakoriság	alap	Az év számításának alapja
+COVAR	KOVAR	Kiszámítja a sokaság kovarianciáját.	1. adat	Az első adathalmaz.	2. adat	A második adathalmaz.
+CRITBINOM	KRITBINOM	Azt a legkisebb értéket adja eredményül, amely esetén a kumulatív binomiális eloszlás egy adott feltételnél nagyobb vagy egyenlő.	Kísérletek	A kísérletek száma.	sp	A kísérlet sikeres kimenetelének valószínűsége.	Alfa	A határvalószínűség, amit elér vagy meghalad.
+CSC		A megadott szög koszekánsát számítja ki. CSC(x)=1/SIN(x)	Szög	Radiánban megadott szög, amelynek a koszekánsát a függvény kiszámítja.
+CSCH		A megadott hiperbolikus szög hiperbolikus koszekánsát számítja ki. CSCH(x)=1/SINH(x)	Szög	Radiánban megadott hiperbolikus szög, amelynek a hiperbolikus koszekánsát a függvény kiszámítja.
+CUMIPMT	ÖSSZES.KAMAT	Kumulált összetett kamat. Kiszámítja egy befektetés összes kamatrészét egy adott időszakra, állandó kamatszint mellett.	Kamatláb	Az időszakonkénti kamatláb.	Időszakok_száma	A fizetési időszakok teljes száma.	jelenérték	Jelenérték. Egy annuitás jelenbeli értéke.	kezdő_időszak	A kezdeti időszak. Az első számításba vett időszak. Az S = 1 jelenti a legelső időszakot.	utolsó_időszak	Az utolsó időszak. Az utolsó számításba veendő időszak.	Típus	Ha a típus 1, akkor a résztörlesztés az időszak elején történik; ha 0 vagy elhagyjuk, akkor az időszak végén.
+CUMPRINC	ÖSSZES.TŐKERÉSZ	Két fizetési időszak között kifizetett részletek halmozott (kamatot nem tartalmazó) értékét adja eredményül.	Kamatláb	Az időszakonkénti kamatláb.	Időszakok_száma	A fizetési időszakok teljes száma.	jelenérték	Jelenérték. Egy annuitás jelenbeli értéke.	kezdő_időszak	A kezdeti időszak. Az első számításba vett időszak. Az S = 1 jelenti a legelső időszakot.	utolsó_időszak	Utolsó időszak. Az utolsó számításba veendő időszak.	Típus	Ha a típus 1, akkor a résztörlesztés az időszak elején történik; ha 0 vagy elhagyjuk, akkor az időszak végén.
+DATE	DÁTUM	A megadott dátumot belső sorozatszámmá alakítja, és megjeleníti azt a cella formázásának megfelelően.	Év	Egy 1583 és 9956 vagy 0 és 99 közötti egész szám (ez 19xx-t vagy 20xx-t jelent a beállításoktól függően).	Hónap	1 és 12 közötti egész szám.	Nap	1 és 31 között egész szám.
+DATEDIF	DÁTUMTÓLIG	Visszaadja a „kezdő dátum” és a „befejező dátum” közötti teljes napok, hónapok vagy évek számát.	Kezdő dátum	A kezdő dátum.	Befejező dátum	A befejező dátum.	Intervallum
+DATEVALUE	DÁTUMÉRTÉK	Egy dátum formátumú szöveget belső számmá alakít.	Szöveg	Idézőjelek közötti szöveg, amely egy %PRODUCTNAME formátumú dátumot tartalmaz.
+DAY	NAP	A dátumértékből számítva a hónap napjának a sorszámát (1-31) adja eredményül.	Szám	A dátumnak megfelelő számérték.
+DAYS	NAPOK	Két dátum között eltelt napok számát adja eredményül.	2. dátum	A befejező dátum a napokban való különbség kiszámításához.	1. dátum	A kezdő dátum a napokban való különbség kiszámításához.
+DAYS360	NAP360	Két dátum között eltelt napok számát adja eredményül, 360 napos naptár szerint.	1. dátum	A kezdő dátum a napokban való különbség kiszámításához.	2. dátum	A befejező dátum a napokban való különbség kiszámításához.	Típus	Különbségképzésre szolgáló módszer. Ha a típus 0, az amerikai (NASD) módszert, ha a típus 1, az európai módszert használja a függvény.
+DB	KCS2	Eredményül egy eszköz adott időszak alatti értékcsökkenését számítja ki a lineáris leírási modell alkalmazásával.	Költség	Beszerzési költség. Az eszköz beszerzésekor jelentkező költség.	Maradványérték	Maradványérték: az eszköz maradványértéke a leírási idő eltelte után.	Leírási_idő	A leírási időszakok teljes száma, azaz az eszköz hasznos élettartama.	Időszak	Az az időszak, amelyre az értékcsökkenés mértékét ki kell számítani. Ugyanazt a mértékegységet kell használni, mint az élettartam megadásánál.	Hónap	Hónapok: a hónapok száma az értékcsökkenés első évében.
+DDB	KCSA	Egy eszköz értékcsökkenését számítja ki egy adott időszakra vonatkozóan a progresszív vagy egyéb megadott leírási modell alkalmazásával.	Költség	Beszerzési költség. Az eszköz beszerzésekor jelentkező költség.	Maradványérték	Maradványérték: az eszköz maradványértéke a leírási idő eltelte után.	Leírási_idő	A leírási időszakok teljes száma, azaz az eszköz hasznos élettartama.	Időszak	Az az időszak, amelyre az értékcsökkenés mértékét ki kell számítani. Ugyanazt a mértékegységet kell használni, mint az élettartam megadásánál.	Faktor	Faktor, amely megadja az értékcsökkenés leírási módszerét. F = 2 esetén a függvény a progresszív leírási mód szerint számol.
+DEC2BIN		Átvált egy decimális számot binárissá.	szám	Az átváltandó decimális szám.	helyi értékek	A felhasznált helyi értékek száma.
+DEC2HEX		Átvált egy decimális számot hexadecimálissá.	szám	Az átváltandó decimális szám.	helyi értékek	A felhasznált helyi értékek száma.
+DEC2OCT		Átvált egy decimális számot oktálissá.	szám	A decimális szám.	helyi értékek	A felhasznált helyi értékek száma.
+DEGREES	FOK	Radián átszámítása fokra	Szám	A szög radiánban.
+DELTA		Két érték egyenlőségét vizsgálja.	1. szám	Az első szám.	2. szám	A második szám.
+DEVSQ	SQ	A minta középértékéből kiszámítja az eltérések négyzeteinek összegét.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek egy mintát alkotnak.
+DISC		Egy értékpapír leszámítolási rátáját adja eredményül.	kifizetés	A kifizetés	esedékesség	Az esedékesség	ár	Az ár	visszaváltás	A lejáratkor esedékes összeg	alap	Az év számításának alapja
+DOLLAR	FORINT	Átvált egy számot pénznem formátumba.	Érték	Az érték lehet szám, számot tartalmazó cellára mutató hivatkozás vagy számot eredményező képlet.	Tizedesjegyek	Tizedesjegyek. A tizedesvesszőtől jobbra eső számjegyek száma.
+DROP	ELTÁVOLÍT
+EDATE		Annak a napnak a sorszámával tér vissza, amely megadott hónappal a kezdődátum előtt vagy után van.	kezdő dátum	A kezdő dátum.	hónapok	A kezdődátum előtti vagy utáni hónapok száma.
+EFFECT	TÉNYLEGES	A névleges kamat alapján kiszámítja az éves nettó kamatot.	Névleges_kamat	A névleges kamatláb	időszakok_száma	Időszakok. Kamatfizetések száma évente.
+EOMONTH		Azon hónap utolsó napjának a számát adja eredményül, amely az adott dátum előtt, illetve után egy bizonyos számú hónappal volt.	kezdő dátum	A kezdő dátum.	hónapok	A kezdődátum előtti vagy utáni hónapok száma.
+ERF		Kiszámítja a Gauss-féle hibafüggvényt.	alsó határ	Az integrálás alsó határa.	felső határ	Az integrálás felső határa.
+ERFC		Kiszámítja a Gauss-féle hibafüggvény kiegészítő értékeit.	alsó határ	Az integrálás alsó határa.
+EVEN	PÁROS	A legközelebbi páros egészre kerekít fel egy számot vagy kerekít le egy negatív számot.	Szám	A felkerekítendő szám.
+EXACT	AZONOS	Megadja, hogy két szöveg azonos-e.	Szöveg 1	Az első összehasonlítandó szöveg.
+EXP	KITEVŐ	Kiszámítja e-nek az adott kitevőjű hatványát.	Szám	Az e szám hatványkitevője.
+EXPAND	KITERJESZT
+EXPONDIST	EXP.ELOSZLÁS	Az exponenciális eloszlás értékei.	Szám	Az exponenciális eloszlás kiszámításához szükséges érték.		Az exponenciális eloszlás paraméterei.		Kumulált. c=0 a sűrűségfüggvényt számítja ki, c=1 pedig az eloszlást.
+FACT	FAKT	Kiszámítja a szám faktoriálisát.	Szám	A szám, amelynek a faktoriálisát kiszámítja a függvény.
+FACTDOUBLE		Kiszámítja egy szám kettős faktoriálisát.	szám	A szám
+FALSE	HAMIS	Logikai HAMIS értéket ad vissza.
+FDIST	F.ELOSZLÁS	Az F valószínűségi eloszlás értékei.	Szám	Az F-eloszlás kiszámításához szükséges érték.	Szabadsági_fok 1	Szabadságfokok az F-eloszlás számlálójában.	Szabadsági_fok 2	Szabadságfokok az F-eloszlás nevezőjében.
+FILTER	SZŰRŐ	Egy logikai (igaz/hamis) tömb alapján szűri a tömböt.	Tartomány	A szűrendő tömb vagy tartomány.	Belevétel	Egy logikai tömb, amely magassága vagy szélessége megegyezik a tömbével.	Eredmény_ha_üres	A visszaadandó érték, ha a belevételi tömb minden értéke üres (a szűrő nem ad vissza semmit).
+FIND	SZÖVEG.TALÁL	Megkeres egy szöveget egy másikban (a kis- és nagybetűk eltérése számít).	Szöveg keresése	A keresendő szöveg.	Szöveg	A szöveg, amelyben a keresés történik.	Pozíció	A szövegen belüli pozíció, ahonnan a keresés indul.
+FINV	INVERZ.F	Az inverz F-eloszlás értékei.	Szám	Az inverz F-eloszlás kiszámításához szükséges valószínűségi érték.	Szabadsági_fok 1	Szabadságfokok az F-eloszlás számlálójában.	Szabadsági_fok 2	Szabadságfokok az F-eloszlás nevezőjében.
+FISHER		A Fisher-transzformáció kiszámítása.	Szám	A transzformálandó szám (-1 < ÉRTÉK < 1).
+FISHERINV	INVERZ.FISHER	Az inverz Fisher-transzformáció kiszámítása.	Szám	A transzformációhoz használt érték.
+FIXED	FIX	Megformáz egy számot megadott számú tizedesjegyekkel és ezreselválasztó karakter használatával.	Szám	A formázandó szám.	Tizedesjegyek	Tizedesjegyek. A fixen megjelenítendő tizedesjegyek száma. Alapértelmezés: 2.	Nincs_ezreselválasztó	Ezreselválasztó. Ha 0 vagy nincs megadva, akkor a területi beállítás csoportelválasztója lesz felhasználva, egyébként nem jelenik meg.
+FLOOR	PADLÓ	A számot a növekmény legközelebbi többszöröséhez lefelé kerekíti.	Szám	A lefelé kerekítendő szám.	Növekmény	A szám, amely többszöröséhez az érték lefelé kerekítendő.
+FORECAST	ELŐREJELZÉS	Lineáris regresszió alapján számít ki egy értéket.	Érték	Az X érték, amelyhez a lineáris regresszió Y értéke számolandó.	Adat Y	Az Y adattömb.	Adat X	Az X adattömb.
+FORMULATEXT	KÉPLETSZÖVEG	Egy képletet tartalmazó cella képletét adja vissza.	Hivatkozás	A képletet tartalmazó cella.
+FREQUENCY	GYAKORISÁG	Kiszámítja a gyakorisági eloszlást, és függőleges tömbben jeleníti meg.	Adat	Az adatokat tartalmazó tömb.	Osztályok	Az osztályokat tartalmazó tömb.
+FV	JBÉ	Jövőérték. Egy befektetés jövőbeli értékét számítja ki, ismétlődő állandó kifizetéseket és állandó kamatlábat véve alapul.	Kamatláb	Az időszakonkénti kamatláb.	Időszakok_száma	A fizetési időszakok teljes száma.	Részlet	Törlesztőrészlet. A fizetési időszakokban esedékes konstans kifizetés.	Jelenérték	Jelenérték. Sorozatos kifizetések jelenbeli értéke.	Típus	Ha a típus 1, akkor a résztörlesztés az időszak elején történik; ha 0 vagy elhagyjuk, akkor az időszak végén.
+GAMMA		A gamma-függvény értékét számítja ki.	Szám	Az érték, amelyre gamma-függvény kiszámítandó.
+GAMMADIST	GAMMA.ELOSZLÁS	A gamma-eloszlás valószínűségsűrűség-függvényének értékét vagy kumulatív eloszlásfüggvényének értékét adja vissza.	Szám	A gamma-eloszlás kiszámításához szükséges érték.	Alfa	A gamma-eloszlás alfa paramétere.	Béta	A gamma-eloszlás béta paramétere.	Kumulatív	0 vagy HAMIS esetén a valószínűség-sűrűségi függvényt számítja ki. Bármilyen más érték vagy IGAZ esetén, illetve a paraméter elhagyásakor a kumulatív eloszlásfüggvényt számítja ki.
+GAMMAINV	INVERZ.GAMMA	Az inverz gamma-eloszlás értékei.	Szám	Az inverz gamma-eloszlás kiszámításához használt valószínűségi érték.	Alfa	A gamma-eloszlás alfa (alak) paramétere.	Béta	A gamma-eloszlás béta (skála) paramétere.
+GAMMALN		A gamma-függvény természetes alapú logaritmusát számítja ki.	Szám	A gamma-függvény természetes alapú logaritmusának kiszámításához használt érték.
+GCD	LKO	A legnagyobb közös osztó.	Egész szám	Egész szám 1, egész szám 2, ... azok az egészek, amelyeknek a legnagyobb közös osztóját adja meg a függvény.
+GEOMEAN	MÉRTANI.KÖZÉP	A minta mértani közepét számítja ki.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek egy mintát alkotnak.
+GESTEP		Azt vizsgálja, hogy egy szám nagyobb-e egy adott küszöbértéknél.	szám	A vizsgálandó érték.	küszöb	A küszöbérték
+HARMEAN	HARM.KÖZÉP	A minta harmonikus középértékét számítja ki.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek egy mintát alkotnak.
+HEX2BIN		Átvált egy hexadecimális számot binárissá.	szám	Az átváltandó hexadecimális szám.	helyi értékek	A felhasznált helyi értékek száma.
+HEX2DEC		Átvált egy hexadecimális számot decimálissá.	szám	Az átváltandó hexadecimális szám.
+HEX2OCT		Átvált egy hexadecimális számot oktálissá.	szám	Az átváltandó hexadecimális szám.	helyi értékek	A felhasznált helyi értékek száma.
+HLOOKUP	VKERES	Vízszintes keresés és hivatkozás a lent található cellákra.	Keresési_feltétel	Az érték, amelyet az első sorból kell kikeresni.	Mátrix	A hivatkozás tömbje vagy tartománya.		A sor indexe a tömbben.	Rendezett tartománykikeresés	Ha ez az érték IGAZ vagy üresen marad, akkor a tömb keresősora (az első sor) tartományok sorozatát képviseli és növekvő sorrendben kell lennie.
+HOUR	ÓRA	A megadott időből az óra számát (0-23) adja eredményül.	Szám	Idő típusú érték
+HSTACK	VÍZSZ.HALMOZÁS
+HYPERLINK	HIPERHIVATKOZÁS	Hiperhivatkozást hoz létre.		A kattintható URL.	Cellaszöveg	A megjelenítendő cellaszöveg.
+IF	HA	Logikai feltételvizsgálat.	Teszt	Bármely érték vagy kifejezés, ami IGAZ és HAMIS is lehet.	Akkor_érték	A függvény eredménye, ha a logikai teszt értéke IGAZ.	Különben_érték	A függvény eredménye, ha a logikai teszt értéke HAMIS.
+IFERROR	HAHIBA	Visszaadja az értéket ha az nem hibaérték, egyébként az alternatív értéket.	Érték	A kiszámítandó érték.	Alternatív_érték	A visszaadandó alternatív érték, ha az érték hibaérték.
+IFS	HAELSŐIGAZ	Egy vagy több feltétel ellenőrzése, és az elsőként teljesülő feltételnek megfelelő érték visszaadása.	Teszt	Bármely érték vagy kifejezés, ami IGAZ és HAMIS is lehet.	Eredmény	A függvény eredménye, ha a teszt értéke IGAZ.
+INDEX		Visszatérési értéke egy hivatkozás egy meghatározott tartomány cellájára.	Hivatkozás	Hivatkozás egyszeres vagy többszörös tartományra.	Sor	A tartomány sora.	Oszlop	A tartomány oszlopa.	Tartomány	Többszörös tartomány esetén az altartomány sorszáma.
+INDIRECT	INDIREKT	Értéke egy szöveges formában hivatkozott cella tartalma.	Hivatkozás			A hivatkozás stílusa: 0 vagy a HAMIS érték R1C1 stílust jelent, minden más vagy kihagyott érték A1 stílust jelent.
+INT		Lefelé kerekíti a számot a legközelebbi egészre.	Szám	A lefelé kerekítendő szám.
+INTERCEPT	METSZ	A lineáris regresszió egyenesének és az Y tengelynek a metszéspontját adja eredményül.	Adat Y	Az Y adattömb.	Adat X	Az X adattömb.
+INTRATE		Egy lejáratig teljesen lekötött értékpapír kamatrátáját adja eredményül.	kifizetés	A kifizetés	esedékesség	Az esedékesség	befektetés	A befektetés	visszaváltás	A lejáratkor esedékes összeg	alap	Az év számításának alapja
+IPMT	RRÉSZLET	Kamatos kamat. Egy hiteltörlesztésen belül a tőketörlesztés nagyságát számítja ki egy adott időszakra, adott nagyságú konstans törlesztőrészletek és állandó kamatláb mellett.	Kamatláb	Az időszakonkénti kamatláb	Időszak	Időszakok. Az összetett kamatok kiszámításához szükséges időszakok. P=1 jelenti az első időszakot, P=időszakok_száma pedig az utolsót.	Időszakok_száma	A fizetési időszakok teljes száma	Jelenérték	Jelenérték. Sorozatos kifizetések jelenbeli értéke.	Jövőérték	Jövőérték. Az az érték, amely a legutolsó kifizetést követően elérhető.	Típus	Ha a típus 1, akkor a résztörlesztés az időszak elején történik; ha 0 vagy elhagyjuk, akkor az időszak végén.
+IRR	BMR	Egy befektetés belső megtérülési rátáját a költségek és nyereségek nélkül adja vissza.	Értékek	Egy tömb vagy egy cellatartomány, amelynek elemei a pénzáramlásoknak felelnek meg.	Becslés	Becslés. A megtérülési ráta becsült értéke az iterációs számításhoz.
+ISBLANK	ÜRES	IGAZ értéket ad vissza, ha üres cellára történik hivatkozás.	Érték	A vizsgálandó érték.
+ISERROR	HIBÁS	IGAZ értéket ad vissza, ha az érték hiba.	Érték	A vizsgálandó érték.
+ISEVEN	PÁROSE	IGAZ értéket ad vissza, ha az egészre csonkított érték páros.	Érték	A vizsgálandó érték.
+ISNUMBER	SZÁM	IGAZ értéket ad vissza, ha az érték szám.	Érték	A vizsgálandó érték.
+ISODD	PÁRATLANE	IGAZ értéket ad vissza, ha az egészre csonkított érték páratlan.	Érték	A vizsgálandó érték.
+ISOWEEKNUM	ISO.HÉT.SZÁMA	A megadott dátumhoz tartozó ISO 8601 naptári hetet számítja ki.	Szám	A dátumnak megfelelő számérték.
+ISPMT	LRÉSZLETKAMAT	Állandó törlesztőrészlet mellett számítja ki a kamat mértékét.	Kamatláb	Egyszeres törlesztőráta kamatlába.	Időszak	A kamatszámításhoz használt amortizációs periódusok száma.	Időszakok_száma	Törlesztőperiódusok száma.	Befektetés	A befektetés értéke.
+ISTEXT	SZÖVEG.E	IGAZ értéket ad vissza, ha az érték szöveg.	Érték	A vizsgálandó érték.
+LARGE	NAGY	Egy minta k-adik legnagyobb értékét adja eredményül.	Adat	A mintaadatok tömbje.	k. rang	Az érték rangsorolása.
+LCM	LKT	A legkisebb közös többszörös.	Egész szám	Egész szám 1, egész szám 2, ... azok az egészek, amelyeknek a legkisebb közös többszörösét adja meg a függvény.
+LEFT	BAL	Egy szöveg első (néhány) karakterét adja vissza.	Szöveg	A szöveg, amelyben a kezdő karakterek keresendők.	Szám	A szöveg kezdetétől visszaadandó karakterek száma.
+LEN	HOSSZ	Egy karakterlánc hosszát számítja ki.	Szöveg	A szöveg, amelynek a hosszát kiszámítja a függvény.
+LINEST	LIN.ILL	Kiszámítja a lineáris regresszió paramétereit. Visszatérési értéke adattömb.	Adat Y	Az Y adattömb.	Adat X	Az X adattömb.	Egyenes_típusa	Ha a típus 0, akkor az egyenesek a nulla ponton haladnak át, egyébként ettől eltérnek.	Statisztika	Ha a paraméter értéke nulla, akkor csak a regressziós együttható számítódik ki, különben más értékek is.
+LN		Kiszámítja a szám természetes logaritmusát.	Szám	Egy nullánál nagyobb érték, amelynek természetes alapú logaritmusát számítja a függvény.
+LOG		Kiszámítja a kiválasztott alapú logaritmust.	Szám	Egy nullánál nagyobb érték, amelynek a logaritmusát számítja a függvény.	Alap	A logaritmus alapja. Ha nincs megadva, akkor az alap 10 lesz.
+LOG10		Kiszámítja a szám 10-es alapú logaritmusát.	Szám	Egy nullánál nagyobb érték, amelynek a logaritmusát számítja a függvény.
+LOGINV	INVERZ.LOG.ELOSZLÁS	Az inverz lognormális eloszlás értékei.	Szám	Az inverz lognormális eloszlás kiszámításához szükséges valószínűségi érték.	Átlag	Középérték. A lognormális eloszlás középértéke.		Szórás. A lognormális eloszlás szórása.
+LOGNORMDIST	LOG.ELOSZLÁS	A lognormális eloszlás értékei.	Szám	A lognormális eloszlás kiszámításához szükséges érték.	Átlag	A lognormális eloszlás átlagértéke. Ha nincs megadva, 0 lesz behelyettesítve.		A lognormális eloszlás szórása. Ha nincs megadva, 1 lesz behelyettesítve.
+LOOKUP	KERES	Megkeres egy vektorbeli értéket, egy másik vektor értékeivel való összehasonlítás által.	Keresési_feltétel	Az összehasonlításhoz használt érték.	Keresési_vektor	A keresendő sor- vagy oszlopvektor.	Eredményvektor	A vektor (sor vagy tartomány), amelyből az értéket meghatározza a függvény.
+LOWER	KISBETŰ	Kisbetűssé alakít egy szöveget.	Szöveg	A szöveg, amelyben a függvény kisbetűkre cseréli a nagybetűket.
+MATCH	HOL.VAN	Értékek összehasonlításával meghatároz egy tömbbeli pozíciót.	Keresési_feltétel	Az összehasonlításhoz használt érték.	Keresési_tartomány	A tömb (tartomány), amelyben a keresés történik.	Típus	A típus a következő értékeket veheti fel: 1 (első oszlop tömbje növekvő sorrendben), 0 (pontos egyezés vagy helyettesítő karakter vagy reguláris kifejezésre illeszkedés) vagy -1 (első oszlop tömbje csökkenő sorrendben), és meghatározza az összehasonlításra használandó feltételt.
+MAX		Egy argumentumlista maximális értékét adja eredményül.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek közül a legnagyobb számot adja meg a függvény.
+MAXA	MAX2	Egy argumentumlista maximális értékét adja eredményül. A szövegek értéke nulla.	Érték	Érték_1, Érték_2, ... argumentumok, amelyek közül a legnagyobb értéket adja meg a függvény.
+MAXIFS	MAXHA	Visszaadja egy tartomány maximális értékét, amely megfelel több tartományban megadott több feltételnek.	Max_tartomány	A maximum érték ezen tartományból kerül meghatározásra.	Tartomány	Tartomány_1, Tartomány_2, ... a megadott feltétel szerint kiértékelésre kerülő tartományok.	Feltétel	Feltétel_1, Feltétel_2, ... a megadott tartományokra alkalmazandó feltételek.
+MDETERM		Kiszámítja egy mátrix determinánsát.	Mátrix	A mátrix, amelynek a determinánsa kiszámítandó.
+MEDIAN	MEDIÁN	Adott minta középső értékét adja eredményül.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek egy mintát alkotnak.
+MID	KÖZÉP	Egy szöveg rész-karakterláncát adja vissza.	Szöveg	A szöveg, amelynek meghatározott részét adja vissza a függvény.	Kezdés	Kezdőpozíció, ahonnan a rész-karakterlánc meghatározandó.	Szám	A részszöveg karakterekben mért hossza.
+MIN		Az argumentumlista legkisebb értékét adja eredményül.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek közül a legkisebb számot adja meg a függvény.
+MINA	MIN2	Az argumentumlista legkisebb értékét adja eredményül. A szövegek értéke nulla.	Érték	Érték_1, Érték_2, ... argumentumok, amelyek közül a legkisebb számot adja meg a függvény.
+MINIFS	MINHA	Visszaadja egy tartomány minimális értékét, amely megfelel több tartományban megadott több feltételnek.	Min_tartomány	A minimum érték ezen tartományból kerül meghatározásra.	Tartomány	Tartomány_1, Tartomány_2, ... a megadott feltétel szerint kiértékelésre kerülő tartományok.	Feltétel	Feltétel_1, Feltétel_2, ... a megadott tartományokra alkalmazandó feltételek.
+MINUTE	PERCEK	A megadott időből az órán belüli percek számát (0-59) adja eredményül.	Szám	Idő típusú érték.
+MINVERSE	INVERZ.MÁTRIX	Egy mátrix inverzét számítja ki.	Mátrix	A mátrix, amelynek az inverzére kíváncsi.
+MIRR	MEGTÉRÜLÉS	Kiszámítja egy befektetéssorozat módosított belső megtérülési rátáját.	Értékek	Egy tömb vagy egy cellatartomány, amelynek elemei a pénzáramlásoknak felelnek meg.	Befektetés	A befektetés kamatrátája (a negatív értékek a tömbben)	Újrabefektetési_ráta	Az újrabefektetés kamatrátája (a pozitív értékek a tömbben)
+MMULT	MSZORZAT	Mátrixszorzás. Két mátrix szorzatát számítja ki.	Adattömb 1	A szorzásban elsőként szereplő mátrix.	Adattömb 2	A szorzásban másodikként szereplő mátrix. Sorainak száma meg kell, hogy egyezzen az első mátrix oszlopainak számával.
+MOD	MARADÉK	Az osztás maradékát számítja ki.	Osztandó	Az osztandó szám.	Osztó	Az a szám, amellyel a függvény elosztja az osztandót.
+MODE	MÓDUSZ	Egy minta leggyakoribb értékét adja eredményül.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek egy mintát alkotnak.
+MONTH	HÓNAP	A megadott dátum alapján az év hónapjának a sorszámát (1-12) adja eredményül.	Szám	A dátumnak megfelelő számérték.
+MROUND		A számhoz legközelebb álló egész számot adja eredményül, amely n-nek többszöröse.	szám	A kerekítendő szám.	n	Ennek a számnak a többszöröséhez kerekíti a számot a függvény.
+MULTINOMIAL		A megadott számok halmazának multinomiális együtthatóját adja eredményül.	szám	A szám, illetve számlista, amelyhez a függvény kiszámítja a multinomiális együtthatót.
+MUNIT	MMÁTRIX	Visszaadja a megadott méretű egységmátrixot.	Méretek	Az egységmátrix mérete.
+NEGBINOMDIST	NEGBINOM.ELOSZL	A negatív binomiális eloszlás értékei.		A kísérlettartomány sikertelen kimeneteleinek száma.	r	A kísérletsorozat sikeres kimeneteleinek száma.	sp	A kísérlet sikeres kimenetelének valószínűsége.
+NETWORKDAYS	ÖSSZ.MUNKANAP	Két dátum közötti munkanapok számát adja eredményül, paraméterekkel jelezve a hétvégi és ünnepnapokat.	Kezdő dátum	A számolás kezdő dátuma.	Befejező dátum	A számolás befejező dátuma.	Dátumok listája	Munkaszüneti napnak tekintendő dátumok opcionális halmaza.
+NOMINAL	NÉVLEGES	Az éves névleges kamatláb értékét adja eredményül.	Effektív_kamatláb	Az effektív kamatláb	Időszakok_száma	Időszakok. Kamatfizetések száma évente.
+NORMDIST	NORM.ELOSZL	A normális eloszlás értékei.	Szám	A normális eloszlás kiszámításához szükséges érték.	Átlag	Középérték. A normális eloszlás középértéke.		Szórás. A normális eloszlás szórása.		0 vagy HAMIS esetén a valószínűség-sűrűségi függvényt számítja ki. Bármilyen más érték vagy IGAZ esetén, illetve a paraméter elhagyásakor a kumulatív eloszlásfüggvényt számítja ki.
+NORMINV	INVERZ.NORM	Az inverz normális eloszlás értékei.	Szám	Az inverz normális eloszlás kiszámításához szükséges valószínűségi érték.	Átlag	Középérték. A normális eloszlás középértéke.		Szórás. A normális eloszlás szórása.
+NORMSDIST	STNORMELOSZL	A standardizált normális kumulatív eloszlás értékei.	Szám	A standardizált normális eloszlás kiszámításához használt érték.
+NORMSINV	INVERZ.STNORM	Az inverz standardizált normális eloszlás értékei.	Szám	Az inverz standardizált normális eloszlás kiszámításához szükséges valószínűségi érték.
+NOT	NEM	Az argumentum értékét ellentettjére állítja.	Logikai_érték	Kifejezés, amely egyaránt lehet IGAZ vagy HAMIS.
+NOW	MOST	A számítógép rendszeridejét adja eredményül.
+NPER	PER.SZÁM	A törlesztési időszakok számát adja meg ismert, adott nagyságú konstans törlesztőrészletek és állandó kamatláb mellett.	Kamatláb	Az időszakonkénti kamatláb.	Részlet	Törlesztőrészlet. A fizetési időszakokban esedékes konstans kifizetés.	Jelenérték	Jelenérték. Sorozatos kifizetések jelenbeli értéke.	Jövőérték	Jövőérték. Az az érték, amely a legutolsó kifizetést követően elérhető.	Típus	Ha a típus 1, akkor a résztörlesztés az időszak elején történik; ha 0 vagy elhagyjuk, akkor az időszak végén.
+NPV	NMÉ	Nettó jelenérték. Egy befektetés nettó jelenértékét számítja ki ismert diszkontráta és jövőbeli kifizetések (negatív értékek) ill. bevételek (pozitív értékek) mellett.	Kamatláb	Az egy időszakra érvényes diszkontráta.	Érték	Érték_1, Érték_2, ... értékek a kifizetéseket, illetve befizetéseket jelentik.
+NUMTOBASE	ALAP	Egy pozitív egész számot átvált adott számrendszerből a másikba, és szöveggé alakítja.	Szám	Az átváltandó szám.	Számrendszer	Az átváltás alapszáma (a számrendszer) 2 és 36 között lehet.	Minimális_hossz	Ha a szöveg rövidebb a megadott hossznál, a bal oldalon nullákkal egészíti ki.
+OCT2BIN		Átvált egy oktális számot binárissá.	szám	Az átváltandó oktális szám.	helyi értékek	A felhasznált helyi értékek száma.
+OCT2DEC		Átvált egy oktális számot decimálissá.	szám	Az átváltandó oktális szám.
+OCT2HEX		Átvált egy oktális számot hexadecimálissá.	szám	Az átváltandó oktális szám.	helyi értékek	A felhasznált helyi értékek száma.
+ODD	PÁRATLAN	A legközelebbi páratlan egészre kerekít fel egy számot vagy kerekít le egy negatív számot.	Szám	A felkerekítendő szám.
+OFFSET	ELTOLÁS	A kezdőponthoz képest megadott mértékkel eltolt cella értékét adja vissza.	Hivatkozás	Az eltolás alapját képező hivatkozás (cella).	Sorok	Ennyi oszloppal felfelé vagy lefelé történik az eltolás.	Oszlopok	Ennyi oszloppal balra vagy jobbra történik az eltolás.	Magasság	Az áthelyezett hivatkozás sorainak száma.	Szélesség	Az áthelyezett hivatkozás oszlopainak száma.
+OR	VAGY	IGAZ értéket ad vissza, ha az egyik argumentum IGAZ.	Logikai_érték	Logikai_érték_1, Logikai_érték_2, ... feltételek, amelyeket megvizsgál a függvény, és IGAZ vagy HAMIS értéket ad vissza.
+PEARSON		A Pearson-féle korrelációs együtthatót számítja ki.	1. adat	Az első adathalmaz.	2. adat	A második adathalmaz.
+PERCENTILE	PERCENTILIS	Egy minta alfa százalékosztályát adja eredményül.	Adat	A mintaadatok tömbje.	Alfa	A százalékosztály értéke, 0..1 között, ezek beleértésével.
+PERCENTRANK	SZÁZALÉKRANG	Egy mintában egy érték százalékos rangját számítja ki.	Adat	A mintaadatok tömbje.	Érték	A százalékos rang kiszámításához szükséges érték.	Növekmény	A visszaadott százalékérték értékes jegyeinek száma: ha nincs megadva, a 3 érték kerül felhasználásra.
+PERMUT	VARIÁCIÓK	Adott számú elem ismétlődés nélküli permutációját adja számítja ki.	Darab 1	Az összes elem száma.	Darab 2	A kiválasztott elemek száma.
+PERMUTATIONA	VARIÁCIÓK.ISM	Adott számú objektum ismétléses permutációját számítja ki.	Darab 1	Az összes elem száma.	Darab 2	A kiválasztott elemek száma.
+PHI	FI	A standardizált normális eloszlás eloszlásfüggvényének értékei.	Szám	A standardizált normális eloszlás kiszámításához használt érték.
+PI		A pi értékét adja eredményül.
+PMT	RÉSZLET	A kölcsönre vonatkozó törlesztési összeget számítja ki állandó nagyságú törlesztőrészletek és állandó kamatláb esetén.	Kamatláb	Az időszakonkénti kamatláb	Időszakok_száma	A fizetési időszakok teljes száma	jelenérték	Jelenérték. Sorozatos kifizetések jelenbeli értéke.	Jövőérték	Jövőérték. Az az érték, amely a legutolsó kifizetést követően elérhető.	Típus	Ha a típus 1, akkor a résztörlesztés az időszak elején történik; ha 0 vagy elhagyjuk, akkor az időszak végén.
+POISSON		A Poisson-eloszlást számítja ki.	Szám	A Poisson-eloszlás kiszámításához használt érték.	Átlag	Középérték. A Poisson-eloszlás középértéke.	Kumulatív	0 vagy HAMIS esetén a valószínűség-sűrűségi függvényt számítja ki. Bármilyen más érték vagy IGAZ esetén, illetve a paraméter elhagyásakor a kumulatív eloszlásfüggvényt számítja ki.
+POWER	HATVÁNY	Az eredmény a^b, azaz az a alap a b-edik hatványra emelve.	Alap	Az a^b hatvány a alapja.	Kitevő	Az a^b hatvány b kitevője.
+PPMT	PRÉSZLET	Visszafizetés. Egy hiteltörlesztésen belül a tőketörlesztés nagyságát számítja ki egy adott időszakra, ismétlődő állandó törlesztőrészletek és állandó kamatláb mellett.	Kamatláb	Az egy időszakra érvényes kamatláb.	Időszak	Időszak. Egy időszakot jelöl ki, értékének 1 és az időszakok_száma közé kell esnie.	Időszakok_száma	A fizetési időszakok teljes száma.	jelenérték	Jelenérték. Egy annuitás jelenbeli értéke.	Jövőérték	Jövőérték. Az az érték, amely a legutolsó kifizetést követően elérhető.	Típus	Ha a típus 1, akkor a résztörlesztés az időszak elején történik; ha 0 vagy elhagyjuk, akkor az időszak végén.
+PRICE		Egy 100 pénzegység névértékű, periodikusan kamatozó értékpapír árát adja eredményül.	kifizetés	A kifizetés	esedékesség	Az esedékesség	kamatláb	A kamatláb	hozam	A hozam	visszaváltás	A lejáratkor esedékes összeg	gyakoriság	A gyakoriság	alap	Az év számításának alapja
+PRICEDISC		Egy 100 pénzegység névértékű diszkont értékpapír árát adja eredményül.	kifizetés	A kifizetés	esedékesség	Az esedékesség	leszámítolás	A leszámítolás	visszaváltás	A lejáratkor esedékes összeg	alap	Az év számításának alapja
+PRICEMAT		Egy 100 pénzegység névértékű, a lejáratkor kamatozó értékpapír árát adja eredményül.	kifizetés	A kifizetés	esedékesség	Az esedékesség	kibocsátás	A kibocsátás dátuma	kamatláb	A kamatláb	hozam	A hozam	alap	Az év számításának alapja
+PROB	VALÓSZÍNŰSÉG	Egy intervallum diszkrét valószínűségét számítja ki.	Adat	A mintaadatok tömbje.	Valószínűség	A hozzárendelt valószínűségek tömbje.	Kezdőérték	Az értéktartomány kezdete, amelynek valószínűsége összesítésre kerül.	Végérték	Az értéktartomány vége, amelynek valószínűsége összesítésre kerül.
+PRODUCT	SZORZAT	Összeszorozza az argumentumokat.	Szám	Szám_1, Szám_2, ... az argumentumok, amelyek szorzatát kiszámítja a függvény.
+PROPER	TNÉV	Nagybetűsre alakítja a szavak első betűjét.	Szöveg	A szöveg, amelyben a szavak kezdőbetűi nagybetűsek lesznek.
+PV	MÉ	Jelenérték. Egy befektetés jelenértékét határozza meg.	Kamatláb	A megadott időszak kamatlába.	Időszakok_száma	A fizetési időszakok teljes száma.	részlet	Törlesztőrészlet. A fizetési időszakokban esedékes konstans kifizetés.	Jövőérték	Jövőérték. Az az érték, amely a legutolsó kifizetést követően elérhető.	Típus	Ha a típus 1, akkor a résztörlesztés az időszak elején történik; ha 0 vagy elhagyjuk, akkor az időszak végén.
+QUARTILE	KVARTILIS	Egy minta kvartilisét adja eredményül.	Adat	A mintaadatok tömbje.	Típus	A kvartilis típusa (0 = min., 1 = 25%, 2 = 50%, 3 = 75%, 4 = max.)
+QUOTIENT		Egy osztás egész részét adja eredményül.	számláló	Az osztandó.	nevező	Az osztó.
+RADIANS	RADIÁN	Fok átszámítása radiánra	Szám	A szög fokban kifejezve.
+RAND	VÉL	Egy 0 és 1 közötti véletlen számot ad eredményül.
+RANDARRAY	VÉLETLENTÖMB
+RANDBETWEEN		A megadott alsó érték és felső érték közötti véletlen számmal tér vissza (azokat is beleértve)	alsó érték	A legkisebb visszaadható egész	felső érték	A legnagyobb visszaadható egész
+RANK	SORSZÁM	Egy mintában szereplő érték rangsorolását adja eredményül.	Érték	A rangsorolás kiszámításához használt érték.	Adat	A mintaadatok tömbje.	Típus	Sorrend: a 0 vagy a nem megadott érték csökkenőt jelent, minden 0-tól különböző érték növekvőt jelent.
+RATE	RÁTA	Egy rendszeres fizetéssel kiegyenlített befektetés kamatlábát számítja ki.	Időszakok_száma	A fizetési időszakok teljes száma.	részlet	Törlesztőrészlet. A fizetési időszakokban esedékes konstans kifizetés.	jelenérték	Jelenérték. Sorozatos kifizetések jelenbeli értéke.	Jövőérték	Jövőérték. Az az érték, amely a legutolsó kifizetést követően elérhető.	Típus	Ha a típus 1, akkor a résztörlesztés az időszak elején történik; ha 0 vagy elhagyjuk, akkor az időszak végén.	Becslés	Becslés a kamatlábra az iterációs számítási módszerhez.
+RECEIVED		Egy lejáratig teljesen lekötött értékpapír lejáratakor kapott összeget adja eredményül.	kifizetés	A kifizetés	esedékesség	Az esedékesség	befektetés	A befektetés	leszámítolás	A leszámítolás	alap	Az év számításának alapja
+REPLACE	CSERE	Karaktereket cserél ki egy szövegben egy másik karaktersorozatra.	Szöveg	A szöveg, amelyben a lecserélendő karakterek vannak.	Pozíció	Az a karakterpozíció, amelytől a szöveget le kell cserélni.	Hossz	A lecserélendő karakterek száma.	Új szöveg	Az új, beszúrandó szöveg.
+REPT	SOKSZOR	Egy szöveg megadott számú ismétlését végzi.	Szöveg	Az ismétlendő szöveg.	Szám	A szöveg ismétléseinek száma.
+RIGHT	JOBB	Egy szöveg utolsó (néhány) karakterét adja vissza.	Szöveg	A szöveg, amelynek utolsó karaktereit visszaadja a függvény.	Szám	Ennyi karaktert ad meg a szöveg végétől a függvény.
+ROMAN	RÓMAI	Egy számot római számmá alakít.	Szám	A római számmá konvertálandó számnak a 0 - 3999 tartományba kell esnie.	Mód	Minél nagyobb számot ad meg, annál inkább leegyszerűsített római számok jelennek meg. Az érték 0 és 4 között változhat.
+ROUND	KEREKÍTÉS	A számot n tizedesjegyre kerekíti.	Szám	A kerekítendő szám.	Darab	A függvény ennyi számjegyre kerekíti a számot.
+ROUNDDOWN	KEREK.LE	A számot n tizedesjegyre lefelé kerekíti.	Szám	A lefelé kerekítendő szám.	Darab	A függvény ennyi számjegyre kerekíti a számot.
+ROUNDUP	KEREK.FEL	A számot n tizedesjegyre felfelé kerekíti.	Szám	A felkerekítendő szám.	Darab	A függvény ennyi számjegyre kerekíti a számot.
+ROW	SOR	Egy hivatkozásban lévő sorok számát adja meg.	Hivatkozás	Hivatkozás egy cellára vagy tartományra.
+ROWS	SOROK	Egy hivatkozásban vagy tömbben lévő sorok számát adja meg.	Mátrix	A tömb (hivatkozás), amelyben a sorok száma meghatározandó.
+RSQ	RNÉGYZET	A Pearson-féle korrelációs együttható négyzetét számítja ki.	Adat Y	Az Y adattömb.	Adat X	Az X adattömb.
+SEARCH	SZÖVEG.KERES	Szöveget keres egy másik szövegben (a kis- és nagybetűk eltérése nem számít).	Szöveg keresése	A keresendő szöveg.	Szöveg	A szöveg, amelyben a keresés történik.	Pozíció	A keresés kezdőpontja a szövegben.
+SEC		A megadott szög szekánsát számítja ki. SEC(x)=1/COS(x)	Szög	Radiánban megadott szög, amelynek a szekánsát a függvény kiszámítja.
+SECH		A megadott hiperbolikus szög hiperbolikus szekánsát számítja ki. SECH(x)=1/COSH(x)	Szög	Radiánban megadott hiperbolikus szög, amelynek a hiperbolikus szekánsát a függvény kiszámítja.
+SECOND	MPERC	A megadott idő alapján a percen belüli másodpercek számát (0-59) adja eredményül.	Szám	Idő típusú érték.
+SEQUENCE	SORSZÁMLISTA	Egy tömbben egymást követő számok listáját hozza létre, például: 1, 2, 3, 4.	Sorok		Oszlopok		Kezdés	Az első szám a sorban.	Lépés
+SERIESSUM		A hatványsor összegét adja meg.		A hatványsor független változója.		A kezdeti hatványkitevő, amelyre x-et emeli a függvény.		Az az érték, amellyel n-t növelni kell a sorozat minden eleménél.	együtthatók	Az x egymást követő hatványaival megszorzandó együtthatók halmaza.
+SIGN	ELŐJEL	Egy szám előjelét adja eredményül.	Szám	A szám, amelynek az előjele eldöntendő.
+SIN		Egy szám szinuszát számítja ki.	Szám	Radiánban megadott szög, amelynek a szinuszát a függvény kiszámítja.
+SINH		Egy szám hiperbolikus szinuszát számítja ki.	Szám	Az érték, amelynek hiperbolikus szinuszát kiszámítja a függvény.
+SLN	LCSA	Az időszakra érvényes lineáris értékcsökkenést számítja ki.	Költség	Beszerzési költség. Az eszköz beszerzésekor jelentkező költség.	Maradványérték	Maradványérték: az eszköz maradványértéke a leírási idő eltelte után.	Leírási_idő	A leírási időszakok teljes száma, azaz az eszköz hasznos élettartama.
+SLOPE	MEREDEKSÉG	A lineáris regressziós egyenes meredekségét adja eredményül.	Adat Y	Az Y adattömb.	Adat X	Az X adattömb.
+SMALL	KICSI	Egy minta k-adik legkisebb értékét adja eredményül.	Adat	A mintaadatok tömbje.	k. rang	Az érték rangsorolása.
+SORT	SORBA.RENDEZ	Rendezi a tartomány vagy a tömb tartalmát.	Tartomány	A rendezendő tartomány vagy tömb.	Rendezési_index	A rendezéshez használt sor vagy oszlop számát jelző szám.	Rendezési_sorrend	A kívánt rendezést jelző sorrend; 1 a növekvő sorrendhez (alapértelmezett), -1 a a csökkenő sorrendhez.	Oszlop_szerint	A kívánt rendezési irányt jelző logikai érték; HAMIS a sor szerint rendezéshez (alapértelmezett), IGAZ az oszlop szerinti rendezéshez.
+SORTBY	RENDEZÉS.ALAP.SZERINT	A tartomány vagy tömb rendezése a kapcsolódó tartomány vagy tömb értékei alapján.	Rendezendő_tartomány	A rendezendő tömb vagy tartomány.	Rendezési_tartomány	Tartomány_1, Tartomány_2, ... a rendezés alapjául szolgáló tömbök vagy tartományok.	Rendezési_sorrend	Sorrend_1, sorrend_2, ... a rendezéshez használt sorrendezések. 1 a növekvőhöz, -1 a csökkenőhöz. Az alapértelmezett a növekvő.
+SQRT	GYÖK	Egy szám négyzetgyökét számítja ki.	Szám	Egy pozitív szám, amelynek a négyzetgyöke a függvény eredménye.
+SQRTPI		Egy szám pi-szeresének négyzetgyökét számítja ki.	szám	A szám, amelyet pi-vel megszoroz a függvény, majd kiszámítja az eredmény négyzetgyökét.
+STANDARDIZE	NORMALIZÁLÁS	Egy véletlen számot normalizált értékűvé alakít.	Szám	A normalizálandó érték.	Átlag	Az eloszlás számtani közepe.		Az eloszlás szórása.
+STDEV	SZÓRÁS	Kiszámítja a szórást egy minta alapján.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek egy mintát alkotnak.
+STDEVA	SZÓRÁSA	Kiszámítja a szórást egy minta alapján. A szöveg nulla értékűnek számít.	Érték	Érték 1; érték 2; ... olyan argumentumok, amelyek a sokaságból vett mintát képviselik.
+STDEVP	SZÓRÁSP	Kiszámítja a szórást a teljes sokaságra nézve.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek egy mintát alkotnak.
+STDEVPA	SZÓRÁSPA	Kiszámítja a teljes sokaságon alapuló szórást. A szöveg nulla értékűnek számít.	Érték	Érték_1, Érték_2, ... argumentumok, amelyek a sokaságot jellemzik.
+SUBSTITUTE	HELYETTE	Egy karakterláncban kicseréli a régi szöveget az újra.	Szöveg	A szöveg, amelyen a cserét végrehajtja a függvény.	Szöveg keresése	A karakterlánc, amelynek minden előfordulása lecserélődik.	Új szöveg	A szöveg, amelyre a keresett szöveg lecserélődik.	Előfordulás	A keresett szöveg ennyiedik előfordulását cseréli le.
+SUBTOTAL	RÉSZÖSSZEG	Részösszegek számítása egy munkafüzeten.	Függvény	Függvénysorszám. A használható függvényekre (például Total, Max stb.) mutató szám.	Tartomány	A számításba veendő tartomány cellái.
+SUM	SZUM	Összeadja a megadott argumentumokat.	Szám	Szám_1, Szám_2, ... azon argumentumok, amelyek összege kiszámítandó.
+SUMIF	SZUMHA	Összeadja a megadott feltételnek megfelelő argumentumokat.	Tartomány	A tartomány, amely a megadott feltétel szerint kiértékelésre kerül.	Feltételek	A tartományra alkalmazandó feltételek.	Összegzendő_tartomány	A tartomány, amely értékeit összesíteni kell.
+SUMIFS	SZUMHATÖBB	Összesíti egy tartomány azon celláinak értékeit, amelyek megfelelnek több tartományban megadott több feltételnek.	Összegzendő_tartomány	A tartomány, amely értékeit összesíteni kell.	Tartomány	Tartomány_1, Tartomány_2, ... a megadott feltétel szerint kiértékelésre kerülő tartományok.	Feltétel	Feltétel_1, Feltétel_2, ... a megadott tartományokra alkalmazandó feltételek.
+SUMPRODUCT	SZORZATÖSSZEG	(Skaláris szorzat) A paraméterül adott mátrixok azonos koordinátájú elemeinek szorzatösszege.	Mátrix	Adattömb 1, Adattömb 2, ... amelyek argumentumai összeszorzódnak.
+SUMSQ	NÉGYZETÖSSZEG	Az argumentumok négyzetösszegét számítja ki.	Szám	Szám_1, Szám_2, ... argumentumok, amelyek négyzetösszegét kiszámítja a függvény.
+SUMX2MY2	SZUMX2BŐLY2	Két mátrix megfelelő elemei négyzetének különbségösszegét adja vissza.	X_mátrix	Az első adattömb, amelyben az elemek négyzetei összeadódnak.	Y_mátrix	A második mátrix, amelyben az elemek négyzetei kivonódnak.
+SUMX2PY2	SZUMX2MEGY2	Két mátrix négyzetösszegének összegét számítja ki.	X_mátrix	Az első adattömb, amelyben az elemek négyzetei összeadódnak.	Y_mátrix	A második mátrix, amelyben az elemek négyzete összeadódik.
+SUMXMY2	SZUMXBŐLY2	Két mátrix különbsége négyzetének az összegét számítja ki.	X_mátrix	A különbség kiszámolásához használt első mátrix.	Y_mátrix	A különbség kiszámolásához használt második mátrix.
+SWITCH	ÁTVÁLT	A kifejezést érték/eredmény párok listájával veti össze, és a kifejezésnek megfelelő első érték eredményét adja vissza. Ha a kifejezés nem egyezik egyetlen értékkel sem, akkor egy alapértelmezett eredmény kerül visszaadásra, ha az a paraméterlistában utolsó, érték nélküli elemként van elhelyezve.	Kifejezés	Az érték_1…érték_N értékekkel összehasonlítandó érték (N ≤ 127)	Érték	A kifejezéssel összehasonlítandó érték. Ha nincs megadva eredmény, akkor az érték kerül visszaadásra alapértelmezett eredményként.	Eredmény	A megfelelő érték argumentum és a kifejezés egyezésekor visszaadandó érték.
+SYD	ÉSZÖ	Egy tárgyi eszköz értékcsökkenését számítja ki adott időszakra az évek számjegyösszegével dolgozó módszer alapján.	Költség	Beszerzési költség. Az eszköz beszerzésekor jelentkező költség.	Maradványérték	Maradványérték: az eszköz maradványértéke a leírási idő eltelte után.	Leírási_idő	A leírási időszakok teljes száma, azaz az eszköz hasznos élettartama.	Időszak	Az az időszak, amelyre az értékcsökkenés mértékét ki kell számítani. Ugyanazt a mértékegységet kell használni, mint az élettartam megadásánál.
+T		Ha szöveg, akkor értéket ad vissza, egyébként üres karakterláncot ad vissza.	Érték	Az érték, amelyet ellenőrizni kell, és visszaadni kell, ha az szöveg.
+TAKE	ÁTHELYEZ
+TAN		Egy szám tangensét számítja ki.	Szám	Radiánban megadott szög, amelynek a tangensét a függvény kiszámítja.
+TANH		Egy szám hiperbolikus tangensét számítja ki.	Szám	Az az érték, amelynek hiperbolikus tangensét a függvény kiszámítja.
+TDIST	T.ELOSZLÁS	A t-eloszlást számítja ki.	Szám	A t-eloszlás kiszámításához szükséges érték.	Szabadsági_fok	A t-eloszlás szabadságfokai.	Mód	Ha a mód 1, akkor az eloszlás egyoldalas próbáját számítja ki a függvény, ha pedig 2, akkor a kétoldalas próbáját.
+TEXTAFTER	SZÖVEGUTÁNA
+TEXTBEFORE	SZÖVEGELŐTTE
+TEXTJOIN	SZÖVEGÖSSZEFŰZÉS	Több szövegelem összevonása eggyé, cellatartományt is elfogad argumentumként. Az elemek közt határolót használ.	Elválasztó	A szöveghatárolóként használandó karakterlánc.	Üres cellák kihagyása	Ha IGAZ, az üres cellák figyelmen kívül maradnak.	Szöveg	Összefűzendő szöveg és/vagy cellatartományok.
+TEXTSPLIT	SZÖVEGFELOSZTÁS
+TIME	IDŐ	Az óra, perc és másodperc értékeiből meghatározza az időt.	Óra	Az óra értéke.	Perc	A perc értéke.	Másodperc	A másodperc értéke.
+TIMEVALUE	IDŐÉRTÉK	Idő formátumú szöveg alapján egy sorszámot ad eredményül.	Szöveg	Egy idézőjelek közé zárt szöveg, visszatérési értéke az idő, %PRODUCTNAME időformátumban.
+TINV	INVERZ.T	Az inverz t-eloszlás értékei.	Szám	Az inverz t-eloszlás kiszámításához szükséges valószínűségi érték.	Szabadsági_fok	A t-eloszlás szabadságfokai.
+TOCOL	OSZLOPHOZ
+TODAY	MA	A számítógép rendszerdátumát adja eredményül.
+TOROW	SORHOZ
+TRANSPOSE	TRANSZPONÁLÁS	Mátrix transzponálása. Felcseréli a mátrix sorait és oszlopait.	Mátrix	A mátrix, amelynek sorait és oszlopait transzponálni fogja.
+TRIM	KIMETSZ	Eltávolítja a felesleges szóközöket egy szövegből.	Szöveg	A szöveg, amelyben a szavak közötti felesleges szóközök törlendők.
+TRUE	IGAZ	Logikai IGAZ értéket ad vissza.
+TRUNC	CSONK	Levágja a szám tizedesjegyeit.	Szám	Ebből a számból vágja le a tizedesjegyeket a függvény.	Darab	Ennyi tizedesjegy marad meg a számból.
+TTEST	T.PRÓBA	A t-próbát számítja ki.	1. adat	Az első adathalmaz.	2. adat	A második adathalmaz.	Mód	A mód meghatározza az eredményként adott eloszlás végét. 1 = egyoldalas, 2 = kétoldalas eloszlás.	Típus	A t-próba típusa.
+UNIQUE	EGYEDI
+UPPER	NAGYBETŰS	Nagybetűssé alakít egy szöveget.	Szöveg	A szöveg, amelyben a függvény nagybetűkre cseréli a kisbetűket.
+VALUE	ÉRTÉK	Számmá alakít egy szöveget.	Szöveg	A számmá alakítandó szöveg.
+VAR		Minta alapján becslést ad a szórásnégyzetre.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek egy mintát alkotnak.
+VARA		Minta alapján becslést ad a szórásnégyzetre. A szövegeket nullának értelmezi.	Érték	Érték 1; érték 2; ... olyan argumentumok, amelyek a sokaságból vett mintát képviselik.
+VARP		Egy statisztikai sokaság szórásnégyzetét számítja ki.	Szám	Szám_1, Szám_2, ... numerikus értékek, amelyek egy sokaságot képviselnek.
+VARPA		Egy statisztikai sokaság szórásnégyzetét számítja ki. A szövegeket nullának értelmezi.	Érték	Érték_1, Érték_2, ... argumentumok, amelyek egy sokaságot jellemeznek.
+VDB	ÉCSRI	Egy eszköz értékcsökkenését számítja ki egy adott időszakra vonatkozóan a progresszív vagy egyéb megadott leírási modell alkalmazásával.	Költség	Költség. Az eszköz kezdeti költsége.	Maradványérték	Maradványérték: az eszköz maradványértéke a leírási idő eltelte után.	Leírási_idő	A leírási időszakok teljes száma, azaz az eszköz hasznos élettartama.	Kezdet	Kezdet. Az első értékcsökkenési időszak, a hasznos élettartammal megegyező időegységben.	Vég	Vég. Az utolsó értékcsökkenési időszak, a hasznos élettartammal megegyező időegységben.	Faktor	Faktor. A leírás gyorsasága. Ha nincs megadva, akkor értékét a program 2-nek veszi, azaz progresszív leírási modellel számol.	Nincs_átkapcsolás	Nincs_átkapcsolás = 0 jelöli a lineáris értékcsökkenésre kapcsolást. Nincs_átkapcsolás = 1 : nincs átkapcsolás.
+VLOOKUP	FKERES	Függőleges keresés és hivatkozás a jelzett cellákra.	Keresési_feltétel	Az első oszlopban keresendő érték.	Mátrix	A hivatkozott tömb vagy tartomány.		Az oszlop indexe a tömbben.	Rendezett tartománykikeresés	Ha ez az érték IGAZ vagy üresen marad, akkor a tömb keresőoszlopa (az első oszlop) tartományok sorozatát képviseli és növekvő sorrendben kell lennie.
+VSTACK	FÜGG.HALMOZÁS
+WEEKDAY	HÉT.NAPJA	A hét napjának megfelelő egész számot adja eredményül.	Szám	A dátumnak megfelelő számérték.	Típus	Meghatározza a hét kezdőnapját, és a használandó számítási típust.
+WEEKNUM	HÉT.SZÁMA	A megadott dátumhoz tartozó naptári hetet számítja ki.	Szám	A dátumnak megfelelő számérték.	Mód	A hét első napját jelzi, és hogy mikor kezdődik az 1. hét.
+WEIBULL		A Weibull-eloszlás értékeit adja eredményül.	Szám	A Weibull-eloszlás kiszámításához használt érték.	Alfa	A Weibull-eloszlás alfa paramétere.	Béta	A Weibull-eloszlás béta paramétere.		Kumulált. c=0 a sűrűségfüggvényt számítja ki, c=1 pedig az eloszlást.
+WORKDAY		A meghatározott számú munkanap előtti vagy utáni napok sorszámát adja eredményül.	kezdő dátum	A kezdő dátum.	napok	A kezdő dátum előtti vagy utáni munkanapok száma.	ünnepnapok	Munkaszüneti napok listája (szabadság, ünnepnapok stb.)
+WRAPCOLS	OSZLOPTÖRDELÉS
+WRAPROWS	SORTÖRDELÉS
+XIRR		Egy nem periodikusan fizető befektetés belső megtérülési rátáját adja vissza	értékek	Az értékek	dátumok	A dátumok	becslés	A becslés
+XLOOKUP	XKERES		Keresési kritérium	Az adott érték az első oszlopban található.	Keresési_tömb	A tömb vagy tartomány, amelyben keresni kell.	Eredménytömb	A visszaadandó tömb vagy tartomány.	Eredmény, ha található	Ha meg van adva, akkor adott szöveg, különben #N/A visszaadása.	Egyezési_mód		Keresési_mód
+XMATCH	XHOL.VAN		Keresési_feltétel	Az összehasonlításhoz használandó érték.	Keresési_tömb	A tömb vagy tartomány, amelyben keresni kell.	Egyezési_mód		Keresési_mód
+XNPV		Egy nem periodikusan fizető befektetés nettó jelenértékét adja vissza	kamatláb	A kamatláb	értékek	Az értékek	dátumok	A dátumok
+XOR		IGAZ értéket ad vissza, ha páratlan számú argumentum IGAZ értékre értékelhető ki.	Logikai_érték	Logikai_érték_1, Logikai_érték_2, ... feltételek, amelyeket megvizsgál a függvény, és IGAZ vagy HAMIS értéket ad vissza.
+YEAR	ÉV	Egy dátumértékből az évet adja egész számként eredményül.	Szám	A dátum belső száma.
+YEARFRAC		Két dátum közötti évek számát (beleértve a tört részt is) adja eredményül.	kezdő dátum	A kezdő dátum.	befejező dátum	A befejező dátum.	alap	Az alap a számításban használt napszámolási konvenciót jelzi
+YIELD		Periodikusan kamatozó értékpapír hozamát adja eredményül.	kifizetés	A kifizetés	esedékesség	Az esedékesség	kamatláb	A kamatláb	ár	Az ár	visszaváltás	A lejáratkor esedékes összeg	gyakoriság	A gyakoriság	alap	Az év számításának alapja
+YIELDDISC		Kiszámítja a diszkont értékpapír éves hozamát.	kifizetés	A kifizetés	esedékesség	Az esedékesség	ár	Az ár	visszaváltás	A lejáratkor esedékes összeg	alap	Az év számításának alapja
+YIELDMAT		Kiszámítja egy lejáratkor kamatot fizető értékpapír éves hozamát.	kifizetés	A kifizetés	esedékesség	Az esedékesség	kibocsátás	A kibocsátás dátuma	kamatláb	A kamatláb	ár	Az ár	alap	Az év számításának alapja
+ZTEST	Z.PRÓBA	Kiszámítja annak a valószínűségét, hogy egy észlelt z-statisztika nagyobb lesz, mint a minta alapján kiszámított.	Adat	Az adott minta, amelyet egy normális eloszlású sokaságból vettek.	µ	A sokaság ismert átlaga.	σ	A sokaság ismert szórása. Ha nincs megadva, akkor a megadott minta szórása lesz használva.
