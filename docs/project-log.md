@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2027-01-02
 
+#### Name the functions in the language of the interface (B-349) (#756)
+
+##### What this changes
+
+Formulas speak the language of the interface. In Portuguese, SUM is SOMA over the cell, in the formula bar, in the suggestions, in the pane of the functions, in the messages of errors and at the foot of Desk Tables. The help of each function is in the language too.
+
+The cell and the file keep the English names, so a document opens in any language. In a document with a decimal comma, a semicolon goes between the arguments and a backslash between the columns of an array.
+
+##### Inventory rows and decisions
+
+- B-349 closes. T104, T106 and T115 have it in their notes, and NS-0623 and NS-0735 are the same as in Numbers.
+- The maker chose the names and the help of LibreOffice on 27 December.
+- B-374 is new: the help that LibreOffice does not have.
+
+##### Decisions assumed
+
+- D-283: what no source says, such as how arrays are written with a decimal comma. DURATION and REGEX keep their English texts, because they do something else in LibreOffice.
+
+##### How it was tested
+
+- Unit tests take the example of every function to each of the 38 languages and back.
+- A test on the page, the sheet and the slide types a formula in Portuguese, pastes one and reads its error.
+- An interface test starts Desk Tables in Portuguese and types =soma(1,5;2).
+- The tests of the workspace, all the UI tests, the build of the fuzz targets and clippy pass.
+
+##### Risk of merging
+
+- Medium. Every formula typed or shown goes through the new code. In English with a decimal point nothing changes, and tests check it.
+- The apps grow by 2.8 MB of texts.
+
+##### Left undone
+
+- 29 functions, the values of the arguments, the notes and what the translators of LibreOffice left out stay in English: B-374, moved from C4 to W7.
+- How Numbers in Portuguese writes the names is still to be read on the Mac.
+
+##### Records updated
+
+- The specification T106, the decisions, the backlog, the inventory, the survey of Numbers, the shared functions and the manuals.
+
 #### Open files of iWork '09 with an object of less than no size (S-047) (#755)
 
 ##### What this changes

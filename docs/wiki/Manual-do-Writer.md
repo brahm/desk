@@ -394,11 +394,11 @@ Tabelas de texto e números, com fórmulas, ordenação e realce condicional.
 #### Para adicionar uma tabela
 
 1.  Pressione *Tabela* na barra de cabeçalho.
-2.  Clique num dos estilos de tabela. A tabela é adicionada com a primeira célula pronta para digitar.
+2.  Clique num tipo de tabela: com cabeçalhos, básica, simples ou com somas. Os pontos embaixo mostram os tipos noutros estilos. A tabela é adicionada com a primeira célula pronta para digitar.
 3.  Digite, e pressione <kbd>Tab</kbd> para ir à próxima célula. No fim da última linha, <kbd>Tab</kbd> adiciona uma linha. <kbd>Enter</kbd> começa uma linha nova na célula, e <kbd>Ctrl</kbd>+<kbd>Enter</kbd> sai do texto dela.
 
-[<img src="clips/pt-BR/writer/table.webp" width="640" alt="Uma tabela de um estilo, com uma fórmula que multiplica duas células." />](clips/pt-BR/writer/table.mp4)  
-*Uma tabela de um estilo, com uma fórmula que multiplica duas células.*
+[<img src="clips/pt-BR/writer/table.webp" width="640" alt="Uma tabela com cabeçalhos e uma fórmula que multiplica duas células." />](clips/pt-BR/writer/table.mp4)  
+*Uma tabela com cabeçalhos e uma fórmula que multiplica duas células.*
 
 Para fazer uma tabela nova com parte de outra, selecione as células e arraste-as para fora, na página; segure <kbd>Alt</kbd> enquanto as arrasta dentro de uma tabela para copiá-las.
 
